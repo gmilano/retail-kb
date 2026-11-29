@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -391,6 +391,39 @@ explicitly. Fully permissive, client-owned, no vendor. See `compose/patterns.md`
 **Gap, stated as a gap:** **no open-source FSMA 204 implementation exists** — no repo found that models the
 Food Traceability List, CTEs and KDEs as first-class concepts. `ift-gftc/opentraceability` (MIT, 8★) is the
 closest and admits partial protocol coverage in its own README. The code followed the deadline out to 2028.
+
+#### Added 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+**Adoption, with sources marked.** Adobe Analytics reports AI-referred traffic to US retail sites up
+**127% year over year for 1–22 November 2026**, after **+393% in Q1 2026** (March alone +269%), converting
+**~42% better** than other traffic (March 2026) and adding to cart **+28%** (July 2026, peak +52% in
+April); the panel is described as over one trillion visits to US retail sites. A Coresight survey of 100
+North American retail executives (2–4 September 2026) finds AI moved into core operations while governance
+lags. Ramp spending data cited alongside it puts **49% of US retailers on paid AI subscriptions in August
+2026, up from 11% two years earlier**. All vendor/consultancy sourced — directional.
+
+⚠️ **Counter-evidence, recorded deliberately:** a German university study cited second-hand in this pass
+puts ChatGPT's share of retail traffic **under 0.2%**. A small base growing fast is consistent with both;
+quoting +393% without the base is misleading. See `intel/trends.md` item 9.
+
+**Regulation — this is the empty region on this plane [informed gap].** Searched specifically for US
+federal and state ranking-disclosure rules. The only anchor found is a **2002 FTC closing letter**
+recommending that paid rankings be clearly distinguished from unpaid results. **No 2026 federal rulemaking
+and no state ranking-disclosure statute surfaced.** Affiliate-industry blogs claim revised FTC disclosure
+rules landing in 2026 (including a reported 3–2 Commission vote); none could be corroborated against
+FTC.gov or the Federal Register, so **they are not recorded here as fact**.
+
+**What follows commercially.** North America is the one region where the search-ranking build **cannot** be
+sold as compliance. Sell it as (a) conversion on the highest-intent surface, and (b) governance and
+litigation-risk reduction — the Coresight finding that governance trails deployment is the opening, not the
+AI Act. The retail-media adjacency is the sharpest hook: Amazon Ads and Walmart Connect take **89.5% of
+incremental retail media spend in 2026**, so any retailer monetising its own result pages needs the
+paid-placement labelling and audit trail of Pattern 38 for FTC deception exposure, not for a statute.
+
+**Opportunity, placed:** Pattern 42 (week-one search diagnostic) as a paid discovery, then Pattern 40
+Route A or B. Pattern 41 (agent-searchable catalogue) is strongest here, because this is where the AI
+traffic is actually landing.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -797,6 +830,56 @@ AI-set shelf-edge prices.
 European retail at **€240–320 billion over five years**. TCS's Global Retail Outlook 2026 found only
 **24% currently use AI for autonomous decision-making** — so the €240–320B is a headroom figure, not a
 run-rate. Publicis Sapient attributes the EMEA-specific drag to fragmented legacy estates.
+
+#### Added 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+**This is the region where this plane has a legal deadline, and the richest one in the KB on ranking.**
+
+- **P2B Regulation (EU) 2019/1150, Article 5.** Online intermediation services must set out in their terms
+  and conditions the **main parameters** determining ranking and the **reasons for their relative
+  importance**; online search engines must publish the same as an easily and publicly available
+  plain-language description. Where paid remuneration can influence ranking, the provider must also
+  describe those possibilities **and their effects**. Recital 24 defines "main parameter" broadly — general
+  criteria, processes, algorithmic signals, and **demotion mechanisms**. Article 5(2) expressly requires
+  the description to be kept up to date. *(Consistent across a peer-reviewed Springer IIC article, the
+  Czech CTU regulator's implementation guide and law-firm commentary — the most solidly sourced obligation
+  in this pass.)*
+- **DSA Article 27(2), tightened by a court this year.** The **OLG Bamberg** held that an online
+  marketplace must disclose not only the main parameters of its recommendation system but their
+  **weighting** — and where weighting is variable, the **method** by which it is determined. A help page
+  that lists factors without their relative importance does not satisfy Article 27. *(Reaches this KB via
+  a law-firm note, not the judgment text — verify before contracting.)*
+- **DSA Article 38.** VLOPs must offer at least one recommender option **not based on profiling**. One
+  secondary guide asserted this opt-out applies to all platforms under Article 27; other sources tie it to
+  Article 38 and VLOPs only, and **the narrower reading is recorded**.
+- **UCPD Article 7(4a)**, inserted by the Omnibus Directive (EU) 2019/2161, imposes a parallel
+  ranking-disclosure duty toward consumers. The commonly cited **CRD Article 6a** marketplace duty was
+  **not** verified against the Official Journal in this pass and is noted only as a parallel.
+- **EU AI Act:** key provisions enforce from **2026-08-02**, including transparency duties for
+  AI-generated content that reach retailers using AI advertising and customer-facing AI.
+- The Commission's own DSA review acknowledges that the **DSA/AI Act overlap for recommender systems is
+  unclear** — worth saying out loud in a client workshop rather than pretending the map is clean.
+
+**Market context.** McKinsey estimates end-to-end AI transformation could unlock **€240–320bn** across
+European retail over five years. TCS's Global Retail Outlook 2026 finds only **24%** currently use AI for
+autonomous decision-making. European retailers are reported moving from pilots to deployment in pricing,
+forecasting and customer experience, with larger retailers moving faster and smaller ones blocked on
+integration and funding. *(Consultancy-sourced; directional.)*
+
+**What follows commercially.** EMEA is where **Pattern 38 (the ranking-disclosure service) sells as
+compliance**, and it is the only region where a court has already raised the bar from "list the factors" to
+"state their weights". And the component does not exist: `ranking transparency disclosure platform
+stars:>=5` → **0**. A litigated obligation on an empty layer is the strongest engagement shape this KB
+records.
+
+**The licence caveat that will decide EMEA margin.** Magento has deep European retail penetration, and the
+only open retail search-merchandising module — `Smile-SA/elasticsuite`, from a French integrator — is
+**OSL-3.0**. Pattern 39 (network-boundary isolation) is not optional here; it is the difference between
+keeping and losing the client's ranking IP.
+
+**Opportunity, placed:** Pattern 38 first (deadline-driven), Pattern 39 alongside it on any Magento estate,
+Pattern 40 Route A where Querqy's query layer is wanted.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -1147,6 +1230,53 @@ prescriptive rules.
 traceability in this pass's searches. That is a gap in this pass's coverage, **not** evidence of low
 activity in three of the region's most sophisticated grocery markets — Japan in particular runs some of the
 world's tightest fresh-date practices. Next pass on retail should query them by national instrument name.
+
+#### Added 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+**APAC is the second region with a real ranking obligation, and the only one that reaches the merchant
+relationship rather than just the consumer.**
+
+- **China — the 2022 Algorithm Recommendation Provisions** established a filing regime covering search and
+  ranking algorithms. Worth knowing precisely: the public registry exposes only **algorithm name, filing
+  number and primary use** — logic and parameters are **not** published, so "filed" is not "disclosed".
+- **China — 2026 additions.** Pricing Conduct Rules reported effective **2026-04-10** make it unlawful to
+  use traffic restrictions, **search-ranking demotion** or algorithmic penalties to force merchants into
+  predatory or exclusive pricing. Multi-agency guidelines (Mofcom, SAMR and seven other agencies) require
+  platforms to provide regulators **"necessary data" on their algorithms**, bar **price as the sole core
+  ranking factor**, require **"advertising" labels on bidding-ranking placements**, and require platforms
+  to **inform merchants of ranking rules and recommendation mechanics**. *(Trade press — MLex, BRICS
+  Competition — and commentary; not the Chinese-language originals. One commentary's 30-day filing
+  deadline and ¥1m fine figures were uncorroborated and are **not** recorded.)*
+- **India — Consumer Protection (E-Commerce) (Amendment) Rules 2026** reportedly require marketplaces to
+  list ranking factors **from most to least important** and to label **every paid placement on all
+  devices**. *(Two Indian law-firm blogs; verify against the Gazette.)*
+- **Singapore** takes the opposite approach: voluntary, accountability-based AI governance rather than
+  prescriptive rules, paired with **co-funding for retail SME AI adoption** and a reported **400% tax
+  deduction on AI expenditure**. *(KPMG.)*
+
+**Adoption.** Deloitte reports **29%** of Asia-Pacific consumer businesses adopting agentic AI today,
+expected to reach **76% within two years** — the steepest adoption curve of the four regions. A
+Visa-commissioned YouGov survey finds **74%** of consumers already use AI for product discovery, tracking
+or information, with a persistent trust gap. KPMG reports APAC retailers accelerating generative AI and
+automation, including for loss prevention, with execution and workforce gaps remaining.
+*(Consultancy/vendor-sourced; directional.)*
+
+**What follows commercially.** Two distinct products, not one:
+
+1. **The merchant-facing disclosure** (China: inform merchants of ranking rules; India: factors ordered by
+   importance). This is Pattern 38's *merchant view*, and it is a different artefact from EMEA's consumer
+   disclosure — same ledger, different rendering. Build the ledger once.
+2. **The regulator export** (China's "necessary data" on algorithms). Nothing open produces it.
+
+**The constraint nobody budgets:** a Chinese marketplace cannot use price as the sole core ranking factor
+and cannot demote in search to coerce pricing. That is a **ranking-logic** requirement, enforceable from
+the ledger — and it directly contradicts the naive "sort by price ascending" default that most catalogue
+search ships with. 74% consumer AI-discovery usage with the steepest agentic adoption curve also makes
+Pattern 41 (agent-searchable catalogue) a stronger near-term sell here than anywhere except North America.
+
+**Opportunity, placed:** Pattern 38 with the merchant and regulator renderings first; Pattern 41 second;
+Singapore's co-funding and tax deduction make it the cheapest place to run the first pilot.
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -1568,6 +1698,49 @@ Apache-2.0 — with a Brazilian lot/expiry record and an ANVISA-shaped evidence 
 artefact, four regulatory theories** (FDA KDE/CTE, EUDR DDS, GB 7718 / FSSAI date marking, ANVISA lot
 traceability): a typed, replayable record of which lot was where, when, and at what date code. That
 convergence is Pattern 34 in `compose/patterns.md`.
+
+#### Added 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+**Regulation — searched in Spanish and Portuguese, and the consumer-search answer is genuinely empty
+[informed gap].** No Brazilian or Mexican rule requiring disclosure of search-ranking parameters to
+consumers was found. The regional debate is at the institutional stage: a 2026 Regulación Convergente
+report analyses the *conditions* for regulating large digital platforms in Brazil, Colombia, Chile and
+Uruguay, and describes no enacted law. Mexico's IFT platform study treats search advertising descriptively
+and records a Brazilian complaint by Microsoft against Google over sponsored search — context, not a
+current ranking rule.
+
+**The one on-plane obligation found, and its scope stated honestly.** Brazil's **Decreto 13.106 of August
+2026, in force 2026-09-08**, regulates e-commerce platforms for **public procurement** of standardised
+goods and services, creating the *Sistema de Compras Expressas* (Sicx). Sicx **ranks proposals according to
+criteria defined in advance** and carries **publicity and auditability requirements for the models that
+classify the offers**. This is a ranking-auditability duty with a date — but its scope is **public
+tendering, not consumer search**, and the source is ICEX (secondary). Do not present it as a LATAM
+equivalent of P2B.
+
+For Globant this is still the region's most concrete hook on this plane, because it is a **ranked,
+auditable classification model required by decree** in a market where Globant already does public-sector
+delivery. Pattern 38's ledger is the same artefact; the renderings change.
+
+**Adoption, vendor-sourced and directional.** Adyen's Retail Report 2026 puts Mexican AI-assistant shopping
+use at **42%, up from 15%** a year earlier. Regionally, **38%** of Latin American companies have
+implemented GenAI but only **23%** report measurable economic value. Google Cloud and R/GA's Retail Garage
+2026 study finds **80% of major LATAM e-commerce platforms have serious gaps in technical performance and
+AI adoption** — on this plane that gap *is* the search experience. Programmatic advertising spend: Brazil
+**$9.26bn** vs Mexico **$5.63bn** (Merca2.0, third-party). Stripe is pushing agent-driven payments as a new
+channel; Mercado Libre leads Brazilian traffic and Amazon leads Mexico.
+
+**What follows commercially.** The 80%-with-technical-gaps finding and the 42%-AI-assistant-usage finding
+point at the same build from two directions: shoppers are arriving via AI assistants at storefronts whose
+search is weak. The cheapest credible entry is **Pattern 42** — measure zero-result and null-to-exit rates
+on the client's own logs — because no LATAM regulation forces the larger build and the business case has to
+carry it alone.
+
+**The licence note for LATAM specifically.** This region's mid-market runs heavily on Magento/Mage-OS and
+VTEX. Where it is Magento, `Smile-SA/elasticsuite` (**OSL-3.0**) is the default search module and
+Pattern 39's isolation applies exactly as in EMEA. Where budgets are tight, Pattern 40 **Route B**
+(`timescale/pg_textsearch`, PostgreSQL licence) removes a datastore and its operating cost — at the price
+of building query understanding, which must be a visible line item.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -1822,3 +1995,44 @@ assembly.
 GPL-3.0, and the one MIT system is a household app with 9,714 stars that will be proposed by somebody as a
 grocery platform. **Assemble, do not adopt.** And `NOASSERTION` was wrong in 4 of 5 cases this pass — a
 licence audit that reads API flags instead of files will both block usable repos and clear unusable ones.
+
+### Added 2026-11-29 (pass 9) — positioning that follows from the search, discovery & relevance plane
+
+**The one-sentence position.** Retail's highest-intent surface is the search box; the open-source floor
+under it is strong for five of six steps and **empty for the sixth — the one that EMEA and APAC law now
+require** — and the engine layer is a licence minefield where popularity anti-correlates with
+permissiveness. Globant can sell the diagnostic, the build and the disclosure, and the differentiator is
+that it reads licences by bytes.
+
+**Four things to say that a vendor cannot.**
+
+1. **"Your 'open source' search engine is copyleft."** Typesense and Manticore are GPL-3.0; ParadeDB is
+   AGPL-3.0; Elasticsearch is triple AGPL/SSPL/ELv2 with an ELv2-only `x-pack`; ElasticSuite is OSL-3.0;
+   Meilisearch's EE parts are BUSL-1.1 (recorded in pass 1). The permissive options — OpenSearch, Vespa,
+   Solr, `pg_textsearch` — are all *smaller*. Every licence in this pass was read by bytes, and two were
+   wrong or unresolvable in the GitHub API.
+2. **"Nobody can explain your ranking, and in the EU you must."** P2B Article 5, DSA Article 27(2) as
+   tightened by OLG Bamberg, China's merchant-disclosure and regulator-data duties, India's
+   most-to-least-important ordering — against `ranking transparency disclosure platform stars:>=5` → **0**.
+3. **"The permissive database route costs you query understanding."** Querqy (201★, Apache-2.0) is the
+   entire open query-understanding layer for commerce and it does not bind to `pg_textsearch`. Naming that
+   trade before the architecture review is a credibility moment; discovering it in UAT is a margin event.
+4. **"Agents are already shopping your site and cannot search it."** Adobe: AI-referred retail traffic
+   +127% YoY for 1–22 November 2026, converting ~42% better. Open MCP catalogue search: **0**. Quote the
+   base alongside the growth (a second source puts ChatGPT's retail traffic share under 0.2%).
+
+**Where Globant's regional footprint actually pays on this plane.** The *ledger* in Pattern 38 is one
+build with four renderings: a consumer disclosure page (EMEA), a merchant-facing ranking-rules view
+(China, India), a regulator algorithm-data export (China), and an auditable classification record for
+public procurement (Brazil's Decreto 13.106). A single-region vendor builds one of those. A firm delivering
+in all four builds the ledger once and renders it four ways — and that, not the model, is the defensible
+asset.
+
+**What not to pitch.** Do not pitch compliance in North America: the anchor there is a 2002 FTC closing
+letter and nothing newer was found. Do not pitch a "$300bn lost to bad search" business case — it is
+vendor-produced with no method. Pitch Pattern 42 and measure the client's own logs in week one.
+
+**Honest statement of this plane's limits.** There is no independent baseline for query-understanding
+failure rates, no public retail query/click dataset to bootstrap LTR judgments, and no retail-specific
+search agent of any kind. The first two are why every engagement here starts with the client's own logs;
+the third is why the margin is in the build rather than the integration.

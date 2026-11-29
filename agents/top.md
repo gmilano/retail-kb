@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -576,3 +576,83 @@ spellings (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license.txt`, `LICENCE`, `LI
   upstream project, it does not exist and would have to be contributed.
 - **No agent for the cold chain, the markdown decision, or HACCP record-keeping.** Those are measured zeros,
   written up in `repos/foundations.md` rather than guessed at here.
+
+---
+
+## Added 2026-11-29 (pass 9) — the search, discovery & relevance plane: agents that turn a query into a result set
+
+Retail's highest-intent surface is the search box: the shopper who types has already decided to buy
+something. Eight passes of this KB covered the protocol, the catalogue, the price, the parcel, the plan and
+the perishable — and never once covered the step where a shopper's words become a ranked list of products.
+The census that opened this pass is the evidence: across the 7,642 lines of this KB before today,
+`typesense` 0, `solr` 0, `lucene` 0, `vespa` 0, `elasticsearch` 0, `rerank` 0, `learning to rank` 0,
+`autocomplete` 0, `synonym` 0, `zero results` 0, `search relevance` 0, `query understanding` 0,
+`search merchandising` 0. The only search vocabulary present was `qdrant` and `meilisearch`, both filed
+under "retrieval & data layer" as generic RAG plumbing for a recommender — never as the thing a customer
+actually uses.
+
+### The finding that governs this whole section
+
+**The agent-shaped layer on this plane is a reranking layer, and it is generic.** There is no retail
+search agent. What exists is a mature, permissive toolkit for *reordering* a candidate list — and it knows
+nothing about retail. Measured this pass with `search/repositories`:
+
+- `ecommerce search relevance stars:>=100` → **0**
+- `query understanding ecommerce stars:>=20` → **0**
+- `product search ranking LLM stars:>=50` → **0**
+- `shopping agent product discovery stars:>=100` → **0**
+- `MCP server product catalog search stars:>=50` → **0**
+
+Five zeros. The retail-specific agent does not exist; the generic reranker is excellent. That gap is the
+engagement.
+
+### Tier 1 — permissive, alive, safe to build on
+
+| Agent / toolkit | Repo | License | Stars | Last push | What it does on this plane |
+|---|---|---|---|---|---|
+| RankLLM | [castorini/rank_llm](https://github.com/castorini/rank_llm) | Apache-2.0 | 722 | 2026-11-28 | LLM listwise reranking (RankZephyr/RankVicuna family). The closest thing to an "agent that ranks products" — committing this week |
+| FlagEmbedding | [FlagOpen/FlagEmbedding](https://github.com/FlagOpen/FlagEmbedding) | MIT | 12,367 | 2026-10-27 | BGE embedding + cross-encoder reranker models. The retrieval/rerank model supply for a catalogue, under the most permissive licence on this plane |
+| Metarank | [metarank/metarank](https://github.com/metarank/metarank) | Apache-2.0 | 2,460 | 2026-10-06 | Low-code secondary-ranking service: feature store + LambdaMART/XGBoost over click events. The one deployable *ranking service*, not a library |
+| Infinity (serving) | [michaelfeil/infinity](https://github.com/michaelfeil/infinity) | MIT | 2,993 | 2026-11-12 | High-throughput serving for embedding and reranker models. The piece that makes the two rows above affordable at catalogue scale |
+| Pyserini | [castorini/pyserini](https://github.com/castorini/pyserini) | Apache-2.0 | 2,239 | 2026-11-28 | Reproducible IR toolkit — sparse + dense + hybrid with real evaluation. Use it to prove a ranking change before shipping it |
+| Elasticsearch LTR | [o19s/elasticsearch-learning-to-rank](https://github.com/o19s/elasticsearch-learning-to-rank) | Apache-2.0 | 1,519 | 2026-11-19 | Learning-to-rank as an engine plugin: judgment lists → feature logging → model upload. Alive again after years of looking abandoned |
+
+### Tier 2 — real and on-plane, but something blocks client work
+
+| Agent / toolkit | Repo | License | Stars | Last push | What blocks it |
+|---|---|---|---|---|---|
+| rerankers | [AnswerDotAI/rerankers](https://github.com/AnswerDotAI/rerankers) | Apache-2.0 | 1,645 | 2025-12-20 | **Dormant ~11 months.** A unified API over every reranker — excellent design, and exactly the kind of thin abstraction that rots when the models beneath it move. Pin it or vendor it |
+| XERJ | [xerj-org/xerj](https://github.com/xerj-org/xerj) | Apache-2.0 (11,357 B, read) | 22,678 | 2026-11-29 | ⚠️ **Permissive wrapper, closed engine — pass 8's pattern, reproduced exactly.** The repo is genuinely Apache-2.0 and the project is an MCP-server search engine for agents with an Elasticsearch-compatible API. But its own README states the **XERJ Query-1 model crates shipped in the release binaries are proprietary and not in the public source.** Build from source and you are inside Apache-2.0; ship the release binary and you are redistributing something else |
+| redis-product-search | [redis-developer/redis-product-search](https://github.com/redis-developer/redis-product-search) | BSD-3-Clause | 177 | 2025-02-25 | Vendor demo, dormant ~21 months. The **only** result for `semantic product search stars:>=100` in the world. Read it, do not depend on it |
+
+### ⚠️ Keyword collision on this plane, and it is the fifth this KB has recorded
+
+`superagents-lab/jev-search` (MIT, 562★, 2026-11-26) advertises "source selection, query understanding"
+and ranks well for every query on this plane. It is a **web** search agent. It has no catalogue, no
+facets, no inventory and no price. Not tabled.
+
+Two different projects are also called **Infinity**: `michaelfeil/infinity` (MIT, model serving, tabled
+above) and `infiniflow/infinity` (Apache-2.0, a hybrid-search database, tabled in
+`repos/foundations.md`). They solve different problems at different layers. Cite the full `owner/name` in
+any proposal or someone will procure the wrong one.
+
+### Agent-layer measurements that came back empty (2026-11-29)
+
+- **No retail search agent, under any phrasing.** The five zeros above. The sixth: `judgment list relevance`
+  → **0**, and that zero *survives shortening* to two words, which is this KB's test for whether a zero is
+  real or an artefact of an over-specific query.
+- **No agent that explains its own ranking.** `ranking transparency disclosure platform stars:>=5` → **0**.
+  See the regulatory section in `intel/trends.md`: this is the one step on the plane that EMEA and APAC law
+  now explicitly require, and it is empty.
+- **OpenSearch LTR has no maintained agent-facing port.** `opensearch learning to rank stars:>=10` → **1**,
+  and it is `aparo/opensearch-learning-to-rank`, a 17★ fork last pushed **2022-10-03**. Four years dormant.
+  OpenSearch's answer is the Search Relevance Workbench instead (`repos/foundations.md`).
+
+### Explicitly not written here
+
+- **Nothing about recommendation.** Recommenders are already covered in `repos/foundations.md`
+  ("Recommendation & forecasting engines"). Search is a different problem: the shopper has stated intent.
+  Conflating them is how a KB ends up with a recsys table and no search coverage, which is precisely the
+  state this file was in before today.
+- **No conversational-commerce agent rows.** Those belong to the agentic-commerce protocol plane (pass 1)
+  and the LATAM checkout pattern. This section is about ranking a result set.

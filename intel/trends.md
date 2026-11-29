@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -1143,3 +1143,203 @@ and here LATAM's binding date arrived *before* every other region's.
   environment page. Weight them accordingly.
 - **Not examined:** halal/kosher certification chains, wet-market and informal retail, wine and spirits
   excise traceability, and the whole of Africa outside EUDR's producer-country scope.
+
+---
+
+## Added 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+### 1. Retail's highest-intent surface had no vocabulary in this knowledge base [measured]
+
+Before today, across 7,642 lines: `typesense` 0, `solr` 0, `lucene` 0, `vespa` 0, `elasticsearch` 0,
+`rerank` 0, `learning to rank` 0, `autocomplete` 0, `synonym` 0, `zero results` 0, `search relevance` 0,
+`query understanding` 0, `search merchandising` 0, `facet` 0. The only search terms present were `qdrant`
+and `meilisearch`, filed as RAG plumbing for a recommender.
+
+This is the ninth plane in a row where the census found a hole, and the pattern in *which* holes appear is
+now itself a finding: this KB reliably covered what retail **sells** (catalogue, price, parcel, plan) and
+reliably missed what the shopper **does**. Pass 2 found the same thing about the store, pass 3 about
+advertising. **Write the census before the search, every time** — nine for nine.
+
+### 2. Popularity anti-correlates with permissiveness, and this is the first plane where it is monotone [measured]
+
+Ten search engines, licences read by bytes, ordered by stars:
+
+| Stars | Engine | Licence |
+|---|---|---|
+| 78,809 | elastic/elasticsearch | AGPL-3.0 **or** SSPL-1 **or** ELv2 (x-pack: ELv2 only) |
+| 27,187 | typesense/typesense | GPL-3.0 |
+| 22,678 | xerj-org/xerj | Apache-2.0 — **but proprietary model crates in the release binaries** |
+| 14,085 | opensearch-project/OpenSearch | Apache-2.0 |
+| 12,107 | manticoresoftware/manticoresearch | GPL-3.0 |
+| 9,572 | paradedb/paradedb | AGPL-3.0 |
+| 7,203 | vespa-engine/vespa | Apache-2.0 |
+| 4,778 | infiniflow/infinity | Apache-2.0 |
+| 4,080 | timescale/pg_textsearch | PostgreSQL License |
+| 1,710 | apache/solr | Apache-2.0 |
+
+The four most popular are non-permissive; three of the four least popular are permissive. Every previous
+pass of this KB reported retail's platform layer as *unusually permissive* (trend #4, pass 1). **That
+finding does not generalise to infrastructure, and this plane is where it breaks.** A consultancy that
+learned "retail open source is permissive" from the platform layer will mis-advise on the engine layer.
+
+### 3. The most-recommended "open source Algolia alternative" is GPL-3.0, and nobody says so [measured]
+
+`typesense/typesense` describes itself as "Open Source alternative to Algolia + Pinecone". Its LICENSE.txt
+is **35,148 bytes of the full GNU GPL v3 text**, read this pass. Every comparison article found in this
+pass's web searches called it simply "open source". For a retailer self-hosting it that is fine; for anyone
+embedding or redistributing it, it is the difference between a build and a legal review. The same trap
+exists one layer along at `manticoresoftware/manticoresearch` (GPL-3.0, 12,107★).
+
+### 4. Elasticsearch is triple-licensed and the GitHub API cannot tell you [measured]
+
+`license.spdx_id` → `NOASSERTION`. The 669-byte LICENSE.txt says the default throughout the repo is a
+triple licence — **AGPL-3.0-only, SSPL-1, or Elastic License 2.0** — overridable per file header, and that
+ELv2-only code "is found only in the x-pack folder". x-pack is where much of the ML and semantic-search
+functionality lives, and ELv2 forbids offering the product as a managed service.
+
+Pass 8 established that `NOASSERTION` was wrong in 4 of 5 cases. Here it is not *wrong* so much as
+**incapable**: no single SPDX identifier can express "triple-licensed with per-file overrides and a
+differently-licensed subdirectory". **Treat `NOASSERTION` on a large vendor-backed repo as a signal that
+the licence is structurally complex, not merely unrecorded.**
+
+### 5. A permissive licence can be scoped to a wrapper around a closed engine — second consecutive pass [new shape, confirmed]
+
+Pass 8 recorded this shape (permissive wrapper, closed engine) on the food-data plane. It reproduced here
+within one pass: `xerj-org/xerj` (22,678★) carries a byte-verified 11,357 B Apache-2.0 LICENSE, and its own
+README states the **XERJ Query-1 model crates shipped in the release binaries are proprietary and not in
+the public source**. Build from source: Apache-2.0. Ship the release binary: something else.
+
+Two passes, two industries, two independent instances. **This is now a shape to probe for by default:
+when a repo's licence is permissive but its value is a model, check whether the model ships in the
+repository or only in the binary.**
+
+### 6. The one step the law names is the one step with zero implementations — seventh confirmation, sharpest form [measured]
+
+The six-step gradient (`repos/foundations.md`): UNDERSTAND → RETRIEVE → RANK → JUDGE → MERCHANDISE →
+**DISCLOSE**. Steps 1–5 are all buildable today with permissive or copyleft-but-real code. Step 6:
+
+- `ranking transparency disclosure platform stars:>=5` → **0**
+- shortened to `ranking transparency` → 57 results, **zero implementations** — the only on-topic artefacts
+  are an MIT academic replication package (4★, dormant since 2024-01-23) and Brave's unlicensed web-search
+  Goggles (786★)
+
+And step 6 is required, in writing, in two regions:
+
+- **EMEA — P2B Regulation (EU) 2019/1150 Article 5.** Intermediation services must set out in their terms
+  the *main parameters* determining ranking and the *reasons for their relative importance*; search engines
+  must publish the same in a plain-language, publicly available description; and where paid remuneration
+  can influence ranking, that and its effects must be described. Recital 24 defines "main parameter"
+  broadly — general criteria, processes, algorithmic signals, **and demotion mechanisms**. Article 5(2)
+  expressly requires the description to be kept up to date.
+- **EMEA — DSA Article 27(2), tightened by a court this year.** The **OLG Bamberg** held that a marketplace
+  must disclose not merely the main recommendation parameters but their **weighting**, and where the
+  weighting is variable, the *method* by which it is determined. A help page listing factors without their
+  relative importance does not satisfy Article 27. Article 38 separately requires VLOPs to offer at least
+  one recommender option not based on profiling.
+- **APAC — China.** The 2022 Algorithm Recommendation Provisions established a filing regime covering
+  search and ranking algorithms (the public registry shows only name, filing number and primary use —
+  logic and parameters are not published). On top of that, 2026 brought Pricing Conduct Rules reported
+  effective **2026-04-10** that make it unlawful to use traffic restrictions, **search-ranking demotion**
+  or algorithmic penalties to force merchants into predatory or exclusive pricing; and multi-agency
+  guidelines (Mofcom, SAMR and seven others) under which platforms must give regulators "necessary data"
+  on their algorithms, must not use price as the sole core ranking factor, must label bidding-ranking
+  placements as advertising, and must inform merchants of ranking rules.
+- **APAC — India.** The Consumer Protection (E-Commerce) (Amendment) Rules 2026 reportedly require
+  marketplaces to list ranking factors **from most to least important** and to label every paid placement
+  on all devices.
+
+**The asymmetry to take to a client:** an EMEA or APAC marketplace has a legal duty to explain its ranking,
+and there is no open-source component anywhere that produces the explanation or the audit record behind it.
+That is Pattern 38.
+
+### 7. Choosing the permissive engine means giving up the only open query-understanding layer [measured]
+
+`querqy/querqy` (Apache-2.0, 201★, pushed 2026-11-23) is the **entire** open query-understanding layer for
+commerce — synonyms, rewriting, boost/bury rules. `query understanding ecommerce stars:>=20` → **0**
+otherwise. Querqy is Java and binds to Solr and Elasticsearch/OpenSearch.
+
+So the two attractive permissive options pull in opposite directions: **OpenSearch/Solr keeps Querqy;
+`timescale/pg_textsearch` (PostgreSQL licence, 4,080★, pushed 2026-11-29) drops the second datastore but
+also drops Querqy**, leaving query rewriting to be built. No vendor comparison states this trade-off,
+because no vendor sells both halves. It is the first architectural question to ask on this plane.
+
+### 8. The evaluation step improved this year, which is rare in this KB [measured]
+
+Normally this KB records layers decaying. Here the opposite: `opensearch-project/search-relevance` (16★,
+Apache-2.0, pushed 2026-11-24) and `opensearch-project/dashboards-search-relevance` (31★, 2026-11-18) are a
+**first-party relevance workbench inside the engine project itself** — judgment sets and A/B experiments as
+a platform feature rather than a consultancy's side tool. Meanwhile the previous standard,
+`SeaseLtd/rated-ranking-evaluator` (197★), has been dormant **12 months**, and `o19s/quepid` (349★) was
+pushed 2026-11-28.
+
+**Method consequence:** on this plane a 16★ repo is newer and healthier than a 197★ one. Read push dates,
+not badges — the ranking by stars would invert the truth.
+
+### 9. Agents are arriving at retail sites and cannot search them [measured + sourced]
+
+Adobe Analytics reports AI-referred traffic to US retail sites up **127% year over year for 1–22 November
+2026**, after +393% in Q1 2026 (March alone +269%), with AI-referred traffic converting ~42% better than
+other traffic (March 2026) and adding to cart at +28% (July 2026, having peaked at +52% in April). Adobe's
+panel is described as over one trillion visits to US retail sites.
+
+Against that: `MCP server product catalog search stars:>=50` → **0** and
+`shopping agent product discovery stars:>=100` → **0**. The agentic-commerce protocols this KB covered in
+pass 1 let an agent *check out*; nothing open lets it *browse or search* a catalogue. Adobe's own reporting
+flags that a share of US retail content is not fully readable by the models generating this traffic.
+
+**Confidence note, because the direction matters more than the number:** a German university study cited
+second-hand in this pass's searches puts ChatGPT's share of retail traffic at **under 0.2%**, which is in
+direct tension with the Adobe growth narrative. Both can be true — a small base growing fast — and a
+client deck that quotes +393% without the base is misleading. Quote the direction; quote the base alongside
+it or not at all.
+
+### 10. Regulatory direction split by region again, and North America is the empty one [informed gap]
+
+Pass 8 noted a regional regulatory split. On this plane the split is sharper and the *shape* is new: EMEA
+and APAC both impose ranking-disclosure duties, and **North America imposes essentially none**. The
+anchor found for the US is a **2002 FTC closing letter** recommending that paid rankings be clearly
+distinguished from unpaid results. No 2026 federal rulemaking and no state ranking-disclosure statute
+surfaced in this pass's searches.
+
+This matters commercially in the opposite direction from the usual story: the compliance-driven search
+build is an **EMEA and APAC** product, and selling it into North America means selling it as governance and
+litigation-risk reduction, not as compliance.
+
+### 11. Every "bad search costs you money" figure in circulation is vendor-produced [informed gap]
+
+Searched specifically for a defensible baseline. What exists:
+
+- Optimizely: a controlled retail test redirecting zero-result queries to recommendations, **+2.11% CTR,
+  +2.74% revenue**. A real experiment, single vendor, single retailer.
+- Lucidworks: a top-five retailer, zero-result queries **−91%**, search-influenced orders **+30%**. Vendor
+  write-up, no method published.
+- Google (2023): **80%** of global customers say they leave a site after an unsuccessful search. Survey.
+- An uncited "**$300 billion** lost annually in the US to bad online search" figure, vendor-produced, no
+  method.
+
+**No peer-reviewed or independent measurement of a baseline query-understanding failure rate across
+retailers was found.** The honest move in a proposal is to measure it on the client's own search logs in
+week one — the zero-result rate and the null-to-exit rate are both cheap to compute and neither needs a
+vendor's number. Do not put the $300B figure in a deck.
+
+### Source-quality notes for this section
+
+- **Byte-read, reproducible:** every licence in this pass (669 B Elasticsearch, 35,148 B Typesense,
+  35,149 B Manticore, 34,523 B ParadeDB, 910 B pg_textsearch, 10,364 B elasticsuite `LICENCE.md`,
+  11,357 B XERJ, and the Apache/MIT files for the rest), every star count and push date (one
+  `search/repositories` call each, so the two cross-check), and every measured zero.
+- **Primary-ish legal:** P2B Article 5's text and Recital 24 are quoted consistently across a peer-reviewed
+  article (Springer *IIC*, 2025), a national regulator's implementation guide (Czech CTU) and a law-firm
+  commentary. Solid.
+- **Secondary, flagged:** the **OLG Bamberg** DSA ruling reaches this KB through a law-firm note, not the
+  judgment text. The **China** Pricing Conduct Rules date (2026-04-10) and the multi-agency guidelines come
+  from trade press (MLex, BRICS Competition) and commentary, not the Chinese-language originals. The
+  **India** 2026 amendment rules come from two Indian law-firm blogs. The **CRD Article 6a** wording was
+  *not* verified against the Official Journal and is cited here only as a parallel duty. One source claimed
+  a DSA Article 27 profiling opt-out for all platforms; other sources tie that to Article 38 and VLOPs
+  only — **the narrower reading is recorded.** Verify any of these against primary texts before putting a
+  date in a contract.
+- **Vendor/consultancy, directional only:** Adobe's traffic percentages; Coresight's survey of 100 North
+  American retail executives (2–4 September 2026); Ramp's 49%-of-US-retailers-with-paid-AI-subscriptions
+  (August 2026, up from 11% two years earlier); McKinsey's €240–320bn; TCS's 24%; Deloitte's 29%→76%;
+  Adyen's 42% Mexico figure; Google Cloud/R/GA's 80%.

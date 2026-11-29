@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -1541,3 +1541,206 @@ says so in its own licence file, and most will not. And ⚠️ **`openfoodfacts/
 - **Anti-fabrication check:** `openfoodfacts-server` 1,220★, `grocy` 9,714★, `openfoodnetwork` 1,305★,
   `gs1-syntax-engine` 54★, `opentraceability` 8★ (vs 8★ recorded in pass 6 — **flat**, as expected over
   two days). Recording a flat delta is the evidence this pass did not invent a curve.
+
+---
+
+## Pattern 38 — The ranking-disclosure service (EMEA/APAC flagship; nothing like it exists)
+
+**The opportunity:** P2B Article 5 and DSA Article 27(2) require an EMEA marketplace to publish the main
+parameters determining ranking *and their relative importance* — and the OLG Bamberg held this year that
+listing factors without their weighting does not satisfy Article 27. China requires platforms to inform
+merchants of ranking rules and hand regulators algorithm data; India requires ranking factors listed most-
+to-least important. **`ranking transparency disclosure platform stars:>=5` → 0.** No open component
+produces the disclosure or the evidence behind it.
+
+```
+[querqy/querqy (Apache-2.0)]        → rule-based query rewriting: every boost/bury is a NAMED, VERSIONED rule
+            ↓
+[OpenSearch (Apache-2.0)]           → retrieval; store the rewritten query + rule IDs on the request
+            ↓
+[o19s/elasticsearch-learning-to-rank (Apache-2.0)]  → LTR features are declared, so the model's INPUTS are enumerable
+   or [metarank/metarank (Apache-2.0)]              → feature store makes the same enumeration explicit
+            ↓
+[ranking-ledger  ← YOU BUILD THIS]  → append-only record: query → rules applied → features → weights → order
+            ↓                          + paid-placement flag per result
+      ├─→ public disclosure page  (P2B Art 5 / DSA Art 27(2): parameters + relative importance)
+      ├─→ merchant-facing view    (China: inform merchants of ranking rules; India: most→least important)
+      └─→ regulator export        (China: "necessary data" on algorithms)
+```
+
+**Why it is buildable rather than speculative:** the disclosure obligation is about *parameters and their
+weights*, not source code — one commentary is explicit that Article 27 does not reach source code. Querqy
+rules and LTR feature definitions are already declarative artefacts. The build is the ledger that records
+which ones fired and with what weight, plus the three renderings. **Do not generate the disclosure page
+from a human-written document; generate it from the ledger, or it drifts out of date and Article 5(2)
+expressly requires it to be kept current.**
+
+**Scope discipline:** a paid-placement flag is mandatory (P2B Art 5 third limb; China's advertising label
+on bidding rankings). If the client runs retail media (pass 3), the flag must come from the ad server, not
+be inferred — join it to the retail-media auction records rather than guessing from result position.
+
+---
+
+## Pattern 39 — Isolating OSL-3.0 (the pattern that saves the ElasticSuite engagement)
+
+**The trap:** the only open retail search-merchandising product is
+[Smile-SA/elasticsuite](https://github.com/Smile-SA/elasticsuite) — **OSL-3.0**, verified in `LICENCE.md`
+(10,364 B), `composer.json` and every PHP file header. OSL-3.0 is strong copyleft with a patent-retaliation
+clause and an **external-deployment trigger**: making a modified work available over a network counts as
+distribution. It is also **not GPL-compatible**. Magento/Mage-OS engagements inherit it by default, and
+"we'll just fork the module" is how a client's proprietary ranking logic becomes reciprocally licensed.
+
+```
+[Magento 2 / Mage-OS + Smile-SA/elasticsuite (OSL-3.0)]   ← UNMODIFIED. Configuration only.
+            │  calls out over HTTP
+            ▼
+[your ranking service — your licence, your IP]
+   ├── [castorini/rank_llm (Apache-2.0)]      → LLM listwise rerank of the candidate set
+   ├── [FlagOpen/FlagEmbedding (MIT)]         → embeddings + cross-encoder
+   ├── [michaelfeil/infinity (MIT)]           → model serving at catalogue scale
+   └── [metarank/metarank (Apache-2.0)]       → learned secondary ranking from click events
+            │
+            ▼
+[ranking-ledger]  → feeds Pattern 38
+```
+
+**The rule:** ElasticSuite stays stock and does retrieval, faceting and the storefront; the *reordering*
+happens in a separate service over a network boundary. Client-specific ranking IP never enters the OSL
+work. The adapter inside Magento should be thin enough to be contributed back without regret.
+
+**Read this before quoting a fixed price:** this is the second time this KB has written the same pattern —
+pass 2's Pattern 11 isolated an AGPL fiscal component the same way. **Retail's copyleft always lands on the
+module the client most wants to customise.** Assume it, and put the network boundary in the first
+architecture diagram rather than the third.
+
+---
+
+## Pattern 40 — The permissive search stack, and the fork in the road nobody documents
+
+**The decision:** two genuinely permissive routes exist and they are not interchangeable. The difference is
+not performance — it is whether query understanding comes for free.
+
+**Route A — engine + Querqy (choose when search quality is the product):**
+```
+[opensearch-project/OpenSearch (Apache-2.0)] or [apache/solr (Apache-2.0)] or [vespa-engine/vespa (Apache-2.0)]
+            ↑
+[querqy/querqy (Apache-2.0, 201★)] + [querqy/querqy-elasticsearch (Apache-2.0)]
+            │   synonyms · query rewriting · boost/bury rules
+            ▼
+[o19s/elasticsearch-learning-to-rank (Apache-2.0)]  → LTR in-engine
+[o19s/quepid (Apache-2.0)] + [opensearch-project/search-relevance (Apache-2.0)]  → judgments & A/B
+[algolia/instantsearch (MIT)]  → front end, via an adapter to your own engine
+```
+
+**Route B — Postgres-native (choose when the catalogue is mid-size and ops headcount is the constraint):**
+```
+[timescale/pg_textsearch (PostgreSQL License, 4,080★)]  → BM25 ranking INSIDE the application's Postgres
+            + pgvector for semantic recall
+            ▼
+[castorini/rank_llm (Apache-2.0)] or [metarank/metarank (Apache-2.0)]  → rerank outside the DB
+            ▼
+query understanding: YOU BUILD IT — Querqy does not bind here
+```
+
+**The trade, stated once and plainly:** Route B removes a whole datastore and is permissively licensed, and
+it **costs you the only open query-understanding layer that exists**. Budget the synonym/rewrite layer as a
+build line item in Route B or the client will discover it in UAT when "trainers" returns nothing because
+the catalogue says "sneakers".
+
+**Do not pick `paradedb/paradedb` for Route B by default** — it is AGPL-3.0 (34,523 B, read), twice the
+stars, and the copyleft reaches into an extension embedded in the application's own database.
+`pg_textsearch` is the 910-byte PostgreSQL licence. Both were pushed 2026-11-29; the choice is legal, not
+technical.
+
+---
+
+## Pattern 41 — Make a catalogue searchable by an agent (the gap pass 1's protocols left open)
+
+**The measurement:** `MCP server product catalog search stars:>=50` → **0**;
+`shopping agent product discovery stars:>=100` → **0**. The agentic-commerce protocols let an agent *check
+out*. Nothing open lets it *search*. Meanwhile Adobe reports AI-referred retail traffic up 127% YoY for
+1–22 November 2026 and converting ~42% better.
+
+```
+[existing catalogue — GS1/GTIN identity layer from pass 1's product-data plane]
+            ▼
+[opensearch-project/OpenSearch (Apache-2.0)]  → one index, two consumers
+            ├─→ human path:  [algolia/instantsearch (MIT)] facets + autocomplete
+            └─→ agent path:  MCP tool surface ← YOU BUILD THIS
+                               tools: search_products(query, filters) → typed rows
+                                      get_availability(sku, postcode)
+                                      explain_ranking(query) → Pattern 38's ledger
+            ▼
+[castorini/rank_llm (Apache-2.0)]  → rerank for the agent path with a different objective than the human path
+```
+
+**The design point that makes this worth building:** an agent and a human want different result sets. A
+human wants 24 results and facets to refine; an agent wants **5 rows with typed attributes and a reason**,
+because it must justify a choice to its user. Serving the agent the human SERP is why Adobe can report that
+much retail content is not usable by the models fetching it.
+
+**Reference, with its caveat:** [xerj-org/xerj](https://github.com/xerj-org/xerj) (Apache-2.0, 22,678★,
+pushed 2026-11-29) is an MCP-server search engine with an Elasticsearch-compatible API — the closest
+existing shape. Its README states the Query-1 model crates in the **release binaries** are proprietary.
+Read it for the interface design; build from source or not at all.
+
+---
+
+## Pattern 42 — Week-one search diagnostic (measure it on the client's own logs, quote no vendor number)
+
+**Why:** every circulating "bad search costs $X" figure is vendor-produced (`intel/trends.md` item 11), and
+there is no independent baseline. Three numbers from the client's own logs beat all of them, cost almost
+nothing, and size the engagement honestly.
+
+```
+[client search logs]  →  [castorini/pyserini (Apache-2.0)]  → offline evaluation harness
+                      →  [o19s/quepid (Apache-2.0)]          → 100–300 human judgments on top queries
+                      →  [opensearch-project/search-relevance (Apache-2.0)]  → query sets + A/B scaffold
+
+MEASURE:  1. zero-result rate          (queries returning nothing ÷ all queries)
+          2. null-to-exit rate         (share of zero-result sessions that end the visit)
+          3. nDCG@10 on the top 200 queries, judged by the client's own merchandisers
+```
+
+**Then, and only then, choose the intervention.** The one controlled experiment found in this pass
+(Optimizely: redirecting zero-result queries to recommendations → +2.11% CTR, +2.74% revenue) is a modest,
+real, cheap win and the right first move if the zero-result rate is high. If nDCG is the problem instead,
+the work is Querqy rules and LTR, which is a bigger build. **Diagnose before prescribing** — these two
+findings point at completely different projects and the vendor pitch for both is identical.
+
+---
+
+## Anti-patterns added 2026-11-29 (pass 9)
+
+- **Recommending Typesense as "the permissive Algolia alternative."** It is **GPL-3.0** (35,148 B, read).
+  So is Manticore. The error is in nearly every comparison article.
+- **Treating `NOASSERTION` as "licence not recorded."** For `elastic/elasticsearch` it means the licence is
+  *structurally too complex for one SPDX field*: triple AGPL/SSPL/ELv2, per-file overrides, and an
+  ELv2-only `x-pack` directory. Read the file.
+- **Writing "NO LICENSE FILE" after probing only `LICENSE*` and `COPYING*`.** `Smile-SA/elasticsuite` ships
+  **`LICENCE.md`** — British spelling. Add `LICENCE*` to every probe list, and re-probe prior zeros.
+- **Ranking this plane by stars.** It inverts the truth twice over: the permissive engines are the small
+  ones, and `opensearch-project/search-relevance` at 16★ is newer and healthier than a 197★ project dormant
+  for a year. `apache/solr` at 1,710★ is a 2021 split-out of a twenty-year-old project.
+- **Picking the Postgres-native route without budgeting query understanding.** Querqy does not bind to
+  `pg_textsearch`. The synonym layer does not come for free; it just comes later and over budget.
+- **Forking ElasticSuite to add client ranking logic.** OSL-3.0's external-deployment trigger makes that
+  reciprocal. Put the logic behind a network boundary (Pattern 39).
+- **Quoting Adobe's +393% without its base.** A second source puts ChatGPT's share of retail traffic under
+  0.2%. Both can hold; quoting growth without the base is a misleading deck.
+- **Shipping the `xerj` release binary.** The repo is Apache-2.0; the binary carries proprietary model
+  crates.
+
+## Method notes added 2026-11-29 (pass 9)
+
+- **Shorten every query before recording a zero.** `search merchandising boost bury rules stars:>=10` → 0;
+  `search merchandising` → 83, including the 807★ product that is this plane's entire merchandising step.
+  A long query is a conjunction and each term is another chance to exclude the answer. Conversely,
+  `ranking transparency` returned 57 and still confirmed its gap — shortening is a **test**, not a reversal.
+- **Probe package metadata before hunting licence filenames.** `composer.json` (PHP), `package.json`
+  (Node), `pyproject.toml` (Python) carry a `license` field that resolves the question in one fetch.
+  For elasticsuite, metadata, file bytes and per-file headers agreed independently.
+- **`git ls-remote --symref … HEAD` before any raw fetch.** Two more default-branch surprises this pass:
+  `typesense/typesense` → `v31`, `Smile-SA/elasticsuite` → `2.11.x`. Four instances across the KB now.
+- **Check whether a permissive repo's value ships in the repo.** Two consecutive passes found a permissive
+  wrapper around a closed model (pass 8's food plane; `xerj` here). Make it a default probe.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -1190,3 +1190,148 @@ quoted single dates without saying which they meant.
   usable. Priced-by-weight items are a universal grocery primitive with no open implementation.
 - **Not examined this pass, and saying so:** Japan, Korea and Australia food-date regulation; halal and
   kosher certification chains; wet-market and informal-retail supply chains; wine/spirits excise traceability.
+
+---
+
+## Added 2026-11-29 (pass 9) — the search, discovery & relevance plane, in six steps
+
+All rows verified **2026-11-29**: existence and default branch via `git ls-remote --symref`, stars and
+last push from `search/repositories`, and **every licence below read by bytes** from
+`raw.githubusercontent.com` — not taken from the API's `license.spdx_id` field, which was wrong or absent
+in two of the most important cases on this plane.
+
+### ⚠️ Read this first: this is the licence-split plane
+
+Seven passes of this KB have reported that retail's platform layer is unusually permissive. **The search
+engine layer is not.** It is the most licence-split layer this KB has measured, and the split does not
+correlate with popularity — it anti-correlates. Ranked by stars, the four most popular search engines in
+the world are *all* non-permissive, and the permissive ones are smaller:
+
+| Engine | Repo | License (read by bytes) | Stars | Last push | Verdict for client work |
+|---|---|---|---|---|---|
+| Elasticsearch | [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | ⚠️ **Triple: `AGPL-3.0-only` OR `SSPL-1` OR `Elastic License 2.0`** — LICENSE.txt is 669 B and says the triple licence is "the default throughout the repository … unless the header specifies another license"; code "licensed solely under the Elastic License 2.0 is found only in the x-pack folder" | 78,809 | 2026-11-29 | **No, not by default.** GitHub's API returns `NOASSERTION` for it. x-pack — which is where much of the ML and semantic-search functionality lives — is ELv2-only, and ELv2 forbids providing the product as a managed service |
+| Typesense | [typesense/typesense](https://github.com/typesense/typesense) | **GPL-3.0** (35,148 B, full GPLv3 text) | 27,187 | 2026-11-27 | Self-host only. Marketed everywhere as the "open source alternative to Algolia + Pinecone"; it is **copyleft**, and nobody writing those comparisons says so |
+| Manticore Search | [manticoresoftware/manticoresearch](https://github.com/manticoresoftware/manticoresearch) | **GPL-3.0** (35,149 B) | 12,107 | 2026-11-28 | Self-host only. Full-text + vector + hybrid in one database |
+| ParadeDB | [paradedb/paradedb](https://github.com/paradedb/paradedb) | **AGPL-3.0** (34,523 B) | 9,572 | 2026-11-29 | AGPL, and it is a *database extension* — the copyleft reaches further than teams expect when the thing is embedded in the application's own Postgres |
+| **OpenSearch** | [opensearch-project/OpenSearch](https://github.com/opensearch-project/OpenSearch) | **Apache-2.0** (11,357 B) | 14,085 | 2026-11-28 | ✅ **The default recommendation on this plane.** Linux Foundation governed since 2024 |
+| **Vespa** | [vespa-engine/vespa](https://github.com/vespa-engine/vespa) | **Apache-2.0** (11,354 B) | 7,203 | 2026-11-28 | ✅ Yes — the only engine here designed around *ranking as a first-class programmable phase*. Steeper to operate; the right pick when ranking is the product |
+| **Apache Solr** | [apache/solr](https://github.com/apache/solr) | **Apache-2.0** | 1,710 | 2026-11-28 | ✅ Yes. The star count badly understates it — Solr is ~20 years deployed in retail and the `apache/solr` repo is a 2021 split-out from `apache/lucene-solr`, so its stars do not carry that history |
+| **Infinity** | [infiniflow/infinity](https://github.com/infiniflow/infinity) | **Apache-2.0** (11,357 B) | 4,778 | 2026-11-26 | ✅ Yes, with care — young, and an "AI-native database" rather than a search product. Not the same project as `michaelfeil/infinity` |
+| **pg_textsearch** | [timescale/pg_textsearch](https://github.com/timescale/pg_textsearch) | **PostgreSQL License** (910 B — permissive, BSD-family) | 4,080 | 2026-11-29 | ✅ **The sharpest new option of this pass.** BM25 relevance ranking *inside Postgres*, permissively licensed. For a mid-size catalogue this removes the second datastore entirely |
+| Quickwit | [quickwit-oss/quickwit](https://github.com/quickwit-oss/quickwit) | Apache-2.0 | 11,823 | 2026-11-27 | **Off-plane** — it is a log/observability search engine. Listed only so nobody counts its stars toward retail product search |
+
+**The commercially decisive pair on this plane is `timescale/pg_textsearch` (PostgreSQL licence) versus
+`paradedb/paradedb` (AGPL-3.0).** Both put BM25 ranking into Postgres; both were pushed on 2026-11-29. One
+is permissive and one is network-copyleft. ParadeDB is twice the size and far better known. Read the two
+licence files before the architecture review, not after.
+
+### Step 1 — UNDERSTAND the query (spelling, synonyms, intent, rules). One repo wide, and it is Java.
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| [querqy/querqy](https://github.com/querqy/querqy) | Apache-2.0 (11,358 B) | 201 | 2026-11-23 | Query preprocessing and rewriting for Java search engines: synonyms, boost/bury rules, query decomposition. **The only maintained open query-understanding layer on this plane** |
+| [querqy/querqy-elasticsearch](https://github.com/querqy/querqy-elasticsearch) | Apache-2.0 | 53 | 2026-10-07 | The Elasticsearch binding for the above |
+
+201 stars is the entire open-source query-understanding layer for commerce. It is permissive, it is alive,
+and it is Java-only — which quietly dictates the engine choice, because Querqy binds to Solr and
+Elasticsearch/OpenSearch, not to Typesense, ParadeDB or pg_textsearch. **Choosing the permissive Postgres
+route in the table above means giving up the only open query-rewriting layer that exists.** That trade is
+the single most important architectural fact on this plane and no vendor comparison states it.
+
+### Step 2 — RETRIEVE the candidates. Richly equipped (see the licence table above).
+
+This is the best-served step, and the only one where the problem is choosing rather than finding.
+
+### Step 3 — RANK them. Equipped, permissive, and alive.
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| [metarank/metarank](https://github.com/metarank/metarank) | Apache-2.0 | 2,460 | 2026-10-06 | Deployable secondary-ranking service with a click-event feature store |
+| [o19s/elasticsearch-learning-to-rank](https://github.com/o19s/elasticsearch-learning-to-rank) | Apache-2.0 | 1,519 | 2026-11-19 | LTR inside the engine: feature logging, judgment lists, model upload |
+| [castorini/rank_llm](https://github.com/castorini/rank_llm) | Apache-2.0 | 722 | 2026-11-28 | LLM listwise reranking |
+| [FlagOpen/FlagEmbedding](https://github.com/FlagOpen/FlagEmbedding) | MIT | 12,367 | 2026-10-27 | The embedding and cross-encoder models underneath all of it |
+
+### Step 4 — JUDGE whether the ranking is any good. Small, permissive, and newly reinforced.
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| [o19s/quepid](https://github.com/o19s/quepid) | Apache-2.0 (11,357 B) | 349 | 2026-11-28 | Human relevance judgments → scored test cases against Solr/OpenSearch/Elasticsearch/Vectara/Algolia. Committing this week |
+| [opensearch-project/search-relevance](https://github.com/opensearch-project/search-relevance) | Apache-2.0 (10,142 B) | 16 | 2026-11-24 | **Search Relevance Workbench — new, first-party, in the OpenSearch project itself.** Query sets, judgments, experiments |
+| [opensearch-project/dashboards-search-relevance](https://github.com/opensearch-project/dashboards-search-relevance) | Apache-2.0 (10,142 B) | 31 | 2026-11-18 | The dashboard half of the Workbench |
+| [castorini/pyserini](https://github.com/castorini/pyserini) | Apache-2.0 (LICENSE.txt, 10,767 B) | 2,239 | 2026-11-28 | Reproducible IR evaluation — the academic rigour under an offline test harness |
+| [SeaseLtd/rated-ranking-evaluator](https://github.com/SeaseLtd/rated-ranking-evaluator) | Apache-2.0 (**LICENSE.md**, 11,324 B) | 197 | 2025-11-21 | ⚠️ **Dormant ~12 months.** Was the standard CI-style search-quality harness. Quepid and the OpenSearch Workbench have taken over |
+
+**The important thing about step 4 is that it got *better* this year, which is rare in this KB.** A
+first-party relevance workbench appearing inside the OpenSearch project — 16★ and 31★, both pushed within
+the last fortnight — means the evaluation step is being adopted by the engine vendor rather than left to
+consultancies. Low star counts here mean *new*, not *dead*; check the push dates, not the badges.
+
+### Step 5 — MERCHANDISE the results (boost, bury, pin, campaign). One repo, and an unusual licence.
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| [Smile-SA/elasticsuite](https://github.com/Smile-SA/elasticsuite) | ⚠️ **OSL-3.0** (`LICENCE.md`, 10,364 B; `composer.json` declares `"license": "OSL-3.0"`; per-file headers read `@license Open Software License ("OSL") v. 3.0`) | 807 | 2026-11-27 | Magento 2 merchandising **and** search engine: faceting, virtual categories, result-position rules, search-term reports. The only open retail search-merchandising product that exists |
+| [run-as-root/Typesense-Magento-2](https://github.com/run-as-root/Typesense-Magento-2) | MIT | 13 | 2026-11-28 | Typesense ↔ Magento 2 / Mage-OS integration. Tiny, but real, permissive and pushed this week |
+| [algolia/instantsearch](https://github.com/algolia/instantsearch) | MIT (1,088 B) | 4,064 | 2026-11-27 | The **front-end** layer — search UI widgets, facets, autocomplete. MIT client libraries from a closed-SaaS vendor: usable against your own engine with an adapter, and the inversion is worth noticing |
+
+**OSL-3.0 is the licence nobody budgets for.** It is a strong copyleft with a patent-retaliation clause and
+an "external deployment" trigger, and it is OSI-approved but **not** GPL-compatible. It is also the
+standard licence of the Magento ecosystem, so any retail engagement that touches Magento search inherits
+it. This KB has now recorded four distinct non-permissive shapes in retail — AGPL (pass 2's fiscal
+inversion), BUSL (Meilisearch), EUPL (pass 2) and now OSL — and a consultancy that treats "open source"
+as one category will mis-price all four.
+
+### Step 6 — DISCLOSE the ranking. The literal zero, and the step the law now names.
+
+| What exists | Repo | License | Stars | Last push | What it actually is |
+|---|---|---|---|---|---|
+| EU ranking-transparency compliance study | [Francesco-Sovrano/Automating-Regulatory-Compliance-An-Empirical-Study-on-Ranking-Transparency-of-EU-Online-Platforms](https://github.com/Francesco-Sovrano/Automating-Regulatory-Compliance-An-Empirical-Study-on-Ranking-Transparency-of-EU-Online-Platforms) | MIT (1,073 B) | 4 | 2024-01-23 | **A replication package for an ICSE-SEIS 2024 academic paper**, not a product. It *measures* whether platforms comply; it does not help one comply |
+| Brave Goggles | [brave/goggles-quickstart](https://github.com/brave/goggles-quickstart) | **NO LICENSE FILE** | 786 | 2026-04-22 | User-authored re-ranking rules for a web search engine. Adjacent idea, wrong domain, and no grant to build on |
+
+`ranking transparency disclosure platform stars:>=5` → **0**. Shortened to `ranking transparency` → 57
+results and **not one implementation**: the two rows above plus student projects and unrelated
+budget-transparency repos.
+
+**This is the structural law of this KB in its seventh confirmation, and on this plane it is the sharpest
+it has been.** Of the six steps, the one that EMEA law has required since 2020, that a German appellate
+court tightened this year, and that Chinese and Indian rules now also require, is the one step with zero
+open-source implementations. Steps 1–5 are buildable today. Step 6 has to be built. See `intel/trends.md`
+for the obligations and their dates, and `compose/patterns.md` Pattern 38 for the build.
+
+### Measured gaps in this plane — searched for on 2026-11-29, genuinely not there
+
+- `ecommerce search relevance stars:>=100` → **0**. `ecommerce search engine stars:>=500` → **0**.
+- `query understanding ecommerce stars:>=20` → **0**. The only query layer is Querqy's 201★, above.
+- `product search ranking LLM stars:>=50` → **0**; `shopping agent product discovery stars:>=100` → **0**;
+  `MCP server product catalog search stars:>=50` → **0**. Nothing lets an agent query a catalogue natively.
+- `semantic product search stars:>=100` → **1**, dormant since 2025-02-25 (`redis-developer/redis-product-search`).
+- `judgment list relevance` → **0**, and it stays 0 when shortened.
+- **No open retail query log / click dataset surfaced.** Every LTR and Metarank deployment needs judgment
+  data; nothing public and retail-specific was found to bootstrap one.
+
+### ⚠️ Method notes earned this pass (reusable across all twelve industries)
+
+1. **A licence probe must try British spelling.** `Smile-SA/elasticsuite` returned HTTP 404 for `LICENSE`,
+   `LICENSE.txt`, `LICENSE.md`, `COPYING` and `COPYING.txt` on two branches. The file is **`LICENCE.md`**.
+   Every earlier pass of every industry KB in this project used a `LICENSE*`/`COPYING*` filename list, so
+   **every "NO LICENSE FILE" row this project has ever written is suspect until re-probed with `LICENCE*`
+   added.** This is a false-negative mode, and false negatives here are defamatory: they tell a client that
+   a maintainer gave them nothing when the grant was sitting there under a different vowel.
+2. **Confirm the licence three ways where the ecosystem has a convention.** For elasticsuite: the
+   `LICENCE.md` bytes, `composer.json`'s `"license"` field, and the `@license` header in the PHP sources all
+   said OSL-3.0 independently. Package metadata is faster than a file hunt and should be probed *first* for
+   PHP (composer.json), Node (package.json) and Python (pyproject.toml) projects.
+3. **Shortening a query can change the answer from zero to a real finding — in both directions.**
+   `search merchandising boost bury rules stars:>=10` → 0. Shortened to `search merchandising` → 83
+   results, including the 807★ OSL-3.0 product that is the entire step 5 of this plane. A long query is a
+   conjunction, and every extra term is another chance to exclude the thing you are looking for.
+   **Record a zero only after the shortened form also returns zero.** Conversely `ranking transparency`
+   returned 57 and still confirmed the gap, so shortening is a test, not a reversal.
+4. **Default branch ≠ `main`, third and fourth instances.** `typesense/typesense` → **`v31`**;
+   `Smile-SA/elasticsuite` → **`2.11.x`**. Pass 3 recorded this trap for retail media; it is now a
+   measured regularity rather than bad luck. Always `git ls-remote --symref … HEAD` before fetching a raw
+   file, or the 404 gets written up as an absence.
+5. **A star count can carry no history.** `apache/solr` shows 1,710★ — it was split out of
+   `apache/lucene-solr` in 2021 and the stars stayed with the old repo. Stars measure a repository's age
+   and marketing, not a project's maturity. Never rank a layer by stars alone; this plane would come out
+   exactly backwards.

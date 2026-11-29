@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -565,3 +565,58 @@ is *not* reachable by forking any platform in the table above.
   0★, 2026-10-07. Real code, legally unusable, so no row.
 - **`N2026-2025/eudr-deforestation-radar`** and **`m1hamuha/EUDR-Compliance-Assistant`** — both pushed
   within the last month, both with **no licence file**. Not written as data.
+
+---
+
+## Added 2026-11-29 (pass 9) — what the platform layer ships for search, and the licence that comes with it
+
+The question a retail engagement actually asks is not "which search engine?" but "what does the platform we
+already run give us, and what does accepting it cost legally?" Verified 2026-11-29, licences read by bytes.
+
+### Platforms and components that ship real search merchandising
+
+| Platform / module | Repo | License (read) | Stars | Last push | What it ships on this plane |
+|---|---|---|---|---|---|
+| ElasticSuite (Magento 2) | [Smile-SA/elasticsuite](https://github.com/Smile-SA/elasticsuite) | ⚠️ **OSL-3.0** (`LICENCE.md`, 10,364 B) | 807 | 2026-11-27 | Faceted search, virtual categories, result-position rules, search-term reporting, autocomplete. **The only open retail search-merchandising product in existence** |
+| Typesense for Magento 2 | [run-as-root/Typesense-Magento-2](https://github.com/run-as-root/Typesense-Magento-2) | **MIT** | 13 | 2026-11-28 | Swaps Magento/Mage-OS search onto Typesense. Permissive glue — but see the engine's own GPL-3.0 below |
+| OpenSearch Search Relevance Workbench | [opensearch-project/search-relevance](https://github.com/opensearch-project/search-relevance) | **Apache-2.0** | 16 | 2026-11-24 | Query sets, judgment lists and A/B experiments as a first-party platform feature |
+| InstantSearch (front end) | [algolia/instantsearch](https://github.com/algolia/instantsearch) | **MIT** (1,088 B) | 4,064 | 2026-11-27 | Search UI: facets, autocomplete, result grids. MIT widgets from a closed-SaaS vendor, usable against your own engine via an adapter |
+
+### ⚠️ The licence shape of this plane: the platform is permissive, the search module is not
+
+Pass 2 recorded retail's "AGPL inversion" — permissive POS, copyleft fiscal component. **This plane
+produces the same inversion one layer up, and it is worse because the module is the one clients actually
+want.** Magento/Mage-OS core is OSL-3.0/AFL-3.0; ElasticSuite, the merchandising module, is OSL-3.0; and
+stacking Typesense underneath adds GPL-3.0. A retailer can end up with three copyleft licences in the
+search path and a procurement document that says "open source, no licence cost".
+
+**OSL-3.0, stated plainly, because almost no one prices it:** OSI-approved strong copyleft, with a patent
+retaliation clause and an **external-deployment** trigger — making the modified work available over a
+network counts as distribution. It is **not** GPL-compatible, so OSL code and GPL code cannot be combined
+into one derived work. Practical consequence: customisations *inside* ElasticSuite are reciprocal, so put
+client-specific ranking logic in a **separate service** the module calls, not in a fork of the module.
+That is Pattern 39 in `compose/patterns.md`.
+
+### Gap: no retail platform ships query understanding, and none ships ranking disclosure
+
+Measured, not assumed:
+
+- **Query understanding is not a platform feature.** The only maintained open implementation is
+  [querqy/querqy](https://github.com/querqy/querqy) (Apache-2.0, 201★) — a *library* for Java engines, not
+  a module in any commerce platform. Odoo, Spree, Saleor, Medusa, Sylius and Vendure ship keyword or
+  trigram search with no synonym/intent layer; adding one is integration work in every case.
+- **No platform ships a ranking-parameter disclosure surface.** `ranking transparency disclosure platform
+  stars:>=5` → **0**. Under P2B Article 5 and DSA Article 27(2) this is a published-document obligation for
+  EMEA marketplaces (see `intel/trends.md`), and no commerce platform generates it. The deliverable is a
+  page plus an auditable record of what the ranking actually weighted — and it does not exist anywhere.
+
+### What is deliberately not in this table
+
+- **The engines themselves** — OpenSearch, Vespa, Solr, pg_textsearch, Typesense, Elasticsearch, ParadeDB,
+  Manticore, Infinity. They are infrastructure, not platforms you customise, and they are tabled with
+  byte-read licences in `repos/foundations.md`.
+- **`quickwit-oss/quickwit`** (Apache-2.0, 11,823★) — log/observability search. Off-plane despite the
+  stars and the vocabulary.
+- **Vendor SaaS** (Algolia, Bloomreach, Constructor, Coveo, Lucidworks, Fast Simon). They dominate this
+  plane commercially and none is open source. `Alpha-Park/genpark-bloomreach-ai-semantic-merchandising-search-reranker-skill`
+  (0★, `NOASSERTION`, 2026-11-17) is a *Bloomreach-inspired* personal project, not a platform — not tabled.

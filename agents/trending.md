@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,30 @@ updated: 2026-11-28
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+**What is new this week on the agent side of retail search**, measured 2026-11-29. The theme: the
+*reranking* layer is committing hard, and it is all permissive — while nothing retail-specific exists above
+it.
+
+| Agent / toolkit | Repo | License | Stars | Last push | Why it is moving |
+|---|---|---|---|---|---|
+| RankLLM | [castorini/rank_llm](https://github.com/castorini/rank_llm) | Apache-2.0 | 722 | **2026-11-28** | LLM listwise reranking, pushed yesterday. The agent-shaped end of ranking |
+| Pyserini | [castorini/pyserini](https://github.com/castorini/pyserini) | Apache-2.0 | 2,239 | **2026-11-28** | Reproducible retrieval + evaluation, pushed yesterday |
+| XERJ | [xerj-org/xerj](https://github.com/xerj-org/xerj) | Apache-2.0 | 22,678 | **2026-11-29** | An MCP-server search engine aimed squarely at agents, pushed today — ⚠️ but its release binaries carry proprietary Query-1 model crates (see `agents/top.md`) |
+| Infinity (serving) | [michaelfeil/infinity](https://github.com/michaelfeil/infinity) | MIT | 2,993 | 2026-11-12 | Embedding + reranker serving; the cost floor under any catalogue-scale rerank |
+| FlagEmbedding | [FlagOpen/FlagEmbedding](https://github.com/FlagOpen/FlagEmbedding) | MIT | 12,367 | 2026-10-27 | The BGE model family that most of the above actually calls |
+| Metarank | [metarank/metarank](https://github.com/metarank/metarank) | Apache-2.0 | 2,460 | 2026-10-06 | The only deployable ranking *service*; slowing (≈7 weeks) but not dormant |
+
+**Moving the other way:** [AnswerDotAI/rerankers](https://github.com/AnswerDotAI/rerankers) (Apache-2.0,
+1,645★) has not been pushed since **2025-12-20** — ~11 months. A unified API over rerankers is exactly the
+abstraction that decays fastest when the models beneath it move.
+
+**The dog that did not bark.** `shopping agent product discovery stars:>=100` → **0** and
+`MCP server product catalog search stars:>=50` → **0**. Eight weeks of agentic-commerce protocol news in
+this KB, and still nothing that lets an agent *search a retailer's catalogue* natively. The protocols
+(pass 1) let an agent check out; nothing lets it browse.
 
 ## 2026-11-28 (pass 8) — the fresh & perishable food plane
 

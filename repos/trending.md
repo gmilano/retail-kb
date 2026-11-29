@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,36 @@ updated: 2026-11-28
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-11-29 (pass 9) — the search, discovery & relevance plane
+
+**Infrastructure moving this week on retail's search plane**, measured 2026-11-29 by
+`search/repositories`, with every licence read by bytes.
+
+| Repo | License (read) | Stars | Last push | Why it is moving |
+|---|---|---|---|---|
+| [timescale/pg_textsearch](https://github.com/timescale/pg_textsearch) | **PostgreSQL License** (910 B) | 4,080 | **2026-11-29** | BM25 relevance ranking inside Postgres, permissively licensed, pushed today. The "do I even need a search engine?" option |
+| [paradedb/paradedb](https://github.com/paradedb/paradedb) | **AGPL-3.0** (34,523 B) | 9,572 | **2026-11-29** | The same idea, twice the stars, network-copyleft. Pushed today. Choose deliberately |
+| [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | **AGPL-3.0 OR SSPL-1 OR ELv2** (669 B) | 78,809 | **2026-11-29** | Still the most-starred search engine on earth, still not permissive. API reports `NOASSERTION` |
+| [opensearch-project/OpenSearch](https://github.com/opensearch-project/OpenSearch) | Apache-2.0 | 14,085 | 2026-11-28 | The permissive default; Linux Foundation governed |
+| [apache/solr](https://github.com/apache/solr) | Apache-2.0 | 1,710 | 2026-11-28 | Twenty years of retail deployment behind a star count that hides it |
+| [vespa-engine/vespa](https://github.com/vespa-engine/vespa) | Apache-2.0 | 7,203 | 2026-11-28 | The engine where ranking is a programmable phase, not a parameter |
+| [manticoresoftware/manticoresearch](https://github.com/manticoresoftware/manticoresearch) | **GPL-3.0** (35,149 B) | 12,107 | 2026-11-28 | Full-text + vector + hybrid; copyleft |
+| [typesense/typesense](https://github.com/typesense/typesense) | **GPL-3.0** (35,148 B) | 27,187 | 2026-11-27 | The "Algolia alternative" everyone recommends. Copyleft, and default branch is `v31` |
+| [Smile-SA/elasticsuite](https://github.com/Smile-SA/elasticsuite) | **OSL-3.0** (`LICENCE.md`) | 807 | 2026-11-27 | The only open retail search-merchandising product. Unusual copyleft; default branch `2.11.x` |
+| [opensearch-project/search-relevance](https://github.com/opensearch-project/search-relevance) | Apache-2.0 | 16 | 2026-11-24 | **New first-party relevance workbench inside OpenSearch.** Low stars = new, not dead |
+| [opensearch-project/dashboards-search-relevance](https://github.com/opensearch-project/dashboards-search-relevance) | Apache-2.0 | 31 | 2026-11-18 | Its dashboard half |
+| [o19s/quepid](https://github.com/o19s/quepid) | Apache-2.0 | 349 | 2026-11-28 | Human relevance judgments, pushed yesterday |
+| [querqy/querqy](https://github.com/querqy/querqy) | Apache-2.0 | 201 | 2026-11-23 | The entire open query-understanding layer for commerce, still alive |
+| [infiniflow/infinity](https://github.com/infiniflow/infinity) | Apache-2.0 | 4,778 | 2026-11-26 | Hybrid-search database; not the same project as `michaelfeil/infinity` |
+
+**Going quiet:** [SeaseLtd/rated-ranking-evaluator](https://github.com/SeaseLtd/rated-ranking-evaluator)
+(Apache-2.0, 197★) last pushed **2025-11-21** — 12 months. It was the standard CI search-quality harness;
+Quepid and the OpenSearch Workbench have taken the role.
+
+**The week's licence story in one line:** of the ten search engines measured, the four most popular are
+GPL-3.0, GPL-3.0, AGPL-3.0 and a triple AGPL/SSPL/ELv2 — and the permissive ones (OpenSearch, Vespa, Solr,
+pg_textsearch) are all smaller. Popularity anti-correlates with permissiveness on this plane.
 
 ## 2026-11-28 (pass 8) — the fresh & perishable food plane
 
