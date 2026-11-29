@@ -656,3 +656,51 @@ any proposal or someone will procure the wrong one.
   state this file was in before today.
 - **No conversational-commerce agent rows.** Those belong to the agentic-commerce protocol plane (pass 1)
   and the LATAM checkout pattern. This section is about ranking a result set.
+
+---
+
+## Added 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
+
+**What this plane is.** Not the product's identity (`ESPR`/`DPP`, already held in this KB) and not its
+afterlife (`repair`, `reverse logistics`, held since pass 4), but **who pays for the packaging**: register as
+an obligated producer, report tonnage by material per market, pay a fee modulated by recyclability, and
+evidence a recycled-content percentage. Probed before searching: `EPR` 1, `deposit return` 0,
+`eco-modulation` 0, `recycled content` 0, `LCA` 0, `openLCA` 0, `Brightway` 0, `PCF` 0, `CSRD` 0,
+`recyclability` 0 — against `ESPR` **22** and `DPP` **20**. *The KB had the passport and had never once
+looked at the invoice.*
+
+### The agent tier, and why it is a carbon tier rather than a packaging tier
+
+There is **no packaging-EPR agent or MCP server in open source** — not one, under any licence. What exists
+is an adjacent, healthier **emission-factor and footprint** agent tier, which matters here because
+eco-modulation and recycled-content claims both reduce to *looking a factor up and defending the number*.
+All licences below were **read as bytes** from the repository; stars and dates come from
+`gh api search/repositories`, and the date column is **`pushed_at`, which counts a push to any branch** —
+not default-branch activity (pass 8's defect #2).
+
+| Agent / MCP server | Repo | Licence (file read, bytes) | Stars | `pushed_at` (any branch) | What it actually does |
+|---|---|---|---|---|---|
+| Training/inference footprint | [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | **MIT** (`master/LICENSE`, 1134 B) | 1956★ / 360f | 2026-11-22 | The anchor of this tier and the only project in it with real adoption. Estimates compute emissions of your own pipelines. Not retail — but it is what lets you report the footprint of the AI you sell a retailer. |
+| GenAI API footprint | [mlco2/ecologits](https://github.com/mlco2/ecologits) | **MPL-2.0** (`main/LICENSE`, 16724 B) | 364★ / 36f | 2026-11-26 | Estimates the footprint of *remote* LLM calls — the agent-workload analogue of codecarbon. **The GitHub API's `MPL-2.0` is correct here; my own detector got it wrong** (see the defect note in `repos/foundations.md`). |
+| Emission-factor lookup over MCP | [greencalculus/greencalculus-mcp](https://github.com/greencalculus/greencalculus-mcp) | **MIT** (`main/LICENSE`, 1069 B) | 0★ / 0f | 2026-09-16 | 12-tool MCP server returning emission factors **with their sources** — the provenance is the whole point for a defensible claim. Zero stars; evaluate as code, not as a community. |
+| GHG Protocol accounting over MCP | [agirgol/mcp-carbon-server](https://github.com/agirgol/mcp-carbon-server) | **MIT** (`main/LICENSE`, 1070 B) | 1★ / 0f | 2026-08-19 | MCP server for GHG Protocol accounting. Small and permissive. |
+| CSRD climate compliance over MCP | [DasClown/climate-csrd-mcp](https://github.com/DasClown/climate-csrd-mcp) | **MIT** (`master/LICENSE`, 1085 B) | 0★ / 0f | 2026-05-14 | Gives an agent access to climate data and ESG metrics framed for EU CSRD. Six months static — a reference, not a dependency. |
+| Product-carbon-footprint workspace driver | [HiQ-AI/jimu-lca-mcp](https://github.com/HiQ-AI/jimu-lca-mcp) | **Apache-2.0** (`main/LICENSE`, 11356 B — full text) | 0★ / 0f | 2026-10-27 | Local stdio MCP server driving 积木LCA 3.0 via its open API. **This is pass 8's MCP trap in its exact form: a genuine, full-text Apache-2.0 grant over a client for a closed Chinese SaaS engine.** The licence is real and conveys the wrapper only. |
+| Multi-agent ESG document parsing | [ScottLogic/InferESG](https://github.com/ScottLogic/InferESG) | **MIT** (`main/LICENCE.md`, 1071 B — British spelling) | *see note* | *see note* | Multi-agent ESG document parsing from a UK consultancy. Repo confirmed to exist by `ls-remote` and its licence read from the file; **`gh api search/repositories` returned no row for it, so I have no star count or date and am not going to invent one.** |
+| Emission-factor semantic matching | [Nikeandocean/carbon-factor-matcher](https://github.com/Nikeandocean/carbon-factor-matcher) | 🔴 **NO LICENCE FILE** (ten spellings, all branches) | 1★ / 0f | 2026-09-01 | LLM-powered semantic matching of spend/activity lines to emission factors — *the most directly useful idea in this tier* and it is unusable. Ships to PyPI (`carbon-factor-matcher`), which does not grant you anything. |
+| CBAM declaration drafting | [samx-zh/CarbonLot](https://github.com/samx-zh/CarbonLot) | 🔴 **NO LICENCE FILE** | 0★ / 0f | 2026-07-18 | Checks shipments against EU CBAM scope and drafts declarations. Adjacent to this plane (CBAM is a border tariff, not EPR) and listed because the *shape* is right: scope test → draft filing. |
+
+**Six of nine carry a real permissive licence (4× MIT, 1× Apache-2.0, 1× MPL-2.0), two have no licence at
+all, and one cannot be measured.** That is a far healthier ratio than pass 7's buying plane — and pass 8's
+rule explains why: **a public reference dataset exists to wrap.** Emission factors are published; EPR fee
+schedules and tonnage filings are not. Where the dataset is public, an agent tier appears; where it is a
+private filing, nothing does.
+
+### What is explicitly NOT here
+
+- **No EPR agent.** Searched `EPR`, `extended producer responsibility`, `packaging compliance`,
+  `eco-modulation` against MCP and agent vocabulary. The platforms in this plane are *services and
+  libraries* (`repos/foundations.md`), with no agent surface — and the biggest of them, the UK government's,
+  is a statutory web service that will never ship one.
+- **No deposit-return agent, because there is no deposit-return software.** See the EMEA gap in
+  `intel/market.md`.

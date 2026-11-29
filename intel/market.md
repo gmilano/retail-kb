@@ -424,6 +424,33 @@ paid-placement labelling and audit trail of Pattern 38 for FTC deception exposur
 Route A or B. Pattern 41 (agent-searchable catalogue) is strongest here, because this is where the AI
 traffic is actually landing.
 
+
+#### Pass 10 — the packaging EPR fee & material-reporting plane (measured 2026-11-29)
+
+- ⏰ **This region's 2026 deadline has already passed, and the next one is a program date, not a statute.**
+  The annual producer report fell due **31 May 2026** in Oregon, Colorado, California and Maryland, covering
+  **calendar-2025** supply data; California's producer registration closed **1 June 2026**. The next
+  California milestones are **full producer membership from ~1 January 2027** and a **first payment into the
+  California fund around 1 March 2027**. Sources disagree on both: one calendar gives 1 March 2027 for the
+  first payment, another gives January 2027 for fee start, and at least one names an **October 2026 PRO
+  program-plan submission** to CalRecycle against another's **1 August 2026** source-reduction plan. **Check
+  CalRecycle's SB 54 regulations and the Circular Action Alliance (CAA) schedule directly**, and note the
+  distinction the secondary sources blur: *CAA program dates are a PRO's operating schedule, not statutory
+  deadlines*. Seven US states now have packaging EPR laws.
+- 🔴 **There is no open-source producer-side EPR reporting tool for any US state.** Searched
+  `extended producer responsibility`, `EPR packaging`, `SB 54`, `eco-modulation`: the only purpose-built
+  open code in the plane anywhere is European or Indian (see EMEA and APAC). This is the **same shape as
+  pass 8's FSMA 204 finding** — the US requirement exists, the reporting burden is real and annual, and the
+  code is entirely private.
+- 🟢 **The reusable asset for a NA engagement is foreign and permissively licensed.** The UK's statutory fee
+  engine (`DEFRA/epr-calculator-api`, **336,915 lines of C#**, Open Government Licence v3) is a working
+  reference model for exactly the calculation a US PRO performs: tonnage by material, by producer, with
+  modulation. OGL v3 permits commercial adaptation with attribution. **The law differs; the data model and
+  the fee arithmetic do not.** Do not sell it as a compliance product — sell it as the schema and
+  calculation skeleton that removes the blank-page phase.
+- **Opportunity, placed:** Pattern 43 (fee-and-tonnage engine) sized against the **May 31** annual cycle, so
+  the build lands in Q1 2027 ahead of the next reporting year, plus Pattern 45 for a client filing in more
+  than one state. Sell **reporting-data assembly**, not fee optimisation: the fee is set by the PRO.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -880,6 +907,46 @@ keeping and losing the client's ranking IP.
 **Opportunity, placed:** Pattern 38 first (deadline-driven), Pattern 39 alongside it on any Magento estate,
 Pattern 40 Route A where Querqy's query layer is wanted.
 
+
+#### Pass 10 — the packaging EPR fee & material-reporting plane (measured 2026-11-29)
+
+- ⏰ **The nearest hard date in this plane in any region is 32 days away and it is an implementing act.**
+  Under **PPWR, Regulation (EU) 2025/40**, the Commission's implementing act on **how recycled content is
+  calculated and verified** (Art. 7(8)) is due **31 December 2026**, and the 2030 recycled-content minimums
+  legally depend on it. Also due by end-2026: the sustainability criteria for recycling technologies and the
+  environmental-cost methodology (Art. 7(9)). **This is the same 32-day gap pass 8 measured for EUDR** — and
+  this time the artefact due is a *calculation method*, which is the part that goes into code.
+- ✅ **Already live, and under-sold:** since **12 August 2026** PPWR has prohibited labels that mislead about
+  recyclability, recycled content, compostability or reusability (Art. 12(8)). That duty is in force **now**,
+  it needs no implementing act, and it is enforceable against claims a retailer is already printing. What is
+  *not* yet live on that date: harmonised sorting labels, QR-code obligations, recyclability grades and
+  recycled-content minimums. **Do not sell those as current.**
+- **Eco-modulation, stated precisely:** modulation of EPR fees by **recyclability performance grade is
+  mandatory**; modulation by **recycled content is voluntary**, and any recycled-content modulation must weigh
+  the Art. 7(9) sustainability criteria and environmental costs. Recycled-content minimums start **1 January
+  2030** at the earliest — sources disagree, one giving 1 January 2029 or 24 months from the implementing
+  act's entry into force. **Verify against the Official Journal text before quoting a year.**
+- 🟢 **THE FINDING OF THIS PASS, AND IT IS IN THIS REGION: the United Kingdom has published its entire
+  statutory packaging-EPR service as open source.** `org:DEFRA` carries **110 repositories** matching `epr`
+  in the name, **99** named `epr*`, and **44 pushed within the last 30 days**; `DEFRA/epr-frontend` and
+  `DEFRA/epr-backend` both committed **on the day of this measurement**. The fee engine
+  `DEFRA/epr-calculator-api` is **840 C# files / 336,915 lines**. Licence: **Open Government Licence v3**,
+  declared in a **329–339-byte `LICENCE` file** (British spelling) that *points* to the National Archives
+  text. OGL v3 allows copying, adapting and **commercially exploiting** the work with attribution.
+- ⚠️ **Why nobody has noticed it: every one of those repos reads `NOASSERTION` on the GitHub API**, because
+  OGL v3 is not an SPDX identifier GitHub detects. A licence filter would discard the single largest body of
+  reusable EPR code in existence. See `repos/foundations.md` for the generalised rule.
+- **Deposit return schemes — a dated gap.** The UK DRS starts **1 October 2027** at a **20p** deposit for
+  single-use PET, steel and aluminium containers of 150 ml–3 l, administered by **Exchange for Change** as
+  Deposit Management Organisation; **glass is excluded in England, Scotland and Northern Ireland**, while
+  **Wales runs a separate scheme, also targeting October 2027, which includes glass**. Ireland's scheme has
+  run since **1 February 2024** (≈1.6 bn containers returned by a July 2025 report); Germany achieves a
+  **98%** return rate. **There is no open-source DRS or reverse-vending software of any kind** — searched
+  explicitly and found nothing, not even a dead repo. For a two-scheme UK retailer the glass divergence is a
+  *data* problem (the same SKU is in scope in Cardiff and out of scope in Bristol), which is Pattern 45.
+- **Opportunity, placed:** the strongest in any region. Pattern 43 built **on** the DEFRA estate rather than
+  from scratch, plus Pattern 44 against the **already-enforceable** Art. 12(8) claims duty — that one needs
+  no new regulation to be billable today.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -1277,6 +1344,54 @@ Pattern 41 (agent-searchable catalogue) a stronger near-term sell here than anyw
 **Opportunity, placed:** Pattern 38 with the merchant and regulator renderings first; Pattern 41 second;
 Singapore's co-funding and tax deduction make it the cheapest place to run the first pilot.
 
+
+#### Pass 10 — the packaging EPR fee & material-reporting plane (measured 2026-11-29)
+
+- ⏰ **India is the only APAC market with a live, numeric, producer-side recycled-content duty — and the
+  numbers in circulation contradict each other.** The Plastic Waste Management (Amendment) Rules were
+  **notified 31 March 2026** (one source cites **G.S.R. 237(E)**; confirm the gazette number before
+  quoting). Registration for producers, importers, brand owners and processors runs through **CPCB's
+  centralised EPR portal**; one source says registrations, targets, returns and certificates consolidated
+  onto a **Common EPR Portal on 28 June 2026**, which I could not corroborate independently.
+  **The recycled-content targets are reported two incompatible ways:**
+  - Version A (two sources): rigid **Category I 30% → 60% by 2028-29**; flexible **Category II 10% → 20%**;
+    multilayer **Category III 5% → 10%**.
+  - Version B (two other sources): **40% for rigid in 2026-27**, with Cat II 10% and Cat III 5%.
+
+  Some tables visibly **mix recycling targets with recycled-content targets**, which is most likely where
+  the 40% comes from. **Treat 40% as unverified and confirm category-wise percentages against the gazette
+  notification and the CPCB portal before filing.** Supporting duties that *are* consistent across sources:
+  recycled plastic must conform to **IS 14534:2023**, FSSAI marking applies for food contact, packaging
+  carrying recycled content must bear a **percentage label**, and CPCB was required to issue
+  **recycled-content audit and verification guidelines by 30 September 2026** — whether it did is unconfirmed,
+  so **check the CPCB site**. Micro and small brand owners are reported exempt from EPR obligations while
+  possibly still holding the recycled-content target; the exemption's scope is genuinely unclear in the
+  sources.
+- **Australia is mid-transition, and the fee model just slipped.** A mandatory national packaging EPR bill
+  was **referred to a Senate committee on 14 May 2026**, replacing voluntary arrangements with binding
+  reuse, recycling, composting, recycled-content and eco-design duties. Primary obligations are expected in
+  the **FY27** year, and one regulatory tracker still recorded **no scheme in force as at 14 October 2026**.
+  Critically, **APCO will not introduce an EPR fee model in FY27** — the current structure stands until at
+  least **July 2027**. **So there is no fee to compute in Australia yet**; selling a fee engine there now is
+  premature.
+- 🔴 **Japan and South Korea: declared COVERAGE GAP, not low activity.** Japan's **Containers and Packaging
+  Recycling Act** (sources date the original to 1995, others 1997 — unresolved) and Korea's **Resource
+  Circulation Act** are long-established and operating, with Korean duties reported to include packaging
+  weight reduction, recyclability improvement and public disclosure of violators alongside heavy fines.
+  **I found no concrete 2026 or 2027 compliance deadline for either country** in these searches. Both run
+  mature producer-responsibility systems; the absence here is my measurement, **not** evidence of a quiet
+  market. A future pass should read the Japanese and Korean government sources directly.
+- 🔴 **The only APAC-specific open code in this plane is unlicensed.** `talk2omkarrane/eprtrack` (India EPR
+  tracker and plastic EPR calculator, pushed **2026-11-26**, actively worked on) and
+  `Onecombatboot/epr-plastic-audit` (unsupervised detection of hollow EPR certificates — rules, isolation
+  forest, graph autoencoder, on synthetic data; pushed 2026-10-11) both have **no licence file under ten
+  spellings on any branch**. `balakrishnan2703/battery-epr-fabric` (Hyperledger Fabric, Indian battery EPR,
+  self-described college project) likewise. **All three are unusable as dependencies and all three are
+  evidence that the demand is real** — somebody is building this by hand in India right now.
+- **Opportunity, placed:** India is the live engagement — a recycled-content **evidence** chain (Pattern 44)
+  against IS 14534:2023 and the percentage label, where the certificate-fraud problem that
+  `epr-plastic-audit` gropes at is a genuine, fundable analytics product. Australia is a **2027** pipeline
+  conversation, not a 2026 build.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -1741,6 +1856,45 @@ Pattern 39's isolation applies exactly as in EMEA. Where budgets are tight, Patt
 (`timescale/pg_textsearch`, PostgreSQL licence) removes a datastore and its operating cost — at the price
 of building query understanding, which must be a visible line item.
 
+
+#### Pass 10 — the packaging EPR fee & material-reporting plane (measured 2026-11-29)
+
+- ⏰ **Brazil's obligation is ALREADY LIVE and it is numeric — fifth consecutive retail pass to find LATAM
+  ahead of its own narrative.** **Decreto 12.688/2025**, the *Decreto do Plástico*, instituted the Sistema
+  de Logística Reversa de Embalagens de Plástico. Recovery target **32% in 2026**, rising to **50% by 2040**.
+  Minimum **recycled content 22% in 2026**, rising to **40% by 2040**. Obligations began **January 2026 for
+  large companies and July 2026 for small and medium ones** — *both dates are in the past*. Targets are set
+  **regionally and unequally**, with the North substantially below the Southeast, so a national average is
+  the wrong unit of compliance. **Verify the figures in the Diário Oficial text of Decreto 12.688/2025
+  before using them in a contract** — these came through a ministry notice and press coverage.
+- **The general-packaging layer is older and weaker than the plastic decree.** **Decreto 11.044/2022**
+  regulates reverse logistics for packaging generally under Art. 33 of Law 12.305/2010 (PNRS) and created
+  the **Certificado de Crédito de Reciclagem — Recicla+**, the instrument used to evidence targets. A
+  consultancy source cites return targets of 22% (2024), 30% (2027) and 50% (2030) for general packaging,
+  **unconfirmed in official text**. Materially: a **2022 CNMP technical note observes that Decreto 11.044
+  nowhere obliges the Entidades Gestoras to follow its targets table** — so the general decree is weaker
+  than it looks, while **12.688 for plastic is the one with teeth and live dates**. Do not conflate them.
+- **Chile is in its fourth compliance year with enforcement scoped to two product families.** Ley
+  **20.920** plus **DS 12/2020** for envases y embalajes has been **fully in force since 16 September 2023**.
+  For **2026** (fourth compliance year), one guide gives non-household valorisation targets of **metal 51%,
+  plastic 32%, paper/card 65%**, while another gives different per-material collection *and* valorisation
+  splits (e.g. cardboard 57%, plastic 22%/17%) — **the two disagree; read DS 12/2020 directly.** Targets are
+  computed as a percentage of what each producer or collective management system puts on the market.
+  Producers placing **under 300 kg of packaging per year are exempt** from collection and valorisation
+  targets. **Textiles were declared a priority product in July 2025 but still have no targets decree**, and
+  the **2026 enforcement programme covers only the priority products that have targets in force — tyres and
+  packaging.** So: textile EPR in Chile is announced, not yet operative.
+- 🔴 **No open-source tooling of any kind for Brazilian or Chilean EPR**, and no open implementation of
+  **Recicla+** credit accounting — searched in Portuguese and Spanish. Given that Recicla+ is a
+  *tradeable certificate*, its absence is the most surprising gap in this plane: certificate issuance,
+  transfer and retirement is a well-understood software problem with an exact analogue in the Indian EPR
+  certificate fraud that `Onecombatboot/epr-plastic-audit` is chasing.
+- **Opportunity, placed, and it is the nearest-term build in any region.** Brazil's **22% recycled content
+  for 2026** is not a reporting problem, it is a **product-data** problem that is already overdue: the
+  obligation began in January 2026 and a retailer cannot evidence a percentage it never recorded per SKU.
+  Pattern 44 (defensible recycled-content claim) scoped to Brazilian private-label, then Pattern 45 to carry
+  the same artefact into Chile's DS 12/2020 declarations. **Sell remediation with an immediate trigger**,
+  exactly as pass 8 found for ANVISA — this region keeps rewarding that framing.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and

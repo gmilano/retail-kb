@@ -10,6 +10,37 @@ updated: 2026-11-29
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
+
+**What moved on the agent side of packaging and environmental compliance**, measured 2026-11-29. The theme:
+**there is no packaging-EPR agent at all**, and the adjacent carbon/emission-factor agent tier is small,
+young, mostly MIT, and almost entirely unstarred. Licences read as bytes; dates are `pushed_at` (any branch).
+
+| Layer | Repo | Licence (read, bytes) | Stars | `pushed_at` | Note |
+|---|---|---|---|---|---|
+| Moving — GenAI footprint | [mlco2/ecologits](https://github.com/mlco2/ecologits) | **MPL-2.0** (16724 B) | 364★ / 36f | 2026-11-26 | Footprint of *remote* LLM calls. My own detector misread this as AGPL; see the defect note in `repos/foundations.md`. |
+| Moving — compute footprint | [mlco2/codecarbon](https://github.com/mlco2/codecarbon) | **MIT** (1134 B) | 1956★ / 360f | 2026-11-22 | The only project in this tier with real adoption. What lets you report the footprint of the AI you sell. |
+| New here — factors over MCP | [greencalculus/greencalculus-mcp](https://github.com/greencalculus/greencalculus-mcp) | **MIT** (1069 B) | 0★ / 0f | 2026-09-16 | 12 tools, each factor returned **with its source**. Provenance is the product. |
+| New here — GHG Protocol over MCP | [agirgol/mcp-carbon-server](https://github.com/agirgol/mcp-carbon-server) | **MIT** (1070 B) | 1★ / 0f | 2026-08-19 | Small, permissive, usable. |
+| New here — CSRD over MCP | [DasClown/climate-csrd-mcp](https://github.com/DasClown/climate-csrd-mcp) | **MIT** (1085 B) | 0★ / 0f | 2026-05-14 | Six months static. Reference, not dependency. |
+| ⚠️ New here — PCF workspace driver | [HiQ-AI/jimu-lca-mcp](https://github.com/HiQ-AI/jimu-lca-mcp) | **Apache-2.0** (11356 B, full) | 0★ / 0f | 2026-10-27 | **Pass 8's MCP trap exactly: a real, full Apache grant over a client for a closed SaaS engine.** |
+| 🔴 Unusable — factor matching | [Nikeandocean/carbon-factor-matcher](https://github.com/Nikeandocean/carbon-factor-matcher) | **NO LICENCE FILE** | 1★ / 0f | 2026-09-01 | The most useful idea in the tier, and you cannot touch it. PyPI distribution grants nothing. |
+| 🔴 Unusable — CBAM drafting | [samx-zh/CarbonLot](https://github.com/samx-zh/CarbonLot) | **NO LICENCE FILE** | 0★ / 0f | 2026-07-18 | Right shape (scope test → draft filing), wrong licence status. |
+
+**The week's real signal is an absence with a date on it.** Searched `EPR`, `extended producer
+responsibility`, `eco-modulation`, `deposit return`, `packaging compliance` against agent and MCP
+vocabulary: **zero agents.** Meanwhile the EU's recycled-content calculation implementing act is due
+**31 December 2026 — 32 days from this measurement** — and PPWR's ban on misleading recyclability claims
+has been enforceable since **12 August 2026**. The agent-shaped work here (defend a claim, cite a factor,
+draft a filing) has a live legal trigger and no incumbent.
+
+**Prediction for the next retail pass to check:** if the deadline→tooling thesis holds in its *refined*
+form (see `intel/trends.md` trend 1), the first EPR agents to appear will wrap **DEFRA's APIs**, not a
+producer's private filing — because the UK is the only place in this plane where a stable public API exists
+to wrap. **If an EPR agent appears in 2027 wrapping a commercial compliance vendor's API instead, the
+refinement is wrong — strike it.**
+
+
 ## 2026-11-29 (pass 9) — the search, discovery & relevance plane
 
 **What is new this week on the agent side of retail search**, measured 2026-11-29. The theme: the

@@ -620,3 +620,44 @@ Measured, not assumed:
 - **Vendor SaaS** (Algolia, Bloomreach, Constructor, Coveo, Lucidworks, Fast Simon). They dominate this
   plane commercially and none is open source. `Alpha-Park/genpark-bloomreach-ai-semantic-merchandising-search-reranker-skill`
   (0★, `NOASSERTION`, 2026-11-17) is a *Bloomreach-inspired* personal project, not a platform — not tabled.
+
+---
+
+## Added 2026-11-29 (pass 10) — packaging compliance & environmental-measurement platforms
+
+Real, installable systems that a retailer's packaging and sustainability team can run, in the Odoo /
+OpenMRS / Moodle sense: customisable platforms with AI layered on top, not libraries. Licences read as
+bytes; dates are `pushed_at` (any branch).
+
+| Platform | Repo | Licence (read, bytes) | Stars | `pushed_at` | Why it is on this shelf |
+|---|---|---|---|---|---|
+| **UK packaging EPR service (DEFRA)** | [DEFRA/epr-calculator-api](https://github.com/DEFRA/epr-calculator-api) + ~109 sibling repos | **OGL v3** (`LICENCE.md`, 337 B pointer) | 3★ (5★ on `epr-common-data-api`) | 2026-11-26 (44 of the estate pushed in 30 days) | ✅ **The only complete, legally operating EPR scheme implementation in the open, anywhere.** Fee calculator (**336,915 lines of C#**), producer journey, regulator service, payment service, data archive, obligation checker. OGL v3 allows commercial adaptation with attribution. Treat it as the reference architecture for any EPR engagement on earth, including the US. |
+| **OpenPPWR Community** | [open-ppwr/openppwr](https://github.com/open-ppwr/openppwr) | **Apache-2.0** (11356 B, full text) | 0★ / 1f | 2026-10-23 | ⚠️ **The only purpose-built open PPWR platform** — and its `compliance-core` is **19 lines**. Real monorepo (API/web/worker + 10 packages), tenant-aware with PostgreSQL RLS, 5,577 lines of SQL migrations. Honest about being a Community Public Beta with orchestration withheld. **Adopt for the data model; do not promise the engine.** |
+| **openLCA** | [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | **MPL-2.0** (`LICENSE.txt`, 16725 B) | 273★ / 70f | 2026-11-26 | ✅ The reference open LCA desktop platform — the Odoo of this plane: mature, customisable, with a real user base and a commercial sponsor (GreenDelta). Embed [`olca-modules`](https://github.com/GreenDelta/olca-modules) (MPL-2.0, 58★/**40f** — a used library, not an admired one) rather than driving the GUI. |
+| **Activity Browser** | [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | **LGPL-3.0** (`LICENSE.txt`, 7651 B) | 211★ / 76f | **2026-11-29** | ✅ The analyst's workbench over Brightway, committing the day of this pass. **LGPL — ship it as a tool your analysts run, not as a component inside a product.** The right answer when the client wants to own and inspect their own footprint modelling. |
+| **Frappe/ERPNext + packaging compliance app** | [saschafo/packaging_compliance](https://github.com/saschafo/packaging_compliance) | **AGPL-3.0** (34522 B) | 3★ / 0f | 2026-08-31 | ⚠️ PPWR tracking (materials, substance thresholds, recyclability grades) **as a Frappe app**, so it inherits a real ERP's master data instead of inventing its own. The pragmatic route for a client already on ERPNext. **AGPL network copyleft: fine inside a client's walls, fatal for a hosted Globant multi-tenant service.** |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (`LICENSE`, 11905 B) | 1150★ / 773f | 2026-11-28 | Already in this KB as an ERP/e-commerce suite; re-listed here **only to flag a mirror trap that would have mismeasured it.** |
+
+### ⚠️ The mirror trap, because it would have cost someone this platform
+
+`apache/ofbiz` reports **804★, Apache-2.0, `pushed_at` 2020-04-27, default branch `trunk`** — six and a half
+years idle, and it looks abandoned. **It is not the project.** The live repository is
+`apache/ofbiz-framework`: **1150★ / 773f, pushed 2026-11-28**, with `apache/ofbiz-plugins` (179★/223f,
+2026-11-27) beside it. The stale repo even holds the *larger* share of inbound links and a plausible star
+count, so a star-ranked search surfaces the corpse first. **Generalises to every Apache-family project in
+every industry: a foundation's GitHub presence is often a set of mirrors of varying freshness. Check for a
+`-framework`, `-core` or `-main` sibling before declaring an Apache project dead.** This is the same class
+as pass 10's Brightway finding (147★ metapackage, 19 months stale, live components beneath it) — **twice in
+one pass, so it is a pattern, not an accident: the repo carrying the stars is frequently not the repo
+carrying the code.**
+
+### The genuinely empty shelf on this plane
+
+- **No deposit-return / reverse-vending platform**, open or semi-open, in any jurisdiction. The UK's scheme
+  opens **1 October 2027** with a legally mandated return point in every participating grocery store, and
+  there is no open software for it — including none for the England/Wales **glass divergence**.
+- **No producer-side EPR platform for any US state.** The obligation is annual and arrives every 31 May.
+- **No open Recicla+ (Brazil) certificate accounting**, despite it being a tradeable instrument.
+- **No open eco-modulation fee calculator outside DEFRA's.** This matters commercially: PPWR makes
+  recyclability-grade modulation **mandatory**, so every EU producer will need this arithmetic, and the only
+  working open implementation of fee modulation on earth is a British government C# service.

@@ -1343,3 +1343,181 @@ vendor's number. Do not put the $300B figure in a deck.
   American retail executives (2–4 September 2026); Ramp's 49%-of-US-retailers-with-paid-AI-subscriptions
   (August 2026, up from 11% two years earlier); McKinsey's €240–320bn; TCS's 24%; Deloitte's 29%→76%;
   Adyen's 42% Mexico figure; Google Cloud/R/GA's 80%.
+
+---
+
+## Added 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
+
+Plane chosen by a bounded vocabulary probe of this KB **before any web search**: `EPR` 1, `deposit return`
+0, `DRS` 0, `eco-modulation` 0, `recycled content` 0, `circularity` 0, `recyclability` 0, `LCA` 0,
+`openLCA` 0, `Brightway` 0, `PCF` 0, `CSRD` 0, `landfill` 0, `Triman` 0, `SB 54` 0 — measured against
+`ESPR` **22**, `DPP` **20**, `repair` **25**, `reverse logistics` **14**. The KB held the product's
+*identity* and its *afterlife* and had never looked at **who pays for the packaging**.
+
+### 1. A deadline produces code from whoever must OPERATE the scheme, not from whoever must COMPLY with it [main finding, falsifiable]
+
+This is a **correction to pass 8's thesis**, not a confirmation of it. Pass 8 claimed "a near legal deadline
+produces open-source tooling faster than a profit opportunity does," evidenced by EUDR. Packaging EPR is the
+cleanest possible test: hard dates in **all four regions**, a mandatory annual filing, and arithmetic that
+is pure software. The thesis predicts healthy producer-side tooling. **It is not there.** What is there
+instead:
+
+| Who faces the duty | Open-source output, measured 2026-11-29 |
+|---|---|
+| **The state operating the scheme** (UK/DEFRA) | **110 repos**, 44 pushed in 30 days, fee engine **336,915 lines of C#**, OGL v3, committing *the day of this pass* |
+| **The producers who must comply** (EU PPWR, 7 US states, India, Brazil, Chile) | **one** Apache-2.0 platform at **0★** whose compliance core is **19 lines**, plus one 3★ AGPL Frappe app and two unlicensed Indian scripts |
+| **Nobody's duty — the science** (LCA, ~20 years old, no deadline) | openLCA **273★** MPL-2.0, Activity Browser **211★** LGPL, Brightway components BSD-3 — **three of them pushed the day of this pass** |
+
+**Ratio: the regulator's fee engine is ~17× the line count of the entire community compliance platform, and
+~10× its `.mjs` source.** The deadline-free scientific substrate is healthier than the deadline-driven
+compliance layer. So the mechanism is not "deadlines coordinate volunteers" — it is that **a party who must
+*run* a scheme ships code, because the scheme IS software; a party who must *file* into a scheme keeps its
+filing private, because the filing is commercially sensitive and the advantage is in not sharing it.** EUDR
+fitted pass 8's story only because EUDR pushes data collection onto *suppliers*, who gain from a shared
+tool; EPR pushes fee calculation onto *the state*, which publishes.
+
+**How to falsify this:** find a jurisdiction where the *producer* side of a dated packaging duty has
+produced a maintained, licensed, multi-contributor tool while the regulator published nothing. If that
+exists, this is wrong. **Prediction recorded for the next retail pass:** the first usable EPR automation to
+appear will wrap **DEFRA's public APIs** rather than any producer's filing pipeline.
+
+### 2. The UK government is the largest open-source EPR vendor in the world and no licence filter can see it [measured]
+
+`org:DEFRA`: **110 repos** matching `epr`, **99** named `epr*`, **44 pushed in the last 30 days**,
+`epr-frontend` and `epr-backend` both committed **2026-11-29**. Licence: **Open Government Licence v3**,
+declared in a **329–339-byte `LICENCE` file** — British spelling, and a *pointer* to the National Archives
+rather than the licence text. **Every single one reports `NOASSERTION` on the GitHub API**, because OGL v3
+is not an SPDX identifier GitHub detects. OGL v3 permits copying, adaptation and **commercial
+exploitation** with attribution.
+
+**Three defects this KB already recorded all fire on the same file**: pass 8's British-spelling name list,
+pass 8's "a short LICENCE is a pointer", and the `NOASSERTION`-is-80%-wrong rule. A
+`MIT OR Apache-2.0 OR BSD` filter discards the largest body of working EPR code in existence.
+**Generalise to all twelve industries: government estates are systematically invisible, and the legal KB's
+`org:hmcts` finding (1,827 MIT repos) was the same phenomenon wearing a licence GitHub *can* read.**
+
+### 3. The repo carrying the stars is frequently not the repo carrying the code — twice in one pass [measured]
+
+- `brightway-lca/brightway2`: **147★, 19 months stale** (2025-04-10), on `master` — while `brightway2-calc`
+  (28★), `-data` (22★) and `-io` (44★) are on `main` and pushed within 11 days. **The metapackage holds 5×
+  the stars of its live components.**
+- `apache/ofbiz`: **804★, `pushed_at` 2020-04-27** — a mirror. The project is `apache/ofbiz-framework`,
+  **1150★/773f, pushed 2026-11-28**.
+
+Both would be scored dead by a star-ranked, date-filtered sweep. **Rule: before declaring a project dead,
+look for a `-framework`, `-core`, `-calc` or `-main` sibling, and check which branch is default.** Pass 8
+warned that stars track consumer attention; this is the sharper version — **stars accumulate on the name,
+maintenance happens on the component.**
+
+### 4. A non-open licence on a standards document does not block a commercial implementation [new licence shape]
+
+`wbcsd/data-exchange-protocol` (the PACT Network spec, 29★) carries a **bespoke, non-OSI, 15,868-byte**
+licence. Reading it rather than its badge: §2.1 permits reproducing and sharing **the spec itself only
+`Non-Commercially`**, but §2.1(d) separately permits sharing a **"Separate Derivative"** — §1.8 defines
+this as *"a software program … that uses or implements the information included in the Licensed Material
+without including, displaying, or performing the Licensed Material"* — **commercially.** So you may not
+resell the document; you may build and sell a conformant implementation, with an attribution notice (§3.2).
+**Two teeth: §3.3 lets the Licensor demand that attribution be removed or changed on request, and §6 gives
+the licence a terminable Term** (§2.1(d)/§3.2 survive only for derivatives created before termination).
+
+**This is the exact inverse of pass 8's MCP trap.** There, a *permissive* licence conveyed nothing because
+it wrapped a closed engine. Here a *restrictive* licence conveys the only right that matters. Both read
+`NOASSERTION`. **RULE: read the derivative clause before abandoning a spec — and read the scope clause
+before trusting a permissive one.** Pass 10 found the trap's other form too:
+`HiQ-AI/jimu-lca-mcp` is a genuine full-text Apache-2.0 grant over a client for a closed Chinese SaaS LCA
+engine — **third consecutive pass to find this shape, and still MCP-specific, because the manifest is the
+part that gets open-sourced.**
+
+### 5. The badge beat the bytes — first time in this KB, and it was my own script's fault [defect, fixed]
+
+My licence reader reported `mlco2/ecologits` as **AGPL**. It is **MPL-2.0** (first line of the file says
+so). **Cause: MPL-2.0 §1.12 defines "Secondary License" by naming the GNU GPL, LGPL and Affero GPL** — so
+any matcher testing `GNU Affero` before `Mozilla Public License` misclassifies **every MPL-2.0 file in
+existence as AGPL.** That would have condemned **openLCA**, the best-known platform in this plane, as
+network copyleft and removed it from consideration. Patched mid-pass (test Mozilla first) and re-verified.
+**The lesson is not "distrust the API" — pass 8 over-learned that. It is: reconcile badge and bytes, and
+when they disagree, find out which is wrong and why.** Copy this fix into every industry.
+
+### 6. Fifth dead slug, and this time the whole organisation evaporated [measured]
+
+A search result offered `ZeroTwentyFifty/pact_methodology` with a licence (MIT), a purpose and an update
+date — **and linked that title to the URL `ZeroTwentyFifty/pathfinder_framework`.** The title and the href
+named different repos and **both 404 on `ls-remote`**, as does the org itself. The company's blog post
+arguing for open-source carbon-footprint exchange is still indexed; its code is gone. **Fifth catch after
+pass 8's two and cycle 9's two. When a result's title and URL disagree, trust neither.** Net effect: the
+only surviving MIT PACT implementation is `marleyg/pfx`, a Microsoft *sample*, dead 20 months.
+
+### 7. Deposit return schemes: a dated, region-wide, total vacuum [informed gap]
+
+**Zero open-source DRS or reverse-vending software, anywhere, under any licence** — not even an abandoned
+repo, which is itself unusual. Against that: the **UK scheme opens 1 October 2027** at a 20p deposit
+(PET/steel/aluminium, 150 ml–3 l, administered by Exchange for Change), with a mandated return point in
+every participating grocery store; **Wales runs a separate scheme, also October 2027, which includes
+glass** while England/Scotland/NI exclude it. Ireland has operated since **1 February 2024** (~1.6 bn
+containers by mid-2025); Germany achieves **98%** return. **A retailer trading in Cardiff and Bristol has
+the same SKU in scope and out of scope**, which is a product-data problem with 10 months of lead time and
+no incumbent software.
+
+### 8. LATAM is ahead of its narrative for the fifth consecutive retail pass [measured + sourced]
+
+Brazil's **Decreto 12.688/2025** obliged **22% recycled content in 2026** (→40% by 2040) and **32%
+recovery in 2026** (→50% by 2040), with duties live from **January 2026** for large companies and **July
+2026** for SMEs — *both already past*, with **regionally unequal** targets (North far below Southeast).
+Chile is in its **fourth** compliance year under DS 12/2020. Meanwhile North America's 2026 obligation
+(31 May) has **passed** and its next real date is a **PRO program date**, not a statute. **Four passes in a
+row this KB has found the LATAM clock ahead of the NA one, and four times the regional narrative said the
+opposite.** Stop treating LATAM as the late region in retail compliance.
+
+### 9. Where a public dataset exists, an agent tier appears — pass 8's rule, re-confirmed on different data [measured]
+
+Pass 8: Open Food Facts (a public dataset) produced **8 third-party MCP servers**; the buying office (no
+public dataset) produced none. Pass 10, same test, different plane: **emission factors are published**, and
+the factor/footprint agent tier has **6 of 9 repos permissively licensed** (4× MIT, 1× Apache-2.0, 1×
+MPL-2.0). **EPR fee schedules and tonnage filings are not published, and that tier has zero agents.** Two
+industries, two planes, same mechanism. **Budget for building the data layer first wherever the client's
+plane has no open reference dataset.**
+
+### 10. Regulatory direction split by region, and this time no region retreated [measured]
+
+Unlike pass 8 — where NA *retreated* (FSMA 204 slipping to 2028) — every region's packaging clock here is
+moving **forward**, at different speeds: EMEA has a live prohibition (PPWR Art. 12(8), since 2026-08-12)
+and an implementing act due **31 December 2026, 32 days out**; LATAM has live numeric duties; APAC has
+India live and Australia deferred to **FY27** with **APCO explicitly declining to introduce a fee model
+before July 2027**; NA has passed its 2026 filing and awaits ~January/March 2027 California dates. **The
+only genuine retreat found anywhere was Australian — and it is a fee-model deferral, not a requirement
+change.** Commercial read: **do not sell an Australian fee engine in 2026; there is no fee to compute yet.**
+
+### 11. Sources disagree on the headline numbers in three of four regions — treat the percentages as unverified [informed gap]
+
+This plane's secondary sources are compliance-vendor blogs and law-firm alerts, and they **contradict each
+other on the numbers a client would be billed against**:
+- **India:** rigid recycled content is reported as **30%→60% by 2028-29** by two sources and **40% in
+  2026-27** by two others; some tables visibly **conflate recycling targets with recycled-content
+  targets**, which is the likely origin of the 40%.
+- **EU:** recycled-content minimums start **1 January 2030** per most sources, **1 January 2029 or 24
+  months after the implementing act** per another.
+- **NA:** California's next milestone is given as 1 January 2027 (membership), January 2027 (fees) **or**
+  1 March 2027 (first fund payment), and the PRO plan date as **13 October 2026** or **1 August 2026**.
+- **Chile:** 2026 non-household targets given as metal 51% / plastic 32% / paper 65% by one guide and as
+  materially different collection-vs-valorisation splits by another.
+
+**Only the EU PPWR dates were corroborated against a primary-adjacent source** (the Commission DG ENV FAQ
+of March 2026 and the Official Journal reference, Regulation (EU) 2025/40). **Quote no percentage in this
+plane without reading the gazette, the DOF, the Diário Oficial, DS 12/2020 or the Official Journal.** Pass 8
+reached the same verdict about ANVISA and NOM-051; **this is now a standing property of retail compliance
+intel, not a one-off.**
+
+### Source-quality notes for this section
+
+- **Primary or primary-adjacent:** EU PPWR Regulation (EU) 2025/40 dates (DG ENV FAQ, March 2026);
+  Brazilian Decreto 12.688/2025 recovery and recycled-content figures (Ministry of Environment notice);
+  Chilean Ley 20.920/DS 12/2020 framework (MMA manual).
+- **Secondary, flagged in-line:** all US state deadline variants, all Indian percentage variants, Chilean
+  2026 target splits, the CPCB Common EPR Portal date, and the claim that CPCB issued recycled-content
+  audit guidelines by 2026-09-30 (**unconfirmed — check the CPCB site**).
+- **Measured by me, reproducible:** every repo line count, licence byte count, star/fork count, `pushed_at`
+  date, the DEFRA estate counts, and the EUDR repo-creation count.
+- **Not examined, and said so:** Japan and South Korea dated obligations (coverage gap, not low activity);
+  Canadian provincial EPR (Ontario/BC run mature schemes — never searched this pass); France AGEC/Triman
+  specifics; textile EPR beyond Chile's undecreed declaration; packaging **tax** regimes (UK Plastic
+  Packaging Tax, Spain, Italy) as distinct from EPR fees.

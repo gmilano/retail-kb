@@ -1744,3 +1744,159 @@ findings point at completely different projects and the vendor pitch for both is
   `typesense/typesense` → `v31`, `Smile-SA/elasticsuite` → `2.11.x`. Four instances across the KB now.
 - **Check whether a permissive repo's value ships in the repo.** Two consecutive passes found a permissive
   wrapper around a closed model (pass 8's food plane; `xerj` here). Make it a default probe.
+
+---
+
+## Pattern 43 — The EPR fee-and-tonnage engine, built on the regulator's own code
+
+**The gap this closes.** Every obligated producer in the EU, seven US states, India, Brazil and Chile must
+report packaging **tonnage by material** and pay a fee **modulated by recyclability**. Searched
+`extended producer responsibility`, `EPR packaging`, `eco-modulation`, `SB 54`: there is **no producer-side
+open implementation anywhere**. The only working open fee-modulation code on earth belongs to a government.
+
+**The substrate — all verified this pass, licences read as bytes.**
+
+1. **Reference model:** [`DEFRA/epr-calculator-api`](https://github.com/DEFRA/epr-calculator-api) — **OGL
+   v3** (commercial adaptation permitted *with attribution*), **840 C# files / 336,915 lines**, pushed
+   2026-11-26. Read its `EPR.Calculator.API.Data/DataModels` and `Migrations` for the shape of a
+   producer-tonnage-material-fee schema that a regulator actually accepts. Pair with
+   [`DEFRA/epr-common-data-api`](https://github.com/DEFRA/epr-common-data-api) (5★, the estate's most-watched
+   repo) for the integration surface.
+2. **Project skeleton:** [`open-ppwr/openppwr`](https://github.com/open-ppwr/openppwr) — **Apache-2.0**
+   (11356 B, full text). Take its ten-package decomposition (`packaging-master`, `supplier-evidence`,
+   `assessment`, `dossier`, `reconciliation`) and its **5,577 lines of SQL** migrations.
+   ⚠️ **Do not take its engine: `packages/compliance-core/src/index.mjs` is 19 lines.**
+3. **Material identity:** [`gs1/gs1-syntax-engine`](https://github.com/gs1/gs1-syntax-engine) — Apache-2.0,
+   54★, already in this KB since pass 8 (**still 54★ — flat, checked**). A fee is levied per material per
+   SKU, so the SKU key must be parsed, not regexed.
+4. **Factors, if the fee is modulated on environmental cost:** `brightway-lca/brightway2-calc` +
+   `-data` + `-io` (**BSD-3-Clause**, the cleanest commercial licence in the plane, all pushed within 11
+   days of this pass).
+
+**Wiring.**
+```
+PIM/ERP master data ──► packaging-master schema (openppwr)
+                          │  material, polymer, weight per SKU component
+                          ▼
+   gs1-syntax-engine ──► SKU/GTIN key ──► tonnage roll-up by material × market × period
+                          ▼
+   fee ruleset modelled on epr-calculator-api  ──►  modulated fee + audit trail
+                          ▼
+   per-jurisdiction filing projection (Pattern 45)
+```
+
+**Agent role — and keep it narrow.** The LLM does **not** compute the fee; a tonnage figure is arithmetic
+and must be reproducible. Give it three jobs: (a) **classify** a supplier's packaging-spec document into
+material categories, which is genuinely fuzzy; (b) **explain** why a SKU's fee moved between periods;
+(c) **flag** SKUs whose declared material is implausible for their category. Keep (a) human-reviewed —
+misclassifying a polymer changes a statutory figure.
+
+**What to sell, by region.** EMEA: build **on** DEFRA and target the recyclability-grade modulation PPWR
+makes **mandatory**. NA: size to the **31 May** annual cycle so the build lands in Q1 2027. **Not
+Australia** — APCO has deferred its fee model past July 2027, so there is no fee to compute.
+
+---
+
+## Pattern 44 — A recycled-content claim you can actually defend
+
+**The gap this closes, and it is already enforceable.** Since **12 August 2026** PPWR Art. 12(8) has
+**prohibited labels that mislead about recyclability, recycled content, compostability or reusability** — no
+implementing act required, in force today. Brazil's Decreto 12.688/2025 has required **22% recycled content
+since January 2026** (large companies; July 2026 for SMEs). India requires a **percentage label** plus
+conformity to **IS 14534:2023**. **A retailer cannot evidence a percentage it never recorded per SKU** —
+and `Onecombatboot/epr-plastic-audit` exists precisely because **hollow EPR certificates** are a real
+phenomenon in India.
+
+**The substrate.**
+
+1. [`odal-node/dpp-core`](https://github.com/odal-node/dpp-core) — **Apache-2.0** (10786 B = canonical
+   Apache *minus appendix*, **not** a scoped grant; I checked the tail), **158,217 lines of Rust**, pushed
+   **2026-11-29**. Gives you ESPR validation rules, **Ed25519/JWS signing**, GS1 Digital Link, and a
+   calculation kernel (`crates/dpp-calc`: ruleset, **calculation receipts**, assessment clock). The signed
+   receipt is the whole point — it is what makes the claim defensible rather than asserted.
+2. [`malinoto/tracepass-open`](https://github.com/malinoto/tracepass-open) — **Apache-2.0** (11343 B),
+   compliance validator + **GS1 EPCIS 2.0 event mapper**, UNTP profiles as JSON-LD and W3C Verifiable
+   Credential schemas.
+3. [`openepcis/openepcis-core`](https://github.com/openepcis/openepcis-core) — Apache-2.0, in this KB since
+   pass 8, pushed 2026-11-28. The event substrate the mapper targets.
+4. **Evidence intake:** `openppwr`'s `supplier-evidence` package for the document side.
+
+**Wiring.** Supplier declaration (+ certificate) → `tracepass-open` validator → EPCIS 2.0 events into
+`openepcis-core` → `dpp-core` ruleset computes the percentage and emits a **signed calculation receipt** →
+receipt is what you publish on the label, cite in the EPR filing, and hand a regulator.
+
+⚠️ **The semantic trap, same class as pass 8's AI(15)-vs-AI(17) warning.** **Recycled content is not one
+number.** Pre-consumer vs post-consumer content, chemical vs mechanical recycling, and mass-balance
+attribution vs physical content are **different claims with different legal standing** — and PPWR Art. 7(9)
+makes the EU's treatment of recycling-technology sustainability an explicit open question until the
+**31 December 2026** implementing act lands. A mapper that averages them produces a number that is
+defensible nowhere. **Model the basis as a required field and refuse to compute without it.**
+
+**Agent role.** Extract claimed percentages and their basis from supplier PDFs; cross-check a supplier's
+certificate against its own prior declarations; **draft** the regulator-facing justification. The agent
+never sets the number — `dpp-core` does, and signs it.
+
+---
+
+## Pattern 45 — One packaging record, five regulatory projections
+
+**The reusable commercial asset of this plane**, and the direct analogue of pass 8's "one artefact, four
+regulatory theories". A single typed record of **what material, what weight, what recycled-content basis,
+placed on which market, in which period** satisfies, by projection:
+
+| Projection | Jurisdiction | Live date |
+|---|---|---|
+| EPR tonnage filing + modulated fee | UK (and EU member-state schemes) | live now |
+| Recycled-content claim + misleading-claims defence | EU, PPWR Art. 12(8) | **live since 2026-08-12** |
+| Producer report (tonnage by covered material) | OR / CO / CA / MD and 3 more US states | annual, **31 May** |
+| Recycled content % label + IS 14534:2023 conformity | India | live |
+| 22% recycled content + 32% recovery, **regional** targets | Brazil, Decreto 12.688/2025 | **live since Jan 2026** |
+| Valorisation targets by material | Chile, DS 12/2020 | 4th compliance year |
+
+**Fully permissive stack, no copyleft:** `odal-node/dpp-core` (Apache-2.0) + `malinoto/tracepass-open`
+(Apache-2.0) + `gs1/gs1-syntax-engine` (Apache-2.0) + `brightway-lca/brightway2-*` (BSD-3-Clause), with
+`DEFRA/epr-calculator-api` (OGL v3, attribution) as the fee-logic reference. **Avoid**
+`saschafo/packaging_compliance` (AGPL-3.0) in any hosted multi-tenant build, and
+`LCA-ActivityBrowser/activity-browser` (LGPL) as a linked component — the latter is fine as a tool analysts
+run.
+
+⚠️ **Two divergences that must be fields, not assumptions.** (1) **Brazil's targets are regional** — North
+is materially below Southeast, so a national average is the wrong unit of compliance. (2) **The UK DRS
+splits on glass** from 1 October 2027: in scope in Wales, out of scope in England/Scotland/NI. Both are
+*the same SKU with different obligations*, which is exactly what a projection model handles and a
+per-market spreadsheet does not.
+
+---
+
+## Pattern 46 — The emission-factor agent, done with a licence you can keep
+
+**The gap this closes.** Looking a factor up and **citing its source** is the repeated manual step behind
+every eco-modulation submission and recycled-content justification. The most directly useful open project
+for it — `Nikeandocean/carbon-factor-matcher`, LLM semantic matching of activity lines to emission factors
+— has **no licence file under ten spellings on any branch**, and shipping to PyPI grants nothing. So the
+pattern is to rebuild its idea on licensed parts.
+
+**The substrate.** [`greencalculus/greencalculus-mcp`](https://github.com/greencalculus/greencalculus-mcp)
+(**MIT**, 1069 B — 12 tools returning factors **with their sources**) and/or
+[`agirgol/mcp-carbon-server`](https://github.com/agirgol/mcp-carbon-server) (**MIT**, 1070 B, GHG Protocol)
+as the agent-facing surface; [`GreenDelta/olca-modules`](https://github.com/GreenDelta/olca-modules)
+(**MPL-2.0**, 58★/40f) or `brightway-lca/brightway2-io` (**BSD-3**) underneath for the real inventory
+databases and impact methods; [`mlco2/codecarbon`](https://github.com/mlco2/codecarbon) (**MIT**, 1956★)
+and [`mlco2/ecologits`](https://github.com/mlco2/ecologits) (**MPL-2.0**) to report the footprint of the AI
+you are selling the client.
+
+**Wiring.** Activity line (material, mass, process) → MCP factor lookup returning **factor + source +
+vintage** → Brightway/openLCA computation → result cached with its provenance → cited in the Pattern 44
+receipt.
+
+**Non-negotiable design rule.** The agent returns a factor **only with its source and vintage**, and
+**refuses when it cannot cite one**. An uncited emission factor is worse than no number: it reads as
+evidence and collapses under audit. This is why `greencalculus-mcp`'s source-returning design is worth more
+than its 0★ suggests.
+
+⚠️ **Licence boundary to brief before adopting:** `mlco2/ecologits` and the openLCA modules are
+**MPL-2.0** — file-level copyleft, so modified MPL files must be published while your own files need not be.
+`brightway2-*` is **BSD-3-Clause** and has no such condition; **prefer Brightway where the client requires a
+clean proprietary boundary.** And note `HiQ-AI/jimu-lca-mcp`, which looks ideal for this pattern
+(Apache-2.0, full 11,356-byte text): **its grant covers an MCP client for a closed SaaS engine.** Ask what
+runs behind the tool declaration — third consecutive pass to meet this shape.

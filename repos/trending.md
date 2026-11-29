@@ -10,6 +10,40 @@ updated: 2026-11-29
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
+
+**Infrastructure moving this week on retail's packaging-compliance plane**, measured 2026-11-29 by
+`gh api search/repositories`, with **every licence read as bytes**. Dates are `pushed_at` (any branch) —
+*not* default-branch activity.
+
+| Layer | Repo | Licence (read, bytes) | Stars | `pushed_at` | Note |
+|---|---|---|---|---|---|
+| 🟢 **Moving hard — the regulator** | [DEFRA/epr-backend](https://github.com/DEFRA/epr-backend) + [DEFRA/epr-frontend](https://github.com/DEFRA/epr-frontend) | **OGL v3** (`LICENCE`, 329 B pointer) | 1★ each | **2026-11-29** | Both committed **the day of this pass**. Part of a **110-repo** UK EPR estate, **44 pushed in the last 30 days**. All read `NOASSERTION` on the API. |
+| 🟢 Moving — the fee engine | [DEFRA/epr-calculator-api](https://github.com/DEFRA/epr-calculator-api) | **OGL v3** (337 B pointer) | 3★ / 0f | 2026-11-26 | **840 C# files / 336,915 lines.** The only working open implementation of EPR fee modulation on earth. |
+| 🟢 Moving — the passport bridge | [odal-node/dpp-core](https://github.com/odal-node/dpp-core) | **Apache-2.0** (10786 B = Apache **minus appendix**, not scoped) | 2★ / 0f | **2026-11-29** | **158,217 lines of Rust**, pushed hours before this pass. ESPR validation, JWS signing, GS1 Digital Link, and a compliance-calculation kernel. The freshest large permissive codebase in the plane. |
+| 🟢 Moving — LCA engine | [brightway-lca/brightway2-calc](https://github.com/brightway-lca/brightway2-calc) | **BSD-3-Clause** (1458 B) | 28★ / 25f | **2026-11-29** | Pushed the day of this pass. **BSD-3 — the cleanest commercial basis in this whole plane.** |
+| 🟢 Moving — LCA workbench | [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | **LGPL-3.0** (7651 B) | 211★ / 76f | **2026-11-29** | Also pushed the day of this pass. |
+| 🟢 Moving — LCA platform | [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | **MPL-2.0** (`LICENSE.txt`, 16725 B) | 273★ / 70f | 2026-11-26 | openLCA. Embed `olca-modules` (58★/**40f**) rather than the GUI. |
+| New here — PPWR platform | [open-ppwr/openppwr](https://github.com/open-ppwr/openppwr) | **Apache-2.0** (11356 B, full) | 0★ / 1f | 2026-10-23 | 34,172 lines `.mjs` + 5,577 SQL — **and a 19-line `compliance-core`.** |
+| New here — EPCIS mapper | [malinoto/tracepass-open](https://github.com/malinoto/tracepass-open) | **Apache-2.0** (11343 B, full) | 0★ / 0f | 2026-11-21 | Compliance validator + **GS1 EPCIS 2.0 event mapper** + UNTP profiles as JSON-LD/W3C VC schemas. Wires to `openepcis/openepcis-core`, in this KB since pass 8. |
+| ⚠️ New here — the PACT spec | [wbcsd/data-exchange-protocol](https://github.com/wbcsd/data-exchange-protocol) | **BESPOKE, NON-OSI** (15868 B) | 29★ / 14f | 2025-12-11 | **Spec text restricted to non-commercial sharing; a conformant implementation is expressly permitted commercially (§2.1(d)).** Read the full analysis in `repos/foundations.md`. |
+| 🔴 Stale leader | [brightway-lca/brightway2](https://github.com/brightway-lca/brightway2) | **BSD-3-Clause** | 147★ / 50f | **2025-04-10** | **The metapackage holds 5× the stars of its components and is 19 months dead**, on `master` while the live code is on `main`. Depend on components. |
+| 🔴 Mirror trap | [apache/ofbiz](https://github.com/apache/ofbiz) vs [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Apache-2.0 both | 804★ vs **1150★/773f** | 2020-04-27 vs **2026-11-28** | The 804★ repo is a **2020 mirror**. Star-ranked search surfaces the corpse first. Check for a `-framework`/`-core` sibling before calling an Apache project dead. |
+
+**EUDR prediction check — pass 8 recorded a falsifiable claim and it is holding, with a caveat that
+sharpens it.** Pass 8 predicted EUDR tooling would *accumulate into Q1 2027* then flatten once the
+2026-12-30 date passes. Re-measured today, 31 days before that date: **6 EUDR repos created since
+2026-11-01** (`shabirazizi1/eudr_gee`, `N2026-2025/eudr-deforestation-radar`,
+`Sebastianelli-Nicola/FarmRoots-EUDR-Deforestation-AI`, `codesphere-u/eudr-trace` MIT,
+`coelho85/EUDR_free_check` Apache-2.0, `moeiz16/Plotline` MIT), four of them in the last three weeks, and
+pass 8's named repos are all still alive (`Vortx-AI/eudr-plugin` 2026-11-26, `coelho85/EUDR_free_check`
+2026-11-26, `georoots/editor` 2026-11-25, now reading GPL-3.0). **Accumulation: CONFIRMED. But every one of
+the six sits at 0★ and only three carry a licence.** So the refinement: **a deadline accumulates
+repositories, not adoptable ones.** Counting repos would have scored this plane healthy; counting
+*licensed, starred* repos scores it near zero. Also note `gs1/gs1-syntax-engine` has gone **54★ → 54★**
+since pass 8 (flat, my anti-fabrication check) while still committing (2026-11-26).
+
+
 ## 2026-11-29 (pass 9) — the search, discovery & relevance plane
 
 **Infrastructure moving this week on retail's search plane**, measured 2026-11-29 by

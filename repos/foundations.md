@@ -1335,3 +1335,126 @@ for the obligations and their dates, and `compose/patterns.md` Pattern 38 for th
    `apache/lucene-solr` in 2021 and the stars stayed with the old repo. Stars measure a repository's age
    and marketing, not a project's maturity. Never rank a layer by stars alone; this plane would come out
    exactly backwards.
+
+---
+
+## Added 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
+
+Every licence below was **read as bytes from the repository**, never taken from the API badge. Stars/forks
+and dates come from `gh api -X GET search/repositories -f q='repo:owner/name'`, the only star source that
+works in this environment. **The date column is `pushed_at`, which counts a push to any branch** — it is
+*not* default-branch activity, and pass 8 proved those diverge by up to nine months. Line counts are from
+shallow clones I made and counted myself.
+
+### Tier 1 — the regulator's own code, which is the largest reusable asset in this plane
+
+**The United Kingdom runs its statutory packaging-EPR scheme on open-source software it publishes itself.**
+`org:DEFRA` holds **110 repositories** matching `epr` in the name, **99** named `epr*`, and **44 pushed
+within the last 30 days**.
+
+| Repo | Licence (file read, bytes) | Stars | `pushed_at` | Size measured | What it is |
+|---|---|---|---|---|---|
+| [DEFRA/epr-calculator-api](https://github.com/DEFRA/epr-calculator-api) | **OGL v3** (`main/LICENCE.md`, 337 B pointer) | 3★ / 0f | 2026-11-26 | **840 C# files, 336,915 lines** | **The statutory fee engine.** Tonnage by material by producer, with modulation; 374 of its C# files mention fee/tonnage/disposal-fee vocabulary. The single most valuable artefact this pass found. |
+| [DEFRA/epr-backend](https://github.com/DEFRA/epr-backend) | **OGL v3** (`main/LICENCE`, 329 B pointer) | 1★ / 0f | 2026-11-29 | — | Service backend. **Committed on the day of this measurement.** |
+| [DEFRA/epr-frontend](https://github.com/DEFRA/epr-frontend) | **OGL v3** (`main/LICENCE`, 329 B) | 1★ / 0f | 2026-11-29 | — | Producer-facing journey. Also committed the day of measurement. |
+| [DEFRA/epr-common-data-api](https://github.com/DEFRA/epr-common-data-api) | **OGL v3** (`main/LICENCE.md`, 339 B) | 5★ / 0f | 2026-11-18 | — | Shared data API — the best-starred repo in the estate, which tells you where integrators actually look. |
+| [DEFRA/epr-regulator-service](https://github.com/DEFRA/epr-regulator-service) | **OGL v3** (`main/LICENCE.md`, 339 B) | 4★ / 0f | 2026-11-13 | — | The *regulator* side: enrolment, review, approval. No commercial equivalent exists in the open. |
+| [DEFRA/epr-payment-service](https://github.com/DEFRA/epr-payment-service) | **OGL v3** (`main/LICENCE.md`, 339 B) | 4★ / 0f | 2026-11-11 | — | Fee payment handling. |
+| [DEFRA/epr-packaging-data-archive](https://github.com/DEFRA/epr-packaging-data-archive) | **OGL v3** (read via `LICENCE`) | 0★ / 1f | 2026-09-21 | — | Packaging data APIs incl. submission status for compliance-scheme members. A *data service*, not a product. |
+
+🔴 **THE RULE THIS ESTABLISHES, AND IT GENERALISES TO EVERY INDUSTRY IN THIS NETWORK: the entire UK
+government software estate is invisible to a licence filter.** Every one of those repos reports
+**`NOASSERTION`** on the GitHub API, because **OGL v3 is not an SPDX identifier GitHub detects**. The
+licence is declared in a **329–339-byte file named `LICENCE`** — British spelling, and a *pointer* to
+`nationalarchives.gov.uk`, not the licence text. So the file trips **three** separate defects this KB has
+already recorded: pass 8's British-spelling name list, pass 8's "a short LICENCE is a pointer", and the
+`NOASSERTION`-is-80%-wrong rule. **OGL v3 permits copying, adaptation and commercial exploitation with
+attribution** — it is permissive in substance. A filter for `MIT OR Apache-2.0 OR BSD` discards the largest
+body of working EPR code that exists. **Check `org:hmcts` and `org:DEFRA`-shaped sources by hand in every
+industry; the legal KB already found 1,827 MIT repos under HMCTS, and this is the same phenomenon wearing a
+licence GitHub cannot read.**
+
+### Tier 2 — the private/community compliance layer, which is thin and honest about it
+
+| Repo | Licence (file read, bytes) | Stars | `pushed_at` | Size measured | Verdict |
+|---|---|---|---|---|---|
+| [open-ppwr/openppwr](https://github.com/open-ppwr/openppwr) | **Apache-2.0** (`main/LICENSE`, 11356 B — full canonical text) | 0★ / 1f | 2026-10-23 | **34,172 lines `.mjs` + 5,577 lines SQL**, 343 files | **The only purpose-built open PPWR platform in existence.** Monorepo: `apps/{api,web,worker}` and ten packages (`compliance-core`, `assessment`, `dossier`, `packaging-master`, `reconciliation`, `supplier-evidence`, `security`, `database`, `observability`, `testing`), tenant-aware with verified PostgreSQL RLS/FORCE RLS. ⚠️ **But `packages/compliance-core/src/index.mjs` is NINETEEN LINES.** The scaffolding is real and the compliance core is a stub; the README says so, calling itself an open-core Community Public Beta "under active development" with multi-tenant deployment orchestration **not included**. Adopt as a *schema and project skeleton*, never as an engine. |
+| [saschafo/packaging_compliance](https://github.com/saschafo/packaging_compliance) | **AGPL-3.0** (`main/LICENSE`, 34522 B) | 3★ / 0f | 2026-08-31 | — | Frappe/ERPNext app tracking packaging materials, substance thresholds and recyclability grades for PPWR. **AGPL-3.0 — the same 34522-byte fingerprint pass 8 found on `MustrHQ/kitchen-safety`.** Network copyleft: fine for an internal client deployment, fatal for a hosted multi-tenant Globant product. |
+| [talk2omkarrane/eprtrack](https://github.com/talk2omkarrane/eprtrack) | 🔴 **NO LICENCE FILE** (ten spellings, all branches) | 0★ / 1f | 2026-11-26 | — | India EPR compliance tracker + plastic EPR calculator. **Actively worked on three days before this pass** and legally unusable. The clearest demand signal in the plane. |
+| [Onecombatboot/epr-plastic-audit](https://github.com/Onecombatboot/epr-plastic-audit) | 🔴 **NO LICENCE FILE** | 0★ / 0f | 2026-10-11 | — | Unsupervised detection of **hollow EPR certificates** in Indian plastic compliance — rules + isolation forest + graph autoencoder, on synthetic data. A research sketch of a real fraud problem. Unusable, and worth reading for the problem statement. |
+
+### Tier 3 — the standards bridge from passport to EPR duty
+
+| Repo | Licence (file read, bytes) | Stars | `pushed_at` | Size measured | Verdict |
+|---|---|---|---|---|---|
+| [odal-node/dpp-core](https://github.com/odal-node/dpp-core) | **Apache-2.0** (`main/LICENSE`, 10786 B) | 2★ / 0f | **2026-11-29** | **158,217 lines of Rust** | **The freshest and largest permissive codebase in this plane — pushed hours before this pass ran.** Stateless Rust libraries for EU ESPR passports: domain model, validation rules, Ed25519/JWS signing, GS1 Digital Link, and **compliance calculators** (`crates/dpp-calc` with a ruleset kernel, calculation receipts and an assessment clock). Recycled-content fields appear in its schemas. ⚠️ **Byte-count note so nobody flags this as truncated: 10786 B is canonical Apache-2.0 *minus the "APPENDIX: How to apply" section* (`grep -c APPENDIX` → 0), not a scoped grant.** I checked the tail: it ends in the standard boilerplate notice with no added scope language. Contrast pass 8's `Vortx-AI/eudr-plugin`, 953 B, which *was* scoped. |
+| [malinoto/tracepass-open](https://github.com/malinoto/tracepass-open) | **Apache-2.0** (`main/LICENSE`, 11343 B — full text) | 0★ / 0f | 2026-11-21 | — | Open building blocks: a compliance validator and a **GS1 EPCIS 2.0 event mapper**, plus UNTP extension profiles for 12 product categories as JSON-LD contexts and W3C Verifiable Credential schemas. Wires directly to `openepcis/openepcis-core`, already in this KB since pass 8. |
+| [wbcsd/data-exchange-protocol](https://github.com/wbcsd/data-exchange-protocol) | ⚠️ **BESPOKE, NON-OSI** (`main/LICENSE.md`, 15868 B) | 29★ / 14f | 2025-12-11 | — | The official technical specification of the **PACT Network** for product carbon footprint exchange. **See the licence analysis below — this one is important and counter-intuitive.** |
+| [spherity/product-pass](https://github.com/spherity/product-pass) | 🔴 **NO LICENCE FILE** | 8★ / 2f | **2021-05-10** | — | Recycled-plastic traceability via DIDs and verifiable credentials. **Archived, and the archive date misleads:** a search summary reported it "archived by the owner on Apr 27, 2026", which is when the *archive flag* was set — the last actual push was **2021-05-10, five and a half years ago.** Another instance of pass 8's rule: an activity-looking date that is not activity. |
+
+⚠️ **A NEW LICENCE SHAPE, AND IT IS THE EXACT INVERSE OF PASS 8'S MCP TRAP.** Pass 8 found a *permissive*
+licence that conveyed nothing, because it covered a wrapper around a closed engine. `wbcsd/data-exchange-protocol`
+is the opposite: a **restrictive, bespoke, non-OSI licence that nonetheless conveys the one right you
+actually need.** Reading the text: §2.1 grants a non-exclusive, worldwide, royalty-free, irrevocable licence
+to reproduce and share **the specification itself only `Non-Commercially`** (§1.6) — but §2.1(d) separately
+permits sharing a **"Separate Derivative"**, defined in §1.8 as *"a software program … that uses or
+implements the information included in the Licensed Material without including, displaying, or performing
+the Licensed Material"* — **"all whether Non-Commercially or" commercially.** So: **you may not resell the
+spec document; you may absolutely build and sell a conformant implementation**, subject to an attribution
+notice (§3.2). Two teeth to brief legal on: **§3.3 lets the Licensor demand you remove or modify that
+attribution on request**, and §6 gives the licence a **Term** that can terminate, with §2.1(d)/§3.2
+surviving only for derivatives created **before** termination. GitHub reports this as `NOASSERTION`, which
+tells you neither the restriction nor the permission. **RULE: a non-open licence on a standards document
+does not block an implementation of that standard — read the derivative clause before abandoning a spec.**
+
+### Tier 4 — the measurement substrate, which is the healthiest tier and has no deadline at all
+
+This is where eco-modulation and recycled-content numbers ultimately come from. It is **twenty years old,
+scientific, permissively licensed, and committing today.**
+
+| Repo | Licence (file read, bytes) | Stars | `pushed_at` | Verdict |
+|---|---|---|---|---|
+| [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | **MPL-2.0** (`master/LICENSE.txt`, 16725 B) | 273★ / 70f | 2026-11-26 | **openLCA** — the reference open LCA desktop platform, and the best-known name in the plane. MPL-2.0 is file-level copyleft: you may link and ship around it, but modified MPL files must be published. Workable for a Globant product; brief legal on the file-level boundary. |
+| [GreenDelta/olca-modules](https://github.com/GreenDelta/olca-modules) | **MPL-2.0** (`master/LICENSE.txt`, 16725 B) | 58★ / 40f | 2026-11-26 | openLCA's Java libraries — **the part you actually embed.** Note the 40 forks against 58 stars (0.7:1), the inverse of UnoPim's 57:1: this is a *used* library, not an admired one. |
+| [brightway-lca/brightway2-calc](https://github.com/brightway-lca/brightway2-calc) | **BSD-3-Clause** (`main/LICENSE`, 1458 B) | 28★ / 25f | **2026-11-29** | The Brightway calculation engine. **Pushed the day of this pass.** The most permissive licence in the tier — BSD-3 is the cleanest basis for a commercial product in this entire plane. |
+| [brightway-lca/brightway2-data](https://github.com/brightway-lca/brightway2-data) | **BSD-3-Clause** (`main/LICENSE`, 1455 B) | 22★ / 36f | 2026-11-27 | Inventory database and impact-method management. |
+| [brightway-lca/brightway2-io](https://github.com/brightway-lca/brightway2-io) | **BSD-3-Clause** (`main/LICENSE.txt`, 1497 B) | 44★ / 50f | 2026-11-18 | Import/export — in practice the first component you touch, and the best-starred of the three. |
+| [brightway-lca/brightway2](https://github.com/brightway-lca/brightway2) | **BSD-3-Clause** | 147★ / 50f | **2025-04-10** | ⚠️ **THE METAPACKAGE IS THE DEAD ONE.** 147★ — five times its components — and **19 months stale**, on default branch `master` while the live components are on `main`. **Depend on the components, cite the stars of nothing.** A fourth instance of this KB's "the headline repo is not the live repo" pattern. |
+| [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | **LGPL-3.0** (`main/LICENSE.txt`, 7651 B) | 211★ / 76f | **2026-11-29** | GUI over Brightway, pushed the day of this pass. LGPL — usable as a *tool your analysts run*, not a component you link into a product. |
+| [marleyg/pfx](https://github.com/marleyg/pfx) | **MIT** | 0★ / 0f | **2024-03-25** | A community copy of Microsoft's .NET sample for a PACT-conformant Pathfinder application. **Twenty months dead.** The only MIT PACT implementation left standing, and it is a sample. |
+
+🔴 **A FIFTH DEAD SLUG, DESCRIBED IN FULL BY A SEARCH SUMMARY — AND THE WHOLE ORG IS GONE.** A search result
+gave me `ZeroTwentyFifty/pact_methodology` with a licence (MIT), a purpose ("open-source Python
+implementation of the WBCSD PACT Methodology") and an update date (Apr 2025). **It does not exist.** Nor
+does `ZeroTwentyFifty/pathfinder_framework` — *which was the URL the same result linked to under that
+title*, so the title and the href disagreed with each other and **both are dead.** `ls-remote` 404s on
+`pact_methodology`, `pathfinder_framework`, `pact-methodology` and the org's own name. The company's blog
+post arguing "why open source is critical for product carbon footprint exchange" is still indexed. **This is
+the fifth such catch after pass 8's `MrBridgeHQ/open-food-facts-mcp` and `mytechnotalent/iot-00002-cold-chain-monitor`
+and cycle 9's two. Verify every slug with `ls-remote` before it reaches a table — and when a result's title
+and URL name different repos, trust neither.**
+
+### ⚠️ A measurement defect in MY OWN script, fixed mid-pass — copy this fix into every industry
+
+My licence reader classifies by matching the licence *body*, per pass 8's "read the bytes, never the
+status". It reported **`mlco2/ecologits` as AGPL. It is MPL-2.0** — first line of the file is
+"Mozilla Public License Version 2.0". **Cause: MPL-2.0 defines "Secondary License" in §1.12 by *naming* the
+GNU GPL, LGPL and Affero GPL** (line 69 of the file: *"Lesser General Public License, Version 2.1, the GNU
+Affero General…"*). Any pattern order that tests `GNU Affero` before `Mozilla Public License` misreads
+**every MPL-2.0 file in existence as AGPL** — which would have wrongly condemned openLCA, the single
+best-known platform in this plane, as network copyleft. **FIX: test `Mozilla Public License` FIRST, before
+any GNU pattern.** Re-verified after patching: `ecologits` 16724 B → MPL-2.0, `olca-app`/`olca-modules`
+16725 B → MPL-2.0. The GitHub API had this one right and my file read had it wrong, which is the **first
+time in this KB that the badge beat the bytes** — so the rule is not "distrust the API", it is
+**"reconcile them, and when they disagree, find out why."**
+
+### Searches run and what came back empty, stated as gaps
+
+| Query family | Result |
+|---|---|
+| `EPR` / `extended producer responsibility` + open source, producer-side, US states | **0 repos.** No open implementation for SB 54, Oregon, Colorado, Maine, Minnesota or Washington. |
+| `deposit return scheme` / `DRS` / `reverse vending` + open source | **0 repos, not even a dead one.** UK scheme starts 2027-10-01; Ireland has run since 2024. Nothing open anywhere. |
+| `eco-modulation` fee calculator, non-governmental | **0 repos.** The only working fee-modulation code in the open is DEFRA's. |
+| `Recicla+` / Brazilian recycling-credit certificate accounting | **0 repos.** A tradeable certificate with no open implementation. |
+| PACT / Pathfinder implementations | **1 alive-ish** (`marleyg/pfx`, MIT, dead 20 months) + **1 vanished org** (ZeroTwentyFifty). The official spec repo is Tier 3 above. |
+| Japan / South Korea EPR tooling and 2026-27 deadlines | **Declared coverage gap** — see `intel/market.md` APAC. Both run mature schemes; I found no dated obligations and no tooling, and that is my measurement, not their market. |
