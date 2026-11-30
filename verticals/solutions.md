@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -661,3 +661,60 @@ carrying the code.**
 - **No open eco-modulation fee calculator outside DEFRA's.** This matters commercially: PPWR makes
   recyclability-grade modulation **mandatory**, so every EU producer will need this arithmetic, and the only
   working open implementation of fee modulation on earth is a British government C# service.
+
+## Added 2026-11-30 (pass 11) — the HR, clock and payroll platform layer, and why it inverts this file's usual advice
+
+This file's standing finding is that retail's *commerce* platform layer is unusually permissive. **The
+labour platform layer is the opposite, and it is the sharpest licence inversion recorded in this KB.**
+Searching the platform tier for a system that holds the clock, the leave and the payslip returns ten
+substantial systems. **Nine are copyleft or source-available. The two permissive ones are small.**
+
+### Platforms — permissive (the only two, and both carry a caveat)
+
+| Platform | Repo | Licence (bytes read) | Stars | Last push | What you get |
+|---|---|---|---|---|---|
+| OpenClockwork | [patrickschiller/openclockwork](https://github.com/patrickschiller/openclockwork) | **Apache-2.0** (11,311 B) | 17★ | 2026-11-23 | Self-hosted time tracking and attendance for teams. **The only permissive clock-of-record found.** Caveat: 17★ and young — this is an adoption risk, not a licence risk |
+| Jorani | [jorani/jorani](https://github.com/jorani/jorani) | **MIT** (1,098 B) | 413★ | 2026-04-04 | Leave and overtime management, multi-language, established. Caveat: ~8 months since last push, and it covers **leave and overtime only** — not scheduling, not payroll |
+
+### Platforms — copyleft or source-available (viable, but structure the engagement around it)
+
+| Platform | Repo | Licence (bytes read) | Stars | Consequence for an engagement |
+|---|---|---|---|---|
+| Frappe HR | [frappe/hrms](https://github.com/frappe/hrms) | GPL-3.0 (34,916 B) | 9,137★ | The best-maintained full HRMS: attendance, leave, payroll, self-service payslips. Sits on `frappe/erpnext` (41,745★, GPL-3.0), already held in this KB. Deploy-and-configure is clean; **shipping a derived product is not** |
+| Horilla | [horilla/horilla-hr](https://github.com/horilla/horilla-hr) | LGPL-2.1 (26,525 B) | 1,532★ | Django suite incl. attendance, payroll, biometrics. **LGPL permits linking from proprietary code** — the most workable copyleft here if you keep modifications at the boundary |
+| OrangeHRM | [orangehrm/orangehrm](https://github.com/orangehrm/orangehrm) | GPL-3.0 (35,822 B) | 1,165★ | Long-established; mature module coverage |
+| Kimai | [kimai/kimai](https://github.com/kimai/kimai) | AGPL-3.0 (34,522 B) | 5,189★ | The best-supported open time tracker, and the one the whole MIT agent tier points at. **AGPL reaches network use** — if you host it for the client's staff, the obligation is live |
+| solidtime | [solidtime-io/solidtime](https://github.com/solidtime-io/solidtime) | AGPL-3.0 (34,366 B) | 9,159★ | Modern time tracker, same AGPL network reach |
+| Ever Gauzy | [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) | AGPL-3.0 (34,522 B) | 8,910★ | Broad work/time/payroll platform |
+| MintHCM | [minthcm/minthcm](https://github.com/minthcm/minthcm) | AGPL-3.0 (35,182 B) | 440★ | **The only MCP/A2A-native HCM measured**, and it advertises "no vendor lock-in" while its AGPL closes the commercial door — the most useful *reference architecture* in the tier |
+| Akaunting | [akaunting/akaunting](https://github.com/akaunting/akaunting) | **BSL 1.1 — not open source** (3,653 B) | 10,354★ | **Do not put this in a proposal.** Production use capped at two users / one company / one thousand invoices; no white-labelling; no accounting service. Change License is **GPLv3**, so waiting four years yields copyleft, not permissive |
+
+**Odoo's HR and payroll modules** inherit Odoo Community's LGPL-3.0 rather than carrying a separately read
+grant; this KB's existing Odoo guidance and its AGPL-isolation pattern apply unchanged. Flagged as
+**licence inherited from the platform, not byte-read this pass.**
+
+**TimeTrex is a measured dead end, not an option.** All three GitHub variants fail on either licence or
+liveness: `maestrano/timetrex` (AGPL-3.0, last push 2016-04-19), `aydancoskun/timetrex-community-edition`
+(AGPL-3.0, 2023-01-08), and `timetrex/TimeTrex` under the vendor's own account (**no licence**,
+2018-11-06). Licences here are API-reported, not byte-read, because none of them is adoptable regardless.
+Listicles still rank TimeTrex as a leading open-source option; its best-maintained copy has not moved in
+nearly three years.
+
+### What this means for how you add the AI layer here
+
+The usual advice in this file — take a permissive platform, put agents on top — **does not survive this
+tier.** The adoptable platforms are a 17★ clock and a leave tracker; everything with real module coverage
+is GPL, AGPL or BSL. Three consequences, in order of how often they will decide a deal:
+
+1. **Let the client own the system of record.** If the retailer already runs a workforce suite, integrate;
+   the MIT agent tier in `agents/top.md` exists precisely because wrapping someone else's clock is the
+   only permissive position available. Two independent MIT MCP servers for 7shifts and one each for
+   FactorialHR and PeopleSoft are the shape of that work.
+2. **If something must be self-hosted, split the clock from the compute.** `openclockwork` (Apache-2.0)
+   or `jorani` (MIT) as the record, `timefold-solver` (Apache-2.0) as the roster engine, and the
+   permissive MIT connector `KhaledBinAmir/biometric_integration` where clock hardware is involved —
+   noting that connector targets **Frappe HRMS**, so adopting it pulls a GPL core in behind it. That seam
+   is where the licence decision actually lands.
+3. **Horilla is the copyleft to pick if a copyleft is unavoidable**, because LGPL-2.1 permits linking from
+   proprietary code where GPL-3.0 and AGPL-3.0 do not. Verified genuine: 26,525 B, first line
+   `GNU LESSER GENERAL PUBLIC LICENSE`, Version 2.1.

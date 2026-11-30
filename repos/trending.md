@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,55 @@ updated: 2026-11-29
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-11-30 (pass 11) — the labour obligation plane
+
+**The licence gradient is the measurement.** Reading the plane as solver → system of record → law, the
+licence changes systematically and the star count runs the other way:
+
+| Tier | Ceiling | Licence shape | Example |
+|---|---|---|---|
+| Solver | 3,512★ | Permissive without exception | `apache/incubator-kie-optaplanner` Apache-2.0 |
+| System of record | 41,745★ | Copyleft almost without exception | `frappe/erpnext` GPL-3.0 |
+| The law | 0★ | Near-empty, and worker-side | `lobojoel2003/Shiftowed` |
+
+**🔴 The top of the `payroll` query is not open source.** `akaunting/akaunting`, **10,354★**, pushed
+2026-11-27, reports `NOASSERTION` and serves a **3,653 B Business Source License 1.1**: production use
+capped at *two users, or one company, or one thousand invoices*, no rebranding, no accounting service.
+Change Date four years; **Change License GPLv3**. *New cheap detector: `NOASSERTION` at ~3.6 KB is a BSL
+signature* — its own byte band, above MIT (1.0–1.2 KB) and below Apache (10–11 KB).
+
+**Freshly pushed, permissive, and worth watching:**
+
+| Repo | Licence | Stars | Push | Why it matters |
+|---|---|---|---|---|
+| [TimefoldAI/timefold-solver](https://github.com/TimefoldAI/timefold-solver) | Apache-2.0 | 1,887★ | 2026-11-30 | Pushed the day of this measurement; the solver tier is alive |
+| [patrickschiller/openclockwork](https://github.com/patrickschiller/openclockwork) | Apache-2.0 | 17★ | 2026-11-23 | **The only permissive self-hosted time-and-attendance system in the plane** |
+| [rodrigo-arenas/pyworkforce](https://github.com/rodrigo-arenas/pyworkforce) | MIT | 93★ | 2026-11-29 | Queuing/rostering primitives |
+| [galojix/roster-wizard](https://github.com/galojix/roster-wizard) | MIT | 65★ | 2026-11-28 | Skill mix, staff requests, shift-sequence rules |
+| [openjornada/openjornada-admin](https://github.com/openjornada/openjornada-admin) | AGPL-3.0 | 3★ | 2026-11-20 | One of three repos published the same day for Spain's *registro de jornada* |
+
+**`working time directive compliance` returns zero repositories.** The EU has had a predictability
+directive since 2019 and opened infringement proceedings against eight member states in July 2026; the
+open-source response to it, measured by that query, is empty. Spain's `openjornada` trio (above) is the
+only EMEA artefact located, and it targets the national time-record duty rather than the directive.
+
+**Two trap classes recorded for re-use:**
+
+- **The permissive satellite.** `tobybatch/kimai2`, **177★, clean MIT (1,066 B)**, ranks third on `kimai` —
+  above it sit `kimai/kimai` (AGPL-3.0) and `kimai1` (GPL-3.0, dead). It is **not** a relicensed fork
+  (`fork: false`, independent since 2018): it is Docker/Helm **packaging**, whose MIT covers the deployment
+  scaffolding and not Kimai's AGPL source, and its README **retired it on 2024-01-08** in favour of
+  upstream. Real licence, real stars, wrong object. *A licence filter is not a product filter.*
+- **"Workforce" now often means a fleet of AI agents.** `topic:workforce-management` ranks
+  `momotech/LinkWork` (Apache-2.0, 124★) and `yangyunice/WorkMesh` (MIT, 95★) — both permissive, both
+  maintained, neither rosters a human — above anything that staffs a store. Any count of "retail workforce
+  supply" taken from that topic is inflated.
+
+**Anti-fabrication check against this KB's own history.** Pass 9 recorded `workforce scheduling
+stars:>=150` as "**one repo worldwide**, `Staffjoy/v2`, MIT, 1686★, dead since 2022-12-06". Re-measured
+today: `Staffjoy/v2` is **1,684★** (down 2, star counts drift), still `git ls-remote` LIVE, still last
+pushed **2022-12-06** — four years dead, unchanged. The claim holds.
 
 ## 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
 

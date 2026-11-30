@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -1900,3 +1900,175 @@ than its 0★ suggests.
 clean proprietary boundary.** And note `HiQ-AI/jimu-lca-mcp`, which looks ideal for this pattern
 (Apache-2.0, full 11,356-byte text): **its grant covers an MCP client for a closed SaaS engine.** Ask what
 runs behind the tool declaration — third consecutive pass to meet this shape.
+
+## Pattern 47 — Ordinance rules as data, read from the claimant's implementation
+
+**What this advances.** Pattern 13 ended by nominating step 3 — "labour rules as data, per country" — as
+"the billable work [that] does not generalise", with nothing to point at. As of 2026-11-30 **there is
+something to point at, and it was written for the other side of the table.**
+
+**The asset.** [lobojoel2003/Shiftowed](https://github.com/lobojoel2003/Shiftowed) ships
+`packages/rules/` under **MIT** (verified: `packages/rules/LICENSE`, 1,098 B) containing one JSON file per
+US jurisdiction. All ten verified present and substantial on 2026-11-30:
+
+| Jurisdiction | Rule file | Bytes | Notice | Premium shape (per the rule file) |
+|---|---|---|---|---|
+| NYC, fast food | `us-ny-nyc-fast-food.json` | 13,391 | 14 days | $10/$15 added or moved; $20/$45/$75 cut; $100 "clopening" under 11 h |
+| NYC, retail | `us-ny-nyc-retail.json` | 6,493 | 72 hours | No premium — cancelling or adding hours inside 72 h is itself a violation |
+| Philadelphia | `us-pa-philadelphia.json` | 9,788 | 14 days | 1 h pay added/moved; half-time per hour lost; $40 under 9 h |
+| Oregon (statewide) | `us-or-oregon.json` | 10,438 | 14 days | 1 h pay; half-time per hour lost; time-and-a-half inside 10 h |
+| Seattle | `us-wa-seattle.json` | 9,536 | 14 days | 1 h pay (pro-rated); half-time per hour lost; time-and-a-half inside 10 h |
+| Chicago | `us-il-chicago.json` | 11,738 | 14 days | 1 h pay; half-time if cut under 24 h; 1.25× whole shift under 10 h |
+| Evanston | `us-il-evanston.json` | 8,095 | 14 days | 1 h pay; cut under 24 h pays shift hours up to 4; time-and-a-half inside 11 h |
+| Los Angeles (city), retail | `us-ca-los-angeles.json` | 8,243 | 14 days | 1 h pay added/moved; half-time per hour lost |
+| Los Angeles County, retail | `us-ca-los-angeles-county.json` | 6,854 | 14 days | As city, separate instrument |
+| San Francisco, formula retail | `us-ca-san-francisco.json` | 9,197 | 2 weeks | 1 h pay (1–6 days' notice); 2 or 4 h under 24 h |
+
+**Wiring.**
+
+1. **Read the rules, re-derive the obligation.** Load the MIT rule files as the *starting shape* of a
+   jurisdiction model: covered employer tests, notice window, premium triggers, clopening gap. They tell
+   you what fields a compliant roster record must carry.
+2. **Re-validate every number against the municipal code before it reaches a client.** Secondary guides
+   already disagree (Chicago's notice is given as 10 days by one vendor guide and 14 by another and by
+   these files). The rule files are a well-organised *secondary* source, not the statute.
+3. **Feed the model into the solver as constraints, not as reports.** `timefold-solver` (Apache-2.0)
+   already takes hard/soft constraints — notice-window breach becomes a hard constraint, premium cost
+   becomes a soft one, so the optimiser *prices* a late change instead of merely flagging it afterwards.
+4. **Keep the licence seam visible.** The MIT grant covers `packages/rules/` **only**. The surrounding
+   application is **GPL-3.0-or-later**. Consume the package, not the repository; GitHub's API reports the
+   root GPL and will mislead a dependency review in *both* directions.
+
+**The hard boundary — read their rules, do not ship their posture.** These artefacts compute *what a worker
+is owed*. The client-side deliverable computes *what the roster will cost and which changes are
+unlawful*. Same arithmetic, opposite party, and the difference must be explicit in the engagement:
+**do not ship a worker-facing claim calculator to an employer, and do not represent an employer-side tool
+as protecting workers.**
+
+---
+
+## Pattern 48 — The permissive clock: a workforce stack with no copyleft in it
+
+**The gap this closes.** Pass 11 read ten HR/clock/payroll platforms. Nine were GPL, AGPL, LGPL or BSL.
+A client who needs self-hosting *and* a shippable derived product has exactly two permissive options, and
+both are small. This is the only all-permissive assembly available.
+
+**Wiring.**
+
+1. **Clock of record:** [patrickschiller/openclockwork](https://github.com/patrickschiller/openclockwork)
+   — **Apache-2.0** (11,311 B), 17★, pushed 2026-11-23. Self-hosted time tracking and attendance. State
+   the adoption risk plainly: 17★ and young. You are adopting it for its **licence and its small
+   surface**, not its ecosystem.
+2. **Leave and overtime:** [jorani/jorani](https://github.com/jorani/jorani) — **MIT** (1,098 B), 413★.
+   Established and multi-language; last push 2026-04-04, so budget maintenance. Covers leave and overtime
+   **only** — it is not a scheduler and not a payroll.
+3. **Roster engine:** [TimefoldAI/timefold-solver](https://github.com/TimefoldAI/timefold-solver) —
+   **Apache-2.0** (11,357 B), 1,887★, pushed 2026-11-30, with
+   [timefold-quickstarts](https://github.com/TimefoldAI/timefold-quickstarts) (Apache-2.0, 609★) as the
+   starting point.
+4. **Demand maths:** [rodrigo-arenas/pyworkforce](https://github.com/rodrigo-arenas/pyworkforce) — **MIT**
+   (1,070 B), 93★, pushed 2026-11-29 — queuing and rostering primitives that convert footfall into
+   required staff per interval, upstream of the solver. For skill-mix and shift-sequence rules,
+   [galojix/roster-wizard](https://github.com/galojix/roster-wizard) (MIT, 65★) is a working reference.
+5. **Agent layer:** keep it to explanation and negotiation, per Pattern 13 — the solver decides
+   feasibility, the agent explains why a shift is unfilled and re-runs it.
+
+**🔴 The seam that decides the licence outcome.** If the engagement needs physical clock hardware, the
+obvious connector is [KhaledBinAmir/biometric_integration](https://github.com/KhaledBinAmir/biometric_integration)
+(**MIT**, 1,071 B, 17★, EBKN/Suprema/ZKTeco) — **but it integrates into Frappe HRMS, which is GPL-3.0.**
+The connector's MIT grant does not travel to what it connects to. Adopt it and you have pulled a GPL core
+in behind an MIT front door. Either talk to the hardware directly from `openclockwork`, or accept Frappe
+HR and re-plan the engagement as deploy-and-configure.
+
+**Do not pitch this as integration.** As Pattern 13 established for the solver, this is product
+development. Pass 11 only strengthens that: there is no permissive platform to integrate *with*.
+
+---
+
+## Pattern 49 — One roster model, four LATAM statutory projections (a dated 2026–27 window)
+
+**Why now.** LATAM is running the largest simultaneous change to lawful working hours of any region, and it
+lands directly on retail, where shift variability is highest. Dates and figures **conflict between
+secondary sources** and are recorded as conflicts, not resolved:
+
+| Country | Change | Dates as reported | Source conflict |
+|---|---|---|---|
+| Brazil | **Emenda Constitucional nº 141** ends the 6x1 scale; max week 44 → 40 h, two paid weekly rest days | One source: from **2026-12-15** the max drops 44 → **42 h** with **5x2** as the general rule | ⚠️ Sources differ on the step sequence and the end date |
+| Colombia | General limit **42 h/week from July 2026**, no pay cut — completing the gradual schedule set by a 2021 law | In force | ⚠️ One source notes the maximum **still permits a 6-day spread** |
+| Chile | Reduction toward 40 h | One source: 45 → **42 h in 2026** under a 2023 law; another: 48 → 40 h, transition began 2024, concludes **April 2028** | ⚠️ Starting figure and end date both disputed |
+| Mexico | Constitutional reform 48 → 40 h | One source: effective **2027-01-01**; another: approved Feb 2026, 40 h reached ~2030. **Does not end 6x1** | ⚠️ Effective date disputed |
+
+**The retail-specific trap, and it is the whole point:** *reducing weekly hours is not the same as ending
+the six-day week.* Chile and Colombia still allow the week to be spread across six days. A programme that
+models "40 hours" and nothing else will produce rosters that are lawful on hours and unlawful on rest-day
+pattern.
+
+**Wiring.**
+
+1. **One roster model, four projections.** Model contracted hours, rest-day pattern, consecutive-day
+   limits and premium triggers as *data per country*, exactly as Pattern 13 step 3 requires and Pattern 47
+   now has a reference shape for. Then project the same store's demand under each country's rule set.
+2. **Solver, not spreadsheet:** `timefold-solver` (Apache-2.0). The deliverable clients actually buy is
+   the **cost delta** — how much more labour the same trading hours require under 42 h and a 5x2 pattern.
+3. **No open-source shortcut exists here, and say so.** Measured: `ponto eletronico` (1,172 repos) has a
+   ceiling of 173★ **with no licence**, dead since 2022-02-09; `folha de pagamento` tops out at 20★;
+   `odoo-brazil-hr` is AGPL-3.0 and dead since 2019-05-10. **LATAM leads the region on statute and trails
+   it badly on tooling** — the inverse of the packaging-EPR plane, where pass 10 found LATAM ahead on both.
+4. **Verify every figure in the primary gazette before it reaches a proposal** — *Diário Oficial da União*,
+   *Diario Oficial*, DOF. This KB has now reached that same verdict in three consecutive retail compliance
+   planes; treat it as a standing property, not a caveat.
+
+**Time sensitivity.** The earliest reported Brazilian step is **2026-12-15 — fifteen days after this
+measurement.** If a Brazilian retail client is in scope, this is the most date-urgent item in this KB.
+
+---
+
+## Pattern 50 — The written-consent evidence pack (the employer-side answer to a worker-side plane)
+
+**The situation this exists for.** In NYC the open-source artefacts compute what the *worker* is owed, and
+there is **no employer-side compliance engine at any licence**. Meanwhile the enforcement that is
+independently corroborated is real money: NYC fast-food and retail employers settling Fair Workweek claims
+for **nearly $2 million**, DCWP recovering **over $8.5 million** in worker restitution since 2026-01-01,
+and a franchisee settlement of **over $1.5 million covering roughly 760 workers**. The exposure is not a
+fine schedule, it is **restitution across every affected shift**, which makes it a records problem.
+
+**What is sold.** Not "compliance", and not a lower probability of enforcement. **The ability to produce,
+per schedule change, the evidence that consent was obtained and the premium was paid or correctly not
+owed** — within whatever window an investigator gives.
+
+**Wiring.**
+
+1. **Immutable schedule versioning.** Every posted roster and every subsequent change timestamped and
+   retained, because the premium is computed from the *difference* between versions. `openclockwork`
+   (Apache-2.0) or the client's existing system of record holds it; the rule is append-only.
+2. **Consent capture that distinguishes a yes from a maybe.** This is the hard part and it has a public
+   reference: [ebeirne/worker-consent-kit](https://github.com/ebeirne/worker-consent-kit) (**MIT**,
+   1,068 B) classifies a short English/Spanish/mixed reply as `yes`/`no`/`conditional`/`unclear` and
+   records consent **only when the yes is plain** — anything with a time, a limit, a hedge or a question
+   routes back to a human. **Borrow its evaluation discipline, which is the genuinely transferable part:**
+   its headline metric is **"wrong yes = 0"** — a no, a condition or a maybe recorded as consent — scored
+   against a held-out set written after the rules were frozen. Published results on its own sets: 0 wrong
+   yeses across 230 replies, with recall on first reply dropping to 9 of 24 on the hardest set.
+   **That trade is the correct one here**: a missed real yes costs a follow-up message, a wrong yes
+   manufactures the evidence of a violation.
+3. **Premium computation per jurisdiction** from Pattern 47's rule model, re-validated against the
+   municipal code.
+4. **The evidence pack itself** — per change: prior version, new version, notice interval, premium
+   computed, consent artefact and its classification, and the rule version applied.
+5. **Bilingual by requirement, not as a feature.** The reference implementation handles Spanish and mixed
+   replies because the workforce does. In US retail and fast food this is a correctness requirement.
+
+**Four written refusals, to keep the engagement honest.**
+
+- Do **not** promise compliance; promise **evidentiary capability within a stated window**.
+- Do **not** auto-record consent from an ambiguous reply — that is the one error that creates liability
+  rather than reducing it.
+- Do **not** ship the worker-side calculators to an employer (see Pattern 47's boundary).
+- Do **not** quote the **$70.5 million** figure that circulates in this plane's own repository prose: it
+  is **uncorroborated by independent search**. Quote the ~$2M settlement, the >$8.5M recovered since
+  2026-01-01, and the >$1.5M/760-worker settlement.
+
+**Why this is the pattern that travels.** It is the same structure the legal KB arrived at for algorithmic
+tax audit — the state or the claimant automates first, and what the client needs is not time saved but
+**provable position**. This is its second independent appearance in a different industry, and in this one
+the counterparty is not an authority but the workforce itself.

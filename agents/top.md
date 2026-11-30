@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -704,3 +704,66 @@ private filing, nothing does.
   is a statutory web service that will never ship one.
 - **No deposit-return agent, because there is no deposit-return software.** See the EMEA gap in
   `intel/market.md`.
+
+## Added 2026-11-30 (pass 11) — the labour obligation plane: agents for the shift, the clock and the ordinance
+
+Pass 10 left this plane nominated and unopened: `payroll`, `time and attendance`, `fair workweek`,
+`predictive scheduling` and `secure scheduling` each returned **0** occurrences in this KB, while the
+*solver* side was already held (`Timefold` 24 hits, `Staffjoy` 6, Pattern 13). The virgin ground was
+therefore **the law of the shift, not the optimisation of it**. All rows verified 2026-11-30: existence by
+`git ls-remote` (verifier validated against a deliberate non-existent control, which returned DEAD),
+stars/licence/last-push from one `search/repositories` call, and **every LICENSE file read by byte length
+and first line** — which is how this pass caught a Business Source Licence sitting at the top of the
+`payroll` query.
+
+### Tier 1 — permissive, maintained, adoptable
+
+| Agent / tool | Repo | Licence | Stars | Last push | What it actually does |
+|---|---|---|---|---|---|
+| kemai | [AlexandrePTJ/kemai](https://github.com/AlexandrePTJ/kemai) | MIT (1,075 B) | 111★ | 2026-11-16 | Kimai desktop client — a native front end for the AGPL Kimai time-tracking server |
+| kimai_mcp | [glazperle/kimai_mcp](https://github.com/glazperle/kimai_mcp) | MIT (1,077 B) | 49★ | 2026-11-19 | MCP server for Kimai: timesheet management, projects, activities — the clock exposed as tools |
+| kimai-clock | [Foraum-GmbH/kimai-clock](https://github.com/Foraum-GmbH/kimai-clock) | MIT (1,067 B) | 47★ | 2026-11-29 | macOS menu-bar app to create and manage Kimai 2 time entries from the desktop |
+| biometric_integration | [KhaledBinAmir/biometric_integration](https://github.com/KhaledBinAmir/biometric_integration) | MIT (1,071 B) | 17★ | 2026-11-26 | Bridges EBKN, Suprema and ZKTeco clock hardware into Frappe HRMS; real-time or scheduled attendance sync |
+| mcp-factorial | [t4dhg/mcp-factorial](https://github.com/t4dhg/mcp-factorial) | MIT (1,076 B) | 4★ | 2026-11-21 | MCP server for FactorialHR: employee directory and org structure, and it **deliberately excludes payroll** |
+| jp-payroll-mcp | [kishida-devil/jp-payroll-mcp](https://github.com/kishida-devil/jp-payroll-mcp) | MIT (1,063 B) | 3★ | 2026-09-03 | Japanese payroll/social insurance: 47 prefectures' rates, withholding, standard monthly remuneration, overtime premium, paid leave, minimum wage — **and returns the statutory article or administrative circular (通達) as the basis** |
+| Peoplesoft-MCP | [CGSOG-JumpStarts/Peoplesoft-MCP](https://github.com/CGSOG-JumpStarts/Peoplesoft-MCP) | MIT (1,061 B) | 1★ | 2026-06-01 | Lets an assistant query and reason over a PeopleSoft HCM database |
+| sevenshifts-mcp | [NoBanks/sevenshifts-mcp](https://github.com/NoBanks/sevenshifts-mcp) | MIT (1,084 B) | 0★ | 2026-05-31 | MCP server for 7shifts API v2 (restaurant scheduling + payroll); 8 tools covering company, locations, departments, users, shifts |
+| 7shifts-mcp-server | [berober2003/7shifts-mcp-server](https://github.com/berober2003/7shifts-mcp-server) | MIT (1,067 B) | 0★ | 2026-07-20 | A second, independent MCP server for 7shifts scheduling and labour data |
+| worker-consent-kit | [ebeirne/worker-consent-kit](https://github.com/ebeirne/worker-consent-kit) | MIT (1,068 B) | 0★ | 2026-11-26 | Reads a short English/Spanish/mixed shift-cover reply as `yes`/`no`/`conditional`/`unclear`, plus **NYC Fair Workweek extra-pay rules as code** and a scorer whose headline metric is "wrong yes = 0" |
+
+Ten real rows. No row below was padded: the ceiling in this plane is 111★ and seven of the ten sit under 50★.
+
+### The structural finding: this agentic layer wraps the vendor, not the statute
+
+The legal/tax pass (legal KB, pass 18) measured an agentic layer that **organised by jurisdiction** — one
+MCP server per country, each talking to a *state* endpoint (ELSTER, SEFAZ, the Indian IRP, NTA circulars),
+and *none* of them wrapping Avalara, Vertex or Sovos. **This plane is the mirror image.** Here the servers
+organise **by vendor**: 7shifts (twice, independently, by two authors who appear not to know of each
+other), FactorialHR, PeopleSoft, Kimai (three separate clients). Exactly **one** of the ten rows encodes a
+statute — `jp-payroll-mcp`, for Japan — and exactly one encodes an ordinance — `worker-consent-kit`, for
+New York City.
+
+The mechanism is the one the fleet has now measured in two directions: **where the state publishes an
+addressable endpoint, the agentic layer wraps the state; where the state publishes nothing, it wraps
+whichever incumbent already holds the data.** Labour scheduling law publishes no schema and no endpoint in
+any jurisdiction measured this pass, so the integration surface defaults to the SaaS vendor's API.
+
+### Two decoy classes that would have contaminated this table
+
+- **"Workforce" has drifted to mean a fleet of AI agents.** `topic:workforce-management` (477 repos) now
+  returns [momotech/LinkWork](https://github.com/momotech/LinkWork) (Apache-2.0, 124★, "enterprise AI
+  workforce platform — containerized roles, declarative skills") and
+  [yangyunice/WorkMesh](https://github.com/yangyunice/WorkMesh) (MIT, 95★, "AI-era employment platform")
+  above every tool that schedules actual store staff. Both are real, permissive and maintained; neither
+  rosters a human. A naive count of "retail workforce supply" is inflated by them.
+- **"MIT" in a repo name is a university, not a licence.**
+  `abusufyanvu/6S191_MIT_DeepLearning` (275★) ranked in the top three of **both** `time attendance` and
+  `predictive scheduling`. It is MIT's 6.S191 deep-learning course. A pipeline that reads the licence from
+  the repo name would have tabulated it twice.
+
+Two previously recorded decoys also resurfaced here, confirming them across industries:
+`Sfedfcv/redesigned-pancake` (284★, no licence — the legal KB established its entire content is a pasted
+GitHub documentation page) ranked **6th on `employee scheduling`**, and
+`ManojKumarPatnaik/Major-project-list` (266★) ranked 7th. Both were first caught in a different industry on
+a different query. In an empty plane, star-ordering reliably surfaces foreign material — third and fourth
+confirmations.

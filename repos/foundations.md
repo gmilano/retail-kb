@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -1458,3 +1458,132 @@ time in this KB that the badge beat the bytes** — so the rule is not "distrust
 | `Recicla+` / Brazilian recycling-credit certificate accounting | **0 repos.** A tradeable certificate with no open implementation. |
 | PACT / Pathfinder implementations | **1 alive-ish** (`marleyg/pfx`, MIT, dead 20 months) + **1 vanished org** (ZeroTwentyFifty). The official spec repo is Tier 3 above. |
 | Japan / South Korea EPR tooling and 2026-27 deadlines | **Declared coverage gap** — see `intel/market.md` APAC. Both run mature schemes; I found no dated obligations and no tooling, and that is my measurement, not their market. |
+
+## Added 2026-11-30 (pass 11) — the labour obligation layer, and the licence gradient that runs through it
+
+**The headline measurement of this pass.** Read the plane as three tiers — the *solver* that computes a
+roster, the *system of record* that holds the clock and the payslip, and the *law* that says which rosters
+are legal — and the licence changes systematically as you descend:
+
+| Tier | What it does | Licence shape | Ceiling |
+|---|---|---|---|
+| Solver / algorithm | Computes a feasible roster | **Permissive, without exception** — Apache-2.0, MIT, BSD-2 | 3,512★ |
+| System of record | Holds the clock, the leave, the payslip | **Copyleft, almost without exception** — GPL, AGPL, LGPL, and one BSL | 41,745★ |
+| The law itself | Encodes the ordinance | **Near-empty, and what exists is worker-side** | 0★ |
+
+This is not a licence anecdote, it is a procurement constraint: **the part Globant can freely build on
+cannot store anything, and the part that stores everything cannot be freely built on.**
+
+### Tier 1 — the solver layer (permissive, and it is where the maths lives)
+
+| Repo | Licence (bytes read) | Stars | Last push | Role |
+|---|---|---|---|---|
+| [TimefoldAI/timefold-solver](https://github.com/TimefoldAI/timefold-solver) | Apache-2.0 (11,357 B) | 1,887★ | 2026-11-30 | The maintained constraint solver; models shifts, skills, contracted hours, breaks and fairness as hard/soft constraints |
+| [TimefoldAI/timefold-quickstarts](https://github.com/TimefoldAI/timefold-quickstarts) | Apache-2.0 (11,356 B) | 609★ | 2026-11-30 | Runnable employee-rostering starters — the fastest honest path to a demo |
+| [apache/incubator-kie-optaplanner](https://github.com/apache/incubator-kie-optaplanner) | Apache-2.0 (16,988 B) | 3,512★ | 2026-07-14 | The predecessor. Higher star count, four months since last push; Timefold is the successor |
+| [linkedin/oncall](https://github.com/linkedin/oncall) | BSD-2-Clause (1,325 B) | 1,260★ | 2025-08-20 | Shift calendar with an API. **Built for IT on-call, not store staff**, and 15 months stale — listed because it is the only BSD artefact in the plane |
+| [rodrigo-arenas/pyworkforce](https://github.com/rodrigo-arenas/pyworkforce) | MIT (1,070 B) | 93★ | 2026-11-29 | Queuing, rostering and scheduling primitives in Python — the Erlang-style demand maths Timefold does not do |
+| [galojix/roster-wizard](https://github.com/galojix/roster-wizard) | MIT (1,067 B) | 65★ | 2026-11-28 | Automatic rostering handling skill mix, staff requests and shift-sequence rules |
+
+Both MIT entries were pushed within 48 hours of this measurement. The solver tier is alive.
+
+### Tier 2 — the system of record (where the copyleft is)
+
+| Repo | Licence (bytes read, first line) | Stars | Last push | Note |
+|---|---|---|---|---|
+| [patrickschiller/openclockwork](https://github.com/patrickschiller/openclockwork) | **Apache-2.0** (11,311 B) | 17★ | 2026-11-23 | **The only permissive self-hosted time-and-attendance system found in the entire plane.** 17★, three months old |
+| [jorani/jorani](https://github.com/jorani/jorani) | **MIT** (1,098 B) | 413★ | 2026-04-04 | Leave and overtime management. The one substantial permissive system of record; ~8 months since last push |
+| [horilla/horilla-hr](https://github.com/horilla/horilla-hr) | LGPL-2.1 (26,525 B) | 1,532★ | 2026-11-30 | Full HR suite: attendance, leave, payroll, recruitment. LGPL permits linking from proprietary code |
+| [frappe/hrms](https://github.com/frappe/hrms) | GPL-3.0 (34,916 B, `license.txt`) | 9,137★ | 2026-11-29 | The best-maintained full HRMS. Copyleft; sits on `frappe/erpnext` (41,745★, also GPL-3.0) |
+| [orangehrm/orangehrm](https://github.com/orangehrm/orangehrm) | GPL-3.0 (35,822 B) | 1,165★ | 2026-11-20 | Long-established HRMS |
+| [kimai/kimai](https://github.com/kimai/kimai) | AGPL-3.0 (34,522 B) | 5,189★ | 2026-11-30 | The time-tracking server the MIT agent tier in `agents/top.md` all point at. `composer.json` says `AGPL-3.0-or-later` |
+| [solidtime-io/solidtime](https://github.com/solidtime-io/solidtime) | AGPL-3.0 (34,366 B, `LICENSE.md`) | 9,159★ | 2026-11-30 | Modern time tracker |
+| [ever-co/ever-gauzy](https://github.com/ever-co/ever-gauzy) | AGPL-3.0 (34,522 B) | 8,910★ | 2026-11-30 | Work/time/payroll platform |
+| [minthcm/minthcm](https://github.com/minthcm/minthcm) | AGPL-3.0 (35,182 B) | 440★ | 2026-11-23 | **The only MCP/A2A-native HCM measured.** AGPL closes the commercial door it opens |
+| [akaunting/akaunting](https://github.com/akaunting/akaunting) | **BSL 1.1 — NOT open source** (3,653 B) | 10,354★ | 2026-11-27 | See below. Top hit on `payroll` |
+
+**The BSL trap, and a cheap detector for it.** `akaunting/akaunting` is the **most-starred artefact on the
+whole `payroll` query at 10,354★**, and GitHub reports its licence as `NOASSERTION`. Reading the file: it
+is the **Business Source License 1.1** (licence text copyright MariaDB Corporation Ab), and its Additional
+Use Grant permits production use only if you do **not** exceed *two users, or one company, or one thousand
+invoices*, do **not** rebrand or white-label it, and do **not** offer it as an accounting service.
+Change Date is four years from publication; **Change License is GPLv3 — so even the time-delayed escape
+hatch is copyleft, never permissive.** It is unusable as an engagement base at any client scale.
+*Detector, positive and cheap:* **`NOASSERTION` at roughly 3.6 KB is a BSL signature.** It sits in a byte
+band of its own, well above the MIT band (1.0–1.2 KB) and well below Apache (10–11 KB).
+
+### Tier 3 — the law, which is where this pass found something genuinely new
+
+`fair workweek` returns **three repositories in all of GitHub. All three are at 0★ and all three were
+pushed in the eight days before this pass.** `labor law compliance` returns 74 with a ceiling of 8★ (and
+that one is GPL). `working time directive compliance` returns **zero**.
+
+| Repo | Licence | Stars | Last push | What it encodes |
+|---|---|---|---|---|
+| [lobojoel2003/Shiftowed](https://github.com/lobojoel2003/Shiftowed) | **Split: app GPL-3.0 (35,148 B) + `packages/rules/` MIT (1,098 B)** | 0★ | 2026-11-23 | A predictability-pay calculator over **ten machine-readable ordinance files** |
+| [ebeirne/worker-consent-kit](https://github.com/ebeirne/worker-consent-kit) | MIT (1,068 B) | 0★ | 2026-11-26 | NYC Fair Workweek pay rules as code, checked against the city's own worked examples, plus a bilingual consent-reply reader with a held-out eval |
+| [ebeirne/shift-cover](https://github.com/ebeirne/shift-cover) | **No licence file** | 0★ | 2026-11-28 | The deployed product built on the kit above |
+| [itsystematic/Optima-Hr](https://github.com/itsystematic/Optima-Hr) | GPL-3.0 (35,148 B) | 8★ | 2026-11-13 | Ceiling of the `labor law compliance` query |
+
+**🔴 A licence defect form that is the inverse of every one previously recorded in this fleet.**
+`Shiftowed` declares **two licences in one repository**: the application is GPL-3.0-or-later, and
+`packages/rules/` is **MIT** (verified: `packages/rules/LICENSE`, 1,098 B, first line `MIT License`; and
+`packages/rules/package.json`, 1,852 B). GitHub's API reports **only** the root GPL-3.0. Every prior defect
+the fleet has catalogued made a repo look *more* permissive than it was, or hid the grant entirely. **This
+one makes a repo look less permissive than it is** — so a permissive-only filter *discards* it, and
+discards precisely the part Globant needs. A root-level licence read is therefore a two-sided instrument:
+false positives *and* false negatives. **Rule: in a monorepo, resolve the licence at the package you intend
+to consume, not at the repository root.**
+
+The MIT rules package contains one JSON file per jurisdiction, all ten verified present and substantial
+(6,493–13,391 B each, ~93 KB in total): NYC fast food, NYC retail, Philadelphia, Oregon, Seattle, Chicago,
+Evanston, Los Angeles city, Los Angeles County, and San Francisco formula retail.
+
+### EMEA: the obligation that produced its own tooling, ten days ago
+
+| Repo | Licence | Stars | Last push | Role |
+|---|---|---|---|---|
+| [openjornada/openjornada-api](https://github.com/openjornada/openjornada-api) | AGPL-3.0 | 1★ | 2026-11-20 | REST API for Spanish *registro de jornada* (FastAPI + MongoDB) |
+| [openjornada/openjornada-admin](https://github.com/openjornada/openjornada-admin) | AGPL-3.0 | 3★ | 2026-11-20 | Administration panel (Next.js) |
+| [openjornada/openjornada-trabajadores](https://github.com/openjornada/openjornada-trabajadores) | AGPL-3.0 | 1★ | 2026-11-20 | Worker-facing PWA for clocking in |
+
+Three repositories, one author-group, all three pushed on the same day ten days before this pass, all three
+purpose-built for one country's working-time record. AGPL, so a reference rather than a base.
+
+### The permissive satellite — a new trap, and it is not a relicensing
+
+Ordering the `kimai` query by stars gives: `kimai/kimai` (AGPL-3.0, the actual application), `kimai/kimai1`
+(GPL-3.0, dead since 2022), then **[tobybatch/kimai2](https://github.com/tobybatch/kimai2) at 177★ with a
+clean MIT LICENSE (1,066 B)**. A permissive filter selects the third one as "the adoptable Kimai".
+
+I checked whether this was a relicensed fork, because that would be a first-order defect. **It is not** —
+`fork: false`, created 2018-10-27, independent history. It is a **Docker/Helm packaging repository**, and
+its MIT grant legitimately covers the deployment scaffolding, not Kimai's AGPL PHP source. It is also
+**formally retired**: its README states the docker files were folded into the main Kimai repo on
+2024-01-08, and it redirects issues upstream.
+
+So the trap is not fraud, it is *shape*: real licence, real stars, real code — covering the **packaging**
+rather than the **product**, and filtering for a permissive licence steers you toward it and away from the
+copyleft application it merely deploys. **A licence filter is not a product filter.** Call this class the
+**permissive satellite**, and expect one orbiting any copyleft platform with a deployment story.
+
+### Instrument notes earned this pass
+
+- **A byte-band licence detector must branch on licence *version*, not family.** `horilla/horilla-hr`
+  declares LGPL-2.1 and serves 26,525 B — and it is *genuine*, because LGPL-2.1 is a standalone licence.
+  LGPL-3.0 is an *addendum* to GPL-3.0 and therefore serves ~7.4 KB. The two differ by ~19 KB while being
+  the same family. This is also a **clean negative control** for the legal KB's detector "an LGPL declared
+  at ~35,000 B is a misclassification": that detector correctly did *not* fire here.
+- **Markdown-ified licence text defeats a digest whitelist.** `frappe/hrms` serves standard GPL-3.0 whose
+  first line is `### GNU GENERAL PUBLIC LICENSE` — a Markdown heading prefix inside a `.txt` file. The
+  grant is ordinary; a byte-exact digest match would miss it. Its filename is also lowercase
+  (`license.txt`), confirming an earlier fleet addition to the candidate-filename list.
+- **The MIT byte band holds in a seventh industry.** Fifteen MIT files read this pass span
+  **1,061–1,098 B**, entirely inside the previously established 1,048–1,183 B band. No anomaly.
+- **GPL-3.0's canonical length reconfirmed from two unrelated owners:** `lobojoel2003/Shiftowed` and
+  `itsystematic/Optima-Hr` both serve exactly **35,148 B**. `orangehrm` serves 35,822 B — same licence,
+  ~674 B of additional text, so length brackets identity but does not establish it.
+- **AGPL-3.0 spans 34,366–35,182 B across four repos here** (34,522 twice from unrelated owners). Length is
+  again a bracket, not a fingerprint.
+- **An eighth distinct Apache-2.0 length:** `openclockwork` at 11,311 B, joining the fleet's recorded
+  10,173 / 10,850 / 11,311 / 11,338 / 11,356 / 11,357 / 11,358 / 16,988 / 18,096.

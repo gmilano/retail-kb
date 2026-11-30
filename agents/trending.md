@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,43 @@ updated: 2026-11-29
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-11-30 (pass 11) — the labour obligation plane
+
+**Measured this pass.** `fair workweek` returns **three repositories in all of GitHub**, all at **0★**, and
+**all three pushed in the eight days before this measurement** — 2026-11-23, 2026-11-26, 2026-11-28. That
+is not a trend line, it is an *ignition*: the query had no meaningful supply at all, and three independent
+artefacts appeared in one week.
+
+| Repo | Licence | Stars | Push | Note |
+|---|---|---|---|---|
+| [ebeirne/worker-consent-kit](https://github.com/ebeirne/worker-consent-kit) | MIT | 0★ | 2026-11-26 | NYC Fair Workweek pay rules as code + bilingual EN/ES consent-reply reader with a held-out eval |
+| [ebeirne/shift-cover](https://github.com/ebeirne/shift-cover) | **no licence file** | 0★ | 2026-11-28 | The product built on the kit above |
+| [lobojoel2003/Shiftowed](https://github.com/lobojoel2003/Shiftowed) | app GPL-3.0 + **`packages/rules/` MIT** | 0★ | 2026-11-23 | Ten machine-readable US ordinance files, ~93 KB |
+
+**The agentic layer in this plane wraps vendors, not statutes** — and it is fresh. Six of the ten agents
+tabulated in `agents/top.md` this pass were pushed in November 2026: `kimai-clock` (MIT, 47★, 2026-11-29),
+`biometric_integration` (MIT, 17★, 2026-11-26), `mcp-factorial` (MIT, 4★, 2026-11-21), `kimai_mcp` (MIT,
+49★, 2026-11-19), `kemai` (MIT, 111★, 2026-11-16). Two *separate* authors published independent MCP servers
+for the same vendor, 7shifts, seven weeks apart (2026-05-31 and 2026-07-20), both MIT, both at 0★ — nobody
+is coordinating, and the duplication is itself the signal that the vendor API is the only stable surface.
+
+**Curve shape.** Unlike the EPR plane of pass 10 (where a deadline accumulated repositories but not
+*adoptable* ones), this plane has a licence-clean curve and no star curve at all: 10 of 10 agent rows are
+MIT, but the ceiling is 111★ and the median is under 20★. **Permissive and new, with no adoption yet.**
+
+**Contrast with the legal/tax KB, same month.** That pass found an agentic layer organised **by
+jurisdiction**, one server per country, each wired to a *state* endpoint, and none wrapping a tax vendor.
+This pass found the exact inverse: organised **by vendor**, with one statutory artefact
+(`jp-payroll-mcp`, MIT, 3★, Japan — which returns the governing article or circular 通達 with each answer)
+and one ordinance artefact (`worker-consent-kit`, NYC). The discriminating variable is whether the state
+publishes an addressable endpoint. For labour scheduling, in every jurisdiction measured, it does not.
+
+**Citation-returning agents, third independent sighting.** `jp-payroll-mcp` returns the statutory basis
+with every computation. This KB recorded the same discipline in pass 10 (an emission-factor agent that
+refuses to answer without a cited source) and the legal KB recorded it as its evidentiary-capacity pattern.
+Three industries, three independent authors, same design choice: **in a regulated plane the citation is the
+product, not the number.**
 
 ## 2026-11-29 (pass 10) — the packaging EPR, fee & material-reporting plane
 

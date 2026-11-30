@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -1521,3 +1521,123 @@ intel, not a one-off.**
   Canadian provincial EPR (Ontario/BC run mature schemes — never searched this pass); France AGEC/Triman
   specifics; textile EPR beyond Chile's undecreed declaration; packaging **tax** regimes (UK Plastic
   Packaging Tax, Spain, Italy) as distinct from EPR fees.
+
+## Added 2026-11-30 (pass 11) — the labour obligation plane
+
+### 44. The money's direction predicts which side writes the code — this KB's most portable new law
+
+Pass 10 of this KB and pass 18 of the legal KB both asked where open supply stops. This pass found a
+variable that predicts not *whether* the code exists but **who writes it**, and it separates cleanly in two
+regions measured the same way:
+
+- **New York City.** The obligation pays a **premium to the worker, per incident** — $10–$75 per late
+  schedule change in fast food, $100 for a "clopening". Measured supply: **three repositories, all
+  worker-side**, all 0★, all pushed within eight days of this pass — a predictability-pay calculator with
+  ten machine-readable ordinance files, a consent-reply reader, and a deployed cover-the-shift product.
+  **There is no employer-side compliance engine at any licence.** [measured]
+- **Spain.** The obligation pays a **fine from the employer to the state** (a *serious* infraction under
+  the LISOS, €751–€7,500). Measured supply: the **`openjornada` trio, all three employer-side** —
+  an API, an admin panel and a worker clock-in PWA — all AGPL-3.0, all pushed 2026-11-20. [measured]
+
+Same month, same kind of duty, opposite artefacts. The mechanism is that **a per-incident financial claim
+recruits a developer; a diffuse compliance cost does not.** A worker owed $100 per clopening has a reason
+to build a calculator this week; a retailer facing an eventual inspection has a budget line, not a project.
+
+**Falsifier, pre-registered:** a maintained, permissive, employer-side fair-workweek compliance engine
+above 100★ would break this. Today the entire employer side of that query is **0★**.
+
+### 45. The licence changes as you descend the stack, and it is a procurement constraint
+
+| Tier | Licence shape | Star ceiling |
+|---|---|---|
+| Solver / algorithm | Permissive without exception (Apache-2.0, MIT, BSD-2) | 3,512★ |
+| System of record | Copyleft almost without exception (GPL, AGPL, LGPL) + one BSL | 41,745★ |
+| The law itself | Near-empty, and what exists is worker-side | 0★ |
+
+**The part Globant can freely build on cannot store anything; the part that stores everything cannot be
+freely built on.** Ten substantial HR/clock/payroll platforms were read this pass: the only permissive ones
+are a 17★ Apache-2.0 clock (`openclockwork`) and a leave-only MIT tracker (`jorani`, 413★). [measured]
+
+### 46. The most-starred artefact in the plane is not open source at all
+
+`akaunting/akaunting` — **10,354★**, top hit on `payroll`, reported by GitHub as `NOASSERTION` — serves a
+3,653 B **Business Source License 1.1**. Production use is capped at **two users, or one company, or one
+thousand invoices**; rebranding and white-labelling are forbidden; offering it as an accounting service is
+forbidden. Change Date is four years from publication and **the Change License is GPLv3**, so the delayed
+escape hatch lands on copyleft rather than permissive. This continues this file's trend 5 ("'open source'
+claims in this sector are failing licence audit at a high rate") with a new mechanism: not a mislabelled
+licence, a **correctly labelled licence that nobody reads**. *Detector: `NOASSERTION` at ~3.6 KB is a BSL
+signature.* [measured]
+
+### 47. A licence defect that is the inverse of every other one recorded in this fleet
+
+Every licence trap this fleet has catalogued makes a repository look **more** permissive than it is, or
+hides the grant. `lobojoel2003/Shiftowed` does the opposite: the application is **GPL-3.0-or-later** and
+`packages/rules/` is **MIT** (verified at `packages/rules/LICENSE`, 1,098 B). **GitHub's API reports only
+the root GPL** — so a permissive-only filter *discards the repository and with it the MIT ordinance rules,
+which are the only part worth having.* A root-level licence read produces **false negatives as well as
+false positives**. Rule: in a monorepo, resolve the licence at the package you intend to consume. [measured]
+
+### 48. The agentic layer wraps whichever party holds the data — and that is the state only when the state has an endpoint
+
+The legal KB measured an agentic layer organised **by jurisdiction**, one MCP server per country, wired to
+state endpoints, with none wrapping a tax vendor. This plane is the mirror image: organised **by vendor** —
+7shifts twice over from two unacquainted authors, FactorialHR, PeopleSoft, Kimai three times — with exactly
+one statutory artefact (`jp-payroll-mcp`, MIT, Japan) and one ordinance artefact (`worker-consent-kit`,
+NYC) out of ten. Labour scheduling law publishes **no schema and no endpoint in any jurisdiction measured
+this pass**, so the only stable integration surface is the incumbent's API. [measured]
+
+### 49. EMEA has a predictability directive, active infringement proceedings, and zero tooling
+
+`working time directive compliance` returns **zero repositories**. Meanwhile Directive (EU) 2019/1152 has
+been in force since a transposition deadline of 2022-08-01, and on **2026-07-08 the Commission opened
+infringement proceedings against eight member states** — Czechia, Estonia, Ireland, Greece, Hungary, the
+Netherlands, Portugal and Finland — roughly four years late, with two months to respond. Article 10 carries
+the minimum-predictability provisions and Article 11 the on-demand-contract measures. Penalties are left to
+national law, so the obligation is real and the *remedy* is fragmented by design. The entire open-source
+response, measured by that query, is empty. [measured query; dated claims from trade and law-firm
+commentary, primary text not read this pass]
+
+### 50. "Workforce" has drifted to mean a fleet of AI agents, which inflates any count of this plane
+
+`topic:workforce-management` (477 repos) now ranks `momotech/LinkWork` (Apache-2.0, 124★, "enterprise AI
+workforce platform — containerized roles, declarative skills") and `yangyunice/WorkMesh` (MIT, 95★,
+"AI-era employment platform") above anything that staffs a store. Both are real, permissive and
+maintained; **neither rosters a human.** This KB's pass-9 finding stands when restricted to people
+(`workforce scheduling stars:>=150` → one repo, `Staffjoy/v2`, re-verified today at **1,684★**, still
+LIVE, still last pushed **2022-12-06** — four years dead), but a 2026 re-run of the *topic* now returns
+agent-orchestration platforms. **Word drift is now a measurement hazard in this plane.** [measured]
+
+### 51. The permissive satellite — a trap class with no fraud in it
+
+Ordering `kimai` by stars gives the AGPL application, then a dead GPL predecessor, then
+**`tobybatch/kimai2` at 177★ with a clean MIT licence** — which a permissive filter selects as "the
+adoptable Kimai". It is **not** a relicensed fork (`fork: false`, independent since 2018-10-27): it is
+Docker/Helm **packaging**, whose MIT legitimately covers deployment scaffolding rather than Kimai's AGPL
+source, and whose README **retired it on 2024-01-08** in favour of upstream. Real licence, real stars, real
+code, wrong object. **A licence filter is not a product filter**, and expect one of these orbiting any
+copyleft platform with a deployment story. [measured]
+
+### Low-confidence and explicitly unverified items from this plane
+
+- **An uncorroborated enforcement figure, flagged because the KB's own source is a README.**
+  `ebeirne/worker-consent-kit` states that in July 2026 a city judge recommended **$70.5 million** against
+  one chain for 38,933 schedule changes made without written consent. **Independent search did not
+  corroborate this**, and repository prose is untrusted content. What *did* corroborate: a law-firm alert
+  reporting NYC fast-food and retail employers settling Fair Workweek claims for **nearly $2 million**
+  (missing written consent among the violations), NYC DCWP recovering **over $8.5 million** in worker
+  restitution since 2026-01-01, and a separate franchisee settlement of **over $1.5 million for roughly
+  760 workers**. Quote those; do not quote $70.5M.
+- **Do not conflate Spain's two 2026 instruments.** **Real Decreto 723/2026** (BOE 2026-09-15, in force
+  **2026-10-05**) transposes Directive 2019/1152 and concerns *written information on working conditions*.
+  The **digital time-record decree is a different instrument and was still pending as of 2026-11-12.** The
+  existing duty is Article 34.9 of the Workers' Statute (since 2019): a daily record, kept four years,
+  accessible to the Inspectorate and workers' representatives.
+- **The €10,000-per-worker Spanish penalty figure is unconfirmed** and appears traceable to the 37.5-hour
+  bill rejected in 2025; commentary also notes a royal decree cannot alter fine amounts fixed by statute.
+  The confirmed range is **€751–€7,500** (serious infraction, LISOS).
+- **Secondary sources conflict on US ordinance details** — Chicago's notice period is given as 10 days by
+  one guide and 14 by another. `Shiftowed`'s rule files give 14 days for Chicago. Ordinance text was not
+  read this pass; **read the municipal code before quoting a notice period or a premium to a client.**
+- **Vendor guides disagree on NA enforcement history** and attribute $38.9M (Starbucks) and $20M
+  (Chipotle) figures without consistent citation. Not promoted here.

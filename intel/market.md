@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -451,6 +451,48 @@ traffic is actually landing.
 - **Opportunity, placed:** Pattern 43 (fee-and-tonnage engine) sized against the **May 31** annual cycle, so
   the build lands in Q1 2027 ahead of the next reporting year, plus Pattern 45 for a client filing in more
   than one state. Sell **reporting-data assembly**, not fee optimisation: the fee is set by the PRO.
+
+#### Added 2026-11-30 (pass 11) — the labour obligation plane: NA is the only region with ordinance-level scheduling law, and the open code is on the workers' side
+
+**The regulatory position.** North America is the only region measured this pass where scheduling itself is
+regulated at ordinance level with per-incident money attached. Oregon is the only **statewide** predictive
+scheduling law; New York State has none while **New York City does**. Covered cities include NYC, Chicago,
+Evanston, Philadelphia, Seattle, San Francisco, Berkeley, Emeryville, and Los Angeles city and county.
+Most require **14 days' notice**; **NYC's retail rule is the outlier at 72 hours**. Coverage thresholds
+vary sharply — Los Angeles covers retail employers with **300+ employees worldwide**, Emeryville retailers
+with **56+ globally** — so a chain can be in scope in one city and out in the next.
+
+**The enforcement that is independently corroborated** (quote these, not the larger figures circulating in
+vendor guides and repository prose): NYC fast-food and retail employers settling Fair Workweek claims for
+**nearly $2 million**, with missing written consent among the violations; NYC DCWP recovering **over
+$8.5 million** in worker restitution since **2026-01-01**; and a Dunkin'/Taco Bell franchisee settlement of
+**over $1.5 million covering roughly 760 workers**. The exposure shape is restitution across every affected
+shift, which makes it a **records** problem rather than a fine-schedule problem.
+
+**🔴 The opportunity, and it is defined by an inversion.** The only machine-readable encoding of these
+ordinances that exists anywhere is **worker-side**: `lobojoel2003/Shiftowed` ships ten jurisdiction rule
+files under **MIT** (~93 KB), and `ebeirne/worker-consent-kit` encodes NYC's extra-pay rules plus a
+bilingual consent-reply reader, also MIT. **There is no employer-side compliance engine at any licence, at
+any star count.** Every artefact in this plane was built to be used *against* a retailer.
+
+For a NA engagement that means:
+
+- **The sale is evidentiary capability, not compliance** — see Pattern 50. Per schedule change: prior
+  version, new version, notice interval, premium computed, consent artefact and its classification.
+- **Consent classification is the technical core.** A worker replies the way people text — "ok but only
+  till 9", "sí, ya voy 👍", "who is this?" — and whoever reads that reply decides whether it counted.
+  The correct metric is **wrong yes = 0**, accepting lower first-reply recall, because a wrong yes
+  manufactures the evidence of a violation.
+- **Bilingual EN/ES is a correctness requirement**, not a feature, in US retail and fast food.
+- **Read the ordinance, not the guide.** Secondary sources already conflict (Chicago's notice window is
+  given as 10 days by one vendor guide and 14 by another and by the rule files). Thresholds and premiums
+  must be re-derived from the municipal code before they reach a client.
+
+**Adjacent NA market context measured the same pass:** a Coresight survey of 100 North American retail
+executives (fielded September 2026) found AI moved into core operations while governance lagged, with
+roughly half of US retailers paying for AI subscriptions by August 2026; eMarketer puts AI platforms at
+**1.5% of US retail e-commerce sales in 2026 ($20.9bn)**; Amazon Ads and Walmart Connect captured **89.5%
+of incremental retail-media spending in 2026**. Treat consultancy and vendor percentages as directional.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -947,6 +989,51 @@ Pattern 40 Route A where Querqy's query layer is wanted.
 - **Opportunity, placed:** the strongest in any region. Pattern 43 built **on** the DEFRA estate rather than
   from scratch, plus Pattern 44 against the **already-enforceable** Art. 12(8) claims duty — that one needs
   no new regulation to be billable today.
+
+#### Added 2026-11-30 (pass 11) — the labour obligation plane: a directive with active infringement proceedings and zero tooling
+
+**`working time directive compliance` returns zero repositories.** That is the EMEA headline of this pass:
+the regulatory instrument is a decade old, enforcement became active in 2026, and the open-source response
+to it is empty.
+
+**The instrument and its dates.** Directive (EU) 2019/1152 on transparent and predictable working
+conditions had a transposition deadline of **2022-08-01**. Article 10 carries the minimum-predictability
+provisions and Article 11 the measures for on-demand contracts — directly relevant to retail's variable
+shifts. On **2026-07-08 the Commission opened infringement proceedings against eight member states**:
+Czechia, Estonia, Ireland, Greece, Hungary, the Netherlands, Portugal and Finland, each with two months to
+respond. Penalties are left to national law, so the duty is harmonised and the remedy is not — some states
+apply administrative fines, others rely on labour inspectorates, compensation awards or presumptions in the
+worker's favour. *(Dates from trade and law-firm commentary; the primary text was not read this pass.)*
+
+**Spain is the live, dated engagement — and two instruments must not be conflated.**
+
+- **Real Decreto 723/2026** (BOE **2026-09-15**, in force **2026-10-05**) transposes Directive 2019/1152
+  and concerns **written information on working conditions**. Commentary notes it goes beyond the directive
+  by requiring daily, weekly and annual working hours to be identified, subject to collective agreement.
+- **The digital time-record decree is a different instrument and was still pending as of 2026-11-12**,
+  reported as intended for approval before the 2026-11-29 elections. **Do not sell it as current law.**
+- **The duty that already exists** is Article 34.9 of the Workers' Statute (since 2019): a **daily** record
+  of start and end times, retained **at least four years**, accessible to the Inspectorate and workers'
+  representatives. Failure is a **serious infraction under the LISOS: €751–€7,500**. Sources differ on
+  whether a digital format is required; the statute does not currently mandate one. **The circulating
+  €10,000-per-worker figure is unconfirmed** and appears traceable to the 37.5-hour bill rejected in 2025.
+
+**🔴 The regional inversion worth noticing.** Spain's obligation is paid **by the employer to the state**,
+and the tooling that appeared is **employer-side**: the `openjornada` trio — an API (FastAPI + MongoDB), an
+admin panel (Next.js) and a worker clock-in PWA — **all three AGPL-3.0, all three pushed 2026-11-20**, ten
+days before this measurement, while the decree was pending. In NYC, where the money is paid **to the
+worker**, every artefact is worker-side. **The direction of the money predicts which side writes the code**
+(see `intel/trends.md` trend 44), and EMEA is the employer-side half of that pair.
+
+Because `openjornada` is AGPL, it is a **reference, not a base**. The permissive assembly for an EMEA
+engagement is Pattern 48: `openclockwork` (Apache-2.0) as the clock of record, `timefold-solver`
+(Apache-2.0) for rostering.
+
+**Adjacent EMEA market context from the same pass:** McKinsey estimates end-to-end AI could unlock
+**€240–320bn** across European retail over five years, while a TCS study found only **24%** currently use
+AI for autonomous decision-making; the EU AI Act's key provisions begin enforcement **2026-08-02**, with
+transparency rules for AI-generated content the most immediate retail concern (virtual models, AI-generated
+advertising), and UK retailers serving EU customers are in scope.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -1392,6 +1479,55 @@ Singapore's co-funding and tax deduction make it the cheapest place to run the f
   against IS 14534:2023 and the percentage label, where the certificate-fraud problem that
   `epr-plastic-audit` gropes at is a genuine, fundable analytics product. Australia is a **2027** pipeline
   conversation, not a 2026 build.
+
+#### Added 2026-11-30 (pass 11) — the labour obligation plane: the reform was shelved, and saying so is the finding
+
+**APAC's retail scheduling reform did not happen in 2026.** Japan's first major overhaul of the Labor
+Standards Act in roughly 40 years **was not submitted to the 2026 regular Diet session**. The shelved
+package contained seven items directly relevant to retail staffing: a ban on **14 consecutive workdays**,
+**mandatory rest intervals**, a right to disconnect, and abolition of the **44-hour weekly exception for
+workplaces under 10 employees in retail, healthcare and hospitality**. Rest intervals therefore remain
+**non-binding, with reported adoption of just 5.7%**. What *is* in force: a **50% overtime premium for
+monthly hours above 60**, extended to all employers including SMEs since **April 2023**.
+
+**This is an informed gap, not an absence of coverage.** There is no new Japanese obligation to build
+against this year, and a proposal that assumes one will be wrong. The commercial consequence is that APAC
+work in this plane is **existing-law automation**, not deadline-driven remediation.
+
+**And APAC holds the plane's only statutory artefact.**
+[kishida-devil/jp-payroll-mcp](https://github.com/kishida-devil/jp-payroll-mcp) (**MIT**, 1,063 B, 3★,
+pushed 2026-09-03) computes Japanese payroll and social insurance — **47 prefectures' insurance rates**,
+withholding tax, standard monthly remuneration determination and revision, overtime premiums, annual paid
+leave and minimum wage — **and returns the governing statutory article or administrative circular (通達) as
+the basis for each answer.** Out of ten agents tabulated this pass, it is one of only two that encode law
+rather than a vendor API, and it is the only one that encodes *national* law. It is also the third
+independent sighting in this fleet of the citation-returning agent: **in a regulated plane the citation is
+the product, not the number.**
+
+**South Korea.** No specific regulation limiting daily hours for **night-shift** workers, and certain
+industries remain exempt from the **52-hour cap**. Rather than legislating shorter hours, the government is
+backing **4.5-day week pilots** — i.e. policy is moving through pilots, not statute, so there is no dated
+obligation to build against.
+
+**Australia — the obligation lives in awards, not statute.** There is no single universal rule on hours
+between shifts; the rules sit in **modern awards and enterprise agreements**, with many retail and
+hospitality awards requiring a **10–12 hour break** between shifts. The **right to disconnect** extended to
+small-business employees (fewer than 15) from **2025-08-26**. This makes Australia a *data* problem rather
+than a *rules* problem: the binding text is per-award, which is a different retrieval shape from a single
+municipal ordinance. **Flagged as a hypothesis, not a finding: award text is centrally published, so an
+award-aware roster check looks tractable — but no Australian award tooling was located this pass and
+Fair Work's publication interfaces were not examined.**
+
+**Declared coverage gaps in this plane.** China, India and the rest of Southeast Asia were **not searched**
+for working-time obligations this pass. Japan, Korea and Australia above come from secondary commentary and
+one occupational-medicine journal; primary sources (MHLW, Korea's Ministry of Employment and Labor, the
+Fair Work Ombudsman) were **not read**.
+
+**Adjacent APAC market context from the same pass:** Deloitte reports APAC will drive about **two-thirds of
+new global retail sales** over the next five years, with agentic AI adoption at **~29% now, expected to
+reach 76% within two years**; Singapore emphasises **voluntary, accountability-based AI governance** rather
+than prescriptive regulation; KPMG notes APAC retailers deploying AI for **loss prevention**, with
+fragmented omnichannel data and an applied-retail-AI talent gap as the main constraints.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -1895,6 +2031,64 @@ of building query understanding, which must be a visible line item.
   Pattern 44 (defensible recycled-content claim) scoped to Brazilian private-label, then Pattern 45 to carry
   the same artefact into Chile's DS 12/2020 declarations. **Sell remediation with an immediate trigger**,
   exactly as pass 8 found for ANVISA — this region keeps rewarding that framing.
+
+#### Added 2026-11-30 (pass 11) — the labour obligation plane: the largest statutory change of any region, and almost no tooling
+
+**LATAM is running the biggest simultaneous change to lawful working hours anywhere, and it lands squarely
+on retail**, where shift variability is highest. Dates and figures **conflict between secondary sources**;
+they are recorded as conflicts rather than resolved, and none was read in the primary gazette this pass.
+
+- **Brazil — the most time-sensitive item in this KB.** **Emenda Constitucional nº 141** ends the **6x1**
+  scale and reduces the maximum week from **44 to 40 hours** without pay cuts, with two paid weekly rest
+  days as the general rule. One source reports that **from 2026-12-15** the maximum drops **44 → 42 hours**
+  with **5x2** as the general pattern. ⚠️ Sources differ on the step sequence and the final date. If a
+  Brazilian retail client is in scope, this is **fifteen days after this measurement**.
+- **Colombia.** General limit of **42 hours/week since July 2026**, no pay reduction, completing the
+  gradual schedule set by a 2021 law. ⚠️ One source notes the maximum **still permits a six-day spread**.
+- **Chile.** ⚠️ Starting figure and end date both disputed: one source gives **45 → 42 hours in 2026**
+  under a 2023 law; another gives **48 → 40 hours** with a transition begun in 2024 and concluding
+  **April 2028**.
+- **Mexico.** Constitutional reform reducing **48 → 40 hours**. ⚠️ One source gives effect from
+  **2027-01-01**; another says it was approved in February 2026 with 40 hours reached around 2030. It
+  **does not end the 6x1 scale**.
+
+**🔴 The trap that will break a naive programme:** *reducing weekly hours is not the same as ending the
+six-day week.* Chile and Colombia still allow the week to be spread across six days. A model that encodes
+"40 hours" and nothing else produces rosters that are lawful on hours and unlawful on rest-day pattern.
+
+**The supply side is thin, unlicensed and stale — the inverse of the packaging-EPR plane.** Pass 10 found
+LATAM ahead of its narrative on both statute *and* tooling. Here it leads on statute and trails badly on
+tooling [measured 2026-11-30]:
+
+| Query | Total | Ceiling | Condition of the ceiling |
+|---|---|---|---|
+| `ponto eletronico` | 1,172 | 173★ `thiago-sydow/controle-de-ponto` | **No licence**, dead since 2022-02-09 |
+| `folha de pagamento` | 1,604 | 20★ `thiagosantos/bradesco-cnab240` (MIT) | A CNAB240 bank-file library, not payroll |
+| `registro jornada laboral` | 48 | 5★ `aloji/ControlHorario` | **No licence**, dead since 2020-02-11 |
+| `fichaje empleados` | 79 | 2★ | Nothing maintained and licensed |
+
+`odoo-brazil-hr` exists but is **AGPL-3.0 and dead since 2019-05-10**. The best-licensed LATAM-facing
+artefacts in the plane are the Spanish-language `openjornada` trio (AGPL-3.0, 2026-11-20) written for
+Spain's regime, not for any LATAM jurisdiction.
+
+**The opportunity, stated precisely.** There is **no open-source starting point for LATAM working-time
+compliance**, so this is product development, not integration (Pattern 49). The deliverable clients buy is
+the **labour cost delta**: how much more staffing the same trading hours require under 42 hours and a 5x2
+rest pattern, store by store. Build it as one roster model with four statutory projections —
+`timefold-solver` (Apache-2.0) for the roster, country rules as declarative data per Pattern 13 step 3.
+
+**Standing verification rule, now reached in three consecutive retail compliance planes:** quote no
+percentage, threshold or effective date in this plane without reading the **Diário Oficial da União**,
+**Diario Oficial** or **DOF**. Pass 8 reached this verdict on ANVISA and NOM-051, pass 10 on EPR
+percentages across three of four regions, and pass 11 reaches it again on working hours. Treat it as a
+property of LATAM retail compliance intel, not a caveat.
+
+**Adjacent LATAM market context from the same pass:** the Adyen Retail Report 2026 puts Mexican consumers
+using AI assistants while shopping at **42%, up from 15%** a year earlier; a Google Cloud/R-GA "Retail
+Garage 2026" study found **80% of major LATAM e-commerce platforms show critical deficiencies** in
+technical performance and AI adoption. No concrete LATAM AI regulation for retail surfaced in the regional
+leg — **declared gap**: national AI and data-protection rules for Mexico, Brazil and Chile were not
+searched this pass.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
