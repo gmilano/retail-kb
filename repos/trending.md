@@ -10,6 +10,51 @@ updated: 2026-12-01
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-01 (pass 13) — the age-assurance infrastructure plane
+
+**The substrate ignited in 2026 and it is one library deep.**
+[longfellow-zk/longfellow-zk](https://github.com/longfellow-zk/longfellow-zk) — Google's zero-knowledge
+library for identity protocols, **Apache-2.0 (11,386 B `23a6981afa43`, `Copyright © 2025 Google LLC`),
+1,342★, 132 forks, pushed 2026-11-29** — is now the floor under every credential-based age check in the
+EU design. Around it, in the last eight weeks:
+
+| Repo | Licence (byte-read) | ★ | Push | Note |
+|---|---|---|---|---|
+| [dyne/longfellow-zk](https://github.com/dyne/longfellow-zk) | ⚠️ **GPL-3.0** (35,148 B `8b1ba204bb69`) | 29★ | 2026-11-30 | **"European build" — relicensed from upstream Apache-2.0.** Legitimate (Apache→GPL is one-way compatible) and therefore silent |
+| [cyberverso-net/longfellow-spark](https://github.com/cyberverso-net/longfellow-spark) | Apache-2.0 (11,357 B `58d1e17ffe51`) | 4★ | 2026-11-29 | **Formally verified Ada/SPARK** reimplementation |
+| [privacybydesign/longfellow-go](https://github.com/privacybydesign/longfellow-go) | Apache-2.0 (10,772 B) | 0★ | 2026-11-04 | Go bindings; implements `irmago`'s `zk.System` |
+| [cfrg/draft-irtf-cfrg-longfellow](https://github.com/cfrg/draft-irtf-cfrg-longfellow) | **no licence file** | 0★ | 2026-10-22 | IETF CFRG draft — the scheme is being standardised |
+| [eu-digital-identity-wallet/av-lib-ios-longfellow-zkp](https://github.com/eu-digital-identity-wallet/av-lib-ios-longfellow-zkp) | Apache-2.0 (9,451 B `5d28f88cfd4c`) | 4★ | 2026-10-30 | The Commission's own Swift binding |
+
+**Four independent reimplementations plus an IETF draft in under three months, around a scheme published
+in 2025.** That is a substrate consolidating, and the EU's 31-Dec-2026 member-state deadline is why.
+
+**The structural finding of the week, and it is a licence one.** The Commission's age-verification
+organisation ships **three licence classes**: the **specification** is **CC-BY-4.0 delivered as a
+226-byte `LICENSE` that names the licence by URL** (API label: `NOASSERTION`); the **reference apps** are
+**EUPL-1.2** (`av-app-android-wallet-ui`, **309★**, 13,956 B `900a5a8a3c56`); the **libraries and
+services** are **Apache-2.0**. The most-starred, most official-looking artefact is the **reciprocal** one.
+Within this single organisation Apache-2.0 appears in **three distinct byte forms** (11,356 / 9,451 /
+9,424 B), none matching the 11,358 B canonical text this fleet's automotive KB recorded.
+
+**The verifier layer is the best-equipped step**, led by
+[procivis/one-core](https://github.com/procivis/one-core) (Apache-2.0, **164★**, eIDAS 2.0 + ISO 18013-5)
+and [spruceid/isomdl](https://github.com/spruceid/isomdl) (Apache-2.0 at `LICENSE-APACHE`, 18★, Rust).
+[sirosfoundation/siros-verifier-cli](https://github.com/sirosfoundation/siros-verifier-cli)
+(BSD-2-Clause) is the only located artefact covering **BLE proximity** retrieval — the in-person path a
+physical store would actually use.
+
+**Store age signals became a real layer this quarter**: seven repos wrapping Google Play Age Signals and
+Apple's Declared Age Range across Flutter, Capacitor, Cordova, React Native, Unity and .NET — six MIT, one
+**MPL-2.0** ([Cap-go/capacitor-android-age-signals](https://github.com/Cap-go/capacitor-android-age-signals),
+pushed 2026-12-01).
+
+**Gap of the week, stated rather than left silent:** `point of sale age restricted alcohol tobacco` → **0
+repositories**. Every artefact above verifies a credential on a *phone*. Retail's majority channel — the
+physical till — has no open-source age gate at all.
+
+---
+
 ## 2026-12-01 (pass 12) — the storefront accessibility & inclusive-commerce plane
 
 **The licence gradient is inverted from every other plane in this KB.** Read the plane as

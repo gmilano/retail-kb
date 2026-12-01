@@ -858,3 +858,99 @@ in the whole KB to close.**
   `accessibility agent stars:>=50` (125).** In agent tooling "accessibility" means the OS accessibility
   API that computer-use agents read. The number-one hit is a 45,683★ Android ad-skipper. **Inflation ≈100×.**
   See `agents/trending.md` this pass for the full trap.
+
+## Added 2026-12-01 (pass 13) — the age-restricted sales plane: agents that decide whether this customer may buy this item
+
+**This plane had never been opened, and the census was run before any searching.** Across the eight files
+and 11,337 lines of this KB, the following strings appeared **zero** times: `age assurance`, `proof of age`,
+`underage`, `age-restricted`, `age verification`, `tobacco`, `alcohol`, `vape`, `PEGI`, `eIDAS`,
+`digital identity`, `mDL`, `ISO 18013`, `Challenge 25`, `EUDI`, `zero-knowledge`. Twelve passes of retail
+intelligence and the duty that gates the sale itself — not the price, not the packaging, not the markup —
+was absent.
+
+**Two anchors that read non-zero were substring traps and are reported as such.** `e-mark` returned 6 hits,
+and all six were `EE-marked`, `date-marking`, `machine-readable-marking` and — once —
+`ccarae/claude-marketing`. `minors` returned 1 and `ID scan` returned 1, both incidental. The honest count
+for this plane before this pass is **zero**.
+
+### ⚠️ Read this before sizing this plane: the star ranking is inverted
+
+`age verification` returns **11,895** repositories. Sorted by stars, the top of that list is **tooling built
+to defeat the duty**, mixed with unrelated agent repos that match on tokenisation:
+
+| Rank by ★ | Repo | ★ | What it actually is |
+|---|---|---|---|
+| 1 | `SWE-agent/mini-swe-agent` | 10,228★ | A coding agent. Matches on tokenisation, nothing to do with age |
+| 2 | [zerodytrash/Simple-YouTube-Age-Restriction-Bypass](https://github.com/zerodytrash/Simple-YouTube-Age-Restriction-Bypass) | 2,467★ | **Circumvention** — bypasses YouTube age checks |
+| 3 | [BryanLunduke/DoesItAgeVerify](https://github.com/BryanLunduke/DoesItAgeVerify) | 1,892★ | **Opposition tracker** — which OSes have age verification |
+| 4 | [xyzeva/k-id-age-verifier](https://github.com/xyzeva/k-id-age-verifier) | 1,775★ | **Circumvention** — auto-passes k-ID checks on Discord/Twitch |
+| 5 | [helloyanis/age-verification-bypass](https://github.com/helloyanis/age-verification-bypass) | 1,466★ | **Circumvention**, pushed **2026-12-01** |
+
+A dedicated query confirms the shape: **`age verification bypass` = 49 repositories**, led by 2,467★ and
+1,466★. **The circumvention ecosystem in this plane is an order of magnitude more starred than the
+compliance ecosystem, and more actively pushed.** The accessibility plane in pass 12 suffered 100×
+*inflation* — noise that merely crowded out signal. This is worse and different: **the highest-ranked
+results are the negation of the deliverable.** A curator who sized this plane by star rank would have
+written circumvention extensions into a compliance knowledge base.
+
+**Use instead:** `topic:age-assurance` (10), `org:eu-digital-identity-wallet av` (14),
+`mdoc ISO 18013-5 verifier` (9), `longfellow zk` (22), and **`sort=updated`, which is where every usable
+artefact in this plane actually lives.**
+
+### The agent layer — 10 repos, all verified, licences read as bytes
+
+Licences below were read from `raw.githubusercontent.com` and are reported with byte length and a
+`sha256` prefix, because this pass found the API label wrong or useless in three separate cases. Stars and
+`pushed_at` are from `search/repositories` on 2026-12-01.
+
+| Agent / tool | Licence (byte-read) | ★ | Push | What it decides |
+|---|---|---|---|---|
+| [pipe23-org/zk-age-verifier](https://github.com/pipe23-org/zk-age-verifier) | Apache-2.0 (11,391 B `5db0c5c6948e`) | 0★ | **2026-12-01** | Verifier **service** for EU age proofs — Longfellow ZK over mdoc, W3C Digital Credentials API. The relying-party side, which is the side a retailer owns |
+| [keri-foundation/mdoc-interop](https://github.com/keri-foundation/mdoc-interop) | Apache-2.0 (11,340 B `655f47077955`) | 0★ | **2026-12-01** | Verifies ISO 18013-5 mdocs **and emits an evidence record naming every check that ran**. The only located artefact that treats the audit trail as the product |
+| [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) | Apache-2.0 (11,282 B `ba3bfd4cbdcb`) | 4★ | **2026-12-01** | .NET relying-party verifier, OpenID4VP 1.0 with DCQL + SD-JWT. The stack most retail back-offices actually run |
+| [sriharifortitude/eudicheck](https://github.com/sriharifortitude/eudicheck) | MIT (1,075 B `eb357bf29d9f`) | 0★ | 2026-11-29 | Go verifier for both credential formats — SD-JWT VC **and** mdoc. Smallest honest surface for a spike |
+| [rajatslakhina/age-assurance-policy-kit](https://github.com/rajatslakhina/age-assurance-policy-kit) | MIT (1,072 B `6282068eecbe`) | 0★ | 2026-08-05 | Client-side policy distribution. Its README states the one idea this plane turns on: **"a cached age bracket is a monotone lower bound, not a value"** |
+| [rajatslakhina/consent-ledger-kit](https://github.com/rajatslakhina/consent-ledger-kit) | MIT (1,072 B `6282068eecbe`) | 0★ | 2026-09-07 | Age assurance as distributed state — mergeable consent ledger (HLC + CRDT fold), multi-source reconciliation |
+| [jeffersongoncalves/laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors) | MIT (1,083 B `8921b0d6704e`) | 1★ | **2026-12-01** | **Brazil ECA Digital (Lei 15.211/2025)** as code: age-assurance *results*, guardian links to 16, suspension handling |
+| [jeffersongoncalves/laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children) | MIT (1,083 B `8921b0d6704e`) | 2★ | **2026-12-01** | GDPR Art. 8 — **member-state consent ages as data**, which is the part every EMEA rollout gets wrong |
+| [jeffersongoncalves/laravel-us-privacy-minors](https://github.com/jeffersongoncalves/laravel-us-privacy-minors) | MIT (1,083 B `8921b0d6704e`) | 1★ | **2026-12-01** | US state privacy laws: age assurance, guardian links, consent before targeted advertising |
+| [zhu-j-faceonlive/age-verification-api-python](https://github.com/zhu-j-faceonlive/age-verification-api-python) | MIT (1,066 B `1c3d74c46ff3`) | 0★ | 2026-07-06 | Facial **age-estimation** API (FastAPI) with liveness, on-prem. The only architecture that is lawful in Australia — see the APAC block in `intel/market.md` |
+
+**Ten rows, ten real repositories, zero padding.** The ceiling is **4★** and the median is **0★**. That is
+the lowest-adoption agent table this KB has ever published — lower than fair-workweek (pass 11) and lower
+than accessibility (pass 12) — and it sits under a duty that is **already in force in 29 US states, all 27
+member states, Australia and Brazil**. Four of the ten were pushed on the day of measurement by four
+unrelated authors.
+
+### The duty layer is MIT, and that inverts the shape the fleet has been seeing
+
+[jeffersongoncalves](https://github.com/jeffersongoncalves) has published **nine** repositories in this
+plane — five Laravel packages and four Filament admin plugins — covering **ECA Digital (BR), GDPR Art. 8
+(EU), CCPA/CPRA minors (US-CA), US state privacy law and Quebec Law 25**, all MIT, all byte-identical
+licence files (1,083 B `8921b0d6704e`), all pushed 2026-12-01. One author has produced the only
+multi-regime duty layer that exists.
+
+This is the **opposite** of the shape the automotive KB recorded in its pass 19 and the healthcare,
+travel and education KBs recorded before it. There, the substrate was permissive and the domain layer was
+unlicensed or AGPL. **Here the cryptographic substrate is Apache-2.0, the reference application is
+EUPL-1.2 reciprocal, and the domain-duty layer is plain MIT.** The cheap path is the *domain* layer, and
+the licensed-constrained piece is the thing that looks most official.
+
+### Measurements that came back empty (searched 2026-12-01, genuinely not there)
+
+These are declared as gaps, not omitted. An informed gap is information; silence looks like coverage.
+
+- **`point of sale age restricted alcohol tobacco` → 0 repositories.** There is **no open-source
+  age-gate for a physical till**. Retail's majority channel has nothing.
+- **`odoo age restriction pos module` → 0.** The platform this fleet keeps landing on has no module for
+  this duty.
+- **`medusa plugin age verification` → 0**, **`vape dispensary open source ecommerce` → 0**,
+  **`openfront keystone commerce` → 0**.
+- **`saleor age verification` → 11, and the results are junk**: NiceHash terms of service (83★), two
+  privacy policies, and a repository called `REAL-ESTATE-AGENT`. The only on-topic hit,
+  `magetop/magento2-age-verification`, is 1★, **unlicensed** and last pushed **2023-03-15**.
+- **`esafety social media minimum age australia` → 0 repositories.** The world's most aggressive age
+  regime has produced no open-source implementation at all. See the APAC block for why that is structural.
+- **`ISO 27566 age assurance` → 1**, and it is a documentation profile
+  ([0PN-lab/specs](https://github.com/0PN-lab/specs), `NOASSERTION`, 2★), not an implementation.
+

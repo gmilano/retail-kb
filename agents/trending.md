@@ -10,6 +10,45 @@ updated: 2026-12-01
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-01 (pass 13) — the age-restricted sales & age-assurance plane
+
+**Virgin plane, censused before searching.** `age assurance`, `proof of age`, `underage`, `age-restricted`,
+`tobacco`, `alcohol`, `vape`, `eIDAS`, `mDL`, `ISO 18013`, `EUDI`, `zero-knowledge` — **all zero** across
+11,337 lines. Two non-zero anchors were substring traps (`e-mark` → `EE-marked`, `date-marking`,
+`claude-marketing`).
+
+**The week's headline is an inversion, not an ignition.** In this plane the **circumvention** ecosystem
+outweighs the compliance ecosystem by an order of magnitude in stars and is pushed just as hard:
+
+| Repo | Licence | ★ | Push | What it is |
+|---|---|---|---|---|
+| [zerodytrash/Simple-YouTube-Age-Restriction-Bypass](https://github.com/zerodytrash/Simple-YouTube-Age-Restriction-Bypass) | MIT | **2,467★** | 2025-04-11 | Bypasses age checks |
+| [xyzeva/k-id-age-verifier](https://github.com/xyzeva/k-id-age-verifier) | none | 1,775★ | 2026-09-25 | Auto-passes k-ID checks |
+| [BryanLunduke/DoesItAgeVerify](https://github.com/BryanLunduke/DoesItAgeVerify) | BSD-2-Clause | 1,892★ | 2026-08-03 | Tracks which OSes age-verify |
+| [helloyanis/age-verification-bypass](https://github.com/helloyanis/age-verification-bypass) | MIT | 1,466★ | **2026-12-01** | Bypass extension, pushed today |
+| [ryandward/freeport](https://github.com/ryandward/freeport) | MIT | 13★ | **2026-12-01** | **Strips age-verification infrastructure from Linux packages** |
+
+`age verification bypass` → **49 repositories**. Against that, the entire *compliance* agent layer this
+pass could verify tops out at **4★**. **Nothing else in this knowledge base has this shape.** Pass 12's
+accessibility plane was inflated 100× by irrelevance; here the top of the ranking is the *negation* of the
+deliverable, and a star-ranked sweep would have written bypass extensions into a compliance KB.
+
+**What is genuinely new this week on the compliance side** — four unrelated authors, all pushed
+2026-12-01, licences byte-read:
+
+| Repo | Licence | ★ | Note |
+|---|---|---|---|
+| [pipe23-org/zk-age-verifier](https://github.com/pipe23-org/zk-age-verifier) | Apache-2.0 (11,391 B `5db0c5c6948e`) | 0★ | Relying-party **service** for EU age proofs: Longfellow ZK over mdoc + W3C DC API |
+| [keri-foundation/mdoc-interop](https://github.com/keri-foundation/mdoc-interop) | Apache-2.0 (11,340 B `655f47077955`) | 0★ | Verifies mdocs **and emits an evidence record naming every check** — the only artefact treating the audit trail as the product |
+| [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) | Apache-2.0 (11,282 B `ba3bfd4cbdcb`) | 4★ | .NET relying-party verifier, OpenID4VP 1.0 + DCQL |
+| [jeffersongoncalves/laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors) | MIT (1,083 B `8921b0d6704e`) | 1★ | **Brazil ECA Digital as code** — one of nine repos by this author covering five regimes |
+
+**Method note that paid for itself again.** `sort=stars` buried every usable artefact above; all four rows
+in the table immediately above were found only via `sort=updated`. That is the third consecutive pass
+across this fleet where the newest layer of a plane was invisible to a star-ranked query.
+
+---
+
 ## 2026-12-01 (pass 12) — the storefront accessibility & inclusive-commerce plane
 
 **This plane had never been opened.** Before this pass, the string `accessibility` appeared in **zero** of

@@ -545,6 +545,62 @@ accessibility litigation; every number above comes from a law firm or an accessi
 commercial interest. Seyfarth has not published a separate website-only figure for full-year 2026. Treat
 the trend as solid and any single number as approximate, and say so to the client rather than over-claiming.
 
+
+#### Added 2026-12-01 (pass 13) — the age-restricted sales plane: 29 live statutes, no published format, and therefore a vendor market
+
+**⚠️ Source grade for this entire block: SECONDARY.** Every primary source was unreachable from this
+environment — `eld`-style HTTP 000 from the proxy for `eur-lex.europa.eu`, `esafety.gov.au`,
+`planalto.gov.br` and the Commission's `digital-strategy` pages (which also fails DNS resolution). Dates
+and counts below come from compliance vendors and legal trackers and **several of them disagree with each
+other**. Where they disagree, the disagreement is printed rather than resolved. Repository facts in this
+plane are first-hand (`raw.githubusercontent.com` and `search/repositories` both resolve).
+
+**The regulatory position.** There is **no federal age-verification law**; Congress has not passed one.
+Instead:
+
+- **29 states report at least one age-verification law currently in force**, and **43 states have some
+  form of measure on record** (Reclaim The Net tracker, update of **2026-09-28**).
+- ⚠️ **Contradicted:** a separate count puts adult-content age-verification at **27 states** as of
+  **2026-08-13** (recordinglaw.com). The two counts are not reconciled here and may be measuring
+  different scopes. **Do not quote a single number to a client without re-checking.**
+- **Texas App Store Accountability Act — effective 2026-01-01.** Duty lands on the **app store**.
+- **Louisiana platform-level law — effective 2026-07-01.**
+- **California AB 1043 (Digital Age Assurance Act).** ⚠️ Low confidence: a May-2026 amendment reducing
+  the burden on distributors of open-source operating systems is reported as passed in July 2026. Source
+  is an encyclopaedia entry; **verify against the legislative record before relying on it.**
+- Adjacent AI statutes that touch the same consent machinery: **California SB 243** (companion chatbots,
+  signed 2025-10-13, effective **2026-01-01**), **Colorado's AI Act** (effective **2026-02-01**),
+  **Oregon SB 1546** (chatbot age verification).
+
+**Retail exposure is direct and it is concentrated.** The most exposed categories are **alcohol, vape and
+cannabis** retail, where the age gate is the condition of the sale rather than a content control. One
+vendor analysis has age verification spreading from adult content into mainstream e-commerce checkout on
+the back of the Louisiana, Texas and California statutes — plausible, directionally consistent with the
+statute design, and **not independently confirmed**.
+
+**The structural fact that decides the engagement shape.** North America publishes **statutes and
+liability**, and **no technical artefact** — no file format, no reference implementation, no conformance
+profile. The measured consequence is exactly what this fleet has now seen five times: **where the
+regulator publishes no implementable artefact, there is no open-source supply and the market is a vendor
+market.** Searched 2026-12-01: no US-specific age-assurance implementation was located at all. What the
+vendors (Yoti, Veriff, Ondato, AgeWallet, k-ID, Incode, Persona) actually sell into this region is
+**indemnity** — a defensible position in 29 inconsistent statutes — and open source cannot sell that.
+
+**But this region has one cheap compliant path that EMEA's design does not give it.** The app-store
+statutes deliberately put the duty where the age signal already lives: the operating system. **Google Play
+Age Signals** and **Apple Declared Age Range** are now wrapped by **seven permissive repositories** across
+Flutter, Capacitor, Cordova, React Native, Unity and .NET (six MIT; the Capacitor one is **MPL-2.0**). For
+an app-based North American retailer this is the lowest-cost lawful route and it requires no identity
+stack, no credential verification and no biometrics. **It is also the only layer in this plane with real
+distribution** — `zigapovhe/age_range_signals` has 17★ and 13 forks, which in this plane is a lot.
+
+**Honest statement of this region's limits.** The state counts conflict (29 vs 27). The AB 1043 amendment
+history is single-sourced to an encyclopaedia. The claim that checkout age-gating is spreading beyond
+adult content comes from a vendor with a commercial interest in that being true. Nothing was located on
+**Canadian** federal or provincial age-verification duties for retail beyond Quebec Law 25's minors
+provisions (for which an MIT Laravel package exists). **A US engagement needs counsel per state; this KB
+is not a substitute for a 29-state survey.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1143,6 +1199,86 @@ reported by a single source and would materially change who is in scope if true 
 relying on it in a pitch.** The ETSI publication date for EN 301 549 V4.1.1 is also reported
 inconsistently (2 September 2026 in one source, with Official Journal citation expected in November).
 
+
+#### Added 2026-12-01 (pass 13) — the age-restricted sales plane: the only region that published an implementable artefact, and it scopes retail out
+
+**⚠️ Source grade: MIXED.** The **repository and specification facts in this block are first-hand** — read
+from the European Commission's own GitHub organisation via `raw.githubusercontent.com`, which resolves
+here. The **regulatory dates are SECONDARY**: `eur-lex.europa.eu` returns HTTP 000 and
+`digital-strategy.ec.europa.eu` fails DNS resolution through this environment's proxy, for the sixth
+consecutive pass across this fleet.
+
+**EMEA is the one region in this plane with real open-source supply, and the reason is structural.** The
+Commission did not publish a rule and leave implementation to the market. It published **a specification,
+a reference application, and a set of libraries** — and the supply followed the artefact, exactly as the
+automotive KB's pass-19 lesson predicts.
+
+- **Age-verification blueprint v1: 2025-07-14. v2: 2025-10-10.** v2 consists of technical specifications
+  aligned with the EU Digital Identity Wallets **plus an open-source mobile app member states can
+  customise** — hence the "**mini-wallet**" name.
+- **Recommendation 2026/1035 asks member states to make an EU age-verification solution available by
+  2026-12-31** — either inside their EUDI Wallet or as a separate app. **That deadline is this month.**
+- **Pilots: Denmark, France, Greece, Italy, Spain** per the Commission's launch materials. Cyprus and
+  Ireland are also cited by secondary sources; treat those two as less certain.
+- Legal basis is **DSA Article 28** (protection of minors) and the **Louvain-la-Neuve Declaration**.
+- ⚠️ **Proposal, not law:** the **EU KIDS Act**, reported proposed **2026-09-17**, with a minimum age of
+  **15** for social media accounts and certified age verification.
+- ⚠️ **Could not confirm:** that specification **v1.1.0** (published 2 September) *requires* zero-knowledge
+  proofs with a plain fallback on unsupported devices. Reported by one source; the spec repository
+  publishes no tags via the API. **Do not quote this.**
+
+### ⚠️ The finding that should change how a studio pitches this region
+
+Read first-hand from the Commission's own `README.md`, line 6:
+
+> "Age verification plays a crucial role across various scenarios, including access to online services,
+> **purchases of age-restricted products** and claiming age-related benefits. Given the regulatory
+> priorities and societal needs, **this documentation focuses on age verification for accessing online
+> services with restricted content or services.**"
+
+**The EU's age-verification solution is scoped to content access, not to buying a bottle of wine.** It
+names retail purchase and sets it aside. The README further states the solution is an **interim bridge
+until EUDI Wallets arrive "by the end of 2026"**, when age verification is to be folded into them.
+
+Three consequences, and they are the commercial substance of this pass:
+
+1. **The machinery transfers; the conformance claim does not.** mdoc parsing, ZKP verification, trust-list
+   validation and the relying-party flow are generic. The age-verification **profile** and any statement
+   of conformance are scoped to DSA Art. 28 content access.
+2. **A studio must not tell a retail client it is "implementing the EU age-verification solution."** That
+   sentence claims a conformance the specification declines to offer for purchases. Say instead:
+   *"we implement the EU age-verification profile's credential and proof mechanics, and we define the
+   retail purchase profile, which the Commission has not published."*
+3. **That undefined retail profile is the billable gap** — and it is defensible precisely because the
+   regulator's own document says it is open.
+
+**The licence structure is the second trap, and it is sharper than the first.** Within the single
+`eu-digital-identity-wallet` organisation (14 `av-*` repositories, all byte-read 2026-12-01):
+
+| What | Licence | ★ |
+|---|---|---|
+| The **specification** | **CC-BY-4.0**, shipped as a **226-byte `LICENSE` naming the licence by URL**; API label `NOASSERTION` | 99★ |
+| The **reference apps** (Android, iOS) | **EUPL-1.2 — reciprocal** | **309★** / 20★ |
+| The **libraries and services** (9 repos) | **Apache-2.0**, in three distinct byte forms | 0–20★ |
+
+**The most-starred, most official-looking artefact in the plane is the copyleft one.** Fork the 309★
+reference app into a proprietary client deliverable and the modifications owe EUPL-1.2. The permissive
+grant is on the unglamorous libraries beneath it, and the specification carries **no patent grant at all**
+because CC-BY is a document licence. **Build from the spec, link the Apache libraries, leave the app
+alone.**
+
+**Member-state consent ages are the operational detail every rollout gets wrong.** GDPR Art. 8 sets the
+digital-consent age at 16 but permits member states to lower it to 13, and they have, inconsistently. The
+only located artefact that models this as **data rather than a constant** is
+[jeffersongoncalves/laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children)
+(MIT, 2★, pushed 2026-12-01). A single hardcoded `16` is a defect in 27 jurisdictions.
+
+**Honest statement of this region's limits.** Every regulatory date above is secondary. The Recommendation
+2026/1035 deadline, the pilot list and the KIDS Act proposal were **not** read from EUR-Lex or the
+Commission's pages because neither resolves here. The spec version claim is explicitly unconfirmed.
+**Before a client commitment, re-read Recommendation 2026/1035 and the blueprint v2 release note from
+primary sources on a network that can reach them.**
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -1685,6 +1821,73 @@ amendment rules or the SEBI deadline, and **nothing at all** on China, Indonesia
 Philippines — which together are a large share of the APAC retail market that Deloitte says will carry
 two-thirds of new global sales. **That is an informed gap, recorded deliberately: silence here would look
 like coverage.** Any APAC engagement must begin with local counsel, not with this table.
+
+
+#### Added 2026-12-01 (pass 13) — the age-restricted sales plane: the region whose law makes the EU's architecture illegal
+
+**⚠️ Source grade: SECONDARY throughout.** `www.esafety.gov.au` returns HTTP 000 through this
+environment's proxy; the regulator's own guidance was not read first-hand. Dates and figures come from
+law-firm briefings, the parliamentary bills digest and secondary summaries, and **the penalty figures
+disagree**.
+
+**Australia runs the world's most aggressive age regime, and it has produced zero open-source code.**
+
+- **Online Safety Amendment (Social Media Minimum Age) Act 2024 — restrictions took effect 2025-12-10.**
+- **4.7 million under-16 accounts** were removed by platforms by mid-December 2025.
+- The eSafety Commissioner expects **layered age checks** — a "**successive validation**" or "**waterfall**"
+  approach — and **self-declaration alone is not sufficient**.
+- Enforcement tightened in 2026: the **Online Safety Amendment (Strengthening Enforcement for the Social
+  Media Minimum Age) Bill 2026** received **assent 2026-09-11 as Act No. 83 of 2026**, expanding
+  information-gathering powers and **doubling** maximum civil penalties.
+- ⚠️ **Penalty figures conflict and are printed unresolved:** one source cites a maximum of **AUD
+  49.5 million** for systemic non-compliance; the eSafety FAQ (updated **2026-09-30**) refers to penalties
+  of up to **AUD 109.2 million**. The difference is *probably* the doubling under Act No. 83, but **no
+  source confirms that linkage.**
+- eSafety is investigating **five platforms**: Facebook, Instagram, Snapchat, TikTok and YouTube.
+
+### ⚠️ The finding that makes this region incompatible with the EU design
+
+**Australian guidance bars platforms from requiring government ID or a government-accredited digital ID
+to prove age.**
+
+Read that against the EMEA block. The EU's entire architecture — mdoc credentials, EUDI Wallet,
+ZKP-over-passport (`av-lib-android-zkp-age-icao` works over **ICAO** travel documents), trust lists of
+accredited issuers — **is a government-identity architecture.** In Australia that architecture is not
+merely optional; **requiring it is prohibited.**
+
+**So the two leading regimes in the world mandate mutually exclusive technical designs for the same duty.**
+There is no single age gate that satisfies both. The EU answer is *cryptographic proof rooted in state
+identity*; the Australian answer must be *inference without state identity* — facial age **estimation**,
+behavioural signals, or the platform-held signal. **This is the hardest architectural constraint in this
+plane and the one most likely to be missed in a global programme**, because the EU work is louder,
+better-engineered and far more visible on GitHub.
+
+**Which is why the estimation layer is not optional here.** The only lawful technical paths in Australia
+are (a) **age estimation** —
+[paplhjak/Facial-Age-Estimation-Benchmark](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark)
+(MIT, 73★, CVPR 2024) is the honest starting point because it **measures** models rather than claiming
+accuracy, and [lxq1000/SwinFace](https://github.com/lxq1000/SwinFace) (MIT, 143★) is the strongest
+located model — or (b) **the store-held age signal**, via the seven permissive Play Age Signals / Declared
+Age Range wrappers. Note that (b) is also the design the US app-store statutes assume, so **a
+signal-based implementation serves North America and Australia at once** while the EU work serves neither.
+
+**And this is why the region has no open-source supply.** Searched 2026-12-01:
+**`esafety social media minimum age australia` → 0 repositories.** The mechanism is the one this fleet's
+automotive KB identified and this pass now confirms in a second industry: **Australia published a
+*criterion* ("highly effective", layered, not government ID) and not a *format*.** A criterion cannot be
+implemented against — there is no schema, no test vector, no reference app, and conformance is judged
+after the fact by a regulator. **Volunteers implement formats; nobody can volunteer against a judgement
+call.** Severity is irrelevant: Australia has the heaviest penalties located in this plane (up to AUD
+109.2 m) and the largest enforced population effect (4.7 m accounts) and produces **nothing**.
+
+**Honest statement of this region's limits — this is the weakest-covered region in this pass.** Nothing
+was located on age-restricted **retail** duties (alcohol, tobacco, vaping) in **Japan, South Korea,
+China, India, Singapore, Indonesia or any ASEAN instrument** — the searches run were about the online
+minimum-age regimes, and the physical-retail side of APAC is **unmeasured, not absent**. The Australian
+regime addressed above is a **social-media** duty, not a retail-sales duty; its relevance to a retail
+engagement is the **architectural prohibition on government ID**, which would carry across to any
+Australian age gate, and that carry-across is **this KB's inference, not a stated rule.** A retail
+engagement in Australia needs local counsel on whether the ID prohibition extends to point-of-sale.
 
 ### LATAM
 
@@ -2299,6 +2502,74 @@ a comprehensive web accessibility law comes from a single vendor source. **Any B
 local counsel on LBI Art. 63 scope and on whether NBR 17060 is referenced in practice** — do not quote a
 standard this KB has not verified.
 
+
+#### Added 2026-12-01 (pass 13) — the age-restricted sales plane: the duty is in force, the standard is not yet written, and the best duty-layer code in the world is Brazilian
+
+**⚠️ Source grade: SECONDARY.** `www.planalto.gov.br` returns HTTP 000 through this environment's proxy;
+neither Lei 15.211/2025 nor Decree 12.880/2026 was read first-hand. Dates, thresholds and penalties come
+from law-firm and compliance-vendor briefings.
+
+**Brazil's ECA Digital is the most consequential age-assurance instrument outside the EU, and it is
+already enforceable.**
+
+- **Lei 15.211/2025 ("ECA Digital") — grace period ended 2026-03-17**, from which date it is fully in
+  force. **Decree 12.880/2026** carries the implementation rules.
+- **Self-declaration of age is expressly prohibited.** "Reliable age-verification mechanisms" are
+  required. This is a stronger statement than the EU's and than any US statute: it rules out the control
+  most retailers currently ship.
+- **Scope is by likelihood, not by intent.** Services that minors are merely *likely to use* are covered,
+  assessed on probability of use, attractiveness to children, ease of access and associated risk. The law
+  applies **by market**, so a foreign retailer with Brazilian minor users is in scope.
+- **Penalties: up to 10% of the group's revenue in Brazil, capped at BRL 50 million per violation.**
+- ⚠️ **The standard does not exist yet: ANPD's technical standards are pending.** The duty is live and
+  the conformance artefact is unwritten.
+- **The decree also bars using age-verification data for any other purpose** — and for a retailer that is
+  the operative constraint, because the commercially tempting move (reuse the verified age or identity
+  signal for segmentation, personalisation or marketing) **is specifically prohibited.** Design the age
+  check as a **sealed decision**, not as an attribute that flows into the customer profile.
+- The decree additionally brings **transparency obligations for generative-AI providers** and
+  **algorithmic risk assessments** — which is why this instrument reaches retail AI programmes that have
+  nothing to do with age gates.
+- **Colombia: Ley 2489** is a parallel age-verification law. Not examined in detail this pass.
+- Brazil's general AI bill (**PL 2.338/2023**) remains **pending**.
+
+### The finding that inverts this plane's regional hierarchy
+
+**The only multi-regime age-assurance *duty* layer that exists anywhere is Brazilian-authored, MIT, and
+was pushed on the day of measurement.** [jeffersongoncalves](https://github.com/jeffersongoncalves) has
+published nine repositories — five Laravel packages plus four Filament admin plugins — modelling **ECA
+Digital (BR)**, **GDPR Art. 8 (EU)**, **CCPA/CPRA minors (US-CA)**, **US state privacy law** and
+**Quebec Law 25**. All MIT, all byte-identical licence files (1,083 B `8921b0d6704e`), all pushed
+2026-12-01:
+
+| Repo | Regime | ★ |
+|---|---|---|
+| [laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors) + [filament-lgpd-minors](https://github.com/jeffersongoncalves/filament-lgpd-minors) | **ECA Digital** — age-assurance *results*, guardian links to 16, suspension handling | 1★ |
+| [laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children) | GDPR Art. 8, **member-state consent ages as data** | 2★ |
+| [laravel-us-privacy-minors](https://github.com/jeffersongoncalves/laravel-us-privacy-minors) | US state privacy law | 1★ |
+| [laravel-ccpa-minors](https://github.com/jeffersongoncalves/laravel-ccpa-minors) | CCPA/CPRA: no sale/share under 16 without opt-in | 1★ |
+| [laravel-quebec-minors](https://github.com/jeffersongoncalves/laravel-quebec-minors) | Quebec Law 25, ss. 4.1 and 14 | 1★ |
+
+**Note the design choice in the descriptions: "age assurance *results*", "age checks as results only".**
+That is precisely the ECA Digital data-minimisation constraint expressed in a schema — store the
+**decision**, never the underlying identity. One independent author has encoded the Brazilian decree's
+hardest requirement correctly while every commerce platform on earth has encoded none of it.
+
+**Why this matters for LATAM positioning.** This is the **inverse** of the shape this KB and the wider
+fleet keep recording, where LATAM is the under-served region reading EMEA's artefacts second-hand. Here
+**LATAM has the strongest permissive duty layer and EMEA has the strongest cryptographic substrate.** A
+Brazilian engagement can start from Brazilian code. The composition that follows — Apache-2.0 EU
+verification mechanics under an MIT Brazilian duty model — is written up as **Pattern 59**.
+
+**Honest statement of this region's limits.** Lei 15.211/2025 and Decree 12.880/2026 were **not** read
+primary. The 10%/BRL 50 m penalty structure is single-sourced. **ANPD's pending technical standard is the
+single largest open question in this block** — until it publishes, no one can state what "reliable" means,
+and any fixed-architecture commitment to a Brazilian client before then is a risk the client should be
+told about explicitly. Nothing was located for **Mexico, Chile, Argentina or Peru**; **Colombia's Ley
+2489 is named but unexamined.** The nine Laravel/Filament packages are **1–2★ and single-author** — real,
+permissive and correct-looking, but carrying no adoption and no third-party review. **Read the code before
+depending on it.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -2648,3 +2919,60 @@ Vietnam or the Philippines.** Brazil's **ABNT NBR 17060 could not be confirmed t
 by this pass. **No engagement should start from this file alone; it should start from local counsel plus
 the client's own audit.** What this KB does supply with confidence is the measured open-source supply, the
 licence boundaries, and the traps.
+
+
+### Added 2026-12-01 (pass 13) — positioning that follows from the age-restricted sales plane
+
+**The one-sentence position.** *Four regions, one duty — "do not sell this to a minor" — and four mutually
+incompatible mandated architectures; the open-source supply sits almost entirely in one of them, and that
+one explicitly excludes retail purchase, so the integration and the retail profile are the billable work
+and nobody can buy them off a shelf.*
+
+**Why this is an unusually strong engagement shape:**
+
+1. **The duty is live in all four regions right now**, not scheduled. 29 US states in force; all EU member
+   states asked to deliver by **2026-12-31**; Australia enforcing since **2025-12-10** with penalties
+   doubled in September 2026; Brazil fully in force since **2026-03-17**.
+2. **No platform carries it.** Odoo, Medusa, Saleor and every other permissive commerce platform this KB
+   tracks have **zero** age-assurance capability. The only platform artefact located is a 0★ repository.
+3. **The architectures genuinely conflict**, so a global retailer cannot standardise. EU wants
+   state-rooted cryptographic proof; **Australia prohibits requiring state ID**; Brazil forbids
+   self-declaration *and* forbids reusing the data; the US pushes the duty to the app store. **This is
+   integration work by construction, and integration work is what a studio sells.**
+4. **The permissive substrate is genuinely good** — Apache-2.0 from the Commission and Google, MIT at the
+   duty layer — so delivery is composition rather than invention.
+5. **Adoption is zero.** The compliance agent layer tops out at 4★. There is no incumbent open-source
+   answer to displace and no community expectation to meet.
+
+**What to sell, in order:**
+
+- **The retail purchase profile the Commission did not write.** Its own README sets purchases aside. Write
+  it: credential formats accepted, assurance level required per product category, evidence retained,
+  failure and fallback paths. This is the highest-value deliverable in the plane and it is *documentably*
+  unoccupied.
+- **A verification service beside the platform, never a module inside it.** Pattern 56.
+- **The sealed age decision.** Brazil forbids repurposing age data; the EU minimises by design. Both are
+  satisfied by one architecture: store the decision and its evidence, never the identity. Pattern 58.
+- **A trust-list / issuer-revocation monitor.** Nothing open source watches whether an accepted issuer is
+  still accredited. This is the same gap the automotive KB found in the US ELD device registry, and the
+  same opportunity. Pattern 57.
+- **Region-correct architecture selection as a paid decision.** A one-week assessment that tells a global
+  retailer which of the four designs applies per market, with the ID prohibition and the data-reuse ban
+  named, is worth more than any implementation and de-risks everything after it.
+
+**What not to sell, and say so plainly:**
+
+- **Do not sell "EU age verification compliance" to a retailer.** The specification scopes purchases out.
+  Sell the mechanics plus your own profile, and say which is which.
+- **Do not sell one global age gate.** It cannot exist while Australia prohibits what the EU requires.
+- **Do not fork the 309★ EUPL-1.2 reference app** into a proprietary deliverable.
+- **Do not sell age estimation as compliance** without an independently measured error band by
+  demographic. It is a discrimination exposure as well as a compliance one.
+- **Do not promise indemnity.** That is what the proprietary vendors actually sell in North America, and a
+  systems integrator is not an insurer.
+
+**Where Globant's regional footprint is a direct advantage.** This KB's own evidence places the strongest
+permissive **duty-layer** code in **Brazil** (MIT, ECA Digital, data-minimised by design) and the
+strongest **cryptographic substrate** in **EMEA** (Apache-2.0, Commission and Google). A LATAM-anchored
+delivery organisation composing the second under the first is working with, not against, where the code
+actually is — the first time in this KB that the LATAM artefact is the senior one.

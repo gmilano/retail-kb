@@ -1747,3 +1747,146 @@ Working verification channels, all used above:
 | `registry.npmjs.org/<pkg>/latest` | ✅ | The **published** licence — resolved ariakit |
 | `gh api repos/{owner}/{repo}` | ❌ 403 | Refused for repos not attached to the session. **Use `search/repositories` instead** |
 | `curl -sI https://github.com/...` | ❌ 403 always | Nothing. Never read its 403 as a 404 |
+
+## Added 2026-12-01 (pass 13) — the age-restricted sales plane, and the most consequential licence split this KB has recorded
+
+### ⚠️ Finding that governs this entire section: the EU's own specification scopes retail OUT
+
+This was read **first-hand** from the European Commission's own repository —
+`raw.githubusercontent.com/eu-digital-identity-wallet/av-doc-technical-specification/HEAD/README.md`,
+line 6 — not from a vendor summary:
+
+> "Age verification plays a crucial role across various scenarios, including access to online services,
+> **purchases of age-restricted products** and claiming age-related benefits. Given the regulatory
+> priorities and societal needs, **this documentation focuses on age verification for accessing online
+> services with restricted content or services.**"
+
+**The single body of open-source age-assurance work that has a specification, a reference application, a
+conformance story and a member-state deadline names retail purchase as a use case and then declares it out
+of focus.** The solution exists to serve **DSA Article 28** (protection of minors online) and the
+Louvain-la-Neuve Declaration, and the README states it is an interim bridge until EUDI Wallets arrive
+"by the end of 2026", at which point age verification is to be folded into them.
+
+What follows for a retail engagement, and it is the whole commercial point of this pass:
+
+- **The cryptography, the credential formats and the verifier code are reusable.** They are generic mdoc
+  and ZKP machinery and they do not care what you are gating.
+- **The age-verification *profile*, the trust framework and any conformance claim are not.** They are
+  scoped to content access. A studio that tells an alcohol or vape client "we are implementing the EU
+  age-verification solution" is quoting a conformance claim the specification does not offer them.
+- **Therefore: implement from the spec, link the Apache-2.0 libraries, and write your own retail profile.**
+  Do not represent the result as the EU solution.
+
+### The three licence classes inside one GitHub organisation
+
+`org:eu-digital-identity-wallet av` returns **14** repositories. They are **not** uniformly licensed, and
+which class you touch decides what you owe. All byte-read on 2026-12-01.
+
+| Class | Repo | Licence (byte-read) | ★ | What it means for a deliverable |
+|---|---|---|---|---|
+| **Specification** | [av-doc-technical-specification](https://github.com/eu-digital-identity-wallet/av-doc-technical-specification) | **CC-BY-4.0**, delivered as a **226-byte `LICENSE` naming the licence by URL** (`14a29eedadad`) | 99★ | A **document** licence. Attribution only — and **no patent grant**. Fine for implementing from; it is not a software grant and must never be cited as one |
+| **Reference app** | [av-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-android-wallet-ui) | **EUPL-1.2** (13,956 B `900a5a8a3c56`) | **309★** | **Reciprocal.** Fork it into a proprietary client deliverable and the modifications owe EUPL. This is the most-starred artefact in the plane and the one most likely to be grabbed |
+| **Reference app** | [av-app-ios-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-ios-wallet-ui) | **EUPL-1.2** (13,959 B `59598fb70671` — +3 B is a UTF-8 BOM) | 20★ | Same obligation |
+| **Libraries & services** | [av-lib-android-zkp-age-icao](https://github.com/eu-digital-identity-wallet/av-lib-android-zkp-age-icao) | Apache-2.0 (11,356 B `43070e2d4e53`) | 20★ | **Link freely, keep your code closed.** ZKP over ICAO (passport) credentials |
+| **Libraries & services** | [av-lib-ios-longfellow-zkp](https://github.com/eu-digital-identity-wallet/av-lib-ios-longfellow-zkp) | Apache-2.0 (9,451 B `5d28f88cfd4c`) | 4★ | Swift ZKP generation/verification for mdoc credentials |
+| **Libraries & services** | [av-srv-trust-validator](https://github.com/eu-digital-identity-wallet/av-srv-trust-validator) | Apache-2.0 (9,424 B `e5ed8489a947`) | 0★ | Trust-list validation — the piece that decides whether an issuer is *recognised*, which is the part teams forget |
+| **Libraries & services** | [av-web-verifier-ui](https://github.com/eu-digital-identity-wallet/av-web-verifier-ui) | Apache-2.0 (9,424 B `e5ed8489a947`, byte-identical to the above) | 15★ | Browser-side verifier UI |
+| **Libraries & services** | [av-srv-verifier-endpoint](https://github.com/eu-digital-identity-wallet/av-srv-verifier-endpoint) | Apache-2.0 | 0★ | Verifier endpoint service |
+| **Libraries & services** | [av-srv-web-issuing-avw-py](https://github.com/eu-digital-identity-wallet/av-srv-web-issuing-avw-py) | Apache-2.0 | 5★ | Issuer backend following OID4VCI |
+| **Libraries & services** | [av-lib-ios-w3c-dc-api](https://github.com/eu-digital-identity-wallet/av-lib-ios-w3c-dc-api) | Apache-2.0 | 2★ | W3C Digital Credentials API binding |
+| **Libraries & services** | [av-dc-api-backend](https://github.com/eu-digital-identity-wallet/av-dc-api-backend) | Apache-2.0 | 0★ | DC API backend |
+| **Unlicensed** | [av-banking-demo-credential-offer-app-android](https://github.com/eu-digital-identity-wallet/av-banking-demo-credential-offer-app-android) | **no licence file** | 0★ | A bank-identification demo. **Unlicensed — do not vendor** |
+
+**The rule that falls out:** the most official-looking, most-starred artefact in the plane (309★) is the
+**copyleft** one, and the permissive grant is on the unglamorous libraries beneath it. A team that
+"starts from the EU reference app" has silently chosen reciprocity.
+
+**Byte control, and it refutes a shortcut this KB has used before.** Within this *single organisation*
+Apache-2.0 ships in **at least three distinct byte forms** — 11,356 B, 9,451 B and 9,424 B. The
+automotive KB recorded canonical Apache-2.0 as 11,358 B `cfc7749b96f6`; **none of these match it.**
+Byte length does not identify a grant, and neither does the API label: the spec repo reads
+`NOASSERTION` / "Other" while actually being CC-BY-4.0.
+
+### Step 1 — PROVE the age without learning the birthdate (the ZKP substrate). Permissive, alive, and contains one trap.
+
+| Repo | Licence (byte-read) | ★ | Push | Note |
+|---|---|---|---|---|
+| [longfellow-zk/longfellow-zk](https://github.com/longfellow-zk/longfellow-zk) | Apache-2.0 (11,386 B `23a6981afa43`, `Copyright © 2025 Google LLC`) | **1,342★** | 2026-11-29 | **The substrate of the whole plane.** Google's zero-knowledge library for identity protocols; 132 forks. Prove "over 18" without disclosing date of birth |
+| [dyne/longfellow-zk](https://github.com/dyne/longfellow-zk) | **GPL-3.0** (35,148 B `8b1ba204bb69`) | 29★ | 2026-11-30 | ⚠️ **"European build of Longfellow-ZK" — and it is GPL-3.0 while upstream is Apache-2.0.** See the trap note below |
+| [cyberverso-net/longfellow-spark](https://github.com/cyberverso-net/longfellow-spark) | Apache-2.0 (11,357 B `58d1e17ffe51`) | 4★ | 2026-11-29 | A **formally verified Ada/SPARK** reimplementation. Relevant where a client demands proof-carrying code |
+| [privacybydesign/longfellow-go](https://github.com/privacybydesign/longfellow-go) | Apache-2.0 (10,772 B `ac93d36b9718` — ~600 B short of canonical) | 0★ | 2026-11-04 | Go bindings over the upstream prover; implements `irmago`'s `zk.System` interfaces |
+| [cfrg/draft-irtf-cfrg-longfellow](https://github.com/cfrg/draft-irtf-cfrg-longfellow) | **no licence file** | 0★ | 2026-10-22 | The **IETF CFRG draft**. Standards-track document, not code — cite it, do not vendor it |
+
+#### ⚠️ The trap: the build that sounds right for an EMEA engagement is the copyleft one
+
+`dyne/longfellow-zk` presents itself as the **"European build of Longfellow-ZK"**. For a team staffing an
+EMEA age-assurance engagement that is precisely the phrase that gets a repository chosen. Byte-read:
+**GPL-3.0, 35,148 B**, against upstream's **Apache-2.0, 11,386 B**. Apache-2.0 is one-way compatible with
+GPL-3.0, so the relicence is **legitimate** — and that is exactly why it is dangerous: nothing is wrong,
+nothing warns you, and the derivative obligations are completely different. **Use upstream
+`longfellow-zk/longfellow-zk` unless a GPL deliverable is a deliberate decision.**
+`jedisct1/longfellow-zk` is a third copy carrying **no licence file** at all.
+
+### Step 2 — READ the credential (mdoc / mDL verifiers). Best-equipped layer in the plane.
+
+| Repo | Licence (byte-read) | ★ | Push | Note |
+|---|---|---|---|---|
+| [procivis/one-core](https://github.com/procivis/one-core) | Apache-2.0 (11,339 B `44a04dda1e44`) | **164★** | 2026-11-25 | Issue, hold **and** verify credentials with eIDAS 2.0 compliance and ISO 18013-5. The most complete permissive platform located |
+| [spruceid/isomdl](https://github.com/spruceid/isomdl) | Apache-2.0 (11,357 B `58d1e17ffe51`, via `LICENSE-APACHE`) | 18★ | 2026-10-26 | ISO/IEC 18013-5 in Rust, 20 forks. Note the licence lives at `LICENSE-APACHE`, not `LICENSE` |
+| [stelauconseil/mdoc-web-verifier](https://github.com/stelauconseil/mdoc-web-verifier) | Apache-2.0 (11,355 B `c601790ffab0`) | 8★ | 2026-11-13 | mDL/mdoc reader **in the browser** — the closest thing to a web-checkout-shaped verifier |
+| [georgepadayatti/mdoc](https://github.com/georgepadayatti/mdoc) | Apache-2.0 | 2★ | 2026-03-14 | Go implementation of ISO 18013-5/**7** issuance and verification |
+| [sirosfoundation/siros-verifier-cli](https://github.com/sirosfoundation/siros-verifier-cli) | BSD-2-Clause | 0★ | 2026-11-05 | **BLE proximity** verifier CLI — the in-person retrieval path, i.e. the one a physical store would use |
+| [Kimealabs/symfony-eudi-wallet-bundle](https://github.com/Kimealabs/symfony-eudi-wallet-bundle) | MIT | 0★ | 2026-04-19 | Symfony relying-party bundle, SD-JWT + mdoc, OpenID4VP |
+
+**`spruceid/isomdl` shares its licence bytes exactly with `cyberverso-net/longfellow-spark`** (11,357 B
+`58d1e17ffe51`) — two unrelated projects, one canonical text. This KB now holds byte-identical
+licence-text pairs across three industries.
+
+### Step 3 — ASK THE PLATFORM (store age signals). Seven repos, permissive, and the only layer with real distribution.
+
+Both mobile platforms now expose an age signal the OS already holds, which moves the duty off the
+retailer's own identity stack. This is the **cheapest compliant path for an app-based retailer** and it is
+what the US app-store statutes are built around.
+
+| Repo | Licence | ★ | Push | Runtime |
+|---|---|---|---|---|
+| [zigapovhe/age_range_signals](https://github.com/zigapovhe/age_range_signals) | MIT (1,065 B `0ab4f7a5d370`) | **17★** | 2026-11-23 | **Flutter — covers both** Google Play Age Signals and Apple Declared Age Range. 13 forks |
+| [Cap-go/capacitor-android-age-signals](https://github.com/Cap-go/capacitor-android-age-signals) | ⚠️ **MPL-2.0** (16,725 B `86cf9656479f`) | 9★ | **2026-12-01** | Capacitor. **File-level copyleft** — modified files must be published |
+| [CrowdhubApps/cordova-plugin-age-verification](https://github.com/CrowdhubApps/cordova-plugin-age-verification) | MIT | 0★ | 2026-06-09 | Cordova, both platforms |
+| [swaplab-engine/cordova-plugin-play-age-signals](https://github.com/swaplab-engine/cordova-plugin-play-age-signals) | MIT | 0★ | 2026-11-23 | Cordova, Android only |
+| [nagasaicharan/react-native-store-age-signals-native-modules](https://github.com/nagasaicharan/react-native-store-age-signals-native-modules) | MIT | 6★ | 2025-12-22 | React Native (legacy architecture) |
+| [dalexsoto/DeclaredAgeRangeSample](https://github.com/dalexsoto/DeclaredAgeRangeSample) | MIT | 6★ | 2025-11-06 | .NET for iOS/macOS and MAUI |
+| [orikwon-dev/unity-ios-declared-age-range](https://github.com/orikwon-dev/unity-ios-declared-age-range) | MIT | 4★ | 2025-12-01 | Unity/iOS |
+
+**Six of seven are MIT; the Capacitor one is MPL-2.0.** That single exception matters because Capacitor is
+a common retail-app runtime and MPL obligations attach per modified file.
+
+### Step 4 — ESTIMATE the age when you may not ask for ID. Permissive, academic, and legally mandatory in one region.
+
+Australia's regulator **bars platforms from requiring government ID** (see APAC block). Where that holds,
+credential verification is not merely optional — it is unavailable, and estimation is the only lawful path.
+
+| Repo | Licence (byte-read) | ★ | Push | Note |
+|---|---|---|---|---|
+| [lxq1000/SwinFace](https://github.com/lxq1000/SwinFace) | MIT (1,063 B `1c67f7b4a7b9`) | **143★** | 2025-10-14 | Multi-task transformer, facial age estimation among its heads. Highest-starred estimation model located |
+| [Ebimsv/Facial_Age_estimation_PyTorch](https://github.com/Ebimsv/Facial_Age_estimation_PyTorch) | MIT (1,059 B `ed68a176c61f`) | 89★ | 2026-11-06 | Actively maintained PyTorch age-estimation pipeline |
+| [paplhjak/Facial-Age-Estimation-Benchmark](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark) | MIT (1,102 B, `Czech Technical University in Prague`) | 73★ | 2025-07-22 | **CVPR 2024 comparative benchmark.** Use this to choose a model rather than trusting a vendor accuracy claim |
+| [zhu-j-faceonlive/age-verification-api-python](https://github.com/zhu-j-faceonlive/age-verification-api-python) | MIT (1,066 B `1c3d74c46ff3`) | 0★ | 2026-07-06 | FastAPI age-gate service with liveness, on-prem |
+
+**None of these four is built for compliance, and none carries a bias or error-rate report fit for a
+regulator.** They are research artefacts. Age estimation has a measurable error band that varies by skin
+tone, age bracket and sex; shipping one as an age gate without an independently measured threshold is a
+discrimination exposure as well as a compliance one. The benchmark repo is the honest starting point
+precisely because it measures rather than claims.
+
+### Measured gaps in this plane — searched 2026-12-01, genuinely not there
+
+- **No open-source till-side age gate.** `point of sale age restricted alcohol tobacco` → **0**.
+- **No commerce-platform module** on any permissive platform this KB tracks: Odoo → 0, Medusa → 0,
+  Saleor → nothing usable, Magento → 1★/unlicensed/2023.
+- **No Australian implementation.** `esafety social media minimum age australia` → **0**.
+- **No ISO/IEC 27566 implementation.** The standard that defines age-assurance assurance levels has one
+  documentation repository and no code.
+- **No open-source trust-list monitor for revoked issuers** — the exact analogue of the gap the automotive
+  KB found in the US ELD device registry, and the same shape of opportunity.
+

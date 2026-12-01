@@ -2299,3 +2299,188 @@ a 404.** Use `gh api -X GET search/repositories -f q='repo:owner/name …'` (exi
 for licence bytes, and `registry.npmjs.org/<pkg>/latest` for the published licence. Note also that
 `gh api repos/{owner}/{repo}` is **refused** for repositories not attached to the session, while
 `search/repositories` is allowed.
+
+## Patterns added 2026-12-01 (pass 13) — the age-restricted sales plane
+
+**Numbering checked properly this time.** `grep -oE '^## Pattern [0-9]+' compose/patterns.md | grep -oE
+'[0-9]+' | sort -n | tail -1` → **55**. (File order would have reported a different maximum; the
+automotive KB created four duplicate IDs in exactly that way. Sort numerically, never by file order.)
+
+## Pattern 56 — The age gate beside the platform, not inside it
+
+**The problem.** The duty attaches to the sale, but **no open-source commerce platform implements it**
+(Odoo 0, Medusa 0, Saleor nothing usable, Magento 1★/unlicensed/2023). The instinct is to write a plugin.
+Do not: the platform is the wrong place, because the same decision must serve web, app and till, and
+because the evidence must outlive the platform.
+
+**The wiring.**
+
+1. **Verification service** — stand up [procivis/one-core](https://github.com/procivis/one-core)
+   (Apache-2.0, 164★, eIDAS 2.0 + ISO 18013-5) as the credential engine, or
+   [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) (Apache-2.0,
+   OpenID4VP 1.0 + DCQL) if the estate is .NET. For a Go spike,
+   [sriharifortitude/eudicheck](https://github.com/sriharifortitude/eudicheck) (MIT) is the smallest
+   honest surface.
+2. **Proof layer** — link **upstream** [longfellow-zk/longfellow-zk](https://github.com/longfellow-zk/longfellow-zk)
+   (Apache-2.0, 1,342★). ⚠️ **Not `dyne/longfellow-zk`**, which is the same scheme relicensed **GPL-3.0**.
+3. **Issuer trust** — [eu-digital-identity-wallet/av-srv-trust-validator](https://github.com/eu-digital-identity-wallet/av-srv-trust-validator)
+   (Apache-2.0) decides whether the issuer is *recognised*. Teams skip this and then cannot explain why
+   they accepted a credential.
+4. **Duty model** — the decision semantics come from
+   [jeffersongoncalves/laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children)
+   (MIT) for member-state consent ages, or the ECA Digital sibling for Brazil.
+5. **The platform calls out over HTTP** and stores only a decision reference. Nothing identity-shaped
+   enters the commerce database.
+
+**Why beside and not inside:** one service serves every channel; the evidence survives a replatform; and
+the Apache/MIT components never touch the platform's own licence. **Do not fork the Commission's
+EUPL-1.2 reference app into this** — link the Apache libraries instead.
+
+## Pattern 57 — The issuer-revocation monitor (the gap, and it is the same gap automotive found)
+
+**The gap, stated as measured.** Nothing open source watches whether an issuer you accept is **still
+accredited**. Every verifier located answers "is this credential cryptographically valid *now*"; none
+answers "was this issuer recognised **on the date we accepted it**". That second question is the one an
+auditor asks.
+
+This is structurally identical to the hole the automotive KB found in the US ELD device registry — where
+133 devices were removed from the regulator's list in a single day and no open-source tool reconciled an
+installed fleet against it. **Same shape, different registry.**
+
+**The wiring.**
+
+1. Poll the trust list via
+   [av-srv-trust-validator](https://github.com/eu-digital-identity-wallet/av-srv-trust-validator)
+   (Apache-2.0).
+2. **Write immutable, dated snapshots.** The fact in dispute is always *"this issuer was accredited on
+   this date"*, so a mutable current view is worthless as evidence.
+3. Join snapshots against your own accepted-decision log and emit an **exception report** — issuers whose
+   status changed *after* you relied on them — not a dashboard. Nobody watches a dashboard.
+4. Use [keri-foundation/mdoc-interop](https://github.com/keri-foundation/mdoc-interop) (Apache-2.0) for
+   the per-check evidence record; it is the only located artefact that treats the audit trail as the
+   product rather than a by-product.
+
+**Say in the SOW that this is not an accreditation service and will not become one.** It reconciles; it
+does not certify.
+
+## Pattern 58 — The sealed age decision (satisfies Brazil's reuse ban and the EU's minimisation at once)
+
+**The problem.** Two regions constrain what you may *keep*, in ways that happen to point the same way.
+Brazil's ECA Digital decree **bars using age-verification data for any other purpose**; the EU design
+minimises by construction. Meanwhile the commercially tempting move — feed the verified age or identity
+into segmentation and personalisation — is **specifically prohibited** in Brazil.
+
+**The wiring, and it is a data-model pattern more than a code one.**
+
+1. The verification service returns **a decision and an evidence pointer**: `over_18: true`, assurance
+   level, method, timestamp, issuer reference. **Never** a date of birth, document number, name or image.
+2. Model the decision as a **monotone lower bound, not a value** — the framing published by
+   [rajatslakhina/age-assurance-policy-kit](https://github.com/rajatslakhina/age-assurance-policy-kit)
+   (MIT): *"a cached age bracket is a monotone lower bound, not a value."* Someone verified over-18 last
+   year is still over 18; someone verified under-18 may not be under-18 now. **The two directions expire
+   differently**, and a single TTL gets one of them wrong.
+3. Persist with the **results-only** schema of
+   [jeffersongoncalves/laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors)
+   (MIT) — its description is explicit that it stores *"age assurance results"*, which is the decree's
+   requirement expressed as a table.
+4. Reconcile multi-source signals (store signal, credential, estimation) with
+   [rajatslakhina/consent-ledger-kit](https://github.com/rajatslakhina/consent-ledger-kit) (MIT, HLC +
+   CRDT fold) rather than last-write-wins, which silently loses the stronger assurance.
+5. **Put the prohibition in the schema, not in a policy document**: no foreign key from the decision table
+   to the marketing profile. A constraint a developer cannot violate beats a rule they must remember.
+
+## Pattern 59 — Region-correct architecture selection (the week-one deliverable, and the one that de-risks everything after)
+
+**Why this exists.** A global retailer will ask for one age gate. **One cannot exist**: the EU requires
+proof rooted in state identity and **Australia prohibits requiring state identity.** Choosing per market
+is the engagement's first decision and the most expensive one to get wrong.
+
+**The decision table, as measured in this pass:**
+
+| Market | Lawful architecture | Build from | Licence posture |
+|---|---|---|---|
+| **EU / EEA** | State-rooted credential + ZKP | Commission libraries (Apache-2.0) + `longfellow-zk` upstream + `one-core`; **write your own retail profile** | Link Apache, implement from CC-BY spec, **never fork the EUPL app** |
+| **United States** | Platform/app-store signal, per-state fallback | [zigapovhe/age_range_signals](https://github.com/zigapovhe/age_range_signals) (MIT) + state matrix from [laravel-us-privacy-minors](https://github.com/jeffersongoncalves/laravel-us-privacy-minors) (MIT) | All MIT; ⚠️ the Capacitor wrapper is **MPL-2.0** |
+| **Australia** | **Estimation or platform signal — government ID may not be required** | [paplhjak/Facial-Age-Estimation-Benchmark](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark) (MIT) to *choose* a model; store signals as above | MIT; needs a measured error band by demographic |
+| **Brazil** | "Reliable mechanism", self-declaration banned, **reuse banned** | [laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors) + [filament-lgpd-minors](https://github.com/jeffersongoncalves/filament-lgpd-minors) (MIT) over Pattern 56's service | MIT; ⚠️ **ANPD standard pending — do not fix the architecture yet** |
+
+**The composition that makes this cheap**, and it is the finding of the pass: **Apache-2.0 EU verification
+mechanics underneath an MIT Brazilian duty model.** The substrate is EMEA's, the duty semantics are
+LATAM's, and both are permissive — so one service with four regional policy profiles is a real
+engineering target rather than four projects.
+
+**Deliverable shape:** a one-week assessment naming, per market, the lawful architecture, the components,
+the licence posture and the **open questions** (ANPD's pending standard; whether Australia's ID
+prohibition reaches point-of-sale). **Sell the assessment before any implementation.** A client who buys
+the wrong architecture for Australia has bought an unlawful one.
+
+**The boundary that pass 19 of the education and automotive KBs established still holds here, and it is
+load-bearing:** *the agent computes, assembles and recommends; the responsible human decides.* An age
+gate may **refuse** a sale automatically — refusing is safe — but an **override** that permits a sale is a
+human act with a name attached to it.
+
+## Anti-patterns added 2026-12-01 (pass 13)
+
+- **🔴 Sizing this plane by star rank.** `age verification` sorted by stars returns a **2,467★ bypass
+  extension**, a **1,775★ spoofer** and an **1,892★ opposition tracker** in the top five, interleaved with
+  unrelated AI-agent repos. `age verification bypass` is **49 repositories**; the compliance agent layer
+  tops out at **4★**. **The popularity signal in this plane points at the negation of the deliverable.**
+  Rank by `sort=updated` and read every description.
+- **🔴 Telling a retail client you are "implementing the EU age-verification solution."** The
+  Commission's own README sets **"purchases of age-restricted products"** aside and scopes the work to
+  content access under DSA Art. 28. Sell the mechanics plus your own retail profile, and name the
+  difference.
+- **🔴 Forking `av-app-android-wallet-ui` into a proprietary deliverable.** At **309★** it is the
+  most-starred and most official-looking artefact in the plane, and it is **EUPL-1.2 — reciprocal**. The
+  Commission's **libraries** are Apache-2.0 and its **specification** is CC-BY-4.0. Third instance in this
+  KB of one publisher shipping one plane under several licences, after the pass-2 EUPL fiscalisation
+  finding and pass 3's Snowplow split.
+- **🔴 Picking `dyne/longfellow-zk` because it is the "European build".** It is **GPL-3.0** (35,148 B
+  `8b1ba204bb69`) where upstream is **Apache-2.0** (11,386 B `23a6981afa43`). The relicence is
+  **legitimate** — Apache-2.0 is one-way compatible with GPL-3.0 — which is exactly why nothing warns you.
+  A third copy, `jedisct1/longfellow-zk`, carries **no licence file** at all.
+- **🔴 Citing the EU specification as a software licence.** It is **CC-BY-4.0**, delivered as a
+  **226-byte `LICENSE` that names the licence by URL**. Attribution only, **no patent grant**, and the API
+  reports it as `NOASSERTION`/"Other". A new failure mode for this fleet's catalogue: **licence by
+  hyperlink** — and unlike the automotive KB's "delegation to a 404", this one resolves, is real, and is
+  still the wrong *class* of grant for code.
+- **🔴 Designing one global age gate.** EMEA requires state-rooted identity; **Australia prohibits
+  requiring it**. No single architecture is lawful in both.
+- **🔴 Reusing the age signal for marketing.** Brazil's ECA Digital decree bars using age-verification
+  data for other purposes. Enforce it with schema — no foreign key from the decision to the profile — not
+  with a policy document.
+- **🔴 Shipping facial age estimation as compliance without a measured error band by demographic.** Error
+  varies by skin tone, age bracket and sex; none of the located models publishes a regulator-grade bias
+  report. It is a discrimination exposure as well as a compliance one.
+- **🔴 Giving the age decision a single TTL.** An over-18 result is a **monotone lower bound** and only
+  strengthens with time; an under-18 result decays. One expiry rule gets one of the two wrong.
+- **🔴 Assuming a `LICENSE` file at the repository root.** `spruceid/isomdl` publishes at
+  **`LICENSE-APACHE`**; the EU iOS libraries use **`LICENSE.txt`**; the Laravel packages use
+  **`LICENSE.md`**. A root-only check would have scored four usable repositories as unlicensed.
+- **🔴 Trusting byte length to identify a grant.** Apache-2.0 appears in **three distinct byte forms
+  inside the single `eu-digital-identity-wallet` organisation** (11,356 / 9,451 / 9,424 B), **none**
+  matching the 11,358 B `cfc7749b96f6` canonical text the automotive KB recorded for the same licence.
+
+## Method notes added 2026-12-01 (pass 13)
+
+- **`curl -sI` is still useless here and pass 12's note is confirmed.** `github.com` HTML returns **403**
+  for every repository, real or not. **53/53** URLs in this pass were verified with
+  **`git ls-remote --exit-code -h`** (0 dead), which works. Never read that 403 as a 404.
+- **Primary regulatory sources are unreachable for the sixth consecutive pass across this fleet.**
+  `eur-lex.europa.eu`, `www.esafety.gov.au`, `www.planalto.gov.br` → **HTTP 000**;
+  `digital-strategy.ec.europa.eu` → **DNS ENOTFOUND**. `raw.githubusercontent.com`, `api.github.com` and
+  `gh api search/repositories` all resolve. **The practical workaround found this pass: when the
+  regulator publishes on GitHub, the primary text is reachable.** The single most load-bearing fact in
+  this pass — the Commission's retail scope exclusion — was read from the Commission's own `README.md`
+  via `raw.githubusercontent.com`, not from any vendor summary. **Look for the regulator's repository
+  before accepting a secondary source.**
+- **`sort=stars` buried every usable artefact, for the third consecutive pass in this fleet.** All four
+  genuinely new compliance repositories (`zk-age-verifier`, `mdoc-interop`, `tessio-verifier`,
+  `laravel-lgpd-minors`) were invisible to a star-ranked query and surfaced only via `sort=updated`.
+  **Probe both, always.**
+- **Census before searching, and report the traps.** `e-mark` read 6 and all six were substring
+  collisions (`EE-marked`, `date-marking`, `claude-marketing`). This is the fourth consecutive KB in this
+  fleet where a naive census would have mis-reported a plane as already covered.
+- **`grep -i mit` is not a licence test** and neither is the API label. Licences here were matched on
+  **title line plus copyright line, with `sha256`**, which is how the CC-BY hyperlink, the EUPL apps and
+  the GPL relicence were all caught.

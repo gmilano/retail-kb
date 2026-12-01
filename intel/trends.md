@@ -1777,3 +1777,100 @@ retail-specific rules (variant pickers, size charts, price-per-unit, cart steppe
   front-end weakness that blocks an agent blocks a screen reader** — semantic markup, labelled controls,
   keyboard-reachable flows. In LATAM, accessibility remediation and agent-readiness are the *same
   engineering programme*, which is the cheapest cross-sell this KB has found. See Pattern 54.
+
+## Added 2026-12-01 (pass 13) — the age-restricted sales plane
+
+### 52. One duty, four mandated architectures, and two of them are mutually exclusive
+
+Every region requires the same thing — do not sell age-restricted goods to minors — and each mandates a
+different mechanism:
+
+| Region | What the regulator published | Mandated architecture | Open-source supply |
+|---|---|---|---|
+| **EMEA** | Specification + reference app + libraries + a 2026-12-31 deadline | Cryptographic proof from a **state-rooted** credential (mdoc/EUDI/ICAO) | **14 EU repos + a 1,342★ substrate** — by far the largest |
+| **North America** | 29 state statutes, **no technical artefact** | Unspecified; app-store statutes push the duty to the OS | **None located** — a vendor-indemnity market |
+| **APAC (AU)** | A **criterion**: "layered", "highly effective", and **not government ID** | Inference — estimation or platform signal | **Zero repositories** |
+| **LATAM (BR)** | A duty + a decree; **ANPD technical standard still pending** | "Reliable mechanism", self-declaration banned, data reuse banned | **9 MIT duty-layer packages**, single author |
+
+**EMEA requires state identity; Australia prohibits requiring it.** There is no architecture that
+satisfies both, so no global age gate can exist. This is the sharpest regional incompatibility this KB has
+recorded in thirteen passes — sharper than fiscalisation (pass 2), where the designs differed but none
+forbade another's.
+
+### 53. The published-artefact law holds for a fifth industry — and this pass finds its boundary
+
+The automotive KB's pass-19 lesson was that open-source supply follows **the artefact the regulator
+publishes**, not the severity of the rule. This plane confirms it: EMEA published a **format, an app and
+libraries** → the largest supply in the plane; Australia published a **criterion** → zero; the US
+published **liability** → zero; Brazil published a **duty with the standard pending** → only a duty model,
+no mechanism.
+
+**The refinement this pass adds, and it is new: the published format's own SCOPE is a hard boundary on the
+supply it creates.** The Commission published everything a builder needs — and scoped it to **content
+access**, explicitly setting **"purchases of age-restricted products"** aside. The result is that retail,
+the industry this KB serves, gets a world-class substrate and **no profile, no conformance story and no
+reference flow for its own use case**. So: *a regulator can publish a complete, open, well-engineered
+format and still leave an entire industry's use case empty.* Severity does not create supply; publishing
+does; **and publishing only creates supply inside the scope the publisher claims.**
+
+### 54. The first plane where the circumvention ecosystem outweighs the compliance ecosystem
+
+`age verification bypass` → **49 repositories**, led by **2,467★** and **1,466★** (the latter pushed
+2026-12-01). The compliance agent layer tops out at **4★**. Sorted by stars, `age verification` (11,895
+hits) returns bypass extensions, a spoofer and an opposition tracker in positions 2–5, interleaved with
+unrelated AI-agent repos matching on tokenisation.
+
+Pass 12's accessibility plane was **inflated** 100× by irrelevant results — noise. This is **inverted**:
+the highest-ranked results are the *negation* of the deliverable. A star-ranked sweep would have written
+circumvention tooling into a compliance knowledge base. **Measured consequence for method: in any plane
+where a duty restricts end users, rank by `sort=updated` and read every description, because the
+popularity signal is pointing the other way.**
+
+### 55. The duty layer is MIT and the official layer is copyleft — an inversion of the fleet's usual shape
+
+Across the healthcare, travel, education and automotive KBs the recurring shape was a **permissive
+substrate with an unlicensed or AGPL domain layer**. Here it is reversed: the substrate is **Apache-2.0**
+(Google's Longfellow, the Commission's libraries), the **domain-duty layer is plain MIT** (nine packages
+covering five regimes), and the **copyleft sits on the most official and most-starred artefact** — the
+Commission's own **EUPL-1.2** reference app at **309★**.
+
+**The practical rule:** in this plane the cheap path is to take the *domain* layer and link the substrate.
+The thing that looks most authoritative is the thing you must not fork.
+
+### 56. Store-held age signals became a real layer, and they are the only cross-region answer
+
+Google Play Age Signals and Apple Declared Age Range are now wrapped by **seven permissive repositories**
+across Flutter, Capacitor, Cordova, React Native, Unity and .NET — six MIT, one MPL-2.0. This layer has
+the only real distribution in the plane (17★ and 13 forks on the Flutter plugin, against a 4★ ceiling
+elsewhere).
+
+It also happens to be **the one design that works in two regions at once**: it is what the US app-store
+statutes assume, and it is lawful in Australia because the signal comes from the platform rather than from
+a government credential. **For an app-based retailer it is the cheapest compliant path in both regions,
+and it requires no identity stack and no biometrics.**
+
+### 57. Age estimation is a compliance control that nobody has measured for compliance
+
+Where government ID may not be required, **estimation is the only lawful path** — so the research corpus
+becomes load-bearing infrastructure. The located models are permissive and good
+(`SwinFace` 143★ MIT, `Facial_Age_estimation_PyTorch` 89★ MIT, a CVPR-2024 benchmark 73★ MIT from CTU
+Prague) and **none of them carries a bias or error-rate report fit for a regulator.** Error bands vary by
+skin tone, age bracket and sex. Shipping one as an age gate without an independently measured threshold is
+a **discrimination exposure on top of a compliance one** — and the benchmark repository is the right
+starting point precisely because it measures instead of claiming.
+
+### Source-quality notes for this section
+
+**Every regulatory fact in trends 52–57 is secondary.** For the sixth consecutive pass across this fleet,
+no primary regulatory text could be read: `eur-lex.europa.eu`, `www.esafety.gov.au`,
+`www.planalto.gov.br` and the FMCSA-style government endpoints all return **HTTP 000** through this
+environment's proxy, and `digital-strategy.ec.europa.eu` additionally **fails DNS resolution**. Two
+conflicts are printed unresolved rather than settled: the US state count (**29 vs 27**) and the Australian
+maximum penalty (**AUD 49.5 m vs 109.2 m**). The EU specification **v1.1.0 ZKP-mandatory** claim could not
+be confirmed and must not be quoted.
+
+**What *is* first-hand:** every repository fact — existence (53/53 verified by `git ls-remote`, 0 dead),
+stars, forks, `pushed_at`, and **every licence, read as bytes** from `raw.githubusercontent.com` with
+`sha256` recorded. The Commission's scope exclusion in trend 53 is a **direct quotation from the
+Commission's own `README.md`**, which is the single most load-bearing fact in this pass and the only
+regulatory-adjacent one that is primary.

@@ -797,3 +797,66 @@ carries the competitor's name. Globant has no equivalent in any of the twelve in
   platforms, so remediation work can be delivered as proprietary modules without licence friction.
 - **WooCommerce (GPL-2.0, 10,617★)** — the largest installed base in LATAM and EMEA SMB retail, and
   copyleft. Remediation here ships as GPL. Note the KB's existing WordPress bridge pattern.
+
+## Added 2026-12-01 (pass 13) — age-restricted retail: the platform layer that does not exist
+
+### Gap first, because it is the finding
+
+**There is no open-source commerce platform with an age-assurance capability.** Measured 2026-12-01:
+
+| Query | Result |
+|---|---|
+| `point of sale age restricted alcohol tobacco` | **0 repositories** |
+| `odoo age restriction pos module` | **0** |
+| `medusa plugin age verification` | **0** |
+| `vape dispensary open source ecommerce` | **0** |
+| `openfront keystone commerce` | **0** |
+| `saleor age verification` | 11 hits, **none usable** — NiceHash terms of service (83★), two privacy policies, one repo named `REAL-ESTATE-AGENT`; the single on-topic hit `magetop/magento2-age-verification` is 1★, **unlicensed**, last pushed **2023-03-15** |
+
+This is the **fourth** consecutive empty platform shelf this KB has recorded, after price/markdown
+(pass 5), returns management and workforce management. It is also the most surprising: unlike those, this
+one has a **statutory deadline attached in four regions simultaneously**, and the duty applies to
+retailers who already run these platforms.
+
+### The one real platform artefact located
+
+| Platform | Licence (byte-read) | ★ | Push | Note |
+|---|---|---|---|---|
+| [openshiporg/openfront-vape](https://github.com/openshiporg/openfront-vape) | MIT (1,064 B `dffda80278be`) | 0★ | **2026-12-01** | "Open source Shopify alternative built on Next.js and Keystone.js", published under a **vape-specific** name. Pushed on the day of measurement. **0★ — this is a starting point, not a proven platform**, and nothing in it was verified to implement an age gate; the name signals the vertical, not a capability |
+
+**Stated honestly:** one repository, zero stars, and no verified age-gate feature. That is the entire
+open-source platform layer for age-restricted retail. It is reported because an informed gap is
+information, and because `openfront-vape` is the only address worth watching.
+
+### What to build on instead — compose, do not adopt
+
+Since no platform carries this duty, the viable structure is a **verification service beside the
+platform**, not a module inside it. The permissive pieces exist at every layer except the platform:
+
+| Layer | Use | Licence |
+|---|---|---|
+| Credential verification | [procivis/one-core](https://github.com/procivis/one-core) (eIDAS 2.0, ISO 18013-5) | Apache-2.0 |
+| Relying-party service | [pipe23-org/zk-age-verifier](https://github.com/pipe23-org/zk-age-verifier), [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) | Apache-2.0 |
+| Evidence record | [keri-foundation/mdoc-interop](https://github.com/keri-foundation/mdoc-interop) | Apache-2.0 |
+| Issuer trust-list check | [eu-digital-identity-wallet/av-srv-trust-validator](https://github.com/eu-digital-identity-wallet/av-srv-trust-validator) | Apache-2.0 |
+| Duty / consent model | [jeffersongoncalves/laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors) and siblings | MIT |
+| Store signal (app retail) | [zigapovhe/age_range_signals](https://github.com/zigapovhe/age_range_signals) | MIT |
+| Estimation (where ID may not be required) | [paplhjak/Facial-Age-Estimation-Benchmark](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark) | MIT |
+
+### ⚠️ The platform-layer licence warning that applies here
+
+The obvious move — fork
+[av-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/av-app-android-wallet-ui)
+(**309★**, the most-starred artefact in the plane) and rebrand it for a client — selects **EUPL-1.2**, a
+**reciprocal** licence, for a client deliverable. The Commission's **libraries** are Apache-2.0 and its
+**specification** is CC-BY-4.0. Build from the spec, link the libraries, and leave the app alone. This is
+the same class of error as pass 2's EUPL fiscalisation finding and pass 3's Snowplow split — **third
+instance in this KB of one publisher shipping one plane under several licences.**
+
+### The proprietary market this would displace
+
+Named for competitive awareness; none is open source and none was verified beyond its market presence:
+**Yoti**, **Veriff**, **Ondato**, **AgeWallet**, **k-ID**, **Incode**, **Jumio**, **Persona**. The
+distinguishing feature they sell is **indemnity**, not technology — which is precisely why the US market
+(29 statutes, no published format) is a vendor market and the EU market is not. See `intel/market.md`.
+
