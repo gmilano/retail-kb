@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -718,3 +718,82 @@ is GPL, AGPL or BSL. Three consequences, in order of how often they will decide 
 3. **Horilla is the copyleft to pick if a copyleft is unavoidable**, because LGPL-2.1 permits linking from
    proprietary code where GPL-3.0 and AGPL-3.0 do not. Verified genuine: 26,525 B, first line
    `GNU LESSER GENERAL PUBLIC LICENSE`, Version 2.1.
+
+---
+
+## Added 2026-12-01 (pass 12) — accessibility posture of the real platforms
+
+> Every licence below was **re-read as bytes** on 2026-12-01, not carried forward. Two of this KB's
+> standing platform claims changed. Stars and `pushed_at` from `search/repositories` the same hour.
+
+### The platform licence table, re-verified
+
+| Platform | Repo | Licence — **read 2026-12-01** | Stars | Push | Change vs this KB's record |
+|---|---|---|---|---|---|
+| Odoo | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** — `LICENSE` 43,529 B, explicit | 56,227★ | 2026-12-01 | ✅ **Holds.** "Odoo is LGPLv3, not GPL" re-confirmed; proprietary modules still permitted |
+| Medusa | [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ **MIT core + proprietary Enterprise Edition** | 37,531★ | 2026-11-30 | 🔴 **CHANGED.** KB recorded "MIT" |
+| Bagisto | [bagisto/bagisto](https://github.com/bagisto/bagisto) | MIT | 28,438★ | 2026-11-25 | ✅ Holds |
+| Saleor | [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause | 23,622★ | 2026-11-30 | ✅ Holds |
+| Spree | [spree/spree](https://github.com/spree/spree) | BSD-3-Clause | 15,861★ | 2026-11-30 | ✅ Holds |
+| WooCommerce | [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | GPL-2.0 | 10,617★ | 2026-12-01 | ✅ Holds (copyleft, as recorded) |
+| Sylius | [Sylius/Sylius](https://github.com/Sylius/Sylius) | MIT | 8,576★ | 2026-12-01 | ✅ Holds |
+| Vendure | [vendurehq/vendure](https://github.com/vendurehq/vendure) | ⚠️ **Dual GPL-3.0 CE / commercial** — `LICENSE.md` 1,861 B | 8,628★ | 2026-12-01 | 🔴 **MOVED + not permissive** |
+| Shopware | [shopware/shopware](https://github.com/shopware/shopware) | MIT | 3,480★ | 2026-12-01 | ✅ Holds |
+
+### 🔴 Correction — Medusa is no longer plain MIT
+
+`medusajs/medusa` reports `NOASSERTION`. Its `LICENSE` (1,402 B) begins:
+
+> *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is
+> licensed under the MIT License below. The Enterprise Edition materials are not licensed under the MIT
+> License…"*
+
+`ENTERPRISE-LICENSE.md` (3,520 B) is explicit:
+
+> *"The Enterprise Edition materials … are proprietary software. … You may use, reproduce, modify,
+> distribute, or otherwise exploit the Enterprise Materials only under a separate, valid commercial
+> agreement with MedusaJS, Inc. … **Possession of or access to the source code does not grant a license.**"*
+
+**This is the Meilisearch shape**, already recorded in `agents/top.md`: a permissive core with a
+non-open-source tier in the same repository. The MIT core remains fine. **Any Medusa engagement now needs a
+per-feature check of whether a module is EE-marked before it is built on** — and the KB's blanket claim
+"Medusa (MIT)" in `intel/trends.md` §4 has been corrected this pass.
+
+**`vendure-ecommerce/vendure` no longer resolves.** The project is `vendurehq/vendure`, dual-licensed
+GPL-3.0 Community Edition / Vendure Commercial License. Not a permissive option; any KB reference to
+Vendure as a permissive storefront was wrong.
+
+### Accessibility posture — what you actually inherit from each platform
+
+**The uncomfortable finding: no open-source commerce platform ships a documented WCAG 2.2 AA / EN 301 549
+conformance claim for its default storefront.** `ecommerce accessibility stars:>=10` returns **10
+repositories in all of GitHub**, and none of them is a platform's conformance artefact. Practical reading
+per layer:
+
+| Layer | What you inherit | What you must build |
+|---|---|---|
+| **Admin / back office** (Odoo, Saleor dashboard, Medusa admin) | Nothing conformance-wise. These are internal tools and are generally the **worst**-performing surfaces in an audit | If store staff include disabled employees, the admin is an *employment* obligation, not a consumer one — a separate legal theory, and one no platform addresses |
+| **Default storefront theme** | Varies, undocumented, and untested | Assume non-conformance. Budget a full audit of the theme, not just the pages |
+| **Checkout** | The highest-risk surface and the most customised | Checkout is where US litigation concentrates and where EAA "service" obligations bite hardest. Audit it first |
+| **Component layer** | 🟢 **This is the one bright spot.** [vuestorefront/storefront-ui](https://github.com/vuestorefront/storefront-ui) (MIT, 2,823★, pushed 2026-11-27) ships accessible *commerce* widgets | Replace hand-rolled variant pickers, quantity steppers and mini-carts with these. Cheapest real win in the plane |
+| **PDF attachments** (size guides, manuals, warranties) | Nothing — and these are in scope as part of the service | [ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) (MIT, 138★) is the only open starting point |
+| **Product images / alt text** | Nothing at any platform | **No open-source generator exists.** `alt text generation stars:>=50` → 3, one real, PDF-only. Build it (Pattern 51) |
+
+### The reference implementation a competitor already published
+
+[PublicisSapient/accessible-ecommerce-demo](https://github.com/PublicisSapient/accessible-ecommerce-demo)
+— **MIT, 30★, 14 forks, pushed 2026-03-27.** A named competitor maintains the public, permissively
+licensed accessible-storefront reference. It is small, but it is the artefact a client asks for, and it
+carries the competitor's name. Globant has no equivalent in any of the twelve industry KBs.
+
+### Customisable platforms worth pairing with this plane
+
+- **Odoo (LGPL-3.0, 56,227★)** — website builder + eCommerce + POS in one estate. LGPLv3 permits
+  proprietary modules, so an accessibility-remediation module is commercially shippable. The single most
+  reusable platform fact in this KB, re-verified for the fourth consecutive pass.
+- **Saleor (BSD-3-Clause, 23,622★)** — headless; the storefront is yours, so the accessibility obligation
+  is entirely yours. Clean permissive licence, no inherited conformance.
+- **Bagisto (MIT, 28,438★)** / **Sylius (MIT, 8,576★)** / **Shopware (MIT, 3,480★)** — genuinely MIT
+  platforms, so remediation work can be delivered as proprietary modules without licence friction.
+- **WooCommerce (GPL-2.0, 10,617★)** — the largest installed base in LATAM and EMEA SMB retail, and
+  copyleft. Remediation here ships as GPL. Note the KB's existing WordPress bridge pattern.

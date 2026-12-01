@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -57,7 +57,8 @@ it rather than only individual connectors.
 
 ## 4. Permissive at the platform layer — the opposite of media
 
-Retail's commerce platforms are genuinely permissive: Medusa (MIT), Saleor (BSD-3), Spree (BSD-3), Bagisto
+Retail's commerce platforms are genuinely permissive: Medusa (⚠️ **MIT core + proprietary Enterprise
+Edition — corrected 2026-12-01, see §12**), Saleor (BSD-3), Spree (BSD-3), Bagisto
 (MIT), Shopware (MIT), Sylius (MIT). You rarely need to accept copyleft to ship a storefront.
 
 The copyleft concentrates in **ERP/CRM** instead — and the single most commercially relevant fact in the
@@ -1641,3 +1642,138 @@ copyleft platform with a deployment story. [measured]
   read this pass; **read the municipal code before quoting a notice period or a premium to a client.**
 - **Vendor guides disagree on NA enforcement history** and attribute $38.9M (Starbucks) and $20M
   (Chipotle) figures without consistent citation. Not promoted here.
+
+---
+
+## Added 2026-12-01 (pass 12)
+
+## 11. Accessibility is the only retail AI obligation that lands on the markup — and this KB had never looked at it
+
+**[measured]** Before this pass, `grep -ril accessibility` across all eight files of this KB returned
+**nothing**. Eleven passes mapped EPR fees, fair-workweek ordinances, EUDR, fiscalisation, price-display
+rules — all of which land on a back-office system that can be wrapped or subcontracted. Accessibility
+lands on the storefront HTML. **There is no vendor to wrap and no state endpoint to query: the defect is in
+the code Globant writes.** That makes it structurally different from every plane in this KB, and it is why
+the plane is simultaneously the best-equipped in *test* tooling and the emptiest in *agents*.
+
+The obligation is live, not prospective:
+
+- **EMEA:** the European Accessibility Act (Directive (EU) 2019/882) has applied since **28 June 2025**.
+  In **June 2026 the Caen court ordered Carrefour France** to make its website and app accessible within
+  six months, with **daily penalties** for delay. Sweden's PTS had opened **28 supervision cases** into
+  e-commerce services by March 2026; the Dutch ACM has issued information requests including to **non-EU**
+  operators.
+- **North America:** **no codified standard** under ADA Title III — the enforcement mechanism is private
+  litigation, and it is large. Seyfarth counted **3,117** federal website-accessibility suits in 2025,
+  **+27%** over 2024, with website cases rising from 28% to **36%** of all Title III filings. UsableNet
+  projects **~6,176** website/app suits in 2026, **79% against e-commerce**.
+
+**The asymmetry to understand:** EMEA gives you a *standard to conform to* and regulators who issue fix-it
+orders; North America gives you *no standard* and plaintiffs. Those demand different deliverables — a
+conformance record in EMEA, a defensible remediation history in NA. See `intel/market.md` this pass.
+
+## 12. 🔴 Correction — "Medusa (MIT)" is no longer accurate, and §4 above has been amended
+
+**[measured]** `medusajs/medusa` (37,531★, pushed 2026-11-30) reports `NOASSERTION`. Its `LICENSE`
+(1,402 B) carves out an **Enterprise Edition**, and `ENTERPRISE-LICENSE.md` (3,520 B) states the Enterprise
+Materials are **proprietary**, with: *"Possession of or access to the source code does not grant a
+license."*
+
+This is the **third** instance of the same shape in this KB — Meilisearch (`MIT AND OpenLDAP AND BUSL-1.1`),
+Akaunting (BSL-1.1 behind `NOASSERTION`), now Medusa. **The pattern is stable enough to be a rule:
+in retail, a `NOASSERTION` on a popular repo with a commercial sponsor means a carve-out, not a missing
+file.** Re-read the bytes every pass; do not carry a licence forward.
+
+Two more platform corrections the same hour: **`vendure-ecommerce/vendure` no longer exists** (the project
+is `vendurehq/vendure`, **dual GPL-3.0 / commercial** — never permissive), while **Odoo's LGPLv3 held**
+(43,529 B `LICENSE`, explicit), for the fourth consecutive pass.
+
+## 13. The 100× counting trap: "accessibility" means something else entirely in agent tooling
+
+**[measured]** This is the largest keyword collision this KB has recorded.
+
+| Query | Results | What it actually returns |
+|---|---|---|
+| `accessibility mcp` | **1,743** | Computer-use agents reading the **OS accessibility API** |
+| `topic:accessibility stars:>=300` | **237** | Top hit: `gkd-kit/gkd`, **45,683★**, an Android **ad-skipper** |
+| `accessibility agent stars:>=50` | **125** | Same contamination |
+| `european accessibility act` | **60** | 🟢 Clean — and the ceiling is **6★** |
+| `ecommerce accessibility stars:>=10` | **10** | 🟢 Clean — the whole retail intersection |
+
+The collision survives a human skim because the OS accessibility tree *is* a real accessibility concept —
+it is how screen readers work. But a repo that drives it to dismiss adverts is not conformance tooling.
+**Inflation ≈ 100×.** This now joins `hopperOptimizations` (a Minecraft mod read as retail inventory) and
+"workforce" (a fleet of AI agents read as store staffing) in this KB's trap set — and it is the worst of
+the three, because both the inflated and the clean query sound equally plausible.
+
+## 14. The AI deliverable of this plane does not exist in open source
+
+**[measured]** `alt text generation stars:>=50` returns **three repositories in all of GitHub**, and two
+are collisions: an unlicensed repo dead since 2021, and a **browser game**. The one real artefact,
+[ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) (MIT, 138★), does **PDFs**.
+
+Yet the models are permissive and sitting idle: CLIP (MIT, 34,684★), LLaVA (Apache-2.0, 25,097★, dormant
+since 2024-08-12), BLIP (BSD-3, 5,698★, **archived**). **A 400,000-SKU catalogue needs 400,000 image
+descriptions that are correct about colour, material and pattern — which is a product-data problem, and
+this KB mapped the product-data plane in pass 1.** The missing artefact is the join. This is the fifth
+industry running in which the scarcity is typed wiring rather than models (cf. §3), and the first in which
+the gap is this cleanly quantified: **one repo, wrong file format.**
+
+## 15. 🔴 The overlay is a measured liability, not a shortcut — and 600 repos sell it
+
+**[measured]** `accessibility overlay` returns **600 repositories**, and `accessibility remediation` (345)
+is dominated by the same vendors. The market answer to this plane is a JavaScript widget you drop in.
+
+**It does not work, and the failure is quantified:** per EcomBack, **496 ADA website lawsuits in the first
+half of 2026 — 24.25% of all of them — were filed against sites that already had an accessibility overlay
+or widget installed.** Nearly a quarter of US accessibility litigation now targets sites that *bought the
+fix*.
+
+This is the sharpest anti-pattern in the plane and it is commercially useful: a client who has already
+bought an overlay is **not** protected, is **more** likely than average to be a defendant, and needs real
+DOM remediation. **Lead with this number.** See the anti-pattern in `compose/patterns.md`, pass 12.
+
+## 16. The licence gradient inverts here — the copyleft is at the bottom of the stack
+
+**[measured]** In every other plane this KB has mapped, permissive code sits at the solver/engine layer and
+copyleft sits in the system of record. **This plane is upside down:**
+
+| Layer | Example | Licence |
+|---|---|---|
+| Engine | `dequelabs/axe-core` (7,938★) | **MPL-2.0** |
+| Harness | `pa11y/pa11y` (4,608★) | **LGPL-3.0** |
+| Dashboard | `pa11y/pa11y-dashboard` (1,098★) | **GPL-3.0** |
+| Bindings | `NickColley/jest-axe` (1,114★) | MIT |
+| Components | `chakra-ui/chakra-ui` (40,760★) | MIT |
+
+Every mainstream web accessibility audit on earth runs on `axe-core`, and `axe-core` is **MPL-2.0**
+(file-level copyleft). Unmodified as a dependency it is safe; **modify a rule and that file must be
+published.** There is exactly **one** permissive full engine —
+[IBMa/equal-access](https://github.com/IBMa/equal-access), **Apache-2.0** (11,362 B read), 789★ — and it is
+therefore more strategically important than the 7,938★ incumbent for any engagement that needs
+retail-specific rules (variant pickers, size charts, price-per-unit, cart steppers) kept proprietary.
+
+## 17. Regional AI-retail adoption, this pass — and the LATAM datum that belongs to this plane
+
+**Sourced claims, with source quality noted. All are vendor or consultancy reports.**
+
+- **NA:** US retailers with paid AI subscriptions reached **49% in August 2026, up from 11% two years
+  earlier** (Coresight, 100 NA retail executives). Deloitte: **68%** expect agentic AI adoption within
+  12–24 months. Retail media remains a duopoly on the increment — Amazon Ads + Walmart Connect at
+  **89.5%** of incremental spend.
+- **EMEA:** McKinsey puts end-to-end AI transformation at **€240–320 bn** of value for European retail over
+  five years (research early 2026). TCS finds only **24%** use AI for autonomous decision-making. The EU AI
+  Act's transparency obligations bite from **2 August 2026** — which this KB already tracks as the Article
+  50 labelling gate (Pattern 17).
+- **APAC:** Deloitte expects APAC to drive **~two-thirds of new global retail sales** over five years, with
+  agentic AI adoption going from **29% today to 76% within two years**. KPMG flags fragmented omnichannel
+  data and thin Singapore margins as the constraint; Singapore's AI governance remains **voluntary and
+  accountability-based**, not prescriptive.
+- **LATAM:** Adyen reports **42% of Mexican consumers now use AI assistants when shopping, up from 15% a
+  year earlier**. **38%** of LATAM companies have implemented GenAI but only **23%** report measurable
+  economic value. **And the datum that matters for this plane: a Google Cloud / R/GA study found 80% of
+  major LATAM e-commerce platforms show critical deficiencies in technical performance and AI adoption.**
+  This KB's pass-1 scan of 75 LATAM e-commerce sites found agents could browse but not buy. **The same
+  front-end weakness that blocks an agent blocks a screen reader** — semantic markup, labelled controls,
+  keyboard-reachable flows. In LATAM, accessibility remediation and agent-readiness are the *same
+  engineering programme*, which is the cheapest cross-sell this KB has found. See Pattern 54.

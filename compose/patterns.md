@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -2072,3 +2072,230 @@ owed** — within whatever window an investigator gives.
 tax audit — the state or the claimant automates first, and what the client needs is not time saved but
 **provable position**. This is its second independent appearance in a different industry, and in this one
 the counterparty is not an authority but the workforce itself.
+
+---
+
+## Patterns added 2026-12-01 (pass 12) — the storefront accessibility plane
+
+## Pattern 51 — Alt text at catalogue scale (the join nobody has built)
+
+**The gap this fills.** `alt text generation stars:>=50` returns **three** repositories worldwide; two are
+collisions and the third does PDFs. Meanwhile a retailer with 400,000 SKUs has 400,000 images with no
+usable description, and WCAG 1.1.1 (non-text content) is the single most-cited failure in both EU
+supervision cases and US complaints. **The models are permissive and idle; the retail wiring is the gap.**
+
+**Why this is a product-data problem, not a vision problem.** A caption model will say "a blue shirt". The
+compliant alt text is "Men's oxford shirt, French blue, button-down collar, cotton" — and *every one of
+those attributes already exists in the PIM*. This KB mapped the product-data plane in pass 1; this pattern
+joins it to the vision tier.
+
+**The wiring.**
+
+1. **Read the attributes first.** Pull GTIN, product name, colour, material, pattern and category from the
+   PIM/catalogue using the typed-access layer this KB already recommends (MCP tools over catalogue — see
+   Pattern 7, "catalogue readiness pipeline"). *These are ground truth; never let the model invent them.*
+2. **Caption the image for what the attributes do not cover** — pose, framing, visible print or graphic,
+   whether the product is worn or flat-laid. Use [openai/CLIP](https://github.com/openai/CLIP) (MIT,
+   34,684★) for attribute *verification* by similarity, and a current vision model for description.
+   ⚠️ Do **not** build on [salesforce/BLIP](https://github.com/salesforce/BLIP) (BSD-3, 5,698★) — it is
+   **archived** — or [haotian-liu/LLaVA](https://github.com/haotian-liu/LLaVA) (Apache-2.0, 25,097★), which
+   has had no push since **2024-08-12**. Both are fine as references, neither as a dependency.
+3. **Compose, do not generate.** Template the attribute string from the PIM; let the model fill only the
+   visual residue. This is what makes the output auditable.
+4. **Reject rather than guess.** If CLIP similarity between the image and the PIM colour/material is below
+   threshold, emit **no** alt text and raise a data-quality ticket. A wrong description is a worse defect
+   than a missing one, and it is also a consumer-protection exposure (see the price/claims planes).
+5. **Gate it.** Assert with [NickColley/jest-axe](https://github.com/NickColley/jest-axe) (MIT, 1,114★) at
+   component level and [pa11y/pa11y-ci](https://github.com/pa11y/pa11y-ci) (LGPL-3.0, 649★) on the
+   rendered PDP that no `<img>` in the product gallery lacks a description.
+6. **Do the PDFs too.** Size guides, manuals and warranties are in scope as part of the service. Use
+   [ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) (MIT, 138★) — the only
+   real artefact in the AI-remediation tier.
+
+**Why Globant wins this.** It needs PIM access, taxonomy knowledge, a vision pipeline and a conformance
+gate in one engagement. No overlay vendor can do it, no platform ships it, and the open-source supply is
+**one repo for the wrong file format.**
+
+---
+
+## Pattern 52 — The permissive conformance pipeline (choosing your engine by licence, deliberately)
+
+**The decision.** Every mainstream audit runs on `axe-core`, which is **MPL-2.0** — file-level copyleft.
+That is usually fine, and occasionally fatal. Decide once, at the start:
+
+| If the engagement… | Use | Licence | Because |
+|---|---|---|---|
+| Runs **standard** WCAG rules unmodified | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) via [axe-core-npm](https://github.com/dequelabs/axe-core-npm) | MPL-2.0 | Used unmodified as a dependency, MPL obligations never reach client code. **This is the default.** |
+| Needs **custom retail rules** kept proprietary | [IBMa/equal-access](https://github.com/IBMa/equal-access) | **Apache-2.0** (11,362 B) | Modified `axe-core` rule files **must be published** under MPL-2.0; Apache-2.0 has no such duty. **The only permissive full engine that exists.** |
+| Needs a JVM pipeline | [axe-core-maven-html](https://github.com/dequelabs/axe-core-maven-html) | MPL-2.0 | The route into large retail estates (pushed 2026-12-01) |
+| Needs Python | [pamelafox/axe-playwright-python](https://github.com/pamelafox/axe-playwright-python) | MIT | Small, alive (2026-11-30) |
+
+**The retail-specific rules worth writing** (and the reason you may need Apache-2.0): variant/swatch
+pickers that convey colour by appearance alone, quantity steppers with no accessible name, size charts in
+images, **price-per-unit text that fails contrast**, "only 2 left" urgency injected via ARIA live regions
+that never stop announcing, and multi-step checkouts that lose focus between steps.
+
+**The pipeline.**
+
+1. **Prevent** — build the storefront from [vuestorefront/storefront-ui](https://github.com/vuestorefront/storefront-ui)
+   (MIT, 2,823★) for commerce widgets, over
+   [adobe/react-spectrum](https://github.com/adobe/react-spectrum) (Apache-2.0, 16,086★) or
+   [radix-ui/primitives](https://github.com/radix-ui/primitives) (MIT, 19,694★) for behaviour.
+2. **Lint** — `eslint-plugin-jsx-a11y` (MIT, 3,633★) ⚠️ **11 months dormant**, and its ARIA mappings
+   (`aria-query`) are **24 months** stale. Keep it; do not trust it as current ARIA.
+3. **Unit** — `jest-axe` on every component.
+4. **Journey** — `axe-core-npm` driving Playwright across *flows*, not pages: search → PDP → add to cart →
+   checkout → order confirmation. **Most retail failures are flow failures and no page-level scan finds them.**
+5. **Crawl** — `pa11y-ci` over the sitemap as the build gate.
+6. **Manual** — automation covers roughly a third of the criteria. Use
+   [microsoft/accessibility-insights-web](https://github.com/microsoft/accessibility-insights-web)
+   (MIT, 966★) for its guided assessments, and test against
+   [nvaccess/nvda](https://github.com/nvaccess/nvda) (GPL-2.0+, 2,698★ — test against, never embed).
+
+---
+
+## Pattern 53 — The EAA evidence file (dated, cited, regenerated by CI)
+
+**Read the enforcement pattern before designing the deliverable.** EAA enforcement in 2025–26 has **not**
+been headline fines. It has been: the Caen court ordering **Carrefour France** to fix its site and app
+within **six months with daily penalties** (June 2026); Sweden's PTS opening **28 supervision cases** into
+e-commerce; the Dutch ACM sending **information requests**, including to non-EU operators. Norway's one
+daily-penalty case (NOK 50,000) was a health portal, not a retailer.
+
+**Therefore the product is not a score. It is a dated, cited, reproducible record that you were conforming,
+and that you fixed what you found.** Nothing in open source builds this for a retailer.
+
+**The build.**
+
+1. **Emit machine-readable conformance.** Use [GSA/openacr](https://github.com/GSA/openacr) (130★) — ACR /
+   VPAT as YAML with a schema and validator. ⚠️ **Licence review required**: its 2,629 B `LICENSE.md` is a
+   *mix* of US-government public domain and non-public-domain **W3C data files**. It is not a clean SPDX
+   grant and the API flattens it to `NOASSERTION`.
+2. **Target the right standard.** **EN 301 549** is the harmonised standard; conformity with it gives a
+   *presumption of conformity*. V4.1.1 incorporates **WCAG 2.2** in full, and 2.2 is backward compatible
+   with 2.1 — **so build to WCAG 2.2 AA and you satisfy both readings.** (Sources disagree on whether the
+   currently cited version points at 2.1 or 2.2; building to 2.2 makes the disagreement irrelevant.)
+3. **Cite the criterion with every finding.** No accessibility agent located in this pass returns the WCAG
+   success criterion or EN 301 549 clause alongside its result — this KB has now recorded
+   citation-returning agents in three other regulated planes (passes 10, 11, and the legal KB), and their
+   absence here is the clearest unoccupied position in the plane.
+4. **Date everything and keep the history.** Regenerate the ACR on every deploy, commit it, and keep the
+   series. A six-month remediation order is answered with a commit log, not a PDF.
+5. **Borrow the framing from the one repo that gets it.**
+   [shipmindlabs/a11ytrail](https://github.com/shipmindlabs/a11ytrail) (MIT, 2★, pushed 2026-11-24) is
+   named for the audit trail rather than the score. Two stars, right idea.
+6. **Know the jurisdictional caps.** Fines are set nationally and vary widely — reported ranges run from
+   **~€60,000 (Ireland)** to **~€900,000 (Sweden)**, with **Germany's BFSG capped at €100,000** and
+   **Poland at PLN 80,000 per infringement** plus possible service-suspension orders. *These come from
+   compliance-vendor surveys; verify against the national transposition before quoting them to a client.*
+
+---
+
+## Pattern 54 — LATAM: one front-end programme that serves the screen reader and the agent at once
+
+**The cross-sell this KB has been building toward.** Two independent measurements of LATAM e-commerce:
+
+- This KB's pass-1 scan of **75 LATAM e-commerce sites**: agents **can browse but cannot buy**.
+- A Google Cloud / R/GA study: **80% of major LATAM e-commerce platforms show critical deficiencies in
+  technical performance and AI adoption.**
+
+**These are the same defect.** What stops an agent completing a purchase — unlabelled controls, state
+conveyed only by colour or position, flows that cannot be driven from the keyboard, no semantic structure,
+forms whose errors are announced nowhere — is exactly what stops a screen reader. Semantic, labelled,
+keyboard-operable markup is the shared prerequisite.
+
+**Why this matters commercially in LATAM specifically.** The region's accessibility obligation is **weaker
+and narrower** than the EU's (see `intel/market.md`, LATAM, this pass: Brazil's LBI reaches companies with
+a Brazilian presence and is enforced through civil public actions rather than a regulator with fine
+schedules; Mexico has no comprehensive web accessibility law; Chile's Law 20.422 binds government bodies).
+**So accessibility alone is a weak sale here.** Agent-readiness is not — Adyen reports **42% of Mexican
+consumers already use AI assistants when shopping, up from 15% a year earlier**.
+
+**The pitch: sell agent-readiness, deliver accessibility as the same work.**
+
+1. **Audit once, report twice.** Run the Pattern 52 pipeline and produce two readings of the same findings:
+   a WCAG/EN 301 549 conformance view, and an "can an agent complete checkout" view.
+2. **Fix the shared layer** — semantic landmarks, accessible names on every control, keyboard-reachable
+   checkout, programmatically exposed state, form errors tied to their inputs.
+3. **Then add the agent surface** on top of markup that now actually describes itself: the typed-access
+   layer and the ACP/UCP protocol work this KB covers in Pattern 1 and `repos/foundations.md`.
+4. **Measure the agent outcome, because that is what the client is buying** — use
+   [Accio-org/CommerceAgentBench](https://github.com/Accio-org/CommerceAgentBench) (Apache-2.0) to show an
+   agent completing a purchase before and after remediation.
+5. **Where Brazilian exposure is real** — a company with HQ or commercial presence in Brazil under LBI
+   Art. 63 — attach the Pattern 53 evidence file. Enforcement runs through the Ministério Público and
+   private moral-damages claims, so dated evidence is the defence.
+
+---
+
+## Pattern 55 — North America safe mode: remediate the DOM, never ship an overlay
+
+**The number that drives this pattern.** Per EcomBack, **496 ADA website lawsuits in the first half of 2026
+— 24.25% of all of them — were filed against sites that already had an accessibility overlay or widget
+installed.** Nearly a quarter of US accessibility litigation now targets sites that bought the fix.
+
+Meanwhile `accessibility overlay` returns **600 repositories** and `accessibility remediation` (345) is
+dominated by the same vendors. **The market's answer to this plane actively increases the client's risk.**
+
+**Sizing the exposure honestly.** Seyfarth counted **3,117** federal website-accessibility suits in 2025,
+**+27%** over 2024's 2,452, with website cases rising from **28% to 36%** of all Title III filings.
+UsableNet projects **~6,176** website/app suits in 2026 (**+~20%**), of which **79% are against
+e-commerce**, and **64%** of companies sued had **under $25M** annual revenue. California saw **2,426**
+Title III cases in H1 2026. *These are vendor and law-firm trackers, not court statistics — cite them as
+such, but the direction is consistent across all of them.*
+
+**The build.**
+
+1. **Remove the overlay** and say why, in writing, with the 24.25% figure. This is usually the first
+   conversation and it is the one that wins the engagement.
+2. **Fix the DOM.** There is **no codified WCAG version under ADA Title III** — which cuts both ways:
+   no safe harbour, but also no fixed target. Build to **WCAG 2.2 AA** because it is what EN 301 549 cites
+   and what plaintiff experts measure against.
+3. **Prioritise by where the suits land** — checkout and cart first, then PDP, then search and navigation.
+   Not by scan-score improvement, which optimises the wrong thing.
+4. **Keep a remediation history.** With no standard to conform to, the defence is demonstrated ongoing
+   effort: dated findings, dated fixes, a CI gate that prevents regression. Pattern 53's evidence file
+   serves here too, even though no US rule asks for an ACR.
+5. **Do not promise compliance.** Promise conformance to a named standard at a named date, with a
+   maintenance programme. Nobody can promise immunity from a Title III filing.
+
+---
+
+## Anti-patterns added 2026-12-01 (pass 12)
+
+- **🔴 Shipping an accessibility overlay or widget.** 24.25% of H1-2026 US suits hit sites that had one.
+  It is the single clearest measured-liability anti-pattern in this KB.
+- **🔴 Sizing this plane with `accessibility mcp` (1,743), `topic:accessibility` (237 at ≥300★) or
+  `accessibility agent stars:>=50` (125).** In agent tooling "accessibility" means the **OS accessibility
+  API** that computer-use agents read. Top hit: a **45,683★ Android ad-skipper**. Inflation ≈ **100×**.
+  Use `european accessibility act` (60) and `ecommerce accessibility stars:>=10` (10) instead.
+- **🔴 Treating a page-level scan as coverage.** Automated rules reach roughly a third of WCAG criteria,
+  and retail's real failures are **flow** failures — focus lost between checkout steps, state announced
+  only visually. Scan journeys, and keep a manual protocol.
+- **🔴 Generating alt text from the image alone.** The compliant description needs PIM attributes
+  (colour, material, pattern) as ground truth. A model that invents "blue" when the PIM says "navy" has
+  created a product-data defect and a claims exposure, not an accessibility fix. Reject below threshold.
+- **🔴 Reaching for the obvious archived tool.** [dequelabs/axe-cli](https://github.com/dequelabs/axe-cli)
+  (440★, MPL-2.0) is **archived, last pushed 2021-02-22**;
+  [alphagov/accessibility-tool-audit](https://github.com/alphagov/accessibility-tool-audit) (MIT, 89★) is
+  **archived** since 2021-07-29 and still reads as an authoritative government comparison.
+- **🔴 Modifying an `axe-core` rule file inside a proprietary deliverable.** MPL-2.0 is file-level copyleft:
+  that file must be published. Use **Apache-2.0 `IBMa/equal-access`** when custom rules must stay closed.
+- **🔴 Carrying a platform licence forward between passes.** "Medusa (MIT)" was true when this KB wrote it
+  and is now wrong — there is a proprietary Enterprise Edition carve-out. Third instance of the shape
+  after Meilisearch and Akaunting. **Re-read the bytes every pass.**
+- **🔴 Writing a repo off because the GitHub API says `license: NONE`.**
+  [ariakit/ariakit](https://github.com/ariakit/ariakit) (8,661★) has no root `LICENSE` but publishes as
+  **MIT** on npm. In a monorepo, check `registry.npmjs.org/<pkg>/latest`.
+
+## Method note added 2026-12-01 (pass 12) — the ingest brief's URL verifier is broken in this environment
+
+The brief instructs verifying every repository URL with `curl -sI`. **Here that returns `403` for every
+repository, real or not**, because outbound HTTPS passes through a policy proxy that does not allow
+`github.com` HTML. Control: `curl -sI https://github.com/torvalds/linux` → **403**. A pass that trusted it
+would have discarded all 34 verified repositories as 404s and written an empty KB. **Never read that 403 as
+a 404.** Use `gh api -X GET search/repositories -f q='repo:owner/name …'` (existence + stars + SPDX +
+`pushed_at` in one call, many `repo:` qualifiers per query), `raw.githubusercontent.com/<repo>/HEAD/LICENSE`
+for licence bytes, and `registry.npmjs.org/<pkg>/latest` for the published licence. Note also that
+`gh api repos/{owner}/{repo}` is **refused** for repositories not attached to the session, while
+`search/repositories` is allowed.

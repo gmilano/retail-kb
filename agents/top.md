@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -767,3 +767,94 @@ GitHub documentation page) ranked **6th on `employee scheduling`**, and
 `ManojKumarPatnaik/Major-project-list` (266★) ranked 7th. Both were first caught in a different industry on
 a different query. In an empty plane, star-ordering reliably surfaces foreign material — third and fourth
 confirmations.
+
+---
+
+## Added 2026-12-01 (pass 12) — the storefront accessibility & inclusive-commerce tier
+
+> **Why this tier exists.** Before this pass the string `accessibility` appeared in **zero** of this KB's
+> eight files. Yet it is the only obligation in retail that attaches *directly to the storefront markup
+> Globant writes* — and in the EU it has been enforceable law since 28 June 2025, with a French court
+> injunction against Carrefour in June 2026. Every row below was measured on **2026-12-01** via
+> `gh api -X GET search/repositories` with a `repo:` qualifier (existence + stars + SPDX + `pushed_at` in
+> one call), and every ambiguous licence was read as **bytes** from `raw.githubusercontent.com`.
+> **Read the method note in `repos/trending.md` before re-running this: `curl -sI https://github.com/...`
+> returns 403 for every repo in this environment and must not be used as a verifier.**
+
+### Tier A — the conformance engines (what actually finds the defects)
+
+| Agent / Engine | Repo | License | Stars | Last push | What it does |
+|---|---|---|---|---|---|
+| IBM Equal Access | [IBMa/equal-access](https://github.com/IBMa/equal-access) | **Apache-2.0** (11,362 B read) | 789 | 2026-11-13 | Rule engine + CLI + CI + browser extension. **The only permissively-licensed full conformance engine located worldwide.** Start here when the client must extend rules without publishing them. |
+| Lighthouse | [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse) | Apache-2.0 | 31,248 | 2026-11-25 | Permissive, ubiquitous, CI-friendly. ⚠️ Its accessibility category **embeds axe-core**, so the engine underneath is MPL-2.0. |
+| axe-core | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | **MPL-2.0** | 7,938 | 2026-11-30 | The de-facto world standard engine. File-level copyleft: fine unmodified as a dependency, but a modified rule file must be published. **The most important licence fact in this plane.** |
+| Accessibility Insights | [microsoft/accessibility-insights-web](https://github.com/microsoft/accessibility-insights-web) | MIT | 966 | 2026-11-03 | MIT-licensed tooling with guided manual assessments — the best of the tier for the *manual* criteria an engine cannot test. Also axe-based underneath. |
+| Pa11y | [pa11y/pa11y](https://github.com/pa11y/pa11y) | **LGPL-3.0** | 4,608 | 2026-11-16 | The scriptable harness. Copyleft, but invoked as a process, so the boundary is clean. |
+| Pa11y CI | [pa11y/pa11y-ci](https://github.com/pa11y/pa11y-ci) | **LGPL-3.0** | 649 | 2026-11-30 | The CI gate — crawl a sitemap, fail the build on regression. |
+
+### Tier B — bindings and test harnesses (permissive, and where your code actually lives)
+
+| Agent / Engine | Repo | License | Stars | Last push | Constraint / note |
+|---|---|---|---|---|---|
+| jest-axe | [NickColley/jest-axe](https://github.com/NickColley/jest-axe) | MIT | 1,114 | 2026-11-02 | Component-level assertions in the unit-test suite. Alive and MIT. |
+| axe-core-npm | [dequelabs/axe-core-npm](https://github.com/dequelabs/axe-core-npm) | MPL-2.0 | 743 | **2026-12-01** | Official Playwright/Puppeteer/WDIO drivers. Pushed the day of measurement. |
+| axe-core-maven-html | [dequelabs/axe-core-maven-html](https://github.com/dequelabs/axe-core-maven-html) | MPL-2.0 | 96 | **2026-12-01** | The JVM route — the one that matters in large retail estates. |
+| axe-playwright-python | [pamelafox/axe-playwright-python](https://github.com/pamelafox/axe-playwright-python) | MIT | 31 | 2026-11-30 | Small but alive; the Python path into axe. |
+| expect-axe-playwright | [Widen/expect-axe-playwright](https://github.com/Widen/expect-axe-playwright) | ISC | 24 | 2026-06-24 | Permissive matchers for Playwright. |
+| axe-playwright | [abhinaba-ghosh/axe-playwright](https://github.com/abhinaba-ghosh/axe-playwright) | MIT | 234 | **2025-09-12** | ⚠️ The most-starred community binding, **dormant ~14 months**. Prefer `axe-core-npm`. |
+| eslint-plugin-jsx-a11y | [jsx-eslint/eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y) | MIT | 3,633 | **2026-01-06** | ⚠️ Shift-left linting, **no push in 11 months**, and its ARIA-mapping dependency [A11yance/aria-query](https://github.com/A11yance/aria-query) (Apache-2.0, 308★) is **24 months dormant**. Use it, but do not treat it as current ARIA. |
+
+### Tier C — the agentic layer (real, permissive, and almost entirely unadopted)
+
+| Agent | Repo | License | Stars | Last push | What it does |
+|---|---|---|---|---|---|
+| PDF Accessibility | [ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) | MIT | 138 | 2026-10-16 | AI remediation of PDFs: tagging, reading order, alt text. **The only artefact above 50★ in the AI-remediation tier.** Directly useful for the product manuals, size guides and warranty PDFs hanging off a retail catalogue. |
+| a11y-toolkit | [kinti/a11y-toolkit](https://github.com/kinti/a11y-toolkit) | MIT (1,083 B) | 26 | **2026-11-30** | Agent skills for WCAG auditing. |
+| accessibility-skills | [zivtech/accessibility-skills](https://github.com/zivtech/accessibility-skills) | **GPL-3.0** | 16 | 2026-11-27 | Agency-authored audit skills. ⚠️ Copyleft — do not vendor into a proprietary client deliverable. |
+| ux-audit-skill | [paulunemoon/ux-audit-skill](https://github.com/paulunemoon/ux-audit-skill) | MIT | 14 | 2026-08-01 | Broader UX audit with an accessibility leg. |
+| a11y-agent-skills | [smukh/a11y-agent-skills](https://github.com/smukh/a11y-agent-skills) | MIT | 13 | 2026-09-15 | Agent skills for a11y review. |
+| Accessible Shopping (VI) | [dungnotnull/accessible-shopping-visually-impaired-agent-skill](https://github.com/dungnotnull/accessible-shopping-visually-impaired-agent-skill) | MIT (1,107 B) | 6 | 2026-07-30 | **The only retail-specific accessibility agent located worldwide** — assisted shopping for blind and low-vision users. Tiny, but it is the entire intersection of "retail" and "accessibility agent". |
+| a11ytrail | [shipmindlabs/a11ytrail](https://github.com/shipmindlabs/a11ytrail) | MIT | 2 | **2026-11-24** | Audit-trail framing — the deliverable is dated evidence, not a score. The only repo in the tier whose design matches how the EAA is actually being enforced. |
+
+**Eight rows, eight real repositories, ceiling 138★, median 14★.** Stated plainly: **this tier is
+permissive and brand new, with essentially zero adoption.** Three of the eight were pushed in the eight
+days before measurement, by three unrelated authors.
+
+### Tier D — accessible storefront components (the prevention layer)
+
+| Library | Repo | License | Stars | Last push | Note |
+|---|---|---|---|---|---|
+| Chakra UI | [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui) | MIT | 40,760 | 2026-11-30 | Largest MIT accessible component system. |
+| Headless UI | [tailwindlabs/headlessui](https://github.com/tailwindlabs/headlessui) | MIT | 28,853 | 2026-04-13 | Unstyled, accessible primitives; ~8 months since push. |
+| Radix Primitives | [radix-ui/primitives](https://github.com/radix-ui/primitives) | MIT | 19,694 | 2026-10-14 | The common choice for a WCAG-ready design system. |
+| React Spectrum | [adobe/react-spectrum](https://github.com/adobe/react-spectrum) | **Apache-2.0** | 16,086 | **2026-12-01** | The largest **Apache-2.0** accessible system; react-aria is the strongest a11y behaviour layer available. |
+| Ariakit | [ariakit/ariakit](https://github.com/ariakit/ariakit) | **MIT via package** — API says `NONE` | 8,661 | **2026-12-01** | ⚠️ No root `LICENSE` (404), but `@ariakit/react@0.4.44` publishes as MIT on npm. The API *understates* this one. |
+| Grommet | [grommet/grommet](https://github.com/grommet/grommet) | Apache-2.0 | 8,352 | 2026-11-30 | Apache-2.0 alternative with a11y as a stated goal. |
+| Storefront UI | [vuestorefront/storefront-ui](https://github.com/vuestorefront/storefront-ui) | MIT (1,063 B, Alokai) | 2,823 | 2026-11-27 | **Top result for `ecommerce accessibility`.** Accessible *commerce* components — cart, quantity selector, product card — not a generic kit. |
+
+### ⚠️ Competitive intelligence: a competitor has already published the reference demo
+
+[PublicisSapient/accessible-ecommerce-demo](https://github.com/PublicisSapient/accessible-ecommerce-demo)
+— **MIT, 30★, pushed 2026-03-27, 14 forks.** Publicis Sapient publishes a public, permissively-licensed
+accessible e-commerce reference implementation. It is small and quiet, but it is a named competitor holding
+the obvious credibility artefact in this plane, and Globant has no equivalent. **This is the cheapest gap
+in the whole KB to close.**
+
+### Measured gaps in this tier — searched for on 2026-12-01, genuinely not there
+
+- **No accessibility agent returns its authority.** Not one of the eight Tier-C repos returns the WCAG
+  success criterion or EN 301 549 clause alongside its finding. Passes 10 and 11 both found
+  citation-returning agents in regulated planes; this plane has none, while being the plane where
+  enforcement is *fix-it orders with deadlines* and therefore where dated, cited evidence **is** the product.
+- **No product-image alt-text generator exists.** `alt text generation stars:>=50` → **3**, of which two
+  are keyword collisions (one is a browser game, one is unlicensed and five years dead). The one real
+  repo does PDFs. For a 400,000-SKU catalogue there is no open-source starting point at all.
+- **No EAA conformance agent.** `european accessibility act` → **60 repositories, ceiling 6★**.
+- **No machine-readable conformance generator for retail.** `accessibility conformance report` → 39;
+  [GSA/openacr](https://github.com/GSA/openacr) (130★, pushed 2026-05-18) is the only serious artefact and
+  its licence is **mixed** — a 2,629 B `LICENSE.md` combining US-government public domain with
+  non-public-domain W3C data files. Usable, but it is not a clean SPDX grant; read it before shipping.
+- **Do not count this plane with `accessibility mcp` (1,743), `topic:accessibility` (237 at ≥300★) or
+  `accessibility agent stars:>=50` (125).** In agent tooling "accessibility" means the OS accessibility
+  API that computer-use agents read. The number-one hit is a 45,683★ Android ad-skipper. **Inflation ≈100×.**
+  See `agents/trending.md` this pass for the full trap.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,95 @@ updated: 2026-11-30
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-01 (pass 12) — the storefront accessibility & inclusive-commerce plane
+
+**This plane had never been opened.** Before this pass, the string `accessibility` appeared in **zero** of
+the eight files in this KB — verified with `grep -ril` across the repository before writing. Eleven passes
+of retail intelligence, and the one obligation that attaches directly to the storefront HTML was absent.
+
+**The headline measurement: the agentic layer of this plane ignited in the last eight days.** Dates are
+`pushed_at`, licences read as bytes from `raw.githubusercontent.com` where the API said `NOASSERTION`.
+
+| Repo | Licence | Stars | Push | Note |
+|---|---|---|---|---|
+| [ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) | MIT | 138★ | 2026-10-16 | Remediates PDFs (tags, reading order, alt text). The **only** artefact above 50★ in the whole remediation-by-AI tier |
+| [kinti/a11y-toolkit](https://github.com/kinti/a11y-toolkit) | MIT (1,083 B) | 26★ | **2026-11-30** | Agent skill-set for WCAG auditing; pushed the day before this measurement |
+| [zivtech/accessibility-skills](https://github.com/zivtech/accessibility-skills) | **GPL-3.0** | 16★ | 2026-11-27 | Agency-published audit skills — copyleft, so read before vendoring into client work |
+| [paulunemoon/ux-audit-skill](https://github.com/paulunemoon/ux-audit-skill) | MIT | 14★ | 2026-08-01 | Broader UX audit skill with an a11y leg |
+| [smukh/a11y-agent-skills](https://github.com/smukh/a11y-agent-skills) | MIT | 13★ | 2026-09-15 | Agent skills aimed squarely at a11y review |
+| [dungnotnull/accessible-shopping-visually-impaired-agent-skill](https://github.com/dungnotnull/accessible-shopping-visually-impaired-agent-skill) | MIT (1,107 B) | 6★ | 2026-07-30 | **The only retail-specific accessibility agent located worldwide.** Assisted shopping for blind and low-vision users |
+| [creativedeals/free-claude-skill-accessibility-audit](https://github.com/creativedeals/free-claude-skill-accessibility-audit) | **`NOASSERTION`** | 4★ | 2026-07-29 | Licence not resolvable to an SPDX id — treat as unlicensed until read |
+| [shipmindlabs/a11ytrail](https://github.com/shipmindlabs/a11ytrail) | MIT | 2★ | **2026-11-24** | Audit-trail framing: the artefact is the dated evidence, not the score |
+
+**Eight rows, eight real repos, and the ceiling is 138★ — the median is 14★.** This is the same curve shape
+pass 11 recorded for fair-workweek: **permissive, brand new, and with no adoption whatsoever.** Three of
+the eight were pushed between 2026-11-24 and 2026-11-30, by three unrelated authors. That is an ignition,
+not a trend line, and it is the fourth time this KB has caught one in a plane where a live obligation had
+produced no tooling.
+
+### 🔴 The biggest counting trap this KB has recorded: `accessibility` does not mean WCAG on GitHub
+
+`accessibility mcp` returns **1,743 repositories** — which, taken at face value, would make this the
+best-supplied plane in the whole KB. It is the opposite. Sorted by stars, the top of that query is:
+
+| Repo | Stars | What it actually is |
+|---|---|---|
+| [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | 27,561★ | Desktop **computer-use** agent |
+| [vercel-labs/ui](https://github.com/vercel-labs/ui) | 8,160★ | Component library |
+| [iFurySt/open-computer-use](https://github.com/iFurySt/open-computer-use) | 3,124★ | Computer-use agent |
+| [agent-sh/computer-use-linux](https://github.com/agent-sh/computer-use-linux) | 972★ | Computer-use agent |
+
+**In agent tooling, "accessibility" names the operating system's accessibility API — the tree a
+computer-use agent reads to click things — and has nothing to do with conformance for disabled users.**
+`topic:accessibility stars:>=300` (237 repos) is contaminated the same way: its number-one result is
+[gkd-kit/gkd](https://github.com/gkd-kit/gkd) at **45,683★ (GPL-3.0)**, an Android automation tool that
+drives the accessibility *service* to skip ads. Second is a speech-to-text app; third a PDF loader.
+
+This is the identical failure class as the `hopperOptimizations` Minecraft trap recorded in `agents/top.md`
+and the "workforce = a fleet of AI agents" trap recorded in pass 11 — but far larger, because the inflation
+factor here is roughly **100×**, and because the collision term is a *real accessibility concept*, so it
+survives a human skim. **Any supply estimate for this plane taken from `accessibility mcp`,
+`topic:accessibility` or `accessibility agent stars:>=50` (125) is wrong by two orders of magnitude.**
+
+The clean queries, measured the same hour:
+
+| Query | Results | Reading |
+|---|---|---|
+| `european accessibility act` | **60** | Ceiling **6★**. A live EU law with court injunctions and ~zero tooling |
+| `alt text generation stars:>=50` | **3** | And see below — only **one** is real |
+| `accessibility conformance report` | 39 | The VPAT/ACR deliverable is barely automated |
+| `EN 301 549` | 139 | The harmonised standard itself |
+| `axe-core stars:>=100` | 9 | The engine's own ecosystem is small and concentrated |
+| `ecommerce accessibility stars:>=10` | 10 | The retail intersection, in full |
+
+### `alt text generation` returns three repositories worldwide, and two of them are collisions
+
+This is the **AI deliverable** of the plane — a storefront with 400,000 SKUs needs 400,000 image
+descriptions, and no human writes those. Measured supply at ≥50★:
+
+| Repo | Stars | Licence | Push | Verdict |
+|---|---|---|---|---|
+| [ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) | 138★ | MIT | 2026-10-16 | **Real**, and the only one |
+| `Sfedfcv/redesigned-pancake` | 284★ | **none** | 2021-05-16 | Collision; no licence, five years dead |
+| `Ronald106/Surviv.io` | 60★ | **none** | 2020-03-08 | Collision — a **browser game** |
+
+**One real repository, and it does PDFs, not product images.** The highest-volume, most obviously
+automatable accessibility task in retail has no open-source implementation at all. Contrast the
+general-purpose vision tier, which is enormous and permissive —
+[openai/CLIP](https://github.com/openai/CLIP) (MIT, 34,684★), [salesforce/BLIP](https://github.com/salesforce/BLIP)
+(BSD-3-Clause, 5,698★, **archived 2026-03-03**), [haotian-liu/LLaVA](https://github.com/haotian-liu/LLaVA)
+(Apache-2.0, 25,097★, no push since 2024-08-12). The models to do this are permissive and sitting there.
+**The missing artefact is the retail wiring, which is exactly the shape of margin this KB keeps finding.**
+
+### Citation-returning agents: not found in this plane, and that is the finding
+
+Passes 10 and 11 both recorded agents that refuse to answer without a cited source (an emission-factor
+agent, `jp-payroll-mcp`), and the legal KB recorded the same discipline. **No accessibility agent located
+in this pass returns the WCAG success criterion or the EN 301 549 clause with its finding.** Given that EAA
+enforcement so far is *fix-it orders with deadlines* rather than fines, the citation and the date are the
+deliverable — and `shipmindlabs/a11ytrail` (2★, pushed 2026-11-24) is the only repo whose *name* even
+suggests it understands that. **This is the clearest unoccupied position the plane offers.**
 
 ## 2026-11-30 (pass 11) — the labour obligation plane
 

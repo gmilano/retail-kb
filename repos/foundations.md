@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -1587,3 +1587,163 @@ copyleft application it merely deploys. **A licence filter is not a product filt
   again a bracket, not a fingerprint.
 - **An eighth distinct Apache-2.0 length:** `openclockwork` at 11,311 B, joining the fleet's recorded
   10,173 / 10,850 / 11,311 / 11,338 / 11,356 / 11,357 / 11,358 / 16,988 / 18,096.
+
+---
+
+## Added 2026-12-01 (pass 12) — the storefront accessibility plane, in four steps
+
+> Measured 2026-12-01. Existence, stars, SPDX licence and `pushed_at` come from a single
+> `gh api -X GET search/repositories -f q='repo:owner/name ...'` call per batch; ambiguous licences were
+> read as bytes from `raw.githubusercontent.com`. **`curl -sI https://github.com/...` returns 403 for
+> every repository in this environment and is not a usable verifier — see the method note at the end.**
+
+**Why this plane is different from the eleven before it.** Every other obligation this KB has mapped —
+EPR fees, fair-workweek ordinances, EUDR, fiscalisation — lands on a *back-office system*. This one lands
+on **the HTML Globant ships**. There is no vendor to wrap, no state endpoint to query, and no way to
+subcontract the obligation: the defect is in the markup. That is why the plane is simultaneously the
+best-equipped in testing tools and the emptiest in agents.
+
+### Step 1 — FIND the defects (the engine). Well equipped, actively maintained, and **copyleft at the core**.
+
+| Repo | Licence (read where ambiguous) | Stars | `pushed_at` | Role |
+|---|---|---|---|---|
+| [IBMa/equal-access](https://github.com/IBMa/equal-access) | **Apache-2.0** (11,362 B) | 789★ / 110f | 2026-11-13 | 🟢 **The only permissive full engine.** Rules, CLI, CI, extension |
+| [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | **MPL-2.0** | 7,938★ / 1,012f | 2026-11-30 | The de-facto standard engine; file-level copyleft |
+| [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse) | Apache-2.0 | 31,248★ / 9,804f | 2026-11-25 | Permissive wrapper **over** axe-core |
+| [pa11y/pa11y](https://github.com/pa11y/pa11y) | **LGPL-3.0** | 4,608★ / 315f | 2026-11-16 | Scriptable harness |
+| [pa11y/pa11y-ci](https://github.com/pa11y/pa11y-ci) | **LGPL-3.0** | 649★ / 90f | 2026-11-30 | Sitemap crawl + build gate |
+| [pa11y/pa11y-dashboard](https://github.com/pa11y/pa11y-dashboard) | **GPL-3.0** | 1,098★ / 215f | 2026-11-03 | Trend dashboard — strongest copyleft in the tier |
+| [microsoft/accessibility-insights-web](https://github.com/microsoft/accessibility-insights-web) | MIT | 966★ / 187f | 2026-11-03 | 🟢 MIT, and the best **manual**-assessment guidance |
+
+**The decision this tier forces.** An automated engine detects roughly a third of WCAG criteria; the rest
+are manual. So the build is always *engine + manual protocol*, and the licence question is only about
+whether you **modify** the engine:
+
+- **Not modifying rules** → `axe-core` via `axe-core-npm`, unmodified, as a dependency. MPL-2.0 obligations
+  do not reach your code. This is the default and it is safe.
+- **Modifying or adding rules** (retail-specific checks: variant pickers, size charts, price-per-unit,
+  cart steppers) → **`IBMa/equal-access`, Apache-2.0.** Under MPL-2.0 a modified `axe-core` rule file must
+  be published; under Apache-2.0 it need not be. **This single distinction decides the engagement's
+  architecture, and it is why the 789★ repo matters more than the 7,938★ one.**
+
+### Step 2 — PREVENT the defects (components). Richly equipped and genuinely permissive.
+
+| Repo | Licence | Stars | `pushed_at` | Note |
+|---|---|---|---|---|
+| [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui) | MIT | 40,760★ | 2026-11-30 | Largest MIT accessible system |
+| [tailwindlabs/headlessui](https://github.com/tailwindlabs/headlessui) | MIT | 28,853★ | 2026-04-13 | Unstyled accessible primitives |
+| [radix-ui/primitives](https://github.com/radix-ui/primitives) | MIT | 19,694★ | 2026-10-14 | Design-system foundation |
+| [adobe/react-spectrum](https://github.com/adobe/react-spectrum) | **Apache-2.0** | 16,086★ | **2026-12-01** | Largest Apache-2.0 system; react-aria is the strongest behaviour layer |
+| [ariakit/ariakit](https://github.com/ariakit/ariakit) | **MIT via npm**; API says `NONE` | 8,661★ | **2026-12-01** | See the licence trap below |
+| [grommet/grommet](https://github.com/grommet/grommet) | Apache-2.0 | 8,352★ | 2026-11-30 | Apache-2.0 alternative |
+| [vuestorefront/storefront-ui](https://github.com/vuestorefront/storefront-ui) | MIT (1,063 B) | 2,823★ / 502f | 2026-11-27 | 🟢 **Accessible *commerce* components specifically** |
+
+**This is the one step of the plane where retail is better served than the general web**, because
+`storefront-ui` ships the commerce-specific widgets — quantity stepper, variant swatch, product card,
+mini-cart — that are precisely where audits fail. Prevention here is an order of magnitude cheaper than
+remediation in Step 3.
+
+### Step 3 — FIX the defects at catalogue scale (AI remediation). **Effectively empty.**
+
+| Repo | Licence | Stars | `pushed_at` | Note |
+|---|---|---|---|---|
+| [ASUCICREPO/PDF_Accessibility](https://github.com/ASUCICREPO/PDF_Accessibility) | MIT | 138★ / 62f | 2026-10-16 | The **only** real artefact: PDF tagging, reading order, alt text |
+
+**`alt text generation stars:>=50` returns three repositories in all of GitHub, and two are collisions** —
+`Sfedfcv/redesigned-pancake` (284★, **no licence**, dead since 2021-05-16) and `Ronald106/Surviv.io`
+(60★, **no licence**, a browser game, 2020-03-08). One real repo, and it does PDFs, not product images.
+
+Meanwhile the **models** needed are permissive, large, and mostly idle:
+
+| Repo | Licence | Stars | `pushed_at` | State |
+|---|---|---|---|---|
+| [openai/CLIP](https://github.com/openai/CLIP) | MIT | 34,684★ | 2026-03-25 | Alive-ish; image/text embedding |
+| [haotian-liu/LLaVA](https://github.com/haotian-liu/LLaVA) | Apache-2.0 | 25,097★ | **2024-08-12** | Dormant ~28 months |
+| [salesforce/BLIP](https://github.com/salesforce/BLIP) | BSD-3-Clause | 5,698★ | 2026-03-03 | ⚠️ **`archived: true`** — captioning's reference repo is archived |
+| [Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured) | Apache-2.0 | 15,808★ | 2026-11-30 | Alive; document/image extraction |
+
+**The gap is the retail wiring, not the model.** A 400,000-SKU catalogue needs 400,000 image descriptions
+that are accurate about colour, material and pattern — which is a *product-data* problem, and this KB
+already mapped the product-data plane in pass 1. **Joining those two planes is the highest-margin build
+this pass identifies.** See Pattern 51.
+
+### Step 4 — PROVE it (conformance evidence). One artefact, mixed licence, and no retail fit.
+
+| Repo | Licence | Stars | `pushed_at` | Note |
+|---|---|---|---|---|
+| [GSA/openacr](https://github.com/GSA/openacr) | ⚠️ **Mixed** (2,629 B `LICENSE.md`) | 130★ / 36f | 2026-05-18 | Machine-readable Accessibility Conformance Report (ACR/VPAT) as YAML, with schema + validator |
+| [w3c/wcag](https://github.com/w3c/wcag) | ⚠️ **W3C Document License** (155 B) | 1,537★ / 580f | **2026-12-01** | The normative text. **Not an open-source code grant** — do not vendor as if it were |
+| [nvaccess/nvda](https://github.com/nvaccess/nvda) | **GPL-2.0-or-later + 2 exceptions** (53,408 B) | 2,698★ / 881f | **2026-12-01** | The reference screen reader. Test *against* it; do not embed |
+
+**`GSA/openacr`'s licence is not a clean grant.** The 2,629 B `LICENSE.md` states the project is *"a mix
+of … Open source works that are not in the public domain [and] Open source work by the U.S. government
+that is in the public domain"*, and specifically flags **included W3C data files** as not public domain.
+Usable, but a licence review is required before it ships inside a client deliverable — and this is the kind
+of file the GitHub API flattens to `NOASSERTION` and a careless pass records as "public domain".
+
+**Why this step matters more here than its 130★ suggests.** EAA enforcement to date is **remediation orders
+with deadlines and daily penalties**, not fines (see `intel/market.md`, EMEA, this pass). Under that regime
+the client's defence is a *dated, cited, reproducible* conformance record. A machine-readable ACR
+regenerated by CI on every deploy is therefore the commercial deliverable — and nothing in this tier is
+built for a retailer. See Pattern 53.
+
+### Measured gaps in this plane — searched for on 2026-12-01, genuinely not there
+
+| Query | Results | Reading |
+|---|---|---|
+| `european accessibility act` | **60** | Ceiling **6★**. Enforceable EU law since 2025-06-28, court injunction June 2026, ~no tooling |
+| `alt text generation stars:>=50` | **3** | **1** real after removing collisions |
+| `accessibility conformance report` | 39 | One serious artefact, mixed licence |
+| `EN 301 549` | 139 | The harmonised standard |
+| `ecommerce accessibility stars:>=10` | **10** | The entire retail intersection |
+| `VPAT` | 434 | Mostly completed vendor PDFs, not tooling |
+| `accessibility remediation` | 345 | Dominated by overlay vendors — see the anti-pattern |
+| `accessibility overlay` | 600 | **The thing you must not ship.** 24.25% of H1-2026 US suits hit sites that had one |
+| `screen reader stars:>=100` | 27 | Small, and copyleft at the top |
+| `axe-core stars:>=100` | 9 | The engine's ecosystem is concentrated |
+| `wcag stars:>=100` | 70 | — |
+| `wcag mcp` | 267 | Contaminated; see below |
+
+🔴 **Do not use these to size the plane:** `accessibility mcp` → **1,743**,
+`topic:accessibility stars:>=300` → **237**, `accessibility agent stars:>=50` → **125**. In agent tooling
+"accessibility" denotes the **operating-system accessibility API** that computer-use agents read, not
+conformance for disabled users. The top hit on `topic:accessibility` is
+[gkd-kit/gkd](https://github.com/gkd-kit/gkd) — **45,683★, GPL-3.0**, an Android ad-skipper. Inflation
+≈ **100×**. Full trap write-up in `agents/trending.md`, pass 12.
+
+### ⚠️ Licence traps earned this pass (add to the KB's running detector set)
+
+- **Archived leaders still rank.** [dequelabs/axe-cli](https://github.com/dequelabs/axe-cli) — 440★,
+  MPL-2.0, **archived**, last push **2021-02-22**. And
+  [alphagov/accessibility-tool-audit](https://github.com/alphagov/accessibility-tool-audit) — MIT, 89★,
+  **archived**, 2021-07-29: a *government* tool comparison, five years stale, perfect bait for citation.
+- **The inverse licence trap.** [ariakit/ariakit](https://github.com/ariakit/ariakit) (8,661★, pushed
+  2026-12-01) reports `license: NONE` and has **no root `LICENSE`** (404 at root and two `packages/`
+  paths) — yet `packages/ariakit-react/package.json` declares MIT and npm publishes
+  `@ariakit/react@0.4.44` as **MIT**. **In a monorepo, a missing root LICENCE is not an absent licence.**
+  New cheap probe: `registry.npmjs.org/<pkg>/latest` → `.license`.
+- **The dormant transitive dependency.** `eslint-plugin-jsx-a11y` (MIT, 3,633★) last pushed **2026-01-06**;
+  its ARIA-mapping dependency `A11yance/aria-query` (Apache-2.0, 308★) last pushed **2024-12-06**. Live
+  install counts, two-year-old ARIA semantics.
+- **A 53 KB licence file is its own signature.** `nvaccess/nvda` → `copying.txt` at **53,408 B** =
+  GPL-2.0-or-later plus special exceptions. The KB's byte bands now read: MIT ≈ 1.0–1.2 KB,
+  `NOASSERTION` ≈ 3.6 KB = BSL-1.1, Apache ≈ 10–11 KB, GPL/LGPL full text ≈ 35–55 KB.
+  Confirmed in band this pass: `odoo/odoo` LGPLv3 at **43,529 B**, `IBMa/equal-access` Apache-2.0 at
+  **11,362 B**, three MIT files at 1,063 / 1,083 / 1,107 B.
+
+### ⚠️ Method note earned this pass — the ingest instruction's verifier does not work here
+
+The ingest brief says to verify every URL with `curl -sI`. **From this environment that returns `403` for
+every repository, real or fabricated**, because outbound HTTPS goes through a policy proxy that does not
+allow `github.com` HTML. Control test: `curl -sI https://github.com/torvalds/linux` → **403**. Had this
+pass trusted it, all 34 verified repositories would have been discarded as 404s.
+
+Working verification channels, all used above:
+
+| Channel | Result | Proves |
+|---|---|---|
+| `gh api -X GET search/repositories -f q='repo:o/n …'` | ✅ | Existence + stars + SPDX + `pushed_at` in **one** call; accepts **many** `repo:` qualifiers (17 measured per call) |
+| `raw.githubusercontent.com/<repo>/HEAD/LICENSE` | ✅ 200 | Licence **bytes** — caught the Medusa EE carve-out and NVDA's 53 KB file |
+| `registry.npmjs.org/<pkg>/latest` | ✅ | The **published** licence — resolved ariakit |
+| `gh api repos/{owner}/{repo}` | ❌ 403 | Refused for repos not attached to the session. **Use `search/repositories` instead** |
+| `curl -sI https://github.com/...` | ❌ 403 always | Nothing. Never read its 403 as a 404 |

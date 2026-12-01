@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,118 @@ updated: 2026-11-30
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-01 (pass 12) — the storefront accessibility & inclusive-commerce plane
+
+**The licence gradient is inverted from every other plane in this KB.** Read the plane as
+engine → harness → bindings → components, and the licence gets *more* permissive as you move away from the
+thing that does the actual work:
+
+| Tier | Example | Licence | Stars | Push |
+|---|---|---|---|---|
+| The **engine** (rules + evaluation) | [dequelabs/axe-core](https://github.com/dequelabs/axe-core) | **MPL-2.0** | 7,938★ | 2026-11-30 |
+| The **harness** (CLI, CI, dashboard) | [pa11y/pa11y](https://github.com/pa11y/pa11y) | **LGPL-3.0** | 4,608★ | 2026-11-16 |
+| The **dashboard** | [pa11y/pa11y-dashboard](https://github.com/pa11y/pa11y-dashboard) | **GPL-3.0** | 1,098★ | 2026-11-03 |
+| The **bindings / assertions** | [NickColley/jest-axe](https://github.com/NickColley/jest-axe) | MIT | 1,114★ | 2026-11-02 |
+| The **components** | [chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui) | MIT | 40,760★ | 2026-11-30 |
+
+In pass 11 the gradient ran solver (permissive) → system of record (copyleft) → law (empty). **Here the
+copyleft sits at the bottom of the stack, in the part you cannot avoid using.** Every mainstream web
+accessibility audit in existence runs on `axe-core`, and `axe-core` is MPL-2.0 — file-level copyleft. That
+is workable (use it unmodified as a dependency and nothing propagates; modify a rule file and that file
+must be published) but it is **not** the MIT/Apache default this KB screens for, and it is the single most
+important licence fact in the plane.
+
+### 🟢 There is exactly one permissively-licensed full conformance engine
+
+| Repo | Licence | Stars | Push | Why it matters |
+|---|---|---|---|---|
+| [IBMa/equal-access](https://github.com/IBMa/equal-access) | **Apache-2.0** — read, 11,362 B | 789★ | 2026-11-13 | IBM's accessibility checker: rule engine, CLI, browser extension and CI integration. **The only Apache-2.0 alternative to axe-core located.** If the client needs to modify or extend rules without publishing them, this is the build |
+| [GoogleChrome/lighthouse](https://github.com/GoogleChrome/lighthouse) | Apache-2.0 | 31,248★ | 2026-11-25 | Permissive and huge — but its a11y category *embeds axe-core*. Permissive wrapper, MPL engine |
+| [microsoft/accessibility-insights-web](https://github.com/microsoft/accessibility-insights-web) | MIT | 966★ | 2026-11-03 | MIT tooling, also axe-core-based underneath |
+
+**The 11,362 B reading confirms this KB's own byte-band detector** (Apache ≈ 10–11 KB, MIT ≈ 1.0–1.2 KB,
+`NOASSERTION` at ≈3.6 KB = BSL). Every MIT file read this pass landed in band: `storefront-ui` 1,063 B,
+`a11y-toolkit` 1,083 B, the retail shopping skill 1,107 B.
+
+### Freshly pushed and worth watching
+
+| Repo | Licence | Stars | Push | Note |
+|---|---|---|---|---|
+| [dequelabs/axe-core-npm](https://github.com/dequelabs/axe-core-npm) | MPL-2.0 | 743★ | **2026-12-01** | Pushed the day of this measurement |
+| [dequelabs/axe-core-maven-html](https://github.com/dequelabs/axe-core-maven-html) | MPL-2.0 | 96★ | **2026-12-01** | The JVM route — relevant for enterprise retail estates |
+| [adobe/react-spectrum](https://github.com/adobe/react-spectrum) | Apache-2.0 | 16,086★ | **2026-12-01** | The largest **Apache-2.0** accessible component system |
+| [pa11y/pa11y-ci](https://github.com/pa11y/pa11y-ci) | LGPL-3.0 | 649★ | 2026-11-30 | The CI gate; copyleft but invoked as a binary |
+| [pamelafox/axe-playwright-python](https://github.com/pamelafox/axe-playwright-python) | MIT | 31★ | 2026-11-30 | Small, alive, MIT — the Python route into axe |
+| [vuestorefront/storefront-ui](https://github.com/vuestorefront/storefront-ui) | MIT (1,063 B, Alokai) | 2,823★ | 2026-11-27 | **The top result for `ecommerce accessibility`** — accessible commerce components, not a generic UI kit |
+
+### 🔴 Four traps recorded for re-use
+
+- **The archived leader.** [dequelabs/axe-cli](https://github.com/dequelabs/axe-cli) — 440★, MPL-2.0,
+  **`archived: true`, last push 2021-02-22.** Still the obvious name to reach for, dead five years.
+  Likewise [alphagov/accessibility-tool-audit](https://github.com/alphagov/accessibility-tool-audit)
+  (MIT, 89★, archived, 2021-07-29) — a *government* comparison of a11y tools, five years stale, and
+  exactly the sort of authoritative-looking artefact that gets cited as current.
+- **The dormant dependency under the live package.**
+  [jsx-eslint/eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y) (MIT, 3,633★)
+  has not been pushed since **2026-01-06** — eleven months. Its core dependency
+  [A11yance/aria-query](https://github.com/A11yance/aria-query) (Apache-2.0, 308★) has not been pushed
+  since **2024-12-06** — twenty-four months. The ARIA mappings that millions of lint runs rely on are two
+  years stale while the ARIA spec moved. *Star count and install count say nothing about freshness.*
+- **The absent root LICENCE that is not an absent licence.**
+  [ariakit/ariakit](https://github.com/ariakit/ariakit) — 8,661★, pushed 2026-12-01, and the GitHub API
+  reports **`license: NONE`**. There is no `LICENSE` at the repository root (confirmed 404 at root and at
+  two `packages/` paths). But `packages/ariakit-react/package.json` declares `"license": "MIT"` and the
+  npm registry publishes `@ariakit/react@0.4.44` as **MIT**. **This is the inverse of the usual trap: the
+  API *understates* the licence.** In a monorepo, check the published package before writing a repo off.
+- **`screen reader` is not a supply signal either.** `screen reader stars:>=100` → 27.
+  [nvaccess/nvda](https://github.com/nvaccess/nvda) (2,698★, pushed 2026-12-01) reports `NOASSERTION`;
+  its `copying.txt` is **53,408 B** and states **GPL-2.0-or-later with two special exceptions**. A 53 KB
+  licence file is its own signature — far above the Apache band — and it means the reference screen reader
+  is strongly copyleft. Fine to *test against*, not something to embed.
+
+### Anti-fabrication check against this KB's own history
+
+`intel/trends.md` §4 has asserted since cycle 2 that retail's platform layer is permissive, listing
+"**Medusa (MIT)**". **Re-measured today, that claim no longer holds as written.**
+[medusajs/medusa](https://github.com/medusajs/medusa) reports `NOASSERTION`; its `LICENSE` (1,402 B) opens:
+*"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is
+licensed under the MIT License"*, and `ENTERPRISE-LICENSE.md` (3,520 B) states the Enterprise Materials are
+**proprietary**, adding: *"Possession of or access to the source code does not grant a license."*
+**Medusa is now MIT-core-plus-proprietary-EE — the same shape as the Meilisearch finding this KB already
+records.** Corrected in `intel/trends.md` and `verticals/solutions.md` this pass.
+
+Two other platform re-measurements this pass:
+
+- **Odoo is still LGPLv3 — the KB's headline claim holds.** `LICENSE` read at **43,529 B**: *"Odoo is
+  published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3 (LGPLv3)."* Proprietary modules remain
+  permitted. Fourth consecutive pass this has been re-verified rather than carried forward.
+- **Vendure moved and is not permissive.** `vendure-ecommerce/vendure` no longer resolves; the project is
+  [vendurehq/vendure](https://github.com/vendurehq/vendure) (8,628★, pushed 2026-12-01), and `LICENSE.md`
+  (1,861 B) is **dual GPLv3 Community Edition / Vendure Commercial License**.
+
+### ⚠️ Method note earned this pass: `curl -sI https://github.com/...` is a broken verifier here
+
+This KB's ingest instructions say to verify every repository URL with `curl -sI`. **In this execution
+environment that check returns `403` for every repository, real or not** — outbound HTTPS goes through a
+policy proxy that does not allow `github.com` HTML. Confirmed by control: `curl -sI
+https://github.com/torvalds/linux` → **403**. A pass that trusted `curl -sI` would have discarded all 34
+verified repositories as 404s and written an empty KB.
+
+The verification channels that **do** work from here, and which were used for every row above:
+
+| Channel | Status | What it proves |
+|---|---|---|
+| `gh api -X GET search/repositories -f q='repo:owner/name'` | ✅ | Existence, stars, SPDX licence and `pushed_at` **in one call**, so they always cross-check |
+| `raw.githubusercontent.com/<repo>/HEAD/LICENSE` | ✅ 200 | Licence **bytes**, which is how the Medusa EE carve-out and the NVDA 53 KB file were caught |
+| `registry.npmjs.org/<pkg>/latest` | ✅ | The *published* licence, which is how ariakit resolved to MIT |
+| `api.github.com` root | ✅ 200 | Proxy allows the API host |
+| `curl -sI https://github.com/...` | ❌ 403 **always** | Nothing. Do not use it, and do not read its 403 as a 404 |
+
+Note also that `gh api repos/{owner}/{repo}` is refused for repositories not attached to the session
+(`403 GitHub access to this repository is not enabled`), while `search/repositories` with a `repo:`
+qualifier is allowed — and the latter accepts **many `repo:` qualifiers in one query**, which is how 17
+repositories were measured per call. *Prefer the search endpoint for third-party measurement.*
 
 ## 2026-11-30 (pass 11) — the labour obligation plane
 

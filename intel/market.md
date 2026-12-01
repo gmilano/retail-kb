@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -493,6 +493,58 @@ executives (fielded September 2026) found AI moved into core operations while go
 roughly half of US retailers paying for AI subscriptions by August 2026; eMarketer puts AI platforms at
 **1.5% of US retail e-commerce sales in 2026 ($20.9bn)**; Amazon Ads and Walmart Connect captured **89.5%
 of incremental retail-media spending in 2026**. Treat consultancy and vendor percentages as directional.
+#### Added 2026-12-01 (pass 12) — the storefront accessibility plane: no standard, and the largest litigation volume on earth
+
+**The structural fact: North America has no codified web accessibility standard for private retail, and
+the most accessibility litigation of any region.** ADA Title III contains no WCAG version. Enforcement is
+private lawsuits, and the DOJ rule that *does* name WCAG 2.1 AA (the Title II rule) covers **state and
+local government**, not retailers. So a US client cannot ask "what must we conform to"; they can only ask
+"what will a plaintiff's expert measure".
+
+**Volume, from the trackers** *(law-firm and vendor trackers, not court statistics — consistent in
+direction, not in method)*:
+
+| Measure | Value | Source |
+|---|---|---|
+| Federal website-accessibility suits, 2025 | **3,117** (+27% on 2,452 in 2024) | Seyfarth Shaw |
+| Website share of all federal Title III filings | **28% (2024) → 36% (2025)** | Seyfarth Shaw |
+| All Title III filings, H1 2026 | **5,006** (+9% YoY) | Seyfarth Shaw |
+| Projected website/app suits, full-year 2026 | **~6,176** (+~20%) | UsableNet |
+| Share filed against **e-commerce** | **79%** (2026 mid-year); 70% in 2025 year-end | UsableNet |
+| Defendants with **under $25M** revenue | **64%** | UsableNet |
+| California Title III cases, H1 2026 | **2,426** | Seyfarth Shaw |
+| New York federal Title III, H1 2026 | **485** | Seyfarth Shaw |
+
+**🔴 The finding that sells the engagement: 496 suits in H1 2026 — 24.25% of all of them — were filed
+against sites that already had an accessibility overlay or widget installed** (EcomBack). Nearly a quarter
+of US accessibility litigation now lands on companies that **bought the fix**. And `accessibility overlay`
+returns **600 repositories**, with `accessibility remediation` (345) dominated by the same vendors.
+
+**What this means for positioning in North America.**
+
+- **The buyer is not a compliance officer, it is General Counsel or the CFO**, and the trigger is a demand
+  letter. Deals here are reactive and fast.
+- **The mid-market is the volume** — 64% of defendants are under $25M revenue. That is below Globant's
+  usual engagement size, so the play is a **productised remediation offer**, not a bespoke programme:
+  Pattern 55 plus the Pattern 52 pipeline, delivered repeatably.
+- **An overlay in place is a qualifying signal, not a disqualifying one.** It means the client has already
+  bought once, is still exposed, and is measurably *more* likely than average to be sued.
+- **Never promise compliance.** With no codified standard there is no safe harbour. Promise conformance to
+  **WCAG 2.2 AA** at a named date plus a maintenance programme that prevents regression.
+
+**Adoption context, same region.** US retailers with paid AI subscriptions reached **49% in August 2026, up
+from 11% two years earlier** (Coresight, survey of 100 NA retail executives), and Deloitte reports **68%**
+expecting agentic AI adoption within 12–24 months. Retail media remains a duopoly on the increment —
+Amazon Ads and Walmart Connect together take **89.5%** of incremental spend in 2026. **The relevance to
+this plane: AI budget exists and is growing, but nothing in the accessibility plane is being bought with
+it — the spend is on agents and media, while the liability sits in the markup.** That mismatch is the
+opening.
+
+**Honest statement of this region's limits.** There is no authoritative public dataset of US
+accessibility litigation; every number above comes from a law firm or an accessibility vendor with a
+commercial interest. Seyfarth has not published a separate website-only figure for full-year 2026. Treat
+the trend as solid and any single number as approximate, and say so to the client rather than over-claiming.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1034,6 +1086,63 @@ engagement is Pattern 48: `openclockwork` (Apache-2.0) as the clock of record, `
 AI for autonomous decision-making; the EU AI Act's key provisions begin enforcement **2026-08-02**, with
 transparency rules for AI-generated content the most immediate retail concern (virtual models, AI-generated
 advertising), and UK retailers serving EU customers are in scope.
+#### Added 2026-12-01 (pass 12) — the storefront accessibility plane: the mandate is live, it is typed, and it is already in court
+
+**This is the region where the plane is real law with a named standard, and the only region where a court
+has ordered a major retailer to remediate.** The European Accessibility Act (Directive (EU) 2019/882) has
+**applied since 28 June 2025** and covers e-commerce *services*, not just products.
+
+**Enforcement to date — and note the shape of it:**
+
+| Jurisdiction | What happened | Date |
+|---|---|---|
+| 🇫🇷 **France** | The **Caen court ordered Carrefour France** to make its website and app fully accessible **within six months, with daily penalties** for delay | **4 June 2026** |
+| 🇫🇷 France | The parallel claim against **Auchan was dismissed in Lille** — reportedly turning on a **€250 m national revenue threshold** — and the associations appealed to **Douai** | 5 May 2026 |
+| 🇸🇪 **Sweden** | PTS had opened **28 supervision cases** into e-commerce services | by March 2026 |
+| 🇳🇱 **Netherlands** | ACM sent **information requests** to e-commerce operators, **including non-EU companies**; active enforcement expected H2 2026 | 2026 |
+| 🇳🇴 Norway | Daily penalties of **NOK 50,000** imposed — but on a **health portal**, not a retailer | 2026 |
+
+**No fine has been issued yet.** Authorities are favouring **remediation orders with deadlines** over
+headline penalties. **This determines the deliverable**: under a fix-it-order regime the client's asset is a
+dated, cited, reproducible conformance record and a demonstrable remediation history — not a score and not
+a certificate. See Pattern 53.
+
+**Reported national penalty caps** *(from compliance-vendor surveys; verify against each national
+transposition before quoting)*: roughly **€60,000 (Ireland)** up to **~€900,000 (Sweden)**, with
+**Germany's BFSG capped at €100,000** and **Poland at PLN 80,000 per infringement**, plus powers to order
+product withdrawal or service suspension.
+
+**The standard, and the one thing to get right.** **EN 301 549** is the harmonised standard, and conformity
+with it confers a **presumption of conformity**. **V4.1.1 incorporates WCAG 2.2 in full.** Sources disagree
+about whether the currently cited version points at WCAG 2.1 AA or 2.2 AA — and because **2.2 is backward
+compatible with 2.1, building to WCAG 2.2 AA satisfies either reading.** Build to 2.2 and the ambiguity
+stops mattering. Certain products and service contracts have transition periods running to **28 June 2030**.
+
+**Why EMEA is the strongest market for this plane.**
+
+- **A named standard means a scopeable deliverable** — unlike North America, you can quote conformance to
+  EN 301 549 / WCAG 2.2 AA at a date, which is a contractable outcome.
+- **The regulator asks for evidence, so the evidence file is the product** (Pattern 53). Nothing in open
+  source produces one for a retailer: `accessibility conformance report` → **39** repositories,
+  `european accessibility act` → **60** with a **6★** ceiling.
+- **Non-EU sellers are in scope** — the Dutch ACM has already written to them. Any LATAM, APAC or US
+  retailer selling into the EU inherits this obligation, which makes it a cross-region door-opener.
+- **It pairs with a gate this KB already tracks.** The EU AI Act's transparency obligations bite from
+  **2 August 2026** (Pattern 17, Article 50 labelling). Both are front-end obligations landing in the same
+  release cycle, auditable in the same pipeline, and sold to the same buyer.
+
+**Adoption context.** McKinsey puts end-to-end AI transformation at **€240–320 bn** of value for European
+retail over five years (research conducted early 2026), while TCS finds only **24%** currently use AI for
+autonomous decision-making. This KB's standing EMEA datum — **95% of retailers using or testing AI, ~5%
+achieving scalable ROI** — still frames it: the execution gap, not the ambition, is the constraint.
+
+**Honest statement of this region's limits.** The Carrefour and Auchan rulings, the Auchan appeal status and
+the national fine caps all come from compliance-vendor and trade-press reporting; this pass could not reach
+primary court records or the national transposition texts. The €250 m threshold in the Lille dismissal is
+reported by a single source and would materially change who is in scope if true — **verify it before
+relying on it in a pitch.** The ETSI publication date for EN 301 549 V4.1.1 is also reported
+inconsistently (2 September 2026 in one source, with Official Journal citation expected in November).
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -1528,6 +1637,55 @@ new global retail sales** over the next five years, with agentic AI adoption at 
 reach 76% within two years**; Singapore emphasises **voluntary, accountability-based AI governance** rather
 than prescriptive regulation; KPMG notes APAC retailers deploying AI for **loss prevention**, with
 fragmented omnichannel data and an applied-retail-AI talent gap as the main constraints.
+#### Added 2026-12-01 (pass 12) — the storefront accessibility plane: fragmented standards, an outdated benchmark, and the region that will carry the volume
+
+**APAC has the most accessibility *law* of any region and the least convergence.** Each major market has
+its own standard, several are pinned to superseded WCAG versions, and enforcement is mostly
+complaints-based. Measured against this KB's other planes, this is the familiar APAC shape: the obligation
+exists, it differs per country, and the tooling assumes Europe or the US.
+
+| Market | Instrument | Benchmark | Enforcement shape |
+|---|---|---|---|
+| 🇯🇵 **Japan** | JIS X 8341-3:2016 | **WCAG 2.0-aligned** — and it **cannot be updated until ISO/IEC 40500 is updated** | Via the revised disability-discrimination framework; reasonable accommodation obligations extended to private businesses |
+| 🇰🇷 **South Korea** | National Informatization Act / anti-discrimination law | **KWCAG** — sources disagree between **2.1 and 2.2** | Mandatory for public and large private sites; the most actively enforced regime in the region |
+| 🇦🇺 **Australia** | Disability Discrimination Act 1992 | **WCAG 2.1 AA** expected (some sources say 2.2 AA) | **Complaints-based**, with the *Maguire* case as the governing precedent; the AHRC's position is that the DDA covers websites |
+| 🇮🇳 **India** | RPwD Act 2016 | **IS 17802** | Applies to **public *and* private** service providers; **draft RPwD (Amendment) Rules 2026** dated 16 July |
+| 🇸🇬 Singapore | No prescriptive AI/accessibility mandate | — | **Voluntary, accountability-based** governance (IMDA, Enterprise Singapore) |
+
+**🔴 The finding that matters most commercially: Japan's benchmark is frozen at WCAG 2.0.** JIS X 8341-3
+tracks ISO/IEC 40500, which is WCAG 2.0, and cannot move until ISO does. **So a global retailer cannot run
+one conformance target across its estate** — EN 301 549 points at WCAG 2.2, Japan at 2.0, Korea at KWCAG,
+India at IS 17802. This is precisely the "one record, N regulatory projections" problem this KB has now
+mapped five times (packaging, price, roster, fresh labelling, and now accessibility), and the answer is the
+same: **conform to the strictest (WCAG 2.2 AA), then project per market.** Building to 2.0 to satisfy Japan
+would fail Europe; building to 2.2 satisfies Japan as well, since 2.2 is a superset.
+
+**Where the opportunity actually is.**
+
+- **Japan and Korea are the mature buyers** — long-standing law, established audit expectations, and
+  in Korea an active enforcement culture.
+- **India is the growth market and the most permissive about who is covered**: RPwD reaches private service
+  providers, and the draft 2026 amendment rules signal movement. ⚠️ One source reports **SEBI requiring
+  IAAP-certified accessibility audits of regulated entities by 31 October 2026** — **single-source and
+  unverified in this pass**; if accurate it is a hard, dated procurement trigger in financial services and
+  worth confirming directly with SEBI, but do not pitch on it yet.
+- **Australia's complaints-based model behaves like North America's** — no proactive regulator, precedent
+  risk instead — so the Pattern 55 "remediate the DOM, keep a history" approach transfers directly.
+- **Volume will land here.** Deloitte expects APAC to drive **~two-thirds of new global retail sales** over
+  the next five years, with agentic AI adoption going from **29% today to 76% within two years**. KPMG
+  identifies **fragmented omnichannel data** as the binding constraint and flags thin Singapore retail
+  margins as making AI investment risky without fast payback — which argues for the productised,
+  fast-payback framing of Pattern 52 rather than a multi-quarter programme.
+
+**Honest statement of this region's limits — and it is the largest gap in this pass.** Sources on APAC
+accessibility law are compliance-vendor blogs that **openly disagree** with each other: on Korea's legal
+basis (informatization act vs anti-discrimination law) and KWCAG version (2.1 vs 2.2), and on Australia's
+expected benchmark (2.1 vs 2.2 AA). This pass found **no primary-source confirmation** for the Indian draft
+amendment rules or the SEBI deadline, and **nothing at all** on China, Indonesia, Thailand, Vietnam or the
+Philippines — which together are a large share of the APAC retail market that Deloitte says will carry
+two-thirds of new global sales. **That is an informed gap, recorded deliberately: silence here would look
+like coverage.** Any APAC engagement must begin with local counsel, not with this table.
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -2089,6 +2247,58 @@ Garage 2026" study found **80% of major LATAM e-commerce platforms show critical
 technical performance and AI adoption. No concrete LATAM AI regulation for retail surfaced in the regional
 leg — **declared gap**: national AI and data-protection rules for Mexico, Brazil and Chile were not
 searched this pass.
+#### Added 2026-12-01 (pass 12) — the storefront accessibility plane: the weakest mandate, and the best commercial angle anyway
+
+**LATAM has the thinnest accessibility obligation of the four regions — and, because of a measurement
+coincidence, the most sellable version of this plane.**
+
+| Market | Instrument | Scope | Enforcement shape |
+|---|---|---|---|
+| 🇧🇷 **Brazil** | **LBI — Lei 13.146/2015, Art. 63** | Government bodies **and companies with headquarters or a commercial presence in Brazil** | **Civil public actions** (*ação civil pública*), fines via the **Ministério Público**, and private **moral-damages** suits |
+| 🇧🇷 Brazil (gov) | **eMAG** | Government sites | Administrative |
+| 🇲🇽 **Mexico** | **No comprehensive web accessibility law.** General Law for Inclusion of Persons with Disabilities (CONADIS) | Telecom sector law requires **WCAG AA** *in that sector only* | Weak for retail e-commerce |
+| 🇨🇱 Chile | **Law 20.422** | **Government bodies only** | Nothing located for private e-commerce |
+
+**Brazil is the only real exposure, and it reaches foreign sellers.** LBI Art. 63 attaches to companies with
+a Brazilian commercial presence, so a US or EMEA retailer selling into Brazil inherits it. The benchmark is
+not named in the statute — it refers to internationally adopted best practice — with **WCAG 2.0 AA**
+commonly cited and counsel reportedly trending to **2.1 AA**. One vendor source claims **under 1% of
+Brazil's ~20 million websites comply**; treat the figure as indicative of direction only.
+
+**🟢 The commercial angle, and it is the strongest in this pass.** Two independent measurements of LATAM
+e-commerce front-ends:
+
+- This KB's **pass-1 scan of 75 LATAM e-commerce sites**: agents **can browse but cannot buy**.
+- A **Google Cloud / R/GA** study: **80% of major LATAM e-commerce platforms show critical deficiencies in
+  technical performance and AI adoption.**
+
+**These are the same defect measured twice.** Unlabelled controls, state conveyed only by colour or
+position, flows that cannot be driven from a keyboard, forms whose errors are announced nowhere — that is
+simultaneously what blocks a screen reader and what blocks a purchasing agent. Semantic, labelled,
+keyboard-operable markup is the shared prerequisite.
+
+**So in LATAM, do not lead with compliance — lead with agent-readiness and deliver accessibility as the
+same engineering work** (Pattern 54). The demand signal is there: Adyen reports **42% of Mexican consumers
+now use AI assistants when shopping, up from 15% a year earlier**, and **38%** of LATAM companies have
+implemented GenAI while only **23%** report measurable economic value. The gap between adoption and value
+is a front-end execution gap, and this plane is how you close it.
+
+**Where the region is genuinely ahead.** This KB already records LATAM as **ahead** on the store/fiscal
+plane (pass 2) — mandatory electronic invoicing produced real national tooling. **Accessibility is the
+inverse**: no fiscal driver, no deadline, no regulator with a fine schedule, and correspondingly no
+tooling. `european accessibility act` returns 60 repositories; the equivalent LATAM query space is empty.
+**The lever here is commercial (conversion, agent-readiness, reaching ~15% of the population), not
+regulatory**, and a pitch built on legal risk will not land outside Brazil.
+
+**Honest statement of this region's limits.** This is the weakest-sourced region in this pass. **ABNT NBR
+17060** — Brazil's accessibility standard, which would be the natural conformance target — **could not be
+confirmed at all**: the searches run returned nothing on its status, content or legal weight, and it is
+therefore recorded here as an open question rather than as a requirement. Nothing was located on
+**Argentina, Colombia or Peru**, and Chile's position beyond government bodies is unknown. Mexico's lack of
+a comprehensive web accessibility law comes from a single vendor source. **Any Brazilian engagement needs
+local counsel on LBI Art. 63 scope and on whether NBR 17060 is referenced in practice** — do not quote a
+standard this KB has not verified.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -2384,3 +2594,57 @@ vendor-produced with no method. Pitch Pattern 42 and measure the client's own lo
 failure rates, no public retail query/click dataset to bootstrap LTR judgments, and no retail-specific
 search agent of any kind. The first two are why every engagement here starts with the client's own logs;
 the third is why the margin is in the build rather than the integration.
+
+### Added 2026-12-01 (pass 12) — positioning that follows from the storefront accessibility plane
+
+**The one-line thesis.** Accessibility is the only retail obligation that lands on the markup Globant
+writes, the open-source supply is mature in *testing* and empty in *remediation*, and the market's answer
+(the overlay) is a measured liability. **That is a services-shaped gap, not a product-shaped one.**
+
+**What makes this defensible rather than commodity.**
+
+1. **The AI deliverable does not exist in open source.** `alt text generation stars:>=50` → **3
+   repositories worldwide**, two of them collisions (one is a browser game), and the one real artefact does
+   PDFs. For a 400,000-SKU catalogue there is **no** starting point. Globant's advantage is that compliant
+   alt text is a **product-data** problem — PIM attributes as ground truth, vision for the residue — and
+   this KB already mapped the product-data plane in pass 1. **Pattern 51 is the join, and it is the highest-
+   margin build in this pass.**
+2. **The licence boundary is a real architectural decision few vendors understand.** Every mainstream audit
+   runs on `axe-core` (**MPL-2.0**, file-level copyleft). Modify a rule and that file must be published.
+   There is exactly **one** permissive full engine — **`IBMa/equal-access`, Apache-2.0, 789★**. Knowing
+   that, and knowing when it matters, is the difference between a shippable proprietary module and a
+   licence problem discovered at delivery.
+3. **The plane rewards evidence, and nothing produces it for retail.** EAA enforcement is **fix-it orders
+   with deadlines and daily penalties**, not fines. The client's asset is a dated, cited, reproducible
+   conformance record regenerated by CI. `accessibility conformance report` → **39** repositories; the one
+   serious artefact (`GSA/openacr`) has a **mixed, non-SPDX licence** and no retail fit. **Pattern 53.**
+4. **No accessibility agent anywhere returns its authority.** Passes 10 and 11 found citation-returning
+   agents in two other regulated planes; the legal KB found a third. **This plane has none**, in the one
+   regime where the citation and the date *are* the deliverable. Clearest unoccupied position in the KB.
+
+**How the four regions differ, and therefore how to sell.**
+
+| Region | Driver | Buyer | Deliverable |
+|---|---|---|---|
+| **North America** | **Litigation** — ~6,176 projected 2026 suits, **79% e-commerce** | General Counsel / CFO, triggered by a demand letter | Productised remediation + regression gate. **Remove the overlay first** (24.25% of H1-2026 suits hit sites that had one). Pattern 55 |
+| **EMEA** | **Live law with a named standard** — EAA since 2025-06-28, Carrefour ordered to remediate June 2026 | Compliance + Digital, on a release cycle | Conformance to **EN 301 549 / WCAG 2.2 AA** at a date, plus the evidence file. Pattern 53 |
+| **APAC** | **Fragmented mandates**, Japan frozen at WCAG 2.0 | Country-level, mature in JP/KR, growth in IN | Conform to the strictest, project per market — the "one record, N projections" shape this KB has now seen five times |
+| **LATAM** | **Commercial, not regulatory** (Brazil LBI the only real exposure) | Head of Digital / e-commerce, on conversion | **Sell agent-readiness, deliver accessibility as the same work.** Pattern 54 |
+
+**The cheapest gap to close, and it is embarrassing.**
+[PublicisSapient/accessible-ecommerce-demo](https://github.com/PublicisSapient/accessible-ecommerce-demo) —
+**MIT, 30★, 14 forks** — is a named competitor's public, permissively licensed accessible-storefront
+reference implementation. It is the artefact a client asks to see, it carries the competitor's name, and
+**Globant has no equivalent in any of the twelve industry KBs.** Publishing one, built on
+`vuestorefront/storefront-ui` (MIT, 2,823★) with the Pattern 52 pipeline wired in, is a small build with
+disproportionate credibility value.
+
+**Honest statement of this plane's limits.** Every litigation number in the North America section comes
+from a law firm or an accessibility vendor, not from court records. The EMEA court rulings and national
+fine caps come from trade press and compliance-vendor blogs; the €250 m threshold reported in the Auchan
+dismissal is single-sourced and would materially change scope if true. APAC's standards table rests on
+sources that openly disagree with each other, and **nothing was found on China, Indonesia, Thailand,
+Vietnam or the Philippines.** Brazil's **ABNT NBR 17060 could not be confirmed to exist in any usable form**
+by this pass. **No engagement should start from this file alone; it should start from local counsel plus
+the client's own audit.** What this KB does supply with confidence is the measured open-source supply, the
+licence boundaries, and the traps.
