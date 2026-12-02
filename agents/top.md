@@ -1018,3 +1018,197 @@ demand. The only difference between them is certification.
   are Brazilian *controladoria* accounting docs — a Spanish/Portuguese false friend).
 - **India**: `gst einvoice india` returns **3 repos, all 0★**. For the world's largest e-invoicing mandate by
   transaction count, the findable open agent layer is one MIT repo with no stars.
+
+---
+
+## 2026-12-02 (pass 15) — the landed-cost & tariff-classification plane: the arithmetic is solved, the judgement is unlicensed
+
+**What this plane is.** Not the fiscal till of pass 14 (the domestic receipt as a tax instrument), and not the
+returns re-import priced in Pattern 10. This is the **outbound/import side of a cross-border retail sale**:
+which HS code the product is, what duty that implies, who is allowed to file the declaration, and who owes the
+money. It became the most disrupted plane in retail during 2026, because the two largest consumer markets both
+removed their low-value duty exemptions in the same year.
+
+**Virgin by census, measured before any searching.** Across the 13,296 lines of this KB: `de minimis` **0**,
+`HS code` / `harmonized system` / `tariff classification` **0**, `IOSS` **0**, `ICS2` **0**, `CPSC` **0**,
+`PCI` **0**. `customs` read 5 and `rules of origin` 2 — and all seven were inspected: every one is about the
+**reverse** flow (returns re-import, LATAM only, pass 4 and Pattern 10). `intel/market.md:2332` had already
+nominated this plane in passing — *"a duty/landed-cost model attached to the…"* — and never opened it.
+
+### ⚠️ Read this before the tables: this plane's supply is not a commons
+
+Every other plane in this KB has been read with the fleet's star-and-licence method. **That method breaks here,
+and it breaks in a direction that produces confident wrong answers.** Three measurements, taken over 21 repos:
+
+| Measurement | Result | What it means |
+|---|---|---|
+| Highest star count on the entire plane | **4★** (`jiswin634/ai-hs-code-finder`) | There is no community consensus to inherit. Ranking by stars ranks noise. |
+| Repos whose `created_at` is in 2026 | **20 of 20 measurable** (oldest **2026-03-30**) | Nothing here predates the tariff shock. There is no track record to check. |
+| Repos where `created_at` == `pushed_at` | **13 of 20** | Published and never touched again — many on the day they were created. |
+
+A plane where repo *count* is high (`search/repositories` reports **136** hits for `hs code classification`)
+and traction is uniformly zero is not an immature commons. It is **a marketing surface**. The 2026 duty changes
+created sudden demand for landed-cost tooling, and what filled GitHub was lead generation: three of the
+MIT-licensed repos below contain **zero code files**, and others pair an Excel template with a link to the
+author's hosted calculator. Confirmed by direct measurement, not inferred from tone.
+
+**The inversion that follows, and it is the single most useful thing on this page:** on this plane, **licence
+permissiveness is inversely correlated with the amount of code.**
+
+- Of the 5 repos with **≥50 files**, only **1** carries a permissive licence file.
+- Of the 5 repos with **≤6 files**, **5 of 5** are MIT — and **3 of those 5 contain no code at all.**
+
+The repos with the engine lack the licence; the repos with the licence lack the engine. A studio that filters
+for "MIT, actively pushed" and ships the top result gets a landing page.
+
+### Tier 1 — permissive licence file, verified by bytes
+
+Licence bytes were read from each shallow clone and recorded as **size + sha256**, never by matching the text.
+Stars and dates come from `search/repositories`; tree and code-file counts from `git clone --depth 1`.
+
+| Agent / MCP server | Repo | Licence (bytes, sha256 head) | Traction | Last push | Tree | What it does, and what it is not |
+|---|---|---|---|---|---|---|
+| hs-code-mcp-server | [dcd887/hs-code-mcp-server](https://github.com/dcd887/hs-code-mcp-server) | **MIT** (1063 B, `bf71f6d53e01`) | 0★ | 2026-10-10 | 9 files, 2 code, **3.0 MB with its own `data/`** | Chinese import/export tariff MCP server; README claims 8,972 tariff lines from the 2026 schedule, returning code, duty and VAT with the basis for each. **The only repo on this plane that is self-contained, permissively licensed by a real file, and ships its own authoritative dataset.** China only. |
+| hscode / TARIC SDK | [hscode-info/hscode](https://github.com/hscode-info/hscode) | **MIT** (1063 B, `fab48c823eb0`) | 0★ | 2026-11-07 | 155 files, 57 code, **no `data/`** | EU TARIC classification as REST + CLI + MCP, with SDKs for 10 targets (`java/ python/ php/ dotnet/ js/ excel/ sheets/ n8n/ zapier/ make/`). **The MIT covers the client; the classifier is the hosted hscode.info service.** Its "every TARIC snapshot 2016–2026" claim describes the vendor's API, not this tree. |
+| tariff-duty-mcp | [santex85/tariff-duty-mcp](https://github.com/santex85/tariff-duty-mcp) | **MIT** (1076 B, `65d5401b5fc5`) | 0★ | 2026-11-18 | 14 files, 4 code, no `data/` | US HTS + UK Trade Tariff lookup, duty by origin, landed-cost estimate. Also an API client. Its README states plainly that classification decisions rest with the customs authority — the most honest disclaimer on the plane. |
+| hs-code-classifier-mcp | [OjasKord/hs-code-classifier-mcp-server](https://github.com/OjasKord/hs-code-classifier-mcp-server) | **MIT** (1078 B, `5ad1a13596a7`) | 0★ | 2026-09-07 | 25 files, 10 code | Validates a supplier-supplied code against USITC, Singapore Customs, CBSA and AU Border Force **through the third-party HSPing API**. The validation direction is the rarer and more valuable one. A Glama listing reported its status unhealthy in September 2026 (secondary, unverified). |
+| apparel-hs-codes | [kobo-labs-open-source/apparel-hs-codes](https://github.com/kobo-labs-open-source/apparel-hs-codes) | **MIT** (1075 B, `c0349bafeeb7`) | 1★ | 2026-04-15 | 15 files, **11 data files**, 1 code | Open database of apparel and textile HS codes with duty rates for several countries, packaged for npm. A **data** artefact rather than a program — and on this plane data is the asset that ages slowly while the wrapper rots. |
+| landed-cost (AR) | [e-ibarra/landed-cost](https://github.com/e-ibarra/landed-cost) | **MIT** (1080 B, `27daac862323`) | 0★ | 2026-10-29 | 18 files, 4 code | Browser-based Argentine import calculator: customs value, duty, **and the VAT / income-tax / gross-income *percepciones* chain**, plus an Incoterms 2020 explorer, ES/EN. **The only LATAM-specific artefact located on this plane** — and the only one that models prepayment regimes rather than just duty. |
+| landed-cost (lib) | [purkat0301-sys/landed-cost](https://github.com/purkat0301-sys/landed-cost) | **MIT** (1075 B, `199d204c0046`) | 0★ | 2026-12-01 | 19 files, 6 code | Python library + CLI: duty, import VAT, fees, break-even and target price, exact decimals, CSV batch. Not published to PyPI — install from git. Pushed the day before this pass. |
+| trade-customs-calc | [hanzili/trade-customs-calc](https://github.com/hanzili/trade-customs-calc) | **MIT** (1064 B, `8266b890df11`) | 0★ | 2026-11-30 | 6 files, 3 code | Zero-dependency CLI for CIF customs value, duty, landed cost per unit and air chargeable weight (167 kg/CBM). Small, readable, and does exactly one arithmetic job correctly. |
+| landedcost (Go) | [theluckystrike/landedcost](https://github.com/theluckystrike/landedcost) | **MIT** (1071 B, `e98e0516b5f7`) | 0★ | 2026-08-24 | 5 files, 2 code | Go package for FOB/CIF duty calculation. The only Go artefact found on the plane. |
+| marginmate-landed-cost | [Sreenivas-Sadhu-Prabhakara/marginmate-landed-cost](https://github.com/Sreenivas-Sadhu-Prabhakara/marginmate-landed-cost) | **MIT** (1079 B, `2cec76f21dfa`) | 0★ | 2026-12-02 | 11 files, 3 code | Browser-only landed cost with GST/VAT recoverability and break-even; makes no network calls, which is a genuine privacy property for cost data. Pushed the day of this pass. |
+| landed-cost-calculator-excel | [HyVoid/landed-cost-calculator-excel](https://github.com/HyVoid/landed-cost-calculator-excel) | **Apache-2.0** (11345 B, `3d814e0f2c26`) | 0★ | 2026-12-02 | 30 files, 18 code | Excel template plus scripts to audit 3PL freight invoices and allocate landed cost to SKU, validating inventory COGS. Reconciliation, not classification — and reconciliation is the half that actually gets bought. Paired with the author's hosted tool. |
+
+### Tier 2 — a real engine, and a licence that blocks client work
+
+These are the repos with the code. **Not one of them can go into a client deliverable as it stands.**
+
+| Repo | API label | What the bytes actually say | Tree | Why it still matters |
+|---|---|---|---|---|
+| [wharfe/tariff-engine](https://github.com/wharfe/tariff-engine) | **NONE** | **No licence file anywhere in the tree.** Its root `package.json` declares `"license": "MIT"` — an author's assertion with no artefact behind it, and GitHub's own SPDX field reports NONE because GitHub reads the file, not the manifest. | 163 files, 59 code, 1.55 MB | **The best architecture on the plane.** A `compiler/` (`parse-nomenclature.ts`, `clause-classifier.ts`, `rule-generator.ts`, `few-shot/`) turns HS legal notes held as `data/notes/chapter-*.md` into deterministic rules, plus a 63 KB `heading-synonyms.json`: **AI at build time, deterministic at runtime.** That is the correct shape for a decision that must be auditable and reproducible. Opening an issue asking for a `LICENSE` file is a ten-minute action with a far better payoff than reimplementing 59 modules. |
+| [SteveKravchenko/tariff-engine](https://github.com/SteveKravchenko/tariff-engine) | **NONE** | Same absence. | **163 files, 59 code — identical counts to upstream** | A fork created and last pushed on the same day (2026-11-18). Listed because it is **invisible to `search/repositories` unless `fork:true` is passed** (see the instrument note below), so a harness reports this live repo as nonexistent. |
+| [Mickeyzer/tariffsense](https://github.com/Mickeyzer/tariffsense) | **NONE** | No licence file. | 53 files, 15 code, **16.3 MB** | **Methodologically the most serious artefact here and the only one that shows its work**: `data/raw`, `data/processed`, `data/index` and `results/analysis_*.json` — a hybrid-retrieval classifier with a published evaluation against real US Customs rulings. Cite it as evidence that the problem is tractable; do not ship it. |
+| [Pchambet/freightsight-landed-cost](https://github.com/Pchambet/freightsight-landed-cost) | `NOASSERTION` | **FSL-1.1** (4214 B, `d2f5732964ca`) — Functional Source License, which converts to MIT two years after each release. | **519 files, 459 code** — the largest codebase on the plane | Splits freight, duty and fees across invoice lines to the cent (FastAPI + PostgreSQL + Next.js). **Source-available, not open source, today.** Treat as a commercial product with the source visible. |
+| [Danialpro2k04/tariffai](https://github.com/Danialpro2k04/tariffai) | **NONE** | `find -iname 'licen*'` over the whole tree returns **0**. Its `## License` heading exists and the section under it is **empty**. | 18 files, 11 code | FastAPI + Qdrant + BM25 + LangGraph over WCO schedules. **Do not read its README's `License: ODC-PDDL (Public Domain)` line as the code's licence** — that line sits in a list describing the tariff dataset the service downloads on first ingestion. See failure mode 9 below. |
+| [jiswin634/ai-hs-code-finder](https://github.com/jiswin634/ai-hs-code-finder) | **NONE** | No licence file, and its root `package.json` has **no `license` key at all**. | 23 files, 11 code | Next.js UI ranking code suggestions with confidence scores. Notable only for holding **the highest star count on this entire plane: 4.** |
+
+### Tier 3 — MIT-licensed, and not software
+
+Each of these passes "permissive licence + pushed recently". None of them is a program.
+
+| Repo | Licence (bytes) | Tree | What it actually is |
+|---|---|---|---|
+| [Nomad-nth/openbtob-mcp](https://github.com/Nomad-nth/openbtob-mcp) | **MIT** (1065 B, `cac97cffefd1`) | **3 files, 0 code files** | A README for a **hosted** MCP service (HS lookup, buyer/supplier search, sanctions screening; a free tier of 100 tool calls a day). The MIT licence governs the advertisement. |
+| [AccioWork/import-duty-calculator](https://github.com/AccioWork/import-duty-calculator) | **MIT** (1062 B, `4aa1e82cf84a`) | **3 files, 0 code files** | A description of a US duty calculator with 2026 HTS data, Section 301 surcharges and MPF/HMF fees. The calculator is not in the repo. |
+| [kgeyyas/landed-cost-calculator](https://github.com/kgeyyas/landed-cost-calculator) | **MIT** (1069 B, `65589b43aba3`) | **5 files, 0 code files** | A project named *netto*, whose README states the core engine is still under development. Honest, and still not a dependency. |
+
+### ★★★ Licence-defect findings — three new species, all measured first-hand
+
+The fleet's catalogue of licence-metadata failures gains three entries this pass, and the first is the most
+dangerous one recorded so far because it defeats every text-based check.
+
+**(7) THE MUTILATED LICENCE.**
+[Alpha-Park/genpark-agentic-commerce-freight-forwarder-customs-hs-code-classifier-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-freight-forwarder-customs-hs-code-classifier-skill)
+— a Claude Code skill for HS classification and FTA origin auditing, published by a commercial vendor — ships a
+`LICENSE` of **643 B** (`36caa28497d7`), 13 lines, headed `MIT License` and carrying a correct copyright line
+and a verbatim grant paragraph. **The third paragraph is gone.** Measured on the file:
+
+| Clause | This file | Canonical MIT on the same plane (1062–1080 B) |
+|---|---|---|
+| `AS IS` | **0 occurrences** | 1 |
+| `WARRANTY` | **0 occurrences** | 1 |
+| `LIABILITY` | **0 occurrences** | 1 |
+| `MERCHANTAB` | **0 occurrences** | 1 |
+
+The file ends mid-licence at *"copies or substantial portions of the Software."* — the entire warranty
+disclaimer and limitation of liability has been deleted, roughly 420 bytes. **Every detector passes it**: it
+says "MIT License", `grep -i "mit license"` matches, an SPDX text-similarity check on the grant paragraph
+matches, and GitHub itself labels the repo `NOASSERTION` rather than flagging a defect. **Only the byte count
+sees it.** And of all the clauses to lose, the warranty disclaimer is the one you least want missing on a tool
+whose output is a customs declaration. Not copyable into a SOW; ask the vendor to restore the paragraph.
+
+**(8) THE DEPENDENCY LICENCE HARVESTED AS THE WORK'S LICENCE — and this one caught *my own harness*.**
+A first probe for "does a manifest assert a licence?" grepped `--include=*.json` recursively and reported
+`wharfe/tariff-engine` as **`0BSD` / `Apache-2.0` / `BSD-3-Clause`**. All three were false. They came from
+**`package-lock.json`**, which holds the licences of transitive dependencies — **6 distinct licence strings in
+wharfe's lockfile, 12 in `jiswin634/ai-hs-code-finder`'s.** Re-probed with a real JSON parse against the root
+`package.json`'s own `license` key, the answers are `MIT` (asserted, no file) and **absent**. A lockfile is
+present in nearly every JavaScript repo and is enormous, so this failure is both easy to hit and quietly
+plausible. **Parse the root manifest's own key; never grep a tree for `"license"`.**
+
+**(9) THE DATA LICENCE READ AS THE CODE LICENCE.** `Danialpro2k04/tariffai` has no licence file at all, yet its
+README contains `License: **ODC-PDDL** (Public Domain) — free for commercial use`. ODC-PDDL is the Open Data
+Commons **data** dedication, and the line sits in a bullet list about the tariff nomenclature the service
+auto-downloads on first ingestion — two bullets below `Auto-downloaded on first ingestion run`. **Every tool on
+this plane ingests a government dataset, so every README on this plane mentions a data licence.** A harness
+that scrapes the first licence-shaped string out of a README will mislabel the whole plane, and will do it in
+the permissive direction.
+
+### A refinement to an inherited rule — deep licence files, and when they are *good* news
+
+Pass 71 established: **count licence files by location, not by existence**, because a `LICENSE` below the root
+is usually a vendored dependency's and grants nothing over the work. `hscode-info/hscode` is the clean
+counter-example. It has **10** licence files below the root — and all ten are **1063 B with sha256
+`fab48c823eb0`, byte-identical to the root `LICENSE`**, one per SDK target directory.
+
+So the discriminator is not depth, it is **the hash relative to the root**:
+
+- deep licence **== root hash** → the same author applying one grant across a multi-target layout. The root
+  grant governs; the count is an artefact of packaging, not of provenance.
+- deep licence **!= root hash** → foreign work vendored in, and the root grant does not reach that subtree.
+
+Pass 71's trap and this one are mirror images, and a naive recursive count gets **both** wrong in opposite
+directions: it reads `strobeproof` as "licensed twice" when the work is unlicensed, and `hscode` as "vendored
+dependencies, provenance unclear" when the licensing is unusually consistent. **Compare the hash to the root.**
+
+### The MIT byte census, reproduced on a new plane
+
+Sixteen root licence files read. MIT alone appeared in **13 distinct byte sizes between 1062 and 1080 B**, every
+one a different sha256 — and **two same-size, different-hash collisions in a single pass**:
+
+| Size | sha256 head | Repo |
+|---|---|---|
+| **1063 B** | `bf71f6d53e01` | dcd887/hs-code-mcp-server |
+| **1063 B** | `fab48c823eb0` | hscode-info/hscode |
+| **1075 B** | `199d204c0046` | purkat0301-sys/landed-cost |
+| **1075 B** | `c0349bafeeb7` | kobo-labs-open-source/apparel-hs-codes |
+
+Two pairs, same size, different bytes. Apache-2.0 landed at **11345 B** — a fourth distinct Apache size for the
+fleet, after the 10733 / 11343 / 11357 B observed in media. **Hash or nothing**, now confirmed across five
+industries.
+
+### ★★★ Instrument note for the whole fleet: `search/repositories` cannot see forks
+
+`gh api search/repositories` **works** in this session and returns stars, forks, `created_at`, `pushed_at`,
+SPDX and size — correcting the stronger claim carried over from the media pass that `api.github.com` returns
+403 for everything. What is true is narrower: **`gh api repos/{owner}/{repo}` is refused** for unattached
+repositories, while `search/repositories` is allowed. Measured this pass:
+
+| Channel | Result |
+|---|---|
+| `gh api search/repositories` | **200**, full metadata |
+| `gh api repos/{owner}/{repo}` | **Refused** — "GitHub access to this repository is not enabled for this session" |
+| `raw.githubusercontent.com` | **200** |
+| `git ls-remote` / `git clone` | **Works** |
+
+But there is a trap inside the channel that does work: **GitHub code search excludes forks by default.**
+`repo:SteveKravchenko/tariff-engine` returns `total_count: 0`; the same query with `fork:true` returns the
+repository, 163 files and all. A harness built on `search/repositories` alone reports a **live, clonable repo as
+nonexistent** — and the fleet's own rule says a 404 is not a finding. **Always pass `fork:true`, and never
+promote a search miss to "does not exist" without an independent `git ls-remote`.** Three negative controls
+(`gmilano/definitely-not-a-real-repo-p15`, `wco/harmonized-system-official`, `taric/eu-tariff-engine`) were
+correctly dead on `ls-remote`, so the liveness instrument discriminates.
+
+### Measurements that came back empty (searched 2026-12-02, genuinely not there)
+
+- **No open-source customs *filing* client, in any jurisdiction.** Searches for declaration submission against
+  EU national systems, UK CDS or US ACE return nothing permissive. This is structural, not a gap: filing
+  requires **the right to make entry**, which is a status held by a person, not a capability held by software.
+  See `intel/market.md` for the gate analysis by region.
+- **No open-source AEO / Trust-and-Check tooling.** Zero repos address the status the EU will require of a
+  non-EU seller's representative. The requirement is a vetting process, and there is no component to write.
+- **No open implementation of a national tariff schedule outside China.** `dcd887/hs-code-mcp-server` ships the
+  Chinese schedule; the US, EU and UK artefacts found are all API clients. For a mandate the size of the EU's,
+  the self-contained permissive supply is **one repo, and it is for another jurisdiction.**
+- **Nothing for Japan or Korea.** No repo, and no usable secondary source on their thresholds either.

@@ -2019,3 +2019,76 @@ this plane, and it is a maintained (2026-12-01) cross-platform HTTP server for d
 **Rule for the fleet: among the permissive micro-licences, the distinguishing feature is the presence or
 absence of one subordinate clause, which no opening-words match can see.** The API label was right here and
 the byte-prefix heuristic was wrong — the first time in this KB's record that ordering has occurred.
+
+---
+
+## 2026-12-02 (pass 15) — the landed-cost plane: foundations, sorted by whether the authority published an answer
+
+**The measurement that should drive every build decision on this plane.** Landed cost splits into two jobs that
+sound like one. The first is **arithmetic**: take a freight invoice, a duty amount and an FX rate, allocate
+them across SKUs, and carry the result into inventory cost. The second is **judgement**: decide which HS code
+the product is, therefore which rate applies, therefore who owes what. Measured this pass:
+
+| Job | Open-source status | Evidence |
+|---|---|---|
+| **Landed cost as arithmetic** | **Solved for a decade, and shipped in every major open ERP** | ERPNext **41,803★**, Odoo **56,270★**, Tryton **249★** — all three ship a landed-cost module, verified by file, not by claim (below) |
+| **Landed cost as judgement** | **No permissive, self-contained supply outside one Chinese dataset** | 21 repos, all created in 2026, max 4★, the real engines unlicensed (see `agents/top.md`) |
+
+A studio that hears "we need landed cost" and reaches for a greenfield build is rebuilding the solved half. The
+unsolved half is the classification decision and the filing gate — and those cannot be bought open at all.
+
+### Verified: the landed-cost module exists in all three open ERPs
+
+Checked by fetching the module file itself over `raw.githubusercontent.com`, with a negative control to prove
+the probe discriminates:
+
+| Platform | File probed | HTTP | Verdict |
+|---|---|---|---|
+| ERPNext | `erpnext/stock/doctype/landed_cost_voucher/landed_cost_voucher.py` | **200** | **EXISTS** — "Landed Cost Voucher" is a first-class doctype |
+| Odoo | `addons/stock_landed_costs/__manifest__.py` | **200** | **EXISTS** — core addon, not OCA, not third-party |
+| Tryton | `modules/account_stock_landed_cost/tryton.cfg` | **200** | **EXISTS** — a dedicated module |
+| *negative control* | `addons/stock_definitely_not_a_module/__manifest__.py` | **404** | **MISSING** (correct — the probe discriminates) |
+
+### Tier 1 — foundations with real traction (the screening and reference layer)
+
+| Repo | ★ | Created | Last push | Licence | Why it belongs on this plane |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **56270** | 2014-05 | 2026-12-02 | `NOASSERTION` (LGPL-3 core / enterprise split — read before quoting) | Ships `stock_landed_costs` in core. The fastest route to a working cost-allocation layer. |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **41803** | 2011-06 | 2026-12-02 | **GPL-3.0** | "Landed Cost Voucher" is a built-in doctype. Copyleft: structure the engagement as configuration and a separately-licensed service, not a derived distribution. |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **37581** | 2020-01 | 2026-12-02 | `NOASSERTION` | Commerce infrastructure; the natural host for a duty-at-checkout module. Licence label needs byte-level confirmation before a SOW. |
+| [saleor/saleor](https://github.com/saleor/saleor) | **23627** | 2013-02 | 2026-12-02 | **BSD-3-Clause** | The most permissively licensed storefront at this scale — the preferred base when duty must be shown pre-purchase. |
+| [mledoze/countries](https://github.com/mledoze/countries) | **6285** | 2012-01 | 2026-11-30 | **ODbL-1.0** | ISO 3166 / ISO 4217 reference data. **ODbL is share-alike for databases** — the one licence trap in the reference layer. |
+| [annexare/Countries](https://github.com/annexare/Countries) | **1332** | 2014-07 | 2026-12-01 | **MIT** | The permissive substitute for the above. Use this one. |
+| [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | **888** | 2015-12 | 2026-12-02 | **MIT** | Sanctions and PEP data — the denied-party leg of a cross-border sale. |
+| [moov-io/watchman](https://github.com/moov-io/watchman) | **527** | 2019-01 | 2026-12-02 | **Apache-2.0** | OFAC / denied-party search as a service. Apache-2.0, so embeddable. |
+| [opensanctions/yente](https://github.com/opensanctions/yente) | **189** | 2022-01 | 2026-12-02 | **MIT** | Self-hosted matching API over OpenSanctions data. |
+| [datasets/un-locode](https://github.com/datasets/un-locode) | **196** | 2014-08 | 2026-12-01 | **NONE** on the repo (GPL-3.0 stated; UN/LOCODE data explicitly **not** covered) | Ports and transport locations for Incoterms-aware costing. **The tooling licence and the data licence differ** — a split worth reading before redistribution. |
+| [tryton/tryton](https://github.com/tryton/tryton) | **249** | 2022-12 | 2026-11-29 | **NONE** on this mirror (project is GPL-3.0) | `account_stock_landed_cost` verified present. Small community, unusually clean accounting model. |
+
+**Dormancy declared, not buried:** [OpenBookPrices/country-data](https://github.com/OpenBookPrices/country-data)
+(**518★**, MIT) was last pushed **2022-08-15 — over four years ago**. It is still the top hit for country/currency
+data in search. Use `annexare/Countries` instead.
+
+### Tier 2 — the classification layer, which is where the money is and the supply is not
+
+Full measurements, licence bytes and tier justification are in `agents/top.md`. The short version for anyone
+planning a build:
+
+| Repo | Licence by bytes | Tree | Verdict for client work |
+|---|---|---|---|
+| [dcd887/hs-code-mcp-server](https://github.com/dcd887/hs-code-mcp-server) | **MIT**, 1063 B `bf71f6d53e01` | 9 files, **3.0 MB with own `data/`** | **The only self-contained, properly-licensed classifier on the plane.** China only. |
+| [hscode-info/hscode](https://github.com/hscode-info/hscode) | **MIT**, 1063 B `fab48c823eb0` | 155 files, **no data** | Usable as a client. **The EU TARIC engine behind it is a hosted service** — price it as a dependency, not an asset. |
+| [kobo-labs-open-source/apparel-hs-codes](https://github.com/kobo-labs-open-source/apparel-hs-codes) | **MIT**, 1075 B `c0349bafeeb7` | 15 files, **11 data files** | Apparel/textile codes + duty rates. A data asset, and data outlives wrappers. |
+| [e-ibarra/landed-cost](https://github.com/e-ibarra/landed-cost) | **MIT**, 1080 B `27daac862323` | 18 files | **The LATAM artefact**: Argentine duty *plus* the VAT/income/gross-income *percepciones* chain. |
+| [wharfe/tariff-engine](https://github.com/wharfe/tariff-engine) | **No file**; `package.json` asserts MIT; GitHub SPDX **NONE** | 163 files, 59 code | **Best architecture, unusable licence.** Compiles HS legal notes into deterministic rules. Ask upstream for a `LICENSE` — cheapest unblock on the plane. |
+| [Mickeyzer/tariffsense](https://github.com/Mickeyzer/tariffsense) | **No licence** | 53 files, **16.3 MB** | Publishes its own evaluation against real US Customs rulings. Cite as proof of tractability; do not ship. |
+| [Pchambet/freightsight-landed-cost](https://github.com/Pchambet/freightsight-landed-cost) | **FSL-1.1**, 4214 B `d2f5732964ca` | **519 files, 459 code** | Largest codebase here. Source-available, not open. Treat as a commercial product. |
+
+### What does not exist, stated plainly
+
+- **No open-source customs filing client, anywhere.** Not for EU national systems, not for UK CDS, not for US
+  ACE. This is structural: filing requires **the right to make entry**, a status attached to a person. There is
+  no component to write, so there is no repo to find.
+- **No open AEO / Trust-and-Check tooling.** The EU will require that status of a non-EU seller's
+  representative; it is a vetting process, not software.
+- **No self-contained national tariff schedule outside China.** The US, EU and UK artefacts are all API clients.

@@ -10,6 +10,62 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 15) — the landed-cost infrastructure plane: where the commons formed, and where it did not
+
+**The contrast that defines this pass.** Trade compliance splits into two halves that face the same border, run
+on the same government data and carry the same penalties. One is a mature open-source commons. The other, after
+a year of maximum commercial pressure, has nothing. Both measured this pass:
+
+| Half of trade compliance | Best open artefact | ★ | Created | Licence | Status |
+|---|---|---|---|---|---|
+| **Denied-party / sanctions screening** | [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | **888** | 2015-12 | **MIT** | Pushed 2026-12-02 |
+| Denied-party screening (API) | [opensanctions/yente](https://github.com/opensanctions/yente) | **189** | 2022-01 | **MIT** | Pushed 2026-12-02 |
+| Denied-party screening (OFAC) | [moov-io/watchman](https://github.com/moov-io/watchman) | **527** | 2019-01 | **Apache-2.0** | Pushed 2026-12-02 |
+| **Tariff classification / duty determination** | [jiswin634/ai-hs-code-finder](https://github.com/jiswin634/ai-hs-code-finder) | **4** | 2026-06 | **none** | No licence file, no `license` key |
+
+Three screening projects with 1,604 stars between them, all permissive, all pushed on the day of this pass, all
+older than three years. Against a classification layer whose best-known repo has four stars, was created this
+year and carries no licence.
+
+### ★★★ Why the commons formed on one side and not the other — and this generalises across industries
+
+The difference is **what the authority publishes**.
+
+- **Sanctions screening: the authority publishes the answer set.** OFAC publishes the SDN list, the EU
+  publishes its consolidated list. The list is identical for every firm on earth, it is machine-readable, and
+  matching a name against it is a problem with a *shared* answer. A commons can form, because every
+  contributor's improvement helps every other contributor, and nobody's liability is individual.
+- **Tariff classification: the authority publishes only the rules and keeps the determination.** The WCO
+  publishes the nomenclature and the legal notes; what *your* product is remains a per-product legal
+  determination with per-importer liability. There is no shared answer to converge on — and every tool on the
+  plane says so in its own README (`santex85/tariff-duty-mcp`: classification decisions rest with the customs
+  authority).
+
+**The law, stated so the fleet can test it elsewhere: open source forms a commons where the authority publishes
+the ANSWER SET, and fails to form one where the authority publishes the RULES and retains the DETERMINATION.**
+
+This is the same shape pass 71 measured in media and did not generalise: the **EBU QC Test Items** are a
+published answer set, and permissive QC tooling is abundant; the **DPP's approved-device list** and the AMWA
+conformance certificate are retained determinations, and open supply there is zero. Two industries, two planes,
+the same mechanism. **When scoping a compliance plane, ask first what the regulator actually published** — the
+answer predicts whether open source exists before you search for it.
+
+### Foundational infrastructure that is real, and that this plane needs
+
+| Repo | ★ | Created | Licence | Role on this plane |
+|---|---|---|---|---|
+| [mledoze/countries](https://github.com/mledoze/countries) | **6285** | 2012-01 | **ODbL-1.0** | ISO 3166 / 4217 reference data. **Copyleft-for-data** — ODbL has share-alike obligations on derived databases; check it before embedding in a proprietary pricing service. |
+| [annexare/Countries](https://github.com/annexare/Countries) | **1332** | 2014-07 | **MIT** | The permissive alternative to the above for country / currency / calling codes. Pushed 2026-12-01. |
+| [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | **888** | 2015-12 | **MIT** | Consolidated sanctions and PEP data. The screening leg of any cross-border checkout. |
+| [moov-io/watchman](https://github.com/moov-io/watchman) | **527** | 2019-01 | **Apache-2.0** | OFAC / denied-party search service. Apache-2.0 makes it the safer of the two for embedding. |
+| [OpenBookPrices/country-data](https://github.com/OpenBookPrices/country-data) | **518** | 2013-04 | **MIT** | ISO codes and currencies. **Last push 2022-08-15 — dormant 4+ years.** Listed with its date so the next pass does not rediscover it as live. |
+| [datasets/un-locode](https://github.com/datasets/un-locode) | **196** | 2014-08 | **NONE** (repo GPL-3.0; UN/LOCODE data not covered) | UN codes for trade and transport locations — ports and terminals, needed for any Incoterms-aware costing. **Mixed licensing: the tooling and the data differ.** |
+| [opensanctions/yente](https://github.com/opensanctions/yente) | **189** | 2022-01 | **MIT** | Self-hosted matching API over the above. |
+
+**Negative controls, correctly dead** (so the liveness instrument is known to discriminate):
+`gmilano/definitely-not-a-real-repo-p15`, `wco/harmonized-system-official`, `taric/eu-tariff-engine` — all
+three fail `git ls-remote`. Neither of the last two exists, despite being the obvious slugs for official data.
+
 ## 2026-12-02 (pass 14) — the fiscal till infrastructure plane: a four-country natural experiment
 
 **The finding.** Across seven jurisdictions with the *same* obligation — record and prove every retail sale —

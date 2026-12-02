@@ -680,6 +680,61 @@ concentrated: EMARKETER reports **Amazon Ads and Walmart Connect capturing 89.5%
 on this plane. **Mexico is in fact a credential jurisdiction (CFDI/SAT)** and belongs with the LATAM analysis
 below, not with the US — the KB already covers its libraries in Pattern 10. Canada was not searched.
 
+#### Added 2026-12-02 (pass 15) — the landed-cost plane: the region that withdrew the channel, not just the exemption
+
+**What changed, and it is more than a rate.** The US$800 de minimis exemption is **suspended rather than
+repealed**: suspended for China and Hong Kong in May 2025, extended to all countries from **29 August 2025**,
+codified by a CBP interim final rule on **24 June 2026**, with **statutory repeal reported for 1 July 2027**.
+A court ruling reportedly left the suspension standing in August 2026. *All of this is secondary — `cbp.gov`
+returned **HTTP 000** this pass.*
+
+**⚠️ The finding that matters for anyone with an integration: the filing channel was turned off.** CBP
+reportedly instructed ACE to **reject all Entry Type 86 electronic cargo-release transactions from 29 August
+2025**, and a new mail informal-entry process took effect **24 July 2026**. Entry for former Type 86 shipments
+now goes through formal or appropriate informal entry, limited to **parties with the right to make entry under
+19 CFR** — the owner, the purchaser, or a customs broker they appoint.
+
+This is a different class of risk from a rate change, and this KB is recording it as a distinct gate species:
+**channel withdrawal**. A compliance gap can be closed by work; a withdrawn endpoint cannot be reopened by any
+amount of licensing, certification or enrolment. **Any client with a low-value US import flow built on Type 86
+has a dead integration, not a non-compliant one.** Ask what the fallback entry path is before quoting a fix.
+
+**Where the open-source supply is, and it is almost nothing.** The only US-relevant artefacts found are
+[santex85/tariff-duty-mcp](https://github.com/santex85/tariff-duty-mcp) (**MIT**, 1076 B `65d5401b5fc5`, 14
+files, an **API client** — no data in tree) and
+[AccioWork/import-duty-calculator](https://github.com/AccioWork/import-duty-calculator) (**MIT**, 1062 B
+`4aa1e82cf84a`) which contains **3 files and zero code files** — a description of a calculator, not a
+calculator. The most methodologically serious artefact on the whole plane,
+[Mickeyzer/tariffsense](https://github.com/Mickeyzer/tariffsense), is evaluated against **real US Customs
+rulings** and publishes its results — and has **no licence at all**, so it cannot be shipped.
+
+**What to sell in this region.**
+
+1. **Rate-stack evidence, not rate lookup.** The US rate stack now layers MFN with Section 232, 301 and related
+   actions. The commercial APIs answer "what is the rate"; almost nobody retains defensible evidence of *why a
+   given rate applied to a given SKU on a given date*. That evidence pack is the deliverable — and it is the
+   same artefact this KB has recommended on five other planes.
+2. **The per-entry fee dominates below ~US$200.** Secondary analyses are consistent that the **fixed cost of
+   customs processing exceeds the duty itself** for small parcels, so consolidation and entry strategy move more
+   margin than classification accuracy does. Model per-entry cost, not just duty rate.
+3. **Classification as a defensible decision record.** Since the determination stays with the importer, the
+   sellable artefact is a reproducible classification *with its reasoning retained* —
+   [wharfe/tariff-engine](https://github.com/wharfe/tariff-engine)'s architecture (rules compiled from HS legal
+   notes at build time, deterministic at runtime) is the right shape, and its missing `LICENSE` file is the only
+   thing stopping it being the starting point.
+4. **Do not scope filing.** Entry is reserved to parties with the right to make entry. Partner with a licensed
+   broker and put it in the SOW.
+
+**Adoption context (vendor and consultancy sources).** Adobe reports **AI traffic to US retail sites up 1,324%**
+between October 2024 and May 2026, while eMarketer projects AI platforms at **1.5% of US retail e-commerce sales
+in 2026 (US$20.9bn)**. A Coresight survey of 100 North American retail executives at US$500m+ revenue
+(fielded 2–4 September 2026, ±8 points) finds AI moved into core operations with governance lagging.
+**No North American AI rule specific to retail was located this pass** — the fourth consecutive pass in which
+this region is the weakest-sourced on regulation.
+
+**⚠️ Region gap, declared.** **Canada was not searched on this plane** and its de minimis position is not
+recorded here. Mexico belongs with the LATAM analysis below.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1367,6 +1422,57 @@ demonstrated rather than suspected:**
   This is the same class as legal pass 21's `e-codex` → `codex` collision, with a home-automation namespace in
   place of an AI-product one.
 
+#### Added 2026-12-02 (pass 15) — the landed-cost plane: the exemption is already gone, and the UK is two years behind
+
+**This is the only region on this plane where the change has already happened.** Secondary sources are
+consistent that the EU's **€150 duty-free threshold was abolished on 1 July 2026** — five months before this
+pass — and replaced with a **flat €3 duty per item** as an interim measure, pending the permanent regime
+reported for around **2028**. The Council's framing (as relayed by press) is that it applies to goods where the
+non-EU seller is registered for **IOSS**, said to cover **93% of e-commerce flows into the EU**.
+
+**Two mechanics are genuinely disputed, and both change the arithmetic. Do not average them.**
+
+| Disputed point | Reading A | Reading B | Why it matters |
+|---|---|---|---|
+| Basis of the €3 | **Per tariff heading** within a consignment, so a two-category parcel attracts **€6** (Council-sourced reporting, plus one adviser's worked example) | Per item, as several seller-facing summaries describe it | Changes the cost of **basket composition** — under Reading A, mixed-category baskets are penalised and bundling strategy becomes a duty decision |
+| **€2 handling fee** from **November 2026** | Asserted by two consultancies | **Not mentioned** by Council or Commission sources | If real, it is **already in force** as of this pass and is a larger proportional cost than the duty on a €25 item |
+
+**⚠️ The structural change that outranks the rate, and it lands on the platform.** Law firms and tax
+consultancies report that the new Union Customs Code — cited as **Regulation (EU) 2026/2108**, deemed-importer
+rule at **Article 5(14)** — names **the seller or the platform as the "importer for distance sales" from
+21 September 2027**, and that the **indirect customs representative becomes jointly and severally liable for all
+obligations attributable to the importer** (not merely the customs debt, as under the former Code). Where the
+represented person is outside the EU, the representative is treated as the importer. From **1 July 2028**, a
+non-EU seller acting as importer is reported to need an EU-established indirect representative holding **AEO or
+Trust and Check** status.
+
+**Consequence a studio can act on now:** the open commerce platform layer **models none of this**. Not one of
+Saleor, Medusa, Odoo, ERPNext or Tryton has an importer-of-record entity, a customs value distinct from the sale
+price, or a per-consignment duty line. A retailer choosing a platform in 2026 for a 2027 launch is choosing
+where that data model will have to live, and **this is the one place on this plane where a studio can be early
+rather than late.** There is also no open-source AEO or Trust-and-Check tooling and there will not be: it is a
+vetting status, not a component.
+
+**The UK is on a different clock, and the gap is exploitable.** The UK's **£135 duty relief remains in force**
+(VAT charged at checkout; £39 gift relief), with removal announced **by October 2028 at the latest**. So from
+July 2026 to late 2028 the UK is a structurally **cheaper destination for low-value parcels than the EU** — a
+lawful routing and fulfilment-location question, available now, with a known expiry. One guide dated ~42 days
+before this pass still says "no major 2026 UK changes announced"; treat it as superseded.
+
+**Open-source supply for this region.** [hscode-info/hscode](https://github.com/hscode-info/hscode) (**MIT**,
+1063 B `fab48c823eb0`) is the only EU-focused classification artefact found, and the measurement matters: its
+155 files are **10 language SDKs plus `openapi.json` with no `data/` directory** — the MIT licence covers a
+client, and the TARIC engine is the hosted `hscode.info` service. **There is no self-contained, permissively
+licensed EU tariff classifier.** For the largest low-value import mandate in the world, open supply is one
+hosted-API client.
+
+**Adoption context (consultancy sources).** McKinsey/EuroCommerce (June 2026) put **€240–320bn** of AI value
+available to European retail over five years; Retail Economics reports **95% of European retailers using or
+testing AI in marketing and e-commerce but only ~5% achieving scalable returns**; Deloitte reports **56% of
+European consumers have used AI to shop at least once**. On the AI Act, carry both readings: transparency
+duties applying from **2 August 2026**, against a reported deferral of **high-risk** obligations to
+**December 2027**.
+
 #### Opportunities, EMEA
 
 1. **Own the DSFinV-K export in German engagements.** It is the artefact the auditor reads, permissive
@@ -2037,6 +2143,57 @@ ecosystem — and there is none. The most likely explanation is that Indian GSP/
 by a licensed commercial tier (GST Suvidha Providers) that absorbs the integration work, which would make
 India a *transmission*-gated market after all and so a case for legal pass 21's framing rather than against
 it. **This was not verified this pass. It is the single highest-value follow-up on this plane.**
+
+#### Added 2026-12-02 (pass 15) — the landed-cost plane: the region that never had the exemption, and the only self-contained open classifier
+
+**The regional fact that reframes the plane.** Most of APAC never offered a meaningful low-value duty
+exemption, so the 2026 "de minimis shock" that reorganised US and EU retail is **not a change here — it is the
+status quo the rest of the world is converging on.** Thresholds below are from secondary compilations that
+disagree with each other; the underlying instruments (`PMK 199/2019`, `PMK 96/2023`, `CBIC Circular 4/2020`)
+were **not read**, and `wcoomd.org` returned **HTTP 000**.
+
+| Market | Reported position | Notes and conflicts |
+|---|---|---|
+| **India** | **No de minimis.** Duty and IGST from the first rupee; courier gift relief abolished 2019 | One source flags that the 2020 CBIC circular describes a **duty-amount non-collection rule, not a shipment-value threshold** — a materially different mechanism. Confirm before advising |
+| **Indonesia** | **US$3** per consignment, cut from US$75 in 2020; flat 7.5% duty from US$3 to US$1,500; VAT from the first dollar | One 2026 guide **still lists US$75** — a figure superseded six years ago. A live example of stale secondary data on this plane |
+| **Singapore** | **SGD 400 is a GST relief threshold, not a duty exemption** | Since 2023 overseas sellers charge GST at checkout, so GST is due either way. Customs duty de minimis for non-controlled goods remains |
+| **China (outbound)** | Export-side reform: Announcement No. 3 of 2025 reportedly lets 9810-channel sellers claim export tax refunds **once goods clear Chinese customs**, rather than after overseas settlement | Cross-border e-commerce exports reported at **¥2.75 trillion (~€350bn) in 2025** — the flow on the other end of every rule in this file |
+| **Japan, Korea** | **NOT FOUND** | No repo and **no usable secondary threshold source** located. Declared as a gap, not left silent |
+
+**★ This region holds the single best open-source artefact on the entire plane, and almost nobody will expect
+it.** [dcd887/hs-code-mcp-server](https://github.com/dcd887/hs-code-mcp-server) — **MIT** (1063 B,
+`bf71f6d53e01`), 9 files but a **3.0 MB tree with its own `data/` directory** carrying the **2026 Chinese
+import/export tariff schedule** (README claims 8,972 tariff lines and 1,228 heading descriptions), returning
+code, duty rate, VAT **and the basis for each answer**. Measured against every other repo on the plane, it is
+**the only one that is simultaneously self-contained, permissively licensed by a real file, and in possession of
+its own authoritative dataset.** It has **0 stars**.
+
+The lesson for sourcing, which this KB has now hit twice: the best artefact on a plane can sit in a
+non-English-language repo with no traction, and **every star-ranked or English-keyword search misses it.**
+Search the national vocabulary — `海关商品编码` found this one.
+
+**Also measured here:**
+[OjasKord/hs-code-classifier-mcp-server](https://github.com/OjasKord/hs-code-classifier-mcp-server) (**MIT**,
+1078 B `5ad1a13596a7`) validates codes against **Singapore Customs** alongside USITC, CBSA and AU Border Force
+— via the third-party HSPing API, and a Glama listing reported it unhealthy in September 2026 (secondary).
+**For India — the world's largest e-commerce market by transaction count on some measures — no landed-cost or
+classification repo was found at all.**
+
+**What to sell in this region.** The duty question here is **permanent rather than new**, which changes the
+pitch from remediation to optimisation: **origin rules and FTA preference**. APAC is dense with overlapping
+trade agreements, and preference claims are where duty is actually reduced lawfully — the one place on this
+plane where the answer is not "pay more". The only artefact found touching FTA origin auditing is
+`Alpha-Park/genpark-…-hs-code-classifier-skill`, **whose licence is a mutilated 643 B MIT with the entire
+warranty and liability paragraph deleted** (see `agents/top.md`) — so the capability exists commercially and
+not openly.
+
+**Adoption context (consultancy sources).** Deloitte expects APAC to drive **about two-thirds of new global
+retail sales** over five years, with agentic AI adoption rising from **29% of consumer businesses to a projected
+76% within two years**, while only ~**30%** get at least 40% of AI initiatives into production. A
+Visa-commissioned YouGov survey reports **74% of APAC consumers using AI for product discovery**. KPMG notes
+Singapore's preference for **voluntary, accountability-based AI governance** over prescriptive rules, and
+Singapore's 2026 budget reportedly co-funds SME retail AI training with a **400% tax deduction** on AI spend.
+**No 2026 retail-specific AI rule was located for China, Japan, Korea or Australia.**
 
 #### Opportunities, APAC
 
@@ -2806,6 +2963,80 @@ that silently becomes a correctness filter: on a plane where the whole national 
 `stars:>=20` does not reduce noise, it deletes the finding. And **vocabulary must match the plane** — the
 retail word was `boleta`, and the KB searched the wholesale word. Both errors are reproducible and both are
 cheap to avoid.
+
+#### Added 2026-12-02 (pass 15) — the landed-cost plane: the only region that moved the other way, and the cleanest commercial case in this KB
+
+**★★★ The finding of this pass, and it is a controlled contrast.** In 2026 the EU abolished its low-value duty
+exemption and the US suspended its own. **Brazil went the opposite way.** Secondary sources — including the
+Senate's own news service, the most authoritative of those returned — report that the 20% federal import tax on
+cross-border purchases **under US$50 was zeroed** by Ministry of Finance ordinance on **12 May 2026** and made
+permanent by **Lei 15.502**, reportedly sanctioned **10 September 2026**. ICMS of **17–20%** still applies.
+*`senado.leg.br` and `planalto.gov.br` both returned **HTTP 000**; the statute was not read.*
+
+Same instrument, same year, three large consumer markets, **opposite directions**. The variable is not the
+technology and not the tax theory — it is domestic retail politics. That makes "de minimis is ending
+everywhere" a **false generalisation**, and a studio that repeats it to a Brazilian client is wrong on the
+central fact.
+
+**★★★ And the gate did not disappear — it changed from a prohibition into a price.** The 0% rate is reported to
+apply **only to sellers certified under Remessa Conforme**, and only to individuals buying for personal use.
+Outside the programme the 60% rate applies without the US$30 deduction.
+
+**This is a gate species this KB has not recorded before, and it is the most commercially tractable one in the
+catalogue.** Every gate found on the fiscal-till plane (pass 14) decided whether an open-source component could
+*legally exist*: certified device, state credential, reporting API. This gate forbids nothing. It sets a **rate**:
+
+| Same parcel, same country, same week | Duty rate |
+|---|---|
+| Seller **certified** under Remessa Conforme | **0%** federal import tax (ICMS 17–20% still due) |
+| Seller **not** certified | **60%**, with no US$30 deduction |
+
+A **60-point spread on an identical transaction, decided entirely by the seller's enrolment status.** Nothing
+needs to be built, certified or licensed — enrolment is an application, data-quality work and a sustained
+reporting obligation. **That is a project a studio can deliver end to end**, and the business case writes
+itself in one line. Contrast with pass 14's certified-device jurisdictions, where the honest advice was "do not
+budget to build it."
+
+**⚠️ Unresolved, and it is the number a client will ask for first.** The **US$50–3,000 band is disputed between
+sources**: Forbes and Serasa describe **60% with a US$30 deduction still in force**, while a tax consultancy
+reports the approved text **cut the band to "up to 30%"** with the Ministry of Finance setting the effective
+rate. **Do not quote a figure for this band without confirming it.** The under-US$50 band is the better-sourced
+of the two.
+
+**The open-source artefact for this region, and it is the only one of its kind.**
+[e-ibarra/landed-cost](https://github.com/e-ibarra/landed-cost) — **MIT** (1080 B, `27daac862323`), 18 files,
+pushed 2026-10-29 — models the **Argentine** import chain: customs value, duty, **and the VAT / income-tax /
+gross-income *percepciones*** that make LATAM landed cost structurally different from EU or US landed cost,
+plus an Incoterms 2020 explorer, in Spanish and English. **It is the only landed-cost repo found anywhere that
+models prepayment regimes rather than just duty**, and that is precisely the thing a generic calculator gets
+wrong in this region: the *percepciones* are often a larger cash-flow item than the duty, and they are
+recoverable, so treating them as cost overstates landed cost while ignoring them understates the cash required.
+
+**⚠️ Correction to this KB's own framing, carried forward from the returns plane.** `intel/market.md:2295–2332`
+and Pattern 10 state that in LATAM "the customs line, not consumer law, is what makes a return expensive", and
+nominated a duty/landed-cost model as future work. That nomination is now **discharged**, and one part of the
+earlier framing needs qualifying: it described Mexico, Argentina and Brazil's regimes as a cost problem. On the
+**outbound** side the Brazilian regime is now, for certified sellers under US$50, a **0% federal** cost — so the
+cost asymmetry between the forward and reverse flows has widened, and the reverse flow is now the expensive
+direction by a larger margin than this KB previously recorded.
+
+**What to sell in this region.**
+
+1. **Remessa Conforme enrolment and the data quality it requires.** The 60-point spread is the entire business
+   case. The work is product data, consistent valuation, and the sustained reporting the programme expects.
+2. **The *percepciones*-aware landed-cost model.** Start from `e-ibarra/landed-cost`'s model (MIT, so usable),
+   extend per country. Distinguish **recoverable prepayments from true cost** — the distinction most tools miss
+   and the one that changes the pricing decision.
+3. **Do not sell fiscalisation and classification as one engagement.** Pass 14's plane (the till) and this one
+   (the border) have different gates, different suppliers and different buyers inside the client.
+
+**Adoption context (vendor sources).** Adyen's Retail Report 2026 finds **42% of Mexican consumers use AI
+assistants when shopping, up from 15%** a year earlier. A Google Cloud / R/GA study finds **80% of major LATAM
+e-commerce platforms have critical deficiencies** in technical performance and AI adoption, and **38% of LATAM
+companies have implemented generative AI while only 23% generate measurable economic value** — the
+adoption/readiness gap this KB has tracked since pass 2, now quantified on both sides. Euromonitor projects
+Mexican retail sales **+40% over five years**, about 15 points above the LATAM average.
+**No LATAM retail-specific AI regulation was located this pass.**
 
 #### Opportunities, LATAM
 

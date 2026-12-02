@@ -1964,3 +1964,147 @@ public-domain dedication, more permissive than MIT. The POS–cash-register inte
   products**; one states explicitly that it does not. Penalty figures appear only in vendor material.
 - **Italy's PEM/PEL and 2027 roadmap** come from AssoSoftware-linked reporting and tax-adviser commentary,
   which conflict with earlier 2025 sources that expected software to be usable from 1 January 2026.
+
+---
+
+## Added 2026-12-02 (pass 15) — the landed-cost & tariff-classification plane
+
+### 63. 2026 is the year the world's two largest consumer markets deleted the same exemption — and one market went the other way
+
+The de minimis exemption (duty-free entry below a value threshold) was the structural subsidy underneath a
+decade of cross-border direct-to-consumer retail. In 2026 it was removed in the EU and suspended in the US.
+**All dates below are from secondary sources — eight of eight primary sources were unreachable this pass.**
+
+| Market | 2026 position | Reported mechanics | Next clock |
+|---|---|---|---|
+| **EU** | Exemption **gone since 1 July 2026** | €150 duty-free threshold abolished; **flat €3 duty** per item as an interim measure, reportedly per tariff heading within a consignment (so a two-category parcel attracts €6) | Full standard tariffs reported for ~2028; a **€2 handling fee** from November 2026 is reported by two consultancies and **not confirmed** by Council or Commission sources |
+| **US** | Exemption **suspended, not yet repealed** | Suspended for China/HK May 2025, extended to all countries Aug 2025, codified by interim final rule 24 June 2026 | **Statutory repeal 1 July 2027** |
+| **UK** | **£135 relief still in force** | No duty below £135 on non-excise goods; VAT charged at checkout | Removal announced **by October 2028 at the latest** |
+| **Brazil** | **Moved in the opposite direction** | The 20% import tax on shipments **under US$50 was zeroed** (ministerial ordinance May 2026, made permanent by **Lei 15.502**, reported sanctioned 10 September 2026) — **but only for sellers certified under Remessa Conforme**. ICMS of 17–20% still applies | Rate for the US$50–3,000 band is **disputed between sources** (60% with a US$30 deduction, versus a cut to "up to 30%") |
+| **India** | Never had one | Duty and IGST from the first rupee; courier gift relief abolished 2019 | — |
+| **Indonesia** | **US$3** | Cut from US$75 in 2020; flat 7.5% duty from US$3 to US$1,500 | — |
+
+**The trend is convergence to zero threshold, with one high-value exception.** Brazil is the only market found
+that *reduced* the burden in 2026 — and it did so without removing the gate, which is the finding.
+
+### 64. The gate moved from the rate to the enrolment — a new gate species for the fleet's catalogue
+
+Pass 14 built a catalogue of gates that determine whether an open-source component can legally exist: certified
+device, state-issued credential, reporting API, no obligation. The gates on this plane are different in kind,
+and two of them are new to the fleet.
+
+| Gate species | Where measured | Mechanism | Can open source occupy it? |
+|---|---|---|---|
+| **Enrolment that prices rather than forbids** (new) | 🇧🇷 Remessa Conforme | Certification of the **seller** sets the duty **rate**: 0% versus 60% on the same US$50 parcel | **Yes, entirely** — nothing is forbidden. The gate is a programme application, and **this is the most commercially tractable gate the fleet has catalogued** |
+| **The right to make entry** | 🇺🇸 19 CFR (owner, purchaser, or a broker they appoint); 🇪🇺 indirect customs representative | Filing is reserved to a **status held by a person** | **No.** Not a component. Partner, and say so in the SOW |
+| **Channel withdrawal** (new) | 🇺🇸 Entry Type 86 | CBP reportedly had ACE **reject all Type 86 cargo-release transactions from 29 August 2025** | **Irrelevant** — the endpoint is gone. No licence, certification or enrolment restores it |
+
+**Why "channel withdrawal" deserves its own entry.** Every other gate in the fleet's catalogue restricts *who*
+may act. This one deletes the *route*. An integration built against Type 86 did not become non-compliant — it
+became **unroutable**, and no amount of accreditation brings it back. For anyone assessing integration risk,
+that is a distinct and worse failure: compliance gaps are remediable, withdrawn endpoints are not. **Ask of any
+government API: can this channel be withdrawn, and what is the fallback entry path?**
+
+And the Brazilian case inverts the fleet's usual pessimism. Nine planes running, the gate has been the reason
+the open artefact cannot exist. Here the gate sets a **price**, and a 0%-versus-60% spread on the same parcel is
+the clearest commercial case for a compliance engagement anywhere in this KB. **Enrolment status is a project a
+studio can actually deliver.**
+
+### 65. Where the authority publishes the answer, a commons forms; where it keeps the determination, none does
+
+The sharpest measurement of this pass is a contrast *within* trade compliance. Both halves face the same
+border, consume the same government data and carry the same penalties:
+
+| Half | Best open artefact | ★ | Created | Licence |
+|---|---|---|---|---|
+| Denied-party / sanctions screening | [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | **888** | 2015-12 | **MIT** |
+| Denied-party screening (OFAC) | [moov-io/watchman](https://github.com/moov-io/watchman) | **527** | 2019-01 | **Apache-2.0** |
+| **Tariff classification** | [jiswin634/ai-hs-code-finder](https://github.com/jiswin634/ai-hs-code-finder) | **4** | 2026-06 | **none at all** |
+
+1,604 stars of permissive, decade-old, actively-pushed infrastructure on one side; four stars and no licence on
+the other. The mechanism is **what the authority published**: OFAC publishes the SDN *list* — an answer set,
+identical for everyone, with no per-firm liability — while the WCO publishes the nomenclature and the legal
+notes but leaves *what your product is* as a per-product determination with per-importer liability.
+
+**Stated so it can be tested on other industries: a commons forms where the regulator publishes the ANSWER SET,
+and fails to form where the regulator publishes the RULES and retains the DETERMINATION.** This is the same
+mechanism pass 71 measured in media without generalising it — published **EBU QC Test Items** produced abundant
+permissive tooling, while the **DPP approved-device list** and the AMWA certificate produced none. Two
+industries, two planes, one mechanism. **It predicts whether open source exists before you search for it.**
+
+### 66. A regulatory shock manufactures an open-source ecosystem that does not exist
+
+Measured over 21 repos on this plane: **20 of 20 measurable repos created in 2026** (oldest 2026-03-30),
+**13 of 20 last pushed on their creation day**, highest star count anywhere **4**, and **three MIT-licensed
+repos containing zero code files**. `search/repositories` reports 136 hits for `hs code classification`.
+
+High repo count plus zero traction plus no history is not an immature commons — it is **content marketing**.
+The 2026 duty changes created demand, and lead generation filled the namespace. **The three discriminators that
+worked**, in order of usefulness: `created_at` equal to `pushed_at` (abandoned at birth); code-file count
+(zero means advertisement); and presence of a `data/` directory (on a plane whose value is a government
+dataset, no data means it is a client for somebody's paid API).
+
+**This generalises as a sourcing warning.** On earlier planes, low stars meant "immature but real". After a
+regulatory shock, low stars plus created-this-year plus single-push means **the repo is an advertisement**. Any
+plane with a hard compliance deadline will show this pattern, so measure dates before ranking by licence.
+
+### 67. The arithmetic was solved a decade ago; only the judgement is open
+
+Landed cost splits in two, and conflating them is the most expensive scoping error on this plane. **Allocation**
+— spreading freight, duty and FX across SKUs into inventory cost — is a first-class shipped feature of
+**ERPNext (41,803★), Odoo (56,270★) and Tryton (249★)**, each verified by fetching the module file (HTTP 200,
+against a 404 negative control). **Determination** — which code, which rate, who files — has one self-contained
+permissively-licensed artefact in the world, and it covers China.
+
+So the correct answer to "we need landed cost" is a question: *do you mean the arithmetic or the judgement?*
+The arithmetic is free. The judgement is where the engagement is, and most of it cannot be bought open at all.
+
+### 68. Regional AI-retail adoption, this pass — and a note on where the figures disagree
+
+Context for the plane above, all from vendor and consultancy sources: Adobe reports **AI traffic to US retail
+sites up 1,324%** between October 2024 and May 2026, while eMarketer projects AI platforms at just **1.5% of US
+retail e-commerce sales in 2026 (US$20.9bn)** — the fourth consecutive pass in which this KB records consumer
+adoption running far ahead of transaction share. Europe: McKinsey/EuroCommerce (June 2026) estimate
+**€240–320bn** of value available, while Retail Economics reports **95% of European retailers using or testing
+AI in marketing and e-commerce but only 5% achieving scalable returns**. APAC: Deloitte expects the region to
+drive **about two-thirds of new global retail sales** over five years, with agentic adoption rising from **29%
+to a projected 76%** within two years. LATAM: Adyen's Retail Report 2026 finds **42% of Mexican consumers using
+AI assistants when shopping, up from 15%** a year earlier, while a Google Cloud/R/GA study finds **80% of major
+LATAM e-commerce platforms have critical technical deficiencies** — the adoption/readiness gap this KB has
+tracked since pass 2, now with a number on both sides.
+
+**Platform response to the duty changes, which is the retail-strategy consequence:** Temu reportedly moved to a
+semi-managed model stocking US local warehouses, and a Substack report (secondary, not primary data) puts
+Shein/Temu/AliExpress sales in Germany **down 35.5% year-on-year in Q3 2026**. The platforms adapted rather
+than exited — and the adaptation was **inventory placement**, which is a supply-chain project, not a tax one.
+
+### Source-quality notes for this section
+
+- **Primary legal text: 8 of 8 unreachable (HTTP 000).** `eur-lex.europa.eu` (both CELEX ids for the 2026
+  regulations), `consilium.europa.eu`, `cbp.gov`, `senado.leg.br`, `planalto.gov.br`,
+  `taxation-customs.ec.europa.eu` and `wcoomd.org` all returned **HTTP 000** from this environment. This is the
+  **tenth consecutive pass across the fleet** with no primary legal text read. **No date, rate or article
+  number in this section has been verified against a statute.** Everything regulatory above is law-firm, tax-
+  adviser, logistics-vendor or press commentary.
+- **Citations recorded but unverified:** Council Regulation (EU) **2026/382** (the interim €3 duty, cited by one
+  logistics vendor) and Regulation (EU) **2026/2108** (the new Union Customs Code, cited by several law firms,
+  with the deemed-importer rule at **Article 5(14)**). **Confirm both identifiers before they appear in client
+  material.**
+- **Live conflicts, left as conflicts rather than averaged:** the EU **€2 handling fee** from November 2026 (two
+  consultancies assert it; neither Council nor Commission sources mention it); whether the €3 applies **per item
+  or per tariff heading**; Brazil's **US$50–3,000 band** (60% with a US$30 deduction versus a cut to "up to
+  30%"); whether a **customs broker is required** for US low-value entries (one 2026 blog says no, and it
+  contradicts the regulatory language quoted by every other source); and the EU AI Act **high-risk** timing
+  (August 2026 versus a reported push to December 2027).
+- **Dates that should be re-checked next pass, because they are the ones that move:** US statutory repeal
+  **1 July 2027**; UCC deemed importer **21 September 2027**; EU indirect-representative **AEO / Trust-and-Check**
+  requirement **1 July 2028**; UK £135 removal **by October 2028**; EU full tariffs **~2028**.
+- **No market-size figure is published for this plane.** Searches returned sizing only for "AI in retail"
+  generally (around US$18.6bn for 2026, from secondary aggregators with incompatible scopes). **This KB refuses
+  to give a market size for customs-classification software**, because no credible scoped figure was found.
+- **Indonesia, India, Singapore:** thresholds come from secondary compilations of differing vintage that
+  **disagree with each other** (one guide still lists Indonesia at US$75, a figure superseded in 2020).
+  `PMK 199/2019`, `PMK 96/2023` and `CBIC Circular 4/2020` are cited by sources but were not read.
+- **Nothing found for Japan or Korea** — neither repos nor a usable secondary threshold source. Declared as a
+  gap rather than left silent.
+

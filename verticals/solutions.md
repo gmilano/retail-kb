@@ -924,3 +924,61 @@ publish MIT client stubs while the certified component stays closed — the lice
 where the moat is), Italy by the registered RT manufacturers, Brazil-SP by SAT device vendors, and the US
 sales-tax layer by **Avalara, TaxJar and TaxCloud**. In every case the open connectors exist and the
 certified or data-holding core does not — which is the commercial shape of this entire plane.
+
+---
+
+## 2026-12-02 (pass 15) — the landed-cost plane: the platform layer already has half of this, and it is the half nobody sells
+
+**The finding, and it should change the shape of the proposal.** On most planes this KB has opened, the vertical
+platform layer is the gap: the agents exist, the platforms do not. Here it is reversed. **Landed-cost
+*allocation* is a shipped, first-class feature of all three major open ERPs** — it has been for years — while
+the classification and filing layer has no permissive supply at all.
+
+Verified by fetching the module file itself, not by reading a feature list, with a negative control:
+
+| Platform | ★ | Licence | Landed-cost module | Probe result |
+|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **56270** | `NOASSERTION` on the repo — LGPL-3 core with an enterprise edition; **read the split before quoting** | `addons/stock_landed_costs` | `__manifest__.py` → **HTTP 200, EXISTS** (core addon, not OCA, not third-party) |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **41803** | **GPL-3.0** | `Landed Cost Voucher` doctype | `landed_cost_voucher.py` → **HTTP 200, EXISTS** |
+| [tryton/tryton](https://github.com/tryton/tryton) | **249** | **NONE** on this mirror (project states GPL-3.0) | `modules/account_stock_landed_cost` | `tryton.cfg` → **HTTP 200, EXISTS** |
+| *negative control* | — | — | `addons/stock_definitely_not_a_module` | **HTTP 404, MISSING** — the probe discriminates |
+
+### What each platform actually gives you, and what it still will not do
+
+| Platform | Gives you out of the box | Does **not** do, and will not | Licence posture for a client build |
+|---|---|---|---|
+| **Odoo** | Allocates freight, duty, insurance and handling across a receipt's lines by value, weight, volume or quantity, and carries the result into inventory valuation | Decide the HS code; fetch a duty rate; file anything | LGPL-3 core allows proprietary modules alongside. **The enterprise/community split is the real commercial risk**, not the copyleft — confirm which edition the client runs before scoping |
+| **ERPNext** | The same allocation as a `Landed Cost Voucher` against a Purchase Receipt, posting to inventory | Same three omissions | **GPL-3.0.** Deliver configuration plus an independently-licensed external service over the API; do not distribute a derived app |
+| **Tryton** | A dedicated accounting module for landed cost on stock moves; the cleanest double-entry treatment of the three | Same three omissions | GPL-3.0. Small community — a maintenance argument, not a licence one |
+| **[saleor/saleor](https://github.com/saleor/saleor)** (**23627★**, **BSD-3-Clause**) | No landed-cost module; **the most permissive licence at this scale** and a tax/plugin interface | Nothing on this plane out of the box | **The preferred base when duty must be shown pre-purchase to the shopper**, because BSD-3 imposes nothing on what you build on top |
+| **[medusajs/medusa](https://github.com/medusajs/medusa)** (**37581★**, `NOASSERTION`) | Modular commerce; a natural host for a duty-at-checkout module | Nothing on this plane out of the box | Label needs byte-level confirmation before a SOW — do not quote `NOASSERTION` as permissive |
+
+### The three-layer read a studio should actually sell
+
+The platform layer is not the deliverable here. The honest architecture on this plane has three layers, and
+**open source covers exactly one of them**:
+
+1. **Allocation (solved, free, in the ERP).** Do not build this. Configure Odoo's `stock_landed_costs` or
+   ERPNext's Landed Cost Voucher and move on. Rebuilding it is the most common avoidable cost on this plane.
+2. **Determination (open supply is thin and mostly unlicensed).** Which code, which rate, which origin rule.
+   The only self-contained, permissively-licensed classifier found is
+   [dcd887/hs-code-mcp-server](https://github.com/dcd887/hs-code-mcp-server) (**MIT**, 1063 B
+   `bf71f6d53e01`) and it is China-only; the EU option
+   ([hscode-info/hscode](https://github.com/hscode-info/hscode)) is an MIT client over a **hosted** engine. This
+   layer is build-or-buy, and the buy side is Avalara / Zonos / iCustoms.
+3. **Filing (cannot be open, in any jurisdiction).** Requires the right to make entry — a status held by a
+   licensed person, not a capability held by software. Partner; never scope a component.
+
+### ⚠️ Platform-level consequence of the 2026 EU reform that affects the platform choice itself
+
+Secondary sources (law firms and tax consultancies — **no primary text was readable this pass**, see
+`intel/market.md`) report that the new Union Customs Code names **the seller or the platform as the "importer
+for distance sales"** from **21 September 2027**. If that holds, a marketplace platform stops being a passive
+host on this plane and becomes the party carrying the import obligation.
+
+**Why this matters for a platform decision now:** a retailer choosing a commerce platform in 2026 for a 2027
+launch is choosing where the importer-of-record data model has to live. None of the five platforms above models
+an importer-of-record, a customs value distinct from the sale price, or a per-consignment duty line today.
+**That is a real, dateable gap in the open platform layer** — and the only one on this plane where a studio can
+credibly be early rather than late.
+

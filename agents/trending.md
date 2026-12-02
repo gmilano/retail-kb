@@ -10,6 +10,40 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 15) — the landed-cost plane: 20 repos, 20 created this year, 4 stars at the top
+
+**Virgin plane, censused before searching.** `de minimis` 0, `HS code` 0, `tariff classification` 0, `IOSS` 0,
+`ICS2` 0 across 13,296 KB lines. The 5 `customs` hits were all reverse-flow (returns, LATAM, pass 4).
+
+**What is new this week is the supply itself, and it is a warning.** Of 21 repos measured on this plane, the
+single most important number is not a star count but a creation date: **20 of 20 measurable repos were created
+in 2026, the oldest on 2026-03-30**, and **13 of 20 were last pushed on the day they were created**. The
+highest star count anywhere on the plane is **4**.
+
+| Repo | Created | Last push | ★ | Tree | Read |
+|---|---|---|---|---|---|
+| [hanzili/trade-customs-calc](https://github.com/hanzili/trade-customs-calc) | 2026-11-30 | 2026-11-30 | 0 | 6 files, 3 code | **Newest real artefact this week.** MIT (1064 B, `8266b890df11`), zero dependencies, CIF + duty + air chargeable weight. Does one job. |
+| [Sreenivas-Sadhu-Prabhakara/marginmate-landed-cost](https://github.com/Sreenivas-Sadhu-Prabhakara/marginmate-landed-cost) | 2026-11-23 | **2026-12-02** | 0 | 11 files, 3 code | MIT (1079 B, `2cec76f21dfa`). Pushed the day of this pass. Browser-only, no network calls — a real privacy property for cost data. |
+| [purkat0301-sys/landed-cost](https://github.com/purkat0301-sys/landed-cost) | 2026-11-28 | 2026-12-01 | 0 | 19 files, 6 code | MIT (1075 B, `199d204c0046`). Python lib + CLI, exact decimals, CSV batch. Not on PyPI. |
+| [HyVoid/landed-cost-calculator-excel](https://github.com/HyVoid/landed-cost-calculator-excel) | 2026-09-01 | **2026-12-02** | 0 | 30 files, 18 code | Apache-2.0 (11345 B, `3d814e0f2c26`). Freight-invoice audit and SKU cost allocation — the reconciliation half, which is the half that gets bought. |
+| [santex85/tariff-duty-mcp](https://github.com/santex85/tariff-duty-mcp) | 2026-11-18 | 2026-11-18 | 0 | 14 files, 4 code | MIT (1076 B, `65d5401b5fc5`). US HTS + UK Trade Tariff. Created and abandoned the same day — the plane's dominant pattern. |
+| [SteveKravchenko/tariff-engine](https://github.com/SteveKravchenko/tariff-engine) | 2026-11-18 | 2026-11-18 | 0 | 163 files, 59 code | A **fork** of `wharfe/tariff-engine` with identical file counts. Invisible to `search/repositories` without `fork:true` — the instrument trap of this pass. |
+| [hscode-info/hscode](https://github.com/hscode-info/hscode) | 2026-11-03 | 2026-11-07 | 0 | 155 files, 57 code, **no data** | MIT (1063 B, `fab48c823eb0`) over 10 language SDKs wrapping a **hosted** TARIC API. Biggest file count in Tier 1, and the engine is somebody's SaaS. |
+| [Pchambet/freightsight-landed-cost](https://github.com/Pchambet/freightsight-landed-cost) | 2026-09-26 | 2026-11-20 | 0 | **519 files, 459 code** | Largest codebase on the plane, and **FSL-1.1** (4214 B, `d2f5732964ca`) — source-available, converts to MIT two years post-release. Not permissive today. |
+| [Alpha-Park/genpark-…-hs-code-classifier-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-freight-forwarder-customs-hs-code-classifier-skill) | 2026-10-21 | 2026-10-21 | 0 | 7 files, 4 code | **The licence finding of the pass.** A 643 B `LICENSE` (`36caa28497d7`) headed "MIT License" with the entire warranty-and-liability paragraph deleted: 0 occurrences of `AS IS`, `WARRANTY`, `LIABILITY`, `MERCHANTAB`. Passes every text check. |
+
+**The trend to record, because it will recur on other planes.** A regulatory shock creates demand; demand
+creates repos; repos without users look exactly like an emerging ecosystem for about six months. The
+discriminators that separated signal from noise here, in order of usefulness: **(1) `created_at` versus
+`pushed_at`** — equality means abandoned-at-birth; **(2) code-file count** — three MIT repos on this plane
+contain **zero** code files and are pure advertisements; **(3) presence of a `data/` directory** — on a plane
+where the value is a government dataset, a repo with no data is an API client for somebody's paid service, and
+four of the Tier 1 entries are exactly that.
+
+**Not found, stated rather than implied:** no open-source customs *filing* client in any jurisdiction, no
+AEO/Trust-and-Check tooling, no self-contained national tariff schedule outside China, and nothing at all for
+Japan or Korea.
+
 ## 2026-12-02 (pass 14) — the fiscal till plane: the agent layer sits beside the signature, never inside it
 
 **New this week.** Every licence below read as bytes (HTTP status + size + sha256).

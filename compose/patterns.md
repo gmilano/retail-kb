@@ -2687,3 +2687,146 @@ architecture, the licence exposure, the build/buy split and the sizing.
 the plane into a one-page artefact, before the statement of work fixes the architecture. It is the same role
 Pattern 59 plays for age assurance, and the failure it prevents is larger here: a mis-bucketed country does
 not degrade the build, it invalidates it.
+
+---
+
+## Pattern 64 — The landed-cost split: configure the arithmetic, build only the judgement
+
+**The gap this closes.** "We need landed cost" is one sentence describing two unrelated problems, and scoping
+them as one is the most expensive avoidable error on this plane. **The arithmetic is a solved, free, shipped ERP
+feature. The judgement has almost no permissive supply.** Teams routinely greenfield the solved half and
+under-scope the unsolved half.
+
+**Step 1 — Do not build allocation. Configure it.** Verified this pass by fetching the module file itself
+(HTTP 200, against a 404 negative control):
+
+| Platform | ★ | Module | What it already does |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | 56270 | `addons/stock_landed_costs` | Allocates freight/duty/insurance across receipt lines by value, weight, volume or quantity into inventory valuation |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 41803 | `Landed Cost Voucher` doctype | The same, against a Purchase Receipt, posting to inventory |
+| [tryton/tryton](https://github.com/tryton/tryton) | 249 | `modules/account_stock_landed_cost` | The cleanest double-entry treatment of the three |
+
+**Step 2 — Build the determination layer, because this is where open supply runs out.** Exactly one
+self-contained, permissively-licensed classifier exists:
+[dcd887/hs-code-mcp-server](https://github.com/dcd887/hs-code-mcp-server) (**MIT** 1063 B `bf71f6d53e01`, ships
+the 2026 Chinese schedule in-tree). For the EU,
+[hscode-info/hscode](https://github.com/hscode-info/hscode) (**MIT** 1063 B `fab48c823eb0`) is a client over a
+**hosted** TARIC engine — so budget it as a **recurring API dependency, not an asset**. For the US and UK,
+[santex85/tariff-duty-mcp](https://github.com/santex85/tariff-duty-mcp) (**MIT** 1076 B `65d5401b5fc5`) is
+likewise a client. For apparel, [kobo-labs-open-source/apparel-hs-codes](https://github.com/kobo-labs-open-source/apparel-hs-codes)
+(**MIT** 1075 B `c0349bafeeb7`) is a genuine in-tree **dataset** — prefer data over wrappers, because data ages
+more slowly.
+
+**Step 3 — Wire the reconciliation half, which is what actually gets bought.**
+[HyVoid/landed-cost-calculator-excel](https://github.com/HyVoid/landed-cost-calculator-excel) (**Apache-2.0**,
+11345 B `3d814e0f2c26`) audits 3PL freight invoices and allocates cost to SKU. A client feels a wrong *invoice*
+long before a wrong tariff code, so this is the fastest route to a demonstrated saving.
+
+**Step 4 — Never scope the filing.** Entry requires **the right to make entry** (US: owner, purchaser, or their
+appointed licensed broker; EU: an indirect customs representative who, from 21 Sept 2027, is reported to become
+**jointly and severally liable for all the importer's obligations**). Partner.
+
+**The clause for the SOW.** *"The deliverable classifies, prices, allocates, reconciles and explains
+cross-border duty and landed cost, and retains the evidence for each determination. It does not file customs
+declarations and does not act as importer of record or customs representative. The merchant or its licensed
+broker makes entry and remains the declarant of record."*
+
+---
+
+## Pattern 65 — The duty-evidence agent: decide once, record why, and never file
+
+**The gap this closes.** On this plane the authority publishes the **rules** and keeps the **determination** —
+so unlike sanctions screening, there is no shared answer to look up, and liability for the classification stays
+with the importer. The deliverable is therefore not a lookup. **It is a reproducible decision with its reasoning
+retained**, which is exactly what a client cannot buy from a rate API.
+
+**Why this is the right architecture, and it comes from the best-designed repo on the plane.**
+[wharfe/tariff-engine](https://github.com/wharfe/tariff-engine) (163 files, 59 code) compiles HS legal notes
+held as `data/notes/chapter-*.md` into deterministic rules via a `compiler/` (`parse-nomenclature.ts`,
+`clause-classifier.ts`, `rule-generator.ts`, `few-shot/`): **AI at build time, deterministic at runtime.** For a
+decision that may be audited years later, that is the correct shape — the runtime is reproducible and
+explainable, and the model's non-determinism is confined to a build step whose output can be reviewed and
+version-controlled. **⚠️ It has no `LICENSE` file** (its `package.json` asserts MIT; GitHub reports NONE), so
+**step zero is opening an upstream issue asking for the file** — a ten-minute action against reimplementing 59
+modules.
+
+**Build it in four parts.**
+
+1. **Classify, with the reasoning kept.** Use the regional artefact from Pattern 64 as the candidate generator.
+   Keep, per SKU: the candidate codes, the chapter and section notes relied on, the rejected alternatives and
+   why, the confidence, and the model and ruleset version. [Mickeyzer/tariffsense](https://github.com/Mickeyzer/tariffsense)
+   demonstrates the evaluation method (hybrid retrieval scored against real US Customs rulings, with
+   `results/analysis_*.json` published) — **cite it as proof the problem is tractable; it has no licence, so do
+   not ship it.**
+2. **Price the landed cost.** [purkat0301-sys/landed-cost](https://github.com/purkat0301-sys/landed-cost)
+   (**MIT** 1075 B `199d204c0046`, exact decimals — material when duty is a percentage of a percentage) or
+   [hanzili/trade-customs-calc](https://github.com/hanzili/trade-customs-calc) (**MIT** 1064 B `8266b890df11`,
+   CIF plus air chargeable weight). In LATAM use [e-ibarra/landed-cost](https://github.com/e-ibarra/landed-cost)
+   (**MIT** 1080 B `27daac862323`) and keep **recoverable *percepciones* separate from true cost**.
+3. **Screen the counterparty in the same pass** — and note that *this* half is a real commons you should simply
+   adopt: [moov-io/watchman](https://github.com/moov-io/watchman) (**527★**, **Apache-2.0**) or
+   [opensanctions/yente](https://github.com/opensanctions/yente) (**189★**, **MIT**) over
+   [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) (**888★**, **MIT**). Prefer
+   `watchman` where the licence must be embeddable.
+4. **Expose it as MCP tools over the evidence store, not over the rate table.** *"Why is this SKU classified
+   8471.30 and not 8471.41?"*, *"which SKUs changed code after the ruleset update, and what did it cost?"*,
+   *"produce the evidence pack for this entry, with every determination and its basis"*. The explanation is the
+   product; the number is available from any vendor.
+
+**The clause for the SOW.** *"Classification output is a documented recommendation with retained evidence, not
+a customs determination. The importer or its licensed broker makes the final determination and the entry."*
+
+---
+
+## Pattern 66 — Region-correct gate selection for the border, and the one gate that pays
+
+**The gap this closes.** Pattern 63 does this for the fiscal till: ask where the signature must be produced
+before the architecture is fixed. **The border has its own gates, they do not match the till's, and one of them
+is an opportunity rather than an obstacle** — the first time in nine planes this KB can say that.
+
+**The deliverable: one page per target country answering three questions, in this order.**
+
+| # | Question | Why this order |
+|---|---|---|
+| 1 | **Is there a duty threshold, and when does it change?** | Determines whether there is a project at all |
+| 2 | **Who is allowed to file, and who is liable?** | Determines the **partner**, and it is never software |
+| 3 | **Does enrolment in a programme change the rate?** | Determines whether there is a **large, fast win** |
+
+**The gate map measured this pass.** Secondary sources throughout; **8 of 8 primary sources returned HTTP 000.**
+
+| Gate species | Where | Mechanism | What to do about it |
+|---|---|---|---|
+| **Enrolment that prices, not forbids** | 🇧🇷 Remessa Conforme | Seller certification sets the **rate**: **0% vs 60%** on the same sub-US$50 parcel | **★ Sell this first.** Nothing is prohibited; enrolment is an application plus data quality. The clearest business case in this KB |
+| **Right to make entry** | 🇺🇸 19 CFR; 🇪🇺 indirect representative (joint and several liability for all importer obligations reported from 21 Sep 2027; **AEO / Trust and Check** required of a non-EU seller's representative reported from 1 Jul 2028) | Filing is a **status held by a person** | Partner with a broker. **Zero open supply, and there cannot be any** — write it into the SOW |
+| **Channel withdrawal** | 🇺🇸 Entry Type 86 (ACE reportedly rejecting all such transactions from 29 Aug 2025) | The **route** was deleted, not restricted | **Check this before anything else on a US flow.** No licence or enrolment restores it; the integration is dead, not non-compliant |
+| **Deemed importer** | 🇪🇺 UCC Art. 5(14), reported from 21 Sep 2027 | The **platform or seller** becomes importer for distance sales | A **data-model** problem. No open platform models importer-of-record today — the one place to be early |
+| **No threshold, permanent** | 🇮🇳 (duty from the first rupee), 🇮🇩 (US$3) | Nothing changes; it was always dutiable | Pitch **FTA origin / preference optimisation**, not remediation — the only lawful way down |
+
+**How to classify a new country in under an hour (method, carried from Pattern 63 and corrected for this plane).**
+
+1. **Search the national instrument name, never the English concept.** `remessa conforme`, `taxa das blusinhas`,
+   `de minimis`, `IOSS`, `ICS2`, `Type 86`, `PMK 96/2023`, `CBIC circular`, `海关商品编码`. **The last one found
+   the best repo on the whole plane** — `dcd887/hs-code-mcp-server`, the only self-contained permissively
+   licensed classifier in existence, at 0 stars, invisible to every English keyword search.
+2. **Never rank by stars on this plane.** The highest star count across 21 repos is **4**, and **20 of 20
+   measurable repos were created in 2026**. Ranking by traction ranks noise.
+3. **Measure `created_at` against `pushed_at`, and count code files.** Equal dates mean abandoned at birth
+   (**13 of 20** here). **Three MIT repos on this plane contain zero code files** — they are advertisements for
+   hosted products. A `data/` directory is the single best positive signal, because on this plane the value is
+   a government dataset.
+4. **Read licences as bytes, and pass `fork:true`.** This pass found a **643 B "MIT"** with the entire warranty
+   and liability paragraph deleted (`Alpha-Park`); **MIT in 13 distinct sizes with two same-size/different-hash
+   collisions**; a 4214 B **FSL-1.1** behind a `NOASSERTION` label on the largest codebase here; MIT asserted
+   only in `package.json` with no file in the tree (`wharfe`); and an **ODC-PDDL data licence quoted in a README
+   as if it were the code's** (`tariffai`). Also: `search/repositories` **hides forks by default**, reporting a
+   live repo as nonexistent — always confirm with `git ls-remote`.
+5. **Ask what the regulator actually published before you search.** Where the authority publishes the **answer
+   set** (OFAC/EU sanctions lists), a permissive commons exists and you should adopt it — 1,604 stars across
+   three projects. Where it publishes the **rules** and keeps the **determination** (HS classification), there
+   is no commons and there will not be one. **This predicts the search result before the search.**
+
+**Why this is billable and not a footnote.** Question 3 alone — a 60-point duty spread turning on a programme
+enrolment — is worth more than any engineering decision on the plane, and it is invisible to a team that starts
+from "which library should we use". The same page prevents the two unrecoverable errors: budgeting to build a
+filing component that cannot legally exist, and discovering in month six that the US entry channel the
+integration targets was switched off in 2025.
