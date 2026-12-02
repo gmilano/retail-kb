@@ -1151,3 +1151,61 @@ Everything below was re-measured as bytes and trees on 2026-12-02; no star count
   less-intrusive-alternatives comparison and the retention schedule that the Kmart, Mercadona and Rite Aid
   decisions each turned on. Every platform above records what the camera saw. **None records why the camera was
   allowed to see it**, which is the artefact that decided all three cases. Pattern 77.
+
+## 2026-12-02 (pass 20) — the payment-acceptance plane: the platform layer holds the till, and the licence gradient runs backwards
+
+**The structural fact.** On this plane the platform layer is where the primary account number **enters the
+client's estate**, which makes the usual platform question ("how permissive is it?") the second question. The
+first is: *does the till touch the card, or does a listed device touch the card and hand the till a token?* That
+one architectural choice moves the client's assessment scope more than any other decision in the engagement.
+
+**And the licence gradient is the opposite of every other plane in this KB.** Elsewhere, permissive components
+sit at the edges and copyleft sits in the core, so the socket-and-link pattern resolves it. Here:
+
+- the **permissive** components sit where the card is **absent** (orchestration, vaulting, billing);
+- the **one open component that reaches a physical card terminal** carries **AGPL-3.0**, the most restrictive
+  licence in the stack.
+
+A studio that reasons "Odoo Community is LGPL-3.0, therefore our POS work is fine" is wrong at exactly the module
+that touches the terminal. Measured first-hand, 2026-12-02.
+
+### The platform layer, measured
+
+| Platform | Licence (bytes · sha256), classified by document title | Last commit | Files | Where it sits relative to the card |
+|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) (Community) | **LGPL-3.0** (43 529 B · `abc09dad5f84`) | not measured | not measured | Full suite incl. POS. LGPL permits the link; the file bundles the GPL text, which is why it is so long. |
+| [OCA/pos](https://github.com/OCA/pos) → `pos_payment_terminal` | **AGPL-3.0** (34 523 B · `0d96a4ff68ad`); module manifest declares `"license": "AGPL-3"` | 2026-11-25 | 158 | ⚠️ **The only open path from an Odoo POS to a physical terminal.** Network copyleft. |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (34 916 B · `f333043685c8`, in `license.txt`) | not measured | not measured | System of record. Over a socket, never linked. |
+| [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | **MIT** (2 537 B · `d0feb2cbd116`, four copyright holders) | 2026-12-02 | 1 743 | Standalone POS, actively maintained. The most permissive real till here. |
+| [aashishvashisht6/EasyPOS](https://github.com/aashishvashisht6/EasyPOS) | **MIT** (1 064 B · `bfdbe20fd951`) | 2026-10-28 | 299 | POS UI on ERPNext/Frappe. ⚠️ Card/UPI **terminal integration is the author's stated future work** — not shipped. |
+
+**So the honest shape of the platform layer:** two permissive tills that do not themselves reach a terminal
+(OSPOS, EasyPOS), one LGPL suite that does but only through an AGPL module, and one GPL system of record. **There
+is no permissive, maintained, open-source path from a POS to a physical card reader.** That is not a gap in our
+search; it is the plane.
+
+### The three platform choices that actually decide the engagement
+
+1. **Put a listed device between the shopper and the till, always.** The till then receives a token, never a PAN.
+   Every permissive component above becomes usable, and the client's assessment scope shrinks to the smallest
+   available form. This is the whole of the architectural advice on this plane and it is worth more than any
+   component choice below it.
+2. **If the client runs Odoo POS with card terminals, surface the AGPL-3.0 module in writing, in week one.**
+   Not as a caveat — as a design input. The options are: keep the AGPL module unmodified and at arm's length,
+   replace it with a vendor SDK integration, or route the terminal to the acquirer independently of the till.
+   All three are legitimate; discovering the licence in month three is not.
+3. **Do not let an "open-source POS" discussion become a payments discussion.** The POS software carries no
+   licence fee and no acceptance capability. Acceptance comes from an acquirer and a listed device. These are
+   separate procurements with separate timelines, and conflating them is the most common scoping error here.
+
+### What this layer does *not* contain, stated so the gap is legible
+
+No open-source **P2PE solution**, no open-source **MPoC/SoftPOS solution**, and no open-source **terminal
+estate manager** (deployment, key injection, firmware, tamper response, device inventory across a fleet) surfaced
+in this census. The first two are structurally gated — they exist as *listed, validated solutions* or they do not
+exist at all, and a listing is granted to an organisation, not to a repository. The third is **not gated** and is
+genuinely missing: see Pattern 81 and the regional opportunity tables in `intel/market.md`.
+
+⚠️ **Standards detail in this section is secondary.** No PCI SSC or EMVCo document was read this pass — those
+hosts are outside the session's network allowlist. Do not quote a requirement number, a listing status or a
+device-approval date from this KB.

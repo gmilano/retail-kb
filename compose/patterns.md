@@ -3231,3 +3231,136 @@ copyleft with almost nothing permissive available.
    identical descriptions; **two of the forks outranked the upstream in search results**, and the stalest is 15
    files and ~5 weeks behind. With stars unobtainable, that triple is the only fork signature available — and it
    was sufficient.
+
+## Pattern 79 — The tokenising basket: an agent that prices, routes and retries, and never sees a card
+
+**The problem it solves.** A retailer wants agentic checkout, recommendation-driven baskets and automated retry
+logic, and its security team correctly refuses to widen the cardholder-data environment to let an LLM near it.
+These are presented as competing goals. They are not: the PAN was never needed for any of the agent's work.
+
+**The invariant, stated so it can be tested:** *no component containing model-generated control flow is ever on a
+code path that can read a primary account number.* That is auditable with a dependency graph, which means it can
+be a deliverable rather than a promise.
+
+**The wiring.**
+1. **Capture at a listed device or a hosted field, never in the client's form.** Card-present: the terminal is the
+   boundary. Card-not-present: a redirect or hosted/iframed field, so the client's page never receives the PAN.
+2. [`juspay/hyperswitch-card-vault`](https://github.com/juspay/hyperswitch-card-vault) (Apache-2.0, 11 357 B ·
+   `c71d239df917`, 181 files) holds the instrument and returns a token. 181 files is small enough to review line
+   by line before a security board — use that; it is the main reason to prefer it over a larger vault. If the
+   client already runs a vault, its README documents **bring-your-own-vault**, so this step is a no-op rather
+   than a migration.
+3. [`juspay/hyperswitch`](https://github.com/juspay/hyperswitch) (Apache-2.0, 11 358 B · `cfc7749b96f6`, 4 925
+   files) orchestrates: connector choice, routing rules, success-rate-based gateway selection, retries.
+4. **The agent sits above step 3 and speaks only tokens.** Basket assembly, offer selection, routing *policy*
+   (not routing execution), retry strategy, reconciliation review, dispute dossier preparation.
+5. [`killbill/killbill`](https://github.com/killbill/killbill) (Apache-2.0, 11 357 B · `58d1e17ffe51`, 2 099
+   files) for the recurring/subscription ledger where one exists. ⚠️ Open core — confirm the *Aviate* commercial
+   boundary before scoping features.
+6. The system of record stays **over a socket**: Odoo Community (**LGPL-3.0**, 43 529 B · `abc09dad5f84`) or
+   ERPNext (**GPL-3.0**, 34 916 B · `f333043685c8`). Never linked.
+
+**Why this is the first build on the plane.** Every component is permissive, every one was committed to within
+seven days of measurement, and none of it requires a certificate, a listing or an acquirer's permission to stand
+up. It is also the only configuration in which the agent story and the security story are the same story.
+
+**What it does not do.** It does not make the client compliant, and it does not let you tell them their scope.
+Scope is determined with their acquirer and assessor. This pattern is what makes the *smallest* scope reachable;
+it does not pronounce on which one applies.
+
+## Pattern 80 — The acceptance-boundary diagram: the one-page artefact that reframes the procurement
+
+**The problem it solves.** A retailer asks for "an AI checkout project" and the room contains four different
+mental models of where the card goes. Scope, licence exposure and certification obligations all follow from that
+one question, and it is usually never asked explicitly.
+
+**The deliverable** is a single page, per client legal entity and per channel, that marks for each leg of the
+transaction: who captures the card, what crosses each boundary (PAN, token, or neither), which component is on an
+approved or validated list, who holds the acquiring relationship, and — critically — **which legs the client
+cannot delegate to us.**
+
+**Why it is worth more than it costs.** It converts three otherwise-unmanageable facts into design inputs:
+
+1. **The licence gradient runs backwards here.** The permissive components sit where the card is absent; the one
+   open component reaching a physical terminal is **AGPL-3.0** (`OCA/pos` → `pos_payment_terminal`). The diagram
+   forces that into week one instead of month three.
+2. **Certification is a property of an organisation and a device, not of source code.** The two most complete
+   open card-present kernels say so in their own READMEs — `greenboxal/emv-kernel`: *"no acquirer will permit a
+   transaction to be processed in its network"*; `vicente-da-silva/dcemv` asks for a certified-hardware vendor to
+   partner with. Quote the projects, not a consultant.
+3. **Unattended is its own case.** Secondary sources indicate the SoftPOS self-assessment route explicitly does
+   not cover unattended card-present environments such as kiosks and self-checkout. ⚠️ We did not read the
+   document — but the *existence of a separate route* is the design fact, and it means a self-checkout programme
+   must be scoped apart from a staffed-lane programme.
+
+**Pairs with the series.** With pass 17 (*may read the weight, never set the price*) and pass 18 (*may prepare the
+notification, never make it*), this gives a **three-invariant story** on one diagram. A self-checkout lane under
+recall, weighing loose goods and taking a card, engages **all three at once** — which makes it the single most
+persuasive artefact the studio can bring to a regulated-retail conversation.
+
+## Pattern 81 — The terminal estate manager: the ungated gap inside the gated plane
+
+**The problem it solves.** A retailer with thousands of lanes across many countries runs a fleet of payment
+devices with staggered approval expiries, firmware baselines, key-injection records, tamper events and
+per-country acquirer relationships. The *devices* are gated. **Managing the fleet is not** — and no open-source
+tool for it surfaced in this census.
+
+**Why this is the real opportunity on the plane.** Everything that requires a listing is closed to us: kernels,
+P2PE solutions, MPoC/SoftPOS solutions. But the **operational layer above the fleet** needs no certificate,
+touches **no PAN** (so it inherits Pattern 79's invariant for free), and is built from the client's own asset,
+procurement and incident data.
+
+**What it holds.** Device inventory by model and site; the approval version each model is deployed under and the
+**expiry horizon** the consortium publishes for it; firmware and configuration baselines with drift detection;
+key-injection and custody records; tamper and inspection events, including the periodic device-inspection and
+staff-training evidence that card-present environments are expected to produce; and per-country acquirer and
+scheme mapping. On top: an agent that reads the estate and answers *"which lanes fall out of support first, in
+which countries, and what does replacing them cost?"*
+
+**The commercial shape.** This is a **renewal-driven** product, not a project. Device approvals expire on a
+schedule set by a buyers' consortium, and that schedule has been **moved before** — secondary reporting indicates
+the PTS POI v5 horizon was extended from 2026-04-30 to 2027-04-30, and that new submissions under the older
+SoftPOS routes closed during 2026. ⚠️ **Treat every one of those dates as unverified** (the standards hosts are
+outside this session's allowlist) — but note the *structure*: the client cannot control the dates, cannot
+negotiate them, and must plan capital against them. A tool that tracks them is valuable precisely because the
+dates move.
+
+**Build it on the client's data and nothing else.** No certificate, no listing, no scheme membership, no PAN. It
+is the one place on this plane where open source can own the whole deliverable.
+
+## Anti-patterns added 2026-12-02 (pass 20)
+
+- **Shipping an open-source EMV kernel into an acceptance path.** Nine card-present repos measured: **zero
+  permissive**, four with **no licence grant at all**, and the two most complete ones documenting in their own
+  READMEs that no acquirer will process their transactions. They are excellent simulators and test benches. They
+  are not a route to acceptance, and a client who is told otherwise finds out from their acquirer.
+- **Treating "MIT." in a README as a licence.** `greenboxal/emv-kernel` has **no licence file in 184 tracked
+  files**; its README §License is the bare word `MIT.` with **no copyright holder and no year**. MIT requires the
+  copyright notice to be reproduced — so there is nothing to reproduce and nothing for counsel to rely on. A
+  file-based scanner calls this "unlicensed"; a metadata-based scanner calls it "MIT". **Both readings are
+  defensible and the repo is unusable either way.**
+- **Picking the fork because the name matched.** `Toysoft/emv-kernel` and `greenboxal/emv-kernel` have the
+  **same 184 files**, but the fork's last commit is **2018-09-10** against the upstream's **2020-01-30**.
+- **Assuming "Odoo is LGPL" settles the POS licence question.** The only open module reaching a physical terminal
+  is **AGPL-3.0**. The suite's licence does not propagate to a community module.
+- **Letting a size-only comparator identify a licence.** Kill Bill and Hyperswitch Card Vault both carry
+  Apache-2.0 at **exactly 11 357 B** with **different sha256** — a leading blank line and a missing trailing
+  newline that cancel out in the byte count. **Hash or nothing.**
+- **Relaying a repo's self-description as an assessment outcome.** The card vault's README claims PCI DSS
+  compliance *for the software*. Compliance attaches to a deployment, and the vendor's own material distinguishes
+  hosted from self-installed. Never hand a client a repo README as evidence of their own scope.
+
+## Method notes added 2026-12-02 (pass 20)
+
+- **Anchor both halves of the census, and then check the hits.** Anchoring alone was not enough on this plane.
+  `interchange` (7), `tokeni` (5) and `PTS` (3) read as **15 apparent hits** across the corpus and **every single
+  one was a collision**: "interchange**able**", search **tokeni**sation, and Sweden's telecoms regulator
+  *Post- och telestyrelsen* — not PCI PTS. **An anchored census still reports a false positive when the term is a
+  homonym of a term from another plane. Read the hits.**
+- **A content-keyword licence classifier is wrong by construction on the GPL family.** See `intel/trends.md` §7.
+  Classify by the **document title on line one**, and use the count of the GPL-3.0 §13 cross-reference
+  (*"Use with the GNU Affero General Public License"*) as the discriminator: a true AGPL-3.0 file has that phrase
+  as its **title** and **zero** §13 cross-references; GPL-3.0 and LGPL-3.0 each contain **exactly one**.
+- **A harness that fails must shout.** This pass's classifier was caught only because a **size/label mismatch**
+  was visible in the output table — 34 916 B wearing an "AGPL-3.0" label when the recorded GPL-3 family sits at
+  ~34.5–35.1 kB. **Keep size and label side by side in harness output so they can contradict each other.**

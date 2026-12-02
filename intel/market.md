@@ -913,6 +913,50 @@ Incidents are falling; concern is rising. See `intel/trends.md` §4 before using
 3. **Non-identifying self-checkout verification** built on `intel-retail/loss-prevention` (Apache-2.0) — Pattern 76.
 4. **BIPA-safe architecture reviews** for retailers operating in Illinois: the question is never "is our model
    accurate" but "whose biometric identifiers are we collecting, and did they consent in writing".
+#### Added 2026-12-02 (pass 20) — the payment-acceptance plane: the region where the rulebook is being rewritten by a court, not a regulator
+
+**The gate here is not governmental.** Card acceptance in this region is governed by a consortium of buyers (the
+card networks and the standards body they founded) and by the acquirer's own permission. Nothing in US federal
+retail AI regulation touches it. ⚠️ **No PCI SSC or EMVCo document was read this pass** — those hosts are outside
+this session's allowlist (`intel/trends.md` §10) — so no requirement number, SAQ eligibility rule or
+device-approval date below is ours to quote.
+
+**The live variable is the interchange settlement, and its status is genuinely unresolved.** Reporting describes a
+federal judge calling the deal fair and reasonable in **June 2026**; other sources describe only **preliminary**
+approval; a hearing was reported for **2026-11-16** with roughly **1 000 merchants and trade associations urging
+rejection**, the NRF "disappointed", and the Merchants Payments Coalition opposed. **No source confirms final
+approval.** Terms as reported: credit interchange trimmed **10 basis points for five years**, a **1.25%** rate for
+standard consumer cards for **eight years**, headline value **$38 B** (a competing merchant-exposure estimate
+reaches **~$200 B**), and new **surcharge and discount rights** taking effect after a **90-day** network
+rule-change window, capped around **3%**.
+
+**And here is the detail that creates buildable work.** Those surcharge rights would land on top of **state law
+that already caps surcharges at the merchant's actual cost of acceptance** — reported for **New York, New Jersey,
+Nevada, South Dakota, Nebraska and Georgia**. Critics also note the networks could set **higher fees for
+surcharging merchants**, cancelling the benefit. So a national retailer would need surcharge logic that is
+correct **per state, per card type, per entity, at the lane** — and wrong logic is a consumer-protection exposure,
+not a rounding error.
+
+**Also in region:** a June 2026 trade report says **Washington HB 1739** will regulate self-service checkout
+locations (**not read**), and secondary guidance indicates the SoftPOS self-assessment route **does not cover
+unattended card-present** environments such as kiosks and self-checkout — meaning a self-checkout programme must
+be scoped separately from a staffed-lane programme.
+
+**Opportunities, in priority order.**
+1. **The surcharge rules engine.** Per-state caps, per-card-type rates, actual-cost calculation, disclosure text,
+   and an evidence trail showing the cap was respected at each lane. **Zero open-source supply measured**, the
+   inputs are the retailer's own acceptance-cost data, **no certificate or listing applies**, and the trigger is
+   dated by a court. **This is the strongest build opportunity on the plane in any region.**
+2. **The terminal estate manager** (Pattern 81). Device inventory, approval-version horizons, firmware baselines,
+   key-injection custody, tamper and inspection evidence, per-acquirer mapping. Ungated, PAN-free, and
+   renewal-driven because the consortium's expiry dates move.
+3. **Scope-reduction architecture reviews** (Pattern 79/80). Move capture to a listed device or hosted field so
+   the till receives a token; the acceptance-boundary diagram is the deliverable. Sell the smallest reachable
+   scope — never an assessment outcome, which is the acquirer's and assessor's to give.
+4. **The agent-dispute dossier.** This KB already recorded that payment providers' tooling is reported inadequate
+   against AI-enabled chargeback fraud **where autonomous agents act for the shopper**. That surface is now
+   joined to this plane: the dossier is prepared above the token layer and needs no card data.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1909,6 +1953,48 @@ Office and a private supplier, and a conceded wrongful alert at a Sainsbury's st
 4. **UK-specific**: an alternatives-comparison for retailers being sold LFR, documenting the non-biometric option
    the OAIC-style proportionality reasoning would ask for. The UK's permissiveness is a commercial opening **and**
    the region's largest reputational exposure.
+#### Added 2026-12-02 (pass 20) — the payment-acceptance plane: the only region with a published runway, and it is about to start
+
+**This region's distinguishing feature is a planning window that can actually be relied on.** Reporting is
+consistent that the Council adopted its **first-reading positions on PSD3 and the PSR on 2026-10-29** (described
+as unanimous), that a **Parliament plenary vote was expected 2026-12-14**, that entry into force would follow
+publication around **December 2026 / January 2027**, and that **most rules would then apply roughly 21 months
+later**. ⚠️ Dates are from trackers and law-firm notes; the Council texts (**ST 8535/1/26 REV 1** for PSD3 and
+**ST 8543/1/26 REV 1** for the PSR) were **located and not read** — see `intel/trends.md` §10. Earlier
+predictions in this series slipped, so treat the schedule as provisional.
+
+**The substantive detail that matters for agentic retail.** A chargeback-focused source reports that under the new
+rulebook **payee-initiated payments with no payer involvement fall outside strong customer authentication**,
+while bank refund duties and SCA liability change, and card chargeback rules continue to come from the networks
+rather than the regulation. If that holds, it is directly load-bearing for agent-initiated and recurring
+commerce — and it is **exactly the kind of clause a studio must read in the primary text before designing to it.**
+We could not. **Do not design to it on our word.**
+
+**Alongside it,** the EU AI Act's transparency provisions are reported to apply from **2026-08-02**, reaching
+retailers using AI-generated advertising, virtual models and customer-facing AI — including UK retailers serving
+EU customers. McKinsey research conducted in early 2026 puts end-to-end AI at **€240–320 bn** of value across
+European retail over five years (buying **+1–2% EBITDA**, merchandising **+2–4%**), while a TCS study finds only
+**24%** using AI for autonomous decision-making. ⚠️ Consultancy figures; forecasts, not measurements.
+
+**The supply position is the same as everywhere and the licence trap is sharper here**, because Odoo and its OCA
+module ecosystem are heavily used in European mid-market retail: the **only open path from an Odoo POS to a
+physical card terminal is AGPL-3.0** (`OCA/pos` → `pos_payment_terminal`, manifest read first-hand). See
+`intel/trends.md` §4.
+
+**Opportunities, in priority order.**
+1. **SCA-exemption-aware orchestration, built during the runway.** If payee-initiated-without-payer-involvement
+   sits outside SCA, the orchestration layer must model exemptions, not hard-code a challenge. Build it on
+   [`juspay/hyperswitch`](https://github.com/juspay/hyperswitch) (Apache-2.0) now, and **read the primary text
+   before committing the exemption logic.** A 21-month application window is the cleanest planning horizon in any
+   region in this KB.
+2. **The AGPL-3.0 remediation review** for Odoo-based estates with card terminals. A narrow, concrete, week-one
+   engagement with three legitimate outcomes (arm's-length unmodified use, vendor SDK replacement, or routing the
+   terminal independently of the till). Discovering this in month three is the failure mode.
+3. **Terminal estate management across a multi-country footprint** (Pattern 81), where per-country acquirer
+   relationships multiply the fleet problem rather than add to it.
+4. **AI Act transparency plumbing at the checkout surface**, joined to this plane wherever agentic checkout meets
+   AI-generated merchandising content.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -2856,6 +2942,54 @@ action was found in Japan, India or Korea at all.** No primary text was read for
    nothing open-source produces that artefact.
 4. **Region-wide: refund-fraud detection without identity.** Refund abuse is the named driver in the Kmart matter
    and it is a *transaction* pattern — detectable in POS exception data (zero open-source supply) without a camera.
+#### Added 2026-12-02 (pass 20) — the payment-acceptance plane: the only region where the architecture is the law, and the only one with a nationality gate
+
+**This is the region that changes how the invariant is sold.** Everywhere else, *the agent must never touch the
+PAN* is an architecture recommendation that reduces cost and scope. In **India it is reported to be prohibition.**
+Secondary reporting on the RBI's **2026 consolidated card directions** — **25 earlier circulars merged into one
+framework** — states that entities in the card payment chain **other than card issuers and card networks are
+prohibited from storing actual card data** for card-not-present transactions, retaining only the **last four
+digits and the issuer name** for reconciliation; that registering a card with a token requestor requires
+**explicit consent authenticated with an additional factor**, with **fresh consent on card renewal or
+replacement**; that **tokenisation must be free to cardholders**; that issuers must let customers **view every
+merchant their card is tokenised with and deregister those tokens** via app, net-banking, IVR or branch; and that
+in **October 2026** card-on-file tokenisation was extended to **cross-border** e-commerce so card details are not
+stored on foreign merchants' servers. ⚠️ **The RBI text was not read** (`intel/trends.md` §10), and sources
+conflict on one compliance date (**2026-04-01** per one outlet). **Confirm before advising.**
+
+**The consequence for a studio is unusually clean:** in India the lowest-scope design is not the cheap option, it
+is the only lawful one — so Pattern 79 stops being a cost argument and becomes a compliance argument. The
+**token lifecycle** requirements (view, deregister, re-consent on reissue) are concrete, enumerable features that
+someone must build.
+
+**And this region supplies the fleet's nationality gate, now confirmed in retail payments.** An operator guide
+states there is **no direct merchant-acceptance path for foreign entities** for China's e-CNY, that a **PBOC
+licence requires a PRC entity and discretionary approval**, and that a January 2026 framework change expands
+domestic utility **without** opening a foreign-merchant route — so foreign operators work through licensed
+intermediaries. ⚠️ One secondary source; **no PBOC text was read.** This is the same **incorporation/nationality**
+gate the fleet catalogued in media, reproduced on a different plane in a different industry: **a gate no
+certificate, budget or architecture clears.**
+
+**Elsewhere in region:** PayPay added **UnionPay QR acceptance** across participating Japanese merchants in
+**September 2026** via HIVEX, letting UnionPay App users from the mainland, Hong Kong and Macau pay without
+installing PayPay (⚠️ "nationwide" describes PayPay's network, not universal UnionPay capability; UnionPay's own
+Japan merchant figure is on a ~10-year-old page and must not be quoted). Singapore is reported to prefer
+**voluntary, accountability-based AI governance** over prescriptive rules. Deloitte puts APAC at about
+**two-thirds of new global retail sales** over five years with agentic AI adoption at **~29% today → 76% within
+two years**; Bain's NRF APAC read is "the technology is ready, the organisations are not". ⚠️ Consultancy
+figures.
+
+**Opportunities, in priority order.**
+1. **The token lifecycle manager for India.** Consent capture with an additional factor, re-consent on reissue,
+   a customer-facing register of tokenised merchants, and deregistration across channels. **Mandated, enumerable,
+   PAN-free, and no open-source supply measured.** The strongest regional fit on this plane.
+2. **Cross-border CoFT migration** for retailers selling into India from foreign infrastructure — the October
+   2026 extension creates a dated remediation programme with a clear finish line.
+3. **Agentic checkout at volume**, built on the permissive spine (Pattern 79), in the region with the steepest
+   reported adoption curve.
+4. **China: advise, do not build acceptance.** Scope the intermediary relationship and say plainly that the
+   licence route requires a local entity and discretionary approval. **Do not promise an acceptance integration.**
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -3904,6 +4038,58 @@ rulebook it must satisfy is local and changing.** That gap is the engagement.
    door has the same two exposures; the proceedings are public and the parallel is exact.
 4. **Regional POS exception reporting**, for the same reason as every other region: no open supply, no biometric
    gate, and it works on data the retailer already owns in a market where camera analytics is about to get harder.
+#### Added 2026-12-02 (pass 20) — the payment-acceptance plane: the region with a deadline twelve days out, and the clearest measured failure in this KB
+
+**The dated, un-gated work is here, and it is immediate.** Banco de México's **Circular 9/2026**, published in the
+**DOF on 2026-06-17**, requires SPEI participants — banks and indirect participants — to **standardise how mobile
+transfers, DiMo, CoDi and QR payments are presented to customers**, with compliance by **2026-12-14**. That is
+**twelve days after this measurement.** ⚠️ Secondary reporting; Banxico's own publication was not read
+(`intel/trends.md` §10). A separate **bill** would let Banxico **require QR acceptance at POS terminals** and let
+the finance ministry name sectors accepting only digital payments — **not enacted. Do not scope against it.**
+
+**And the measured failure that should shape every pitch in this region.** Mexico's CoDi reported **21.8 million
+validated accounts** at end-September 2025 — which had produced **17.8 million transactions in six years of
+operation**. A later figure gives **23.2 million validated accounts, about 37% below a 37 million target**.
+**There are more enrolled accounts than lifetime transactions.** Commentary attributes it to incentives: because
+banks cannot charge fees, no institution other than Banxico has had reason to promote it.
+
+⇒ **This is the cleanest enrolment-versus-use gap in this KB**, and it is the opposite of the error pass 19 warned
+about: it is not a vendor's sample descriptor dressed as a market, it is two official-series counts that can be
+divided by each other. **The lesson generalises past Mexico: a rail being mandated is not a rail being used, and
+a retailer asked to accept one should be shown both numbers.** Adyen's 2026 figure that **42% of Mexican
+consumers now use AI assistants when shopping (up from 15% a year earlier)** sits beside it — consumer-side
+appetite running far ahead of rail-side habit.
+
+**Brazil continues to move fastest and its rulebook is contradictory in sources.** Pix Automático (recurring
+debit, launched June 2025) is reported at **R$1.2 bn monthly volume by June 2026** after a slow start;
+**Resolução BCB 505/2025** made it the required mechanism for authorising and cancelling cross-bank automatic
+debits; **IN BCB 746/2026** (published 2026-06-17, effective **2026-10-01**) lets customers raise or lower daily
+limits and configure recurring charges; **Resolução BCB 587** tightens fraud-marking responsibility, exempts
+institutions with **more than 500 000 active accounts** from mandatory Pix participation, and regulates hybrid
+billing from **February 2027**. ⚠️ **Sources conflict on the salary-account start (October 2026 vs 2027-07-01)
+and on whether Res. 587 took effect 2026-09-18.** Also: the central bank **dropped its plan to regulate "Pix
+Parcelado" in December 2025 and barred the name** for financial institutions — permitted forms are reported as
+*"Pix no crédito"* or *"Parcele no Pix"*. **That is a naming constraint a storefront can violate in a checkout
+string**, which makes it unusually cheap to get wrong.
+
+**Regional supply caveat.** A Google Cloud / R/GA 2026 study reports **80% of major LATAM e-commerce platforms
+show critical deficiencies in technical performance and AI adoption** — stated as a weakness, but for a studio it
+is the addressable population.
+
+**Opportunities, in priority order.**
+1. **The Circular 9/2026 presentation-conformance pass for Mexico.** A dated obligation, a defined surface
+   (how DiMo/CoDi/QR appear to the customer), **no certificate, no listing, no card data** — and a deadline
+   already inside the quarter. The smallest credible first engagement on this plane in any region.
+2. **The checkout-string linter for Brazil.** Validates instalment and Pix naming against the barred-terminology
+   rule, plus Pix Automático consent and limit semantics. Tiny build, real exposure, and it pairs with the
+   price-plane work already in this KB.
+3. **The rail-adoption instrument.** Publish enrolment *and* transaction counts per rail per market, so a
+   retailer's acceptance roadmap is built on usage rather than on mandates. The CoDi numbers are the worked
+   example.
+4. **Agentic checkout on the permissive spine** (Pattern 79), aimed at the 80% of platforms reported deficient —
+   and run through the acceptance-boundary diagram (Pattern 80) first, because card-present supply here is as
+   gated as everywhere else.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -4447,3 +4633,76 @@ The adjacent "product recall management software" segment is quoted by three ven
 a **range with the scope named** and the narrowest figure flagged as the best-documented. Recall *insurance*
 platforms (~$4.8 B) and "AI recall prediction" (~$2.1 B) are **different categories** and must not be used to size
 this one.
+
+### Added 2026-12-02 (pass 20) — positioning that follows from the payment-acceptance plane
+
+**The one-line pitch.** *Globant can build everything around the card — the basket, the routing, the retries, the
+disputes, the device fleet, the surcharge logic — and we will show you in one diagram exactly where the card
+networks' certification wall starts, so you never pay us to walk into it.*
+
+**Why this plane deserves a studio's attention.** It completes a **three-invariant story** that very few vendors
+can tell, and all three are enforceable in the design rather than promised in a deck:
+
+- *The AI may read the weight but never set the price* (pass 17)
+- *The AI may prepare the notification but never make it* (pass 18)
+- *The AI may assemble the basket but never touch the PAN* (pass 20)
+
+**A self-checkout lane that weighs loose produce, sells a recalled item and takes a card engages all three at
+once.** That single lane, drawn on one page, is the most persuasive artefact this studio can bring to a
+regulated-retail conversation — and every retailer in the world operates one.
+
+**The five things to say in the room, in order:**
+
+1. **"The wall in payments is not a regulator's — it belongs to the buyers."** Device listing, kernel
+   certification on specific hardware, and the acquirer's permission are three separate approvals set by a
+   consortium of card networks. **No deregulation removes them, and no budget shortens them.** This is the
+   seventh gate type in our catalogue and the hardest one commercially.
+2. **"Don't take our word for it — the open-source projects say it themselves."** `greenboxal/emv-kernel`'s
+   README: *"Without certification … no acquirer will permit a transaction to be processed in its network."*
+   `vicente-da-silva/dcemv` asks for a certified-hardware partner. **This is the only gate in our catalogue the
+   commons documents itself**, which means the evidence is not a consultant's caveat.
+3. **"The cheapest big win is to stop touching the card at all."** Put capture on a listed device or a hosted
+   field; the till receives a token. Hyperswitch (Apache-2.0) plus its card vault (181 files — small enough to
+   review before your security board) does this with permissive code that shipped this week. **In India this is
+   not an optimisation, it is reported to be the law.**
+4. **"Your Odoo POS has an AGPL problem you have not been told about."** The only open module reaching a physical
+   terminal is **AGPL-3.0**, read first-hand from its manifest. The suite being LGPL-3.0 does not settle it. Three
+   legitimate remediations exist; finding out in month three is not one of them.
+5. **"Ask any vendor quoting you a PCI or device date where they read it."** We will tell you plainly that we did
+   not: those hosts are outside our research network, so we publish **no clause number, no SAQ eligibility rule
+   and no approval date**. Everything we *did* publish, we measured — 17 repositories, licence bytes with
+   sha256, commit dates, tree sizes, URLs re-resolved at publish time.
+
+**What we can build, with the open parts named.** [`juspay/hyperswitch`](https://github.com/juspay/hyperswitch)
+(Apache-2.0, 11 358 B · `cfc7749b96f6`, 4 925 files) and
+[`juspay/hyperswitch-card-vault`](https://github.com/juspay/hyperswitch-card-vault) (Apache-2.0, 11 357 B ·
+`c71d239df917`, 181 files) for orchestration and vaulting;
+[`killbill/killbill`](https://github.com/killbill/killbill) (Apache-2.0, 11 357 B · `58d1e17ffe51`, 2 099 files)
+for the billing ledger, with its *Aviate* commercial boundary scoped explicitly;
+[`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) (MIT, 2 537 B · `d0feb2cbd116`)
+as the most permissive real till. Over a socket and never linked: Odoo Community (**LGPL-3.0**) or ERPNext
+(**GPL-3.0**). On top, the four things that **exist nowhere**: the surcharge rules engine (North America), the
+token lifecycle manager (India), the Circular 9/2026 presentation linter (Mexico) and the **terminal estate
+manager** (Pattern 81 — global, ungated, renewal-driven).
+
+**The gap that is a product, not a pitch.** There is **no open-source terminal estate manager** — device
+inventory against approval horizons, firmware baselines, key custody, tamper and inspection evidence, per-country
+acquirer mapping. Unlike pass 17's scale-fleet gap and pass 18's partly-gated recall system, this one is **not
+gated at all**: it touches no card data, needs no listing, and is built from the client's own asset and incident
+data. It is the single cleanest build on this plane, and the expiry dates it tracks are set by a consortium that
+has moved them before — which makes it a renewal product rather than a project.
+
+**What not to promise.** No PCI DSS or EMVCo requirement, no SAQ determination, no merchant level, no device
+approval or listing status, and no certification timeline. **Twelve consecutive fleet passes have now run without
+primary regulatory or standards text**, and the cause is named and stable: the standards hosts — and even a US
+state-treasurer mirror of the SAQ — are outside this session's network allowlist. Also **do not state that the US
+interchange settlement is final** (preliminary vs final is disputed and ~1 000 merchants objected), **do not
+quote a surcharge right without the state cap beside it**, **do not cite a Brazilian Pix effective date without
+checking the BCB** (sources conflict), and **do not scope against Mexico's QR mandate** — it is a bill.
+
+**And the sizing, answered honestly.** This KB publishes **no figure** for retail card-acceptance tooling or
+merchant compliance spend. The adjacent *payment security, global, all verticals* segment is the
+best-supported number on this plane — four houses independently cluster at **~$39–42 bn for 2026** — and it must
+be quoted with that scope attached, because it is neither retail-specific nor addressable. The only PCI-labelled
+series located **contradicts itself on its own page by roughly 19×** ($47.8 bn for 2025 alongside $2.5 bn for
+2024) and is unusable; two "PCI compliance software" figures differ by ~1.7× under one label.

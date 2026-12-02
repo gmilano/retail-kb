@@ -10,6 +10,52 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 20) — the payment-acceptance plane: a live permissive spine, a dormant gated commons, and the one open door to a terminal is AGPL
+
+**The infrastructure picture on this plane splits cleanly by whether a component can hold a card number**, and
+the split is total. Measured 2026-12-02; licences read as bytes and classified by **document title**, not by
+keyword.
+
+### Live and permissive — and never touches the card
+
+| Repo | Licence (bytes · sha256) | Last commit | Files |
+|---|---|---|---|
+| [juspay/hyperswitch](https://github.com/juspay/hyperswitch) | Apache-2.0 (11 358 B · `cfc7749b96f6`) | 2026-12-02 | 4 925 |
+| [juspay/hyperswitch-card-vault](https://github.com/juspay/hyperswitch-card-vault) | Apache-2.0 (11 357 B · `c71d239df917`) | 2026-11-26 | 181 |
+| [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 (11 357 B · `58d1e17ffe51`) | 2026-11-25 | 2 099 |
+
+### The platform layer — and the backwards licence gradient
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | Note |
+|---|---|---|---|---|
+| [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | **MIT** (2 537 B · `d0feb2cbd116`) | 2026-12-02 | 1 743 | Most permissive real till. Four copyright holders. |
+| [OCA/pos](https://github.com/OCA/pos) | **AGPL-3.0** (34 523 B · `0d96a4ff68ad`) | 2026-11-25 | 158 | ⚠️ `pos_payment_terminal` manifest declares `"license": "AGPL-3"` — **the only open path to a physical terminal, and the most restrictive licence in the stack.** |
+| [aashishvashisht6/EasyPOS](https://github.com/aashishvashisht6/EasyPOS) | **MIT** (1 064 B · `bfdbe20fd951`) | 2026-10-28 | 299 | ⚠️ Terminal integration is the author's **stated future work**, not shipped. |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43 529 B · `abc09dad5f84`) | not measured | not measured | ⚠️ **Correction** — our first classifier said AGPL-3.0. See `intel/trends.md` §7. |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (34 916 B · `f333043685c8`) | not measured | not measured | Grant in `license.txt`, lower-case. Same correction applies. |
+
+### The gated commons — dormant, and fenced by its own documentation
+
+Nine card-present repos: **zero permissive**, **four with no licence grant at all**, eight last touched
+2014–2023. Full table with READMEs quoted in `agents/top.md` (pass 20). The two most complete state that no
+acquirer will process their transactions and that kernels belong on certified secure hardware. **Useful as
+simulators and test benches; not a route to acceptance.**
+
+Notable byte findings: `lumag/emv-tools` carries GPL-2.0 in **`COPYING`** (no `LICENSE` in the tree) and its
+bytes are **identical to `strexp/card42`'s `LICENSE`** — 26 530 B · `dc626520dcd5` for both.
+`vicente-da-silva/dcemv` has **1 root licence file and 6 below it** (vendored), which a recursive filename search
+scores as licensed seven times.
+
+**⚠️ Hash or nothing, demonstrated at its sharpest.** Kill Bill and Hyperswitch Card Vault both carry Apache-2.0
+at **exactly 11 357 B** with **different sha256**. The cause, from the diff: Kill Bill's file has a **leading
+blank line** and **no trailing newline** — two one-byte edits that **cancel out in the byte count**. A size-only
+comparator merges them. And `c71d239df917` is now confirmed in a **fifth** unrelated repo in this KB, measured
+two passes apart on a different plane — the digest identifies a canonical upstream text, not a fork.
+
+**Limits:** no stars/forks/issues obtainable (proxy refuses `api.github.com` for unattached repos); none
+published. **17/17 URLs re-resolved at publish time, 3/3 negative controls dead.** No PCI SSC or EMVCo document
+was read — those hosts are outside the session's allowlist (`intel/trends.md` §10).
+
 ## 2026-12-02 (pass 19) — the in-store loss plane: a deep permissive substrate, one real retail pipeline, and nothing at all on the till
 
 **Measurement channel, stated because it changes what follows.** `api.github.com` **403**, `github.com` HTML

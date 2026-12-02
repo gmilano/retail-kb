@@ -2570,3 +2570,87 @@ that is in common use.
   35 148 B this KB has twice recorded.
 - **GPL-2.0 at 18 092 B** (`ZoneMinder`) — a family this KB had not previously measured, and it lands 4 bytes from
   a recorded Apache length.
+
+## 2026-12-02 (pass 20) — the payment-acceptance plane: foundations, sorted by which side of the PAN they sit on
+
+**Sort the layer by the PAN, not by capability.** On every other plane in this KB the question about a foundation
+is "how permissive is it". Here that question is second. The first is **does this component ever hold a primary
+account number** — because that answer decides the client's assessment scope, and in one region it decides
+legality. Three bands follow, measured 2026-12-02.
+
+### Band 1 — Never touches the PAN (build freely, permissive, live)
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | Why it is foundational here |
+|---|---|---|---|---|
+| [juspay/hyperswitch](https://github.com/juspay/hyperswitch) | Apache-2.0 (11 358 B · `cfc7749b96f6`) | 2026-12-02 | 4 925 | The orchestration spine: connector library, routing rules, success-rate gateway selection, retries, observability. Committed to **on the day of measurement**. |
+| [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 (11 357 B · `58d1e17ffe51`) | 2026-11-25 | 2 099 | Billing/subscription ledger. ⚠️ **Open core** — the README names a separate commercial *Aviate* licence. The open edition is genuinely Apache-2.0; scope the boundary explicitly. |
+
+### Band 2 — Holds the PAN *so the client does not* (the invariant made concrete)
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | Why it is foundational here |
+|---|---|---|---|---|
+| [juspay/hyperswitch-card-vault](https://github.com/juspay/hyperswitch-card-vault) | Apache-2.0 (11 357 B · `c71d239df917`) | 2026-11-26 | 181 | A deliberately small, separately-repo'd vault: JWE encryption, custodian key management. Supports **bring-your-own-vault** (the README names VGS and TokenEx) so an incumbent vault can stay in place. 181 files — small enough to actually review. |
+
+**Read this before you quote it.** The vault's README claims it is *"built with a GDPR compliant … (PII) storage
+and secure encryption algorithms to be fully compliant with PCI DSS requirements."* That is the **vendor's own
+claim about its software**, and it is not the same thing as the client's environment being compliant. Compliance
+attaches to a *deployment*, and the vendor's own material elsewhere distinguishes its hosted offering from a
+self-installed one. **Never relay a repo's self-description as an assessment outcome.**
+
+### Band 3 — The gated band: cannot be shipped into an acceptance path, whatever its licence says
+
+The nine card-present repos are tabulated with their READMEs quoted in `agents/top.md` (pass 20). As foundations,
+the honest summary is: **they found no permissive supply at all**, and the two most complete state in their own
+documentation that no acquirer will process their transactions and that kernels belong on certified secure
+hardware. Treat them as **reference implementations and test harnesses** — which is real value for building a
+simulator, a protocol-level test bench or training material — and not as a path to acceptance.
+
+### The commerce platforms, re-measured on this plane — and two corrections to the public record
+
+The platform layer matters here because it decides **where the PAN enters the estate**. Licences below were read
+as bytes from each project's own tree on 2026-12-02.
+
+| Platform | Licence (bytes · sha256), **classified by document title** | Last commit | Files | Position relative to the PAN |
+|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43 529 B · `abc09dad5f84`) | not measured | not measured | Community edition. The file states Odoo is published under LGPLv3 and **bundles the GPL text** because "the LGPL is a set of additional permissions on top of the GPL" — which is exactly why its byte count is so large. |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (34 916 B · `f333043685c8`, file `license.txt`) | not measured | not measured | System of record. Keep it over a socket, never linked. ⚠️ Grant lives in `license.txt`, lower-case. |
+| [OCA/pos](https://github.com/OCA/pos) | **AGPL-3.0** (34 523 B · `0d96a4ff68ad`) | 2026-11-25 | 158 | ⚠️ **The single most important licence fact on this plane** — see below. |
+| [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | **MIT** (2 537 B · `d0feb2cbd116`) | 2026-12-02 | 1 743 | Standalone POS, actively committed. **Dispute resolved** — see below. |
+| [aashishvashisht6/EasyPOS](https://github.com/aashishvashisht6/EasyPOS) | **MIT** (1 064 B · `bfdbe20fd951`) | 2026-10-28 | 299 | POS UI on ERPNext/Frappe. ⚠️ Its own author lists physical card/UPI terminal integration as **planned future work, not a shipped feature** — do not scope it as existing. |
+
+**⚠️ The AGPL-3.0 finding, and it is the one to carry into a client conversation.** The only open-source route
+from an Odoo POS to a physical card terminal is OCA's `pos_payment_terminal` module, whose `__manifest__.py`
+(branch `18.0`, 969 B, read first-hand) declares `"license": "AGPL-3"` with the header *"License AGPL-3.0 or
+later"*. So on this plane the licence gradient runs **the wrong way**: the permissive components sit where the
+card is absent, and **the one open component that reaches the physical terminal carries the most restrictive
+licence in the whole stack** — network copyleft, the one that actually reaches a hosted deliverable. A studio that
+assumes "Odoo is LGPL, so the POS is fine" will be wrong at precisely the module that touches the terminal.
+
+**Correction 1 — OSPOS is MIT, and the public record disagreed with itself.** Secondary sources listed
+`opensourcepos/opensourcepos` as MIT *and* as GPL-3.0. Read as bytes: **MIT, 2 537 B, `d0feb2cbd116`.** Note the
+size — **2.4× the canonical MIT length**, because the file carries **four separate copyright holders**
+(`jekkos`, `objecttothis`, `odiea` and one further line). MIT is not a fixed-length file, and this KB's earlier
+observation that several MIT grants were "exactly 1070 bytes" must not harden into an assumption: this pass
+measured MIT at **1 064 B** and **2 537 B** as well.
+
+**Correction 2 — Odoo Community is LGPL-3.0, not AGPL-3.0, and the error was in our own instrument.** See
+`intel/trends.md` §7. It is recorded here because the consequence is commercial: LGPL-3.0 permits the socket-and-link
+architecture this KB recommends everywhere, and AGPL-3.0 would not.
+
+### Calibration carried forward — and a cross-pass, cross-plane confirmation
+
+- **Apache-2.0 at 11 357 B now has TWO distinct sha256 values in this KB**: `c71d239df917` (hyperswitch-card-vault,
+  and already recorded in this file's earlier passes for `gc-management`, `recall-relay` and two others) and
+  `58d1e17ffe51` (Kill Bill). **Same length, different bytes.** The diff is two compensating one-byte edits — Kill
+  Bill's file carries a leading blank line and omits the trailing newline. ⚠️ **A size-only comparator merges
+  these two files. A sha256 separates them.** This is the cleanest demonstration of *hash or nothing* the fleet has
+  produced, because the collision is *caused* by offsetting edits rather than by coincidence.
+- **`c71d239df917` is now confirmed in a fifth unrelated repo, measured two passes apart, on a different plane.**
+  That is the instrument reproducing, not a fork: the digest identifies a real canonical upstream text.
+- **Apache-2.0 also appears at 11 358 B** (`cfc7749b96f6`, Hyperswitch) — one byte from the above pair.
+- **GPL-2.0 at 26 530 B (`dc626520dcd5`) is byte-identical across two unrelated owners** (`strexp/card42` as
+  `LICENSE`, `lumag/emv-tools` as `COPYING`), and **GPL-2.0 at 18 027 B** (`a45d0bb572ed`) is a third, much
+  shorter variant. This KB had previously recorded GPL-2.0 at 18 092 B — **65 bytes away, and a different file.**
+- **GPL-3.0 now sits in four measured lengths in this KB**: 34 519 B (`d8de517917a5`), 34 916 B
+  (`f333043685c8`), 35 120 B (`fe3eea6c599e`) and the 35 147/35 148 B family recorded in earlier passes and
+  cross-calibrated against healthcare and media. **Four lengths, four digests, one licence family.**

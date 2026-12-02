@@ -1551,3 +1551,80 @@ boundary that follows is not a style preference:
   `96fd5a60c362`) and [`facebookresearch/EgoBlur`](https://github.com/facebookresearch/EgoBlur) (Apache-2.0,
   11 357 B, `c71d239df917`, 2026-11-14, 41 files) both exist and are permissive. Blurring on the way out protects a
   disclosure; blurring on the way in changes what you are holding.
+
+## 2026-12-02 (pass 20) — the payment-acceptance & card-present plane: the agent layer may assemble the basket, never touch the PAN
+
+**The invariant, and it is the third in the series.** Pass 17: *the AI may read the weight but never set the
+price.* Pass 18: *the AI may prepare the notification but never make it.* Pass 20: **the AI may assemble the
+basket but must never touch the PAN.** Unlike the first two, this one is not only enforceable in the design — in
+**India it is the law**, and everywhere else it is the single largest cost reduction available to the client (see
+`intel/market.md`, APAC and `intel/trends.md` §3).
+
+**Why this plane was opened, and the census that selected it.** Anchored census over 1 452 514 characters of this
+KB's corpus, **both halves anchored** (body text *and* headings), as pass 19 established: `PCI DSS` **0**,
+`EMV` **0**, `P2PE` **0**, `QSA` **0**, `ASV` **0**, `PED` **0**, `payment terminal` **0**, `card present` **0**,
+`3DS` **0**, `SCA` **0**. ⚠️ **And the three terms that made the plane look covered were all collisions** — see
+`intel/trends.md` §8 before trusting any census on this plane.
+
+### Tier 1 — Permissive, live, and usable *because the card is not present*
+
+| Agent / service | Repo | Licence (bytes · sha256) | Last commit | Files | What it actually is |
+|---|---|---|---|---|---|
+| Hyperswitch | [juspay/hyperswitch](https://github.com/juspay/hyperswitch) | Apache-2.0 (11 358 B · `cfc7749b96f6`) + `NOTICE` (176 B · `a2f7e64590e3`) | 2026-12-02 | 4 925 | Rust payment orchestrator: routing, retries, vaulting, observability, unified connector library. The live centre of this plane. |
+| Hyperswitch Card Vault | [juspay/hyperswitch-card-vault](https://github.com/juspay/hyperswitch-card-vault) | Apache-2.0 (11 357 B · `c71d239df917`) | 2026-11-26 | 181 | Separate-repo card vault, JWE encryption, custodian key management. **This is the component that implements the invariant.** |
+| Kill Bill | [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 (11 357 B · `58d1e17ffe51`) | 2026-11-25 | 2 099 | Subscription and billing platform. Open core: the README names a separate commercial **Aviate** licence for the enterprise edition — read that boundary before scoping. |
+
+**Three permissive repos, all committed to within the last seven days.** That is the whole of the usable
+permissive supply on this plane, and every one of it sits on the side of the transaction where **the card is not
+physically present**.
+
+### Tier 2 — The card-present commons: real code, and it tells you itself that you cannot ship it
+
+**Read the last column before reading anything else.** These are not low-quality projects. Several are careful
+implementations. They are *fenced*, and — uniquely in this KB's seven gate types — **the fence is documented by
+the authors, in their own READMEs**, which is why this table quotes them rather than describing them.
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | What it is, and what its own README says |
+|---|---|---|---|---|
+| [strexp/card42](https://github.com/strexp/card42) | GPL-2.0 (26 530 B · `dc626520dcd5`) | 2026-11-05 | 565 | EMV + eMRTD, contact kernel and contactless Entry Point, Java Card applet plus host stack. **The only card-present repo in this census that is actually alive.** Card-side and test-oriented. |
+| [lumag/emv-tools](https://github.com/lumag/emv-tools) | GPL-2.0 `COPYING` (26 530 B · `dc626520dcd5`) | 2019-10-27 | 84 | EMV protocol tooling library. ⚠️ Its grant lives in `COPYING`, **not** `LICENSE` — and its bytes are **identical to card42's**. See `intel/trends.md` §6. |
+| [vicente-da-silva/dcemv](https://github.com/vicente-da-silva/dcemv) | GPL-3.0 (34 519 B · `d8de517917a5`) | 2020-12-03 | 1 988 | The most complete stack found: contactless kernels 1/2/3 (EMV 2.6), contact kernel (EMV 4.3), terminal and card applets. README asks for *"vendors making EMV level 1 certified hardware … interested in integrating this kernel onto their devices"* — i.e. **the project cannot cross the gate by itself.** ⚠️ 6 further licence files below root (vendored). |
+| [greenboxal/emv-kernel](https://github.com/greenboxal/emv-kernel) | ⚠️ **NO LICENCE FILE** — README §License reads `MIT.` and names no copyright holder | 2020-01-30 | 184 | Go EMV 4.3 kernel. README, verbatim: *"Without certification (even with TBH), no acquirer will permit a transaction to be processed in its network. Also, typical EMV kernels are implemented by Point of Sale manufacturers and always run on secure hardware (as per the EMV Book and PCI PTS)."* **Quote this to a client, not us.** |
+| [Toysoft/emv-kernel](https://github.com/Toysoft/emv-kernel) | ⚠️ **NO LICENCE FILE** (same README defect, inherited) | 2018-09-10 | 184 | Fork of the above. **Same 184 files, but 17 months older than its upstream** — a name-based or popularity-based pick can land here. Prefer the upstream. |
+| [MohamedHassanNasr/emv](https://github.com/MohamedHassanNasr/emv) | ⚠️ **NO LICENCE FILE, and no licence word anywhere in the README** | 2021-03-10 | 39 | Contactless Kernel 2 + Kernel 3 in modern C++. README: *"Some features are not fully implemented, like RRP, Magstripe, IDS, nor is the code certified."* |
+| [caiotavares/emv](https://github.com/caiotavares/emv) | ⚠️ **NO LICENCE FILE, none in README** | 2023-07-17 | 30 | Read/write access to payment cards — tooling, not a terminal kernel. |
+| [merlokk/PCSCEMV](https://github.com/merlokk/PCSCEMV) | GPL-2.0 (18 027 B · `a45d0bb572ed`) | 2017-12-07 | 24 | Delphi kernel, card ATS through to a simulated issuer. |
+| [Elyotna/EMV](https://github.com/Elyotna/EMV) | GPL-3.0 (35 120 B · `fe3eea6c599e`) | 2014-05-21 | 21 | C++ smartcard kernel. Oldest artefact on the plane. |
+
+**Nine repos measured on the card-present side. Permissive: zero.** Four carry **no licence grant at all** (so the
+default is *all rights reserved* — they are not usable, whatever a catalogue says), and five are copyleft
+(GPL-2.0 ×3, GPL-3.0 ×2). Eight of nine were last touched between **2014 and 2023**.
+
+### The controlled test, and it is the finding of this pass
+
+Same retailer. Same shopper. Same basket. Same store. Same week. **The only variable is whether the card is
+physically present.**
+
+- **Card not present:** three Apache-2.0 repos, all committed within seven days, a vault built expressly to keep
+  the PAN out of the client's estate, and no certificate required to deploy any of it.
+- **Card present:** nine repos, **zero permissive**, eight dormant, and the two most complete ones state in their
+  own READMEs that no acquirer will accept them and that kernels belong on certified secure hardware.
+
+Nothing about the shopper, the merchant, the country or the basket changes across that line. **What changes is
+who must approve the code** — and that is a structural fact about the plane, not a maturity gap that another year
+of open-source effort will close.
+
+### What this means for the agent layer, concretely
+
+There is **no retail payment-acceptance *agent*** in this census, and we are not going to invent one to fill a
+row. What exists is **orchestration** (Hyperswitch), **vaulting** (Hyperswitch Card Vault), **billing**
+(Kill Bill) and a **fenced kernel commons**. The agent-shaped work on this plane is therefore everything that
+happens *around* the PAN and never to it: basket assembly, routing choice, retry strategy, dispute preparation,
+reconciliation, exception review. Patterns 79–81 wire exactly that.
+
+**Do not promise, from this pass:** any PCI DSS clause number, any SAQ eligibility determination, any PTS or MPoC
+date, or the contents of any approved-device list. **Twelve consecutive fleet passes have now run without primary
+regulatory or standards text**, and this pass names the cause precisely: `www.pcisecuritystandards.org`,
+`listings.pcisecuritystandards.org`, `www.emvco.com`, `www.sec.gov` and a state-treasurer mirror of the SAQ
+(`treasurer.nebraska.gov`) are **outside this session's network allowlist** (`getaddrinfo ENOTFOUND` / proxy 403,
+not a site error). Every standards detail below is **secondary and labelled as such**.

@@ -10,6 +10,40 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 20) — the payment-acceptance plane: 17 repos measured, 0 stars obtainable, and the commons documents its own ceiling
+
+**Agent-facing supply on this plane is three repos wide, and all three sit on the side of the transaction where
+the card is absent.** There is **no retail payment-acceptance agent** in this census and none was invented to
+fill a row.
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | What it is |
+|---|---|---|---|---|
+| [juspay/hyperswitch](https://github.com/juspay/hyperswitch) | Apache-2.0 (11 358 B · `cfc7749b96f6`) | 2026-12-02 | 4 925 | Rust payment orchestrator — routing, retries, vaulting, observability. Committed to on the measurement date. |
+| [juspay/hyperswitch-card-vault](https://github.com/juspay/hyperswitch-card-vault) | Apache-2.0 (11 357 B · `c71d239df917`) | 2026-11-26 | 181 | Card vault, JWE encryption, custodian keys, bring-your-own-vault. The component that implements *the agent never touches the PAN*. |
+| [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 (11 357 B · `58d1e17ffe51`) | 2026-11-25 | 2 099 | Billing/subscription ledger. ⚠️ Open core — README names a separate commercial *Aviate* licence. |
+
+**New this week on the gated side: nothing, and that is the measurement.** Of nine card-present repos, exactly
+one (`strexp/card42`, 2026-11-05, GPL-2.0) has been touched this year; the other eight were last committed
+between **2014 and 2023**. The gated side of this plane is a graveyard while the ungated side ships daily.
+
+**⚠️ The quote to carry to a client, from the commons itself** — `greenboxal/emv-kernel`'s README:
+*"Without certification (even with TBH), no acquirer will permit a transaction to be processed in its network."*
+This is the first gate in the fleet's catalogue that the open-source projects document themselves. Quote them,
+not us.
+
+**⚠️ Two licence rows that would be wrong in any catalogue built from metadata.** `greenboxal/emv-kernel` is
+listed by secondary sources as **MIT**; measured, it has **no licence file in 184 tracked files** and its README
+§License is the bare word `MIT.` with **no copyright holder** — unexecutable as a licence. And
+`opensourcepos/opensourcepos`, listed variously as MIT and GPL-3.0, is **MIT (2 537 B · `d0feb2cbd116`)** with
+**four copyright holders**, which is why it is 2.4× the canonical MIT length.
+
+**Measurement limits, unchanged and stated:** **no star, fork or issue count was obtainable** — `api.github.com`
+is refused through this session's proxy for unattached repos — so none is published. Substitute signals are last
+commit date, tracked-file count and licence bytes + sha256, all first-hand. **17/17 published URLs re-resolved
+with `git ls-remote` at publish time; 3/3 negative controls correctly dead.** Census note: an **anchored** census
+still reported 15 false hits on this plane (`interchange`, `tokeni`, `PTS` — all homonyms from other planes); see
+`intel/trends.md` §8.
+
 ## 2026-12-02 (pass 19) — the loss-prevention plane: 36 slugs measured, 0 stars obtainable, and the only production-grade repo pins an AGPL dependency
 
 **What moved this week.** Measured by clone, not by claim. `blakeblackshear/frigate` (MIT, 3 351 files),

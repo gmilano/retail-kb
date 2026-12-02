@@ -2647,3 +2647,239 @@ series was retracted in part and then discontinued, and no replacement publishes
 as today's, or a sample descriptor as a market size, is the error this section exists to prevent** — and on this
 plane it is not merely sloppy, it is the precise error that cost Mercadona €2.5 M: presenting usefulness as
 necessity on evidence that does not support it.
+
+## Added 2026-12-02 (pass 20) — the payment-acceptance & card-present plane: the seventh gate type, and the only one the commons documents itself
+
+### 1. The gate catalogue gains its seventh type, and this one is imposed by the buyers
+
+Retail's catalogue so far: **type approval** (pass 17, legal metrology), **standing to file** (pass 18, recall),
+**nothing to apply for** (pass 19, in-store loss). This pass adds:
+
+> **CERTIFICATION AND APPROVED-DEVICE LISTING, STACKED THREE DEEP, IMPOSED BY A CONSORTIUM OF BUYERS.**
+
+Three independent approvals sit between working code and a processed transaction, and clearing one does nothing
+for the others:
+
+1. **The device** must be on the approved-device list maintained by the standards body the card networks founded.
+2. **The kernel** must be certified against a specification, **on specific hardware** — not in the abstract.
+3. **The acquirer** must permit it on its network. This is the one no certificate alone resolves.
+
+**Why this type is harder than a regulator's.** It is the same structural conclusion the fleet reached in media:
+a buyers' consortium sets these rules, so **no liberalisation removes them** — there is no legislature to lobby
+and no deregulatory cycle to wait for. Unlike pass 18's gate, the bottleneck is not a regulator's engineering
+capacity; unlike pass 17's, it cannot be routed around architecturally. It can only be **bought from someone who
+already holds it**, or **avoided by not touching the card**.
+
+### 2. What makes this gate unique in the whole fleet: the commons announces its own ceiling
+
+Across six prior retail gates and three media gates, the gate had to be *discovered* — in licence small print
+(media's PEAT), in a regulation, in a device list. **Here the open-source projects document it themselves, in
+their own READMEs**, which makes it the most honest commons this KB has measured and the easiest to explain to a
+client:
+
+> *"Without certification (even with TBH), no acquirer will permit a transaction to be processed in its network.
+> Also, typical EMV kernels are implemented by Point of Sale manufacturers and always run on secure hardware
+> (as per the EMV Book and PCI PTS)."* — `greenboxal/emv-kernel`, README
+
+> *"In order to use these kernels in a production environment where association cards are going to be accepted,
+> the kernel needs to be certified on specific hardware. If there are any vendors making EMV level 1 certified
+> hardware and who are interested in integrating this kernel onto their devices, please contact me."*
+> — `vicente-da-silva/dcemv`, README
+
+> *"Some features are not fully implemented, like RRP, Magstripe, IDS, nor is the code certified."*
+> — `MohamedHassanNasr/emv`, README
+
+**Compare this with media's PEAT finding.** There, a tool advertised as "open source except for a proprietary
+analysis engine" turned out to have an engine copyrighted by the incumbent hardware vendor, with terms
+forbidding commercial evaluation — a *concealed* closure. Here the closure is **stated on the front page**.
+⇒ A standing rule for the fleet: **when a commons documents its own ceiling, quote the commons.** It is the
+cheapest and most credible evidence a studio can bring, because it cannot be read as the consultant's excuse.
+
+### 3. The controlled test ran inside a single transaction — and in one region the invariant is law
+
+Same retailer, same shopper, same basket, same store, same week. **The only variable is whether the card is
+physically present.**
+
+| | Card **not** present | Card present |
+|---|---|---|
+| Repos measured | 3 | 9 |
+| Permissive licence | **3 of 3** (Apache-2.0) | **0 of 9** |
+| No licence grant at all | 0 | **4** |
+| Last commit within 7 days | **3 of 3** | 1 of 9 |
+| Dormant (2014–2023) | 0 | **8 of 9** |
+| Certificate required to deploy | none | device + kernel + acquirer |
+
+This is the third consecutive fleet pass to find its central result in a **controlled comparison where only one
+variable moves** (media pass 71: one delivery spec permitting any tool for automated QC but a listed device for
+photosensitivity; pass 70: accreditation and nationality). The method is now established: **look for the place
+where the same buyer, in the same document or the same transaction, treats two near-identical things
+differently. The difference names the gate.**
+
+**And the invariant is not merely good architecture — in India it is the rule.** Secondary reporting on the RBI's
+2026 consolidated card directions (25 earlier circulars merged into one framework) states that entities in the
+card payment chain **other than issuers and networks are prohibited from storing actual card data** for
+card-not-present transactions, with only the last four digits and issuer name retained for reconciliation, and
+that card-on-file tokenisation was extended to **cross-border** e-commerce in October 2026 so card details are
+not stored on foreign merchants' servers. ⚠️ **The RBI circular text was not read** — see §10. But the direction
+of travel is unambiguous and it points the same way as the architecture: **the lowest-scope design is becoming
+the only lawful one.**
+
+### 4. The licence gradient runs backwards on this plane, and it is a commercial fact
+
+Everywhere else in this KB, permissive components sit at the edges and copyleft in the core, so the
+socket-and-link pattern resolves it. Here the gradient inverts: **the permissive components sit where the card is
+absent, and the single open component that reaches a physical card terminal is AGPL-3.0** — OCA's
+`pos_payment_terminal`, whose manifest declares `"license": "AGPL-3"` (read first-hand, branch `18.0`, 969 B).
+
+So "Odoo Community is LGPL-3.0, so our POS work is fine" is **wrong at exactly the module that touches the
+terminal**. Network copyleft is the one licence family that actually reaches a hosted deliverable, and on this
+plane it guards the one door that matters. There is **no permissive, maintained, open-source path from a POS to a
+physical card reader.**
+
+### 5. Where the gate is moving, and why that is the product rather than the risk
+
+The gate is not static, and the client controls none of it. Secondary sources report that the approved-device
+horizon for one widely-deployed device generation was **extended from 2026-04-30 to 2027-04-30**, that the
+extension **does not permit new approvals** under that generation, that new submissions under the older SoftPOS
+routes **closed during 2026** in favour of the consolidated mobile standard, and that the mobile standard carries
+a fixed-term listing with annual assessment. ⚠️ **Not one of these dates was verified** (see §10).
+
+**Read the structure, not the dates.** A buyers' consortium sets expiry schedules, has moved them before, and
+will move them again. The retailer must plan capital against dates it cannot negotiate. **That is precisely why
+an estate-tracking tool is valuable** (Pattern 81) — not despite the dates moving, but because they move.
+
+### 6. Two licence-metadata failure modes reproduced in new families, and a new one found
+
+Reproduced from media, in families media did not cover:
+
+- **The grant under a non-standard filename.** `lumag/emv-tools` carries its GPL-2.0 in **`COPYING`**, with **no
+  `LICENSE` anywhere**. A detector keyed on the filename `LICENSE` reports it **unlicensed** — the same
+  two-signed error media found on `bavc/qctools`: either a good tool is discarded, or a copyleft work is waved
+  into a proprietary deliverable.
+- **The byte-identical grant across unrelated owners.** That same `COPYING` is **byte-identical** to
+  `strexp/card42`'s `LICENSE` — **26 530 B, `dc626520dcd5`, both** — different owners, different filenames,
+  identical bytes. ⚠️ And note the trap: a dedupe-by-hash would conclude "one licence, applied consistently",
+  which is true of the *text* and says nothing about the *works*.
+- **Vendored grants below root.** `vicente-da-silva/dcemv` has **1 root licence file and 6 below it**. A
+  recursive `find -iname 'licen*'` scores it as licensed seven times over. **Count by location: only the root
+  (or the path the manifest names) grants on *this* work.**
+
+**New — the seventh failure mode in the fleet catalogue: THE LICENCE THAT EXISTS ONLY AS A README ASSERTION.**
+`greenboxal/emv-kernel` has **zero licence files across 184 tracked files**, and its README §License is the bare
+word **`MIT.`** — no copyright holder, no year, no grant text. This is not "sources disagree". MIT **requires the
+copyright notice to be reproduced**, and there is no notice to reproduce, so the licence is **unexecutable as
+written**. A file-based scanner says "unlicensed"; a metadata/README scanner says "MIT"; **both are defensible and
+the repo is unusable either way.** Its fork `Toysoft/emv-kernel` inherits the identical README, so the defect
+propagates. ⇒ **Record the licence's artefact, not just its name. A licence with no holder is not a licence.**
+
+### 7. ⚠️ CORRECTION TO OUR OWN INSTRUMENT — a keyword licence classifier mislabels the entire GPL family as AGPL
+
+This pass's first licence classifier matched content keywords in order and tested `"gnu affero"` before
+`"gnu lesser"`. **GPL-3.0 section 13 is titled *"Use with the GNU Affero General Public License"*.** Therefore
+**every GPL-3.0 and LGPL-3.0 file was reported as AGPL-3.0.** Measured consequences, before correction:
+
+| Repo | Classifier said | True licence (by document title) | Bytes · sha256 |
+|---|---|---|---|
+| `odoo/odoo` | ~~AGPL-3.0~~ | **LGPL-3.0** | 43 529 B · `abc09dad5f84` |
+| `frappe/erpnext` | ~~AGPL-3.0~~ | **GPL-3.0** | 34 916 B · `f333043685c8` |
+| `OCA/pos` | AGPL-3.0 | **AGPL-3.0** ✅ | 34 523 B · `0d96a4ff68ad` |
+
+**Why this one matters more than a tidy-up.** AGPL-3.0 versus LGPL-3.0 is the difference between *"cannot be used
+in a hosted deliverable without releasing it"* and *"link it over a socket and ship"*. A classifier with this bug
+**condemns Odoo and ERPNext wrongly** while **correctly flagging OCA** — so its output looks plausible and
+uniformly conservative, which is exactly why it would survive review.
+
+**The discriminator that works**, and the fleet should adopt it: **classify by the document title on line one**,
+then confirm with the §13 cross-reference count. A true AGPL-3.0 file carries the AGPL name **as its title** and
+contains **zero** instances of *"Use with the GNU Affero"*; GPL-3.0 and LGPL-3.0 each contain **exactly one**, and
+mention the AGPL name three times without ever titling themselves with it. Counting mentions ranks all three as
+"AGPL-ish". **Position beats frequency.**
+
+**And the detection story is the lesson.** The bug surfaced only because the harness printed **size beside label**
+and 34 916 B wearing an AGPL label contradicted the GPL-3 family length this KB had already recorded
+(~34.5–35.1 kB, cross-calibrated against healthcare and media). ⇒ **Print the raw measurement next to the
+derived label, always.** Media's pass-71 harness bug (a `null` hashed into one identical sha across nine repos)
+was caught the same way. **A harness that fails must shout, not fill.**
+
+### 8. ⚠️ The census trap on this plane: anchoring was necessary and not sufficient
+
+Pass 19 established anchoring both halves of the census after media found an unanchored probe reporting 23 hits
+for `NGA` inside "e**nga**gement". On this plane, **anchoring alone still produced a false positive.** Anchored
+counts read `interchange` **7**, `tokeni` **5**, `PTS` **3** — **15 apparent hits** suggesting the payment plane
+was already partly covered. Every one was a collision with a different plane:
+
+- `interchange` → the English word **"interchange*able*"** (protocols, MIT files, legal claims). **Zero**
+  instances of interchange fees.
+- `tokeni` → **search tokenisation** (query understanding, repo-name collisions). **Zero** payment tokenisation.
+- `PTS` → **Sweden's *Post- och telestyrelsen***, the telecoms regulator, from the accessibility plane —
+  **not** PCI PTS.
+
+⇒ **A homonym from another plane survives anchoring.** Anchoring fixes substring collisions; it does nothing for
+whole-word collisions across domains. **Read the hits before declaring a plane covered.** Note also that an
+earlier pass had already recorded `PCI` **0** in its own census and did not open the plane — the measurement was
+right and sat unused for four passes.
+
+### 9. Live disputes — do not resolve these in a client deliverable
+
+- **The US interchange settlement's status.** Reporting describes a judge calling the deal fair and reasonable in
+  June 2026, other sources describe only **preliminary** approval, and a hearing on **2026-11-16** was reported
+  with roughly **1 000 merchants objecting** (NRF "disappointed"; the Merchants Payments Coalition urging
+  rejection). **No source confirms final approval.** Headline value is quoted as **$38 B**, with a competing
+  merchant-exposure estimate near **$200 B**. State the dispute; do not state the outcome.
+- **Surcharging rights are contingent and state-limited.** New surcharge/discount rights are reported to follow
+  court approval with a 90-day network rule-change window, capped around **3%**; critics argue networks could set
+  higher fees for surcharging merchants and cancel the benefit. Several US states (reported: NY, NJ, NV, SD, NE,
+  GA) cap surcharges at the merchant's actual cost. **Per-state, per-entity advice only.**
+- **PCI version and date details are secondary and internally inconsistent.** v4.0.1 is described as the active
+  version in 2026, but vendor sources cite "64 updated requirements" and "51 future-dated requirements" and
+  disagree on SAQ question counts and merchant-level thresholds. **Merchant levels are set by acquirers and card
+  brands, not by the standards body.** Do not publish a level threshold.
+- **Whether approved devices are *required*.** One secondary guide states that expiry ends listing but does not
+  compel removal of deployed devices, that each payment brand decides acceptability after expiry, and that
+  **PCI DSS does not itself require PTS-approved devices**. If true this is materially important — the gate would
+  be brand-imposed rather than standard-imposed. **Unverified; flagged, not relied upon.**
+- **Brazil's Pix rulebook dates conflict.** Resolução BCB 505/2025, IN BCB 746/2026 and Resolução BCB 587 are
+  reported with contradictory effective dates (salary accounts: "October 2026" vs "1 July 2027"; Res. 587 in
+  force "18 September 2026"). **Confirm against the BCB before advising.**
+- **Mexico's QR mandate is a bill, not a law.** Reported to let Banxico require QR acceptance at POS terminals —
+  **not enacted.** Circular 9/2026 (published in the DOF 2026-06-17, compliance by **2026-12-14**) is a
+  standardisation rule for SPEI/DiMo/CoDi flows, **not** a card rule.
+- **Washington HB 1739** is reported to regulate self-service checkout locations. **Not read.**
+
+### 10. ⚠️ Twelve consecutive fleet passes without primary regulatory or standards text — and the cause is named
+
+This pass **located and did not read**: PCI DSS v4.0.1 and its SAQs, the PTS POI program guide and approval list,
+the PTS POI v5 expiry bulletin, the MPoC standard, EMVCo's specifications, the RBI's consolidated card
+directions, the BCB's Pix resolutions, Banxico's Circular 9/2026, and the PSD3/PSR Council texts
+(ST 8535/1/26 REV 1, ST 8543/1/26 REV 1).
+
+**The cause, confirmed by probe and not inferred:** `www.pcisecuritystandards.org`,
+`listings.pcisecuritystandards.org`, `www.emvco.com`, `www.sec.gov` and even a US state-treasurer **mirror** of
+the SAQ (`treasurer.nebraska.gov`) all fail with **`getaddrinfo ENOTFOUND` or proxy 403** — they are **outside
+this session's network allowlist**. This is not a timeout, a paywall or a site error. The practical consequence is
+stated once and applies to everything above: **no clause number, requirement count, SAQ eligibility rule,
+device-approval date, listing status or penalty figure from this pass is ours to quote.** Pass 18 reached the same
+conclusion about a different set of hosts; the limitation is the session's, and it is stable.
+
+**What was measured first-hand instead, and it is better for the commercial question:** 17 repositories cloned or
+read directly — last commit date, tracked-file count, and **licence bytes with size and sha256** — plus README
+text quoted verbatim from the projects' own trees. That substrate produced the controlled test in §3, the
+backwards licence gradient in §4, the three new/reproduced licence failure modes in §6 and the instrument
+correction in §7. **No star, fork or issue count was obtained or published** (`api.github.com` is refused through
+this proxy for unattached repositories); `git ls-remote` and `raw.githubusercontent.com` work, and **17/17
+published URLs were re-resolved at publish time with 3/3 negative controls correctly dead.**
+
+### 11. Market sizing: a cluster, a contradiction, and a refusal
+
+| Figure | What it actually scopes | Grade |
+|---|---|---|
+| **~$39–42 B** (2026) | *Payment security* market — four independent houses cluster here (≈$39.3 B, $39.44 B, $40.23 B, $42.20 B) | **Best-supported figure on this plane**; four-way agreement on a named scope |
+| **$47.8 B (2025) → $52.9 B (2026)** | "PCI DSS compliance market" per one publisher — **the same page also cites $2.5 B for 2024** | ⚠️ **Internally inconsistent by ~19×. Do not use.** |
+| **$4.8 B** vs **$2.886 B** (2026) | "PCI compliance *software*" per two publishers | Differ by ~1.7× under the same label |
+| CAGRs 12.0% / 16.95% | Same market, same base year, two houses | Incompatible; quote neither alone |
+
+**The refusal.** This KB publishes **no figure for retail card-acceptance tooling or for merchant PCI compliance
+spend**, because the only PCI-labelled series found contradicts itself on its own page by a factor of nineteen.
+The $39–42 B cluster is usable **only** under the label *payment security, global, all verticals* — it is **not**
+a retail figure and **not** an addressable market for a studio. Pass 19's lesson applies unchanged: presenting a
+sample descriptor or an adjacent category as a market size is the error these sections exist to prevent.
