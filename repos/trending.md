@@ -10,6 +10,54 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 16) — the stored-value infrastructure plane: a commons on the ledger, a desert on the duty
+
+**Instrument limit, stated before any number.** No stars, forks or issue counts in this section: `api.github.com`,
+`github.com` and `codeload.github.com` all return **403** through this session's proxy for unattached repos.
+Only `raw.githubusercontent.com` and git smart-HTTP work. Everything below is from `git clone --depth 1`.
+
+**The split that defines this plane.** Stored value has two halves that sit in the same table of the same
+database and carry the same money. One half is a healthy, permissive, actively-developed commons. The other
+has nothing shippable in any region.
+
+| Half of the stored-value problem | Best open artefact | Licence (bytes · sha256) | Last commit | Files |
+|---|---|---|---|---|
+| **Ledger / balance correctness** | [formancehq/ledger](https://github.com/formancehq/ledger) | MIT (1083 B · `439125693f50`) | 2026-12-02 | 3287 |
+| Ledger / balance correctness | [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle) | Apache-2.0 (10174 B · `0d542e0c8804`) | 2026-12-02 | 641 |
+| Ledger / balance correctness | [blnkfinance/blnk](https://github.com/blnkfinance/blnk) | Apache-2.0 (10749 B · `6482517c7ac2`) | 2026-11-27 | 394 |
+| Stored-value platform | [open-giftcard/open-giftcard](https://github.com/open-giftcard/open-giftcard) | Apache-2.0 (11358 B · `cfc7749b96f6`) | 2026-09-07 | 612 |
+| **Liability / escheat / breakage duty** | [RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent) | **no licence file anywhere** | 2026-11-09 | 1656 |
+
+Four permissive ledgers, three of them committed within six days of this pass, against **one** compliance
+artefact that cannot be used. **This is the second consecutive pass on this KB where the most on-plane artefact
+is the unlicensed one** (pass 15: `Mickeyzer/tariffsense`).
+
+### ★★★ Why the commons formed on the ledger and not on the duty — and it generalises
+
+A double-entry ledger is **the same problem everywhere**: debits equal credits in every country, so effort
+pools and a commons forms. An escheat rule, a prepaid-balance custody ratio or a voucher VAT classification is
+**different in every jurisdiction and changes by legislative amendment**, so effort fragments and no commons
+can form. The fleet has now seen this twice in two passes, on completely different planes (denied-party
+screening vs tariff classification in pass 15; ledgers vs escheat here).
+
+**The generalisable rule: open source forms around invariants and fails around jurisdictions.** Use it as a
+prior when scoping any plane — ask whether the artefact's correctness is the same in every country. If yes,
+expect a commons and inherit it. If no, expect nothing and **price the jurisdictional rule table as the asset**,
+because it is the part that cannot be downloaded.
+
+### Licence-byte calibration from this pass, including a cross-industry hash match
+
+| Family | Bytes | sha256 (12) | Where |
+|---|---|---|---|
+| GPL-3.0 | 35147 | `8ceb4b9ee5ad` | Vendure `license/gpl-3.0.txt` — **identical to the media KB's IMFTool GPL-3**. Cross-industry anchor. |
+| GPL-3.0 | 35149 | `3972dc9744f6` | ERPNext `license.txt` **and** VoucherVault `LICENSE.md` — identical to each other, and to healthcare's 35149. |
+| GPL-3.0 | 35141 | `589ed823e9a8` | gift-card-guard — a third variant. |
+| AGPL-3.0 | 34522 | `20b067f86de3` | Jube — ~620 B below the GPL-3 cluster; a size-bucketing detector loses **network** copyleft. |
+| Apache-2.0 | 11358 | `cfc7749b96f6` | open-giftcard **and** agentcart — same hash, unrelated repos. |
+
+Stock MIT appeared at **ten distinct sizes** in this one pass (1060–1083 B), differing only in the copyright
+line. **Hash or nothing.**
+
 ## 2026-12-02 (pass 15) — the landed-cost infrastructure plane: where the commons formed, and where it did not
 
 **The contrast that defines this pass.** Trade compliance splits into two halves that face the same border, run

@@ -2108,3 +2108,109 @@ than exited — and the adaptation was **inventory placement**, which is a suppl
 - **Nothing found for Japan or Korea** — neither repos nor a usable secondary threshold source. Declared as a
   gap rather than left silent.
 
+
+## Added 2026-12-02 (pass 16) — the stored-value, loyalty & gift-card liability plane
+
+### 69. Every gate on this plane is a threshold computed from the retailer's own data — a gate species the fleet had not yet recorded
+
+The fleet's catalogue so far: **accreditation** (DSA Art. 40, media pass 70), **incorporation / nationality**
+(CAC, China, media pass 70), **certification / approved-device list** (DPP, media pass 71), and **channel
+withdrawal** (US Entry Type 86, retail pass 15). Stored value adds a fifth:
+
+| Region | The number that triggers the obligation | Where the number lives |
+|---|---|---|
+| EMEA | **€1,000,000** of payment transactions over any rolling 12 months → notify the national regulator (PSD2 limited network exclusion) | The issuer's own transaction log |
+| EMEA | The count of distinct **places of supply / VAT rates** the instrument can buy → single- vs multi-purpose voucher | The product catalogue |
+| APAC (Beijing) | **¥200,000** prepaid balance → filing with the district commerce department, plus fund custody of **≥20% of the prior quarter's balance** | The balance sheet |
+| APAC (India, draft) | **₹10,000** per Gift PPI | The card product definition |
+| NA | The **dormancy clock** per state, and whether that state claims the balance | The per-card last-activity timestamp |
+| — | **200 Customers** (the Open Loyalty licence, §2.1) | The customer table |
+
+**Why this species is different, and it is the commercially important part.** An accreditation gate is opened
+by an authority, a certification gate by a consortium, a nationality gate by nobody. A threshold gate is
+crossed **by commercial success**, cannot be avoided by choosing a different supplier, and — uniquely — is
+computed from data the client **already owns**. ⇒ **It is the only gate species where the compliance artefact
+is itself a software deliverable.** Everywhere else in this KB the honest advice is "partner with a licensed
+party"; here the honest advice is "instrument the ledger", and that is billable work.
+
+### 70. The gift card's tax treatment is set by the catalogue, not by the card
+
+Council Directive (EU) **2016/1065** (applying to vouchers issued after **31 December 2018**) splits vouchers
+in two. A **single-purpose voucher** — one where the place of supply *and* the VAT due are known at issue — is
+taxed **on each transfer, including issuance**, so VAT falls due on a card that is never redeemed. A
+**multi-purpose voucher** is not taxed on transfer at all; VAT arises only on the **actual supply** at
+redemption. Therefore: **adding one product at a different VAT rate to the set a card can buy can flip every
+card you have ever issued from single- to multi-purpose and move the VAT point from issue to redemption.**
+A merchandising decision silently rewrites a tax position. No open-source classifier for this was found.
+
+### 71. Breakage is where accounting and escheat collide, and the standards are measurably not identical
+
+Under both frameworks the cash sits as a contract liability and expected breakage is recognised **in
+proportion to the pattern of redemptions**, or — if no reasonable estimate is possible — only when further
+redemption becomes remote (ASC 606-10-55-48; IFRS 15 B44–B47). Crucially, **balances a state can claim are
+excluded from the breakage estimate** and stay a liability until remitted, so a change in one US state's
+unclaimed-property law changes the **revenue** a retailer may recognise. The wording of the constraint differs:
+IFRS 15 uses "highly probable", ASC 606 uses "probable". **Source grade: the paragraph numbers come from
+practitioner commentary, not from the standards themselves — primary text was not reachable this pass. Verify
+before any client commitment.**
+
+### 72. The capability this plane needs is the capability vendors reserve — and two leading platforms chose opposite sides
+
+Measured in the trees: **Medusa ships loyalty, gift cards and store credit under MIT in the main repository**
+(`packages/plugins/loyalty`, with gift-card, store-credit and RBAC integration tests). **Vendure sells its
+gift-card plugin commercially**, made lawful by an **additional permission under GPL v3 §7**
+(`license/plugin-exception.txt`) that lets plugins using only public APIs be distributed under another licence.
+Same capability, opposite strategies, both written down in the repository — and both invisible to any tool that
+reads only an SPDX identifier. This is the most consequential platform choice on the plane.
+
+### 73. Open supply on this plane is ledger-rich and compliance-poor, and the split is clean
+
+Four permissive, actively-maintained double-entry ledgers (Formance MIT, TigerBeetle Apache-2.0, Blnk
+Apache-2.0, open-giftcard Apache-2.0 — three committed within six days of this pass) against **zero** licensed
+compliance artefacts. The only NAUPA II writer/validator found anywhere carries **no licence file**. Second
+consecutive pass on this KB where the most on-plane artefact is the unlicensed one (pass 15:
+`Mickeyzer/tariffsense`). **The generalisable rule: open source forms around invariants and fails around
+jurisdictions.** Debits equal credits in every country, so a ledger commons forms; an escheat rule differs in
+every state and changes by amendment, so none can.
+
+### 74. LATAM reproduces the approved-list gate, and it bites the buyer rather than the issuer
+
+Mexico's SAT maintains a **padrón of authorised issuers** of `monederos electrónicos de vales de despensa`,
+publishes a **second list of issuers that failed to renew** (RMF rule 3.3.1.22), can **revoke** an
+authorisation for changing the contract template, trade name or product modality, and sets issuer requirements
+in **Anexo 10 of the RMF 2026**. This is the certification/approved-list species the fleet first recorded in
+media — but **inverted**: the sanction lands on the **employer's tax deduction**, not on the issuer's right to
+trade. An unauthorised card is not illegal; it is merely **non-deductible**, which is worse for the client than
+for the vendor, and it changes who in the deal is buying compliance.
+
+### Source-quality notes for this section
+
+- **Strongest sourced:** the PSD2 limited network exclusion threshold and its computation rules (EBA
+  consultation + final-report PDFs, a central-bank FAQ, an FCA policy statement) and the Mexican SAT
+  authorised-issuer regime (official SAT / `gob.mx` URLs for both padrón pages and the Anexo 10 RMF 2026 PDF).
+  **The live SAT lists were not retrieved**; no issuer is asserted here as currently authorised.
+- **Directive (EU) 2016/1065** voucher definitions and VAT timing: read from a EUR-Lex reference plus
+  consistent commentary from several firms. **No national implementation was checked.**
+- **Weakest sourced, flagged in place:** Japan's and China's prepaid regimes (law-firm blogs, a
+  legal-translation site, one municipal portal); India's PPI rules are an explicit **draft** whose final
+  status is unconfirmed; Brazil's Resolution BCB 494 comes from a **paywalled market-report description**, not
+  a BCB normative text. The Arizona 2026 amendment is **disputed between sources** on bill number, effect and
+  effective date — see `intel/market.md`.
+- **Accounting paragraph numbers** (ASC 606-10-55-48, IFRS 15 B44–B47) are from practitioner commentary; the
+  standards themselves were not reachable. Primary-text gap, tenth consecutive pass across the fleet.
+- **Not measurable this pass:** stars, forks and open issues (proxy returns 403 for `api.github.com`,
+  `github.com` and `codeload.github.com`). No such figure appears in this section.
+- **Declared regional gaps:** Canada (NA); PSD3/PSR status (EMEA); South Korea, Indonesia, Australia,
+  Singapore (APAC); Argentina, Chile, Colombia, Peru (LATAM); US money-transmitter licensing; the federal
+  CARD Act expiry position, which is deliberately **not** asserted.
+
+### ⚠️ Pre-existing defect in this file, recorded and deliberately NOT fixed
+
+Trend-item headings **1 through 17 each occur more than once** (e.g. `### 1.` at three separate places), because
+early passes numbered items **locally within their own section** while passes 14, 15 and 16 number them
+**globally** (58–68, now 69–74). Renumbering across passes would break cross-references from
+`compose/patterns.md` and `intel/market.md`, so it belongs in a **dedicated pass**, not this one. Measurement
+note for whoever does it: `grep -c '^## Pattern'` and similar **prefix** counts over-report — in
+`compose/patterns.md` that prefix count returns 69 against a true maximum of 66, inflated by three
+`## Patterns added …` group headers. **Anchor the heading probe at both ends**, exactly as the content census
+is anchored.

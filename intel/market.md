@@ -735,6 +735,75 @@ this region is the weakest-sourced on regulation.
 **⚠️ Region gap, declared.** **Canada was not searched on this plane** and its de minimis position is not
 recorded here. Mexico belongs with the LATAM analysis below.
 
+#### Added 2026-12-02 (pass 16) — the stored-value plane: the only region where the state is a competing creditor
+
+**The structural fact that makes this region unique on this plane.** Everywhere else, unredeemed gift-card
+value eventually becomes the retailer's revenue. In the United States it may become **the state's property**.
+Unclaimed-property (escheat) law makes a state a **creditor of the balance**, which means a legislative
+amendment in one state directly changes the **revenue** a retailer may recognise — because balances a state
+can claim are excluded from the breakage estimate and held as a liability until remitted.
+
+**The live 2026 development, and the sources genuinely contradict each other.** Arizona amended its Unclaimed
+Property Act to **remove the statutory exclusions for gift certificates, electronic gift cards and
+stored-value cards**. What that means is disputed in the secondary record:
+
+| Question | Reading A | Reading B |
+|---|---|---|
+| Bill number | **SB 1336** (law-firm advisory and a compliance tracker) | **SB 1366** (a second tracker) |
+| Effect | Creates **compliance uncertainty but no new escheat requirement** | Makes gift cards **subject to escheat** |
+| Effective date | Signed **22 June 2026**; does **not** affect fall 2026 reporting | **12 September 2026** |
+| Status | Arizona DOR ruling **UPR 26-001** (31 July 2026) calls the change a **"drafting anomaly"** | Not mentioned |
+
+**This KB is not resolving that dispute and no client should be advised from it.** The ruling UPR 26-001
+appears in **one** secondary source and was **not** read from the Arizona DOR. The directional point stands
+and is what matters commercially: **the exclusion list is not stable**, so any system that encodes "gift cards
+are exempt here" as a constant is already wrong somewhere. Typical dormancy periods are **three to five
+years**, and state exemptions vary — some partial rather than total.
+
+**The fraud layer, which is where this region's enforcement energy actually is.** Card draining — stealing
+cards from a shelf, recording the activation data, and emptying the balance after a customer loads it — drove
+a June 2026 multi-retailer investigation in Texas involving tampered cards on shelves. **Maryland's Gift Card
+Scams Prevention Act of 2024** is described as the first US state law aimed at card draining; one account notes
+that before it, cashiers had no legal cover for refusing a suspicious high-denomination gift-card sale. The
+controls named in the trade press are velocity and throttling controls on balance checks, tamper-evident
+packaging and behind-counter storage for high denominations — **i.e. ledger and process work, not a product.**
+
+**Open-source supply for the US duty, measured.** The only artefact that implements any of it is
+[RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent) — a real **NAUPA II fixed-width writer
+and validator** with a human-approval filing agent covering **CA, DE and TX**, 1656 files, last commit
+2026-11-09 — and it has **no licence file anywhere in the tree**, so it cannot be shipped. Its own README says
+some spec positions were **inferred** and that PROPADD, securities and tangible records are not generated.
+The alternative artefacts are free state-provided NAUPA tooling (not stated to be open source) and commercial
+filers. For velocity-based draining detection,
+[jube-home/aml-fraud-transaction-monitoring](https://github.com/jube-home/aml-fraud-transaction-monitoring) is
+the capable engine but is **AGPL-3.0** (34522 B · `20b067f86de3`) — network copyleft.
+
+**What to sell in this region.**
+
+1. **The jurisdictional rule table, with dates, as the asset.** Per state: does it claim gift-card balances,
+   what is the dormancy period, what is the effective date of that answer, and what is the source. Arizona is
+   the proof that `as_of` is not optional. Nobody sells this; every multi-state retailer needs it.
+2. **The breakage/escheat reconciliation** (Pattern 69). Finance computes breakage, legal computes escheat,
+   and the two are computed from the same balance with opposite signs. Reconciling them once, with evidence,
+   is a defensible deliverable.
+3. **Draining detection on the ledger**, not as a bought product — balance-check velocity, cross-store
+   activation patterns, and time-between-activation-and-drain. Build it beside the ledger to avoid AGPL.
+4. **Do not scope the filing itself** until the licence question is answered. The only open implementation is
+   unlicensed; say so in the SOW rather than at delivery.
+
+**Adoption context (vendor and consultancy sources, directional only).** A Coresight survey of 100 North
+American retail executives at US$500m+ revenue (fielded 2–4 September 2026, ±8 points) finds AI moved into
+core operations with governance lagging. eMarketer projects AI platforms at **1.5% of US retail e-commerce
+sales in 2026 (US$20.9bn)**; Amazon Ads and Walmart Connect are reported to capture **89.5%** of incremental
+retail-media spending. **No US or Canadian federal AI rule specific to retail was located this pass — the
+fifth consecutive pass in which this region is the weakest-sourced on regulation.**
+
+**⚠️ Gaps declared, not papered over.** The **federal CARD Act** position on gift-card expiry (commonly cited
+as a five-year minimum) **could not be confirmed this pass** — searches returned consumer-guide content, not
+the statute, and it is therefore **not asserted here**. **Canada was not searched on this plane.** US **money
+transmitter** licensing for open-loop/multi-merchant stored value was **not** researched and is a known
+further gate. Mexico is treated under LATAM below.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1473,6 +1542,72 @@ European consumers have used AI to shop at least once**. On the AI Act, carry bo
 duties applying from **2 August 2026**, against a reported deferral of **high-risk** obligations to
 **December 2027**.
 
+#### Added 2026-12-02 (pass 16) — the stored-value plane: the region that published its threshold, and the tax rule nobody models
+
+**The cleanest threshold gate in this KB's record, and it is a number the retailer must compute itself.**
+Under PSD2's **limited network exclusion** — the carve-out that lets gift cards, shopping-centre cards,
+transport cards and fuel cards operate *without* an e-money licence — an issuer relying on the exclusion must
+**notify its national competent authority once payment transactions exceed €1,000,000 over a rolling 12-month
+period**. The EBA's final Guidelines (**EBA/GL/2022/02**, 24 February 2022) set how it is computed, and two
+details decide real architectures:
+
+- **Guideline 6: the calculation is made at the level of the issuer** — not per card, per scheme or per store.
+- **Banca d'Italia's reading: an issuer operating in several countries must use the total across all of them.**
+  A pan-European retailer therefore crosses the threshold sooner than any single national view would suggest.
+- **The Central Bank of Ireland additionally applies it to any period shorter than 12 months** in which €1m is
+  exceeded, and the UK FCA applies notification on exceeding the threshold in "any period of 12 months".
+
+⇒ **The obligation is triggered by a figure that exists only in the retailer's own transaction log, aggregated
+in a way no commerce platform aggregates it by default.** This is the gate species named in `intel/trends.md`
+item 35, in its purest form.
+
+**The tax rule that makes a merchandising decision a tax event.** Council Directive (EU) **2016/1065**
+(applying to vouchers **issued after 31 December 2018**) defines a **single-purpose voucher** as one where the
+**place of supply and the VAT due are known at issue**, and everything else qualifying as a voucher as
+**multi-purpose**. The consequences are opposite:
+
+| | Single-purpose voucher | Multi-purpose voucher |
+|---|---|---|
+| VAT on issue / each transfer | **Yes — taxable** | **No** (except a separately identifiable service such as distribution or promotion) |
+| VAT on redemption | Redemption is **not** a separate transaction | **Yes — on the actual supply** |
+| Unredeemed card | **VAT has already fallen due** | **No VAT ever arises** |
+| Taxable amount | — | Consideration paid, or failing that the face value |
+
+**Therefore the classification is a property of the catalogue, not of the card** — and widening the set of
+products a card can buy to span a second VAT rate or place of supply can flip the instrument and move the VAT
+point. **No open-source classifier for this exists** (searched; nothing found at any licence). Payment
+instruments, discount vouchers and transport/admission tickets fall **outside** the voucher definition.
+
+**The other live EMEA deadline on this plane.** EU AI Act **Article 50** transparency obligations began
+applying **2 August 2026**, reaching retailers' customer-facing AI — including a loyalty assistant or an
+agentic shopping surface that touches stored value.
+
+**Open-source supply for the EMEA duty.** Zero. No artefact found that computes the limited-network figure,
+classifies vouchers for VAT, or tracks notification status. The usable open supply is the **instrument** layer
+only: [medusajs/medusa](https://github.com/medusajs/medusa) (MIT, loyalty + gift card + store credit in the
+open tree), [saleor/saleor](https://github.com/saleor/saleor) (BSD-3-Clause, 1562 B · `70e2aa445120`),
+[odoo/odoo](https://github.com/odoo/odoo) (LGPL-3.0) and [sylius/sylius](https://github.com/sylius/sylius)
+(MIT) — the last two European-origin projects, which matters for procurement conversations here.
+
+**What to sell in this region.**
+
+1. **The limited-network meter** (Pattern 67). Compute the rolling 12-month figure at **issuer level across
+   all countries**, alert well below €1m, and retain the evidence — because the duty is to *notify*, and the
+   defensible artefact is the dated computation, not the number.
+2. **Voucher VAT classification as a catalogue guardrail** (Pattern 68). The sellable product is the block in
+   the merchandising workflow that catches a catalogue change before it rewrites the tax position.
+3. **European-origin permissive platforms** where procurement cares about provenance: Sylius (MIT, Poland),
+   Odoo (LGPL-3.0, Belgium), Saleor (BSD-3-Clause).
+4. **Do not sell a licence opinion.** Whether a given programme stays inside the exclusion is a regulated
+   question. Sell the measurement and name the adviser.
+
+**⚠️ Honest statement of this region's limits.** Every date and threshold above is from **secondary** sources:
+the EBA consultation and final-report PDFs, a central-bank FAQ, an FCA policy statement and law-firm
+commentary. **EUR-Lex was not read directly for 2016/1065 this pass**, and **no national implementation of the
+voucher rules was checked** — implementations differ and that is exactly where a client gets hurt. **PSD3/PSR
+status was not researched** and may change the €1m regime; confirm before any commitment. The scope note
+excluding payment instruments and discount vouchers is from a single commentary source.
+
 #### Opportunities, EMEA
 
 1. **Own the DSFinV-K export in German engagements.** It is the artefact the auditor reads, permissive
@@ -2194,6 +2329,93 @@ Visa-commissioned YouGov survey reports **74% of APAC consumers using AI for pro
 Singapore's preference for **voluntary, accountability-based AI governance** over prescriptive rules, and
 Singapore's 2026 budget reportedly co-funds SME retail AI training with a **400% tax deduction** on AI spend.
 **No 2026 retail-specific AI rule was located for China, Japan, Korea or Australia.**
+
+#### Added 2026-12-02 (pass 16) — the stored-value plane: three countries, three different thresholds, and the only region that holds the money
+
+**The finding that separates APAC from every other region on this plane.** EMEA regulates stored value by
+**transaction volume**, North America by a **dormancy clock**. Two major APAC jurisdictions regulate it by
+**making the issuer set the money aside** — a safeguarding duty, not a disclosure duty. That is a balance-sheet
+consequence, not a compliance document, and it changes the business case for issuing cards at all.
+
+**Japan — the instrument is named in statute and the holder outranks other creditors.** Under the Payment
+Services Act, prepaid payment instruments (前払式支払手段) are split into **own-business** and **third-party
+business** types, and issuing requires **notification or registration** with the Director-General of the
+competent Local Finance Bureau. The safeguarding mechanism is the distinctive part: issuers must maintain
+**security deposits** for holders' claims, and **holders have priority over other creditors** in claims for
+return of those deposits. Two further structural details:
+
+- **A validity period short enough takes the instrument out of scope**: instruments usable only within a period
+  set by Cabinet Order from issue are exempt — that period is **six months**.
+- **Article 36 restricts foreign issuers**: a person issuing prepaid instruments abroad must not solicit
+  persons in Japan to buy them. A cross-border gift-card programme aimed at Japanese customers is therefore
+  not merely a tax question.
+- The amended Act is reported to take operational effect **13 June 2026**, and an October 2026 practitioner
+  overview lists **"High-Value Electronically Transferable Prepaid Payment Instruments"** as a live topic —
+  **what changed for that category could not be established this pass and is not asserted here.**
+
+**China — the threshold is a balance, and the remedy is custody of a fifth of it.** The national framework is
+the Ministry of Commerce's interim measures for **single-purpose commercial prepaid cards**
+(单用途商业预付卡), effective **1 November 2012**, requiring issuers to file **within 30 days** of starting
+prepaid-card business, with group and brand issuers filing at provincial level. The operative action in 2026 is
+municipal: **Beijing** issued revised implementation measures (京商秩字〔2026〕16号, dated **11 May 2026**,
+published **14 May 2026**) under which:
+
+- issuers whose **prepaid balance reaches ¥200,000** must file with the **district** commerce department, and
+- balances brought into custody management must hold **no less than 20% of the prior quarter's prepaid
+  balance** in custody,
+- with filing materials extended to include a **lease contract or proof of ownership** of the business premises.
+
+**Shanghai is reported to have issued its own measures in June 2026; that document could not be opened and its
+content is not asserted here.**
+
+**India — the threshold is per card, and the rules are still a draft.** The RBI published a **draft** Master
+Direction on Prepaid Payment Instruments on **22 April 2026**, with comments invited to **22 May 2026**. Under
+the draft, instruments are regrouped into **General Purpose PPIs** (Full-KYC and Small) and **Special Purpose
+PPIs** (Gift, Transit, and PPIs for foreign nationals/NRIs). For retail gift programmes the material points
+are that a **Gift PPI's maximum value shall not exceed ₹10,000** and may be issued **without KYC of the
+holder**, while the draft **prohibits purchasing Gift PPIs with cash** — which removes the purchaser-KYC
+trigger that applied to cash purchases under the existing framework, by removing the cash channel instead.
+The draft also reportedly cuts the Full-KYC monthly cash top-up limit from ₹50,000 to ₹10,000 and limits an
+issuer to **one Full-KYC PPI per holder**, which would force consolidation of co-branded wallet stacks.
+**⚠️ This is a draft. Whether a final 2026 version has been issued could not be confirmed. Do not quote these
+limits as current law.**
+
+**Open-source supply for the APAC duty.** Zero artefacts found that implement a deposit calculation, a custody
+ratio, a filing workflow or a per-card cap in any APAC jurisdiction. The only APAC-adjacent artefacts found are
+[Faiziimam/agentcart](https://github.com/Faiziimam/agentcart) (Apache-2.0, 11358 B · `cfc7749b96f6`, 45 files)
+— an agent that uses a **pre-funded gift-card balance as its spending limit**, with UPI QR human approval, an
+India-shaped design — and [cachet-jp/ln-agent-poc-v2](https://github.com/cachet-jp/ln-agent-poc-v2) (MIT,
+1068 B · `61344538925c`, 58 files, idle since 2026-06-23), a Japan-origin proof of concept buying gift cards
+over Lightning.
+
+**What to sell in this region.**
+
+1. **The safeguarding calculation, per jurisdiction.** Japan's deposit and Beijing's 20%-of-prior-quarter
+   custody ratio are both arithmetic over the ledger with a regulatory deadline attached. That is Pattern 67
+   with a different formula, and it is the clearest build in the region.
+2. **Instrument design as the lever, legitimately.** Japan's six-month Cabinet-Order exemption and India's
+   ₹10,000 Gift PPI cap mean **product design changes the regime**. Advising on the design — with the tax and
+   licensing advisers in the room — is higher-value than building the compliance after the fact.
+3. **Per-municipality rule tables for China.** The national measures are 2012; the operative thresholds are
+   municipal and moved in 2026 in at least Beijing and reportedly Shanghai. A dated, sourced table per city is
+   the asset, exactly as per-state tables are in North America.
+4. **Do not promise a single APAC solution.** Three jurisdictions, three incompatible trigger types (registration
+   status, balance, per-card value). A regional rollout is three builds sharing one ledger.
+
+**Adoption context (consultancy sources, directional).** Deloitte's March 2026 work reports ~**29%** adopting
+agentic AI today, expected to reach **76%** within two years — from a survey of only **185** consumer-sector
+executives across Australia, India, Japan and Singapore, and two-thirds of retail leaders do not expect
+customers to let agents purchase on their behalf before **2028**. KPMG reports **38%** of APAC consumers use AI
+to help them shop, with privacy concern at **53%**. On governance, KPMG notes **Singapore** emphasises
+voluntary, accountability-based AI governance rather than prescriptive regulation.
+
+**⚠️ Gaps and disputes declared.** Every Japanese, Chinese and Indian provision above is **secondary** —
+law-firm blogs, a legal-translation site, a municipal government portal and tax/legal trackers. **No primary
+statute was read.** Specifically unconfirmed: the content of the Japanese high-value e-transferable PPI
+changes; the Shanghai June 2026 measures; whether India's draft is final; whether other Chinese municipalities
+set different thresholds; and **South Korea, Indonesia, Australia and Singapore were not searched on this
+plane at all.** Japan's ¥-denominated deposit arithmetic (commonly cited as a half-of-unused-balance rule
+above a floor) was **not confirmed** and is deliberately omitted.
 
 #### Opportunities, APAC
 
@@ -3038,6 +3260,84 @@ adoption/readiness gap this KB has tracked since pass 2, now quantified on both 
 Mexican retail sales **+40% over five years**, about 15 points above the LATAM average.
 **No LATAM retail-specific AI regulation was located this pass.**
 
+#### Added 2026-12-02 (pass 16) — the stored-value plane: the approved-list gate returns, and this time it punishes the buyer
+
+**The finding that makes this region structurally different.** On the other three regions' stored-value plane,
+the obligation lands on the **issuer**: notify a regulator, hold a deposit, remit to a state. In Mexico the
+decisive gate is an **authorised-issuer list**, and the sanction for using an unlisted issuer lands on the
+**purchasing employer's tax deduction**. The card is not unlawful. It is merely **non-deductible** — which is
+a worse outcome for the client than for the vendor, and it inverts who in the deal cares about compliance.
+
+**Mexico — the SAT runs the list, publishes the failures, and can revoke.** Mexican grocery-voucher cards
+(`monederos electrónicos de vales de despensa`) are only effective for their tax purpose when issued by an
+issuer the **SAT** has authorised. Measured features of that regime:
+
+- The SAT maintains a public **padrón de emisores de monederos electrónicos de vales de despensa autorizados**,
+  with each entry carrying the issuer's RFC, fiscal address and website. Named entries seen include
+  **Edenred México**, **Operadora Futurama (Pluxee)** and **Ocsi Soluciones (Soriana)**.
+- It maintains a **second, separate list of issuers that did not renew** their authorisation — publication of
+  non-renewals is required by RMF rule **3.3.1.22**. Named entries seen include *Súper San Francisco de Asís*
+  and *Intec Medios de Pago*.
+- Issuer requirements, including a risk-management process and a sample card showing the trade and issuer
+  names, are set in **Anexo 10 of the RMF 2026** (published 9 January 2026).
+- The SAT may **revoke** an authorisation for breaching its terms or Anexo 10 — including for changes to the
+  **contract template, trade name or product modalities** — and issuers must permit SAT verification on site
+  or remotely, and publish their affiliated-merchant list on their website. Cards already delivered to
+  beneficiaries during the authorised period remain usable until the balance is exhausted.
+
+⇒ **This is the certification/approved-list gate species the fleet first recorded in media pass 71 (the DPP
+device list), reproduced in retail — with two differences that matter.** First, the list is maintained by a
+**tax authority**, not a buyer consortium, so it *can* be entered by meeting published requirements. Second,
+**the penalty is fiscal and falls on the buyer.** A studio's integration work is therefore sellable to the
+*employer* as deduction protection, not only to the issuer as compliance.
+
+**Brazil — the regime is being rebuilt around activity, not institutional label.** A Q2 2026 market databook
+reports **Resolution BCB 494** tightening prepaid issuance and requiring **legacy e-money issuers not yet
+authorised to apply in May 2026**, as part of a shift in the Central Bank's approach toward **the activities
+and risks involved rather than an institution's legal label** — which is precisely the kind of change that
+pulls a retailer's own gift-card programme inside a perimeter it was previously outside. **Resolution 521**
+(November 2025, in force February 2026) places certain virtual-asset transfers under the foreign-exchange
+framework. Separately, Brazil's **PAT** meal/food voucher programme (`vale-refeição`/`vale-alimentação`) faces
+a **full interoperability deadline around November 2026** — adjacent to gift cards, and the single largest
+stored-value interoperability event in the region.
+
+**Open-source supply for the LATAM duty.** Zero. No artefact found that integrates a SAT-authorised
+`monedero electrónico`, checks an issuer against the padrón, or implements BCB 494 authorisation status.
+**This region has the clearest, most machine-readable gate on the entire plane — two published lists — and
+nothing open reads them.** That asymmetry is the opportunity.
+
+**What to sell in this region.**
+
+1. **A padrón checker, and sell it to the employer.** The authorised list and the non-renewed list are both
+   published. A dated check of "is our voucher issuer currently authorised, and has it appeared on the
+   non-renewal list" is small to build, directly protects a tax deduction, and nothing open does it. Note the
+   revocation triggers are **contract-template and trade-name changes** — i.e. events a client would not
+   otherwise treat as compliance-relevant.
+2. **Issuer-switch readiness.** Because non-renewal is published and revocation is possible mid-year, the
+   valuable artefact is the ability to **switch issuer without breaking the benefit** — cards already
+   delivered stay usable, so the migration is tractable if it was designed for.
+3. **PAT interoperability work in Brazil**, on a deadline that is weeks away at the time of writing.
+4. **The ledger underneath, once.** Mexico's list gate, Brazil's authorisation perimeter and both countries'
+   reporting all read the same balances. Build Pattern 67's ledger once per client, not once per country.
+
+**Adoption context (vendor sources, directional).** The Adyen Retail Report 2026 puts Mexican consumer use of
+AI assistants during purchasing at **42%**, up from **15%** a year earlier — the sharpest regional adoption
+jump in this KB's record. A Google Cloud and R/GA study found **80% of major Latin American e-commerce
+platforms show critical deficiencies** in technical performance and AI adoption. Both figures are
+industry-reported and unaudited.
+
+**⚠️ Gaps and disputes declared.** The SAT material is the **best-sourced** item in this section — the padrón
+and non-renewal pages and the Anexo 10 PDF are official SAT/`gob.mx` URLs — but **the live lists were not
+retrieved and no issuer is asserted here as currently authorised**; one SAT page encountered was a cached
+older version. Treat every named issuer as "seen in a snippet", not as verified current. Brazil is **weakly
+sourced**: Resolution BCB 494 and the May 2026 application requirement come from a **paywalled market-report
+description**, not from a BCB normative text, and the PAT November 2026 deadline is from a vendor blog —
+**confirm all three before citing.** Claims found and deliberately **not** published: a 12-month minimum
+validity and an R$5,000 per-card cap for Brazilian gift cards (single unverifiable source), and that Brazil
+has no standardised national expiry rule (vendor source). **Argentina, Chile, Colombia and Peru were not
+searched on this plane.** No loyalty-points or `milhas` regulation was located, and **CVM treatment was not
+established.**
+
 #### Opportunities, LATAM
 
 1. **Start multi-country LATAM programmes in the credential jurisdictions, and say why.** Argentina, Brazil
@@ -3502,3 +3802,62 @@ permissive **duty-layer** code in **Brazil** (MIT, ECA Digital, data-minimised b
 strongest **cryptographic substrate** in **EMEA** (Apache-2.0, Commission and Google). A LATAM-anchored
 delivery organisation composing the second under the first is working with, not against, where the code
 actually is — the first time in this KB that the LATAM artefact is the senior one.
+
+### Added 2026-12-02 (pass 16) — positioning that follows from the stored-value, loyalty & gift-card plane
+
+**The one-line version.** On this plane every regional gate is a **threshold computed from data the client
+already owns** — so, uniquely among the planes in this KB, the compliance artefact *is* a software deliverable
+rather than a licensed partner, a certified device or a reopened channel.
+
+**Why that is a stronger position than it sounds.** The fleet's gate catalogue now has five species:
+accreditation (DSA Art. 40), incorporation/nationality (CAC), certification/approved-device list (DPP device
+list; and Mexico's SAT padrón, recorded above), channel withdrawal (US Entry Type 86), and **threshold /
+self-measured volume** (this plane). On the first four, the honest advice to a client usually ends with
+"partner with someone who holds the credential". A threshold gate has no credential to hold: it is crossed by
+**commercial success**, it is computed from the client's own ledger, and no vendor can ship it because the
+formula differs by jurisdiction while the data model does not. That is the definition of integration work.
+
+**The four concrete offers, in the order they should be pitched.**
+
+1. **The threshold instrument** (Pattern 67). One ledger — [formancehq/ledger](https://github.com/formancehq/ledger)
+   (MIT) or [blnkfinance/blnk](https://github.com/blnkfinance/blnk) (Apache-2.0, has balance holds) — plus one
+   meter per jurisdiction: the PSD2 €1m rolling-12-month figure **at issuer level across all countries**,
+   Beijing's ¥200,000 balance and 20% custody ratio, India's ₹10,000 per-card cap, and the US per-state
+   dormancy clock. Sells in every region, built once.
+2. **The breakage/escheat reconciliation** (Pattern 69). Finance and legal compute opposite things from the
+   same unredeemed balance. Reconciling them with retained evidence is defensible, repeatable audit-facing
+   work — and Arizona's 2026 amendment is the live proof that the rule table needs an `as_of` on every row.
+3. **The voucher-VAT catalogue guardrail** (Pattern 68), for EMEA. The deliverable is the block in the
+   merchandising workflow that catches a catalogue change before it flips a card from single- to multi-purpose
+   and moves the VAT point. No open-source classifier exists.
+4. **The padrón checker**, for Mexico — and pitch it to the **employer**, not the issuer, because the penalty
+   for an unlisted issuer is a lost tax deduction. Two published lists, nothing open reading them, small build.
+
+**The platform recommendation, now evidence-backed rather than preference.** Start from
+[medusajs/medusa](https://github.com/medusajs/medusa): its `packages/plugins/loyalty` — gift cards, store
+credit, RBAC, with integration tests — is **in the open tree under MIT**, verified in the tree on 2026-12-02,
+not inferred from documentation. Treat [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure)
+as a platform where **this specific capability is the paid plugin**, made lawful by its GPL §7 plugin
+exception. For a retail ERP, [odoo/odoo](https://github.com/odoo/odoo) (LGPL-3.0) has the friendliest copyleft
+terms of the large platforms; [frappe/erpnext](https://github.com/frappe/erpnext) is GPL-3.0, so host it
+rather than embed it.
+
+**Three things to refuse, and refusing them is part of the positioning.**
+
+- **Do not propose Open Loyalty.** No official repository slug resolved this pass (five probed, five dead), and
+  the only resolvable artefact carrying the name is a 2019 fork whose licence is titled "BASED ON MIT LICENSE"
+  but gates on **200 Customers**, requires negotiated fees above that, is governed by Polish law, and
+  **forbids extending the rights to a parent, subsidiary or affiliate** — which is precisely what a
+  consultancy delivering into a client group would need to do.
+- **Do not ship the escheat filing code.** [RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent)
+  is the best NAUPA II implementation found anywhere and has **no licence file**. Read it as a specification;
+  write your own or route filing through state tooling or a commercial filer. Put it in the SOW.
+- **Do not host Jube as the client's service without a licence decision.**
+  [jube-home/aml-fraud-transaction-monitoring](https://github.com/jube-home/aml-fraud-transaction-monitoring)
+  is **AGPL-3.0** (34522 B · `20b067f86de3`) — ~620 bytes away from GPL-3 in size, and a world away in effect.
+
+**The sizing question, answered honestly.** This KB is **not** publishing a market size for stored-value
+compliance tooling. No credible figure for that segment was located; the available reports (Brazil gift-card
+and prepaid market databooks) are **paywalled descriptions**, and the general retail-AI figures encountered
+this pass have incompatible scopes. Quoting a retail-AI total as if it sized this plane would be the error
+this KB's source-grade section exists to prevent.

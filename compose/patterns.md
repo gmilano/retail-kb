@@ -2830,3 +2830,98 @@ enrolment — is worth more than any engineering decision on the plane, and it i
 from "which library should we use". The same page prevents the two unrecoverable errors: budgeting to build a
 filing component that cannot legally exist, and discovering in month six that the US entry channel the
 integration targets was switched off in 2025.
+
+## Patterns added 2026-12-02 (pass 16) — the stored-value, loyalty & gift-card liability plane
+
+## Pattern 67 — The threshold instrument: measure the number that regulates you, before it does
+
+**The problem.** Four of this plane's obligations attach when a figure in the client's own books crosses a
+line: €1,000,000 of payment transactions in any rolling 12 months (PSD2 limited network exclusion),
+¥200,000 of prepaid balance (Beijing), a per-state dormancy clock (US escheat), and — if they run Open Loyalty
+— 200 Customers. Clients discover these **after** crossing them, because nothing measures them.
+
+**The build.** This is a metering job on a ledger, not a feature on a storefront.
+
+1. **Ledger.** [formancehq/ledger](https://github.com/formancehq/ledger) (MIT, 1083 B · `439125693f50`) or
+   [blnkfinance/blnk](https://github.com/blnkfinance/blnk) (Apache-2.0, 10749 B · `6482517c7ac2`) — pick Blnk
+   if you need **balance holds**, which a gift-card authorisation does. For very high card volumes use
+   [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle) (Apache-2.0, 10174 B · `0d542e0c8804`).
+   Model issuance, redemption, partial redemption, expiry and escheat remittance as **postings**, never as
+   mutations of a balance column — the obligations below all require reconstructing history.
+2. **Issuance surface.** [medusajs/medusa](https://github.com/medusajs/medusa)'s `packages/plugins/loyalty`
+   (MIT core) for gift cards and store credit, or
+   [open-giftcard/open-giftcard](https://github.com/open-giftcard/open-giftcard) (Apache-2.0) if stored value
+   is the whole product rather than part of a storefront.
+3. **The threshold meters themselves — the actual deliverable, and nothing open implements them.** Four
+   rolling aggregations over the ledger, each emitting a dated, reproducible figure with its inputs retained:
+   - **PSD2 LNE meter**: total value of payment transactions, **computed at issuer level and summed across
+     every country of operation** (Banca d'Italia's reading), over any rolling 12 months *and* — for Irish
+     exposure — over any shorter period. Alert well below €1m, because the duty is to notify.
+   - **Prepaid-balance meter** per Chinese municipality, plus the custody ratio (≥20% of prior-quarter balance
+     in Beijing).
+   - **Dormancy meter** per US state, flagging balances approaching the state's clock.
+   - **Licence-threshold meter** if any component carries a usage-metered licence.
+4. **Evidence pack.** Every figure stored with its as-of date, inputs and query. This is the same deliverable
+   this KB has recommended on six other planes, and it is the one clients pay for.
+
+**Why it is the right shape.** No purchase satisfies a threshold gate and no partner absorbs it. The data is
+already the client's. ⇒ The compliance artefact is a software deliverable — which is **not** true of the
+accreditation, certification or channel-withdrawal gates elsewhere in this KB.
+
+## Pattern 68 — Voucher VAT classification as a catalogue property, not a card property
+
+**The problem.** Under Council Directive (EU) 2016/1065 a **single-purpose voucher** (place of supply and VAT
+due both known at issue) is taxed **at issuance and on every transfer**; a **multi-purpose voucher** is taxed
+only **at redemption**. The classification therefore depends on the **set of products the instrument can buy**
+— so a merchandising change can move the VAT point for every card already in circulation, retroactively in
+effect. Nobody models this, and no open-source classifier exists.
+
+**The build.**
+
+1. **Catalogue projection.** From the platform's product data (Medusa, Saleor, Odoo, ERPNext — all verified
+   live above), compute per gift-card product the **distinct set of (VAT rate, place of supply)** pairs its
+   redeemable catalogue spans. One pair ⇒ candidate single-purpose. More than one ⇒ multi-purpose.
+2. **Classification record.** Emit a dated decision per card *product*, with the catalogue snapshot that
+   justified it — not a label on the card.
+3. **Guardrail in the merchandising workflow.** Block or escalate any catalogue change that would alter the
+   pair-set for a live card product. This is the whole value of the pattern: it turns a silent tax event into
+   a reviewed decision.
+4. **Ledger coupling.** Single-purpose ⇒ VAT recognised at issue, so breakage is margin net of VAT already
+   remitted. Multi-purpose ⇒ no VAT on unredeemed value, ever. Wire both into the Pattern 67 ledger.
+
+**Grade this honestly to the client.** The Directive's text and the two definitions were read from the EUR-Lex
+PDF reference and consistent secondary commentary; **national implementations were not checked.** Scope a tax
+adviser into the SOW and sell the instrumentation, not the opinion.
+
+## Pattern 69 — Breakage and escheat as one reconciliation, with the state as a creditor
+
+**The problem.** Breakage (revenue) and escheat (a debt to a state) are computed from the same unredeemed
+balance and pull in opposite directions: **a balance a state can claim must be excluded from the breakage
+estimate** and held as a liability until remitted. Clients run these in different systems — revenue in finance,
+escheat in legal — and the two never reconcile. Arizona's 2026 amendment is a live demonstration that the
+boundary moves.
+
+**The build.**
+
+1. **Single source of unredeemed balance**: the Pattern 67 ledger, with last-activity timestamps per card.
+2. **Jurisdiction rules table, versioned and dated.** Per US state: does it claim gift-card balances, dormancy
+   period, and the effective date of the current answer. **Keep an `as_of` on every row** — Arizona changed in
+   2026 and the sources contradict each other (see `intel/market.md`). Never hardcode a single national rule;
+   the fleet has already recorded a hardcoded `16` breaking 27 jurisdictions on another plane.
+3. **Split the balance** into (a) state-claimable → liability until remitted, excluded from breakage;
+   (b) remainder → breakage recognised **in proportion to the redemption pattern**, or deferred to
+   remote-redemption if no reasonable estimate exists.
+4. **Filing.** [RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent) has a real **NAUPA II
+   fixed-width writer, validator and docs** (`src/lib/reports/naupa.ts`, `naupa.test.ts`,
+   `docs/naupa-format.md`, CA/DE/TX) — and **no licence file anywhere, so it cannot be shipped.** Read it as a
+   specification of the work, then write your own, or route filing through the state's free NAUPA tooling or a
+   commercial filer. Say this in the SOW rather than discovering it at delivery.
+5. **Fraud control alongside, not inside.** Card-draining is a velocity problem.
+   [jube-home/aml-fraud-transaction-monitoring](https://github.com/jube-home/aml-fraud-transaction-monitoring)
+   is the capable engine but is **AGPL-3.0** (34522 B · `20b067f86de3`) — network copyleft, so running it as
+   the client's hosted service carries source obligations to that service's users. Either isolate it as an
+   internal batch scorer, or build the velocity rules on the ledger directly.
+
+**What not to promise.** There is no open breakage estimator, no dormancy engine and no licensed filing agent
+in any region. The deliverable is the reconciliation and its evidence, and the honest pitch is that the
+arithmetic is easy and the **jurisdictional rule table with dates is the asset**.

@@ -10,6 +10,48 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 16) — the stored-value plane: 21 repos measured without a single star
+
+**Instrument change, declared up front.** `api.github.com`, `github.com` (HTML) and `codeload.github.com` all
+return **HTTP 403** through this session's proxy for any repo not attached to the session (the proxy emits it;
+`gh api` fails the same way). Only `raw.githubusercontent.com` and git smart-HTTP work. **No star, fork or
+issue count is published in this section.** Pass 15 published stars on this KB; this pass cannot, and reusing
+last pass's numbers would be fabrication. Substitute signals, all first-hand from `git clone --depth 1`:
+last-commit date, tracked-file count, and the licence read as **bytes (size + sha256)**.
+
+**What moved this week on this plane**
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | Note |
+|---|---|---|---|---|
+| [jvillatox/loyaltyos](https://github.com/jvillatox/loyaltyos) | MIT (1079 B · `ae22f65a1f6c`) | **2026-12-01** | 640 | Most recently touched loyalty artefact found. Rewards catalogue includes gift cards. |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | MIT + EE carve-out (1402 B · `cf67cc556c17`) | **2026-12-02** | 25592 | `packages/plugins/loyalty` **confirmed in the open tree** with gift-card/store-credit tests. |
+| [formancehq/ledger](https://github.com/formancehq/ledger) | MIT (1083 B · `439125693f50`) | **2026-12-02** | 3287 | Ledger substrate, committed the day of this pass. |
+| [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle) | Apache-2.0 (10174 B · `0d542e0c8804`) | **2026-12-02** | 641 | Same. |
+| [blnkfinance/blnk](https://github.com/blnkfinance/blnk) | Apache-2.0 `LICENSE.md` (10749 B · `6482517c7ac2`) | 2026-11-27 | 394 | Balance holds — the primitive gift-card auth needs. |
+| [offerkit/offerkit](https://github.com/offerkit/offerkit) | MIT (1073 B · `718695268849`) | 2026-11-20 | 642 | Promotion engine: coupons, gift cards, loyalty, referrals. |
+| [l4rm4nd/VoucherVault](https://github.com/l4rm4nd/VoucherVault) | GPL-3.0 `LICENSE.md` (35149 B · `3972dc9744f6`) | 2026-11-19 | 598 | Working voucher store; copyleft. |
+| [RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent) | **none** | 2026-11-09 | 1656 | Real NAUPA II writer + validator + filing agent. **Unshippable.** |
+
+**★★★ The week's most useful finding is a negative one.** The three "open loyalty platform" leads that
+secondary sources push hardest all failed measurement:
+
+- `deakee/loyalty` — offered by search as an MIT loyalty repo. **Does not resolve.**
+- `LerianStudio/midaz` **and** `lerianstudio/midaz` — both **dead**; the "source-available" claim is
+  unverifiable here. Not published as a URL anywhere in this KB.
+- **Open Loyalty** — five official-looking slugs probed, **five dead**
+  (`OpenLoyalty/open-loyalty-framework`, `OpenLoyalty/loyalty-blockchain`, `OpenLoyalty/open-loyalty`,
+  `OpenLoyalty/openloyalty`, `divanteltd/open-loyalty-framework`). Org enumeration is impossible at 403. The
+  only resolvable artefact bearing the name is a third-party fork last touched **2019-11-13** whose licence is
+  titled *"OPEN LOYALTY LICENSE AGREEMENT BASED ON MIT LICENSE"* (4773 B · `47c9e12ce082`) and gates on
+  **200 Customers** under Polish law. **The best-known name in this category produced no attachable artefact.**
+
+**Two anti-findings worth more than a row in the table.**
+[nirholas/agenti](https://github.com/nirholas/agenti) — written up as an open MCP server + SDK — ships an
+**860-byte file named `LICENSE` that reads "All rights reserved… proprietary"**. It is smaller than stock MIT,
+which is what prompted reading it. And `A-Ighalo/Loyalty-Program-Fraud-Detection-System`, the top result for
+loyalty fraud detection, has **3 tracked files**: a notebook, a README and a licence. **Tree size, again, did
+the work the star count could not.**
+
 ## 2026-12-02 (pass 15) — the landed-cost plane: 20 repos, 20 created this year, 4 stars at the top
 
 **Virgin plane, censused before searching.** `de minimis` 0, `HS code` 0, `tariff classification` 0, `IOSS` 0,

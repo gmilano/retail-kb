@@ -2092,3 +2092,130 @@ planning a build:
 - **No open AEO / Trust-and-Check tooling.** The EU will require that status of a non-EU seller's
   representative; it is a vetting process, not software.
 - **No self-contained national tariff schedule outside China.** The US, EU and UK artefacts are all API clients.
+
+## 2026-12-02 (pass 16) — the stored-value plane: foundations, sorted by whether the vendor sells this capability
+
+**The finding that should decide your base platform.** On every other plane in this KB, the commerce platforms
+are interchangeable starting points and the question is licence permissiveness. **On this plane they are not
+interchangeable, because gift cards and loyalty are the single most common capability vendors reserve for the
+paid edition.** Measured first-hand in the trees, 2026-12-02:
+
+| Platform | Licence, read as bytes | Where stored value / loyalty sits | Decision |
+|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | MIT **with an Enterprise-Edition carve-out as the licence's first clause** (1402 B · `cf67cc556c17`) | **In the open tree**: `packages/plugins/loyalty/`, plus integration tests `loyalty/admin/gift-cards.spec.ts`, `loyalty/store/store-credit-accounts.spec.ts`, `loyalty/admin/rbac.spec.ts` | ✅ **Best permissive starting point on this plane.** 25592 files, committed 2026-12-02. |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | **Dual**: GPL-3.0 CE or Vendure Commercial Licence. Root `LICENSE.md` (1861 B · `b78a9d11922d`) is a *choice document*; the actual GPL text is at `license/gpl-3.0.txt` (35147 B · `8ceb4b9ee5ad`) | **Behind the paywall.** The official gift-card plugin is a commercial annual licence; Vendure's own docs say that on open-source Core this is a capability your team builds | ⚠️ Fine as a base, but you are building stored value yourself or paying. |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** (1562 B · `70e2aa445120`) | Not measured in tree this pass — declared gap | Permissive; verify the gift-card surface before committing. 4731 files, 2026-12-02. |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0**, filename `license.txt` **lowercase** (35149 B · `3972dc9744f6`) | POS + inventory; loyalty programme exists in the ERPNext app | Copyleft. Good for an internally-hosted retail ERP, awkward inside a proprietary deliverable. 6114 files, 2026-12-02. |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43529 B · `abc09dad5f84`), points to a separate `COPYRIGHT` file; 16 further licence files deeper | Community has loyalty/coupon/gift-card modules; Enterprise is proprietary | LGPL linking terms are the friendliest copyleft here. 51598 files, 2026-12-02. |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT** (1078 B · `a76aa4a4405c`) | Laravel commerce; not verified for stored value this pass | Permissive, live (2026-11-25, 4343 files). |
+| [sylius/sylius](https://github.com/sylius/sylius) | **MIT** (1069 B · `46923e16ba0c`) — **plus** a second root file `LICENSE_OF_TRADEMARK_AND_LOGO` (8906 B · `a796e958dc22`) that is a *trademark* licence, not a copyright grant; 82 licence files deeper | Promotions/coupons core; gift cards via plugins | Permissive. 12054 files, 2026-11-23. |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | **"nopCommerce Public License Version 4.0 (NPL)"**, `LICENSE.md` (2285 B · `47abfefc624b`) — **not an OSI-standard licence** | Gift cards are in the product | ⚠️ A detector reports "unknown licence". Read the NPL before scoping; it is not Apache/MIT. 6751 files, 2026-12-02. |
+
+### ★★★ The mechanism, and it is written down in the tree
+
+Vendure's root licence grants an **additional permission under GPL v3 section 7**, in
+`license/plugin-exception.txt`: a "Plugin" that uses only the framework's public APIs and contains no framework
+source may be distributed **under a different licence**. That clause is precisely what makes it lawful for the
+official gift-card plugin to be proprietary while the core stays GPL-3.
+
+So two leading platforms took **opposite** routes to the same capability, and both are verifiable:
+**Medusa put loyalty, gift cards and store credit under MIT in the main repository; Vendure engineered a GPL
+section-7 exception that lets it sell them.** This is a decision-grade difference, and it is invisible to any
+tool that reads only an SPDX identifier.
+
+**Secondary sources were wrong about this and the tree settled it.** Write-ups this pass said Medusa's loyalty
+plugin licence was unconfirmed and that its gift-card/store-credit release was "planned later, could not
+confirm whether it has happened". It has: the module and its tests are in the open tree, under MIT.
+
+### Ledger substrate — the part of this plane that *is* a healthy commons
+
+Unlike the compliance layer, the accounting substrate is mature, permissive and active. All three committed
+within six days of this pass:
+
+| Repo | Licence (bytes · sha256) | Last commit | Files | Why it belongs here |
+|---|---|---|---|---|
+| [formancehq/ledger](https://github.com/formancehq/ledger) | MIT (1083 B · `439125693f50`) | 2026-12-02 | 3287 | Programmable double-entry ledger; model card issuance, redemption, partial redemption and escheat remittance as postings. |
+| [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle) | Apache-2.0 (10174 B · `0d542e0c8804`) | 2026-12-02 | 641 | Double-entry accounting database built for throughput and correctness; 6 further licence files deeper (vendored). |
+| [blnkfinance/blnk](https://github.com/blnkfinance/blnk) | Apache-2.0, `LICENSE.md` (10749 B · `6482517c7ac2`) | 2026-11-27 | 394 | Ledger with **balance holds** — the primitive a gift-card authorisation needs and the one most home-grown implementations get wrong. |
+| [open-giftcard/open-giftcard](https://github.com/open-giftcard/open-giftcard) | Apache-2.0 (11358 B · `cfc7749b96f6`) | 2026-09-07 | 612 | The only found artefact that is *already* a stored-value platform: multi-tenant, Postgres row-level security, double-entry, append-only audit. |
+| [l4rm4nd/VoucherVault](https://github.com/l4rm4nd/VoucherVault) | GPL-3.0, `LICENSE.md` (35149 B · `3972dc9744f6`) | 2026-11-19 | 598 | Working Django voucher/gift-card store with expiry notification and OIDC. Copyleft; one vendored dependency licence deeper (`myapp/static/assets/vendor/tinymce/license.md`). |
+
+**Five foundational repos, all verified, all resolving.**
+
+### ★★★ Licence-metadata failure modes: four genuinely new, two that CONFIRM this KB's existing record
+
+**Credit where it is due, because mis-attributing these would be the exact error this section exists to
+prevent.** `intel/trends.md` items **35** and **40**, and "cycle 8" before them, already established for this
+KB: that a raw-channel 404 is not proof of a missing licence; that the probe must vary the **case of the stem
+and of the extension** (`license.txt`, `LICENSE.TXT`); that a **pointer licence file** exists as a category
+(`valhalla/valhalla`'s 44-byte `LICENSE.md` reading *"For license information see [here](COPYING)"*); that
+`NOASSERTION` means "read the file", never "no licence"; that a README badge can promise a licence that does
+not exist; and the law **"the licence is the file, and only the file."** This pass adds four new modes and
+supplies fresh confirming instances for two existing ones.
+
+**NEW (a) — Permissive TITLE, commercial BODY keyed to a usage metric.** `apoorvanand/OpenLoyalty`'s licence is
+titled *"OPEN LOYALTY LICENSE AGREEMENT **BASED ON MIT LICENSE**"* (4773 B · `47c9e12ce082`). §2.1 sets a
+threshold at **200 Customers**; §2.3 grants MIT-like rights only for non-commercial use *or* ≤200 Customers;
+§2.4 requires **individually negotiated paid fees** above it and forbids extending those rights **"to any
+parent, subsidiary or affiliate"**; §1.3 imposes Polish law and exclusive venue in Wrocław. Stock MIT on this
+page measures **1060–1083 B**; this file is **4.4×** that. **The size anomaly is what prompted the read.**
+A tool keying on the title — or on an SPDX guess from the title — reports "MIT, safe to build on" over a
+licence that caps commercial use at 200 customers. This is distinct from item 40's `openoms-org/openoms`
+(a third-party *listing* reporting the wrong licence): here the **repository's own licence file** is the thing
+that misleads.
+
+**NEW (b) — A file named `LICENSE` that grants nothing.** `nirholas/agenti` (860 B · `62c58e9060fc`) reads
+*"All rights reserved… This software is proprietary and may not be used, copied, modified, distributed…
+without the express written permission of the copyright owner."* It is **smaller than stock MIT**, which is
+what flagged it. Item 40's law ("the licence is the file") is necessary but not sufficient: this file **is**
+the licence, it is present, it is readable — and it is a **refusal**. "Licence file present" must never be
+scored as "licensed", and "no MIT string found" must not degrade to "unknown, probably fine".
+
+**NEW (c) — A root file matching `licen*` that is not a copyright grant at all.** Sylius ships
+`LICENSE_OF_TRADEMARK_AND_LOGO` (8906 B · `a796e958dc22`) beside its MIT `LICENSE` (1069 B · `46923e16ba0c`).
+A `licen*` glob taking the **first** match can read a trademark policy as the software licence. Two root files,
+one grant.
+
+**NEW (d) — A *directory* named `license` at the repository root.** `vendure-ecommerce/vendure` has one,
+holding `gpl-3.0.txt`, `plugin-exception.txt`, `CLA.md`, `license-faq.md` and `signatures`.
+`find -iname 'licen*'` returns it and `stat` reports **4096 B** — a plausible licence size. **A harness without
+an `[ -f ]` guard hashes a directory and publishes the result.** It also forces a refinement of the
+"only the root grants" rule inherited from media pass 71: the correct rule is **the root, or the path the root
+document explicitly names** — Vendure's real GPL text is at `license/gpl-3.0.txt` (35147 B · `8ceb4b9ee5ad`).
+
+**CONFIRMS item 35/cycle 8 (case and extension variance) — with a new proof.** Real grants were found this
+pass at `LICENSE`, `LICENSE.md` (VoucherVault, blnk, nopCommerce, Vendure) and **lowercase `license.txt`**
+(ERPNext). The new contribution is not the variance but the **identity**: ERPNext's `license.txt` and
+VoucherVault's `LICENSE.md` are **byte-identical — 35149 B, sha `3972dc9744f6`**. Same licence, two filenames,
+two unrelated projects. **The hash is the identity; the filename is noise.**
+
+**CONFIRMS item 35's "pointer licence file" — with a variant that does not resolve.** Vendure's root
+`LICENSE.md` (1861 B · `b78a9d11922d`) is not a pointer to *one* licence but a **choice document** offering
+two: GPL-3.0 as Community Edition, or the Vendure Commercial Licence. Valhalla's pointer *resolves* to a single
+answer; a choice document **cannot be resolved by reading files at all** — the applicable licence depends on
+whether a commercial agreement exists, which is not in the repository. ⇒ For dual-licensed projects the
+licence question is a **procurement** question, and no scanner can close it.
+
+**AND ONE MORE, which is milder but moves between releases — "except for X" as the opening clause.**
+Medusa's `LICENSE` (1402 B · `cf67cc556c17`) begins *"Except for the Enterprise Edition materials identified in
+ENTERPRISE-LICENSE.md, the repository is licensed under the MIT License below."* The repo is genuinely usable
+and `ENTERPRISE-LICENSE.md` is present in the tree — but a detector reports a clean "MIT" for a tree containing
+non-MIT material, **and the boundary moves**: Medusa's loyalty module crossed it *into* the open side.
+Re-measure the carve-out at the version you pin, not the version you read about. This is the retail-commerce
+instance of the shape media pass 71 named with PEAT — **"open source except for X" means X is where the
+product is** — in its benign form, where the core really is MIT and the exception is disclosed.
+
+### Licence byte-calibration, extended — and a cross-industry hash match
+
+**HASH OR NOTHING**, reconfirmed hard. In this single pass, stock MIT appeared at **ten distinct sizes**
+(1060, 1068, 1069, 1070, 1071, 1072, 1073, 1078, 1079, 1083 B — differing only in the copyright line), and
+**Apache-2.0 at four** (10174, 10749, 11357, 11358 B). Size alone cannot even name the family.
+
+| Family | Bytes | sha256 (12) | Seen in |
+|---|---|---|---|
+| GPL-3.0 | **35147** | `8ceb4b9ee5ad` | Vendure `license/gpl-3.0.txt` — **byte-and-hash identical to the GPL-3 measured in the media KB (IMFTool)**. A verified cross-industry anchor. |
+| GPL-3.0 | **35149** | `3972dc9744f6` | ERPNext `license.txt` **and** VoucherVault `LICENSE.md` — identical to each other and to the healthcare KB's 35149. |
+| GPL-3.0 | **35141** | `589ed823e9a8` | gift-card-guard. A **third** variant, 6–8 B from the others. |
+| **AGPL-3.0** | **34522** | `20b067f86de3` | Jube. **~620 B below the GPL-3 cluster** — a size-bucketed detector lumps it with GPL-3 and silently loses *network* copyleft, the single most consequential distinction for a hosted deliverable. |
+| Apache-2.0 | **11358** | `cfc7749b96f6` | open-giftcard **and** agentcart — identical hash in two unrelated repos, which is what "stock" looks like. |
+

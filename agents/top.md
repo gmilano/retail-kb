@@ -1212,3 +1212,114 @@ correctly dead on `ls-remote`, so the liveness instrument discriminates.
   Chinese schedule; the US, EU and UK artefacts found are all API clients. For a mandate the size of the EU's,
   the self-contained permissive supply is **one repo, and it is for another jurisdiction.**
 - **Nothing for Japan or Korea.** No repo, and no usable secondary source on their thresholds either.
+
+## 2026-12-02 (pass 16) — the stored-value, loyalty & gift-card liability plane: the gate is a number in your own ledger
+
+**What this plane is.** Not the fiscal till of pass 14 (the receipt as a tax instrument) and not the price
+plane of pass 5. This is the **money the retailer has already taken for goods it has not yet handed over**:
+gift cards, e-vouchers, store credit, meal and grocery voucher cards, and loyalty points. It is simultaneously
+a *liability* on the balance sheet, a possible *regulated payment instrument*, and in some jurisdictions
+*property of the state*. The agent layer that touches it is therefore the only agent layer in this KB that can
+create a financial-services licensing obligation by working correctly.
+
+**Virgin by census, measured before any searching** (anchored both ends, across the 14,229 lines of this KB):
+`loyalty` **6**, `voucher` **6**, `coupon` **5**, `gift-card` **1**. And literally zero for every term that
+defines the plane: `stored value` **0**, `escheat` **0**, `unclaimed propert` **0**, `breakage` **0**,
+`e-money` **0**, `electronic money` **0**, `money transmitter` **0**, `PSD2` **0**, `limited network` **0**,
+`IFRS 15` **0**, `ASC 606` **0**, `prepaid` **0**, `reward points` **0**, `loyalty program` **0**.
+**Heading hits: 0 of 19 terms.** Nothing in this file, or any other, had opened it.
+
+### ★★★ Read this before the tables: this pass could not measure a single star, and says so
+
+`api.github.com`, `github.com` (HTML) and `codeload.github.com` all return **HTTP 403** through this session's
+proxy for any repository not attached to the session — the proxy emits the 403 itself, and `gh api` fails
+identically, so it is not a credentials problem. Only `raw.githubusercontent.com` (200) and git smart-HTTP
+(`ls-remote`, `clone`) work.
+
+**Consequence: no star, fork or open-issue count was measurable, and none is published below.** Pass 15 on this
+same KB published star counts; this pass cannot, and padding the column with last pass's numbers would be
+fabrication. The substitute is four signals taken first-hand from `git clone --depth 1`, and on this plane they
+did work the star could not do:
+
+| Substitute signal | What it caught this pass |
+|---|---|
+| **Tree file count** | The best-ranked "loyalty fraud detection" repo has **3 files** — a notebook, a README and a licence. The ranking was for a student presentation. |
+| **Last commit date** | The most-linked open loyalty platform artefact last moved **2019-11-13** — just over 7 years ago. |
+| **Licence read as bytes** (size + sha256) | An **860-byte file named `LICENSE`** turned out to say *"All rights reserved… proprietary"*. The size anomaly is what prompted the read. |
+| **Licence files counted by location** | Separated real grants from vendored dependency licences in 2 of 21 repos. |
+
+### Tier 1 — Permissive, actively maintained, and genuinely on this plane
+
+Measured 2026-12-02. `files` = tracked files in the default branch; `licence` read as bytes from the clone.
+
+| Agent / tool | Repo | Licence (bytes · sha256) | Last commit | Files | What it actually does |
+|---|---|---|---|---|---|
+| Medusa loyalty + gift card + store credit | [medusajs/medusa](https://github.com/medusajs/medusa) | MIT **with EE carve-out** (1402 B · `cf67cc556c17`) | 2026-12-02 | 25592 | `packages/plugins/loyalty` **is in the open tree**, with integration tests for `gift-cards`, `store-credit-accounts` and cart locking. The one verified permissive implementation of this plane's core. |
+| Formance Ledger | [formancehq/ledger](https://github.com/formancehq/ledger) | MIT (1083 B · `439125693f50`) | 2026-12-02 | 3287 | Programmable double-entry ledger. The correct substrate for a card balance that must never drift. |
+| TigerBeetle | [tigerbeetle/tigerbeetle](https://github.com/tigerbeetle/tigerbeetle) | Apache-2.0 (10174 B · `0d542e0c8804`) | 2026-12-02 | 641 | Purpose-built double-entry accounting database. Use where the breakage and dormancy clocks must be reconstructible per card. |
+| Blnk | [blnkfinance/blnk](https://github.com/blnkfinance/blnk) | Apache-2.0, `LICENSE.md` (10749 B · `6482517c7ac2`) | 2026-11-27 | 394 | Double-entry ledger with balance holds — the primitive a gift-card authorisation actually needs. |
+| OfferKit | [offerkit/offerkit](https://github.com/offerkit/offerkit) | MIT (1073 B · `718695268849`) | 2026-11-20 | 642 | Self-hosted promotion engine: coupons, gift cards, loyalty, referrals. |
+| LoyaltyOS | [jvillatox/loyaltyos](https://github.com/jvillatox/loyaltyos) | MIT (1079 B · `ae22f65a1f6c`) | 2026-12-01 | 640 | Points-based loyalty platform with a rewards catalogue including gift cards. Most recently touched artefact on the plane. |
+| Open Incentives | [squeakycheese75/open-incentives](https://github.com/squeakycheese75/open-incentives) | MIT (1072 B · `8e7df980fdf6`) | 2026-07-14 | 240 | Go, API-first promotion engine (discounts, coupons, loyalty). No gift-card primitive found in tree. |
+| open-giftcard | [open-giftcard/open-giftcard](https://github.com/open-giftcard/open-giftcard) | Apache-2.0 (11358 B · `cfc7749b96f6`) | 2026-09-07 | 612 | Multi-tenant stored-value platform: .NET, Postgres row-level security, double-entry ledger, append-only audit. |
+| VoucherVault | [l4rm4nd/VoucherVault](https://github.com/l4rm4nd/VoucherVault) | **GPL-3.0**, `LICENSE.md` (35149 B · `3972dc9744f6`) | 2026-11-19 | 598 | Django store for vouchers/gift cards with expiry notifications and OIDC SSO. Copyleft — see the licence note below. |
+| gc-management | [zengfh/gc-management](https://github.com/zengfh/gc-management) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-10-31 | 194 | Single-server gift-card inventory with encrypted credentials. Small but honest. |
+| Gutschwein | [MarvinParanoid/Gutschwein](https://github.com/MarvinParanoid/Gutschwein) | MIT (1060 B · `4d7cdc8244fd`) | 2026-11-15 | 197 | Holder-side wallet: balances, expiry, barcode for the till. Consumer-side, not issuer-side. |
+
+**Eleven rows, eleven real repositories, every URL re-resolved with `git ls-remote` at the moment of writing.**
+
+### Tier 2 — Real, but the licence or the staleness decides the engagement
+
+| Agent / tool | Repo | Licence (bytes · sha256) | Last commit | Files | The constraint |
+|---|---|---|---|---|---|
+| Escheat Agent | [RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent) | **NO LICENCE FILE ANYWHERE** | 2026-11-09 | 1656 | The most on-plane artefact found this pass: a **NAUPA II fixed-width writer and validator** (`src/lib/reports/naupa.ts` + `naupa.test.ts` + `docs/naupa-format.md`) with a filing agent that pauses for human approval. Covers CA, DE, TX. **Cannot be shipped.** Its own README says some spec positions were inferred and PROPADD/securities records are not generated. |
+| Jube | [jube-home/aml-fraud-transaction-monitoring](https://github.com/jube-home/aml-fraud-transaction-monitoring) | **AGPL-3.0** (34522 B · `20b067f86de3`) | 2026-10-25 | 14505 | Serious real-time transaction monitoring (rules + supervised/unsupervised ML); the right engine for card-draining velocity detection. **Network copyleft**: hosting it as a service for a client triggers source obligations to that service's users. Structure the engagement around it or do not start. |
+| agentcart | [Faiziimam/agentcart](https://github.com/Faiziimam/agentcart) | Apache-2.0 (11358 B · `cfc7749b96f6`) | 2026-11-14 | 45 | Agent shops, human approves payment by UPI QR; auto-pay mode draws on a **pre-funded gift-card balance** — i.e. stored value used deliberately as the agent's spending limit. Small (45 files) but the pattern is the interesting part. |
+| Lightning gift-card agent | [cachet-jp/ln-agent-poc-v2](https://github.com/cachet-jp/ln-agent-poc-v2) | MIT (1068 B · `61344538925c`) | 2026-06-23 | 58 | MCP server + skills to buy gift cards/eSIMs/top-ups from Cashu ecash over Lightning. A proof of concept, ~5.4 months idle. |
+| NCTR rewards MCP | [Hoya25/mcp-server](https://github.com/Hoya25/mcp-server) | MIT (1070 B · `4d3ec1eaceb6`) | 2026-10-26 | **10** | Claims to be "the first rewards and loyalty MCP server". Tree size tells the truth: **one** TypeScript file (`supabase/functions/mcp/index.ts`) as a Deno edge function, bound to one specific alliance programme. Not a reusable loyalty agent. |
+| Unclaimed-property demo | [eakarsu/ai-unclaimed-property-escheat-compliance](https://github.com/eakarsu/ai-unclaimed-property-escheat-compliance) | **NO LICENCE FILE** | 2026-10-23 | 36 | React/Express/Postgres demo with seeded records. No NAUPA generation found. Read it for the capability list, not the code. |
+| Gift Card Guard | [brarcher/gift-card-guard](https://github.com/brarcher/gift-card-guard)| **GPL-3.0** (35141 B · `589ed823e9a8`) | **2021-01-26** | 81 | Holder-side Android wallet. **Dormant ~5.8 years.** Listed because it is real and because its GPL-3 bytes differ from the other two GPL-3 files on this page — see the calibration note. |
+
+### ⛔ Do not propose these two — measured, not assumed
+
+| Repo | What a detector reports | What the bytes say |
+|---|---|---|
+| [nirholas/agenti](https://github.com/nirholas/agenti) | "Has a `LICENSE` file" → licensed | **860 B · `62c58e9060fc`: "All rights reserved… This software is proprietary and may not be used, copied, modified, distributed… without the express written permission of the copyright owner."** A file named `LICENSE` that grants **nothing**. 335 files, last commit 2026-11-19. Described in secondary write-ups as an open MCP server and SDK. It is not open. |
+| [apoorvanand/OpenLoyalty](https://github.com/apoorvanand/OpenLoyalty) | Title contains "MIT LICENSE" → MIT | **4773 B · `47c9e12ce082`, titled "OPEN LOYALTY LICENSE AGREEMENT BASED ON MIT LICENSE".** §2.1 sets a threshold at **200 Customers**; §2.3 grants MIT-like rights only for non-commercial use *or* ≤200 Customers; §2.4 requires **individually negotiated paid fees** above it, and those rights **"may not be extended, assigned, or otherwise transferred to any parent, subsidiary or affiliate"** — which bites a consultancy delivering into a client group. §1.3: Polish law, exclusive venue Wrocław. Last commit **2019-11-13**. |
+
+**"BASED ON MIT LICENSE" means MIT is the ancestor, not the grant.** This is the same shape the fleet recorded
+in media pass 71 ("open source *except for* X" means **X is the product**), and it is the plane's cruellest
+detail: the licence gates on a **customer count**, which is exactly the shape of the regulatory gates below.
+
+### Honest statement of this plane's agent supply
+
+**There is no autonomous agent for stored-value compliance, in any region, under any licence.** What exists is
+(a) good ledger substrate, (b) promotion/loyalty CRUD, (c) one unlicensed NAUPA filing prototype. Searched and
+found nothing usable: general-purpose gift-card balance MCP server on GitHub; breakage-estimation agent;
+PSD2 limited-network-exclusion threshold monitor; VAT single/multi-purpose voucher classifier; dormancy-clock
+engine. **Second consecutive pass in which the most on-plane artefact is the unlicensed one** (pass 15:
+`Mickeyzer/tariffsense`; pass 16: `RonKat2008/escheat-agent`).
+
+**Dead slugs, recorded so no one links them:** `deakee/loyalty` (returned by search as an MIT loyalty repo —
+does not resolve), `LerianStudio/midaz` and `lerianstudio/midaz` (both dead), and **five** official-looking
+Open Loyalty slugs: `OpenLoyalty/open-loyalty-framework`, `OpenLoyalty/loyalty-blockchain`,
+`OpenLoyalty/open-loyalty`, `OpenLoyalty/openloyalty`, `divanteltd/open-loyalty-framework`. The
+`github.com/OpenLoyalty` organisation page is cited widely; **no repository under it was resolvable this pass**,
+and org enumeration is impossible here (HTML+API 403). The category's most-linked name produced **no attachable
+artefact**.
+
+### ⚠️ The rename test this KB relied on is UNAVAILABLE this pass — and that is the caveat
+
+`intel/trends.md` item **35** established this KB's rename test: `git ls-remote` succeeding **while**
+`search/repositories q=repo:<slug>` returns **HTTP 422** is the signature of a renamed repository.
+**That test cannot be run this pass, because the API half of it returns 403.**
+
+So the rename had to be caught another way, and it was: `numary/ledger` resolves, clones, and reports
+`last=2026-12-02`, `files=3287`, licence `1083 B · 439125693f50` — **identical in every measured field to
+`formancehq/ledger`**, because GitHub silently follows the rename redirect. `git ls-remote --symref` shows only
+`refs/heads/main`; **nothing in the git protocol alone reveals that the slug you asked for is not the project's
+current name.** Only `formancehq/ledger` is published above.
+
+⇒ **Byte-and-tree identity is a working substitute for the 422 test**: two slugs with the same licence sha, the
+same tracked-file count and the same last-commit date are one repository. It is weaker than item 35's test
+(it needs a candidate to compare against) but it survives the API being gone.

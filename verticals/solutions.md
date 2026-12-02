@@ -982,3 +982,46 @@ an importer-of-record, a customs value distinct from the sale price, or a per-co
 **That is a real, dateable gap in the open platform layer** — and the only one on this plane where a studio can
 credibly be early rather than late.
 
+
+## 2026-12-02 (pass 16) — the stored-value plane: the platform layer has the ledger and sells the liability
+
+**The shape of this plane's platform layer, measured not assumed.** Every real retail platform can *issue* a
+gift card. **Not one of them manages it as a regulated liability** — no platform found this pass models a
+dormancy clock per jurisdiction, a breakage estimate, an escheat remittance, a PSD2 limited-network threshold,
+or the single-/multi-purpose VAT classification. The platforms give you the *instrument*; the *obligations*
+are unbuilt in all of them. That is the gap, and it is the same gap in all four regions.
+
+### Real platforms you can put stored value on
+
+| Platform | Licence (bytes · sha256) | Files · last commit | Stored-value reality |
+|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | MIT + EE carve-out (1402 B · `cf67cc556c17`) | 25592 · 2026-12-02 | **The one to start from.** `packages/plugins/loyalty/` in the open tree, with gift-card, store-credit and RBAC integration tests. |
+| [odoo/odoo](https://github.com/odoo/odoo) | LGPL-3.0 (43529 B · `abc09dad5f84`) | 51598 · 2026-12-02 | The Odoo-for-ERP analogue on this plane: Community loyalty/coupon/gift-card modules, customisable, LGPL linking terms. Enterprise is proprietary. |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | GPL-3.0 `license.txt` (35149 B · `3972dc9744f6`) | 6114 · 2026-12-02 | Full retail ERP with POS and a loyalty programme. Copyleft: host it, don't embed it. |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause (1562 B · `70e2aa445120`) | 4731 · 2026-12-02 | Most permissive licence of the large platforms. Gift-card surface not verified in tree this pass — declared gap. |
+| [sylius/sylius](https://github.com/sylius/sylius) | MIT (1069 B · `46923e16ba0c`) | 12054 · 2026-11-23 | Strong promotions core; gift cards via plugins. Note the trademark licence at root. |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | MIT (1078 B · `a76aa4a4405c`) | 4343 · 2026-11-25 | Laravel; permissive and live. |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | GPL-3.0 CE **or** commercial (root `LICENSE.md` 1861 B · `b78a9d11922d` is a choice document) | 5978 · 2026-12-02 | Capable platform, but **gift cards are the paid plugin**, enabled by its GPL §7 plugin exception. |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | **nopCommerce Public Licence v4.0** (2285 B · `47abfefc624b`), non-OSI | 6751 · 2026-12-02 | Gift cards ship in the product; read the bespoke licence first. |
+| [open-giftcard/open-giftcard](https://github.com/open-giftcard/open-giftcard) | Apache-2.0 (11358 B · `cfc7749b96f6`) | 612 · 2026-09-07 | Not a storefront — a **dedicated stored-value platform**. Use it beside a storefront, not instead of one. |
+
+### The platform layer that does not exist, named precisely
+
+Searched this pass and **not found at any licence**: a platform or module that computes the PSD2 limited-network
+€1m rolling-12-month figure at issuer level across countries; a dormancy/escheat engine with per-jurisdiction
+rules; a breakage estimator wired to the revenue ledger; a classifier for EU single- vs multi-purpose vouchers;
+a Mexican `monedero electrónico` integration honouring the SAT authorised-issuer list. The only artefact that
+touches any of this is an **unlicensed** NAUPA II prototype ([RonKat2008/escheat-agent](https://github.com/RonKat2008/escheat-agent)).
+
+**Commercial reading.** On the age-restricted plane (pass 13) the platform layer "did not exist" because no
+one had published a format. Here the reason is different and better for a studio: **the platforms deliberately
+stop at the instrument, because the obligations are jurisdictional and they sell globally.** A vendor cannot
+ship Arizona's dormancy rule or Beijing's 20% custody ratio; an integrator can. The unbuilt layer is unbuilt
+for a structural reason, which means it will stay unbuilt.
+
+### The honest caveat on this table
+
+Licence, file count and commit date are first-hand. **"Stored-value reality" is read from the tree only for
+Medusa** (module paths and test files inspected). For Odoo, ERPNext, Sylius, Bagisto and nopCommerce the
+capability claim comes from vendor documentation and was **not** verified in the tree this pass — verify before
+quoting it to a client. Saleor's gift-card surface is an explicit gap.
