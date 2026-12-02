@@ -3104,3 +3104,130 @@ a price** (pass 17, Pattern 70 — inference stays out of the price path). And i
 files one** (this pass). A deli counter under recall engages both rules simultaneously: the agent may refuse to sell
 the lot, may not infer the weight that prices it, and may not tell the regulator. Draw that on one diagram for the
 client; it is the clearest demonstration available that the studio knows where the law attaches.
+
+## Patterns added 2026-12-02 (pass 19) — the in-store loss & organised-retail-crime plane
+
+Continuing the `## Pattern N` series from a measured maximum of **75** (anchored `grep -oE '^#{2,4} ?Pattern [0-9]+'`;
+the naive `grep -c '^## Pattern'` returns 81 and is wrong). All repos named below were measured first-hand on
+2026-12-02 — licence bytes, sha256, last-commit date, tree size — in `repos/foundations.md`.
+
+## Pattern 76 — The non-identifying aisle detector: describe the event, never name the shopper
+
+**The problem.** A retailer asks for theft detection. The obvious build — cameras plus face matching against a
+watchlist — is the one design with three published regulator decisions against it (AEPD/Mercadona 2021,
+FTC/Rite Aid 2023, OAIC/Kmart 2025). The gate is proportionality, and it is assessed retrospectively with nothing
+to apply for (`intel/trends.md` §2). **Architecture is therefore the only available remedy, and it is a complete
+one: a system with no identity to assert cannot fail the test that decided those three cases.**
+
+**The wiring, named component by component.**
+
+| Step | Component | Licence (measured) | Why this one |
+|---|---|---|---|
+| 1. Camera transport | [`AlexxIT/go2rtc`](https://github.com/AlexxIT/go2rtc) | MIT, 1068 B | Multiplex store streams once; no re-encode per consumer. |
+| 2. Anonymise **at ingest** | [`facebookresearch/EgoBlur`](https://github.com/facebookresearch/EgoBlur) | Apache-2.0, 11 357 B | Face and plate blurring whose **models** are Apache-2.0 and explicitly licensed for industry use. Blur before storage, so what you hold is already non-identifying. Fallback: [`ORB-HD/deface`](https://github.com/ORB-HD/deface), MIT, 1073 B. |
+| 3. NVR + event model | [`blakeblackshear/frigate`](https://github.com/blakeblackshear/frigate) | MIT, 1087 B | Its primitive is an **event** — a thing that happened at a time and place. That is exactly the abstraction this pattern needs, and it is the one that is not a person. |
+| 4. Retail pipeline | [`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) | Apache-2.0, 11 550 B | The only production-grade retail-specific artefact on the plane; ships **fake-scan and sweethearting** scenarios for self-checkout. Apply Pattern 78 to its AGPL pin before shipping. |
+| 5. Geometry, not identity | [`roboflow/supervision`](https://github.com/roboflow/supervision) | MIT, 1065 B | Zones and line-crossing: "an item crossed the alert line with no scan event in the window". Permissive, and sufficient. |
+| 6. Behaviour classification | [`open-mmlab/mmaction2`](https://github.com/open-mmlab/mmaction2) | Apache-2.0, 11 400 B | Classifies an **action** (concealment) rather than matching a **face**. Permissive. ~8.5 months stale — pin it. |
+| 7. Small objects | [`obss/sahi`](https://github.com/obss/sahi) | MIT, 1061 B | Sliced inference; an item in a hand at aisle distance is a small-object problem. |
+| 8. Agent access | [`adel-s/frigate-auth-mcp`](https://github.com/adel-s/frigate-auth-mcp) | MIT, 1108 B | **Read-only, authenticated, viewer role.** The assistant can ask what happened at till 4 at 14:22; it cannot delete an event, start an export, rewrite config or restart the NVR. On a system that is also an evidence system, that asymmetry *is* the product. |
+
+**The joint that decides the whole build: step 1 of the signal is the till, not the camera.** A non-scan is a
+**disagreement between two logs the retailer already owns** — the scanner's and the camera's. Open-source
+practitioners on this plane concede the point directly: one demo states that self-checkout non-scan detection
+requires synchronised camera **and** scanner/POS data and simulates the POS feed because it has none. Build the
+transaction side first; it carries no biometric gate at all.
+
+**Written refusals — these are contract terms, not preferences.**
+- **No person re-identification across cameras or visits.** [`KaiyangZhou/deep-person-reid`](https://github.com/KaiyangZhou/deep-person-reid)
+  (MIT, 1069 B) is good software and is **excluded on purpose**: cross-visit matching is the function the Kmart
+  determination found disproportionate. A permissive licence is not a permission to deploy.
+- **No watchlist enrolment, no face gallery, no "known offender" database.** That is the Mercadona design.
+- **No emotion inference anywhere staff may appear.** EU AI Act Art. 5(1)(f), in force 2025-02-02. A shop floor is
+  a workplace.
+- **No shopper risk-scoring into categories.** A measured hackathon repo in this cluster sorts shoppers into
+  *safe / suspicious / dangerous*; that classification is the artefact regulators have objected to most directly.
+- **The output is an exception on a transaction, routed to a human, never an alert about a named individual.**
+
+**Acceptance metric, taken from the failure mode the FTC actually penalised.** Rite Aid was not penalised for a low
+detection rate; it was penalised for **never testing accuracy and for staff who did not know false positives
+existed**. So the metric is **not** recall. It is: *every alert is traceable to a transaction record and a
+timestamp; no alert names a person; the false-positive rate is measured before deployment and re-measured on a
+published schedule; and staff training on false positives is evidenced.* Accept a lower detection rate to hold
+those four — a wrong identification is the harm the order exists about.
+
+## Pattern 77 — The necessity file: the deliverable that decides the case, built before any camera is specified
+
+**Why this is a pattern and not paperwork.** Across the three published decisions on this plane, **not one turned on
+model quality.** Mercadona lost for conflating *utilidad* with *necesidad*; Rite Aid for never measuring; Kmart for
+scanning everyone when few were suspects, for **limited utility**, and because **less intrusive methods existed**.
+The thing that would have changed each outcome is a file, and **no platform measured on this plane produces it**
+(`verticals/solutions.md`). Meanwhile the gate demands evidence of necessity and **the industry's own evidence base
+was retracted in part and then discontinued** (`intel/trends.md` §3) — so the file cannot be assembled from
+borrowed figures.
+
+**Contents, each item mapped to the decision that requires it.**
+
+| Artefact | Required by | Specification |
+|---|---|---|
+| **Per-store loss baseline from the client's own data** | Kmart ("limited utility"); NRF series discontinued | Measured shrink and refund-abuse rates **per store**, before deployment. No industry benchmark is available to substitute — the last NRF dollar figure is **fiscal 2022** and the survey ended in 2024. |
+| **Necessity section written separately from the usefulness section** | AEPD/Mercadona verbatim | Two distinct, separately evidenced arguments: that the harm is real and material, and that **no lesser measure** addresses it. Never one paragraph. |
+| **Less-intrusive-alternatives comparison** | OAIC/Kmart; OAIC 2026 guidance | Document the non-biometric option and why it was or was not sufficient — POS exception reporting, scan-event reconciliation, staffing changes, physical measures. **If the gentler option was never costed, the file fails.** |
+| **Population-scanned ratio** | OAIC/Kmart | Suspects as a fraction of people enrolled. This is the number the gate is computed from (`intel/trends.md` §2). |
+| **Employee-specific risk assessment** | AEPD/Mercadona; AI Act 5(1)(f) | A store is a workplace. Assess staff separately from customers; a single customer-framed DPIA is the measured Mercadona failure. |
+| **Accuracy test regime + staff false-positive training record** | FTC/Rite Aid | Pre- **and** post-deployment testing, on a published schedule, with evidence staff were trained that false positives occur. |
+| **Notice design** | OAIC 2026 guidance | Specific notification at the point of collection. **"A general reference to CCTV is not enough"**, and a sign at the entrance was held not to establish consent. |
+| **Retention and deletion schedule, incl. derived models** | FTC/Rite Aid | The order required deletion of the biometric data **and of algorithms built from it**. Derived artefacts are in scope — design for that from the start. |
+| **Region overlay** | per `intel/market.md` | NA: annual CEO certification + BIPA written-release posture. EMEA: GDPR now, **not** the AI Act's December 2027 date. APAC: PIA before deployment (AU), **Article 15 filing at 100 000 faces** (CN), facial-feature disclosure (JP). LATAM: RIPD under ANPD Technical Note 5/2025 (BR), Ley 21.719 commencement (CL). |
+
+**Sequencing, and it is the commercially counter-intuitive part: this file is phase one and it is billable on its
+own.** It is also the honest answer when the client's real problem turns out to be refund abuse, which POS exception
+data can address with no camera at all.
+
+**Written refusals.** Do not cite the **$112.1 B** shrink figure as current (fiscal 2022, series discontinued). Do
+not cite **~$1.7 T** as a market size (it is the sales represented by a 66-company sample). Do not present the
+**−12.4%** incident decline without its rising-perception counterpart, or vice versa. Do not state that CORCA is
+law. Do not quote any commencement date or sanction figure in this plane's `intel/market.md` without first reading
+the official gazette — **no primary regulatory text was readable from this session** (`intel/trends.md` §8).
+
+## Pattern 78 — The AGPL-free model path: one pip line between a permissive deliverable and a copyleft one
+
+**The problem, measured.** Six repositories on this plane declare a permissive root licence while pinning
+**AGPL-3.0** [`ultralytics`](https://github.com/ultralytics/ultralytics) (34 523 B, `0d96a4ff68ad`) in their
+requirements — including the one production-grade artefact,
+[`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) (Apache-2.0 root), at
+`ultralytics==8.3.203`. **The licence you clone is not the licence you ship**, and AGPL's network clause reaches a
+service built on it. This generalises pass 11's monorepo rule one step further: **resolve the licence of the
+dependency you pin, not of the repository you clone.**
+
+**The remedy, and it is cheap because of exactly where the pin sits.** In Intel's repo the AGPL dependency is in
+the **model download and conversion path** (`download-scripts/requirements.txt`, imported by
+`download-scripts/model_convert.py`), **not in the deployed GStreamer/OpenVINO pipeline**. So:
+
+| Replace | With | Licence (measured) |
+|---|---|---|
+| `ultralytics` as the **conversion/export** step | A conversion step driven by OpenVINO/ONNX tooling against weights whose own terms you have read, run **once, offline**, outside the shipped artefact | Apache-2.0 (OpenVINO), per-weights terms |
+| `ultralytics` trackers at **runtime** | [`roboflow/supervision`](https://github.com/roboflow/supervision) | MIT, 1065 B, `72bb009f9633` |
+| [`mikel-brostrom/boxmot`](https://github.com/mikel-brostrom/boxmot) (AGPL, 34 715 B) | [`roboflow/supervision`](https://github.com/roboflow/supervision) | MIT |
+| Action/behaviour classification | [`open-mmlab/mmaction2`](https://github.com/open-mmlab/mmaction2) | Apache-2.0, 11 400 B |
+| Small-object inference | [`obss/sahi`](https://github.com/obss/sahi) | MIT, 1061 B |
+
+**Every AGPL component on this plane has a permissive substitute**, which is why this is a build task rather than a
+blocker — and it is the material difference from pass 11's labour plane, where the system-of-record layer was
+copyleft with almost nothing permissive available.
+
+**The checks that make this pattern repeatable, and two of them are new instrument rules.**
+1. **Audit the pins, not the LICENSE file.** `grep -riE '^[[:space:]]*(ultralytics|boxmot)' requirements*.txt pyproject.toml`
+   across every dependency, transitively. A clean root licence proves nothing about the inference path.
+2. **The weights are a separate grant from the code.** The applied repos on this plane train on **UCF-Crime** and
+   Kaggle datasets whose terms this KB did **not** verify. **The dataset licence, not the repo licence, governs the
+   model you ship.**
+3. **Strip the BOM before comparing a licence's first line, and hash rather than size.** Measured this pass: an MIT
+   file whose first three bytes are a **UTF-8 BOM** (defeats both a digest allowlist and a `head -1` match); a
+   licence file whose first line is the **project name** over AGPL text; an Apache file whose first line is a
+   **copyright notice**; and **GPL-2.0 at 18 092 B against a recorded Apache-2.0 at 18 096 B — four bytes apart,
+   across families.** A size-band classifier reads that copyleft file as permissive.
+4. **Resolve forks by bytes + tree + date.** Four slugs serve the byte-identical Apache licence `16756ffd56cc` with
+   identical descriptions; **two of the forks outranked the upstream in search results**, and the stalest is 15
+   files and ~5 weeks behind. With stars unobtainable, that triple is the only fork signature available — and it
+   was sufficient.

@@ -2425,3 +2425,148 @@ read as grants.
   their source is not published and no licence is shown. They are references, not foundations. The one GitHub
   project in that space is [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine) —
   see `agents/top.md` for its caveats.
+
+## 2026-12-02 (pass 19) — the in-store loss plane: foundations, sorted by layer, because the licence changes at every layer
+
+All entries measured first-hand on 2026-12-02 by `git clone --depth 1`: last-commit date, tree file count, and the
+licence file read as bytes (size + sha256-12). **No stars, forks or issue counts were obtainable** — see the
+measurement-limit note at the top of this pass's section in `agents/top.md`.
+
+### Layer 1 — the video substrate (deep, mature, and the licence splits cleanly)
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Tree | Role |
+|---|---|---|---|---|
+| [`blakeblackshear/frigate`](https://github.com/blakeblackshear/frigate) | MIT, 1087 B, `490bc07296c0` | 2026-12-02 | 3 351 files | NVR with built-in object detection; the de facto permissive base. Has a real agent layer already built against it (4 MCP servers — `agents/top.md`). |
+| [`ZoneMinder/zoneminder`](https://github.com/ZoneMinder/zoneminder) | **GPL-2.0** (`COPYING`), 18 092 B, `8177f9751321` | 2026-12-02 | **7 939 files** | The largest and oldest tree on this plane, still pushed daily. Copyleft: fine to deploy, hazardous to embed in a proprietary deliverable. |
+| [`roflcoopter/viseron`](https://github.com/roflcoopter/viseron) | MIT, 1092 B, `c7bad20267e1` | 2026-11-28 | 1 229 files | Self-hosted NVR built around pluggable detectors; the cleanest extension points of the three. |
+| [`bluenviron/mediamtx`](https://github.com/bluenviron/mediamtx) | MIT, 1062 B, `ecae73b0a231` | 2026-12-02 | 697 files | RTSP/WebRTC/HLS server. The piece that gets store cameras to anything else without a vendor SDK. |
+| [`AlexxIT/go2rtc`](https://github.com/AlexxIT/go2rtc) | MIT, 1068 B, `b0dcf4855af5` | 2026-12-02 | 619 files | Stream multiplexer; pairs with Frigate to avoid re-encoding per consumer. |
+
+Four of the five are MIT and three were pushed on the day of measurement. **This layer is not the constraint.**
+
+### Layer 2 — the retail-specific pipeline, and it is one project
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Tree | Role |
+|---|---|---|---|---|
+| [`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) | Apache-2.0, **11 550 B**, `16756ffd56cc` | **2026-12-01** | 145 files | **The only production-grade, permissively licensed, actively maintained artefact on this plane.** Reference implementation of video-analytics pipelines for retail loss prevention on GStreamer + OpenVINO at the edge; its self-checkout pipeline identifies products as they are scanned, and its named scenarios include **fake-scan detection and sweethearting**. ⚠️ Pins AGPL `ultralytics==8.3.203` in its model-conversion path — see `agents/top.md` and Pattern 78. |
+| [`intel-retail/automated-self-checkout`](https://github.com/intel-retail/automated-self-checkout) | Apache-2.0, **11 348 B**, `9b6c4e88a667` | 2026-07-01 | 118 files | The **End-of-Life predecessor**; its pipelines and future work moved into the repo above. Still carries 118 files, 5 months stale. Cite for provenance; do not start here. |
+
+**★ A licence-byte result that kills a convenient assumption: these two repositories belong to the same GitHub
+organisation and serve Apache-2.0 at two different sizes — 11 550 B and 11 348 B, 202 bytes apart, different
+sha256.** Any audit tooling that caches "this owner's Apache text" and compares by digest will flag one of its own
+org's repos as a licence anomaly. **Licence identity is per artefact, never per owner.**
+
+### ★★★ The fork cluster, resolved by bytes + tree size + date — and search ranked the forks above the upstream
+
+Four slugs serve a **byte-identical** licence (Apache-2.0, 11 550 B, `16756ffd56cc`) and carry the **identical
+repository description**. Only tree size and commit date separate them:
+
+| Slug | Licence sha256-12 | Last commit | Tree | Verdict |
+|---|---|---|---|---|
+| [`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) | `16756ffd56cc` | 2026-12-01 | **145 files** | **Upstream** — newest and largest |
+| [`wiwaszko-intel/loss-prevention`](https://github.com/wiwaszko-intel/loss-prevention) | `16756ffd56cc` | 2026-11-19 | 144 files | Fork, ~2 weeks behind |
+| [`sumanaga/loss-prevention`](https://github.com/sumanaga/loss-prevention) | `16756ffd56cc` | 2026-11-18 | 144 files | Fork, ~2 weeks behind |
+| [`rishika-y-gaur/loss-prevention`](https://github.com/rishika-y-gaur/loss-prevention) | `16756ffd56cc` | 2026-10-26 | **130 files** | Fork, **15 files and ~5 weeks behind** |
+
+**Two of these forks were returned by the search engine *above* the upstream repository.** With stars unavailable
+and descriptions identical, a reader picking the first result lands on a stale fork — and nothing on the page would
+tell them. Byte-identical licence + smaller tree + older date is a fork signature, and it is the only signature
+available here. This reproduces, in a fourth industry, the method the media KB used to find that a widely linked
+slug was dormant while the live work sat elsewhere.
+
+### Layer 3 — the model runtime, where the copyleft actually is
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Tree | Note |
+|---|---|---|---|---|
+| [`ultralytics/ultralytics`](https://github.com/ultralytics/ultralytics) | **AGPL-3.0**, 34 523 B, `0d96a4ff68ad` | 2026-12-02 | 1 049 files | 🔴 The detector nearly every applied repo on this plane pins. **AGPL, with a network clause.** Alive daily. |
+| [`mikel-brostrom/boxmot`](https://github.com/mikel-brostrom/boxmot) | **AGPL-3.0**, 34 715 B, `003145f18dd8` | 2026-11-20 | 1 586 files | 🔴 Multi-object tracking (the "did this object move from shelf to bag" layer). Also AGPL. See the detection-failure note below — its licence file does **not** start with the licence name. |
+| [`roboflow/supervision`](https://github.com/roboflow/supervision) | MIT (`LICENSE.md`), 1065 B, `72bb009f9633` | 2026-12-02 | 559 files | ✅ Permissive tracking/zone/line-crossing utilities. **The permissive route for the geometry that matters here** (an item crossing an alert line without a scan event). |
+| [`obss/sahi`](https://github.com/obss/sahi) | MIT, 1061 B, `7b2e5b979948` | 2026-11-30 | 342 files | ✅ Sliced inference for small objects — the realistic case for an item in a hand at aisle distance. |
+| [`open-mmlab/mmaction2`](https://github.com/open-mmlab/mmaction2) | Apache-2.0, **11 400 B**, `02c5c55e1977` | 2026-03-18 | 1 180 files | ✅ Action recognition — the permissive way to classify a *behaviour* rather than identify a *person*, which is precisely the architecture the regulators' reasoning leaves open. ~8.5 months stale. |
+| [`KaiyangZhou/deep-person-reid`](https://github.com/KaiyangZhou/deep-person-reid) | MIT, 1069 B, `3ac8ce2a83d1` | 2026-01-09 | 157 files | ⚠️ Listed for completeness and **flagged against use in retail**: cross-camera person re-identification is the exact function found disproportionate in the Kmart determination. Permissive licence, prohibited purpose. |
+
+**The gradient, stated plainly:** the video substrate is permissive, the retail pipeline is permissive, the
+*detection and tracking* layer is where AGPL sits, and there is a permissive alternative for every AGPL component
+in it. That is a better position than the labour-obligation plane of pass 11, where the system-of-record layer was
+copyleft with almost no permissive option.
+
+### Layer 4 — the privacy layer, which on this plane is load-bearing, not optional
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Tree | Note |
+|---|---|---|---|---|
+| [`facebookresearch/EgoBlur`](https://github.com/facebookresearch/EgoBlur) | Apache-2.0, 11 357 B, `c71d239df917` | 2026-11-14 | 41 files | ✅ Face **and licence-plate** detection for blurring; the models are Apache-2.0 and explicitly offered for industry as well as research. The freshest artefact in this layer. |
+| [`ORB-HD/deface`](https://github.com/ORB-HD/deface) | MIT, 1073 B, `96fd5a60c362` | 2024-10-13 | 21 files | ✅ Video face anonymisation CLI, blur or black-box. ~13.7 months stale but small and self-contained. ⚠️ Its bundled CenterFace detector is credited to a third party under MIT — the grant is layered, and it is the layering that is worth noting, not a defect. |
+| [`understand-ai/anonymizer`](https://github.com/understand-ai/anonymizer) | Apache-2.0, **10 173 B**, `a6cba85bc92e` | 2022-04-11 | 35 files | ⚠️ **Archived / dormant ~4.6 years.** Listed because its 10 173 B Apache artefact is a **cross-industry calibration point**: byte-identical in size to the Apache file recorded by pass 11 of this KB in a completely unrelated repository. |
+| [`tfaehse/DashcamCleaner`](https://github.com/tfaehse/DashcamCleaner) | **AGPL-3.0** (`LICENSE.txt`), 34 522 B, `4df3c306ddda` | 2024-02-11 | 30 files | ⚠️ Anonymisation, but copyleft — and the subject of the one-byte finding below. |
+
+### Layer 5 — the transaction side, which is where this plane's real gap is
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Tree | Note |
+|---|---|---|---|---|
+| [`logicpulse/logicPOS`](https://github.com/logicpulse/logicPOS) | **GPL-3.0**, 35 141 B, `589ed823e9a8` | 2026-12-02 | 2 058 files | A live, substantial open POS/back-office. Copyleft. It is the only measured place to obtain the *transaction* half of a loss signal from open source — and it ships **no exception reporting**. |
+
+### Measured gaps — searched for, and genuinely not there
+
+- **POS exception reporting is empty.** Targeted searches for open-source exception reporting (voids, refunds,
+  discounts, no-sale drawer opens, after-hours entries scored as deviations per operator) returned **no code**. The
+  single closest artefact is a *proposed skill in a GitHub issue* on an unrelated agent-skill repository — a
+  proposal, not an implementation. **This is the plane's sharpest gap and the most defensible thing to build**,
+  because it needs no biometrics at all: the data is the retailer's own till log, and the gate described in
+  `intel/trends.md` does not apply to it.
+- **Electronic article surveillance is empty.** No open-source EAS tag/deactivation tooling was found. `EAS` and
+  `shrinkage` both return **0** anchored hits in this KB's own corpus as well.
+- **Store-wide (non-self-checkout) loss analytics is thin to absent** in open source; Intel's repo itself notes
+  store-wide loss prevention is a separate effort.
+- **No open dataset of in-store theft with usable licensing was identified.** The applied repos lean on UCF-Crime
+  and on Kaggle datasets whose own terms were **not** verified this pass. **Do not ship a model trained on them
+  without reading those terms** — the dataset licence, not the repo licence, governs the weights.
+
+### ★★★ Four licence-metadata failure shapes, all measured first-hand this pass
+
+The fleet's taxonomy gains four entries. Every one was found by reading bytes, and every one defeats a detector
+that is in common use.
+
+1. **The licence file that does not begin with the licence name.** `mikel-brostrom/boxmot`'s `LICENSE` opens with
+   the single word **`BoxMOT`**, then a blank line, then *"The complete GNU Affero General Public License, version 3,
+   follows below."* A detector keyed on the first non-empty line reads **"BoxMOT"** and classifies the project as
+   *unknown licence*. It is unambiguously AGPL-3.0. **Severity: this makes a copyleft project look unclassified,
+   and "unclassified" is frequently waved through.**
+2. **The Apache file that begins with a copyright line.** `open-mmlab/mmaction2`'s `LICENSE` opens with
+   *"Copyright 2018-2019 Open-MMLab. All rights reserved."* and only then the Apache License text. Same
+   first-line-detector failure, opposite direction: a correctly permissive project reads as unknown and gets
+   discarded. 11 400 B.
+3. **★ The UTF-8 BOM.** `youssoufahmad655-wq/Guardian-Eye`'s MIT file begins with bytes `EF BB BF` before
+   `MIT License` (verified with `od -c`). Its size is 1074 B, of which **three bytes are the BOM**. Consequences,
+   both real: a **digest whitelist misses it** (the sha differs from the identical text without a BOM), and a
+   `head -1` string comparison **fails to match `"MIT License"`**. A byte-exact licence allowlist is defeated by
+   three invisible bytes.
+4. **★ Cross-family collision at one byte.** `ultralytics/ultralytics` serves AGPL-3.0 at **34 523 B**;
+   `tfaehse/DashcamCleaner` serves AGPL-3.0 at **34 522 B** — **one byte apart, different sha256**. Same family,
+   so the classification survives; but it demonstrates the band is continuous, not discrete. **The dangerous
+   neighbour is worse:** ZoneMinder's **GPL-2.0** `COPYING` measures **18 092 B**, and this fleet has previously
+   recorded an **Apache-2.0** file at **18 096 B** — **four bytes apart, across licence families.** A size-band
+   classifier with any tolerance at all reads a copyleft `COPYING` as a permissive Apache file. **This is the
+   first cross-family byte collision recorded by the fleet, and it fails in the expensive direction.**
+   **Conclusion, now reached from two independent directions: hash or nothing, and hash is not enough either —
+   read the first non-empty line *after* stripping a BOM, and never classify by size.**
+
+### Licence-byte calibration added this pass
+
+- **Apache-2.0 at five sizes in one plane:** 10 173 / 11 348 / 11 357 / 11 400 / **11 550** B. **11 550 B and
+  11 400 B are new to this KB's corpus** (0 prior occurrences, verified by grep over the clone before writing);
+  10 173 B, 11 348 B and 11 357 B already appear in it, from unrelated owners — cross-plane calibration holding.
+- **MIT band holds in an eighth industry:** 17 MIT files read, **1 061–1 108 B**, all inside the fleet's established
+  1 048–1 183 B band. Two files at **exactly 1072 B with different sha256**
+  (`JocelynVelarde/Hack-Harvard-2024` `75b9ecf5a12c` vs `hrshimpi/cctv-shoplifting-detection` `94cf03ce437f`) —
+  the collision rule reconfirmed in a new plane.
+- **AGPL-3.0:** 34 522 / 34 523 / **34 715** B — inside the fleet's recorded 34 366–35 182 B range; 34 715 B is
+  new to this KB's corpus (0 prior occurrences), 34 523 B already appears in it 18 times.
+- **★ GPL-3.0 at 35 141 B `589ed823e9a8` (`logicPOS`) is BYTE-IDENTICAL — same size *and* same sha256 — to the
+  licence this KB recorded in pass 16 for [`brarcher/gift-card-guard`](https://github.com/brarcher/gift-card-guard)**,
+  an unrelated owner on an unrelated plane (a holder-side gift-card wallet). I checked the corpus before claiming
+  novelty and found it already there, three times. **This is the stronger result:** the same GPL-3.0 *variant*
+  reproduced across two owners and two planes confirms the digest identifies a real upstream text rather than a
+  per-project edit — and it is the reason the method is sha256, not size. It sits 7 bytes from the canonical
+  35 148 B this KB has twice recorded.
+- **GPL-2.0 at 18 092 B** (`ZoneMinder`) — a family this KB had not previously measured, and it lands 4 bytes from
+  a recorded Apache length.

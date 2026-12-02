@@ -865,6 +865,54 @@ or field list from either is quoted. Treat the distinction as real and the detai
    working, dependency-free validator against 21 CFR Part 1 Subpart S. A fast diagnostic to open a food-retail
    conversation.
 
+
+#### Added 2026-12-02 (pass 19) — the in-store loss plane: the only region where a regulator banned the technology for a fixed term, and it was for *process*
+
+**The decision that defines the region.** The **FTC's December 2023 order against Rite Aid** is the sharpest
+artefact on this plane anywhere in the world, and it is American: a **five-year prohibition** on using facial
+recognition, imposed not because the purpose was illegitimate but because the **process was absent**. The FTC found
+the retailer never tested accuracy before or after deployment and never trained staff that false positives
+occurred. The measured consequences it cited: **900+ alerts across 130+ stores in five days, all matching one
+person**, and an **11-year-old stopped and searched**. The remedy reaches further than the ban — deletion of the
+biometric data **and of the algorithms derived from it**, consumer notice, and an **annual CEO certification of
+compliance**. ⚠️ The order required bankruptcy-court approval; this KB could not confirm approval was granted.
+
+**Why this matters commercially:** an annual CEO certification converts a store-systems decision into a
+board-level one. **The buyer of the necessity file (Pattern 77) in North America is not the loss-prevention
+director — it is the officer who has to sign.**
+
+**Illinois remains the private-litigation risk, and it was narrowed but not closed.** BIPA's statutory damages
+remain **$1,000 per negligent and $5,000 per reckless or intentional violation**, but **SB 2979 (signed
+2024-08-02)** limits a private entity that repeatedly collects the same information from one person to a **single
+recovery per individual**, ending the per-scan theory that followed *Cothron v. White Castle*; it also recognises
+an **electronic signature** as a written release. ⚠️ Retroactivity is **reported** to have been upheld by the
+Seventh Circuit; not read here. **Per-person exposure across a large class is still the dominant financial risk in
+this region**, and it attaches to enrolment, not to accuracy.
+
+**Enforcement of the crime itself is being strengthened, but federal law has not changed.** **H.R. 2853, the
+Combating Organized Retail Crime Act of 2025**, passed the House **2026-05-12 by 348–60 under suspension of the
+rules** and was referred to Senate Judiciary on **2026-05-13** (companion **S. 1404**). It would let prosecutors
+**aggregate thefts across a 12-month period**. ⚠️ Whether it has been adopted into the FY2027 NDAA is **disputed
+between two advocacy sources** (RILA: *included*; National Police Association: *offered*), and **no source confirms
+enactment**. At state level the picture is uneven: Washington treats organised retail theft as a felony at
+**$5,000+**, and California runs a statewide **Organized Retail Crime Task Force**.
+
+**Demand signal, with its contradiction attached.** NRF's 2026 reporting shows **shoplifting incidents −12.4%** and
+**merchandise theft −8.1%** (2025 vs 2024) alongside respondents reporting rises in **repeat offenders (50%)**,
+**ORC incidents (40%)** and **walkout/pushout thefts (37%)**, with **65%** naming ORC their top holiday concern.
+Incidents are falling; concern is rising. See `intel/trends.md` §4 before using either number.
+
+**Opportunities, in priority order.**
+1. **POS exception reporting** (voids, refunds, no-sale opens, after-hours entries, scored per operator). **Zero
+   open-source supply measured**, the data is the retailer's own till log, **no biometric gate applies**, and it
+   addresses the fraud and refund-abuse vector the 2026 data shows rising. **This is the strongest build
+   opportunity on the plane in any region.**
+2. **The accuracy-test regime and necessity file.** The Rite Aid order is a specification for what was missing:
+   pre- and post-deployment accuracy testing, staff training on false positives, notice, deletion schedules,
+   annual certification. Sell the artefact the order demands.
+3. **Non-identifying self-checkout verification** built on `intel-retail/loss-prevention` (Apache-2.0) — Pattern 76.
+4. **BIPA-safe architecture reviews** for retailers operating in Illinois: the question is never "is our model
+   accurate" but "whose biometric identifiers are we collecting, and did they consent in writing".
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1810,6 +1858,57 @@ Commission's pages because neither resolves here. The spec version claim is expl
 **Before a client commitment, re-read Recommendation 2026/1035 and the blueprint v2 release note from
 primary sources on a network that can reach them.**
 
+
+#### Added 2026-12-02 (pass 19) — the in-store loss plane: the AI Act deadline moved, the GDPR deadline never did, and one country runs this at scale anyway
+
+**The decision that defines the region is five years old and still the governing one.** The **AEPD fined Mercadona
+€2,520,000 on 2021-07-27** (PS/00120/2021; reduced 20% from an initial proposal above €3.1 M for voluntary
+payment) for facial recognition in **48 stores** (⚠️ one Catalan outlet reports 50) intended to detect people with
+criminal convictions or restraining orders. The grounds are the specification for how to fail on this plane:
+the system captured **every entering customer, including children**, and **Mercadona's own employees**; the impact
+assessment **did not account for the risk to employees**; and the company's justification **"confused *utilidad*
+with the objective *necesidad*"** of the measure. Seven GDPR articles breached — more than any other fine of that
+period. Mercadona paid without contesting and stopped the pilot.
+
+**★ The timing trap, and it is the single most expensive misunderstanding available in this region right now.** The
+**Digital Omnibus — Regulation (EU) 2026/1744**, published in the OJ **2026-07-24** and in force **2026-07-27** —
+moved **Annex III high-risk obligations from 2026-08-02 to 2027-12-02**, and retail biometric identification sits
+in that band. What did **not** move: **Article 50** transparency (applying since **2026-08-02**) and **Article 5**
+prohibitions, including **5(1)(f) emotion inference in the workplace**, in force since **2025-02-02**. **But the
+instrument that decided Mercadona was the GDPR, which has applied since 2018.** A retailer told "the AI Act was
+delayed to December 2027" will hear "we have 16 months" — and that is precisely the reasoning that produced the
+€2.5 M fine. **In EMEA the AI Act is the lesser constraint on this plane; special-category biometric data rules are
+the operative one.** Note also that AI Act Article 5's biometric prohibitions target untargeted scraping and
+real-time remote identification **by law enforcement** — private retail FRT is not banned by Article 5, which is
+why the GDPR does all the work. (⚠️ Neither Regulation read in primary form — `intel/trends.md` §8.)
+
+**The employee is the sharpest edge in a European store.** Mercadona's DPIA failure was specifically about
+employees, and AI Act 5(1)(f) prohibits emotion inference in workplaces. **A shop floor is simultaneously a public
+commercial space and a workplace, and the same camera is governed differently depending on whose face is in
+frame** — a distinction no open-source tool on this plane models.
+
+**The UK is the outlier: commercial live facial recognition operates at scale, under a condition rather than a
+licence.** ⚠️ Sources name the **Crime and Policing Act 2026** (this KB's query assumed 2025 and was corrected by
+the sources; **verify year and section against legislation.gov.uk**), which created a **standalone offence of
+assaulting a retail worker (reported as s. 45)** and **repealed the provision making shop theft under £200
+summary-only**. Against that backdrop **Facewatch** is expanding: real-time police alerts in an average of ~**four
+seconds** from a match, with Sainsbury's expanding its rollout. It relies on the **substantial public interest**
+condition under the Data Protection Act 2018, and **no UK statute specifically licenses or prohibits commercial
+LFR**. ⚠️ Recorded as claims, not data: a reported **300,000 scans** figure, the suggestion that the supplier now
+seeks rules that could lock out rivals, criticism that the ICO's permissive stance was influenced by the Home
+Office and a private supplier, and a conceded wrongful alert at a Sainsbury's store.
+
+**Opportunities, in priority order.**
+1. **The DPIA that passes the Mercadona test** — specifically including **employee** risk, and separating
+   *usefulness* from *necessity* as distinct, separately evidenced sections. This is a named, reproducible failure
+   mode with a €2.5 M price tag attached; the artefact that prevents it is writable today.
+2. **Dual-population camera governance**: one policy for customers, a stricter one for staff, enforced in the
+   pipeline rather than in a document. No measured tool does this.
+3. **Non-identifying detection** (Pattern 76) as the default EMEA architecture — it moves the deployment out of
+   special-category data entirely, which is a cheaper answer than consent in a shop doorway.
+4. **UK-specific**: an alternatives-comparison for retailers being sold LFR, documenting the non-biometric option
+   the OAIC-style proportionality reasoning would ask for. The UK's permissiveness is a commercial opening **and**
+   the region's largest reputational exposure.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -2695,6 +2794,68 @@ engagement is the **architectural prohibition on government ID**, which would ca
 Australian age gate, and that carry-across is **this KB's inference, not a stated rule.** A retail
 engagement in Australia needs local counsel on whether the ID prohibition extends to point-of-sale.
 
+
+#### Added 2026-12-02 (pass 19) — the in-store loss plane: the only region with a regulator decision on *this exact use case*, and the only one that rations by filing
+
+**★ Australia has produced the most directly applicable decision in the world on this plane**, and it is worth more
+to a retail engagement than anything in EMEA or NA because the deployed purpose matches the client's brief exactly.
+The **OAIC found Kmart Australia's use of facial recognition unlawful (determination September 2025)**: **28
+stores**, **June 2020 – July 2022**, deployed **specifically to tackle refund fraud**. Everyone entering the stores
+and everyone presenting at a returns counter had their facial images captured and analysed. No notice, no consent;
+the unlawful-activity-investigation exemption was rejected. The reasoning is the part to keep: collecting
+biometrics from **everyone entering 28 stores when only a small proportion may have been involved in or suspected
+of refund fraud** was **disproportionate**; the system had **limited utility**; and **less privacy-intrusive
+methods were available**. Remedy: stop using FRT and publish an apology within 30 days — **no financial penalty**.
+⚠️ An Administrative Review Tribunal review is reported.
+
+This followed the **Bunnings** matter (2024 determination; **62 stores, 2018–2021**), whose **ART decision of
+February 2026** is reported to have affirmed aspects of the Commissioner's findings. On **2026-07-29** the OAIC
+published **updated guidance on FRT in retail spaces**, drawing on that decision. Its content, as reported:
+privacy-by-design and a **privacy impact assessment before deployment**; **clear notification — "a general
+reference to CCTV is not enough"**; and where consent cannot be obtained, reliance on an exception such as legal
+authorisation or a *permitted general situation*. The Commissioner's framing is explicit: **"These two decisions do
+not impose a ban on the use of FRT"** — it is case-by-case, per store. Public opinion is moving against it:
+**45% of Australians see FRT as a significant privacy risk, up from 27% in 2023** (OAIC community attitudes, 2026).
+⚠️ Industry positions recorded as claims: the Shopping Centre Council of Australia welcomed the guidance, and a
+retail association cites ~80% shopper support for use against violence and offenders.
+
+**★ China rations this plane by filing — the gate species the fleet catalogued as registration, now in retail.**
+The CAC's **Security Management Measures for Facial Recognition Technology Applications took effect 2025-06-01**
+(⚠️ issuance date reported as both 13 and 21 March 2025). Two provisions govern a store: **facial recognition must
+not be the sole verification method where a non-facial alternative exists**, and individuals **cannot be compelled**
+to verify by face. And **Article 15: once stored facial information reaches 100,000 individuals, the processor must
+complete filing with the provincial-or-above cyberspace administration within 30 business days.** For a chain
+retailer, 100,000 faces is a few weeks of footfall — **this is the one jurisdiction where scale itself triggers a
+registration duty.** ⚠️ Whether an entrusted processor handling 100,000 faces on a retailer's behalf must also
+file is reported as **unsettled in current filing practice** — a live question for any Globant build that would
+host the data. Enforcement context: Beijing ran a rectification campaign on **mandatory facial recognition in
+public venues and offline consumption scenarios**.
+
+**Japan tightened the data category this year.** An **APPI amendment passed the Diet 2026-07-10 and was promulgated
+2026-07-17**, creating a **special category for facial feature data**: processors must **publish details of what
+they do with it**, and it **cannot be shared through the opt-out mechanism**. ⚠️ Detailed rules are still being
+drafted, with a first draft covering face data **scheduled 2026-11-25** — status not confirmed by this pass.
+
+**India has no dedicated FRT law.** The DPDP Act covers it generally; **DPDP Rules were notified 2025-11-14 with an
+18-month transition running to approximately May 2027.** Commentary notes the Act sets different obligations for
+businesses than for the state.
+
+**⚠️ Declared gaps in this region.** **South Korea**: PIPA applies generally and biometric data is sensitive, but
+**no retail-specific rule or enforcement action was found** — searched, not located. **No retail FRT enforcement
+action was found in Japan, India or Korea at all.** No primary text was read for any APAC instrument.
+
+**Opportunities, in priority order.**
+1. **Australia is the best-specified market in the world for a compliant rebuild.** The regulator has published
+   both the failure reasoning and, in its 2026 guidance, the expected process. A retailer that has stopped FRT
+   still has the underlying refund-fraud problem — **and the OAIC's own reasoning names the solution: the less
+   privacy-intrusive method.** That is Pattern 76 plus Pattern 77, sold as remediation.
+2. **China: a filing-threshold assessment**, plus architecture that keeps stored faces under the Article 15
+   threshold or eliminates them. The *alternative-method* requirement makes non-biometric detection a compliance
+   feature, not a compromise.
+3. **Japan: a facial-feature-data disclosure register** — the amendment requires publication of use details, and
+   nothing open-source produces that artefact.
+4. **Region-wide: refund-fraud detection without identity.** Refund abuse is the named driver in the Kmart matter
+   and it is a *transaction* pattern — detectable in POS exception data (zero open-source supply) without a camera.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -3687,6 +3848,62 @@ told about explicitly. Nothing was located for **Mexico, Chile, Argentina or Per
 permissive and correct-looking, but carrying no adoption and no third-party review. **Read the code before
 depending on it.**
 
+
+#### Added 2026-12-02 (pass 19) — the in-store loss plane: the region whose rulebook changed the day before this measurement, and the one with the least tooling
+
+**★ Chile's commencement date is *now*, and it is contested as of this measurement.** **Ley 21.719** was published
+**2024-12-13** and, under its *artículo primero transitorio*, enters into force **2026-12-01** — **the day before
+this pass ran.** It creates the **Agencia de Protección de Datos Personales** as an autonomous public-law body and
+treats **biometric data as sensitive** (arts. 16 bis / 16 ter), naming the fingerprint as its explicit example.
+⚠️ **A postponement bill (boletín 18.623-07) before the Senate would move the date to 2027-12-01** and expand the
+Agency's Council from three to five members; until it is approved and published, **the legally operative date
+remains 2026-12-01**. Reported sanctions reach **20,000 UTM** for the gravest infringements, and **60,000 UTM** for
+recidivism **per a single source only**. ⚠️ **Every Chilean figure here comes from commercial compliance blogs, not
+from the official text; verify in Ley Chile/BCN and the Senate bulletin before quoting any of it to a client.**
+Practical consequence: **a Chilean retailer running in-store cameras may have crossed into a new regime 24 hours
+ago, while a bill that would undo that is live.** That is an advisory engagement available this week and not next
+year.
+
+**Brazil has graded this exact processing as high-risk, and the binding rules are still unwritten.** The ANPD
+became an **agency** under **Law 15.352 of 2026-02-25** (acronym retained, linked to the Ministry of Justice and
+Public Security). In **Technical Note 5/2025** it stated that **biometric enrolment and facial-recognition
+identification are high-risk processing requiring a RIPD** (impact report) — the Brazilian equivalent of the
+artefact Mercadona was fined for getting wrong. Its biometrics consultation drew **1,594 contributions from 88
+participants**, with reported consensus on some points and deep division on **consent, AI training, and facial
+recognition in public spaces**; notably, **many submissions favoured biometrics for fraud prevention** — the retail
+argument. **The ANPD aims to finish the biometrics rules in 2026 and they are not published.** Biometric data sits
+among its **2026–2027 priority enforcement themes**. Enforcement precedent exists and it is adjacent rather than
+retail: in **February 2025 the ANPD opened proceedings against 23 football clubs** using facial recognition for
+ticketing and stadium access, citing transparency failures and the handling of children's data — **the same two
+failures the AEPD found at Mercadona.** ⚠️ **PL 2338/2023** (which would make the ANPD the primary AI regulator and
+classifies facial recognition as high-risk) is **stalled**: one source reports it never reached a floor vote before
+the October 2026 election, pushing it to 2027; another describes it as Senate-approved with the Chamber pending.
+Unresolved.
+
+**The rest of the region, measured honestly.** **Mexico, Colombia, Argentina, Peru: no retail FRT enforcement
+action and no retail-specific biometric rule was located this pass.** Regional commentary characterises Colombia,
+Uruguay, Chile and Brazil as having weaker frameworks than the EU AI Act — a *characterisation*, not a measurement,
+and not something to repeat to a client. **No primary source was read for any LATAM instrument** (`intel/trends.md`
+§8).
+
+**★ The supply side is the thinnest of any region on this plane — and it inverts pass 10's finding.** On the
+packaging-EPR plane, LATAM led in both regulation and tooling. Here the region is **moving fastest on the rulebook
+and has essentially no local artefacts**: no Spanish- or Portuguese-language loss-prevention repo was found; the
+one applied detector in the cluster written outside the English-speaking world is **Arabic-first**
+(`youssoufahmad655-wq/Guardian-Eye`, MIT). **Every tool a LATAM retailer would deploy here is foreign, and the
+rulebook it must satisfy is local and changing.** That gap is the engagement.
+
+**Opportunities, in priority order.**
+1. **Chile, this month: a commencement-readiness review** for in-store biometric processing under Ley 21.719, written
+   to hold whether or not boletín 18.623-07 passes. The uncertainty is the reason to buy it, not a reason to wait.
+2. **Brazil: the RIPD for camera analytics**, built to Technical Note 5/2025's high-risk classification, and
+   designed so that the conclusion survives the ANPD's pending biometrics rules — i.e. **a non-identifying
+   architecture (Pattern 76) whose RIPD does not depend on which way the consent question is resolved.**
+3. **The football-club precedent is the sales artefact.** Twenty-three organisations in one sector were put under
+   proceedings for transparency and children's-data failures in facial recognition. A retailer with cameras at the
+   door has the same two exposures; the proceedings are public and the parallel is exact.
+4. **Regional POS exception reporting**, for the same reason as every other region: no open supply, no biometric
+   gate, and it works on data the retailer already owns in a market where camera analytics is about to get harder.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and

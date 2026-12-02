@@ -10,6 +10,47 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 19) — the in-store loss plane: a deep permissive substrate, one real retail pipeline, and nothing at all on the till
+
+**Measurement channel, stated because it changes what follows.** `api.github.com` **403**, `github.com` HTML
+**403**, `raw.githubusercontent.com` 200, git smart-HTTP working. **No stars, forks or issue counts exist in this
+section.** Substitute signals: last-commit date, tree file count, licence bytes + sha256 — all by `clone --depth 1`.
+
+| Layer | Repo | Licence (bytes, sha256-12) | Last commit | Tree |
+|---|---|---|---|---|
+| Retail pipeline | [`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) | Apache-2.0, 11 550 B, `16756ffd56cc` | 2026-12-01 | 145 files |
+| NVR | [`ZoneMinder/zoneminder`](https://github.com/ZoneMinder/zoneminder) | GPL-2.0, 18 092 B, `8177f9751321` | 2026-12-02 | 7 939 files |
+| NVR | [`blakeblackshear/frigate`](https://github.com/blakeblackshear/frigate) | MIT, 1087 B, `490bc07296c0` | 2026-12-02 | 3 351 files |
+| NVR | [`roflcoopter/viseron`](https://github.com/roflcoopter/viseron) | MIT, 1092 B, `c7bad20267e1` | 2026-11-28 | 1 229 files |
+| Transport | [`bluenviron/mediamtx`](https://github.com/bluenviron/mediamtx) | MIT, 1062 B, `ecae73b0a231` | 2026-12-02 | 697 files |
+| Transport | [`AlexxIT/go2rtc`](https://github.com/AlexxIT/go2rtc) | MIT, 1068 B, `b0dcf4855af5` | 2026-12-02 | 619 files |
+| Tracking (permissive) | [`roboflow/supervision`](https://github.com/roboflow/supervision) | MIT, 1065 B, `72bb009f9633` | 2026-12-02 | 559 files |
+| Tracking (copyleft) | [`mikel-brostrom/boxmot`](https://github.com/mikel-brostrom/boxmot) | **AGPL-3.0**, 34 715 B, `003145f18dd8` | 2026-11-20 | 1 586 files |
+| Detector (copyleft) | [`ultralytics/ultralytics`](https://github.com/ultralytics/ultralytics) | **AGPL-3.0**, 34 523 B, `0d96a4ff68ad` | 2026-12-02 | 1 049 files |
+| Small-object inference | [`obss/sahi`](https://github.com/obss/sahi) | MIT, 1061 B, `7b2e5b979948` | 2026-11-30 | 342 files |
+| Action recognition | [`open-mmlab/mmaction2`](https://github.com/open-mmlab/mmaction2) | Apache-2.0, 11 400 B, `02c5c55e1977` | 2026-03-18 | 1 180 files |
+| Anonymisation | [`facebookresearch/EgoBlur`](https://github.com/facebookresearch/EgoBlur) | Apache-2.0, 11 357 B, `c71d239df917` | 2026-11-14 | 41 files |
+| POS | [`logicpulse/logicPOS`](https://github.com/logicpulse/logicPOS) | GPL-3.0, 35 141 B, `589ed823e9a8` | 2026-12-02 | 2 058 files |
+
+**The shape of the week: the substrate is permissive and alive; the detector is copyleft; the till is empty.** Five
+of the six video-layer projects are MIT and three were pushed on the day of measurement. The retail-specific
+pipeline is a single Apache-2.0 project, pushed the day before. And **open-source POS exception reporting — voids,
+refunds, no-sale drawer opens, after-hours entries scored per operator — returned no code at all**, with the nearest
+artefact being a *proposed skill in an issue* on an unrelated repository.
+
+**A fork cluster that search ranked above its own upstream.** Four slugs serve the byte-identical Apache licence
+`16756ffd56cc` with identical descriptions; only tree size and date separate them. Upstream
+`intel-retail/loss-prevention` (2026-12-01, 145 files); forks `wiwaszko-intel/loss-prevention` (2026-11-19, 144),
+`sumanaga/loss-prevention` (2026-11-18, 144), `rishika-y-gaur/loss-prevention` (2026-10-26, **130**). Two forks
+outranked the upstream in search results. With stars unobtainable, **byte-identical licence + smaller tree + older
+date is the only fork signature available** — and it was sufficient.
+
+**Licence-metadata failures added to the register this week:** a licence file whose first line is the project name
+(`boxmot` → reads as "unknown", is AGPL); an Apache file whose first line is a copyright notice (`mmaction2`); an
+MIT file carrying a **UTF-8 BOM** (`Guardian-Eye`, 3 of its 1074 bytes); and a **cross-family size collision** —
+GPL-2.0 at 18 092 B against a previously recorded Apache-2.0 at 18 096 B, **four bytes apart**. Details and
+severities in `repos/foundations.md`.
+
 ## 2026-12-02 (pass 18) — the recall infrastructure plane: an open corpus, a rationed channel, and nothing in between
 
 **The measurement, and the limit.** 16 repos cloned shallow; licences read as bytes; **no star, fork or issue count

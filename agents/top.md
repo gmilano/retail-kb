@@ -1453,3 +1453,101 @@ that fails must shout, not fill.
   `COPYING.txt`, 7047 B, `6d489af62926`, "Creative Commons Legal Code / CC0 1.0 Universal". Verified, corrected.
 - **The traceability repos this KB already lists are the right foundation for this plane** and are re-measured this
   pass rather than re-cited from memory — see `repos/foundations.md`.
+
+## 2026-12-02 (pass 19) — the in-store loss & organised-retail-crime plane: the agent layer may watch the aisle, never name the shopper
+
+**Measurement limits for this pass — read before quoting any number below.** `api.github.com` and `github.com`
+(HTML) both return **HTTP 403** through this session's proxy for every repository not attached to the session; the
+403 is emitted by the proxy, not by GitHub, and `gh api` fails identically, so it is not a credentials problem.
+Only `raw.githubusercontent.com` (200) and git smart-HTTP (`ls-remote`, `clone`) work. **Consequence: not one star,
+fork count or open-issue count was obtainable this pass, and none is published.** The substitute is first-hand and
+in practice stronger: `git clone --depth 1` per repo, giving **last-commit date + tree file count**, plus the
+**licence read as bytes** with size and sha256. Tree size and date did work that a star cannot — see the 6-file and
+4-file entries in Tier 3, and the fork cluster in `repos/foundations.md`. **36 slugs were probed, 35 resolved, 1 did
+not** (negative control held).
+
+### Tier 1 — permissive, alive, and the right default for a store (measured first-hand)
+
+| Agent / repo | Licence (bytes, sha256-12) | Last commit | Tree | Why it is in Tier 1 |
+|---|---|---|---|---|
+| [`adel-s/frigate-auth-mcp`](https://github.com/adel-s/frigate-auth-mcp) | MIT, 1108 B, `f3d2bb7f8a02` | 2026-11-02 | 13 files | **Read-only, authenticated, viewer-role** MCP server over Frigate NVR. The author's stated reason for building it is that the other Frigate MCP servers expose tools that delete events, start exports, save config or restart the NVR. For a camera system that is also an evidence system, read-only is not a limitation — it is the requirement. |
+| [`KevinOBytes/frigate-mcp`](https://github.com/KevinOBytes/frigate-mcp) | MIT, 1081 B, `08870eb20c82` | 2026-11-19 | 40 files | The broadest control surface: MCP server + CLI + HTTP gateway for multi-camera Frigate management, including snapshots, clips, recording and **PTZ** (tilt/zoom). The only measured agent on this plane that can *move* a camera — which is exactly why it must not be the default. |
+| [`blakeblackshear/frigate`](https://github.com/blakeblackshear/frigate) | MIT, 1087 B, `490bc07296c0` | **2026-12-02** (day of measurement) | 3 351 files | Not an agent, but the substrate all four agents above address. MIT, the largest tree of any permissive project on this plane, and pushed the day this pass ran. |
+
+### Tier 2 — real, actively developed, and **not usable in client work**: no licence at all
+
+| Repo | Licence artefact | Last commit | Tree | Note |
+|---|---|---|---|---|
+| [`dedsxc/mcp-frigate`](https://github.com/dedsxc/mcp-frigate) | **none** — 0 licence files at root, 0 anywhere in tree | **2026-12-01** | 29 files | Query-only server (camera list, event queries, live and historical snapshots, recordings, system stats). **The most recently updated agent on this plane is the one that grants nothing.** |
+| [`jakekeeys/frigate-mcp`](https://github.com/jakekeeys/frigate-mcp) | **none** — 0 at root, 0 in tree | 2026-09-05 | 24 files | FastMCP, written for Claude Desktop and Claude Code. ⚠️ **Unresolved discrepancy:** the README advertises *90 tools across 8 categories* while a third-party directory lists *45 tools across 9 categories*. Not reconciled here. Excludes PTZ, with a stated technical reason: Frigate exposes PTZ over MQTT, not HTTP. |
+
+**Two of the four MCP servers on this plane carry no licence**, and the pair includes the most recently pushed one.
+A licence filter run over this plane therefore discards half the agent layer — correctly. Do not treat "no LICENSE
+file" as "probably fine": absent a grant, the default is **no permission**.
+
+### Tier 3 — the applied detectors, and what tree size exposes about them
+
+Everything in this tier was found by searching for the use case, not the technology. All are MIT **at the root**;
+read the next section before believing that settles anything.
+
+| Repo | Licence (bytes, sha256-12) | Last commit | Tree | Measured reality |
+|---|---|---|---|---|
+| [`hrshimpi/cctv-shoplifting-detection`](https://github.com/hrshimpi/cctv-shoplifting-detection) | MIT, 1072 B, `94cf03ce437f` | 2026-11-20 | 140 files | The most substantial of the applied tier: OpenCV/SSIM motion baseline **versus** a fine-tuned detector, with VLM scene captioning, reproducible end-to-end. A stated comparison against a baseline is rare here and worth more than the model choice. |
+| [`muthyalamaheshkumar8-debug/retail-loss-prevention`](https://github.com/muthyalamaheshkumar8-debug/retail-loss-prevention) | **none** — 0 at root | 2026-10-03 | 77 files | The author is explicit that it is a runnable local/portfolio release, **not** a field-validated loss detector, and that its pretrained detector identifies only people. Honest self-description; unusable licence. |
+| [`vahapogut/Theft-Detection`](https://github.com/vahapogut/Theft-Detection) | MIT, 1075 B, `bd3d04f816f3` | 2026-10-10 | 64 files | Real-time concealment/suspicious-behaviour detection with a web dashboard. |
+| [`markegyptian55-cloud/shoplifting-detection`](https://github.com/markegyptian55-cloud/shoplifting-detection) | MIT, 1083 B, `e7d4784f612d` | 2026-10-30 | 50 files | **The only applied detector measured with no AGPL dependency in its pin list** — ResNet-18 + Bi-GRU action recognition, ONNX INT8 for web/edge, and it advertises *zero-leakage group splits*, i.e. it worries about the right failure (the same actor appearing in train and test). |
+| [`youssoufahmad655-wq/Guardian-Eye`](https://github.com/youssoufahmad655-wq/Guardian-Eye) | MIT, 1074 B, `7fe784256c87` | 2026-11-17 | 40 files | Arabic-first concealment and loitering detection, single-device. Its licence file is the **UTF-8-BOM** case documented in `repos/foundations.md`. |
+| [`Ahmed-M-Fayad/Shoplifting-Detection`](https://github.com/Ahmed-M-Fayad/Shoplifting-Detection) | MIT, 1088 B, `cd05878ec3f9` | 2025-08-16 | 18 files | Vision-transformer + sequence modelling. **Dormant ~15.5 months.** |
+| [`JocelynVelarde/Hack-Harvard-2024`](https://github.com/JocelynVelarde/Hack-Harvard-2024) | MIT, 1072 B, `75b9ecf5a12c` | 2024-10-16 | 62 files | Hackathon project that sorts shoppers into *safe / suspicious / dangerous*. **Dormant ~25.5 months.** The classification scheme is itself the thing every regulator on this plane has objected to; see `intel/trends.md`. |
+| [`mh-masum6875/retail-loss-prevention-vision`](https://github.com/mh-masum6875/retail-loss-prevention-vision) | **none** — 0 at root | 2026-10-17 | **6 files** | Described in search results as combining vision transformers, pose estimation and a shoplifting action-sequence detector with self-checkout alert-line logic. **The entire repository is six files.** This is the case the media KB's tree-size rule was written for: the description is a roadmap, the tree is a sketch. |
+| [`Solvve/ml_action_recognition`](https://github.com/Solvve/ml_action_recognition) | MIT (`LICENSE.txt`), 1062 B, `d62ee12a4cd6` | 2020-08-19 | **4 files** | Shoplifting prevention via action recognition on UCF-Crime. **Dormant ~6.3 years**, pinned to MXNet 1.5.1 / GluonCV 0.7.0. Cite as provenance for the action-recognition framing, never as a dependency. |
+
+### ★★★ The finding that governs this entire tier: the licence you clone is not the licence you ship
+
+Every repo in Tier 3 marked MIT is MIT **at its root**. But the detector almost all of them actually run is pulled
+in by a pip line, and that dependency is **AGPL-3.0**:
+[`ultralytics/ultralytics`](https://github.com/ultralytics/ultralytics) — licence read as bytes, **34 523 B**,
+`0d96a4ff68ad`, first line *"GNU AFFERO GENERAL PUBLIC LICENSE"*. Measured pins, read out of the repositories
+themselves this pass:
+
+| Repo | Root licence | Pinned dependency (verbatim from its requirements) |
+|---|---|---|
+| [`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) | Apache-2.0, 11 550 B | `ultralytics==8.3.203` in `download-scripts/requirements.txt`, imported in `download-scripts/model_convert.py` |
+| [`youssoufahmad655-wq/Guardian-Eye`](https://github.com/youssoufahmad655-wq/Guardian-Eye) | MIT, 1074 B | `ultralytics==8.4.196` |
+| [`muthyalamaheshkumar8-debug/retail-loss-prevention`](https://github.com/muthyalamaheshkumar8-debug/retail-loss-prevention) | **none** | `ultralytics==8.4.171` |
+| [`mh-masum6875/retail-loss-prevention-vision`](https://github.com/mh-masum6875/retail-loss-prevention-vision) | **none** | `ultralytics>=8.3.0` |
+| [`hrshimpi/cctv-shoplifting-detection`](https://github.com/hrshimpi/cctv-shoplifting-detection) | MIT, 1072 B | `ultralytics` (unpinned) |
+| [`vahapogut/Theft-Detection`](https://github.com/vahapogut/Theft-Detection) | MIT, 1075 B | `ultralytics` (unpinned) |
+
+**The rule this extends.** Pass 11 of this KB established: *in a monorepo, resolve the licence in the package you
+consume, not at the root.* This plane extends it one step further and the extension is sharper, because it crosses
+repository boundaries: **resolve the licence of the dependency you pin, not of the repository you clone.** A root
+LICENSE file describes the author's own contribution. It says nothing about the licence of the code that will be
+doing the actual inference in production, and on this plane that code is copyleft with a network clause.
+
+**Precision, because overstating this would be its own error.** In `intel-retail/loss-prevention` the AGPL pin sits
+in the **model download and conversion path**, not in the deployed GStreamer/OpenVINO pipeline. That is a materially
+better position than the applied tier, where the AGPL package is imported at inference time — and it points
+straight at the remedy: replace the conversion step, keep the pipeline. That remedy is written up as Pattern 78.
+
+### The hard boundary for every agent on this plane
+
+Three regulators on three continents have now ruled on retail systems of exactly this kind, and **all three
+decisions turned on evidence, not on technology** (full citations in `intel/market.md` and `intel/trends.md`). The
+boundary that follows is not a style preference:
+
+- **An agent on this plane may describe an event. It may not assert an identity.** "An item entered a bag outside
+  the scan path at till 4, 14:22" is an observation about a transaction. "That is the person from last Tuesday" is a
+  biometric identification, and it is the claim every published decision has gone against.
+- **Do not wire person re-identification into a retail build.** [`KaiyangZhou/deep-person-reid`](https://github.com/KaiyangZhou/deep-person-reid)
+  (MIT, 1069 B, `3ac8ce2a83d1`, 2026-01-09, 157 files) is genuinely good software and is listed in
+  `repos/foundations.md` for completeness. Its function — matching a person across cameras and across visits — is
+  the function the Kmart determination found disproportionate.
+- **Emotion inference is not available to you in the EU where staff are in frame.** EU AI Act Article 5(1)(f)
+  prohibits inferring emotions in the **workplace**, in force since 2025-02-02. A shop floor is a workplace. The
+  same camera pointed at the same aisle is treated differently depending on whose face is in it, and a store
+  contains both populations at once.
+- **Anonymise at ingest, not at export.** [`ORB-HD/deface`](https://github.com/ORB-HD/deface) (MIT, 1073 B,
+  `96fd5a60c362`) and [`facebookresearch/EgoBlur`](https://github.com/facebookresearch/EgoBlur) (Apache-2.0,
+  11 357 B, `c71d239df917`, 2026-11-14, 41 files) both exist and are permissive. Blurring on the way out protects a
+  disclosure; blurring on the way in changes what you are holding.

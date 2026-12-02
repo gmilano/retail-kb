@@ -10,6 +10,45 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 19) — the loss-prevention plane: 36 slugs measured, 0 stars obtainable, and the only production-grade repo pins an AGPL dependency
+
+**What moved this week.** Measured by clone, not by claim. `blakeblackshear/frigate` (MIT, 3 351 files),
+`bluenviron/mediamtx`, `AlexxIT/go2rtc`, `ultralytics/ultralytics`, `roboflow/supervision` and
+`logicpulse/logicPOS` all carry commits dated **2026-12-02**, the day of measurement.
+[`intel-retail/loss-prevention`](https://github.com/intel-retail/loss-prevention) — the one production-grade
+permissive artefact on this plane — pushed **2026-12-01**. `obss/sahi` 2026-11-30.
+
+**The agent layer appeared in the last four months and half of it is unlicensed.** Four MCP servers now wrap
+Frigate NVR. Two are MIT ([`adel-s/frigate-auth-mcp`](https://github.com/adel-s/frigate-auth-mcp) 2026-11-02,
+13 files; [`KevinOBytes/frigate-mcp`](https://github.com/KevinOBytes/frigate-mcp) 2026-11-19, 40 files) and two
+carry **no licence file anywhere in the tree** ([`dedsxc/mcp-frigate`](https://github.com/dedsxc/mcp-frigate)
+2026-12-01, 29 files; [`jakekeeys/frigate-mcp`](https://github.com/jakekeeys/frigate-mcp) 2026-09-05, 24 files).
+The newest of the four is one of the unlicensed ones. Of note for the fleet's agent-layer census: **this plane's
+agent layer organises by *product* (all four wrap the same NVR), not by jurisdiction** — the opposite of the legal
+KB's per-country pattern, and the same provider-shaped clustering pass 11 recorded for retail workforce agents.
+
+**The week's headline, and it is a procurement fact, not a trend.** Six repositories on this plane declare a
+permissive root licence (MIT, or Apache-2.0 in Intel's case) while pinning **AGPL-3.0**
+[`ultralytics`](https://github.com/ultralytics/ultralytics) (34 523 B, `0d96a4ff68ad`) in their requirements. The
+pins were read out of the repositories this pass: `ultralytics==8.3.203` (Intel, in its model-conversion path),
+`==8.4.196` (Guardian-Eye), `==8.4.171`, `>=8.3.0`, and two unpinned. **The licence you clone is not the licence
+you ship.**
+
+**Dormancy, exposed by date because stars were unavailable.**
+[`Solvve/ml_action_recognition`](https://github.com/Solvve/ml_action_recognition) 2020-08-19 (~6.3 years, **4
+files**); [`understand-ai/anonymizer`](https://github.com/understand-ai/anonymizer) 2022-04-11 (archived, ~4.6
+years); [`tfaehse/DashcamCleaner`](https://github.com/tfaehse/DashcamCleaner) 2024-02-11;
+[`ORB-HD/deface`](https://github.com/ORB-HD/deface) 2024-10-13;
+[`JocelynVelarde/Hack-Harvard-2024`](https://github.com/JocelynVelarde/Hack-Harvard-2024) 2024-10-16;
+[`Ahmed-M-Fayad/Shoplifting-Detection`](https://github.com/Ahmed-M-Fayad/Shoplifting-Detection) 2025-08-16;
+[`open-mmlab/mmaction2`](https://github.com/open-mmlab/mmaction2) 2026-03-18.
+
+**Slug hygiene this week.** One of ten repositories surfaced by search for this plane, `Ozgurisikdamar/Anomaly-Detection`,
+**did not resolve** — presented in results with a full description, dead on clone. **Not published as a URL.** It
+also served as this pass's second negative control: the harness reported it as a failure rather than filling in a
+blank, which is the behaviour the media KB's instrument note demanded after a harness silently hashed the string
+`null` for nine repos.
+
 ## 2026-12-02 (pass 18) — the recall plane: 16 repos measured, 0 stars obtainable, and a commons that formed on only one side of the wall
 
 **What was measured.** 16 repos, each by `git clone --depth 1`: last-commit date, file count, and every root licence

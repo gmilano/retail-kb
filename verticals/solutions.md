@@ -1110,3 +1110,44 @@ the wall by design:
   (`agents/top.md`).
 - **No open implementation of the EU recall-notice template** (Implementing Regulation (EU) 2024/1435), despite it
   being a published structured artefact. Pattern 74.
+
+## 2026-12-02 (pass 19) — the in-store loss plane: the platform layer records the aisle and the till, and neither of them records the justification
+
+Everything below was re-measured as bytes and trees on 2026-12-02; no star counts were obtainable (see
+`agents/top.md`).
+
+### Platforms a loss build can actually sit on
+
+| Platform | What it is | Licence (bytes, sha256-12) | Last commit | Tree | Fit for this plane |
+|---|---|---|---|---|---|
+| [ZoneMinder](https://github.com/ZoneMinder/zoneminder) | Long-lived, full NVR with storage, zones, users, API | **GPL-2.0**, 18 092 B, `8177f9751321` | 2026-12-02 | 7 939 files | The most complete open camera *system of record*, and copyleft. Deploy and extend it; do not embed it in a proprietary deliverable. |
+| [Frigate](https://github.com/blakeblackshear/frigate) | NVR with native object detection and an event model | **MIT**, 1087 B, `490bc07296c0` | 2026-12-02 | 3 351 files | **The default recommendation.** Permissive, large, alive, and the only one with an agent layer already built against it (4 MCP servers). Its *event* abstraction is the right primitive for this plane: an event is a thing that happened, not a person who did it. |
+| [Viseron](https://github.com/roflcoopter/viseron) | Self-hosted NVR designed around pluggable detectors | **MIT**, 1092 B, `c7bad20267e1` | 2026-11-28 | 1 229 files | Choose over Frigate when the detector must be swapped per store — e.g. to remove an AGPL component (Pattern 78). |
+| [Intel Loss Prevention Pipeline](https://github.com/intel-retail/loss-prevention) | Reference video-analytics pipelines for retail loss prevention on GStreamer + OpenVINO | **Apache-2.0**, 11 550 B, `16756ffd56cc` | 2026-12-01 | 145 files | **The only retail-specific platform on this plane.** Ships named scenarios for **fake-scan detection and sweethearting** at self-checkout. ⚠️ Pins AGPL `ultralytics==8.3.203` in its model-conversion path. |
+| [logicPOS](https://github.com/logicpulse/logicPOS) | Open POS and back-office client | **GPL-3.0**, 35 141 B, `589ed823e9a8` | 2026-12-02 | 2 058 files | The only measured open source of the **transaction** half of a loss signal. Ships **no exception reporting** — that is the gap, not the platform's fault. |
+
+### How to add the loss layer, and where to stop
+
+1. **Take the transaction signal first.** A non-scan is a *disagreement between two logs you already own* — the
+   scanner's and the camera's. It needs no biometrics, no watchlist and no face gallery, and so it is not subject
+   to the gate described in `intel/trends.md`. Open-source demos on this plane concede this directly: one states
+   that self-checkout non-scan detection requires synchronised camera **and** scanner/POS data, and simulates the
+   POS feed because it has none.
+2. **Put the camera layer behind an event API.** Frigate's event model, exposed read-only to an agent via
+   `adel-s/frigate-auth-mcp` (MIT), gives an assistant the ability to ask *what happened at till 4 at 14:22*
+   without the ability to delete, export or reconfigure anything. On a system that is also an evidence system,
+   that asymmetry is the product.
+3. **Anonymise at ingest.** EgoBlur (Apache-2.0) or deface (MIT) before storage, not before disclosure.
+4. **Stop before identity.** No person re-identification across cameras or visits, no watchlist enrolment, no
+   emotion inference anywhere staff appear. Each of those three has a published regulator decision against it on
+   this exact use case (`intel/market.md`).
+
+### Gaps at the platform layer — searched, not there
+
+- **No open platform does POS exception reporting.** Not logicPOS, not Odoo's POS, not ERPNext. This is the
+  cleanest build opportunity on the plane and the one with no regulatory gate.
+- **No open platform handles EAS** (tag, deactivation, gate-alarm reconciliation).
+- **No open platform carries a *necessity file*** — the DPIA/RIPD, the baseline measurement, the
+  less-intrusive-alternatives comparison and the retention schedule that the Kmart, Mercadona and Rite Aid
+  decisions each turned on. Every platform above records what the camera saw. **None records why the camera was
+  allowed to see it**, which is the artefact that decided all three cases. Pattern 77.

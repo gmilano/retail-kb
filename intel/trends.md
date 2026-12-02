@@ -2464,3 +2464,186 @@ depending on whose scope you accept, and the lowest figure is the one whose meth
 the segment this plane describes. No credible sizing exists for it. Quoting a retail-AI total, or a recall-insurance
 figure, as if it sized this plane is the error the source-grade section at the top of `intel/market.md` exists to
 prevent.
+
+## Added 2026-12-02 (pass 19) — the in-store loss & organised-retail-crime plane: the sixth gate type, and the only one with nothing to apply for
+
+### 1. ★★★ The finding: three regulators, three continents, five years apart — and every decision turned on the same test
+
+This plane has something no other plane in this KB has had: **a set of published, reasoned decisions about the exact
+system a client would ask us to build.** Not guidance about a category — decisions about retail cameras used to
+catch theft. There are three, and they converge on one test.
+
+| Decision | Date | What was deployed | Why it failed |
+|---|---|---|---|
+| **AEPD v. Mercadona** (PS/00120/2021, Spain) | 2021-07-27 | Facial recognition in **48 stores** to detect people with convictions or restraining orders | The system captured **every** entering customer, including children **and Mercadona's own employees**; the impact assessment never assessed the risk to employees; and the company **"confused *utilidad* with the objective *necesidad*"** of the measure. €2,520,000 (reduced 20% from >€3.1 M for voluntary payment), seven GDPR articles breached. Paid without contesting; pilot stopped. |
+| **FTC v. Rite Aid** (US) | 2023-12 | Facial recognition across stores, 2012–2020, to flag suspected shoplifters | **Process, not purpose.** The FTC found Rite Aid never tested accuracy before or after deployment and never trained staff that the system produced false positives. In one five-day stretch it generated **900+ alerts across 130+ stores all matching one person**; an **11-year-old** was stopped and searched. Remedy: **five-year prohibition**, deletion of the biometric data **and of the algorithms built from it**, consumer notice, annual CEO certification. |
+| **OAIC v. Kmart Australia** | 2025-09 | Facial recognition in **28 stores**, June 2020 – July 2022, **specifically to tackle refund fraud** | No notice, no consent; the unlawful-activity-investigation exemption rejected; collecting biometrics from **everyone entering 28 stores when only a small proportion may have been involved** was **disproportionate**; the system had **limited utility**; and **less privacy-intrusive methods were available**. Ordered to stop and to publish an apology within 30 days. **No financial penalty.** |
+
+**The test is necessity, not usefulness, and no decision turned on the technology.** Not one of the three says the
+model was inaccurate as such, or that cameras are forbidden. Mercadona lost for conflating *useful* with
+*necessary*. Rite Aid lost for never measuring. Kmart lost on proportionality and on the existence of a gentler
+alternative. **A client who asks for a better detector is asking for the thing that was not the problem.**
+
+### 2. ★★★ The sixth gate type: PROPORTIONALITY — assessed after the fact, and there is nothing to apply for
+
+The fleet's gate catalogue holds five types: accreditation (DSA Art. 40), incorporation/nationality (CAC, China),
+certification / approved device list (AMWA, DPP), the metrology gate pass 17 found *architecture can route around*,
+and the capacity-rationed integration pass 18 found *the regulator imposes on itself*. This plane adds a sixth, and
+it behaves unlike all of them:
+
+- **There is no application, no list, no certificate, no registry, no queue.** You cannot become compliant by
+  obtaining permission, because nobody issues any. The OAIC guidance (29 July 2026) is explicit that it is
+  **neither a blanket ban nor an approval**, and that each store deployment requires its own assessment.
+- **The gate's height is set by the size of the population you scan, not by the capability you deploy.** The same
+  camera, model and vendor are lawful or unlawful depending on how many non-suspects are enrolled. Kmart's 28
+  stores failed on exactly this ratio.
+- **It is assessed retrospectively, by someone who already knows the outcome.** The three decisions above were all
+  made after years of operation — 8 years (Rite Aid), 2 years (Kmart), months (Mercadona).
+- **Therefore it is the only gate in the catalogue that architecture alone can close**, and it closes it completely:
+  narrow what you infer and whom you enrol, and the gate stops existing. Pass 17's metrology gate could be routed
+  around by moving inference *beside* the signal path; this one is routed around by **not identifying anyone**.
+  That is a stronger result, because it costs nothing to ask permission for.
+
+**Consequence for a studio engagement, and it inverts the obvious pitch:** on this plane the defensible deliverable
+is not a detector. It is the **necessity file** — the baseline measurement, the impact assessment, the
+less-intrusive-alternatives comparison, the retention schedule and the accuracy test regime — plus a detector
+deliberately built so that it has nothing to identify. Pattern 77 and Pattern 76 respectively.
+
+### 3. ★★★ And the evidence this gate demands was retracted and discontinued by the industry's own trade body
+
+The gate requires evidence of necessity. Here is what happened to the evidence base, and it is the sharpest finding
+of this pass:
+
+- The **NRF discontinued the National Retail Security Survey in 2024, after 32 years** — the series that produced
+  the industry's shrink dollar figures.
+- Before that, the NRF **retracted** its claim that organised retail crime accounted for tens of billions in 2023
+  losses, after the figure was found to rest on a faulty statistic.
+- The **last shrink dollar total is fiscal 2022: $112.1 B** — and this KB could only obtain it from a secondary
+  blog, not from the NRF.
+- The replacement publication, *Impact of Retail Theft & Violence 2026* (66 companies, 143 brands, ~$1.7 T annual
+  sales), reports **trends and percentages, not shrink dollars or shrink as a share of sales.**
+
+**So: the regulator asks "was this necessary?", and the number most often used to answer that question has been
+withdrawn by the body that published it, and the survey that generated it no longer runs.** That is not a
+rhetorical flourish — it is the reason a necessity file has to be built from the *client's own* loss data, store by
+store, before any camera is specified. There is no industry figure left to borrow.
+
+### 4. ⚠️ Two numbers in the same 2026 report point in opposite directions — publish both or neither
+
+From the NRF's 2026 report: shoplifting incidents **−12.4%** and merchandise theft **−8.1%** in 2025 versus 2024.
+From the same body of 2026 reporting: retailers reporting increases in **repeat offenders (50%)**, **ORC incidents
+(40%)**, **walkout/pushout thefts (37%)**, and phone scams up per **69%** of respondents. A separate NRF pulse
+survey has **65%** naming ORC their top holiday theft concern.
+
+These are not contradictory, and the distinction is the whole point: **the falling numbers count incidents; the
+rising numbers count respondents' perceptions.** A deck that shows only the rising series is selling. A deck that
+shows only the falling series is dismissing a real operational problem. **Quote them as a pair, labelled with what
+each one counts.** Non-NRF sources put ORC at roughly **10% of shrink**; this KB could not verify that against the
+publisher's own report and does not rely on it.
+
+### 5. Regional divergence is a timing story, and the timing just moved in one region only
+
+**The EU AI Act deadline moved. The GDPR deadline never did.** The Digital Omnibus — **Regulation (EU) 2026/1744**,
+published in the OJ **2026-07-24**, in force **2026-07-27** — pushed Annex III high-risk obligations from
+**2026-08-02** to **2027-12-02**. Retail biometric identification sits in that Annex III band, so its AI Act
+obligations are now ~16 months away. What did **not** move: **Article 50** transparency duties (applying since
+2026-08-02) and **Article 5** prohibitions, including **5(1)(f)** emotion inference in the **workplace**, in force
+since **2025-02-02**.
+
+**The trap this sets, and it is the one a client will walk into:** "the AI Act was delayed" is true and nearly
+irrelevant here, because **the instrument that actually decided every European case on this plane is the GDPR**,
+and it has applied since 2018. Mercadona was fined under GDPR, not under the AI Act. **Advising a retailer that
+they have until December 2027 would be advising them into the Mercadona fine.** Private-sector retail facial
+recognition is *not* prohibited by AI Act Article 5 — the Article 5 biometric prohibitions address untargeted
+scraping and real-time remote identification **by law enforcement** — so the AI Act is the lesser constraint, and
+the special-category rules on biometric data are the operative one. (This KB has not read Regulation (EU) 2024/1689
+Article 5 in primary form this pass; see §8.)
+
+### 6. The commons is in the right vertical this time, and the copyleft has moved to the detector
+
+Pass 17 found a commons that existed but sat in the wrong vertical. This plane is the opposite: **a retail-specific,
+permissive, actively maintained reference implementation exists** — `intel-retail/loss-prevention`, Apache-2.0,
+pushed 2026-12-01, shipping named **fake-scan and sweethearting** scenarios. The constraint has moved one layer
+down: the **detector and tracker** layer is where AGPL-3.0 sits (`ultralytics` 34 523 B, `boxmot` 34 715 B), and
+**six repositories declare a permissive root licence while pinning it**. Crucially, **every AGPL component in that
+layer has a permissive substitute** (`supervision` MIT, `sahi` MIT, `mmaction2` Apache-2.0), which is why this is a
+build task (Pattern 78) rather than a blocker. The honest comparison with pass 11's labour plane: there, what we
+could build could not store anything and what stored everything could not be built on. **Here, the whole stack is
+buildable; only one pip line has to change.**
+
+### 7. ★★★ Licence metadata failed audit in four new ways, and one of them crosses licence families
+
+Full detail in `repos/foundations.md`. Summarised because the fleet keeps a register: (a) a licence file whose
+first line is the **project name** (`boxmot` → a first-line detector reads "unknown" over an AGPL work);
+(b) an Apache file whose first line is a **copyright notice** (`mmaction2` → permissive work reads as unknown and
+gets discarded); (c) an MIT file carrying a **UTF-8 BOM** (`Guardian-Eye`, 3 of 1074 bytes — defeats a digest
+allowlist *and* a `head -1` match with three invisible bytes); (d) **the first cross-family size collision the
+fleet has recorded** — GPL-2.0 at **18 092 B** against a previously recorded Apache-2.0 at **18 096 B**, four bytes
+apart. (a) and (b) are symmetrical and both fail toward "unknown"; (c) and (d) fail toward *wrong*, and (d) fails
+in the expensive direction — reading copyleft as permissive.
+
+**Instrument rule reached from two directions this pass: hash, not size — and strip the BOM before you compare the
+first line.** Also measured: `logicPOS`'s GPL-3.0 licence is **sha-identical** (`589ed823e9a8`) to one this KB
+recorded in pass 16 for an unrelated owner on an unrelated plane, which is the control that proves the digest
+identifies a real upstream text rather than a per-project edit. **I checked the corpus before claiming that length
+was new, and it was not.** A novelty claim is a measurement, not a presumption.
+
+### 8. ⚠️ The source limit, stated as a limit — the fleet's eleventh consecutive pass without primary regulatory text
+
+**`www.oaic.gov.au` does not resolve from this session** (outside the allowed network domains), and no primary text
+was read this pass. Everything regulatory above comes from secondary reporting — law-firm notes, trade press,
+regulator press coverage — and is attributed as such. Specifically **not** read in primary form: the OAIC Kmart and
+Bunnings determinations, the ART's February 2026 Bunnings decision, the AEPD resolution PS/00120/2021, the FTC
+order against Rite Aid, Regulation (EU) 2024/1689, Regulation (EU) 2026/1744, the CAC Measures, Japan's amended
+APPI, Chile's Ley 21.719 and Brazil's ANPD Technical Note 5/2025. **The rule this KB reached three compliance
+planes ago stands: do not quote a threshold, percentage or commencement date to a client without reading the
+official gazette.** Figures below carry that warning inline.
+
+Two instrument notes worth keeping: my repo-measurement harness was **validated with a deliberate negative
+control** before use (a nonexistent slug, which it correctly reported as a failure rather than filling a blank),
+because the media KB's harness once hashed the string `null` and produced the same digest for nine repos. And the
+corpus census that selected this plane was run with **both halves anchored** — body text and headings — after the
+media pass found an unanchored heading probe reporting 23 hits for `NGA` that were all substrings of
+"e**nga**gement". Here, the same anchoring showed `shoplift` 0, `shrinkage` 0, `CCTV` 0, `video analytics` 0,
+`exception reporting` 0 and `DPIA` 0 across 1.4 M characters of corpus — which is why this plane was opened.
+
+### 9. Live disputes — do not resolve these in a client deliverable
+
+- **CORCA's legislative status.** H.R. 2853 passed the House **2026-05-12, 348–60, under suspension**; received in
+  the Senate and referred to Judiciary **2026-05-13**; companion **S. 1404**. RILA reported in July that the Senate
+  **included** CORCA as an amendment to the FY2027 NDAA; the National Police Association's October statement says
+  it was **offered** as an amendment and the companion remains in committee. **"Offered" and "adopted" are not the
+  same, and no source confirms enactment.** State the bill number and the House vote; do not state that it is law.
+- **Mercadona's store count:** 48 per most reporting, 50 per a Catalan outlet. Unresolved.
+- **The UK statute's year.** Sources name the **Crime and Policing Act 2026** (s. 45 standalone offence of
+  assaulting a retail worker; repeal of the provision making shop theft under £200 summary-only). This KB's own
+  query assumed 2025 and the sources corrected it. **Verify the year and the section against legislation.gov.uk
+  before citing.**
+- **Rite Aid order approval:** the order required bankruptcy-court approval; this KB could not confirm it was
+  granted.
+- **BIPA retroactivity:** SB 2979 (signed 2024-08-02) is reported to have been held retroactive by the Seventh
+  Circuit. Reported, not read.
+- **Kmart and Bunnings on review:** an Administrative Review Tribunal review of the Kmart determination is
+  reported; the ART's Bunnings decision (February 2026) is reported to have affirmed aspects of the 2024
+  determination. Neither decision text was read.
+- **Chile's commencement date is contested *right now*** — see `intel/market.md`, LATAM.
+- **Facewatch's `300,000 scans` figure and the claim that it seeks rules that would lock out rivals** come from a
+  single outlet and are recorded as **claims, not data**. The same applies to the Australian Retail Association's
+  cited **~80% shopper support** figure.
+
+### 10. Market sizing: a range with the scope named, and a refusal
+
+| Figure | What it actually scopes | Grade |
+|---|---|---|
+| **$112.1 B** shrink, **fiscal 2022** | Total US retail shrink, all causes — **the last dollar figure the NRF series produced before it was discontinued in 2024**, and obtained here only via a secondary blog | Historic; **4 years stale**; do not present as current |
+| **1.4% → 1.6% of sales** (2022) | Shrink rate, same discontinued series | Historic, secondary |
+| **~$1.7 T** | *Annual sales represented by the 66 companies / 143 brands in NRF's 2026 report* — **a sample descriptor, not a loss figure** | Frequently misquoted as a market size; it is not one |
+| **~10% of shrink** attributable to ORC | Vendor estimate | Unverified against the publisher's own report |
+| **−12.4% / −8.1%** (2025 vs 2024) | Shoplifting incidents / merchandise theft, incident counts | Usable **as an incident trend**, with the counterpart in §4 |
+
+**The refusal, and it is the whole point of §3:** this KB publishes **no current dollar figure for retail shrink,
+for organised retail crime losses, or for the loss-prevention technology market**, because the industry's own
+series was retracted in part and then discontinued, and no replacement publishes dollars. **Quoting a 2022 figure
+as today's, or a sample descriptor as a market size, is the error this section exists to prevent** — and on this
+plane it is not merely sloppy, it is the precise error that cost Mercadona €2.5 M: presenting usefulness as
+necessity on evidence that does not support it.
