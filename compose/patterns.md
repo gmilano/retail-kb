@@ -2978,3 +2978,129 @@ Numbering continues from a **real** maximum of 69, measured with `grep -oE '^#{2
 4. **Agent layer:** an auditor agent runs the three checks across the catalogue nightly and files exceptions with the evidence attached — the same "decide once, record why" posture as P65, and deliberately **not** an auto-corrector of prices.
 
 **Scope limit, stated honestly.** The *thresholds* — which unit is required for which product class, and the tolerance regime for net content (average-quantity rules) — come from national legal-metrology instruments that **could not be read this pass** (11 of 11 primary sources HTTP 000). Build the engine with the rule table as **configuration, sourced per country from counsel**, and ship it empty rather than guessing. The engine is the asset; the thresholds are the client's legal input.
+## Patterns added 2026-12-02 (pass 18) — the product-safety recall & notification plane
+
+Three patterns. All three observe the plane's invariant — **build the preparer, never the filer** — and Pattern 75
+additionally observes pass 17's invariant, because a recall in a weighed-goods aisle engages both.
+
+## Pattern 73 — The recall dossier preparer: everything up to submit, and nothing past it
+
+**The problem.** When a retailer or brand decides a product is dangerous, the clock starts and the work is clerical
+but high-stakes: identify affected lots, assemble the regulator's required fields, produce a conforming consumer
+notice in every required language, build the contactable-customer list, and retain evidence that all of it happened.
+Done in email and spreadsheets today. **No open-source tool does any of it.**
+
+**Why it stops short of filing.** The notification must come from the **economic operator of record** — manufacturer,
+importer or authorised representative. A distributor's GPSR Art. 12 duty is to inform that operator and ensure
+corrective measures, not to file as one. In the US, the CPSC eFiling account belongs to the importer. **No vendor
+can hold that standing and no certificate confers it.** So this pattern's output is a *submission-ready dossier plus
+a human approval step*, and that boundary is a feature to sell, not a limitation to apologise for.
+
+**Wiring.**
+
+```
+  catalogue + stock history (Odoo LGPL-3.0 / ERPNext GPL-3.0, over the API — not linked)
+      |
+      v
+  lot resolution:  gs1/gs1-syntax-engine (Apache-2.0)  ->  GTIN + lot + expiry
+                   openepcis/openepcis-core (Apache-2.0) ->  EPCIS 2.0 event query
+      |                                                      "which lots, shipped where, to whom"
+      v
+  dossier assembler  (ours)
+      |  - regulator field set, per jurisdiction, as CONFIGURATION
+      |  - consumer notice generator -> Pattern 74 linter
+      |  - affected-customer list from the order ledger
+      |  - evidence bundle: notice versions, translations, timestamps
+      v
+  >>> HUMAN APPROVAL BY THE ECONOMIC OPERATOR <<<   <- the wall. Never automate across it.
+      |
+      v
+  operator files via the regulator's own channel (Safety Business Gateway / CPSC / ACCC / Senacon)
+```
+
+**Build note.** Make the per-jurisdiction field set **configuration supplied by counsel**, shipped empty. This KB
+could not read a single primary instrument this pass (11 of 11 sources unreachable; see `intel/trends.md`), and the
+field lists circulating in vendor blogs are not a specification. **The assembler is our asset; the field tables are
+the client's legal input.** Ship it empty rather than guessing — the same discipline pass 17 applied to metrology
+thresholds.
+
+## Pattern 74 — The recall-notice conformance linter: the smallest real gap in this plane
+
+**The gap, stated precisely.** The EU sets the consumer recall notice by **Implementing Regulation (EU) 2024/1435** —
+a published, structured template — and GPSR Art. 36(2) constrains its *wording*, with secondary sources
+consistently reporting that minimising terms such as "voluntary" and "precautionary" are prohibited and that the
+notice must not downplay the risk. A template plus a wording prohibition is **exactly the shape a linter fits**, and
+**no open-source implementation exists.** Searched; nothing.
+
+**Why it is worth building anyway, despite the primary text being unread.** The *structure* of the obligation is
+corroborated across independent secondary sources; only the exact clause wording is unverified. A linter whose rule
+pack is **data, not code** can be shipped now and loaded with counsel-verified rules per jurisdiction:
+
+```
+  draft notice (any language)
+      |
+      v
+  rule pack  (YAML, per jurisdiction, author = client's counsel)
+      |   - REQUIRED FIELDS:    template 2024/1435 field list  [client-supplied]
+      |   - PROHIBITED LEXEMES: minimising terms               [client-supplied]
+      |   - REQUIRED ELEMENTS:  hazard description, remedy offered cost-free,
+      |                         identification of product + lots, what to do now
+      v
+  linter (ours, MIT-able)  ->  pass / fail per rule, with the offending span
+      |
+      +--> translation check: every required element present in EVERY language version
+      v
+  versioned artefact retained as recall evidence  (feeds Pattern 73's evidence bundle)
+```
+
+**The detail that makes this sellable.** Multi-language is where real recalls fail: a compliant English notice and a
+German translation that quietly drops the cost-free remedy is a **non-conforming notice in Germany.** Checking
+element presence across all language versions is mechanical, valuable, and nobody offers it.
+
+**What not to claim.** Do not quote a clause number, a deadline or a prohibited-word list as *ours*. In particular,
+**do not assert a GPSR 72-hour reporting deadline** — one source located this pass argues explicitly that no single
+universal 72-hour clock exists, against others describing "immediately"/"without undue delay". **The dispute is
+live; the linter must not encode either reading.**
+
+## Pattern 75 — The shelf-stop: public recall feeds to a block at the register
+
+**The problem.** A recall is announced. The retailer's job is to stop selling the item *now*, across every till and
+every storefront, and to know it worked. The announcement is public and machine-readable. The connection between
+the two is missing.
+
+**What makes this cheap, and it is the one genuinely open part of the plane.** The recall corpora are open data with
+no gate at all: **`FDA/openfda` is CC0 1.0** (public-domain dedication — the most permissive artefact in this KB),
+and the CPSC recalls API is reachable through an Apache-2.0 MCP server already built.
+
+**Wiring.**
+
+```
+  feeds:  FDA/openfda (CC0 1.0) ---- food / drug / device enforcement
+          cyanheads/cpsc-recalls-mcp-server (Apache-2.0) ---- US consumer products, as an MCP tool
+          thartmannsgruber-ai/eu-product-safety-engine (MIT) ---- EU Safety Gate   [READ THE CODE FIRST]
+      |
+      v
+  identifier normalisation:  gs1/gs1-syntax-engine (Apache-2.0)
+      |     recalled description/model  ->  candidate GTINs
+      |     client assortment           ->  GTIN + lot
+      v
+  match + triage  (ours)   <-- NAME MATCHING IS TRIAGE, NOT A CONTROL. See below.
+      |
+      +--> block at POS: Odoo / ERPNext product flag via API; till refuses the line
+      +--> delist from storefront + hide from agentic surfaces
+      +--> customer outreach list -> Pattern 73's dossier
+      v
+  effectiveness evidence: units blocked, stores confirmed, time-to-stop per site
+```
+
+**The honesty requirement, in the upstream author's own words.** `drakep/recall-relay`'s README states its matching
+"uses words, so it can miss a recall or flag a similar product." **Every name-based matcher in this plane shares
+that failure mode.** So: route a *positive* match to an automatic block (a false block costs a lost sale), and never
+treat the absence of a match as evidence of safety. Say this in the SOW. Resolving identity properly needs
+GTIN-level data the recall notice often does not carry — which is the real reason this is hard.
+
+**Two invariants, and in a weighed-goods aisle both bind at once.** The shelf-stop **blocks a sale; it never computes
+a price** (pass 17, Pattern 70 — inference stays out of the price path). And it **prepares a notification; it never
+files one** (this pass). A deli counter under recall engages both rules simultaneously: the agent may refuse to sell
+the lot, may not infer the weight that prices it, and may not tell the regulator. Draw that on one diagram for the
+client; it is the clearest demonstration available that the studio knows where the law attaches.

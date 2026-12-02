@@ -10,6 +10,40 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 18) — the recall plane: 16 repos measured, 0 stars obtainable, and a commons that formed on only one side of the wall
+
+**What was measured.** 16 repos, each by `git clone --depth 1`: last-commit date, file count, and every root licence
+read as bytes with size and sha256. **Zero stars, forks or open issues — none obtainable.** `api.github.com`,
+`github.com` HTML and `codeload.github.com` all return **HTTP 403** through this session's proxy for any repo not
+attached to the session (`gh api` fails identically, so it is not credentials). Only `raw.githubusercontent.com` and
+git smart-HTTP work. **This reproduces pass 71's media finding in a second industry: treat it as the fleet's
+standing condition.** No popularity figure appears anywhere in this pass.
+
+**URL verification:** all **16/16** published GitHub URLs were re-resolved with `git ls-remote` at the moment of
+writing — **0 dead**. Three negative controls (`gmilano/recall-kb-does-not-exist`, `cpsc/recall-api-official`,
+`safetygate/eu-recall-sdk`) were correctly reported dead, confirming the probe discriminates.
+
+**New this week, and the plane's shape in one line: the commons formed entirely on the read side.** Six repos consume
+public recall feeds; **zero file into a regulator.** Both halves are measured, and the asymmetry is the finding.
+
+| Repo | Licence (bytes) | Last commit | Tree | Note |
+| --- | --- | --- | --- | --- |
+| [cyanheads/cpsc-recalls-mcp-server](https://github.com/cyanheads/cpsc-recalls-mcp-server) | Apache-2.0 (11317 B · `7915fc5b0477`) | 2026-11-21 | 146 files | CPSC recalls over MCP. **The only Apache-2.0 artefact at 11317 B in this KB** — a fourth distinct size for that licence. |
+| [drakep/recall-relay](https://github.com/drakep/recall-relay) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-11-27 | 103 files | CPSC + FDA + NHTSA household matching on the agentic-web MVP spec. README admits word-based matching "can miss a recall". |
+| [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine) | MIT (1079 B · `063f71c301fc`) | 2026-11-24 | 208 files | **The only EU-side agent in the plane.** Eight days old at measurement, single author, no third-party review. |
+| [INNERLUXES/fsma-204-record-check](https://github.com/INNERLUXES/fsma-204-record-check) | MIT (1062 B · `c11b5ae3fbe9`) | 2026-10-13 | 72 files | Validates FDA traceability spreadsheets against 21 CFR Part 1 Subpart S. No dependencies. |
+| [KanadeK/recall-match](https://github.com/KanadeK/recall-match) | MIT (1064 B · `17a20307c83f`) | 2026-08-21 | 38 files | Offline CPSC inventory matcher — the only offline option found. |
+
+**Two repos that search results presented as peers, and measurement disqualified.**
+[noble-ronin/fda-recalls-api](https://github.com/noble-ronin/fda-recalls-api) — **5 files, no licence in root**,
+2026-09-07 — was described in results as a "free, keyless JSON API for FDA recalls", language indistinguishable
+from the real tools above. [rishipalb/FDA_recall](https://github.com/rishipalb/FDA_recall) — **9 files, no licence**,
+last commit **2022-12-10**. Against real foundations of 306–491 files, **the tree-size probe separated stubs from
+engines where a star count would have told us nothing** — neither stub's defect is unpopularity.
+
+**Correction carried from this pass's own near-miss:** byte-identical licence files across repos prove the *licence*,
+not a *fork*. 11357 B / `c71d239df917` sits in four unrelated repos here. See `intel/trends.md` §6.
+
 ## 2026-12-02 (pass 17) — the legal-metrology plane: 31 repos measured, 0 stars obtainable, and the commons is in the wrong vertical
 
 **What is new this week.** The agent-reachable *weight* surface is being built out fast — and almost entirely for bathroom scales. Four of the eight consumer-scale MCP servers below changed in the last five weeks; the single retail-shaped project changed on 2026-11-19.

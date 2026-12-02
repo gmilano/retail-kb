@@ -823,6 +823,48 @@ further gate. Mexico is treated under LATAM below.
 2. **Unit-price audit at national scale** — Pattern 72, run across the catalogue. NA's heterogeneity makes the *rule table* the hard part and the engine the easy part; sell the engine, take the table from counsel.
 3. **The autonomous-store characterisation review** — a short, senior advisory engagement: map where in the client's cashierless architecture a computed quantity determines a charge, and what instrument the law would attach to. Billable precisely because the answer is not published.
 
+
+#### Added 2026-12-02 (pass 18) — the recall & notification plane: the data is wide open and the write channel is rationed
+
+**The structural fact.** North America is where this plane's asymmetry is sharpest. The **output** side is open to a
+degree found nowhere else in this KB: `FDA/openfda` carries a **CC0 1.0 public-domain dedication** (measured:
+`COPYING.txt`, 7047 B, `6d489af62926`), and the CPSC recalls API is public and keyless. The **input** side —
+declaring a recall, or filing import certificates — is gated.
+
+**The gate, and it is a new kind.** Integrating with **CPSC eFiling** requires a *Software Developer* account
+requested **by email**, with development against developer accounts rather than live importer accounts, and access
+granted **first-come, first-served, limited according to the CPSC's development capacity.** Nothing to qualify for,
+nothing to buy, nobody to lobby — the constraint is the regulator's own engineering resource. This KB calls it the
+**fifth gate type: capacity-rationed integration** (`intel/trends.md` §2).
+
+**What it does to a proposal, concretely:** **do not quote a fixed production integration date.** Scope sandbox work
+as time-and-materials and make production cutover a separate milestone the regulator triggers. A studio that says
+this in the room is demonstrably ahead of a vendor who has not read the access terms.
+
+**Standing applies here too.** The eFiling account belongs to the **importer**; filing may be delegated to a named
+trade partner, but the obligation does not transfer. A US retail client that is a distributor rather than an importer
+is **not the filer** — establish that before scoping anything.
+
+**Scope precision, because the two channels get conflated.** CPSC **eFiling** concerns electronic filing of
+*certificates of compliance for imports*. The *recall and serious-incident report* under the Consumer Product Safety
+Act travels a different route, through the CPSC's business portal. **This KB could not read either specification
+this pass** (all primary sources outside the session's network allowlist — see `intel/trends.md` §7), so no deadline
+or field list from either is quoted. Treat the distinction as real and the details as client-supplied.
+
+**Opportunities, North America**
+
+1. **The shelf-stop build** — Pattern 75, and the cheapest credible entry anywhere in this plane because the feeds
+   are CC0 and keyless and an Apache-2.0 MCP server over CPSC already exists. Match the public corpora to the
+   client's assortment, block at the register, produce effectiveness evidence. **Sell it on time-to-stop, never on
+   compliance** — a name-based matcher is triage, not a control.
+2. **The dossier preparer** — Pattern 73. Everything up to submit, with the approval wall as a designed feature.
+3. **The eFiling queue advisory** — a genuinely small, genuinely senior piece of work: establish whether the client
+   is importer or distributor, whether it already holds eFiling access, and where it sits in the developer queue.
+   Billable precisely because almost nobody has checked, and the answer changes the delivery plan.
+4. **FSMA 204 record validation** — `INNERLUXES/fsma-204-record-check` (MIT, 1062 B · `c11b5ae3fbe9`, 72 files) is a
+   working, dependency-free validator against 21 CFR Part 1 Subpart S. A fast diagnostic to open a food-retail
+   conversation.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1669,6 +1711,53 @@ Arriving at an EMEA grocery or weighed-goods engagement able to say *which* of y
 2. **Type-U weighing software on open foundations** — the one region where building the weighing application (not the instrument) on a general-purpose platform is explicitly contemplated. Odoo's LGPL-3.0 driver plus the WebSerial path is a credible starting point; the approval work is the engagement.
 3. **Unit-price and algorithmic-pricing audit** (Pattern 72) with the UOKiK priority as the wedge — pricing transparency and unit pricing are the same data problem, and one of them now has a named regulator actively enforcing.
 
+
+#### Added 2026-12-02 (pass 18) — the recall & notification plane: the only region with a published artefact to build against
+
+**Why EMEA is the strongest region in this plane.** The EU GPSR (Regulation (EU) **2023/988**) does something no
+other regime examined does: it **fixes the consumer recall notice by Implementing Regulation (EU) 2024/1435** — a
+published, structured template — and separately constrains its *wording*. Secondary sources consistently report
+that **Art. 36(2)** prohibits minimising terms such as "voluntary" and "precautionary" and bars downplaying the
+risk, and that **Art. 35(1)** requires identifiable affected consumers to be notified **directly and without undue
+delay**, with other channels used where direct contact is not possible.
+
+**A template plus a prohibited-lexeme rule is the one cleanly buildable thing in this plane**, and **no open-source
+implementation of it exists** (searched; nothing). That is Pattern 74 — the recall-notice conformance linter.
+
+**The filing route and the standing problem.** The **Safety Business Gateway** is the mandatory channel for
+dangerous-product and accident reports, per the Commission's guidelines **C/2025/6238** as reported by multiple
+compliance sources. **A distributor's duty under Art. 12 is to inform the manufacturer or importer and ensure
+corrective measures are taken — not to file as the operator.** For a European retail client this is the single most
+useful sentence in the pass: *most retailers are distributors, and are therefore not the filer.* Say it early; it
+reframes the engagement from "build us a filing system" to "build us the preparation and evidence system", which is
+both lawful for us to build and the part they actually lack.
+
+**The dispute to leave unresolved.** One source argues explicitly that GPSR sets **no single universal 72-hour
+deadline**, against others describing the duty as "immediately" for dangerous products and "without undue delay"
+for accidents (Arts. 9(8), 20). **Quote no GPSR clock in a client deliverable.** The linter must not encode either
+reading — the rule pack is counsel's input, not ours.
+
+**What could not be read.** EUR-Lex is outside this session's network allowlist (`getaddrinfo ENOTFOUND`, not a
+timeout), so **neither 2023/988 nor 2024/1435 was read this pass.** The *existence and shape* of both are
+corroborated across independent secondary sources; **the template's field list and the prohibited-term list are not
+ours to assert.** Ship the linter with an empty, counsel-authored rule pack.
+
+**Opportunities, EMEA**
+
+1. **The recall-notice conformance linter** (Pattern 74) — the smallest real gap in the plane and the most defensible
+   EMEA differentiator. Rule pack as data; engine as our asset.
+2. **Multi-language notice verification** — where real recalls actually fail. A compliant English notice beside a
+   German translation that drops the cost-free remedy is a **non-conforming notice in Germany**. Checking required
+   elements across *every* language version is mechanical, high-value, and offered by nobody.
+3. **The operator-vs-distributor determination** — a short senior advisory that tells a multinational retailer, per
+   legal entity and per product category, whether it is the filer. Cheap to run, changes the whole architecture.
+4. **Safety Gate screening against the client's own assortment.** The EU publishes the alerts; no open platform
+   consumes them against a merchant's catalogue. The only open option is
+   [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine)
+   (MIT, 1079 B · `063f71c301fc`, 208 files) — two weeks old, single author, **read the field mapping before it
+   touches a deliverable.** The alternative tooling is hosted Apify actors with unpublished source and no stated
+   licence: references, not foundations.
+
 ### ⚠️ The finding that should change how a studio pitches this region
 
 Read first-hand from the Commission's own `README.md`, line 6:
@@ -2503,6 +2592,64 @@ What the secondary record says, with its disputes intact:
 1. **The listing-compliance agent for India** — the highest-confidence opportunity in this region's plane, because the obligation is on **data the platform already holds** and is enforced against the **listing**: net quantity, unit sale price, importer details, and the origin filter when it lands. This is Pattern 72's engine pointed at marketplace listings instead of shelf labels, and it is **not gated** by any device approval. Build it with the rule table as configuration, because the dates above are in dispute.
 2. **Instrument-estate approval records for multi-state Indian footprints** — the same artefact as NA opportunity 1, with higher stakes given the penalty regime and the stamping/verification cadence.
 3. **China: entity-and-instrument gate mapping** — a short advisory establishing which local entity files the agent and which domestic approval the instrument carries, before engineering starts. The pass-70 lesson applies unchanged: in China the gate is the entity, and no architecture routes around it.
+
+
+#### Added 2026-12-02 (pass 18) — the recall & notification plane: the only region where the obligation lands on the platform
+
+**The finding that changes who the buyer is.** Everywhere else in this plane the duty attaches to the manufacturer,
+importer or authorised representative, and the marketplace is a bystander. **In China it attaches to the platform.**
+SAMR's announcement of **2025-06-12** on recalls of consumer goods sold online requires e-commerce platform
+operators to conduct **dynamic monitoring of defective consumer goods whose information the market regulator has
+published**, and to put procedures in place to **stop their sale**. A joint **SAMR + MOFCOM** measure of
+**2026-02-13** extends recall supervision to imported food sold through cross-border e-commerce retail, requiring
+platforms to **supervise sellers' recall compliance and suspend non-compliant enterprises**, with penalties and
+credit-record consequences. A **draft** Food Safety Law revision would go further: where a seller refuses to recall,
+the **platform would conduct the recall in the first instance**, with a right of recourse against the seller.
+
+**Commercial consequence:** in China the recall-tooling buyer is a **marketplace**, not a brand — a different sales
+motion, a different integration surface, and a requirement that is *continuous monitoring of a regulator's published
+feed* rather than episodic filing. That is an engineering problem the studio is well suited to, and notably it sits
+on the **read** side of this plane's wall, which is the open side.
+
+**Do not cite the clocks.** One source reports food-recall initiation deadlines moving to **24/36/48 hours** for
+levels 1/2/3 from 24/48/72, dated "December 2026" — and its own date is inconsistent with the date of this pass.
+The Food Safety Law and Product Quality Law revisions are **drafts** of unconfirmed status. **Existence of the
+direction of travel: corroborated. Numbers: not citable.**
+
+**India.** The **Consumer Protection Act, 2019** empowers the **CCPA** to order recalls and issue safety notices
+(reported as s. 20), and it has used it — secondary reporting describes the CCPA directing e-commerce sellers to
+**recall 515 toys**. A BIS linkage is reported, whereby selling without valid licensing exposes a party to recall
+and penalties. Penalty figures in the sources **disagree** (₹10 lakh / ₹50 lakh cited for different violation types)
+and the *Consumer Protection (E-Commerce) (Amendment) Rules, 2026* surfaced **by title only** — contents unread.
+**Do not quote an Indian penalty figure.**
+
+**Japan.** Serious product incidents must be reported to the **Consumer Affairs Agency within 10 days** of the
+manufacturer or importer becoming aware, and the Agency's guidance states the count **includes weekends and national
+holidays** — a detail that matters operationally and is unusually clearly stated. Sellers who learn of an incident
+must notify the manufacturer or importer. **An unresolved conflict to flag:** the Agency's own English guidance
+states that serious incidents **occurring abroad are not subject to report**, while a practitioner guide states an
+overseas seller selling into Japan via a digital platform is **treated as the importer** and so falls under the
+10-day rule. **Flagged, unresolved** — an overseas-seller client must confirm its status with the Agency.
+
+**Australia.** Under the Australian Consumer Law, suppliers must notify the regulator of a recall **within 2 days**
+of taking recall action (reported as s. 128) and must report a death, serious injury or illness linked to a supplied
+product **within 2 days** regardless of whether a recall happened (reported as s. 131). A separate **10-day** notice
+applies to persons supplied overseas, copied to the ACCC. **The 2-day count is described as calendar days by a
+third-party tool and could not be confirmed in the ACCC's own material** — productsafety.gov.au is outside this
+session's network allowlist.
+
+**Opportunities, APAC**
+
+1. **The platform recall-monitor for China** — continuous ingest of the regulator's published defective-goods
+   information, matched against marketplace listings, with automated stop-sale. **The only region where this is the
+   platform's own legal exposure**, which makes it a budgeted line rather than a nice-to-have. Built entirely on the
+   open read side.
+2. **The 10-day Japan incident pipeline** — intake from sellers to the importer of record, with the clock computed
+   on calendar days including holidays, and the dossier prepared for the Agency. **Preparer, never filer.**
+3. **The 2-day Australian clock** — the tightest confirmed-shape deadline in the plane. A clock-and-evidence service
+   is a narrow, credible first build; take the day-counting rule from local counsel.
+4. **India: catalogue screening against CCPA orders** — the 515-toy action shows enforcement reaching e-commerce
+   sellers directly. Screening is on the open read side and needs no standing.
 
 ### ⚠️ The finding that makes this region incompatible with the EU design
 
@@ -3451,6 +3598,58 @@ this pass**; Brazil's general AI bill **PL 2.338/2023** remains pending, as reco
 2. **PAM-aware estate records for Brazilian chains** — model approval plus per-unit verification, including the import-clearance trail that NA and EMEA engagements do not need.
 3. **Mexico scoping study before anything else** — a deliberately small, honestly-framed engagement: establish what NOM-010-SCFI and PROFECO actually require. This KB's inability to answer it is itself the sales argument, and the work is cheap relative to the risk of assuming.
 
+
+#### Added 2026-12-02 (pass 18) — the recall & notification plane: a cross-border trigger that creates the obligation automatically
+
+**The finding that distinguishes LATAM in this plane.** Brazil's regime does something none of the other regions
+examined does: reporting indicates that a **voluntary recall conducted in another jurisdiction creates a
+communication duty to Senacon** where the product was placed on the Brazilian market — **and that a recall must then
+also be conducted in Brazil.**
+
+**Why that matters more than a deadline.** A multinational retail client's **EU or US recall can create a Brazilian
+obligation automatically**, with no separate decision, no local trigger event, and nothing on an org chart to
+surface it. It is the kind of coupling that is discovered late and expensively. **A multi-jurisdiction recall
+register that fires a Brazilian obligation check whenever any affiliate recalls anywhere is a small, concrete,
+high-value build** — and it sits entirely on the preparation side of the wall.
+
+**Who the regulator is depends on the product class.** The recall basis sits in the Consumer Defence Code (CDC),
+with procedure set by **Senacon** or another competent authority; **Anvisa** handles medicines and sanitary products
+— and did so in practice in **May 2026**, ordering a recall of batches of Ypê cleaning products. A client's recall
+playbook that names only one regulator is wrong for part of its own catalogue.
+
+**The clocks: sources disagree, and this KB will not resolve them.** Located this pass: **24 hours** to inform
+Senacon that an investigation into a potentially hazardous product has begun; a general investigation window of
+about **ten days**, extendable; and **two business days** from the decision to conduct a voluntary recall. The
+documents range from 2019 to 2024 and describe different trigger events, which may be why they appear
+inconsistent — **but the reconciliation is not ours to publish. Confirm the current ordinance text before citing
+any figure.**
+
+**A precision note, recorded because it is already being cited loosely.** On **2026-11-30** Senacon ordered
+**AliExpress and Alibaba** to take down advertisements for injector pens lacking proof of health-regulator
+clearance. **That is an advertising takedown order, not a recall.** It is evidence that Senacon is active against
+marketplaces right now — which is genuinely useful for timing a conversation — and it is not a recall precedent.
+
+**The honest regional gap, stated because silence would look like coverage.** Searches for LATAM-specific
+open-source recall tooling returned **nothing** — no repos, no regional forks, no Portuguese- or Spanish-language
+projects in this plane. Beyond Brazil, **no material on Mexico's regime surfaced at all**: PROFECO did not appear in
+any result this pass. **Mexico is not scoped**, and should not be quoted until someone reads the applicable NOM and
+the Federal Consumer Protection Law provisions. Argentina, Chile and Colombia likewise returned nothing. **LATAM in
+this plane is Brazil plus an unmeasured remainder**, and that is a finding, not an omission.
+
+**Opportunities, LATAM**
+
+1. **The cross-border recall trigger register** — the strongest LATAM-specific product in this pass. Watch every
+   affiliate's recall actions worldwide; fire a Brazilian obligation check on each; track the Brazilian recall to
+   completion. Nothing open does this, and the obligation is automatic.
+2. **The regulator-routing layer** — resolve each SKU to Senacon or Anvisa by product class, since a single playbook
+   is wrong for a mixed catalogue. Mechanical, and the kind of detail that earns trust in a first engagement.
+3. **The marketplace screening build** — Senacon's November 2026 action against AliExpress and Alibaba establishes
+   that marketplaces operating in Brazil are under active scrutiny. Screening listings against published
+   enforcement is on the open read side and needs no standing.
+4. **Clock-and-evidence tracking with the rule table left empty** — build the engine, take the deadlines from
+   Brazilian counsel. Given four mutually inconsistent figures in the secondary literature, **shipping an empty
+   configurable clock is the only defensible design.**
+
 ### The finding that inverts this plane's regional hierarchy
 
 **The only multi-regime age-assurance *duty* layer that exists anywhere is Brazilian-authored, MIT, and
@@ -3972,3 +4171,62 @@ this KB's source-grade section exists to prevent.
 **The gap that is a product, not a pitch.** There is **no open-source scale-fleet management platform** — pushing PLUs, prices, tares and label layouts to a fleet of counter scales and reconciling what each sold. Four vendors sell exactly this; none is open; and **it is not device-gated**, because managing a fleet is not being an instrument. This is the strongest platform-shaped gap pass 17 found in any region.
 
 **What not to promise.** No clause, threshold or penalty figure from WELMEC 7.2, NIST Handbook 44, OIML R 76/D 31, the EU directives or INMETRO's portarias was readable this pass — **11 of 11 primary sources returned HTTP 000 or failed DNS**, the fleet's tenth consecutive pass without primary regulatory text. The regimes' *existence and shape* are well corroborated; their *numbers* are not ours to quote. Scope the rule table as client-supplied legal input and the engine as our asset. And do not scope Mexico at all until someone reads NOM-010-SCFI.
+### Added 2026-12-02 (pass 18) — positioning that follows from the recall & notification plane
+
+**The one-line pitch.** *Globant can build everything a recall needs up to the moment of filing — the lot
+resolution, the shelf-stop, the conforming notice, the evidence — and we will show you exactly where the law stops
+us and starts you.*
+
+**Why this plane deserves a studio's attention.** It pairs with pass 17 to give the studio a **two-invariant story**
+that very few vendors can tell: *the AI may read the weight but never set the price* (pass 17), and *the AI may
+prepare the notification but never make it* (pass 18). Both are enforceable in the design, both are stated as assets
+rather than caveats, and a deli counter under recall engages **both at once** — which makes a single diagram the
+most convincing artefact the studio can bring to a regulated-retail conversation.
+
+**The four things to say in the room, in order:**
+
+1. **"Most retailers are not the filer, and that changes what you should be buying."** Under GPSR Art. 12 a
+   distributor informs the manufacturer or importer and ensures corrective measures; it does not file as the
+   operator. In the US the eFiling account belongs to the importer. **Determine the client's status per legal entity
+   and per category first** — it reframes the engagement from a filing system they cannot lawfully delegate to the
+   preparation and evidence system they actually lack.
+2. **"The recall data you need is already public and free."** `FDA/openfda` is **CC0 1.0** — public domain — and the
+   CPSC API is keyless. The cheapest credible first build in this plane is the shelf-stop (Pattern 75), and it needs
+   no permission from anyone.
+3. **"Do not let anyone promise you a US filing-integration date."** CPSC eFiling developer access is
+   **first-come, first-served, limited by the CPSC's own development capacity**. This is the fifth gate type in our
+   catalogue and the only one where the bottleneck is the regulator's engineering resource rather than the
+   applicant's qualifications. **No budget shortens it.** A vendor quoting a fixed date has not read the terms.
+4. **"Your EU recall may already have created a Brazilian obligation."** The cross-border trigger is the detail
+   that makes a multinational's compliance lead sit up, and the register that catches it is a small build.
+
+**What we can build, with the open parts named.** `gs1/gs1-syntax-engine` (Apache-2.0, 10173 B · `a6cba85bc92e`,
+491 files) and `openepcis/openepcis-core` (Apache-2.0, 11357 B · `c71d239df917`, 433 files) for lot resolution;
+`FDA/openfda` (**CC0 1.0**) and `cyanheads/cpsc-recalls-mcp-server` (Apache-2.0, 11317 B · `7915fc5b0477`) for the
+public corpora; `INNERLUXES/fsma-204-record-check` (MIT) as a food-retail diagnostic. Over the socket and never
+linked: Odoo Community (**LGPL-3.0**) or ERPNext (**GPL-3.0**) as the system of record. On top, the three things
+that **exist nowhere**: the recall dossier preparer (Pattern 73), the **recall-notice conformance linter**
+(Pattern 74 — a published EU template with no open implementation, the smallest real gap in this plane), and the
+shelf-stop (Pattern 75).
+
+**The gap that is a product, not a pitch.** There is **no open-source recall-management system** — case intake,
+regulator correspondence, notice version history, consumer-contact tracking, effectiveness reporting. Commercial
+products exist in quantity. Unlike pass 17's scale-fleet gap, this one is **partly gated**: buildable and sellable
+right up to the filing step, and it must stop there. That boundary is a selling point with a compliance buyer.
+
+**What not to promise.** **No clause number, deadline or penalty figure from any instrument named in this pass is
+ours to quote.** Eleven consecutive fleet passes have now run without primary regulatory text, and this pass
+established the cause rather than the symptom: the primary hosts are **outside this session's network allowlist**
+(`getaddrinfo ENOTFOUND`, not a timeout or a block by the site). GPSR 2023/988, Implementing Regulation 2024/1435,
+Commission guidelines C/2025/6238, the CPSC eFiling specifications, Brazil's ordinances, China's SAMR announcements,
+Japan's CAA guidance and the ACL sections were all **located and none were read.** Specifically: **do not assert a
+GPSR 72-hour deadline** (a live dispute), **do not cite China's 24/36/48-hour food clocks** (source date
+inconsistent), **do not quote an Indian penalty figure** (sources disagree), and **do not scope Mexico at all** —
+nothing on PROFECO surfaced this pass.
+
+**And the sizing, answered honestly.** This KB publishes **no figure** for recall compliance tooling for retailers.
+The adjacent "product recall management software" segment is quoted by three vendors at figures differing by roughly
+**8×** under the same label (~$0.71 B, $2.5 B and ~$5.5 B, the last internally inconsistent), so it is published as
+a **range with the scope named** and the narrowest figure flagged as the best-documented. Recall *insurance*
+platforms (~$4.8 B) and "AI recall prediction" (~$2.1 B) are **different categories** and must not be used to size
+this one.

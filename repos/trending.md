@@ -10,6 +10,46 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 18) — the recall infrastructure plane: an open corpus, a rationed channel, and nothing in between
+
+**The measurement, and the limit.** 16 repos cloned shallow; licences read as bytes; **no star, fork or issue count
+obtainable** (GitHub API, HTML and codeload all **HTTP 403** through this session's proxy — pass 71's finding,
+reproduced in retail). Substituted signals: last-commit date, file count, licence size + sha256.
+**16/16 published URLs re-resolved with `git ls-remote` at write time, 0 dead; 3/3 negative controls correctly dead.**
+
+**The infrastructure split that defines this plane.** Recall *outputs* are published as open data and a commons grew
+on them. Recall *inputs* are identity-bound and capacity-rationed, and the commons there is **empty — measured, 0
+repos.**
+
+### Side A — the open corpus (where the infrastructure actually is)
+
+| Repo | Licence (bytes) | Last commit | Tree | Why it matters here |
+| --- | --- | --- | --- | --- |
+| [FDA/openfda](https://github.com/FDA/openfda) | **CC0 1.0** (`COPYING.txt`, 7047 B · `6d489af62926`) | 2026-06-08 | 306 files | Food/drug/device **enforcement** endpoints. **A public-domain dedication — the most permissive artefact in this KB.** Note the artefact is `COPYING.txt`: a `LICENSE`-only probe reports "unlicensed" on it. A search result claimed Apache; the bytes say CC0. |
+| [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 (10173 B · `a6cba85bc92e`) | 2026-11-30 | 491 files | Scanned pack → GTIN + lot + expiry. The identifiers a recall is scoped by. Largest tree in the plane. |
+| [openepcis/openepcis-core](https://github.com/openepcis/openepcis-core) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-12-01 | 433 files | EPCIS 2.0 events — narrows a recall from a category to a lot. Committed the day before this pass. |
+| [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-12-02 | 429 files | The MVP spec (Profile 0.3) that `recall-relay` implements. Committed the same day as this pass. |
+| [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-03-29 | 77 files | GTIN → authoritative URIs **including the recall notice**. In this KB since pass 1; re-measured. |
+| [ishandutta2007/Awesome-Food-Traceability](https://github.com/ishandutta2007/Awesome-Food-Traceability) | MIT (1068 B · `68c2844b7dc2`) | 2026-09-25 | **7 files** | **An index, not code** — the tree size says so. A bibliography, never a dependency. |
+
+### Side B — the filing channel: 0 repos, and the reason is not difficulty
+
+No open client exists for CPSC eFiling, the EU Safety Business Gateway, Health Canada, ACCC or Senacon. The CPSC's
+*eFiling API Specifications* are a **public PDF** (V3 and V4 both located), so the surface is documented and still
+nothing wraps it. Two gates explain it: the filer must be the **economic operator of record** (standing, which no
+vendor can acquire), and US developer access is **first-come, first-served, limited by the CPSC's own development
+capacity** — the fifth gate type in this KB's catalogue. See `intel/trends.md` §2–3.
+
+### Platform layer, re-measured as bytes
+
+[odoo/odoo](https://github.com/odoo/odoo) — **LGPL-3.0**, 43529 B · `abc09dad5f84`, 51,598 files, 2026-12-02; root
+`LICENSE` **opens with a pointer sentence**, so first-line classifiers return "unknown".
+[frappe/erpnext](https://github.com/frappe/erpnext) — **GPL-3.0**, **`license.txt` lowercase**, 35149 B ·
+`3972dc9744f6`, 6,114 files, 2026-12-02; a case-sensitive probe misses it.
+[openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) — **AGPL-3.0**,
+34523 B · `0d96a4ff68ad`, 8,706 files, 2026-12-02; **one byte from pass 16's Jube AGPL artefact (34522 B,
+`20b067f86de3`), different hash.** Hash or nothing.
+
 ## 2026-12-02 (pass 17) — the legal-metrology infrastructure plane: a deep commons at the load cell, one driver at the instrument, nothing at the approval
 
 **The shape of the week.** The HX711 load-cell family is one of the most-forked small-hardware commons in retail-adjacent open source — 15 live variants measured below. Directly above it sits **one** production-grade instrument driver (in Odoo, LGPL-3.0). Above *that*, at the layer the law actually regulates, there is **nothing, in any licence** — and correctly so, because approval attaches to a device model, not to source.

@@ -1377,3 +1377,79 @@ Searched and genuinely not found: an MCP server, or any agent-tool wrapper, for 
 - **`dwahdany/eufylife-scale-mcp` is ahead of `osjayaprakash/eufylife-scale-mcp`**: identical licence sha (`efa7982c9674`), but the fork is **2026-11-07 / 64 files** against the original's **2026-09-26 / 49 files**. Link the fork. This repeats the media KB's dvrescue result — the live line is not always the better-known slug.
 - **`rnixx/HX711` is a pure mirror of `bogde/HX711`**: byte-identical licence (`3344398f7d4d`), identical file count (20) and the **identical last-commit timestamp `2022-03-17T11:27:32+02:00`**. Two slugs, one artefact.
 - **`amarildogolloshi/mettler_toledo_device_python` is a stale fork of `janelia-python/...`**: same licence sha (`d45522038238`), same 10 files, but **2016-10-20 vs 2024-08-27** — nearly 8 years behind.
+## 2026-12-02 (pass 18) — the product-safety recall & notification plane: the agent layer may prepare the filing, never make it
+
+This KB has sold "recall speed" as a *benefit* of traceability since pass 1 (`intel/market.md` lines 411–421, and
+Pattern 36). It had never once covered the obligation itself: **who must tell which regulator, in what form, within
+what clock, and who may pull the SKU.** An anchored census confirmed the hole before the pass opened —
+`product safety` 0 hits, `Safety Gate` 0, `RAPEX` 0, `CPSC` 1, and `recall` 12 hits with **0 headers**, every one of
+them an aside inside a traceability pitch. This pass fills the downstream half.
+
+**The one-sentence finding.** The regulators in this plane **publish what has already been recalled with unusual
+generosity, and ration the channel for declaring a new one** — so the open-source commons formed entirely on the
+read side, and is *empty* on the write side. Measured, not assumed: **6 repos consume public recall feeds, 0 file
+into a regulator.**
+
+**The architectural invariant for this plane** (the direct analogue of pass 17's "never compute the number that
+multiplies the price"): **build the preparer, never the filer.** The notification must be made by the *economic
+operator of record* — manufacturer, importer or authorised representative. A distributor's duty under GPSR
+Art. 12 is to *inform* that operator and ensure corrective measures happen, not to file as one. A vendor cannot
+acquire that standing, and no certificate confers it. Everything we build assembles, validates, translates and
+tracks the dossier; a human at the operator presses submit.
+
+### Tier 1 — permissive, alive, safe to build on (5 repos, all measured first-hand this pass)
+
+| Agent | Repo | Licence (read as bytes) | Last commit | Tree | What it actually does |
+| --- | --- | --- | --- | --- | --- |
+| CPSC Recalls MCP server | [cyanheads/cpsc-recalls-mcp-server](https://github.com/cyanheads/cpsc-recalls-mcp-server) | Apache-2.0 (11317 B · `7915fc5b0477`) | 2026-11-21 | 146 files | Searches and retrieves US consumer-product recalls from CPSC over MCP, STDIO or Streamable HTTP. **The cleanest agent-native entry point in this plane** — a tool call, not a scraper. |
+| EU product-safety engine | [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine) | MIT (1079 B · `063f71c301fc`) | 2026-11-24 | 208 files | Safety Gate / GPSR compliance screening with an MCP server and webhook alerts. **The only EU-side agent found in the whole plane.** Single-author and two weeks old — see the caution below. |
+| Recall Relay | [drakep/recall-relay](https://github.com/drakep/recall-relay) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-11-27 | 103 files | Four linked "open agentic websites" matching a household inventory against CPSC, FDA and NHTSA notices, following the Worldwide Agentic Web MVP spec (Profile 0.3). |
+| recall-match | [KanadeK/recall-match](https://github.com/KanadeK/recall-match) | MIT (1064 B · `17a20307c83f`) | 2026-08-21 | 38 files | Python CLI matching an owned-product inventory against CPSC recall data **offline**. The only offline matcher found; useful where catalogue data cannot leave the client. |
+| FSMA 204 record check | [INNERLUXES/fsma-204-record-check](https://github.com/INNERLUXES/fsma-204-record-check) | MIT (1062 B · `c11b5ae3fbe9`) | 2026-10-13 | 72 files | Reads an FDA electronic sortable spreadsheet of food traceability records and reports, with `file:line`, the records that would fail 21 CFR Part 1 Subpart S — unknown event types, empty KDEs, lot codes assigned at shipping, bad dates, receipts above shipments. **No dependencies.** |
+
+**The quotable risk, in the vendor's own words.** `drakep/recall-relay`'s README states that its matching "uses words,
+so it can miss a recall or flag a similar product." That is the honest version of a failure mode every tool in this
+tier shares: **a name-based matcher is a triage aid, never a compliance control.** Quote it to a client rather than
+discovering it in production. None of these five tools resolves a GTIN to a lot; that is what the foundations layer
+is for (`repos/foundations.md`, this pass).
+
+**Caution on `eu-product-safety-engine`, stated because the licence is clean and the risk is not.** MIT, 208 files,
+committed eight days before this pass — and no third-party review, no adoption signal obtainable (see the
+measurement limit below), one author. It is the only EU-side option, which makes it *worth reading*, not worth
+depending on unreviewed. Read the Safety Gate field mapping yourself before it touches a client deliverable.
+
+### Tier 2 — real repos that must not be built on
+
+| Repo | Licence | Last commit | Tree | Why it is disqualified |
+| --- | --- | --- | --- | --- |
+| [noble-ronin/fda-recalls-api](https://github.com/noble-ronin/fda-recalls-api) | **no licence file in root** (0 deeper) | 2026-09-07 | **5 files** | Presented by search results as a peer of the tools above — "free, keyless JSON API for FDA recalls". It is five files and grants no rights. **A 5-file tree is a README with ambitions.** |
+| [rishipalb/FDA_recall](https://github.com/rishipalb/FDA_recall) | **no licence file in root** (0 deeper) | **2022-12-10** | 9 files | Unlicensed *and* four years dormant. Appears in search results alongside live projects with nothing marking the difference. |
+
+### The measurement limit, and what replaced it
+
+**No star, fork or open-issue count appears anywhere in this pass, because none could be obtained.** `api.github.com`,
+`github.com` HTML and `codeload.github.com` return **HTTP 403** through this session's proxy for any repo not attached
+to the session; `gh api` fails identically, so it is not a credentials problem. Only `raw.githubusercontent.com` and
+git smart-HTTP (`ls-remote`, `clone`) work. This reproduces pass 71's finding in a second industry — treat it as the
+fleet's standing condition, not an incident.
+
+The substitute is better for this purpose anyway: **`git clone --depth 1` per repo → last-commit date + file count,
+plus the licence read as bytes with size and sha256.** Those four signals did work no star count could have:
+the **tree size separated two unlicensed stubs (5 and 9 files) from four real foundations (306–491 files)**, and the
+**last-commit date** is what exposed `rishipalb/FDA_recall` as a 2022 artefact sitting in a 2026 result list.
+
+**Harness discipline, inherited from pass 71 and honoured here.** The measurement script exits non-zero and prints
+`HARNESS_FAILURE` if a commit date, file count, `stat` or `sha256sum` comes back empty — it never hashes an error
+body. It was sanity-checked against a positive control (`FDA/openfda`, measured) and a negative control
+(`gmilano/this-repo-must-not-exist-ctrl`, correctly reported DEAD) **before** any finding was recorded. A harness
+that fails must shout, not fill.
+
+### Corrections and cross-plane links
+
+- **This plane does not reopen pass 17's invariant, it parallels it.** Pattern 70 forbids inference in the price
+  path; this plane forbids the agent in the *filing* path. A recall engagement and a metrology engagement can share
+  a client and must not share a boundary diagram.
+- **`FDA/openfda` is CC0 1.0, not Apache.** A search result asserted Apache; the artefact read as bytes is
+  `COPYING.txt`, 7047 B, `6d489af62926`, "Creative Commons Legal Code / CC0 1.0 Universal". Verified, corrected.
+- **The traceability repos this KB already lists are the right foundation for this plane** and are re-measured this
+  pass rather than re-cited from memory — see `repos/foundations.md`.

@@ -1060,3 +1060,53 @@ The architecture that works is forced by where the gate sits, and it is the same
 
 - **No open-source retail scale-management platform** — the layer that pushes PLUs, prices, tares, nutrition and label layouts to a fleet of counter scales and reconciles what each one sold. This is a real, sizeable product (Bizerba, Mettler-Toledo, Dibal, Avery Berkel all sell it) with **no open equivalent found**. It is the strongest platform-shaped gap this pass identified, and notably it is **not gated** — fleet management is not the instrument.
 - **No open-source weights-and-measures inspection tool** for the retailer's own side (self-audit of scale accuracy, seal expiry, unit-price label correctness). Searched; nothing.
+## 2026-12-02 (pass 18) — the recall plane: the platform layer holds the catalogue and the till, and none of it holds the obligation
+
+The platform question for this plane is narrow and answerable: **a recall needs three things from a system of
+record — which lots exist, who bought them, and how to stop selling them.** Every major open retail platform
+supplies all three. **None supplies the notification obligation**, and that split is clean enough to scope an
+engagement around.
+
+### Platforms that can carry a recall build (all re-measured as bytes this pass)
+
+| Platform | Repo | Licence (read as bytes) | Last commit | Tree | What it gives the recall build — and what it does not |
+| --- | --- | --- | --- | --- | --- |
+| **Odoo Community** | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43529 B · `abc09dad5f84`) | 2026-12-02 | 51,598 files | Lot/serial tracking, stock moves, sales history and POS in one schema — the three things a recall needs. **Lot traceability is native.** Nothing for regulator notification. See the licence-shape note below before quoting LGPL to a client. |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (`license.txt`, 35149 B · `3972dc9744f6`) | 2026-12-02 | 6,114 files | Batch/serial inventory, quality inspection, and a customer ledger that answers "who bought this lot". **GPL-3.0 — structure the engagement around it**; it is a hosted-service or separate-service pattern, not a library to link. |
+| **Open Food Facts** | [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | **AGPL-3.0** (34523 B · `0d96a4ff68ad`) | 2026-12-02 | 8,706 files | The largest open product database for packaged food — barcodes, ingredients, allergens. Useful as a **reference corpus for resolving a recalled GTIN to a pack**, not as the client's system of record. **AGPL-3.0: network use triggers the obligation.** Do not host it as the client's service without a licence decision. |
+
+**The Odoo licence-shape note, because it is the eighth metadata trap in this KB's taxonomy.** Odoo Community's root
+`LICENSE` opens with *"For copyright information, please see the COPYRIGHT file."* — not with licence text. The words
+"LESSER GENERAL PUBLIC LICENSE" appear further down, and `COPYRIGHT` is a separate file. The grant is LGPL-3.0 and is
+real; a tool or a reader that classifies from the first line will report "unknown". Confirmed by reading the bytes.
+
+### How to add the recall layer, and where to stop
+
+The platform supplies the state. The recall layer is **three services beside it**, and the third one stops short of
+the wall by design:
+
+1. **Lot resolution** — `gs1/gs1-syntax-engine` (Apache-2.0) parses the scanned pack into GTIN + lot + expiry;
+   `openepcis/openepcis-core` (Apache-2.0) narrows a recall from a category to a lot using EPCIS 2.0 events. Runs
+   against the platform's stock-move history. **This is what "recall speed" has meant in this KB since pass 1, and
+   it is the part that is solved.**
+2. **Shelf-stop** — a matcher over the public recall corpora (`FDA/openfda`, CC0; the CPSC MCP server, Apache-2.0)
+   that flags the client's own SKUs and drives a block at the register. Pattern 75. **Note the invariant it must
+   respect**: it blocks a sale, it does not compute a price (pass 17, Pattern 70), and in a weighed-goods aisle both
+   rules apply at once.
+3. **Dossier preparation** — assembly, notice drafting against the EU template, translation, affected-customer
+   lists, evidence retention. Patterns 73 and 74. **It prepares; the client's economic operator files.** Building
+   the submission step is not a scope decision, it is a standing problem — see `intel/trends.md` (pass 18).
+
+### Gaps at the platform layer — searched, not there
+
+- **No open-source recall-management platform.** Case intake, regulator correspondence, notice version history,
+  consumer-contact tracking, effectiveness-check reporting. Commercial products exist in quantity; **no open
+  equivalent was found.** Unlike pass 17's scale-fleet gap, this one is **partly gated** — the product is buildable
+  and sellable right up to the filing step, and must stop there.
+- **No platform module for regulator notification** in Odoo, ERPNext or any other open retail platform examined.
+  Not an omission on their part: see the standing gate.
+- **No open Safety-Gate-to-catalogue matcher inside any platform.** The EU publishes the alerts; no open platform
+  consumes them against a merchant's own assortment. The closest thing is a two-week-old single-author MIT repo
+  (`agents/top.md`).
+- **No open implementation of the EU recall-notice template** (Implementing Regulation (EU) 2024/1435), despite it
+  being a published structured artefact. Pattern 74.

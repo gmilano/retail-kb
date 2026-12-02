@@ -2308,3 +2308,120 @@ The intent is plainly generous. That is exactly the trap: a file-name detector r
 No regulatory text underpinning this plane could be retrieved. **11 of 11 primary URLs returned HTTP 000 or did not resolve**: `welmec.org` (Guide 7.2, 2025/2021 editions — host does not resolve from this session), `ptb.de` (Guide 7.2 Issue 5), `nvlpubs.nist.gov` (**NIST Handbook 44-2026**), `cdn.ncwm.com`, `nist.gov`, `oiml.org` (**R 76-1**, **D 31**), `eur-lex.europa.eu` (Directive 2014/31/EU), `ncwm.com`, `gov.br/inmetro` (×2) and `inmetro.gov.br`.
 
 Everything regulatory in this pass is therefore **secondary** — standards-body summaries, law-firm notes, trade press and vendor compliance pages — and is marked as such wherever it appears. **The existence and the shape of these regimes is well corroborated across independent sources; no specific threshold, clause number or penalty figure from them should reach a client deliverable without reading the gazette.** The single most important unverified item: whether and how WELMEC 7.2's software-identification requirement constrains a *modified* open-source build. That question is the commercial crux of this plane and **it is unanswered**.
+## 2026-12-02 (pass 18) — the recall plane: foundations, sorted by which side of the regulator's wall they sit on
+
+The organising fact of this plane is an **asymmetry in the regulator's own publishing behaviour**, and it decides
+which foundations exist. Downstream — *what has already been recalled* — is published as open data, keyless and
+permissively licensed, and a commons formed on top of it. Upstream — *declaring a new recall* — is a rationed,
+identity-bound channel, and the commons there is **empty**. Build accordingly.
+
+### Side A — the public recall corpus (open, and more open than expected)
+
+| Repo | Licence (read as bytes) | Last commit | Tree | Role in this plane |
+| --- | --- | --- | --- | --- |
+| [FDA/openfda](https://github.com/FDA/openfda) | **CC0 1.0** (`COPYING.txt`, 7047 B · `6d489af62926`) | 2026-06-08 | 306 files | The FDA's own open-API platform, including the food, drug and device **enforcement (recall)** endpoints. **Public-domain dedication — the most permissive artefact in this entire KB.** The canonical US food/drug/device recall corpus. |
+| [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 (10173 B · `a6cba85bc92e`) | 2026-11-30 | 491 files | The standards body's own parser for GS1 element strings, Digital Link URIs and barcode data. **This is what turns a scanned pack into `(01) GTIN + (10) lot + (17) expiry`** — the identifiers a recall is actually scoped by. Alive, large, permissive. |
+| [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-03-29 | 77 files | Resolves a GTIN/Digital Link URI to the set of authoritative URIs for that product — **including the recall notice**. Already in this KB since pass 1; re-measured here, and the role it was listed for is exactly this plane's. |
+| [openepcis/openepcis-core](https://github.com/openepcis/openepcis-core) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-12-01 | 433 files | EPCIS 2.0 event capture and query. **The lot-level event history that narrows a recall from a category to a lot** — the difference this KB has been selling as "recall speed" since pass 1, here given its actual implementation. Committed the day before this pass. |
+| [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) | Apache-2.0 (11357 B · `c71d239df917`) | 2026-12-02 | 429 files | The Worldwide Agentic Web MVP spec (Profile 0.3) that `drakep/recall-relay` implements. Relevant as the **publishing** convention for making a recall desk agent-reachable. Committed the same day as this pass. |
+| [ishandutta2007/Awesome-Food-Traceability](https://github.com/ishandutta2007/Awesome-Food-Traceability) | MIT (1068 B · `68c2844b7dc2`) | 2026-09-25 | **7 files** | An **index, not code** — the tree size says so plainly. Useful as a survey of food-traceability projects; its open-source entries are largely Hyperledger Fabric demonstrations. Cite it as a bibliography, never as a dependency. |
+
+### Side B — declaring a recall: searched hard, genuinely nothing
+
+**Zero open-source tools were found that file into any regulator's recall or incident channel.** Searched: CPSC
+eFiling, the EU Safety Business Gateway, Health Canada, ACCC, Senacon. The published integration surfaces exist —
+the CPSC's *eFiling API Specifications* are a public PDF (V3 and V4 both located) — and no open client wraps them.
+
+This is not a maturity gap that will close on its own, because **the channel is gated by identity and by the
+regulator's own capacity**, not by difficulty:
+
+- **The filer must be the economic operator of record.** CPSC eFiling is for *importers* of regulated consumer
+  products; filing may be delegated to a named trade partner, but the obligation and the account belong to the
+  importer. Under the EU GPSR, the Safety Business Gateway is the mandatory route for dangerous-product and accident
+  reports, and a **distributor's duty (Art. 12) is to inform the manufacturer or importer and ensure corrective
+  measures — not to file as the operator.** No vendor can hold that standing.
+- **Developer access to the US channel is capacity-rationed.** Integration requires a CPSC *Software Developer*
+  account, **requested by email**, with development done against developer accounts rather than live importer
+  accounts — and access is granted **first-come, first-served, limited according to the CPSC's development
+  capacity.** See `intel/trends.md` (pass 18) for why this is a new *kind* of gate and what it does to a
+  delivery estimate.
+
+**The buildable consequence, and it is the strongest gap in this pass:** everything *up to* submission is open
+ground — dossier assembly, notice drafting and template conformance, translation, affected-lot resolution,
+consumer-contact lists, evidence retention. Nobody ships it. That is Patterns 73 and 74.
+
+### Licence calibration — Apache-2.0 now measured at five distinct sizes, and a method correction
+
+Reading every licence as bytes produced the richest calibration haul of any retail pass, and one **correction to
+the fleet's method that matters more than the data**.
+
+**Apache-2.0, five sizes across this KB** (10733 and 11343 B from earlier passes; three measured here):
+
+| Size | sha256 (12) | Repos carrying these exact bytes |
+| --- | --- | --- |
+| 10173 B | `a6cba85bc92e` | `gs1/gs1-syntax-engine`; and `drakep/recall-relay`'s `vendor/agentify-website/runtime/LICENSE.txt` |
+| 11317 B | `7915fc5b0477` | `cyanheads/cpsc-recalls-mcp-server` (**only repo at this size in the KB so far**) |
+| 11357 B | `c71d239df917` | `drakep/recall-relay` (root), `cognizant-ai-labs/agentic-web`, `gs1/GS1_DigitalLink_Resolver_CE`, `openepcis/openepcis-core` — **four unrelated repos, byte-identical** |
+
+**★ THE CORRECTION — AND I NEARLY PUBLISHED THE WRONG INFERENCE, SO READ THIS BEFORE REUSING PASS 71'S TECHNIQUE.**
+`drakep/recall-relay`'s root `LICENSE` is byte-identical to its own vendored `vendor/agentify-website/LICENSE`
+(both 11357 B, `c71d239df917`, `cmp` clean). The tempting conclusion — "recall-relay is a fork or derivative of
+agentify-website" — **is false.** Those same bytes also sit in GS1's and openepcis's repos, which have no relation
+to each other or to agentify. **11357 B / `c71d239df917` is simply the most common stock Apache-2.0 artefact on
+GitHub.** Therefore: **hash identity of a stock licence text is evidence of the licence and of nothing else — never
+of provenance, forking or copying.** Pass 71's `dvrescue` fork proof worked for a different reason: it compared two
+slugs *of the same named project* and relied on an **identical file count (1,380)** as well as the licence hash.
+**The discriminator is tree identity; the licence hash alone cannot carry that weight.**
+
+**MIT, four sizes inside a 17-byte band, all distinct shas** (plus 1067 B from an earlier pass, making five):
+1062 B `c11b5ae3fbe9` (`INNERLUXES/fsma-204-record-check`) · 1064 B `17a20307c83f` (`KanadeK/recall-match`) ·
+1068 B `68c2844b7dc2` (`ishandutta2007/Awesome-Food-Traceability`) · 1079 B `063f71c301fc`
+(`thartmannsgruber-ai/eu-product-safety-engine`). **A matcher with ±2 B tolerance merges two of these; a matcher
+with ±10 B merges all four.** The only thing that separates them is the hash, and the only thing the size varies
+with is the copyright line.
+
+**Copyleft calibration, including a one-byte near-collision across passes:**
+
+| Family | Size | sha256 (12) | Repo |
+| --- | --- | --- | --- |
+| AGPL-3.0 | **34523 B** | `0d96a4ff68ad` | `openfoodfacts/openfoodfacts-server` |
+| AGPL-3.0 | 34522 B | `20b067f86de3` | `jube-home/aml-fraud-transaction-monitoring` (**pass 16**) |
+| GPL-3.0 | 35149 B | `3972dc9744f6` | `frappe/erpnext` (`license.txt`) — same family as healthcare's and media's 35147/35149 B |
+| LGPL-3.0 | 43529 B | `abc09dad5f84` | `odoo/odoo` |
+
+Two AGPL-3.0 artefacts **one byte apart with different hashes**, found in two different industries five passes
+apart. Nothing but the hash tells them apart, and a size-tolerance dedupe would call them the same file. **Hash or
+nothing** — the rule now holds across MIT, BSD-2, Apache-2.0, GPL-3, LGPL-3, AGPL-3 and CC0.
+
+### Two new ways licence metadata fails (the seventh and eighth in the fleet's taxonomy)
+
+Pass 71 catalogued six, ending with the licence-as-HTML-page and the vendored licence. Two more, both measured
+first-hand this pass, both producing a **false "unlicensed" verdict on a copyleft work** — the costlier direction,
+because it invites the work into a proprietary deliverable:
+
+- **(7) THE LOWERCASE FILENAME.** `frappe/erpnext` ships **`license.txt`**, lowercase, holding GPL-3.0
+  (35149 B · `3972dc9744f6`). A case-sensitive probe — `find -name 'LICENSE*'`, or any glob written in the obvious
+  way — **reports no licence on a GPL-3.0 work.** Use `-iname`. This harness does; the bug is one keystroke away.
+- **(8) THE POINTER AS FIRST LINE.** `odoo/odoo`'s root `LICENSE` does not begin with licence text at all. Line 1
+  is *"For copyright information, please see the COPYRIGHT file."* The words "LESSER GENERAL PUBLIC LICENSE" appear
+  only further down. **Any classifier that reads the first line, or the first few, learns nothing** — and a
+  first-line heuristic returns "unknown", on one of the most widely deployed LGPL-3.0 codebases in retail.
+
+Both join the standing rule from pass 71: **count licence files by location, not by existence** — only the root,
+or the path the manifest names, can grant over *this* work. `drakep/recall-relay` has 1 root licence and 2 deeper;
+`cognizant-ai-labs/agentic-web` has 1 root and 4 deeper; `gs1/gs1-syntax-engine` 1 and 1. Only the root ones were
+read as grants.
+
+### Measured gaps — searched for, genuinely not there
+
+- **No open-source recall-management system.** Not one. Case intake, regulator correspondence, notice versioning,
+  consumer-contact tracking, effectiveness-check reporting: searched across GitHub topics and vendor lists, found
+  only hosted SaaS and the hosted Apify actors below. This is a product-shaped gap.
+- **No open client for any regulator's filing channel** (see Side B).
+- **No open implementation of the EU recall-notice template.** The template is set by an Implementing Regulation
+  (2024/1435) — a *published, structured artefact*, which is precisely the kind of thing a commons usually forms
+  around. Nothing. Pattern 74.
+- **The Safety Gate tooling that exists is hosted, not open.** Eight-plus Apify actors scrape the EU Safety Gate;
+  their source is not published and no licence is shown. They are references, not foundations. The one GitHub
+  project in that space is [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine) —
+  see `agents/top.md` for its caveats.

@@ -2286,3 +2286,181 @@ Secondary, vendor- and consultancy-sourced; figures with incompatible scopes are
 ### A measurement-instrument note for the fleet: my own probe failed the way the inherited warning predicted
 
 Checking which repos *claimed* a licence in prose, an unanchored `grep -ioE '(MIT|Apache|GPL|...)'` returned matches inside `li**mit**ations`, `com**mit**ted` and `**mit**ee` — the same class of error as media's `NGA`-inside-`engagement` result, reproduced in a different direction (content, not headers). **Anchor every probe on both ends, in both halves — and when a hit count looks implausibly high for an acronym, suspect the probe before the finding.** The corrected anchored probe is what produced the SparkFun four-claim result.
+## Added 2026-12-02 (pass 18) — the product-safety recall & notification plane: the fifth gate type, and the first one the regulator imposes on itself
+
+### 1. The finding: the regulator publishes the outcome and rations the input
+
+This plane's structure is set by an asymmetry in how regulators publish, and it runs **opposite to every other
+plane in this KB**. Elsewhere the pattern is a closed data source with an open tooling ecosystem around it. Here:
+
+- **Downstream — what has already been recalled — is unusually open.** `FDA/openfda` is **CC0 1.0** (measured:
+  `COPYING.txt`, 7047 B, `6d489af62926`) — a public-domain dedication, the most permissive artefact anywhere in
+  this KB. The CPSC recalls API is public and keyless. The EU Safety Gate publishes its alert history. A commons
+  formed on top immediately.
+- **Upstream — declaring a new recall — is closed by identity and by queue.** No open-source tool files into any
+  regulator's channel.
+
+**Measured, not inferred: 6 repos consume public recall feeds; 0 file into a regulator.** That ratio is the whole
+plane in one number, and it tells a studio exactly where the buildable work is.
+
+### 2. ★ The fifth gate type: CAPACITY-RATIONED INTEGRATION
+
+This KB's running catalogue of what ends an engagement that lacks it:
+
+| # | Gate type | Instance | Who imposes it | Can architecture route around it? |
+| --- | --- | --- | --- | --- |
+| 1 | **Accreditation** | DSA Art. 40 vetted-researcher status | Regulator | No |
+| 2 | **Incorporation / nationality** | CAC filings, China | State | No |
+| 3 | **Certification / approved-device list** | AS-11 conformance certificate; DPP's PSE device list | **A consortium of buyers** | No — no liberalisation removes it |
+| 4 | **Type approval** | NTEP / MID / PAM / BIS model approval (pass 17) | Regulator | **Yes** — buy the approved instrument, build beside it |
+| 5 | **Capacity-rationed integration** *(new, pass 18)* | CPSC eFiling Software Developer accounts | **The regulator's own engineering capacity** | **Partly** — sandbox now, client holds production identity |
+
+**Why type 5 is genuinely different and not a variant of the others.** Integrating with CPSC eFiling requires a
+*Software Developer* account, requested **by email**, with development done against developer accounts rather than
+live importer accounts — and access granted **first-come, first-served, limited according to the CPSC's development
+capacity.**
+
+There is **nothing to qualify for** (unlike accreditation), **nothing to buy** (unlike type approval), **nobody to
+lobby** (unlike a buyers' consortium), and **no nationality to acquire**. The constraint is the *regulator's own
+engineering resource*. It is the first gate in this catalogue where the limit is the gatekeeper's capacity rather
+than the applicant's qualification — and therefore the first one that **no amount of client budget, credential or
+diligence can shorten.**
+
+**The commercial consequence, which is sharper than the compliance one:** you cannot promise a client a **production
+integration date**, because the queue is not yours and nothing moves you up it. Scope the integration as
+*time-and-materials against a sandbox, with production cutover as a separate milestone triggered by the regulator*.
+A fixed-price delivery date on this component is a commitment made on someone else's roadmap.
+
+### 3. The second gate in the same plane: standing. The filer cannot be us.
+
+Distinct from type 5 and binding even where no queue exists. The notification must be made by the **economic
+operator of record** — manufacturer, importer or authorised representative:
+
+- **EU:** the Safety Business Gateway is the mandatory route for dangerous-product and accident reports (per the
+  Commission's guidelines **C/2025/6238**, as reported by multiple compliance sources). A **distributor's duty under
+  GPSR Art. 12** is to inform the manufacturer or importer and ensure corrective measures are taken — *not* to file
+  as the operator. **A retailer that is only a distributor is not the filer**, which is a point worth making early
+  to a retail client who assumes otherwise.
+- **US:** the eFiling account belongs to the **importer**; filing may be delegated to a named trade partner, but the
+  obligation does not transfer.
+
+**Therefore the plane's architectural invariant: build the preparer, never the filer.** It is the exact structural
+sibling of pass 17's "the AI may read the weight but never set the price" — an invariant enforceable in the design,
+stated as an asset rather than a caveat, and the sentence that makes a compliance buyer relax.
+
+### 4. Regional divergence is structural here, not just numerical
+
+The full regional detail is in `intel/market.md` (pass 18). The shape that matters for strategy:
+
+- **EMEA has the richest obligation set and the only published artefact to build against** — a notice **template**
+  fixed by Implementing Regulation (EU) 2024/1435, plus a wording prohibition in Art. 36(2). A template plus a
+  prohibited-lexeme rule is the one thing in this plane that is cleanly, immediately buildable (Pattern 74).
+- **APAC is the only region where the obligation lands on the platform rather than the brand.** China's SAMR
+  announcement of **2025-06-12** on online consumer-product recalls requires e-commerce platform operators to
+  conduct dynamic monitoring of defective goods published by the market regulator and to stop their sale; a joint
+  **SAMR + MOFCOM** measure of **2026-02-13** extends recall supervision to imported food sold through cross-border
+  e-commerce, requiring platforms to supervise sellers and suspend non-compliant ones. A **draft** Food Safety Law
+  revision would go further and require the platform to **conduct the recall in the first instance** where a seller
+  refuses, with a right of recourse. **This makes a marketplace, not a brand, the buyer of recall tooling in
+  China** — a different sales motion from every other region.
+- **LATAM's distinctive feature is a cross-border trigger.** Reporting indicates that a voluntary recall conducted
+  in another jurisdiction creates a **communication duty to Senacon** where the product was placed on the Brazilian
+  market, and that a recall must then also be conducted in Brazil. A multinational client's EU or US recall can
+  therefore **create a Brazilian obligation automatically** — the kind of coupling that is invisible on an org chart
+  and expensive to discover late.
+- **North America is where the data is open and the write channel is rationed** (§2 above).
+
+### 5. "Open source" in this plane is thinner than the search results suggest, and tree size is what exposes it
+
+Of the repos surfaced by search as peers, measurement separated them decisively. Two entries presented alongside
+real projects turned out to be **5 files and 9 files, both with no licence file in root**, one of them last
+committed **2022-12-10**. The real foundations measured 306–491 files. **File count plus last-commit date did the
+work that a star count is usually asked to do** — and it did it better, because neither stub's problem was
+popularity.
+
+**This reproduces, in a second industry, pass 71's media finding**: a tree-size probe separates a landing page from
+an engine. It is now a fleet technique, not a one-off.
+
+### 6. Licence metadata: Apache-2.0 at five sizes, AGPL one byte apart, and a method correction that matters
+
+Full tables in `repos/foundations.md`. The headline numbers: **Apache-2.0 now measured at five distinct byte sizes
+in this KB** (10173 / 10733 / 11317 / 11343 / 11357 B), with 11357 B / `c71d239df917` appearing **byte-identical in
+four unrelated repos**; **MIT at five sizes inside a 17-byte band**, all with distinct hashes; and **AGPL-3.0 at
+34523 B** against pass 16's **34522 B** — *one byte apart, different hashes, different industries*.
+
+**★ The correction, and it is a correction to the fleet's method, not to a datum.** This pass observed that
+`drakep/recall-relay`'s root `LICENSE` is byte-identical to its own vendored `vendor/agentify-website/LICENSE` and
+came within a paragraph of publishing the inference "recall-relay is a fork of agentify-website". **That inference
+is false.** The same bytes are in GS1's and openepcis's repos, which are unrelated to each other and to agentify:
+11357 B / `c71d239df917` is just the commonest stock Apache-2.0 file on GitHub. **Hash identity of a stock licence
+text is evidence of the licence and of nothing else — never of provenance.** Pass 71's `dvrescue` fork proof holds
+because it compared two slugs of *the same named project* and leaned on an **identical file count** as well.
+**Tree identity is the discriminator; a licence hash cannot carry provenance weight.** Any pass reusing the
+byte-comparison technique must keep those two claims apart.
+
+**Two new metadata failure modes** (seventh and eighth in the taxonomy), both producing a false *"unlicensed"* verdict
+on copyleft work — the costlier direction, because it invites the code into a proprietary deliverable:
+`frappe/erpnext`'s artefact is **`license.txt`, lowercase** (GPL-3.0 — a case-sensitive `-name 'LICENSE*'` probe
+misses it entirely), and `odoo/odoo`'s root `LICENSE` **opens with a pointer sentence**, not licence text, so any
+first-line classifier returns "unknown" on one of retail's most deployed LGPL-3.0 codebases.
+
+### 7. ★ The source limit, upgraded from a symptom to a diagnosis — act on this, fleet
+
+**This is the eleventh consecutive fleet pass without primary regulatory text.** All 9 primary sources probed
+returned **HTTP 000** via `curl`: saferproducts.gov, api.fda.gov (food and device enforcement), the EU Safety Gate
+portal, EUR-Lex, cpsc.gov, Health Canada recalls, productsafety.gov.au and gov.br.
+
+**What is new is the cause.** Retrying two of them through `WebFetch` returned **`getaddrinfo ENOTFOUND`** for both
+`eur-lex.europa.eu` and `www.saferproducts.gov`, with the explicit explanation that **a host fails to resolve this
+way when it is outside the session's allowed network domains.** So:
+
+- These sites are **not down, and not blocking us** — they are **outside this session's network allowlist**.
+- `curl`'s HTTP 000 and `WebFetch`'s DNS failure are **the same condition** reported two ways. Ten passes have been
+  recording the symptom.
+- **The remedy is a configuration change, not a retry**: the environment's network policy must allow these hosts.
+  Until then, **stop spending pass budget probing primary sources** — the result is known in advance.
+
+**What this costs, stated plainly.** The instruments named in this pass are corroborated as to *existence and shape*
+across independent secondary sources (law firms, standards bodies, trade press, regulator-hosted PDFs located but
+unreadable). **Not one clause number, deadline or penalty figure from them is ours to quote.** Scope every rule
+table as client-supplied legal input and the engine as our asset.
+
+### 8. Live disputes — do not resolve these in a client deliverable
+
+- **GPSR reporting clock: DISPUTED.** One source argues explicitly that GPSR sets **no single universal 72-hour
+  deadline**, against others describing the duty as "immediately" for dangerous products and "without undue delay"
+  for accidents (Arts. 9(8), 20). **Quote no GPSR clock.**
+- **Brazil's clocks: SOURCES DISAGREE.** 24 hours to notify Senacon that an investigation has begun; ~10 days for
+  the investigation itself, extendable; **two business days** from the decision to recall. The documents range from
+  2019 to 2024. **Confirm the current ordinance before citing any of them.**
+- **China's food-recall clocks: DO NOT CITE.** One source reports levels 1/2/3 moving to 24/36/48 hours from
+  24/48/72, dated "December 2026" — and its own date is inconsistent with the date of this pass. The draft Food
+  Safety Law revision and the Product Quality Law revision are **drafts**; status unconfirmed.
+- **Japan: a direct conflict between an agency and a practitioner guide.** The Consumer Affairs Agency's own English
+  guidance states that serious product incidents **occurring abroad are not subject to report**, while a third-party
+  guide states that an overseas seller selling into Japan through a digital platform is **treated as the importer**
+  and so falls under the 10-day rule. **Flagged, unresolved.** An overseas-seller client must confirm its status
+  with the Agency.
+- **Senacon's 2026-11-30 action against AliExpress and Alibaba was an advertising takedown order, not a recall.**
+  Recorded precisely because it is the kind of item that gets cited loosely as recall enforcement.
+
+### 9. Market sizing: three incompatible scopes, published as a range, and one refusal
+
+Figures located, with their scopes named:
+
+| Figure | Scope as the source states it | Source grade |
+| --- | --- | --- |
+| **$663.84 M (2025) → $710.84 M (2026)**, CAGR 7.06% to ~$1.07 B by 2032 | "product recall management software" | Market-research vendor; **the narrowest and most defensible scope** |
+| $2.5 B (2025), ~15% CAGR to 2033 | "product recall management software" — same label, **~3.5× the figure** | Market-research vendor |
+| ~$5.5 B (2025), ~12% CAGR | same label again; **internally inconsistent** — the same page gives $5.5 B for 2022 | Low; do not use |
+| $4.8 B (2025), of which software $3.0 B (62.5%) | product recall **insurance** platforms | Adjacent category, not this one |
+| $1.71 B (2025) → $2.14 B (2026) | "AI-driven product recall prediction" | Adjacent category |
+
+**Three vendors attach figures differing by ~8× to the same label.** Published here as a **range with the scope
+named**, never as a single number: *recall-management software is somewhere between ~$0.7 B and ~$2.5 B in 2026
+depending on whose scope you accept, and the lowest figure is the one whose methodology is most clearly stated.*
+
+**And the refusal:** this KB publishes **no figure** for *recall compliance tooling for retailers specifically* —
+the segment this plane describes. No credible sizing exists for it. Quoting a retail-AI total, or a recall-insurance
+figure, as if it sized this plane is the error the source-grade section at the top of `intel/market.md` exists to
+prevent.
