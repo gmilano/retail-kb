@@ -1209,3 +1209,49 @@ genuinely missing: see Pattern 81 and the regional opportunity tables in `intel/
 ⚠️ **Standards detail in this section is secondary.** No PCI SSC or EMVCo document was read this pass — those
 hosts are outside the session's network allowlist. Do not quote a requirement number, a listing status or a
 device-approval date from this KB.
+
+## 2026-12-02 (pass 21) — the food-benefit plane: the platform layer holds the till and the catalogue, and not one platform holds the eligibility list
+
+**The question this section answers.** A grocery retailer that accepts SNAP, WIC or a nutrition-incentive programme
+needs its platform to do four things at the register: flag each item as eligible or ineligible **per benefit type**,
+compute the eligible subtotal, **split the tender** so benefits pay only for eligible lines and the remainder falls
+to a commercial tender, and apply the **tax exemption** that an EBT-paid item carries. Industry guidance for the
+commercial POS market describes exactly these four requirements, including the "mixed-tender transaction" in which
+SNAP and WIC items must be kept separate from their respective tenders. **No open-source platform located here
+implements any of the four.**
+
+| Platform | Licence, measured as bytes (size, sha256 head) | What it gives you on this plane | What it does **not** give you |
+|---|---|---|---|
+| [Apache OFBiz](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (`LICENSE`@master, 11 906 B, `cbac9a0fde05`) | Catalogue, promotion & pricing, order management, POS — the strongest *permissive* retail spine in this KB | No benefit tender, no per-item eligibility, no APL ingest |
+| [Odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (`LICENSE`@master, 43 529 B, `abc09dad5f84`) — see the ⚠️ note below, the file is unusual | POS with split payments and product tagging; the LGPL lets proprietary modules link | Eligibility is a *concept you must build*; tagging is not an APL |
+| [ERPNext](https://github.com/frappe/erpnext) | **GPL-3.0** (`license.txt`@develop — **lowercase filename, non-`main` branch** — 35 149 B, `3972dc9744f6`) | Full retail/POS and inventory system of record | Same gap; and the GPL shapes the engagement |
+| [Open Mercato](https://github.com/open-mercato/open-mercato) | **MIT** (`LICENSE`@main, 1 088 B, `3548f649fe91`) | Newer MIT commerce base intended to be extended | Young; nothing benefit-specific |
+| [Human Essentials](https://github.com/rubyforgood/human-essentials) | **MIT** (1 080 B, `eda27e488218`; 2026-11-22, 2 162 files) | **The one platform on this plane built for the domain**: bank→partner distribution, intake, warehouse locations, partner requests, audits. DPGA-recognised digital public good | It is the **charitable** channel, not the commercial till. Its README scopes it to diaper/incontinence/period-supply banks — treat the multi-category food claim as unverified |
+
+**How to add the AI layer here — and the order matters.** Put the benefit **rules** behind a service boundary
+([PolicyEngine US](https://github.com/PolicyEngine/policyengine-us) or [OpenFisca](https://github.com/openfisca/openfisca-core),
+both AGPL-3.0), keep the **item eligibility list** as client-owned data ingested from the state's published APL, and
+keep the **tender split** inside the POS platform where the transaction already lives. The AGPL boundary is not a
+formality: these are the only maintained models of the arithmetic, and linking them into a proprietary deliverable
+is the mistake this section exists to prevent.
+
+**⚠️ Three ways the "read the licence title on line one" rule failed this pass — all measured, and the fleet should
+amend the instrument.** Pass 20 established classifying a licence by its document title rather than by content
+keywords. That rule is right and it needs three repairs:
+
+1. **The title is not on line one.** Both `Universal-Commerce-Protocol/ucp` (Apache-2.0) and
+   `rubyforgood/pantry_scheduler` (MIT) begin with a **blank line**. ⇒ Use the first **non-blank** line.
+2. **The file is not named `LICENSE`.** `openfisca/openfisca-france` ships `LICENSE.AGPL.txt`; `frappe/erpnext`
+   ships **lowercase `license.txt`**, and not on a branch named `main` or `master`. ⇒ Search case-insensitively
+   across plausible names **and** branches, and treat a miss as *unknown*, never as *unlicensed*.
+3. **The first non-blank line is a pointer, not a title — and this one hits the most important retail platform in
+   this KB.** Odoo's `LICENSE` opens with *"For copyright information, please see the COPYRIGHT file."* and only
+   then states, in prose, that Odoo is published under **LGPLv3** "as included below"; the file then concatenates
+   the LGPL-3 additional permissions **with** the GPL-3 text, which is why it measures 43 529 B — far outside every
+   recorded single-licence band. ⇒ **A size-band classifier reports "unknown family" and a title classifier reports
+   "no licence" on a correctly and clearly licensed project.** Read the first few non-blank lines, not one.
+
+**What not to promise a client on this plane.** No statement that a given platform "supports EBT" — none of the open
+ones do. No SNAP retailer authorisation outcome or timeline, no WIC vendor authorisation, no claim about which
+items a state's APL contains. The authorisation and the list both belong to the agency, and neither was readable
+from this session (see `intel/trends.md` §10).

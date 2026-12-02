@@ -2883,3 +2883,204 @@ spend**, because the only PCI-labelled series found contradicts itself on its ow
 The $39–42 B cluster is usable **only** under the label *payment security, global, all verticals* — it is **not**
 a retail figure and **not** an addressable market for a studio. Pass 19's lesson applies unchanged: presenting a
 sample descriptor or an adjacent category as a market size is the error these sections exist to prevent.
+
+## Added 2026-12-02 (pass 21) — the food-benefit redemption plane: the eighth gate type, and the first evidence that a gate *creates* a commons as well as suppressing one
+
+### 1. The controlled comparison, and it is the cleanest this KB has run
+
+Four regions, one duty class — **state-funded food benefit redeemed at a retail checkout** — and the gate sits in a
+**different place in every single region**. Same purpose, same decade, same kind of shopper; the only variable is
+*where the state put the gate*.
+
+| Region | Programme | **Where the gate sits** | Enforced by | Open-source consequence, measured |
+|---|---|---|---|---|
+| **North America** | US SNAP + WIC | **On the item *and* on the merchant.** SNAP eligibility is a federal *rule*; WIC eligibility is a **state-published list of UPCs and PLUs** (the Authorised Product List). The merchant must additionally be FNS-authorised | Agency authorisation + the state's APL file | **Split outcome.** The item side is published open data (California's APL is on the state open-data portal; Michigan reposts monthly, Nebraska quarterly; produce by IFPS PLU) — and **no open-source tool consumes it.** The merchant side has no public API at all |
+| **EMEA** | UK NHS Healthy Start | **Nowhere.** It is a prepaid **Mastercard**; per NHS guidance retailers **do not need to be registered** to the scheme | Nothing at the till — the retailer stocks eligible items | **Zero artefacts.** No gate, no integration problem, **no commons** |
+| **APAC** | India PDS / ONORC | **On the person.** Aadhaar **biometric authentication** at a state-supplied ePoS device in the Fair Price Shop | Government device + biometric | **Densest commons on the plane — and 7/7 repos carry no licence file.** All are simulators; none is a government release |
+| **LATAM** | Brazil PAT (*vale-alimentação* / *vale-refeição*) | **On the merchant's category.** VA is for food retail, VR for restaurants; the card must not cross | Decreto 12.712/2025, MTE enforcement | **The only region where the gate is being forced *open* by law** — final stage from Nov 2026 requires any operator's card to work on any enabled terminal |
+
+### 2. The finding: a gate does not only suppress a commons. It can create one.
+
+Across twenty prior passes this KB has repeatedly found that a gate — accreditation, certification, an
+approved-device list — **suppresses** the open-source commons behind it. This plane produces the inverse case and
+therefore sharpens the theory.
+
+**The UK has no gate and also no commons.** Not a thin commons: **zero**. There is no registration, no item list
+enforced at the till, no device to certify — the benefit rides ordinary card rails. And precisely because there is
+no gate, **there is no integration problem**, and nothing recruits a developer. Meanwhile **India's gate is the
+hardest on the plane** (a state device plus a biometric) and it produced **seven live repositories in three
+months**.
+
+⇒ **A gate is a *generator* of open-source effort when it creates a problem a volunteer can model, and a
+*suppressor* when it creates a problem only an authorised party may execute.** India's gate is modellable —
+you can simulate scan → verify → dispense → receipt — so seven people did, and **none of it is executable**,
+which is why all seven are simulators. The US item gate is modellable *and* the data is published, which is why it
+is the one place on this plane where a real tool could exist. The US merchant gate and the UK non-gate are both
+unmodellable — one because it is an agency decision, the other because there is nothing to model.
+
+**Falsifiable prediction, recorded for the next retail pass.** If this holds, then the arrival of a *published,
+machine-readable* national APL-equivalent in any new jurisdiction should be followed by open-source tooling against
+it within roughly two cycles — whereas further UK-style un-gated schemes should continue to produce nothing. If a
+maintained retailer-side eligibility engine appears in a jurisdiction with **no** published list, the mechanism
+above is wrong.
+
+### 3. The eighth gate type: the gate on the *customer*, not the merchant, the device or the item
+
+The fleet's gate catalogue has accumulated accreditation (DSA Art. 40), incorporation/nationality (China),
+certification and approved-device lists (broadcast delivery), and this KB's own seven retail types. India's PDS adds
+one that is genuinely new in kind: **the gate is on the identity of the person standing at the till.** Not on who
+may sell, not on what may be sold, not on which device may read it — on **who may receive**. It is the only gate
+type in the catalogue where the regulated subject is the *shopper*, and it has a property none of the others has:
+**it cannot be satisfied by procurement.** A retailer can buy a certified device, hire an accredited auditor or
+incorporate locally; it cannot acquire its customer's biometric entitlement. The architectural consequence is that
+the authentication step is **permanently outside the retailer's system boundary** — which is, incidentally, the
+best possible news for a privacy-preserving design, and it is worth saying out loud in a pitch.
+
+### 4. The limit this plane puts on this KB's own flagship thesis — and it is the most important paragraph here
+
+This KB's lead recommendation across twenty passes has been **protocol reachability**: make the catalogue and
+checkout completable by an agent across UCP *and* ACP. This plane finds the first **hard structural limit** on that
+thesis, and it was measured first-hand rather than inferred. Both specifications were cloned on the day of writing
+and grepped: `EBT` **0**, `SNAP` **0**, `WIC` **0**, `FSA` **0**, `HSA` **0**, `tender_eligibility` **0**,
+`eligible_amounts` **0** — in **both** trees.
+
+**A restricted tender is not weakly supported in agentic commerce. It is unrepresentable.** An agent cannot say
+"these four lines are payable by the benefit instrument, those three are not, split the basket". For a US grocery
+basket that is not an edge case — it is the *normal* case, and it governs the shopping of a population measured in
+the tens of millions. The practical consequence for a client: **agentic checkout cannot be offered to a
+benefit-paying shopper today**, and a studio that promises otherwise is promising a protocol feature that does not
+exist.
+
+Proposals to add it are reported as open, unapproved issues on both specs (UCP #1143, adding an `ebt` instrument
+plus per-line `tender_eligibility` and a computed `eligible_amounts`; ACP #334, replacing a closed EBT type with an
+open programme-code list such as `us_snap`). **Neither issue was read** — `github.com` HTML and `api.github.com` are
+refused through this session's proxy — so this KB asserts their **existence only, not their content**. Both specs
+are Apache-2.0, which means the gap is open to contribution; and **this is the rare case where a studio can
+influence the standard rather than wait for it.**
+
+### 5. Velocity differential between the two protocols, measured not assumed
+
+UCP's last commit: **2026-12-02**, the day of this pass. ACP's: **2026-07-17**, about four and a half months
+earlier. Both Apache-2.0, at **different byte sizes** (11 358 B `cfc7749b96f6` vs 10 947 B `4458503dd48e`); trees
+of 425 and 174 tracked files. "Build for both protocols" remains the right advice, and a client betting delivery
+dates on it should be told that only one of the two has recent commits.
+
+### 6. The agent layer confirms the pass-11 money-direction law in a third, unrelated domain
+
+Pass 11 found that **the direction of the money predicts which side writes the code**: NYC pays a premium *to the
+worker* per scheduling incident and every `fair workweek` artefact was worker-side; Spain fines *the employer* and
+the `openjornada` trio was employer-side. This plane is a third confirmation, in a domain sharing no vocabulary
+with either: the benefit flows **to the participant**, so **six of six** agents serve the applicant or the
+caseworker, and the retailer-side count is **zero at any licence**. The retailer is merely reimbursed through closed
+processor rails and has no unmet question a volunteer would answer. The pre-registered falsifier is unchanged: a
+maintained, permissive, retailer-side item-eligibility engine would kill the law. That side is empty.
+
+### 7. Brazil is the one place on this plane where the rails are being opened by regulation
+
+The final stage of **Decreto nº 12.712/2025** took effect in **November 2026**: VR/VA cards from any operator must
+work on **any enabled terminal**, with a reported **MDR cap of 3.6%**, an **interchange cap of 2%**, and merchant
+settlement reported at **no more than 15 calendar days**. Read against pass 20's payment-acceptance findings, this
+is the only region where a benefit instrument is moving *toward* interoperability by law rather than away from it.
+
+**Three cautions, because the sources conflict and a client deliverable must not.** (a) The **effective date is
+disputed** across outlets — 1 November and Saturday 7 November both appear; **confirm against the decree or the MTE
+before citing.** (b) **Merchants are not obliged to accept** VR/VA; interoperability compels the *operators*, not
+the shops, and trade bodies report acceptance still concentrated in greengrocers, bakeries, butchers and
+restaurants. (c) **Portability between operators was deferred**, not delivered. No government text was read for any
+of this — see §10.
+
+### 8. ⚠️ CORRECTION TO OUR OWN CENSUS INSTRUMENT — anchoring an acronym is not enough when the acronym is also an ordinary verb
+
+The fleet's standing rule is to anchor acronyms at **both** ends. That rule was followed here and **it still
+returned a false positive at scale**: in `openfoodfacts-server`, a word-anchored, case-insensitive probe for `SNAP`
+returns **510 hits, of which 510 are false** — every one a `snapAmount()` UI helper or a `snapshot`. Anchoring
+cannot rescue a probe whose acronym is a common English verb and a common function name.
+
+**The discriminator that worked, and it is mechanical rather than manual.** Pass 20's advice was "read the hits",
+which does not scale to 510. Instead require a **domain co-occurrence** within a short window:
+
+```
+grep -rIoE '(SNAP|EBT)[^a-zA-Z]{0,12}(eligib|benefit|tender|stamp)|(eligib|benefit|tender|stamp)[^a-zA-Z]{0,12}(SNAP|EBT)'
+```
+
+This returns **0** on the same tree — correctly. ⇒ **For any acronym that is also a dictionary word, pair it with a
+second term from the same domain and count the pair, not the token.** Added to the census method alongside
+anchoring both halves.
+
+**And a second collision, this one caused by the KB's own vocabulary.** A probe for `ePOS` — the standard term for
+India's PDS point-of-sale devices, and essential to censusing this plane — reads **722 hits** unanchored and
+**0 real**. **627 of the 722 are the word "repos"**, from this KB's own `repos/` directory and its constant prose
+about repositories. A knowledge base's own jargon is a collision source for the terms it is trying to discover, and
+it will systematically make exactly the planes it has not covered look covered.
+
+### 9. ⚠️ Three ways a licence-title classifier fails, all measured this pass
+
+Pass 20's rule — classify by the document title, not by content keywords — is correct and needs three repairs; the
+detail is in `verticals/solutions.md`. In brief: the title may not be on line one (two repos here start with a
+**blank line**); the file may not be named `LICENSE` (`LICENSE.AGPL.txt`; **lowercase `license.txt` on a `develop`
+branch**); and **the first non-blank line may be a pointer rather than a title** — Odoo's `LICENSE` opens *"For
+copyright information, please see the COPYRIGHT file"*, names LGPLv3 only in later prose, and concatenates LGPL-3
+with GPL-3 to measure **43 529 B**, outside every recorded band. A title classifier reports "no licence" and a
+size-band classifier reports "unknown family" **on the most important retail platform in this KB.**
+
+**Byte calibration, two families pinned.** AGPL-3.0 now shows **four sizes and five hashes**, including
+**34 523 B byte-identical across three unrelated projects** (`0d96a4ff68ad`) alongside **34 523 B with a different
+hash** (`8486a10c4393`) — same size, different bytes. Apache-2.0 gained **four more sizes** this pass (10 173,
+11 341, 11 358, 11 906 B), making **eight** recorded. MIT came in at **four sizes in one pass** (1 074, 1 078,
+1 080, 1 081 B). And ERPNext's GPL-3 at **35 149 B** lands exactly in the 35 147–35 149 B band the media KB
+recorded — **cross-industry calibration, confirmed again. Hash or nothing.**
+
+### 10. ⚠️ Thirteen consecutive fleet passes without primary regulatory or standards text — cause re-confirmed by probe
+
+This pass **located and did not read**: the USDA retailer authorisation pages, the SNAP eCommerce platform-provider
+list, the FY2022 benefit-redemption study, the CRS SNAP report, state WIC Authorised Product Lists and vendor
+manuals, the California open-data APL, NHS Healthy Start retailer guidance, Brazil's Decreto 12.712/2025 and MTE
+material, and India's IMPDS/ONORC portals.
+
+**The cause, probed and not inferred:** `www.fna.usda.gov` and `www.healthystart.nhs.uk` both fail with
+**`getaddrinfo ENOTFOUND`** — they are outside this session's network allowlist. Two hosts failed identically, so
+further hosts were not probed. **Consequence, stated once and applying to everything above: no clause, eligibility
+rule, authorisation requirement, APL content, fee cap or effective date from this pass is ours to quote.** Pass 18
+and pass 20 reached the same conclusion about different hosts; the limitation is the session's, and it is stable.
+
+**What was measured first-hand instead, and it is better for the commercial question:** 26 repositories probed with
+`git ls-remote` and 20 cloned shallow — last commit date, tracked-file count, and **licence bytes with size and
+sha256** — which produced the protocol gap in §4, the velocity differential in §5, the instrument corrections in
+§8–9 and the layer gradient in `repos/trending.md`. **No star, fork or issue count was obtained or published**
+(`api.github.com` is refused through this proxy for unattached repositories). **26/26 published URLs re-resolved at
+publish time; 6/6 negative controls correctly dead**, four of which were plausible-looking slugs this pass had
+guessed and which a less careful pass would have published.
+
+### 11. Live disputes — do not resolve these in a client deliverable
+
+- **The US agency's own name.** Multiple sources now serve SNAP retailer material from **`fna.usda.gov`** and one
+  states the Food and Nutrition Service was **renamed the Food and Nutrition Administration (FNA) on 1 June 2026**.
+  The domain corroborates it; **no official page was read.** Write "USDA's food and nutrition agency" and avoid
+  both acronyms, or verify first.
+- **Authorised internet retailer counts.** ERS reports **341** by end of FY2023; CRS reports **561** for FY2024,
+  up from four in FY2019. Different years, so not strictly contradictory — but **no 2026 figure was located**, and
+  the 2026 numbers circulating on commercial "EBT guide" sites are unsourced.
+- **Online redemption share.** ERS: online redemptions reached **$2.3 bn, or 8.8% of all redemptions, in the last
+  quarter of FY2023**. The FY2022 study separately reports **5.9%** at internet retailers and that **88.5%** of
+  households made no online redemption. Compatible only if the year is stated; **always state the year.**
+- **A reported 90-day compliance extension** effective 13 Nov 2026 for a May 2026 stocking-standards final rule —
+  single source, **not read**, do not scope against it.
+- **Brazil's PAT effective date** (1 vs 7 November 2026) and **UK Healthy Start payment rates** (£9.30/week for a
+  child under one is a secondary source) are both unverified.
+- **Human Essentials' food-category support** is claimed by a comparison blog and is **not in the project's own
+  README**, which scopes it to diaper, incontinence and period-supply banks.
+
+### 12. Market sizing: one firm anchor, one unusually tight pair, and a refusal
+
+| Figure | What it actually scopes | Grade |
+|---|---|---|
+| **> 250 000** US retailers authorised to accept SNAP | Count of authorised firms, per USDA's own retailer page (**not read**; via search) | **Best-supported quantity on this plane.** A *count*, not a market size |
+| **$18.40 bn** and **$17.98 bn** for 2026 | *AI in retail*, global, all use cases — two independent houses | Unusually tight for this KB: **~2% apart.** Quote as a range with the scope named |
+| **38–39%** | North America's share of that AI-in-retail market | Two sources agree; still a vendor estimate |
+| **8.8%** of SNAP redemptions online | End of FY**2023**, US only | Real and official, but **three years stale** — do not present as current |
+
+**The refusal.** This KB publishes **no figure for retailer-side food-benefit tooling or for benefit-redemption
+compliance spend**, because no such segment was located under any label and the adjacent numbers measure something
+else entirely. The ">250 000 authorised retailers" count is the honest way to size the *opportunity surface*, and it
+must be presented as a count of firms — **not** as an addressable market. Presenting an adjacent category or a
+sample descriptor as a market size is the error these sections exist to prevent.

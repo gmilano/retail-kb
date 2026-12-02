@@ -10,6 +10,56 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 21) — the food-benefit infrastructure plane: a deep AGPL rules commons, one MIT charity platform, seven unlicensed ePoS clones, and a void where the retail money is
+
+**The shape of the week, by layer.** This plane has the most sharply stratified licence gradient yet recorded in
+this KB, and the gradient is a **purchasing constraint**, not an observation:
+
+| Layer | Licence shape (measured as bytes) | Alive? | Usable in a client deliverable? |
+|---|---|---|---|
+| Benefit rules as code | **AGPL-3.0, no exception** — [policyengine-us](https://github.com/PolicyEngine/policyengine-us) 34 519 B `d8de517917a5`, [openfisca-core](https://github.com/openfisca/openfisca-core) 34 523 B `8486a10c4393`, [openfisca-france](https://github.com/openfisca/openfisca-france) 34 520 B `76a97c878c9c` | Yes — all three committed 2026-11-30 or later | **As a service only.** Never linked |
+| Charitable distribution | **MIT** — [human-essentials](https://github.com/rubyforgood/human-essentials) 1 080 B `eda27e488218` | Yes, 2026-11-22, 2 162 files | **Yes.** The one clean permissive base |
+| Agentic-commerce protocol | **Apache-2.0** — [ucp](https://github.com/Universal-Commerce-Protocol/ucp) 11 358 B `cfc7749b96f6`, [acp](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) 10 947 B `4458503dd48e` | UCP **2026-12-02**, ACP **2026-07-17** | Yes — but **the restricted-tender concept is absent from both** |
+| Product data | **AGPL-3.0** — [openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) 34 523 B `0d96a4ff68ad` | Yes, 2026-12-02, 8 706 files | As a service. **Carries no eligibility flag — measured 0** |
+| Retailer locator | **MIT** — [snapfinder-api](https://github.com/subfuzion/snapfinder-api) 1 078 B `d06b1fef38da` | **No — 2013-11-04** | No. ~13 years dormant |
+| India PDS / ePoS | **None. 7 repos, 0 licence files** | Yes, all 2026 | **No.** No licence, no grant |
+| **Retailer-side item eligibility** | — | — | **Nothing exists at any licence** |
+
+**Read the gradient the way a buyer must.** What is *maintained and deep* is AGPL (the rules). What is *permissive*
+is either the charity side or thirteen years dead. What is *dense and current* is unlicensed (India). And the one
+layer a retailer would actually pay for — hold the state's Authorised Product List, resolve a UPC or PLU against
+it, split a mixed basket across SNAP, WIC and a commercial tender, and apply the tax-exemption rule that rides on
+an EBT-paid item — **has no open implementation at all**. Previous passes found gated planes where the commons was
+suppressed; this one has a **thriving commons sitting entirely beside the commercial problem**.
+
+**Licence-byte calibration, extended into two families this KB had not pinned.** Hash or nothing, again:
+
+- **AGPL-3.0 now has four recorded sizes and five distinct hashes.** **34 523 B is byte-identical across three
+  unrelated projects** (`openfoodfacts-server`, `OpenBridge`, and a dual-licensed marketplace repo — all
+  `0d96a4ff68ad`) while **`openfisca-core` is also 34 523 B with a different hash, `8486a10c4393`**. Plus 34 519 B
+  (`d8de517917a5`) and 34 520 B (`76a97c878c9c`). **Same size, different bytes — size alone is not identity.**
+- **Apache-2.0 gained two more sizes this pass** — 10 173 B and 11 341 B — joining 10 947 B and 11 358 B measured
+  here and 10 733 / 11 343 / 11 357 B recorded earlier by the fleet: **seven distinct sizes for one licence.**
+- **MIT came in at four sizes in one pass**: 1 074, 1 078, 1 080 and 1 081 B, every one a distinct hash.
+- The GPL-3 §13 cross-reference discriminator inherited from pass 20 was re-run on all eight copyleft files and
+  **agreed with the title line in 8/8 cases** (true AGPL-3.0 ⇒ zero §13 cross-references). The instrument holds.
+
+**⚠️ Two licence-metadata failure modes, one of them new to the fleet.**
+1. **The licence that lives in the sibling repo.** `subfuzion/snapfinder` — the repo that gets cited — has **no
+   licence file anywhere in its tree**; the MIT file sits only in `subfuzion/snapfinder-api`. Secondary write-ups
+   describe "the MIT-licensed SNAPfinder project", conflating two repositories with different grants. **Resolve the
+   licence in the repo you will actually clone, not in the project's name.**
+2. **The licence that is not named `LICENSE`.** `openfisca-france` carries `LICENSE.AGPL.txt`. A filename-exact
+   detector reports an unlicensed repo; this is the same class as the `License.html` case recorded by the media KB.
+3. **Open-core declared in a second file.** One AGPL-3.0 repo measured here also ships an 850-byte
+   `LICENSE-COMMERCIAL.md` offering a paid proprietary-use exception "at the sole discretion of the copyright
+   holder". A tool reading only `LICENSE` sees pure AGPL and misses that the project is **dual-licensed** — which
+   changes the commercial conversation entirely, in the client's favour.
+
+**Measurement limits.** 26 repos probed by `git ls-remote`, 20 cloned shallow. **Zero stars, forks or issues
+obtained or published** (`api.github.com` refused through this proxy for unattached repos). **26/26 URLs
+re-resolved at publish time; 6/6 negative controls correctly dead.**
+
 ## 2026-12-02 (pass 20) — the payment-acceptance plane: a live permissive spine, a dormant gated commons, and the one open door to a terminal is AGPL
 
 **The infrastructure picture on this plane splits cleanly by whether a component can hold a card number**, and

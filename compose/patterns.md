@@ -3364,3 +3364,145 @@ is the one place on this plane where open source can own the whole deliverable.
 - **A harness that fails must shout.** This pass's classifier was caught only because a **size/label mismatch**
   was visible in the output table — 34 916 B wearing an "AGPL-3.0" label when the recorded GPL-3 family sits at
   ~34.5–35.1 kB. **Keep size and label side by side in harness output so they can contradict each other.**
+
+## Pattern 82 — The item-eligibility service: the APL ingest nobody has built
+
+**The gap, stated as a measurement.** US WIC item eligibility is a **state-published list of UPCs and PLU codes**,
+available as open data (California publishes its APL on the state open-data portal; Michigan reposts monthly,
+Nebraska quarterly; fresh produce is keyed by IFPS PLU, not UPC). **No open-source project located ingests any of
+it.** Commercial POS guidance describes four register-level requirements — per-benefit item flags, eligible
+subtotal, split tender to a commercial remainder, and the tax exemption that rides on an EBT-paid line — and
+**no open platform implements any of the four.** Published data, clear requirement, empty commons.
+
+**The wiring.**
+
+1. **Ingest** — a per-state adapter set. Each state's APL is its own format and cadence; the normaliser's job is
+   one canonical record: `{program, state, code_type: UPC|PLU, code, effective_from, effective_to, source_url,
+   retrieved_at}`. **Keep `retrieved_at` and `source_url` on every row** — a stale APL is a compliance failure, and
+   cadence differs by state (monthly to quarterly), so freshness is per-state, not global.
+2. **Resolve** — a basket-line service: given `(program, state, code)` return eligible / not eligible / unknown.
+   **Three-valued, never two.** `unknown` is the honest answer for a code absent from a list that is itself only as
+   fresh as its last publication, and collapsing it to "ineligible" wrongly denies a shopper while collapsing it to
+   "eligible" creates a chargeback against the retailer.
+3. **Catalogue join** — the retailer's PIM holds the UPC; this KB's product-data plane patterns already cover
+   getting a catalogue machine-readable. [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server)
+   (AGPL-3.0) is the obvious public host for a per-barcode eligibility flag and **measurably does not carry one**
+   (probe returns 0) — so this is client-owned data, not an upstream contribution.
+4. **Tender split** — inside the POS, where the transaction already is. [Apache OFBiz](https://github.com/apache/ofbiz-framework)
+   (Apache-2.0, `LICENSE` 11 906 B `cbac9a0fde05`) is the permissive spine; Odoo (LGPL-3.0) is viable because the
+   LGPL lets proprietary modules link.
+5. **Rules, kept at arm's length** — [PolicyEngine US](https://github.com/PolicyEngine/policyengine-us)
+   (AGPL-3.0, 34 519 B `d8de517917a5`, **373 SNAP-pathed and 39 WIC-pathed files**) for the *participant*
+   arithmetic, **behind an HTTP boundary**, never linked.
+
+**Why it is safe to build.** Client-owned data, permissive code, **no agency authorisation required** — the
+authorisation gate is on *accepting* the benefit, not on *computing eligibility*. The retailer already holds its
+authorisation; this tool makes the register correct.
+
+**What it must not do.** Not decide a person's entitlement, not present `unknown` as a determination, and not claim
+"EBT support" — the acceptance rail stays with the processor.
+
+## Pattern 83 — The restricted-tender protocol extension: contribute the standard instead of waiting for it
+
+**The blocking fact, measured on the day of writing.** Both agentic-commerce specifications were cloned and grepped:
+`EBT` 0, `SNAP` 0, `WIC` 0, `FSA` 0, `HSA` 0, `tender_eligibility` 0, `eligible_amounts` 0 — in **both** trees.
+A restricted tender is **unrepresentable** in agentic commerce today. An agent cannot say *"these four lines are
+payable by the benefit instrument, those three are not, split the basket."* For a US grocery basket that is the
+normal case, not an edge case.
+
+**Why this is a pattern and not just a gap.** Both specs are **Apache-2.0** — UCP (11 358 B `cfc7749b96f6`, last
+commit **2026-12-02**, 425 files) and ACP (10 947 B `4458503dd48e`, last commit **2026-07-17**, 174 files). Open
+proposals are reported to exist (UCP #1143 — an `ebt` instrument plus per-line `tender_eligibility` and a computed
+`eligible_amounts`; ACP #334 — an open programme-code list such as `us_snap`). **Their text was not read** (this
+proxy refuses `github.com` HTML and `api.github.com`), so treat the numbers as pointers, not as content.
+
+**The wiring.**
+
+1. **Implement the shape privately first**, as the Pattern 82 service: per-line `tender_eligibility` and a computed
+   `eligible_amounts` per instrument. Both proposals reportedly converge on this shape, so building it is useful
+   whether or not either lands.
+2. **Keep the programme code open-ended** (`us_snap`, `us_wic`, `br_va`, `in_pds`) rather than an enum of one. The
+   regional evidence in `intel/market.md` is that every jurisdiction gates differently — item, merchant, merchant
+   *category*, or person — and an enum fixed to the US case will not survive Brazil's VA/VR split.
+3. **Fail closed at the boundary.** If the protocol cannot express the restriction, the agent must **hand off to a
+   human checkout**, not approximate. An agent that silently charges a commercial tender for a benefit-eligible
+   basket has taken money from the shopper who could least afford it.
+4. **Then contribute it upstream**, with the reference implementation attached. Track both issues; if either lands,
+   Pattern 82 becomes protocol-native. **Watch UCP first — it is the one with recent commits.**
+
+**The commercial point.** This is the rare case where a studio can **shape the standard** its own flagship pattern
+depends on, at the cost of an issue thread. No competitor is positioned to claim it, and the credibility of naming
+the limit out loud exceeds any demo.
+
+## Pattern 84 — The gate-location worksheet: ask where the gate sits before promising a commons exists
+
+**What it is.** A one-page qualification artefact, filled in **before** any plane is scoped, that has now predicted
+four regions correctly on a single plane (`intel/trends.md` §§1–2).
+
+**The four questions, and what each answer predicts.**
+
+| Where does the gate sit? | Example from this plane | Is the problem *modellable*? | Is it *executable* by an outsider? | Predicted commons | Predicted engagement |
+|---|---|---|---|---|---|
+| **On the item**, as a published list | US WIC APL (UPC/PLU, state open data) | Yes | Yes | **Should exist — and here it does not.** The buildable gap | Build it (Pattern 82) |
+| **On the merchant**, as an authorisation | US SNAP/FNS retailer authorisation | No — it is an agency decision | No | None | Advise; never promise an outcome |
+| **On the person**, as an identity check | India PDS Aadhaar biometric at a state ePoS | Yes | **No** | **Dense, and 100% simulators** — 7/7 repos here carry no licence | Read as a design corpus; write the code |
+| **Nowhere** | UK NHS Healthy Start on Mastercard rails | — | — | **Zero. No gate, no problem, no commons** | Do not sell an integration; sell merchandising/inclusion |
+
+**How to use it.** Fill the row before searching, not after. Two failure modes it prevents, both of which this KB
+has committed in earlier passes: calling a tier "immature" when it is actually **closed** (the problem is
+unexecutable, so no commons will ever form, and waiting is futile), and calling a plane "covered" because a census
+probe collided (see the census trap below).
+
+**The second-order use, and it is the sharper one.** When the worksheet says a commons *should* exist and the
+measurement says it does not — the US item row above — that is the highest-value finding available, because the data
+is public, the requirement is commercial, and nobody has done the work. **That is a build signal, not a gap.**
+
+## Anti-patterns added 2026-12-02 (pass 21)
+
+- **🔴 Never list an unlicensed repository as a component.** Seven India PDS repositories, all committed within the
+  last three months, trees of 5–290 files, and **7/7 with no licence file at any location in the tree**. They are
+  the densest commons on this plane and **none of it is usable**. "It's on GitHub" is not a grant. Read them for
+  the flow; write the code yourself.
+- **🔴 Never resolve a licence from the project's name.** `subfuzion/snapfinder` — the repo that gets cited — has
+  **no licence file anywhere**; the MIT file lives only in `subfuzion/snapfinder-api`. Secondary write-ups say "the
+  MIT-licensed SNAPfinder project" and are wrong about the repo you would clone. **Resolve the licence in the
+  artefact you will actually depend on.**
+- **🔴 Never offer agentic checkout to a benefit-paying shopper.** The protocols cannot represent a restricted
+  tender (measured zero). Hand off to human checkout; do not approximate the split.
+- **🔴 Never collapse `unknown` eligibility to a decision.** A UPC absent from a list that is itself only as fresh
+  as its last publication is *unknown*. "Ineligible" denies a shopper wrongly; "eligible" creates a chargeback.
+- **🔴 Never present a count of authorised firms as a market size.** ">250 000 US retailers authorised to accept
+  SNAP" is an **opportunity surface**, not addressable revenue. This KB publishes **no figure** for retailer-side
+  benefit tooling because no such segment was located under any label.
+- **🔴 Never scope against a date from this plane without checking it.** Brazil's PAT effective date differs by six
+  days across outlets; the US agency's own name is disputed; the online-redemption share is FY2023. No primary text
+  was readable from this session.
+
+## Method notes added 2026-12-02 (pass 21)
+
+- **For an acronym that is also a dictionary word, anchoring is not enough — count a *pair*.** The fleet rule
+  (anchor acronyms at both ends) was followed and still returned **510 false positives for `SNAP`** in one tree,
+  every one a `snapAmount()` helper or a `snapshot`. Pass 20's remedy, "read the hits", does not scale to 510. The
+  mechanical discriminator does: require a domain co-occurrence within ~12 characters —
+  `(SNAP|EBT)[^a-zA-Z]{0,12}(eligib|benefit|tender|stamp)` and its mirror — which correctly returns **0**.
+- **A KB's own vocabulary is a collision source for the planes it has not covered yet.** A probe for `ePOS` reads
+  **722** unanchored and **0** real; **627 of the 722 are the word "repos"**, from this repository's own `repos/`
+  directory and its prose about repositories. This bias runs in the dangerous direction: **it makes uncovered
+  planes look covered.** Anchor, then check what the hits actually are.
+- **Amend the licence-title rule three ways** (details in `verticals/solutions.md`). Pass 20's "classify by the
+  document title on line one" is right in spirit and failed three times here: the title may follow a **blank first
+  line** (two repos); the file may not be named `LICENSE` (`LICENSE.AGPL.txt`; **lowercase `license.txt` on a
+  `develop` branch**); and **the first non-blank line may be a pointer, not a title** — Odoo's opens *"For
+  copyright information, please see the COPYRIGHT file"*, names LGPLv3 only in later prose, and concatenates LGPL-3
+  with GPL-3 to measure **43 529 B**, outside every recorded band. ⇒ Read the first few non-blank lines; search
+  names case-insensitively across branches; and **treat a miss as *unknown*, never as *unlicensed*.**
+- **A harness that fails must shout — and this one did, twice.** A licence probe silently printed **empty** counts
+  for seven repos because the loop assumed directory names with `__` while `tr '/' '_'` had produced single
+  underscores; the blank output (rather than a plausible `0`) is what exposed it. Had it printed `0`, this pass
+  would have published "7/7 unlicensed" **without having looked** — the right answer by luck. Separately, keeping
+  **size and hash side by side** is what revealed 34 523 B carrying **two different sha256 values**. Print values
+  that can contradict each other.
+- **Negative controls earn their keep.** Six dead slugs, **6/6 correctly dead** — two deliberate nonsense strings
+  and **four plausible guesses** (`openpantry/openpantry`, `jsparkes/foodbank-manager`,
+  `codeforamerica/snap-eligibility-api`, `nava-pbc/benefits`) that arose naturally from secondary sources. A pass
+  that trusted a comparison blog would have published all four as findings. **None appears as a URL in this KB.**

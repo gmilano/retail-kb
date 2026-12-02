@@ -2654,3 +2654,72 @@ architecture this KB recommends everywhere, and AGPL-3.0 would not.
 - **GPL-3.0 now sits in four measured lengths in this KB**: 34 519 B (`d8de517917a5`), 34 916 B
   (`f333043685c8`), 35 120 B (`fe3eea6c599e`) and the 35 147/35 148 B family recorded in earlier passes and
   cross-calibrated against healthcare and media. **Four lengths, four digests, one licence family.**
+
+## 2026-12-02 (pass 21) — the food-benefit redemption plane: foundations, sorted by layer, because the licence changes at every layer and the commercial layer is empty
+
+All rows below were **cloned shallow and measured first hand** on 2026-12-02: last commit date, tracked-file count,
+and the licence read **as bytes** with size and sha256. **No star, fork or issue count appears in this section** —
+`api.github.com`, `github.com` HTML and `codeload.github.com` are all refused through this session's proxy for
+unattached repositories, so no such figure was obtainable and none was guessed. `git ls-remote` and
+`raw.githubusercontent.com` do work, and every URL below was re-resolved at publish time.
+
+### Layer 1 — Rules as code (the benefit's own arithmetic). Maintained, deep, and AGPL-3.0 without exception.
+
+| Repo | Licence (bytes, sha256 head) | Last commit | Tracked files | Measured substance | Build judgement |
+|---|---|---|---|---|---|
+| [PolicyEngine/policyengine-us](https://github.com/PolicyEngine/policyengine-us) | AGPL-3.0 (34 519 B, `d8de517917a5`) | 2026-12-01 | 23 120 | **373 path-anchored SNAP files and 39 WIC files**, including per-state ABAWD work-requirement parameters | Deepest open model of US benefit rules located. **AGPL-3.0: reachable as a service, never linked into a proprietary deliverable** |
+| [openfisca/openfisca-core](https://github.com/openfisca/openfisca-core) | AGPL-3.0 (34 523 B, `8486a10c4393`) | 2026-11-30 | 315 | The rules-as-code engine itself; country packages sit on top | The engine is small and stable — the value is in the country packages |
+| [openfisca/openfisca-france](https://github.com/openfisca/openfisca-france) | AGPL-3.0 (**`LICENSE.AGPL.txt`**, 34 520 B, `76a97c878c9c`) | 2026-11-30 | 5 130 | 1 064 files matching the French aid/food vocabulary | EMEA counterpart to PolicyEngine. ⚠️ **Its licence is not named `LICENSE`** — a filename-only detector reports this repo as unlicensed |
+
+### Layer 2 — Charitable distribution (the food bank, not the till). The one well-maintained permissive artefact on the plane.
+
+| Repo | Licence (bytes, sha256 head) | Last commit | Tracked files | Measured substance | Build judgement |
+|---|---|---|---|---|---|
+| [rubyforgood/human-essentials](https://github.com/rubyforgood/human-essentials) | **MIT** (1 080 B, `eda27e488218`) | 2026-11-22 | 2 162 | Bank→partner distribution, intake, warehouse locations, partner requests, inventory audits; recognised by the DPGA as a digital public good | **Best permissive starting point on this plane.** Note its own README scopes it to diaper, incontinence and period-supply banks — a secondary blog's claim of native multi-category food support is **not in the README; verify before scoping** |
+| [rubyforgood/pantry_scheduler](https://github.com/rubyforgood/pantry_scheduler) | MIT (1 081 B, `27c9962faf06`) | **2018-02-27** | 150 | Pantry appointment scheduling | ⚠️ **Dormant ~8 years.** Listed for completeness, not recommended |
+
+### Layer 3 — The agentic-commerce protocols. Permissive, alive — and the restricted-tender concept is absent from both.
+
+| Repo | Licence (bytes, sha256 head) | Last commit | Tracked files | Measured substance | Build judgement |
+|---|---|---|---|---|---|
+| [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | Apache-2.0 (11 358 B, `cfc7749b96f6`) | **2026-12-02** (day of writing) | 425 | Grep of the tree: `EBT` 0, `SNAP` 0, `WIC` 0, `tender_eligibility` 0, `eligible_amounts` 0 | Spine of this KB's flagship pattern, and **it cannot express a restricted tender today** |
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | Apache-2.0 (10 947 B, `4458503dd48e`) | **2026-07-17** | 174 | Same grep, same zeros | Same gap. ⚠️ **No commit in ~4½ months** while UCP committed the day of measurement — a maintenance-velocity differential a client should be told about |
+
+### Layer 4 — Product data (where item eligibility would have to be expressed).
+
+| Repo | Licence (bytes, sha256 head) | Last commit | Tracked files | Measured substance | Build judgement |
+|---|---|---|---|---|---|
+| [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | AGPL-3.0 (34 523 B, `0d96a4ff68ad`) | **2026-12-02** | 8 706 | ⚠️ **Carries no benefit-eligibility notion at all.** `SNAP` reads 510 hits and **every one is a false positive** (a `snapAmount()` UI helper, plus 23 `snapshot`); the domain-co-occurrence probe returns **0** | The obvious host for a SNAP/WIC eligibility flag per barcode, and the flag is not there. A real, specific, buildable gap |
+
+### Layer 5 — Retailer locator. Real, MIT, and thirteen years dead.
+
+| Repo | Licence (bytes, sha256 head) | Last commit | Tracked files | Measured substance | Build judgement |
+|---|---|---|---|---|---|
+| [subfuzion/snapfinder-api](https://github.com/subfuzion/snapfinder-api) | MIT (1 078 B, `d06b1fef38da`) | **2013-11-04** | 11 | REST API over USDA SNAP retailer data imported into MongoDB | ⚠️ **Dormant ~13 years**; underlying data certainly stale. Use the official geospatial feature service instead |
+| [subfuzion/snapfinder](https://github.com/subfuzion/snapfinder) | ⚠️ **no licence file anywhere in tree** | 2013-11-05 | 22 | The mobile-first client | ⚠️ **Licence-metadata trap: the project is widely cited as "MIT", but only the `-api` sibling carries the MIT file.** The repo named in the citation grants nothing |
+
+### Layer 6 — The commercial layer. Measured, searched for, and genuinely empty.
+
+**There is no open-source retailer-side food-benefit engine at any licence.** Nothing that holds a state WIC
+Authorised Product List, resolves a UPC or PLU against it, splits a mixed basket across SNAP, WIC and a commercial
+tender, and applies the tax-exemption rule that an EBT-paid item carries. This is the layer with the commercial
+money in it, and it is the layer with nothing in it. Searched: GitHub via web search on SNAP/EBT/WIC + retailer +
+POS + split tender; the only item-level eligibility implementations located are **closed platform APIs** (a
+delivery marketplace's order API exposes a per-item SNAP amount that merchants populate from their own catalogue).
+
+### Layer 7 — India's PDS/ONORC commons: seven live repos, zero licences. Measured, not assumed.
+
+| Repo | Licence files **anywhere in tree** | Last commit | Tracked files | What it is |
+|---|---|---|---|---|
+| [Gunasekaran-12/Smart-Ration-Shop](https://github.com/Gunasekaran-12/Smart-Ration-Shop) | **0** | 2026-11-02 | 231 | Fair-price-shop stock ledger + POS distribution + REST API with JWT |
+| [PratikPDahale/smart-pds-platform](https://github.com/PratikPDahale/smart-pds-platform) | **0** | 2026-09-14 | 290 | Spring Boot + React + a Python forecasting service |
+| [rajjeet-saha/RationSaathi](https://github.com/rajjeet-saha/RationSaathi) | **0** | 2026-10-25 | 143 | ONORC portability aid for migrant households; **demo mode, synthetic data only** |
+| [SanketKalambe/RationSetu](https://github.com/SanketKalambe/RationSetu) | **0** | 2026-11-01 | 118 | ePoS terminal **simulator**: scan → verify → dispense → pay → receipt, optical + WebAuthn biometric |
+| [ggtechcore123/RATION-SYSTEM](https://github.com/ggtechcore123/RATION-SYSTEM) | **0** | 2026-11-14 | 66 | Node/Firebase with IoT biometric hardware; its compliance claims are unverified |
+| [Arjun-Ashkar/fair-ration-distribution-system-](https://github.com/Arjun-Ashkar/fair-ration-distribution-system-) | **0** | 2026-09-19 | 86 | Flask/React card application + entitlement tracking |
+| [Rahulkushwaha-a1/PublicdistributionSystem](https://github.com/Rahulkushwaha-a1/PublicdistributionSystem) | **0** | 2026-09-19 | 5 | Minimal ration management app |
+
+**Read that table as one fact.** Seven repositories, all committed to within the last three months, trees from 5 to
+290 files — and **7/7 carry no licence file at any location in the tree**. This is the densest commons on the plane
+and **none of it is usable in a client engagement**: no licence means no grant, and "it's on GitHub" is not one.
+No government ePoS or ONORC source was located; the official channel is a central IMPDS portal, not a repository.

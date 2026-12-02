@@ -10,6 +10,48 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 21) — the food-benefit plane: 26 repos measured, 0 stars obtainable, and every agent on the plane works for the shopper rather than the shop
+
+**What moved this week.** Six benefit-screening agents, five of them with a commit inside the last four months, and
+**not one of them on the retailer's side of the till**. The newest is [BenefitChainAI](https://github.com/alihumaira951-cmd/BenefitChainAI)
+(MIT, 1 074 B `6d098d3c9f52`, 2026-11-26, 18 files); the most substantial is
+[virtualryder/benefits_eligibility_agent](https://github.com/virtualryder/benefits_eligibility_agent) (Apache-2.0,
+11 341 B `f472d1d37c1b`, 2026-09-10, 506 files), which ships fail-closed PII masking, deny-by-default authorisation
+and a human sign-off gate — an unusually governed design for a hobby-scale repo, and worth reading as a reference
+for *any* agent that touches entitlement data. [navapbc/ai-chatbot](https://github.com/navapbc/ai-chatbot)
+(Apache-2.0, 10 173 B `a6cba85bc92e`, 2026-11-06, 779 files) is the outlier in kind: it does not screen, it
+**fills the application form** under caseworker oversight.
+
+**The movement that matters more than any repo.** Both agentic-commerce specifications now have an **open,
+unapproved proposal to add restricted-tender item-level eligibility** — reported as UCP #1143 (an `ebt` instrument
+schema plus a per-line-item `tender_eligibility` list and a computed `eligible_amounts` list on payment) and
+ACP #334 (replacing a closed EBT type with an open list of program codes such as `us_snap`). **Neither issue's text
+was read** — `github.com` HTML and `api.github.com` are refused through this proxy — so only their existence is
+asserted. What *was* measured, by cloning both specs on the day of writing: the concept is **absent from both
+trees**, `EBT`/`SNAP`/`WIC`/`FSA`/`HSA`/`tender_eligibility`/`eligible_amounts` all **0**. Watch these two issues;
+if either lands, the pattern in `compose/patterns.md` Pattern 82 becomes implementable instead of blocked.
+
+**Velocity differential, measured.** UCP's last commit was **2026-12-02**, the day of this pass. ACP's was
+**2026-07-17** — about four and a half months earlier. Same licence (Apache-2.0, but **different byte sizes**:
+11 358 B `cfc7749b96f6` vs 10 947 B `4458503dd48e`), very different cadence. A client betting on protocol
+reachability should be told which of the two is actually being worked on.
+
+**Measurement limits, stated plainly.** 26 repositories were probed with `git ls-remote` and 20 of them cloned
+shallow; **0 star, fork or issue counts were obtained or published**, because `api.github.com` is refused through
+this session's proxy for unattached repositories. Substitutes used throughout, and better for the commercial
+question: last commit date, tracked-file count, and licence read as bytes with size and sha256. **26/26 published
+URLs re-resolved with `git ls-remote` at publish time; 6/6 negative controls correctly dead** — two deliberate
+nonsense slugs plus four plausible-but-wrong guesses (`openpantry/openpantry`, `jsparkes/foodbank-manager`,
+`codeforamerica/snap-eligibility-api`, `nava-pbc/benefits`) that a less careful pass would have published as
+findings. **None of the four appears as a URL anywhere in this KB.**
+
+**Census note, and it is a new trap for the fleet.** `SNAP` is an all-caps acronym, so the fleet's standing rule —
+anchor acronyms at both ends — was followed, and it **still failed**: in `openfoodfacts-server` the word-anchored
+probe returns **510 hits and all 510 are false**, every one a `snapAmount()` UI helper or a `snapshot`. Anchoring
+cannot save a probe whose acronym is also an ordinary English verb. The discriminator that worked is mechanical and
+cheap: require a **domain co-occurrence** within ~12 characters (`SNAP|EBT` near `eligib|benefit|tender|stamp`),
+which returns **0**. See `intel/trends.md` §8.
+
 ## 2026-12-02 (pass 20) — the payment-acceptance plane: 17 repos measured, 0 stars obtainable, and the commons documents its own ceiling
 
 **Agent-facing supply on this plane is three repos wide, and all three sit on the side of the transaction where

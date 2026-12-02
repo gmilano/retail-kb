@@ -1628,3 +1628,47 @@ regulatory or standards text**, and this pass names the cause precisely: `www.pc
 `listings.pcisecuritystandards.org`, `www.emvco.com`, `www.sec.gov` and a state-treasurer mirror of the SAQ
 (`treasurer.nebraska.gov`) are **outside this session's network allowlist** (`getaddrinfo ENOTFOUND` / proxy 403,
 not a site error). Every standards detail below is **secondary and labelled as such**.
+
+## 2026-12-02 (pass 21) — the food-benefit redemption plane: the agent layer sits entirely on the applicant's side of the till
+
+**The plane.** State-funded food benefit redeemed at a retail checkout: US SNAP and WIC, India's PDS/ONORC fair-price
+shops, the UK's NHS Healthy Start card, Brazil's PAT *vale-alimentação*. Censused before searching and genuinely
+virgin: `SNAP` 0, `EBT` 0, `WIC` 0, `food stamp` 0, `entitlement` 0, `means-test` 0, `public distribution` 0,
+`fair price shop` 0, `ONORC` 0, `Aadhaar` 0 across all eight files. The two non-zero neighbours were both
+collisions — see the census trap in `intel/trends.md` §8, which is a new one and worth reading before the next pass.
+
+**The finding that defines the plane, and it is measured not inferred.** Every agent artefact on this plane acts for
+the **applicant or the caseworker**. Not one acts for the **retailer**. Six agents below, all real, all cloned and
+dated; the retailer-side count is **zero**, and nothing was invented to fill the row.
+
+| Agent | Repo | Licence (bytes, sha256 head) | Last commit | Tracked files | What it actually does | Whose side |
+|---|---|---|---|---|---|---|
+| OpenBridge | [Ubiquitouskiwi/OpenBridge](https://github.com/Ubiquitouskiwi/OpenBridge) | AGPL-3.0 (34 523 B, `0d96a4ff68ad`) | 2026-11-06 | 405 | Browser-only screener across SNAP, Medicaid/CHIP and WIC in one pass; rule values in versioned data files, each with a cited source | Applicant |
+| benefits_eligibility_agent | [virtualryder/benefits_eligibility_agent](https://github.com/virtualryder/benefits_eligibility_agent) | Apache-2.0 (11 341 B, `f472d1d37c1b`) | 2026-09-10 | 506 | Governed SNAP/Medicaid/TANF eligibility agent on Bedrock AgentCore: rules engine, fail-closed PII masking, deny-by-default authz, human sign-off gate | Caseworker |
+| navapbc/ai-chatbot | [navapbc/ai-chatbot](https://github.com/navapbc/ai-chatbot) | Apache-2.0 (10 173 B, `a6cba85bc92e`) | 2026-11-06 | 779 | Completes benefit **application forms** under caseworker oversight — not a screener | Caseworker |
+| BenefitChainAI | [alihumaira951-cmd/BenefitChainAI](https://github.com/alihumaira951-cmd/BenefitChainAI) | MIT (1 074 B, `6d098d3c9f52`) | 2026-11-26 | 18 | Rule-based Michigan Lifeline + SNAP pathway screening prototype | Applicant |
+| Benefits-Eligibility-Agent | [rdscott910/Benefits-Eligibility-Agent](https://github.com/rdscott910/Benefits-Eligibility-Agent) | ⚠️ **no licence file anywhere in tree** | 2026-08-07 | 106 | Text agent estimating likelihood of qualifying for NC FNS (SNAP) | Applicant |
+| MyBenefits | [worknimitvikrama/MyBenefits](https://github.com/worknimitvikrama/MyBenefits) | ⚠️ **no licence file anywhere in tree** | 2026-10-11 | 7 | Plain-language, multi-language scheme navigator; deterministic eligibility service, cites a .gov source per answer | Applicant |
+
+**Why the asymmetry is structural, and it confirms a law this KB already recorded.** Pass 11 established that *the
+direction of the money predicts which side writes the code* — NYC pays a premium **to the worker** per scheduling
+incident and all three `fair workweek` artefacts were worker-side, while Spain fines **the employer** and the
+`openjornada` trio was employer-side. This plane is a third independent confirmation in a domain that shares no
+vocabulary with the first two: the benefit money moves **to the participant**, who urgently needs to know whether
+they qualify, while the retailer is merely *reimbursed* through closed processor rails and therefore has no
+unmet question a volunteer would answer. Hence six applicant/caseworker agents and **no retailer agent at any
+licence**. **Pre-registered falsifier, unchanged in form from pass 11:** a maintained, permissively licensed,
+retailer-side item-eligibility engine would kill the law. Searched for directly; that side is empty.
+
+**What the agent layer may and may not do here — state it before a client does.** Every screener located says so
+itself: only the administering agency decides eligibility. The agent may screen, explain the arithmetic, gather
+documents and pre-fill the application. It may **not** determine a benefit, and on the retail side it may assemble
+and classify a basket but it cannot settle one — see the protocol finding below, which is the hard limit.
+
+**⚠️ The limit that constrains this KB's own flagship thesis.** Both agentic-commerce specs were cloned on the day
+of writing and **grepped first-hand**: `EBT` 0, `SNAP` 0, `WIC` 0, `FSA` 0, `HSA` 0, `tender_eligibility` 0,
+`eligible_amounts` 0 in **both** trees. A restricted tender is not a weakly supported concept in UCP and ACP — it is
+**absent**. An agent cannot express that one item in a basket is payable by a benefit instrument and another is not,
+which is exactly what a mixed SNAP/WIC basket requires. Proposals to add it exist as open, unapproved issues
+(reported as UCP #1143 and ACP #334); **their text was not read** — `github.com` HTML and `api.github.com` are
+refused through this session's proxy — so only their *existence* is asserted here, not their content.

@@ -957,6 +957,42 @@ be scoped separately from a staffed-lane programme.
    against AI-enabled chargeback fraud **where autonomous agents act for the shopper**. That surface is now
    joined to this plane: the dossier is prepared above the token layer and needs no card data.
 
+#### Added 2026-12-02 (pass 21) — the food-benefit redemption plane in North America: the only region where the gate is published as data
+
+**Where the gate sits here: on the item *and* on the merchant.** SNAP eligibility is a federal *rule*; WIC
+eligibility is a **state-published list of UPCs and PLU codes** — the Authorised Product List. If a UPC is not on
+the APL, the item cannot be bought with WIC benefits. Separately, the merchant must be authorised by USDA's food and
+nutrition agency. **>250 000 US retailers are reported authorised to accept SNAP** (USDA retailer page, not read).
+
+**What makes this region commercially unique on the plane: the eligibility data is open, and nothing consumes it.**
+California publishes its APL on the state open-data portal; Michigan reposts monthly, Nebraska quarterly; fresh
+produce is identified by IFPS PLU rather than UPC. **No open-source tool located ingests any of it.** That is a
+rare combination in this KB — published data, a clear commercial requirement, and an empty commons.
+
+1. **The APL ingest and item-eligibility service — the buildable gap on this plane.** Normalise 50+ state APLs
+   (differing formats, differing refresh cadences from monthly to quarterly), resolve UPC and PLU at the basket
+   line, and expose eligibility per benefit type. **Client-owned data, permissive code, no AGPL contamination, no
+   agency authorisation required to build it.** It is the clearest unoccupied commercial position this pass found.
+2. **Mixed-tender basket arithmetic at the register.** Industry guidance for commercial POS describes four
+   requirements — per-benefit item flags, eligible subtotal, split tender to a commercial remainder, and the tax
+   exemption that rides on an EBT-paid item. Open platforms implement **none** of the four; Apache OFBiz
+   (Apache-2.0) is the permissive spine to build it on.
+3. **Benefit rules as a service, behind an AGPL boundary.** [PolicyEngine US](https://github.com/PolicyEngine/policyengine-us)
+   is AGPL-3.0 with **373 SNAP-pathed and 39 WIC-pathed files** — the deepest open model of this arithmetic
+   anywhere. Reachable as a service; **never linked** into a proprietary deliverable.
+4. **The restricted-tender protocol contribution.** Both agentic-commerce specs are Apache-2.0 and **neither can
+   express a restricted tender** (measured: zero occurrences in both trees). Proposals are open and unapproved. This
+   is the region where that gap bites hardest, and contributing the extension is cheaper than waiting for it.
+5. **Charitable-channel delivery on a clean MIT base.** [Human Essentials](https://github.com/rubyforgood/human-essentials)
+   (MIT, 2 162 files, 2026-11-22, DPGA-recognised) is the one well-maintained permissive platform on the plane.
+
+**What not to promise.** No retailer authorisation outcome or timeline, no WIC vendor authorisation, no claim about
+what a given state's APL contains, and no statement that any open platform "supports EBT" — none does. **The
+agency's own name is disputed**: material now serves from `fna.usda.gov` and one source reports a June 2026 rename
+from Food and Nutrition Service to Food and Nutrition Administration; no official page was readable from this
+session. Write "USDA's food and nutrition agency". Online-redemption share (**8.8%**) is **FY2023** and must carry
+its year.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1995,6 +2031,46 @@ physical card terminal is AGPL-3.0** (`OCA/pos` → `pos_payment_terminal`, mani
 4. **AI Act transparency plumbing at the checkout surface**, joined to this plane wherever agentic checkout meets
    AI-generated merchandising content.
 
+#### Added 2026-12-02 (pass 21) — the food-benefit redemption plane in EMEA: an informed negative, and it is the most useful thing in this section
+
+**Where the gate sits here: nowhere.** The UK's NHS Healthy Start benefit is a **prepaid Mastercard**. Per NHS
+guidance, retailers **do not need to be registered** to the scheme — if they accept Mastercard and stock eligible
+items, they can take it. There is no till-level item list, no device to certify, no authorisation to obtain. The
+card is reported as **not usable online or in a phone wallet**; it is an in-store instrument.
+
+**The measured consequence, and it is a finding rather than a gap in our search.** **Zero open-source artefacts
+exist for this scheme.** Not few — none. And the reason is structural: *with no gate there is no integration
+problem, so nothing recruits a developer.* This is the control case that sharpens the fleet's gate theory (see
+`intel/trends.md` §2): gates suppress a commons when only an authorised party may execute, and **generate** one when
+the problem is modellable. The UK's non-gate generates nothing.
+
+**Stated explicitly so silence is not mistaken for coverage:** searches for an **EU FEAD / ESF+ food-voucher retail
+scheme** returned **nothing relevant** — no retail-acceptance mechanism, no open tooling, no standard. This KB
+records that as an **unknown**, not as an absence. Scotland runs a separate scheme (Best Start Foods) that was not
+examined. Independent retailers, veg-box schemes and market stalls are reported to face participation barriers in
+the UK scheme — a real inclusion problem, and **not** a software one.
+
+1. **The rules-as-code play, which is where EMEA's real asset is.** [OpenFisca](https://github.com/openfisca/openfisca-core)
+   (AGPL-3.0) plus [openfisca-france](https://github.com/openfisca/openfisca-france) (AGPL-3.0, **5 130 files**,
+   1 064 matching the French aid/food vocabulary) is the mature European counterpart to PolicyEngine. Service
+   boundary, not a library link. ⚠️ Its licence file is `LICENSE.AGPL.txt` — a filename-exact scanner will call it
+   unlicensed.
+2. **Do not sell a Healthy Start integration.** There is nothing to integrate. The honest EMEA engagement on this
+   plane is **inclusion and merchandising** — helping a retailer stock and signpost eligible items, and the NHS
+   publishes a free retailer toolkit for exactly that — plus accessibility work this KB has already mapped.
+3. **Where EMEA budget actually is on this plane's adjacent ground.** European retail AI adoption is reported broad
+   and shallow — **95% using or testing** in marketing/e-commerce against **5% reporting scalable ROI**, and
+   adoption splits hard by segment (**~74%** pure-play e-commerce vs **~28%** among grocery and discount retailers
+   on sub-2% margins). Grocers are the thin-margin segment *and* the benefit-accepting segment: sell delivery
+   capability, not another pilot.
+4. **AI Act transparency plumbing**, already mapped by this KB, applies to any screening or recommendation surface
+   built here — and any tool that advises a shopper on entitlement is a transparency surface.
+
+**What not to promise.** No eligibility rule, payment rate or retailer obligation from NHS guidance —
+`www.healthystart.nhs.uk` is outside this session's network allowlist and was **not read**; the **£9.30/week**
+under-one figure circulating is a secondary source. Do not assert that an EU-level food-voucher retail scheme does
+or does not exist.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -2989,6 +3065,52 @@ figures.
    reported adoption curve.
 4. **China: advise, do not build acceptance.** Scope the intermediary relationship and say plainly that the
    licence route requires a local entity and discretionary approval. **Do not promise an acceptance integration.**
+
+#### Added 2026-12-02 (pass 21) — the food-benefit redemption plane in APAC: the hardest gate on the plane, the densest commons, and none of it carries a licence
+
+**Where the gate sits here: on the person.** India's Public Distribution System distributes grain through Fair Price
+Shops against **Aadhaar biometric authentication on a state-supplied ePoS device**; ONORC makes the entitlement
+portable across shops nationally, settled through a central IMPDS portal. This is the **eighth gate type** in the
+fleet catalogue and the only one where the regulated subject is **the shopper** (see `intel/trends.md` §3).
+
+**The measurement that decides the engagement.** Seven live repositories were cloned and measured — trees from 5 to
+290 tracked files, **every one committed within the last three months** — and **7/7 carry no licence file at any
+location in the tree.** The most substantial are
+[Gunasekaran-12/Smart-Ration-Shop](https://github.com/Gunasekaran-12/Smart-Ration-Shop) (231 files, stock ledger +
+POS + JWT REST API), [PratikPDahale/smart-pds-platform](https://github.com/PratikPDahale/smart-pds-platform)
+(290 files, Spring Boot + React + a Python forecasting service) and
+[SanketKalambe/RationSetu](https://github.com/SanketKalambe/RationSetu) (118 files, an ePoS **simulator**:
+scan → verify → dispense → pay → receipt with optical and WebAuthn biometric). **None is usable in a client
+engagement: no licence means no grant.** No government ePoS or ONORC source was located.
+
+**Why they are all simulators, and why that is informative rather than disappointing.** The gate is *modellable*
+but not *executable* — anyone can model the five-step flow, nobody outside the programme can authenticate against
+it. So the commons forms and then stops at the boundary. One repo states it runs in demo mode on synthetic data;
+another's compliance claims are explicitly unverified.
+
+1. **The licence conversation is the engagement opener, not a footnote.** Seven unlicensed reference
+   implementations are a *design corpus* and not a dependency. Read them for the flow; write the code. Any proposal
+   that lists one as a component is defective.
+2. **Agentic retail is moving faster here than anywhere, which raises the stakes on the protocol gap.** Deloitte
+   reports **76% of consumer businesses expected to adopt agentic AI within two years, from 29% now**; Lazada
+   launched AI agents with a shopping-agent pilot reporting **+42% orders**; Grab launched a Shopping Agent
+   (Apr 2026); DBS was the first APAC issuer piloting Visa Intelligent Commerce (Feb 2026). Counterweight:
+   **two-thirds of retail leaders do not expect shoppers to let agents buy for them before 2028**, and Visa found
+   **32% of APAC consumers reluctant** to share payment data with AI.
+3. **Build the privacy argument from the architecture, because here it is free.** A gate on the customer's identity
+   **cannot be satisfied by procurement** and sits permanently outside the retailer's system boundary. That is a
+   genuine privacy-preserving property, not a claim — and it is the strongest version of the no-face-gallery
+   argument this KB has made.
+4. **Regulatory calendar for any agent touching entitlement data** (reported, not read): Korea's AI Framework Act
+   in force **22 Jan 2026**; Vietnam's AI law **1 Mar 2026**; Australian disclosure of computer-assisted decisions
+   about individuals from **10 Dec 2026**; Indonesia's implementing regulation **Jan 2027**; Japan guidance-led;
+   Singapore's PDPC expects meaningful consent plus transparency when personal data feeds recommendations.
+5. **Stated as an informed gap:** no open-source food-benefit retail tooling was located for **China, Japan, Korea,
+   Indonesia or Australia**. The APAC commons on this plane is **India's alone**.
+
+**What not to promise.** No Aadhaar or ePoS integration, no IMPDS access, no claim that any repo above is
+government-sanctioned, and no entitlement quantity or portability rule — the ONORC and IMPDS portals were **not
+read**. Verify every regulatory date above against the primary instrument before it reaches a client.
 
 ### LATAM
 
@@ -4090,6 +4212,48 @@ is the addressable population.
    and run through the acceptance-boundary diagram (Pattern 80) first, because card-present supply here is as
    gated as everywhere else.
 
+#### Added 2026-12-02 (pass 21) — the food-benefit redemption plane in LATAM: the only region where regulation is prying the rails open
+
+**Where the gate sits here: on the merchant's category.** Brazil's PAT splits the instrument by establishment type —
+*vale-alimentação* (VA) for food retail, *vale-refeição* (VR) for restaurants — and the card must not cross. The
+final stage of **Decreto nº 12.712/2025** took effect in **November 2026** and compels **interoperability**: a card
+from any operator must work on **any enabled terminal**, with a reported **MDR cap of 3.6%**, an **interchange cap
+of 2%**, and merchant settlement reported at **no more than 15 calendar days**.
+
+**Why this is the most commercially actionable region on the plane.** Read against pass 20's payment-acceptance
+findings, Brazil is the **only** jurisdiction here where a benefit instrument is being forced *toward*
+interoperability by law rather than away from it. A mandated-interoperability event is a dated, compulsory,
+country-specific integration with a published fee ceiling — which is precisely the engagement shape this KB has
+repeatedly found clients cannot defer. **Globant's LATAM footprint is the natural advantage, and the deadline has
+already passed, which makes the conversation remediation rather than planning.**
+
+1. **The VA/VR acceptance and routing layer.** Terminal enablement, operator-agnostic routing, MDR and interchange
+   reconciliation against the caps, and settlement-window monitoring against the reported 15-day rule. The
+   regulation creates the work; the shops did not ask for it and mostly are not ready.
+2. **The category-boundary engine — this region's analogue of the US APL problem.** The eligibility gate is on
+   **merchant category**, not item, so the compliance question is "may this card be used *here*" rather than "may
+   it buy *this*". That is a different and simpler data problem than the US one, and equally unoccupied.
+3. **Acceptance-gap analytics.** Trade bodies report acceptance concentrated in greengrocers, bakeries, butchers
+   and restaurants, and that part of the market still runs food-allowance cards **outside** the programme. Mapping
+   where a client's cardholders cannot spend is a measurable, fundable deliverable.
+4. **Algorithmic-pricing exposure, joined to this plane.** Brazil's CADE has investigated algorithmic pricing
+   software in fuel retail. Any benefit-adjacent pricing or promotion engine should be scoped with that precedent
+   named — and this KB's existing fiscalisation work is the natural companion sale.
+5. **Where the regional AI budget is.** Retail/e-commerce is reported the second-largest AI adopter in the region,
+   with dynamic pricing, demand forecasting, personalisation and AI-assisted merchandising standard at
+   MercadoLibre, Falabella and Magazine Luiza; one source puts regional enterprise AI deployment at **47%** in
+   2026. Brazil, Chile and Uruguay lead the ILIA index (CENIA/CEPAL). Barriers are real: USD-priced tooling against
+   devalued currencies, fragmented rules (**716** AI-related instruments and proposals counted across 23
+   countries/territories), and talent scarcity. **Peru has enacted the region's first AI law; Mexico's 2026
+   reforms are reported as the first binding obligations.**
+
+**What not to promise, and this list is load-bearing.** The **PAT effective date is disputed** (1 vs 7 November
+2026) — confirm against the decree or the MTE. **Merchants are not obliged to accept** VR/VA; interoperability
+compels operators, not shops, so do not scope a client as legally required to accept. **Portability between
+operators was deferred**, not delivered. No government text was read for any of this. And **stated as an informed
+gap**: no food-benefit retail tooling, open or otherwise, was located for **Mexico, Argentina, Colombia or Chile** —
+the LATAM finding on this plane is **Brazil's alone**, and the others are unknowns rather than absences.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -4706,3 +4870,33 @@ best-supported number on this plane — four houses independently cluster at **~
 be quoted with that scope attached, because it is neither retail-specific nor addressable. The only PCI-labelled
 series located **contradicts itself on its own page by roughly 19×** ($47.8 bn for 2025 alongside $2.5 bn for
 2024) and is unusable; two "PCI compliance software" figures differ by ~1.7× under one label.
+
+### Added 2026-12-02 (pass 21) — positioning that follows from the food-benefit redemption plane
+
+25. **Lead with the one layer that is open data and has no tool: the APL ingest.** North America publishes WIC
+    item-eligibility as state open data and **no open-source project consumes it**. Normalising 50+ state lists into
+    one item-eligibility service is client-owned data on permissive code, needs **no agency authorisation to
+    build**, and sits exactly where a grocer's compliance pain is. It is the cleanest unoccupied commercial
+    position this KB has found in several passes.
+26. **Sell the Brazilian interoperability mandate as remediation, not planning.** Decreto 12.712/2025's final stage
+    landed in November 2026 with capped MDR and interchange and a reported 15-day settlement rule. It is dated,
+    compulsory, country-specific and already late — the engagement shape clients cannot defer, and the LATAM
+    footprint is the advantage. **Confirm the effective date first; sources disagree by six days.**
+27. **Say out loud that agentic checkout cannot serve a benefit-paying shopper today — and then offer to fix the
+    standard.** Both Apache-2.0 specs lack any representation of a restricted tender (measured: zero occurrences in
+    both trees). Naming that limit is more credible than any demo, and because both specs are permissive, a studio
+    can **contribute the extension** and own the reference implementation. No competitor is positioned to claim
+    this.
+28. **Price the AGPL boundary into the architecture on day one.** The only maintained models of benefit arithmetic —
+    PolicyEngine US and OpenFisca — are AGPL-3.0 **without exception**. They are reachable as a service and must
+    never be linked. Clients who discover this late rebuild; stating it in week one is a differentiator and costs
+    nothing.
+29. **Use India's gate as the privacy argument, not as a build.** A gate on the **customer's** identity cannot be
+    satisfied by procurement and therefore sits permanently outside the retailer's system boundary. That is a
+    structural privacy property rather than a promise. **Do not propose the seven PDS repositories as components:
+    7/7 carry no licence file.** They are a design corpus.
+30. **Make "no gate, no commons" part of the qualification conversation.** The UK's un-gated scheme produced
+    literally zero open artefacts, because nothing recruited a developer. Before promising a commons exists on any
+    new plane, ask where the gate sits: a gate that is *modellable* generates open source, a gate only an
+    authorised party may *execute* suppresses it, and no gate at all produces nothing. That question has now
+    predicted four regions correctly on one plane.
