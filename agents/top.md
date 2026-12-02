@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -954,3 +954,67 @@ These are declared as gaps, not omitted. An informed gap is information; silence
 - **`ISO 27566 age assurance` → 1**, and it is a documentation profile
   ([0PN-lab/specs](https://github.com/0PN-lab/specs), `NOASSERTION`, 2★), not an implementation.
 
+
+---
+
+## 2026-12-02 (pass 14) — the fiscal till plane: the agent layer at the point of sale
+
+**What this plane is.** Not the B2B e-invoice (covered in cycle 8 and passes 2–3 via Peppol/EN 16931), and
+not the LATAM tax-document issuance of Patterns 10–11. This is **the consumer checkout receipt as a tax
+instrument**: the obligation to record, sign, report and hand over proof of a retail sale. It was virgin by
+census before searching — over 12,332 KB lines, `DSFinV-K` 0, `fiscaliz*` 0, `myDATA` 0, `corrispettiv*` 0,
+`ZATCA` 0, `Fatoora` 0, `RT server` 0, `fiscal printer` 0, `weights and measures` 0, and `KassenSichV`/`TSE`
+exactly **2 hits, both of them warnings left by earlier passes** rather than content (see the debt
+discharged in `intel/market.md`).
+
+### The agent layer — 12 repos, licences read as bytes
+
+Every row below had its `LICENSE` fetched from `raw.githubusercontent.com` and measured by **HTTP status +
+byte size + sha256**, never by truthiness of the response body.
+
+| Agent / MCP server | Repo | Licence (bytes, sha256 head) | Traction | Last push | What it does on this plane |
+|---|---|---|---|---|---|
+| mcp-fiscal-brasil | [DeHor-Labs/mcp-fiscal-brasil](https://github.com/DeHor-Labs/mcp-fiscal-brasil) | **MIT** (1070 B, `5d26779c5835`) | 450★ | 2026-11-15 | Brazilian fiscal MCP: CNPJ, NF-e, NFS-e, CT-e, SPED, eSocial, Simples Nacional. The largest agent-layer artefact on the plane. |
+| mcp-dev-latam | [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) | **MIT** (1065 B, `dc026e9fafdb`) | 278★ | 2026-11-13 | MCP servers for LATAM commerce — Pix, NF-e, banking, fiscal, logistics. Multi-country, which nothing else here is. |
+| receipt-ocr | [bhimrazy/receipt-ocr](https://github.com/bhimrazy/receipt-ocr) | **MIT** (1070 B, `c83eeb8f17d2`) | 766★ | 2026-11-29 | OCR engine for receipt images. The *inbound* direction — reading a receipt you were handed, not issuing one. |
+| paid-tw/einvoice | [paid-tw/einvoice](https://github.com/paid-tw/einvoice) | **MIT** (1066 B, `e6d60d156efd`) | 159★ | 2026-11-27 | Taiwan unified e-invoice SDK: one vendor-agnostic interface over Amego, ECPay, ezPay **and** the Ministry of Finance platform. The best-designed abstraction on the plane. |
+| norman-mcp-server | [norman-finance/norman-mcp-server](https://github.com/norman-finance/norman-mcp-server) | **MIT** (1071 B, `626152334827`) | 66★ | 2026-12-01 | Invoicing, accounting, year-end and taxes as MCP tools. German-market SME focus. |
+| afip-facturacion | [alandaitch/afip-facturacion](https://github.com/alandaitch/afip-facturacion) | **MIT** (1068 B, `1fb70f5b7b26`) | 52★ | 2026-04-16 | A **Claude Code skill** for issuing Argentine electronic invoices (AFIP/ARCA Factura C). Agent-native packaging, not an SDK with an agent bolted on. |
+| invoice-mcp | [mdata-group/invoice-mcp](https://github.com/mdata-group/invoice-mcp) | **MIT** (1087 B, `f796e90375cd`) | 13★ | 2026-08-19 | Queries Taiwan e-invoices through the official 發票存摺 (invoice passbook) account. |
+| ksefnik | [CodeFormers-it/ksefnik](https://github.com/CodeFormers-it/ksefnik) | **MIT** (1071 B, `269a0f7f6c30`) | 13★ | 2026-05-27 | Poland **KSeF** SDK for TypeScript/Node, with bank-statement reconciliation (MT940). |
+| pdf-to-einvoice | [smart-byte/pdf-to-einvoice](https://github.com/smart-byte/pdf-to-einvoice) | **MIT** (1072 B, `d9f0ebcca933`) | 4★ | 2026-12-01 | Turns an existing invoice PDF into an EN 16931 e-invoice (ZUGFeRD / Factur-X). Pushed the day of this pass. |
+| conformo | [arsalmurad/conformo](https://github.com/arsalmurad/conformo) | **Apache-2.0** (11376 B, `79b981c13a90`) | 4★ | 2026-11-12 | Creates **and validates** e-invoices (XRechnung, ZUGFeRD, Factur-X, UBL). The validator half is the rarer half. |
+| books-tax-mcp | [Blustripes/books-tax-mcp](https://github.com/Blustripes/books-tax-mcp) | **MIT** (1082 B, `c104fd8c1dd9`) | 1★ | 2026-11-27 | US sales-tax **nexus** checker as an MCP server. The only North America artefact on this plane, and nexus is the only question the US actually poses. |
+| gst-einvoice-mcp | [411sst/gst-einvoice-mcp](https://github.com/411sst/gst-einvoice-mcp) | **MIT** (1076 B, `a7a1dafb1fe2`) | 0★ | 2026-09-16 | Indian GST invoices → government INV-01 JSON, and it reports what it could not map. Zero stars, and it is **the entire** findable Indian open-source e-invoicing agent layer. |
+
+### Two rows that look permissive and are not — do not copy these into a SOW
+
+| Repo | API label | What the bytes actually say | Consequence |
+|---|---|---|---|
+| [DoubleH10/zatca-mcp](https://github.com/DoubleH10/zatca-mcp) | `NOASSERTION` | **738 B** (`2f70333a2bcf`) containing *only* the Apache-2.0 **appendix boilerplate** — the "Licensed under the Apache License… You may obtain a copy at <URL>" per-file header, plus `Copyright 2026 Fikrah AI`. **No grant, no definitions, no patent clause.** | A `grep -i "apache license"` tabulates this as Apache-2.0. It is a *reference to* a licence, not a licence. Treat as unlicensed pending counsel. |
+| [techtemplemy/mcp-myinvois](https://github.com/techtemplemy/mcp-myinvois) | `WTFPL` | Confirmed verbatim, 454 B (`b906821d6176`) — "DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE", Version 2. | Legally among the most permissive things in this KB, and **the one licence enterprise procurement will refuse on the name alone.** Budget a rewrite or an upstream relicence request, not a licence argument. |
+
+### The measurement that defines this plane
+
+Within **one physical till**, the component no jurisdiction certifies carries essentially all of the
+open-source traction, and the component every jurisdiction certifies carries none:
+
+| Layer of the till | Is it certified by the state? | Permissive open source, maintained in 2026 |
+|---|---|---|
+| Receipt **printer** (ESC/POS) | No — no jurisdiction certifies the printer | [mike42/escpos-php](https://github.com/mike42/escpos-php) MIT 2802★, [python-escpos](https://github.com/python-escpos/python-escpos) MIT 1328★ (push 2026-11-30), [receiptline](https://github.com/receiptline/receiptline) Apache-2.0 780★ — **thousands of stars** |
+| Fiscal **secure element** (TSE / RT / SAT CF-e) | **Yes** — certified hardware, per-device | **Zero.** The only offerings are vendor SDK clients, all dead since 2020–2022 (see `repos/foundations.md`) |
+
+The printer layer and the signing layer live in the same box, serve the same transaction, and face the same
+demand. The only difference between them is certification.
+
+### Measurements that came back empty (searched 2026-12-02, genuinely not there)
+
+- **No open-source TSE, and there cannot be one.** A German TSE is a BSI-certified security module; the
+  certification attaches to the device. Searching `kassensichv` (21 repos) returns vendor clients and one
+  GPL-3.0 ERPNext integration — no implementation, because an open implementation would not be certified.
+- **No open-source Italian Registratore Telematico.** `corrispettivi` returns 32 repos whose best entries
+  are a dead portal scraper and a 2★ unlicensed reader.
+- **No open Argentine `controlador fiscal`.** The query returns **3 repos, all 0★, none relevant** (they
+  are Brazilian *controladoria* accounting docs — a Spanish/Portuguese false friend).
+- **India**: `gst einvoice india` returns **3 repos, all 0★**. For the world's largest e-invoicing mandate by
+  transaction count, the findable open agent layer is one MIT repo with no stars.

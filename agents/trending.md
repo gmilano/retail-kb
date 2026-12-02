@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,48 @@ updated: 2026-12-01
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-02 (pass 14) — the fiscal till plane: the agent layer sits beside the signature, never inside it
+
+**New this week.** Every licence below read as bytes (HTTP status + size + sha256).
+
+| Agent / MCP | Repo | Licence (bytes) | Traction | Push | Why it is new here |
+|---|---|---|---|---|---|
+| mcp-fiscal-brasil | [DeHor-Labs/mcp-fiscal-brasil](https://github.com/DeHor-Labs/mcp-fiscal-brasil) | **MIT** (1070 B, `5d26779c5835`) | 450★ | 2026-11-15 | Biggest agent artefact on the plane; covers NF-e/NFS-e/CT-e/SPED in one MCP server. |
+| mcp-dev-latam | [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) | **MIT** (1065 B, `dc026e9fafdb`) | 278★ | 2026-11-13 | The only *multi-country* LATAM commerce MCP set (Pix + NF-e + fiscal + logistics). |
+| receipt-ocr | [bhimrazy/receipt-ocr](https://github.com/bhimrazy/receipt-ocr) | **MIT** (1070 B, `c83eeb8f17d2`) | 766★ | 2026-11-29 | The inbound direction: reading a receipt rather than issuing one. |
+| paid-tw/einvoice | [paid-tw/einvoice](https://github.com/paid-tw/einvoice) | **MIT** (1066 B, `e6d60d156efd`) | 159★ | 2026-11-27 | 🇹🇼 One interface over four providers *and* the Ministry of Finance platform. |
+| norman-mcp-server | [norman-finance/norman-mcp-server](https://github.com/norman-finance/norman-mcp-server) | **MIT** (1071 B, `626152334827`) | 66★ | 2026-12-01 | Accounting + tax as MCP tools, German SME focus. |
+| afip-facturacion | [alandaitch/afip-facturacion](https://github.com/alandaitch/afip-facturacion) | **MIT** (1068 B, `1fb70f5b7b26`) | 52★ | 2026-04-16 | 🇦🇷 Packaged as a **Claude Code skill**, not an SDK. |
+| invoice-mcp | [mdata-group/invoice-mcp](https://github.com/mdata-group/invoice-mcp) | **MIT** (1087 B, `f796e90375cd`) | 13★ | 2026-08-19 | 🇹🇼 Reads the official 發票存摺 invoice passbook. |
+| ksefnik | [CodeFormers-it/ksefnik](https://github.com/CodeFormers-it/ksefnik) | **MIT** (1071 B, `269a0f7f6c30`) | 13★ | 2026-05-27 | 🇵🇱 KSeF + MT940 bank reconciliation. |
+| conformo | [arsalmurad/conformo](https://github.com/arsalmurad/conformo) | **Apache-2.0** (11376 B, `79b981c13a90`) | 4★ | 2026-11-12 | Validates as well as creates — the rarer half. |
+| pdf-to-einvoice | [smart-byte/pdf-to-einvoice](https://github.com/smart-byte/pdf-to-einvoice) | **MIT** (1072 B, `d9f0ebcca933`) | 4★ | 2026-12-01 | PDF → EN 16931. Pushed the day of this pass. |
+| books-tax-mcp | [Blustripes/books-tax-mcp](https://github.com/Blustripes/books-tax-mcp) | **MIT** (1082 B, `c104fd8c1dd9`) | 1★ | 2026-11-27 | 🇺🇸 Nexus is the only fiscal question the US poses, and this is the only agent asking it. |
+| gst-einvoice-mcp | [411sst/gst-einvoice-mcp](https://github.com/411sst/gst-einvoice-mcp) | **MIT** (1076 B, `a7a1dafb1fe2`) | 0★ | 2026-09-16 | 🇮🇳 Zero stars, and the entire findable Indian open agent layer. |
+
+### Search trap found this week — and it is the automotive "tachograph" trap, reproduced
+
+Querying `mcp receipt` on GitHub returns **the coding-agent observability ecosystem**, not retail: *"Agents
+write the code. Axocoatl writes the receipt"* (74★, Apache-2.0), `griffinwork40/agent-afk` (67★), plus a
+McDonald's receipt-styled persona generator at 97★. The word **"receipt"** has been appropriated as the
+agent world's metaphor for an audit trail.
+
+This is the same failure class automotive logged when *"a tachograph for AI agents"* polluted its queries,
+and distinct from legal's `e-codex` → `codex` collision (that one was product-namespace tokenisation). It is
+now confirmed **across three industries**, which makes it a standing rule rather than an anecdote:
+**when an industry's core noun is also a generic word for "proof that something happened", the AI-tooling
+ecosystem will have taken it.** Defence: search the *regulatory* name (`dsfinv-k`, `mydata aade`, `zatca`,
+`atcud`, `rksv`), never the plain-English artefact.
+
+### Two "permissive" agents that are not
+
+- [DoubleH10/zatca-mcp](https://github.com/DoubleH10/zatca-mcp) — 738 B file containing only Apache-2.0's
+  **per-file appendix header**; no grant, no definitions, no patent clause. Matches `grep -i "apache
+  license"`; grants nothing.
+- [techtemplemy/mcp-myinvois](https://github.com/techtemplemy/mcp-myinvois) — genuinely **WTFPL**, verified
+  verbatim. Maximally permissive and maximally unacceptable to enterprise procurement.
+
 
 ## 2026-12-01 (pass 13) — the age-restricted sales & age-assurance plane
 

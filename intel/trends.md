@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -1874,3 +1874,93 @@ stars, forks, `pushed_at`, and **every licence, read as bytes** from `raw.github
 `sha256` recorded. The Commission's scope exclusion in trend 53 is a **direct quotation from the
 Commission's own `README.md`**, which is the single most load-bearing fact in this pass and the only
 regulatory-adjacent one that is primary.
+
+---
+
+## Added 2026-12-02 (pass 14) — the fiscal till plane
+
+### 58. Certification, not publication, is what decides whether open source exists
+
+The fleet has spent several passes refining one lesson. Cycle 16 and 18 said a published format is the moat.
+Legal pass 21 sharpened it: publication is necessary but not sufficient, and the real gate is whether an
+**unaccredited third party may transmit**. This plane moves the gate again, and the evidence is a seven-country
+comparison with two within-country controls (full tables in `repos/trending.md`).
+
+Transmission is not the gate. **Saudi Arabia** requires per-device cryptographic onboarding and 24-hour
+reporting to a government platform — stricter than Greece by any measure — and has the same abundant MIT
+ecosystem (170★ / 92★ / 65★ / 63★), because the merchant still *computes the signature*. **Germany** publishes
+DSFinV-K immaculately and has **zero** signing-side supply, because the signature must emerge from a
+BSI-certified device. What correlates with supply is a single binary: **must the signature come out of an
+artefact you are forbidden to build?**
+
+The corollary is the commercially useful part: when the answer is yes, open source does not vanish, it
+**migrates to the two surfaces the certified device cannot occupy** — the export/audit format and the printer.
+
+### 59. The uncertified half of the till carries ~5,000 permissive stars; the certified half carries zero
+
+Within one box, serving one transaction, with identical demand: ESC/POS printer libraries run
+[mike42/escpos-php](https://github.com/mike42/escpos-php) 2802★ (MIT), [python-escpos](https://github.com/python-escpos/python-escpos)
+1328★ (MIT, push 2026-11-30), [receiptline](https://github.com/receiptline/receiptline) 780★ (Apache-2.0),
+[erpnet/ErpNet.FP](https://github.com/erpnet/ErpNet.FP) 138★ (**0BSD**). Maintained permissive implementations
+of a fiscal secure element: **none, in any jurisdiction.** The printer is the part no state certifies. That is
+the entire difference.
+
+### 60. Italy is mid-transition, and it makes this plane falsifiable within a year
+
+Software fiscalisation became legally possible in Italy on **1 January 2026**, but the Agenzia delle Entrate's
+**PEM** and **PEL** components are still unavailable, so the physical Registratore Telematico remains
+required; the reported roadmap puts the gradual phase-out at **2027**, with technical specifications at
+**v11.2 (17 April 2026)**. Separately, since 1 January 2026 the RT must be permanently linked to the
+card-payment device.
+
+Italy's current open-source state is precisely the hardware-gated state — 32 repos for `corrispettivi`, best
+of them a dead scraper and a 2★ unlicensed reader. **If trend 58 is right, Italian permissive supply should
+rise from ~0 within two to four quarters of PEM/PEL shipping. If it does not, trend 58 is wrong.** This is
+the first dated, checkable prediction this KB has recorded on a licence/supply thesis, and a future pass can
+test it with one query.
+
+### 61. The United States has no fiscal receipt at all, and that is a positioning fact, not a gap
+
+In the US the till receipt is a commercial document, not a tax instrument: no device certification, no
+signature, no reporting. Supply follows exactly — the largest *open* artefact is
+[ejosterberg/open-sales-tax](https://github.com/ejosterberg/open-sales-tax) at **16★** (Apache-2.0, 11342 B,
+`d56671af90e0`), and the market is held by Avalara, TaxJar and TaxCloud. The real American question is
+**nexus** — which states a seller now owes tax in post-*Wayfair* — and the only agent asking it is
+[Blustripes/books-tax-mcp](https://github.com/Blustripes/books-tax-mcp) (MIT, 1★). Selling "fiscalisation"
+into North America is selling a solution to an obligation that does not exist; selling nexus determination
+and rate accuracy is selling the one that does.
+
+### 62. Greece separates reporting from the receipt, and that is why its code is the cleanest on the plane
+
+Greece's **myDATA** is a reporting and bookkeeping API, and reporting for B2C consumer sales flows through
+existing fiscal-register and digital-bookkeeping duties — **there is no mandatory B2C e-invoicing framework**.
+Nothing about the consumer receipt is certified at the code level, so the ecosystem behaves like an ordinary
+API ecosystem: [firebed/aade-mydata](https://github.com/firebed/aade-mydata) MIT 167★,
+[palavogikos-collab/myDATA](https://github.com/palavogikos-collab/myDATA) MIT 38★, and
+[ppapapetrou76/go-mydata-aade](https://github.com/ppapapetrou76/go-mydata-aade) under **CC0-1.0** — a
+public-domain dedication, more permissive than MIT. The POS–cash-register interconnection deadline passed in
+**February 2024**; the live 2026 question is myDATA B2B Phase 2, where sources disagree (see below).
+
+### Source-quality notes for this section
+
+- **The repository evidence in this section is primary and reproducible.** Stars, forks, `pushed_at`, SPDX
+  labels and licence **bytes** come from `search/repositories` and `raw.githubusercontent.com`, both of which
+  resolve from this environment. 50 licences were read as bytes with sha256.
+- **Every regulatory date in this section is secondary**, and most of it is vendor or tax-adviser commentary.
+  **All six primary regulator sources were unreachable** this pass (HTTP 000): `bundesfinanzministerium.de`,
+  `gesetze-im-internet.de/kassensichv`, `aade.gr/mydata`, `agenziaentrate.gov.it`, `zatca.gov.sa` and
+  `bzst.de`. This is the **eighth consecutive pass** in which the fleet could read no primary legal text.
+- **Germany's reform status is contested.** A January 2026 KassenSichV amendment is reported (new receipt and
+  TSE data fields; an e-invoice may replace the classic TSE receipt under conditions; EU taxameters in scope
+  from 2026). A **September 2026 bill, BT-Drucksache 21/8867**, is reported to propose a cash-register
+  obligation above **€100,000** annual turnover from **2028**, and a relaxation of the paper-receipt duty.
+  Sources disagree on how far this has progressed. **Do not quote the 2028 obligation as law.**
+- **Greece myDATA Phase 2 dates conflict**: one source says mandatory 1 October 2026 for remaining
+  established businesses; another says it slipped from 12 October 2026 to a window of 2 November 2026 –
+  31 January 2027 with AADE notification by 30 September 2026. Unresolved.
+- **ZATCA waves** are reported as Wave 23 (>SAR 750k, 31 March 2026), Wave 24 (>SAR 375k, 30 June 2026) and
+  Wave 25 (>SAR 187.5k, announced 24 July 2026, deadline 1 February 2027) — **all from vendor blogs, no
+  primary ZATCA page confirmed.** Sources also **disagree on whether ZATCA certifies individual POS
+  products**; one states explicitly that it does not. Penalty figures appear only in vendor material.
+- **Italy's PEM/PEL and 2027 roadmap** come from AssoSoftware-linked reporting and tax-adviser commentary,
+  which conflict with earlier 2025 sources that expected software to be usable from 1 January 2026.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -1890,3 +1890,132 @@ precisely because it measures rather than claims.
 - **No open-source trust-list monitor for revoked issuers** — the exact analogue of the gap the automotive
   KB found in the US ELD device registry, and the same shape of opportunity.
 
+
+---
+
+## 2026-12-02 (pass 14) — the fiscal till: foundations, sorted by where the state puts the gate
+
+This plane's repos only make sense when grouped by **what the state certifies**, not by language or stars.
+Four gate types produce four completely different supply pictures. All licences below were read as bytes
+(HTTP status + size + sha256).
+
+### Gate type 1 — the signature must come out of a certified device. Supply: none.
+
+Germany (**TSE** under KassenSichV), Italy (**RT**), Brazil–São Paulo (**SAT CF-e**), Argentina
+(**controlador fiscal**). You cannot write this component, because an open implementation would not hold
+the certificate. What exists instead is clients to somebody else's certified device:
+
+| Repo | Licence (bytes) | Traction | Last push | Note |
+|---|---|---|---|---|
+| [fiskaly/fiskaly-sdk-php](https://github.com/fiskaly/fiskaly-sdk-php) | ⚠️ **metadata-only MIT** — **no `LICENSE` file at all** (4 names × master/main/develop = 404); the grant exists solely as `"license": "MIT"` in `composer.json` | 8★ | **2021-05-12** | Cloud-TSE client. The whole `fiskaly/*` family (PHP, .NET, Node, Java, Swift, SMA) is dead, 5–8★ each. |
+| [Rocket-Quack/erpnext_tse](https://github.com/Rocket-Quack/erpnext_tse) | **GPL-3.0** (35149 B, `3972dc9744f6`) | 12★ | 2026-04-28 | TSE integration for ERPNext/POS. Alive, and copyleft — unusable in a closed deliverable without isolation (Pattern 11). |
+| [konfidas/TTC](https://github.com/konfidas/TTC) | ⚠️ **explicit non-licence** (199 B, `4e753b7500c5`) | 9★ | 2023-03-10 | KassenSichV TAR-archive analyser. The file says verbatim: *"This project does not follow any standard license. In case you would like to use this software or parts of it, please contact nt@konfidas.de."* |
+| [amosassis/cfe-printer](https://github.com/amosassis/cfe-printer) | none | 5★ | 2026-04-20 | Printing CF-e SAT documents (Brazil). |
+| [gdorsi44/scontrino-digitale](https://github.com/gdorsi44/scontrino-digitale) | none | 2★ | 2022-12-25 | Reading/creating electronic receipts from Italian Registratori Telematici. |
+
+### Gate type 2 — the state issues you a credential and you compute the signature yourself. Supply: rich.
+
+Saudi Arabia (**ZATCA/Fatoora** CSID), Chile (**CAF/TED**), Brazil (**NFC-e** certificate), Argentina
+(**ARCA/AFIP** web service), Peru (**SUNAT**). The cryptography is yours to implement; the authority only
+controls the credential. This is where the permissive ecosystem lives.
+
+| Repo | Licence (bytes) | Traction | Last push | Country / role |
+|---|---|---|---|---|
+| [Samuel-Oliveira/Java_NFe](https://github.com/Samuel-Oliveira/Java_NFe) | **MIT** (1072 B, `3bf9a7d536f9`) | 774★ | 2026-12-01 | 🇧🇷 NF-e **and NFC-e** (the consumer receipt) in Java. Largest permissive issuer on the plane. |
+| [SallaApp/ZATCA](https://github.com/SallaApp/ZATCA) | **MIT** (1108 B, `416c833b700d`) | 170★ | 2026-11-11 | 🇸🇦 Fatoora QR + Phase-2 helpers, maintained by a commerce platform. |
+| [Lanuti-Franco/facturador-ARCA](https://github.com/Lanuti-Franco/facturador-ARCA) | **MIT** (1070 B, `227e6b474e72`) | 172★ | 2026-08-16 | 🇦🇷 Issues Factura C on ARCA, returns a QR-bearing PDF. |
+| [LcsGrz/arcli](https://github.com/LcsGrz/arcli) | **MIT** (1063 B, `cccec0453a76`) | 128★ | **2026-12-02** | 🇦🇷 ARCA invoicing from the terminal. Pushed the day of this pass. |
+| [LaPyme/facturas](https://github.com/LaPyme/facturas) | **Apache-2.0** (11357 B, `c71d239df917`) | 114★ | 2026-11-30 | 🇦🇷 TypeScript SDK + CLI for ARCA. |
+| [wes4m/zatca-xml-js](https://github.com/wes4m/zatca-xml-js) | **MIT** (1070 B, `2c288ca58d08`) | 92★ | 2024-03-08 | 🇸🇦 Full Phase-2 implementation in JS. Dormant but complete. |
+| [ERPGulf/zatca_erpgulf](https://github.com/ERPGulf/zatca_erpgulf) | **MIT** (1064 B, `353310cde818`) | 65★ | 2026-11-21 | 🇸🇦 Phase-2 for Frappe/ERPNext. |
+| [Saleh7/php-zatca-xml](https://github.com/Saleh7/php-zatca-xml) | **MIT** (1064 B, `d38882cd6fdc`) | 63★ | 2026-04-05 | 🇸🇦 PHP generator for Fatoora invoices. |
+| [Winexnix/certificacion-core](https://github.com/Winexnix/certificacion-core) | **Apache-2.0** (11358 B, `cfc7749b96f6`) | 18★ | 2026-09-30 | 🇨🇱 **Boleta electrónica** (types 39/41): signature, TED/CAF stamp, folio request, SII certification set, SOAP+REST. **This repo corrects Pattern 10 — see the correction note below.** |
+| [thegreenter/xml](https://github.com/thegreenter/xml) | **MIT** (1073 B, `99f0745222da`) | 11★ | 2026-11-27 | 🇵🇪 UBL 2.0/2.1 generation for SUNAT electronic receipts. |
+
+### Gate type 3 — no signature, just a reporting API. Supply: rich, and the cleanest code on the plane.
+
+Greece (**myDATA**), Malaysia (**MyInvois**), Taiwan. The state publishes a REST API and asks you to report.
+Nothing is certified, so the ecosystem behaves like any other API ecosystem.
+
+| Repo | Licence (bytes) | Traction | Last push | Country / role |
+|---|---|---|---|---|
+| [firebed/aade-mydata](https://github.com/firebed/aade-mydata) | **MIT** (1095 B, `157cd75d1b44`) | 167★ | 2026-11-05 | 🇬🇷 The reference myDATA client. Handles the whole REST surface. |
+| [klsheng/myinvois-php-sdk](https://github.com/klsheng/myinvois-php-sdk) | **MIT** (1092 B, `5e3ae86d46da`) | 103★ | 2026-01-08 | 🇲🇾 MyInvois SDK for PHP. |
+| [palavogikos-collab/myDATA](https://github.com/palavogikos-collab/myDATA) | **MIT** (1092 B, `9ee44db56aa5`) | 38★ | 2026-09-24 | 🇬🇷 Issues via AADE timologio, keeps one JSON per invoice and the MARK. |
+| [ppapapetrou76/go-mydata-aade](https://github.com/ppapapetrou76/go-mydata-aade) | **CC0-1.0** (7048 B, `a2010f343487`) | 26★ | 2026-07-27 | 🇬🇷 Go SDK under a **public-domain dedication** — more permissive than MIT, no attribution at all. |
+| [oxygensuite/digital-client-list](https://github.com/oxygensuite/digital-client-list) | **MIT** (1069 B, `bb0507b9daa9`) | 16★ | 2026-03-23 | 🇬🇷 Greece's Digital Client List (DCL). |
+
+### Gate type 4 — no obligation at all. Supply: thin, and commercial.
+
+The **United States** has no fiscal-receipt obligation: the till receipt is a commercial document, not a tax
+instrument. There is nothing to certify and nothing to report, so no fiscal code exists. What exists instead
+is sales-tax *calculation*, and it is dominated by commercial APIs (Avalara, TaxJar, TaxCloud) with thin open
+connectors around them.
+
+| Repo | Licence (bytes) | Traction | Last push | Note |
+|---|---|---|---|---|
+| [ejosterberg/open-sales-tax](https://github.com/ejosterberg/open-sales-tax) | **Apache-2.0** (11342 B, `d56671af90e0`) | 16★ | 2026-11-23 | Self-hostable US sales-tax calculation API. The largest *open* artefact, at 16★. |
+| [Blustripes/books-tax-mcp](https://github.com/Blustripes/books-tax-mcp) | **MIT** (1082 B, `c104fd8c1dd9`) | 1★ | 2026-11-27 | Nexus checker as MCP. |
+| [Caderial15/OpenTaxRatesUS](https://github.com/Caderial15/OpenTaxRatesUS) | GPL-3.0 | 1★ | 2025-03-28 | Community rate database across jurisdictions. |
+
+### The layer every gate type shares, and the only one with real scale: the printer
+
+No jurisdiction certifies the receipt printer. It is therefore the one part of the till with a healthy
+permissive ecosystem — by two to three orders of magnitude over the certified components.
+
+| Repo | Licence (bytes) | Traction | Last push |
+|---|---|---|---|
+| [mike42/escpos-php](https://github.com/mike42/escpos-php) | **MIT** (1157 B, `eda0140ffe6d`) — API reports `NOASSERTION`, the bytes are plain MIT | 2802★ | 2026-08-08 |
+| [python-escpos/python-escpos](https://github.com/python-escpos/python-escpos) | **MIT** (1097 B, `e075f378f872`) | 1328★ | 2026-11-30 |
+| [receiptline/receiptline](https://github.com/receiptline/receiptline) | **Apache-2.0** (11357 B, `c71d239df917`) | 780★ | 2026-07-31 |
+| [erpnet/ErpNet.FP](https://github.com/erpnet/ErpNet.FP) | **0BSD** (651 B, `f12328d75e4b`) — see the licence note below | 138★ | **2026-12-01** |
+
+### The export/audit side: where German open source actually went
+
+The TSE cannot be built, but **DSFinV-K** — the published export format the tax auditor asks for — can. And
+that is exactly where the permissive German code is:
+
+| Repo | Licence (bytes) | Traction | Last push |
+|---|---|---|---|
+| [pretix/python-dsfinvk](https://github.com/pretix/python-dsfinvk) | **Apache-2.0** (11358 B, `cfc7749b96f6` — canonical) | 7★ | 2024-08-25 |
+| [opencore/dsfinvk-java](https://github.com/opencore/dsfinvk-java) | **Apache-2.0** (11353 B, `78e1e199b24c`) | 7★ | 2023-01-12 |
+| [pushery/tax-audit-export-for-laravel](https://github.com/pushery/tax-audit-export-for-laravel) | **MIT** (1064 B, `e90f70baf313`) | 2★ | **2026-11-28** |
+| [berohndo/tse_signature_verification](https://github.com/berohndo/tse_signature_verification) | **Apache-2.0** (11357 B, `c71d239df917`) | 4★ | 2021-09-06 |
+
+### ⚠️ Correction to Pattern 10, Chile — "there is no third option" was wrong, and two instrument errors caused it
+
+`compose/patterns.md` Pattern 10 states: *"The only maintained DTE core, `LibreDTE/libredte-lib-core`, is
+AGPL-3.0, and `factura electronica DTE SII stars:>=20` returns 0 … There is no third option as of
+2026-11-22."*
+
+The query was run honestly — **reproduced this pass, it still returns `total_count: 0`.** But the conclusion
+does not hold, and the reason is the query, not the market:
+
+1. **The star floor cut the answer.** `stars:>=20` excluded
+   [Winexnix/certificacion-core](https://github.com/Winexnix/certificacion-core), which has **18★**. Off by two.
+2. **The wrong word was searched.** In Chile a *factura* is the B2B invoice; a **boleta** is the B2C retail
+   receipt. On a *retail* plane the KB searched the business-to-business term. `boleta electronica SII`
+   returns **23 repos**.
+
+`Winexnix/certificacion-core` is **Apache-2.0** (read as bytes), handles signing, TED/CAF stamping, folio
+requests, the SII certification set and both SOAP (certification) and REST (production) for boleta types
+39/41, and was pushed 2026-09-30. **Pattern 10's Chile guidance should now read: a permissive option exists.**
+Two caveats to carry into a SOW: the Apache-2.0 `NOTICE` file must be retained (the author asks for credit
+explicitly), and the README declares *"mantenimiento cerrado"* — only the author merges to `main`, so this is
+a **bus-factor-1 dependency**. Vendor it and plan to maintain your fork.
+
+### ⚠️ Licence note — `erpnet/ErpNet.FP` is 0BSD, and the discriminator is a single absent clause
+
+The GitHub API labels it `0BSD`. A first-400-bytes regex reads the file's opening words and says **ISC**,
+because 0BSD *is* ISC with one clause deleted. The deleted clause is the whole point:
+
+- **ISC** grants use "…is hereby granted, **provided that** the above copyright notice and this permission
+  notice **appear in all copies**."
+- This file grants use "…is hereby granted." — full stop. Measured: `provided that` → **0 occurrences**,
+  `appear in all copies` → **0 occurrences**.
+
+So it is genuinely **0BSD — no attribution obligation whatsoever**, the single most permissive artefact on
+this plane, and it is a maintained (2026-12-01) cross-platform HTTP server for driving fiscal printers.
+**Rule for the fleet: among the permissive micro-licences, the distinguishing feature is the presence or
+absence of one subordinate clause, which no opening-words match can see.** The API label was right here and
+the byte-prefix heuristic was wrong — the first time in this KB's record that ordering has occurred.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,83 @@ updated: 2026-12-01
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-02 (pass 14) — the fiscal till infrastructure plane: a four-country natural experiment
+
+**The finding.** Across seven jurisdictions with the *same* obligation — record and prove every retail sale —
+open-source supply is predicted almost perfectly by **where the state requires the signature to be produced**,
+and not at all by how well the format is published. Measured this week:
+
+| Jurisdiction | Gate the state imposes | Best permissive repo, maintained | Traction |
+|---|---|---|---|
+| 🇸🇦 Saudi (ZATCA/Fatoora) | Authority issues a credential (CSID); you sign in software | [SallaApp/ZATCA](https://github.com/SallaApp/ZATCA) **MIT** (1108 B, `416c833b700d`) | **170★** |
+| 🇧🇷 Brazil (NFC-e) | Certificate; you sign in software | [Samuel-Oliveira/Java_NFe](https://github.com/Samuel-Oliveira/Java_NFe) **MIT** (1072 B, `3bf9a7d536f9`) | **774★** |
+| 🇦🇷 Argentina (ARCA web service) | Web-service credential; you sign | [Lanuti-Franco/facturador-ARCA](https://github.com/Lanuti-Franco/facturador-ARCA) **MIT** (1070 B, `227e6b474e72`) | **172★** |
+| 🇬🇷 Greece (myDATA) | No signature — a REST reporting API | [firebed/aade-mydata](https://github.com/firebed/aade-mydata) **MIT** (1095 B, `157cd75d1b44`) | **167★** |
+| 🇲🇾 Malaysia (MyInvois) | No signature — a REST reporting API | [klsheng/myinvois-php-sdk](https://github.com/klsheng/myinvois-php-sdk) **MIT** (1092 B, `5e3ae86d46da`) | **103★** |
+| 🇩🇪 Germany (KassenSichV) | **Certified hardware TSE** | *none exists* — only dead vendor clients (fiskaly, 5–8★, last push 2021) | **0★** |
+| 🇮🇹 Italy (RT) | **Certified hardware RT** | *none exists* — best is a 2★ unlicensed reader | **0★** |
+| 🇦🇷 Argentina (controlador fiscal) | **Certified hardware** | *none exists* — query returns 3 repos, all 0★, all false friends | **0★** |
+
+### The two controls that make this more than a correlation
+
+**1. Argentina is a within-country control, and it is the cleanest in the fleet's record.** Argentine
+retailers may discharge the *same* obligation by either route: a certified `controlador fiscal` **or**
+electronic invoicing through the ARCA/AFIP web service. Same country, same tax authority, same duty, same
+demand — only the gate differs. Hardware route: **0 repos**. Web-service route: **4 repos at 172★ / 128★ /
+114★ / 52★, three of them pushed within three days of this pass**, mostly MIT and Apache-2.0. Demand is held
+constant by construction; only certification varies.
+
+**2. Germany is a within-country control on the other axis.** The same statute produces opposite supply
+depending on which artefact it governs. The **signing device** (TSE) → nothing. The **export format**
+(DSFinV-K), fully published by the tax administration → three permissive, maintained libraries:
+[pretix/python-dsfinvk](https://github.com/pretix/python-dsfinvk) Apache-2.0 (11358 B, `cfc7749b96f6`),
+[opencore/dsfinvk-java](https://github.com/opencore/dsfinvk-java) Apache-2.0 (11353 B, `78e1e199b24c`),
+[pushery/tax-audit-export-for-laravel](https://github.com/pushery/tax-audit-export-for-laravel) **MIT**
+(1064 B, `e90f70baf313`, pushed **2026-11-28**).
+
+### This refines the fleet's standing lesson — and moves the gate
+
+Legal pass 21 concluded: *publishing the format is necessary but not sufficient; what decides is whether an
+**unaccredited third party may transmit**.* This plane shows transmission is **not** the gate either. Saudi
+requires per-device cryptographic onboarding and 24-hour reporting — far stricter than Greece — and has the
+*same* rich MIT ecosystem, because the merchant still computes the signature. Meanwhile Germany publishes
+DSFinV-K immaculately and has zero signing-side supply.
+
+> **The gate is where the signature must be produced.** If the state issues a credential and lets you
+> compute the signature, open source flourishes however strict the format. If the signature must emerge from
+> a certified device, open source cannot exist on the signing side however well the format is published — and
+> it migrates to the two places the device cannot reach: **the export/audit format and the printer.**
+
+### The printer measurement
+
+No jurisdiction certifies the receipt printer. It is consequently the only part of the till with scale:
+
+| Repo | Licence (bytes) | Traction | Push |
+|---|---|---|---|
+| [mike42/escpos-php](https://github.com/mike42/escpos-php) | **MIT** (1157 B, `eda0140ffe6d`); API says `NOASSERTION`, bytes say MIT | 2802★ | 2026-08-08 |
+| [python-escpos/python-escpos](https://github.com/python-escpos/python-escpos) | **MIT** (1097 B, `e075f378f872`) | 1328★ | 2026-11-30 |
+| [receiptline/receiptline](https://github.com/receiptline/receiptline) | **Apache-2.0** (11357 B, `c71d239df917`) | 780★ | 2026-07-31 |
+| [erpnet/ErpNet.FP](https://github.com/erpnet/ErpNet.FP) | **0BSD** (651 B, `f12328d75e4b`) — no attribution obligation at all | 138★ | **2026-12-01** |
+
+Maintained permissive stars on the **uncertified** component of the till: **~5,000**. On the **certified**
+component: **zero**. Same box, same transaction, same buyers.
+
+### A dated, falsifiable prediction — Italy, 2027
+
+Italy is the one jurisdiction mid-transition. Software fiscalisation became **legally possible on
+1 January 2026**, but the Agenzia delle Entrate's two components (**PEM** and **PEL**) are **not yet
+available**, so the physical Registratore Telematico is still required; reporting points to **2027** for the
+gradual phase-out, with technical specifications at **v11.2 (17 April 2026)**. Italy's GitHub state today is
+exactly the hardware-gated state: 32 repos for `corrispettivi`, best entries a dead scraper and a 2★
+unlicensed reader.
+
+**Prediction:** if the gate is certification rather than demand or format quality, then when PEM/PEL actually
+ship and software fiscalisation becomes available, **Italy's permissive supply should rise from ~0 within two
+to four quarters.** If it stays at zero after software fiscalisation is live, the thesis in this section is
+wrong and should be retired. A future pass can check this with one query. *(Sources are vendor and
+tax-adviser commentary and they conflict on dates — see the source-grade block in `intel/market.md`.)*
+
 
 ## 2026-12-01 (pass 13) — the age-assurance infrastructure plane
 

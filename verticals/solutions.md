@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -860,3 +860,67 @@ Named for competitive awareness; none is open source and none was verified beyon
 distinguishing feature they sell is **indemnity**, not technology — which is precisely why the US market
 (29 statutes, no published format) is a vendor market and the EU market is not. See `intel/market.md`.
 
+
+---
+
+## 2026-12-02 (pass 14) — the fiscal till plane: real platforms you can put a lawful till on
+
+### The platform artefacts located, and what each one actually gives you
+
+| Platform | Repo | Licence (bytes) | Traction | Push | Role on this plane |
+|---|---|---|---|---|---|
+| **Open Source Point of Sale** | [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | ⚠️ **MIT + two appended obligations** (2537 B, `d0feb2cbd116`) — read the warning below | 4542★ | 2026-12-01 | The till itself: PHP/CodeIgniter 4, multi-tier tax modelled, sales/inventory/customers. |
+| **ErpNet.FP** | [erpnet/ErpNet.FP](https://github.com/erpnet/ErpNet.FP) | **0BSD** (651 B, `f12328d75e4b`) | 138★ | **2026-12-01** | A cross-platform HTTP server that drives **certified fiscal printers** — the correct way to touch a certified device from code you own. |
+| **ERPNext / Frappe localisations** | [ERPGulf/zatca_erpgulf](https://github.com/ERPGulf/zatca_erpgulf) **MIT** (1064 B, `353310cde818`) 65★ · [ERPGulf/myinvois](https://github.com/ERPGulf/myinvois) MIT 32★ · [Rocket-Quack/erpnext_tse](https://github.com/Rocket-Quack/erpnext_tse) **GPL-3.0** (35149 B, `3972dc9744f6`) 12★ | mixed | — | 2026 | The one platform with *per-country* fiscal apps. Note the licence split: the Gulf apps are MIT, the German TSE app is GPL-3.0. |
+| **Balaka** | [artivisi/balaka](https://github.com/artivisi/balaka) | **Apache-2.0** (10774 B, `88f42951abba`) | 48★ | 2026-11-24 | 🇮🇩 Indonesian SME accounting (Spring Boot 4 + Postgres), the Coretax-era substrate. |
+| **Dontesta Fisco Hub** | [amusarra/dontesta-fisco-hub](https://github.com/amusarra/dontesta-fisco-hub) | **MIT** (1086 B, `49818b59bb12`) | 4★ | 2026-11-03 | 🇮🇹 Local management/analysis of FatturaPA **and Corrispettivi Telematici** — the only permissive Italian artefact found that touches the receipt side. |
+
+### ⚠️ The platform warning that changes a white-label engagement — `opensourcepos` is not plain MIT
+
+The KB's own **Pattern 10** names `opensourcepos` as the till for the zero-copyleft LATAM build and concludes
+*"Total copyleft obligation of this build: none."* The copyleft statement is correct. The implication that the
+build is obligation-free is **not**. Reading the 2537-byte `LICENSE` (standard MIT is ~1070 B) shows the MIT
+text followed by 26 copyright lines and then **two appended clauses**:
+
+> *"Additionally, you cannot claim copyright or ownership of the Software."*
+>
+> *"The footer signatures with version, hash and URL link to the official website of the project MUST BE
+> RETAINED, MUST BE VISIBLE IN EVERY PAGE and CANNOT BE MODIFIED."* — in the format
+> `"© 2010 - current year · opensourcepos.org · version - commit"` or `"Open Source Point of Sale"`.
+
+**This is a non-removable third-party brand mark on every screen of the client's till.** It is not copyleft
+and it does not reach your other code, but it is flatly incompatible with a white-labelled POS delivered
+under a retailer's own brand — which is the normal shape of this engagement. Consequences to carry:
+
+- **Raise it before the SOW, not during UAT.** The remedy is a licence conversation with the maintainers, a
+  negotiated exception, or a different till — all cheap in week one and expensive in month six.
+- **GitHub's API reports `NOASSERTION` for this repo, and the API is right.** A `grep -i mit` tabulates it
+  as plain MIT. This is the **second** time in the fleet's record that `NOASSERTION` was *informative* rather
+  than noise (legal pass 21 found the first, `lexguard-mcp`), and the obligation here is heavier: that one
+  wanted credit in product documentation, this one wants an unmodifiable mark on every page.
+- It is a **new licence failure mode for the register: MIT-plus-unmodifiable-UI-attribution.**
+
+### What to compose instead, by gate type
+
+The platform question on this plane has a different answer per jurisdiction, because the gate differs:
+
+1. **Certified-device countries (🇩🇪 🇮🇹 🇧🇷-SP 🇦🇷-controlador).** Do **not** look for an open fiscal core —
+   it cannot exist. Buy the certified device or cloud TSE, drive it through **ErpNet.FP (0BSD)** or the
+   vendor's own SDK, and put your IP in the till, the export and the agent layer. Own the **DSFinV-K**
+   export outright (permissive libraries exist, see `repos/foundations.md`) — it is the artefact the auditor
+   actually reads, and the one place in a German engagement where open source is both legal and good.
+2. **Credential countries (🇸🇦 🇨🇱 🇧🇷-NFC-e 🇦🇷-ARCA 🇵🇪).** Compose entirely from permissive libraries;
+   there is no device to buy. This is the only group where a fully open lawful till is achievable.
+3. **Reporting-API countries (🇬🇷 🇲🇾 🇹🇼).** Thinnest integration of all — a REST client and a queue.
+   `firebed/aade-mydata` (MIT) or `klsheng/myinvois-php-sdk` (MIT) and you are substantially done.
+4. **🇺🇸 No fiscal obligation at all.** Do not sell fiscalisation into North America. Sell **nexus and
+   rate determination**, where the real work is, and expect to integrate a commercial API rather than
+   replace it.
+
+### The proprietary market this would displace
+
+Certified-device jurisdictions are served by **fiskaly** and **fiskaltrust** (cloud TSE / middleware, both
+publish MIT client stubs while the certified component stays closed — the licence pattern tells you exactly
+where the moat is), Italy by the registered RT manufacturers, Brazil-SP by SAT device vendors, and the US
+sales-tax layer by **Avalara, TaxJar and TaxCloud**. In every case the open connectors exist and the
+certified or data-holding core does not — which is the commercial shape of this entire plane.

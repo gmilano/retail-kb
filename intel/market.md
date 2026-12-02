@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -11,6 +11,40 @@ updated: 2026-12-01
 > single invented number. Treat percentages from vendor blogs as directional.
 >
 > *This file previously held a placeholder player row plus "To research" in three of four regions.*
+
+## 🔬 Source grade — added 2026-12-02 (pass 14). Read before quoting anything below.
+
+This file mixes two kinds of claim with very different reliability. They are separated here so a reader does
+not inherit a vendor blog's confidence when quoting a repository fact, or vice versa.
+
+**Primary and reproducible — repository evidence.** Stars, forks, `pushed_at`, SPDX labels and **licence
+bytes** resolve from this environment and were measured, not inferred. This pass read **50 licence files** via
+`raw.githubusercontent.com`, recording **HTTP status + byte size + sha256** for each, and confirmed **one
+licence genuinely absent** (`fiskaly/fiskaly-sdk-php`, 4 filenames x 3 branches = 12 x HTTP 404). Every
+repository URL introduced by this pass — **62 of them** — was then resolved with `git ls-remote`, **0 dead**,
+and the resolved set was cross-checked against the addresses actually present in the diff. The method rule, inherited from the fleet and applied
+throughout: **the test is the HTTP code *and* the size, never the truth or falsity of the response body** —
+a 200 carrying 0 bytes is not a 404, and a file that exists can still grant nothing.
+
+**Secondary and contested — every regulatory date and every adoption percentage.** Almost all of it is vendor
+blogs, ERP resellers, tax advisers and consultancies. Specifically:
+
+- **All six primary regulator sources were unreachable (HTTP 000)** this pass: `bundesfinanzministerium.de`,
+  `gesetze-im-internet.de/kassensichv`, `aade.gr/mydata`, `agenziaentrate.gov.it`, `zatca.gov.sa`, `bzst.de`.
+  This is the **eighth consecutive pass** across the fleet in which no primary legal text could be read. No
+  statutory date in this file has been verified against the statute.
+- **Known conflicts, left as conflicts rather than averaged:** Germany's 2028 cash-register proposal
+  (BT-Drucksache 21/8867) versus the in-force January 2026 amendment; Greece myDATA Phase 2 (1 October 2026
+  versus a 2 November 2026 – 31 January 2027 window); Italy's PEM/PEL availability (2026 legal possibility
+  versus a 2027 practical roadmap); whether ZATCA certifies individual POS products (sources directly
+  contradict each other).
+- **Frontline AI adoption figures still conflict by a factor of two** (BCG 74% versus UKG 33%), as recorded in
+  `intel/trends.md`. North America remains the weakest-sourced region.
+
+**Channel defects still active, recorded so the next pass does not rediscover them.** `curl -sI` on
+`github.com` returns **403 for every repository, real or not** — never read that as a 404 (pass 12's method
+note). `gh api repos/{owner}/{repo}` is **refused** for repositories not attached to the session, while
+`search/repositories` returns the same fields for the same repositories and is allowed.
 
 ## Market size — treat as a range, not a number
 
@@ -600,6 +634,51 @@ adult content comes from a vendor with a commercial interest in that being true.
 **Canadian** federal or provincial age-verification duties for retail beyond Quebec Law 25's minors
 provisions (for which an MIT Laravel package exists). **A US engagement needs counsel per state; this KB
 is not a substitute for a 29-state survey.**
+
+#### Added 2026-12-02 (pass 14) — the fiscal till plane: the region with no obligation, and why that is the pitch
+
+**The structural fact.** The United States has **no fiscal-receipt regime at all.** There is no certified
+cash-register device, no mandated signature, no transaction reporting to a tax authority. A till receipt is a
+commercial document. Sales tax is assessed at state and local level and settled on a periodic return, not at
+the moment of sale.
+
+**Supply follows exactly, and the measurement is unambiguous.** Searched 2026-12-02:
+
+| Artefact | Repo | Licence (bytes) | Traction | Push |
+|---|---|---|---|---|
+| Sales-tax calculation API, self-hostable | [ejosterberg/open-sales-tax](https://github.com/ejosterberg/open-sales-tax) | **Apache-2.0** (11342 B, `d56671af90e0`) | 16★ | 2026-11-23 |
+| Nexus checker as MCP server | [Blustripes/books-tax-mcp](https://github.com/Blustripes/books-tax-mcp) | **MIT** (1082 B, `c104fd8c1dd9`) | 1★ | 2026-11-27 |
+| Community rate database | [Caderial15/OpenTaxRatesUS](https://github.com/Caderial15/OpenTaxRatesUS) | GPL-3.0 | 1★ | 2025-03-28 |
+| Rates + nexus thresholds + SaaS taxability dataset | [cboxdk/us-tax-dataset](https://github.com/cboxdk/us-tax-dataset) | `NOASSERTION` | 3★ | 2026-09-21 |
+
+The largest open artefact on the entire American fiscal plane has **16 stars**. The market is held by
+**Avalara, TaxJar and TaxCloud**, and the open repos are mostly connectors *into* those APIs
+([solidusio-contrib/solidus_tax_cloud](https://github.com/solidusio-contrib/solidus_tax_cloud) BSD-3-Clause,
+[onepica/avatax](https://github.com/onepica/avatax) 29★ dead since 2020).
+
+**The opportunity, stated as a refusal first.** Do not sell fiscalisation into North America — there is no
+obligation to discharge, and a proposal that implies one will not survive a CFO conversation. Sell the
+question the region actually poses:
+
+1. **Nexus determination.** Post-*Wayfair* economic-nexus thresholds vary by state and change; knowing *where
+   you have newly become liable* is the genuine recurring problem, and the only agent addressing it openly has
+   one star. An MCP-exposed nexus service over a maintained threshold dataset is a small, high-value build.
+2. **Rate and taxability accuracy as an audit artefact.** The commercial APIs answer the rate question; almost
+   nobody retains defensible evidence of *why* a given rate was applied to a given SKU on a given date.
+   That evidence pack is the deliverable, and it is the same shape as the EU evidence files this KB has
+   recommended on four other planes.
+3. **Be the integrator, not the replacement.** Expect to wrap Avalara/TaxJar rather than displace them. The
+   margin is in SKU-level taxability mapping and exemption-certificate handling, which no API does for you.
+
+**Adoption context (secondary, vendor and consultancy sources).** A Coresight survey of 100 North American
+retail executives at $500m+ revenue reports **49% of US retailers holding paid AI subscriptions in August
+2026, up from 11% two years earlier**, with governance lagging deployment. Retail media is highly
+concentrated: EMARKETER reports **Amazon Ads and Walmart Connect capturing 89.5% of incremental spend in
+2026**. No North American AI rule specific to retail was located this pass.
+
+**⚠️ Region gap, declared rather than implied.** No Canadian or Mexican fiscal-till obligation was examined
+on this plane. **Mexico is in fact a credential jurisdiction (CFDI/SAT)** and belongs with the LATAM analysis
+below, not with the US — the KB already covers its libraries in Pattern 10. Canada was not searched.
 
 ### EMEA
 
@@ -1227,6 +1306,84 @@ automotive KB's pass-19 lesson predicts.
   proofs with a plain fallback on unsupported devices. Reported by one source; the spec repository
   publishes no tags via the API. **Do not quote this.**
 
+#### Added 2026-12-02 (pass 14) — the fiscal till plane: the region that proves certification, not publication, is the gate
+
+**This is the richest region on the plane and the one with the sharpest internal contradiction.** Full tables
+in `repos/foundations.md` and `repos/trending.md`; the regional argument is here.
+
+**Germany is a controlled experiment inside one statute.** KassenSichV imposes two duties on the same
+retailer. The first requires every transaction to be signed by a **certified TSE** — a BSI-certified security
+module. The second requires the records to be exportable in **DSFinV-K**, a format the tax administration
+publishes in full. Open-source supply splits perfectly along that line:
+
+| Same statute, different artefact | Is it certified? | Permissive, maintained supply |
+|---|---|---|
+| TSE — the signing device | **Yes** | **None.** Only vendor clients: the whole `fiskaly/*` family at 5–8★, last pushed **2021**. The one living integration, [Rocket-Quack/erpnext_tse](https://github.com/Rocket-Quack/erpnext_tse), is **GPL-3.0** (35149 B, `3972dc9744f6`). |
+| DSFinV-K — the export format | No | **Three.** [pretix/python-dsfinvk](https://github.com/pretix/python-dsfinvk) Apache-2.0 (11358 B), [opencore/dsfinvk-java](https://github.com/opencore/dsfinvk-java) Apache-2.0 (11353 B), [pushery/tax-audit-export-for-laravel](https://github.com/pushery/tax-audit-export-for-laravel) **MIT** (1064 B, push **2026-11-28**). |
+
+**Saudi Arabia is the counter-case that kills the simpler explanation.** ZATCA/Fatoora Phase 2 is *stricter*
+than Germany on paper — per-device cryptographic onboarding, signed simplified invoices, reporting within 24
+hours — yet it has the region's richest permissive ecosystem: [SallaApp/ZATCA](https://github.com/SallaApp/ZATCA)
+MIT 170★, [wes4m/zatca-xml-js](https://github.com/wes4m/zatca-xml-js) MIT 92★,
+[ERPGulf/zatca_erpgulf](https://github.com/ERPGulf/zatca_erpgulf) MIT 65★,
+[Saleh7/php-zatca-xml](https://github.com/Saleh7/php-zatca-xml) MIT 63★. The difference is not strictness and
+not format quality: **ZATCA issues the merchant a credential and lets the merchant compute the signature.**
+
+**Greece is the clean low-gate case.** myDATA is a reporting API with no certified artefact, and
+[firebed/aade-mydata](https://github.com/firebed/aade-mydata) (MIT, 167★) is the best-maintained national
+fiscal client in EMEA. [ppapapetrou76/go-mydata-aade](https://github.com/ppapapetrou76/go-mydata-aade) is
+**CC0-1.0** — a public-domain dedication. Note that Greece has **no mandatory B2C e-invoicing framework**;
+consumer sales report through fiscal-register and bookkeeping duties.
+
+**Austria and Portugal are the instructive middles.** Austria's RKSV produces vendor repos
+([A-Trust/RKSV](https://github.com/A-Trust/RKSV) **MIT**, 1064 B `c72b11e254d9`, 25★ — *documents and examples
+for A-Trust's own solution*) plus an **AGPL-3.0** verifier, [ztp-at/RKSV](https://github.com/ztp-at/RKSV):
+again, audit-side open, signing-side vendor. Portugal certifies the **software** rather than hardware, and the
+result is a thin accessory layer of small-but-living MIT tools around the published QR/**ATCUD** string
+([marotoweb/cajuscan_app](https://github.com/marotoweb/cajuscan_app) 22★ push 2026-11-17,
+[AndreBaltazar8/abla-saft](https://github.com/AndreBaltazar8/abla-saft) MPL-2.0 push 2026-11-28) while the
+certified invoicing itself remains vendor SDKs. **Certified hardware kills open source; certified software
+leaves an accessory layer; a credential or a plain API leaves a full ecosystem.**
+
+#### ✅ Debt discharged: the "e-Kasa" claim this KB flagged as unverified is now confirmed conflated
+
+Line ~683 of this file records a vendor claim that Germany's 2027 B2B rules include *"**e-Kasa**
+fiscalisation for B2C retail (aggregated under €3K)"*, flagged as *"not verified and probably conflated"* with
+the instruction not to put it in a German proposal. **That flag was correct, and the conflation is now
+demonstrated rather than suspected:**
+
+- **e-Kasa is Slovak.** The only real implementations are Slovak-language clients to a Slovak API —
+  [ninedigit/ekasa-clientphp](https://github.com/ninedigit/ekasa-clientphp) (**MIT**, 1067 B, `d52479c59e64`,
+  push 2026-11-25), described as *"PHP klientská knižnica pre prístup k eKasa API"*, plus
+  `ninedigit/ekasa-cloud`. Germany's POS fiscalisation regime is **KassenSichV/TSE**, which has an entirely
+  separate repository population with no overlap.
+- **The €3K threshold does not appear anywhere.** What German sources do report is a September 2026 bill
+  (**BT-Drucksache 21/8867**) proposing a cash-register obligation above **€100,000** annual turnover from
+  **2028** — a different number, a different mechanism and a different year. The €3,000 aggregation figure
+  has no located source. **Treat it as unsupported, not merely unverified.**
+- **Search trap worth recording:** querying `e-kasa` on GitHub returns **TP-Link Kasa smart-home products**
+  (`kasa_exporter`, `KasaEnergyLogger`, smart-plug Prometheus exporters), because the hyphen tokenises and
+  `kasa` collides with a consumer-electronics brand. Searching `ekasa` unhyphenated finds the Slovak clients.
+  This is the same class as legal pass 21's `e-codex` → `codex` collision, with a home-automation namespace in
+  place of an AI-product one.
+
+#### Opportunities, EMEA
+
+1. **Own the DSFinV-K export in German engagements.** It is the artefact the auditor reads, permissive
+   libraries exist, and it is the one component of a German till where open source is both lawful and good.
+   Pair it with a bought cloud TSE driven through **ErpNet.FP (0BSD)**.
+2. **Build the ZATCA wave pipeline.** Waves are threshold-driven and still descending (reported Wave 25 at
+   >SAR 187.5k, deadline 1 February 2027), so a steady population of mid-size Saudi retailers is being pulled
+   into Phase 2 on a known schedule. The permissive libraries are mature; the work is onboarding per device
+   and reporting reliability.
+3. **Greece and Malaysia as the low-cost reference build.** A reporting-API integration is days, not months.
+   Use it to earn the harder certified-device work.
+4. **Sell the licence literacy.** Three artefacts on this plane are mislabelled in ways that cost money:
+   `opensourcepos` (MIT **plus an unmodifiable footer on every page** — see `verticals/solutions.md`),
+   `konfidas/TTC` (a `LICENSE` file that explicitly refuses to be a licence and names a commercial contact),
+   and `fiskaly/fiskaly-sdk-php` (MIT asserted only in `composer.json`, **no licence file in the tree**).
+   Arriving able to explain these is free differentiation, exactly as the Oxalis/EUPL argument was in cycle 8.
+
 ### ⚠️ The finding that should change how a studio pitches this region
 
 Read first-hand from the Commission's own `README.md`, line 6:
@@ -1844,6 +2001,61 @@ disagree**.
   of up to **AUD 109.2 million**. The difference is *probably* the doubling under Act No. 83, but **no
   source confirms that linkage.**
 - eSafety is investigating **five platforms**: Facebook, Instagram, Snapchat, TikTok and YouTube.
+
+#### Added 2026-12-02 (pass 14) — the fiscal till plane: the reporting-API region, plus the largest mandate with the smallest ecosystem
+
+**APAC splits cleanly into two groups on this plane, and the split is the same one that explains Europe.**
+
+**Group 1 — reporting APIs, healthy permissive supply.** No certified artefact, so ordinary API ecosystems:
+
+| Country | System | Best permissive repo | Licence (bytes) | Traction | Push |
+|---|---|---|---|---|---|
+| 🇲🇾 Malaysia | MyInvois | [klsheng/myinvois-php-sdk](https://github.com/klsheng/myinvois-php-sdk) | **MIT** (1092 B, `5e3ae86d46da`) | 103★ | 2026-01-08 |
+| 🇹🇼 Taiwan | 電子發票 | [paid-tw/einvoice](https://github.com/paid-tw/einvoice) | **MIT** (1066 B, `e6d60d156efd`) | 159★ | 2026-11-27 |
+| 🇹🇼 Taiwan | 發票存摺 passbook | [mdata-group/invoice-mcp](https://github.com/mdata-group/invoice-mcp) | **MIT** (1087 B, `f796e90375cd`) | 13★ | 2026-08-19 |
+| 🇮🇩 Indonesia | Coretax era | [artivisi/balaka](https://github.com/artivisi/balaka) | **Apache-2.0** (10774 B, `88f42951abba`) | 48★ | 2026-11-24 |
+
+`paid-tw/einvoice` deserves specific attention: it is **one vendor-agnostic interface over Amego, ECPay,
+ezPay and the Ministry of Finance platform**. That abstraction — one API over four providers plus the state —
+is the best-designed artefact found anywhere on this plane and the right template for a multi-country build.
+Malaysia's permissive layer also has an important wrinkle: the most permissive artefact,
+[techtemplemy/mcp-myinvois](https://github.com/techtemplemy/mcp-myinvois), is **WTFPL** (454 B, verified
+verbatim) — legally maximal, and the one licence enterprise procurement refuses on the name alone. Budget a
+rewrite, not a licence argument.
+
+**Group 2 — India: the largest e-invoicing mandate in the world by transaction count, and almost no open
+ecosystem.** `gst einvoice india` returns **3 repositories, all with 0 stars**. The entire findable open agent
+layer is [411sst/gst-einvoice-mcp](https://github.com/411sst/gst-einvoice-mcp) (**MIT**, 1076 B,
+`a7a1dafb1fe2`), which converts GST invoices to government INV-01 JSON and reports what it could not map.
+Vietnam is similar and worse-licensed: the `hoadondientu.gdt.gov.vn` tooling is a handful of unlicensed
+VBA/PowerShell scrapers, with only [cuongtranba/vietnam-accounting-skills](https://github.com/cuongtranba/vietnam-accounting-skills)
+(MIT, 3★) packaged as an agent skill.
+
+**This is the plane's one genuine anomaly, and it should be stated as such rather than smoothed over.** India
+has enormous demand, a published API and no certified-device requirement, so trend 58 predicts a rich
+ecosystem — and there is none. The most likely explanation is that Indian GSP/ASP intermediation is handled
+by a licensed commercial tier (GST Suvidha Providers) that absorbs the integration work, which would make
+India a *transmission*-gated market after all and so a case for legal pass 21's framing rather than against
+it. **This was not verified this pass. It is the single highest-value follow-up on this plane.**
+
+#### Opportunities, APAC
+
+1. **Build the multi-country abstraction, and copy Taiwan's design.** APAC is the only region where one
+   reporting-API client genuinely serves several countries. `paid-tw/einvoice`'s provider-agnostic shape is
+   the pattern; extend it across MyInvois and myDATA rather than writing a third bespoke client.
+2. **India is an open field with a caveat.** No open competition at all for the world's largest mandate. The
+   caveat is the GSP question above — settle it before scoping, because if transmission requires a licensed
+   GSP the deliverable is an integration with one, not a replacement for it.
+3. **Indonesia's Coretax transition is early.** `artivisi/balaka` (Apache-2.0) is a credible SME accounting
+   substrate and the Coretax XML tooling is embryonic (`FSA-G/coretax-xml`, MIT, 2★) — a good moment to
+   establish a position.
+
+**Adoption context (secondary, consultancy sources).** Deloitte reports **~29% of APAC retailers adopting
+agentic AI today, expected to reach 76% within two years**, and the region driving roughly two-thirds of new
+global retail sales over five years. Bain's NRF APAC read is that *the technology is ready, organisations are
+not*. KPMG characterises **Singapore** as favouring voluntary, accountability-based AI governance over
+prescriptive rules. **⚠️ Declared gap:** no China, Japan or Australia fiscal-till obligation was examined, and
+these consultancy figures are vendor-published and unaudited.
 
 ### ⚠️ The finding that makes this region incompatible with the EU design
 
@@ -2532,6 +2744,89 @@ already enforceable.**
   nothing to do with age gates.
 - **Colombia: Ley 2489** is a parallel age-verification law. Not examined in detail this pass.
 - Brazil's general AI bill (**PL 2.338/2023**) remains **pending**.
+
+#### Added 2026-12-02 (pass 14) — the fiscal till plane: the region that holds the cleanest control in the fleet's record, and a correction to this KB
+
+**LATAM is the best-supplied region on this plane, and it also contains the single most decisive piece of
+evidence the fleet has produced on the licence/supply question.**
+
+**Argentina is a within-country control, and it is cleaner than any cross-border comparison.** An Argentine
+retailer may discharge the *same* obligation to document a retail sale by either of two legally recognised
+routes: a **certified `controlador fiscal`** device, or **electronic invoicing through the ARCA/AFIP web
+service**. Same country, same tax authority, same duty, same buyers, same developer population — demand is
+held constant by construction, and only the gate differs.
+
+| Route, same obligation, same country | Gate | Open-source supply, measured 2026-12-02 |
+|---|---|---|
+| `controlador fiscal` | **Certified hardware device** | `controlador fiscal` → **3 repos, all 0★, none relevant** (they are Brazilian *controladoria* accounting documents — a Spanish/Portuguese false friend). Effectively **zero**. |
+| ARCA / AFIP web service | Web-service **credential**; merchant signs | [Lanuti-Franco/facturador-ARCA](https://github.com/Lanuti-Franco/facturador-ARCA) **MIT** (1070 B, `227e6b474e72`) 172★ · [LcsGrz/arcli](https://github.com/LcsGrz/arcli) **MIT** (1063 B, `cccec0453a76`) 128★ push **2026-12-02** · [LaPyme/facturas](https://github.com/LaPyme/facturas) **Apache-2.0** (11357 B, `c71d239df917`) 114★ push 2026-11-30 · [alandaitch/afip-facturacion](https://github.com/alandaitch/afip-facturacion) **MIT** (1068 B) 52★ |
+
+Three of those four were pushed within three days of this pass. **Legacy hardware-gated route: zero.
+Credential-gated route: 466 stars and active development.** One jurisdiction, one duty, two gates, opposite
+outcomes.
+
+**Brazil repeats the experiment on its own territory.** **NFC-e** — the consumer electronic receipt, issued
+under the merchant's own certificate — supports a large permissive ecosystem:
+[Samuel-Oliveira/Java_NFe](https://github.com/Samuel-Oliveira/Java_NFe) **MIT** (1072 B, `3bf9a7d536f9`)
+**774★**, pushed 2026-12-01, plus [lealhugui/node-dfe](https://github.com/lealhugui/node-dfe) MIT 259★ and
+the LGPL-2.1 .NET family ([ZeusAutomacao/DFe.NET](https://github.com/ZeusAutomacao/DFe.NET) 916★,
+[Hercules-NET/ZeusFiscal](https://github.com/Hercules-NET/ZeusFiscal) 202★). **SAT CF-e** — São Paulo's
+*certified hardware module* — supports almost nothing: `sat cfe` returns an unlicensed 5★ printer helper and a
+2★ empty repo. Same country, same state tax authority, hardware versus certificate.
+
+**Peru and Chile fill in the credential pattern.** Peru's SUNAT route yields
+[thegreenter/xml](https://github.com/thegreenter/xml) (**MIT**, 1073 B, `99f0745222da`) and a Rust SDK,
+[alvarez25leo/cpeforge](https://github.com/alvarez25leo/cpeforge) (MIT, 8★).
+
+#### ✅ Correction to Pattern 10 — Chile's "there is no third option" was wrong
+
+Pattern 10 states that Chile offers only AGPL (`LibreDTE`) or a hosted third-party dependency, citing
+`factura electronica DTE SII stars:>=20` → 0, and concludes *"There is no third option as of 2026-11-22."*
+
+**The query was run honestly — reproduced this pass, it still returns 0.** The conclusion is still wrong, and
+two compounding instrument errors caused it:
+
+1. **The star floor cut the answer.** [Winexnix/certificacion-core](https://github.com/Winexnix/certificacion-core)
+   has **18★**; the filter demanded 20. Off by two.
+2. **The wrong word was searched.** In Chile a *factura* is the **B2B** invoice; a **boleta** is the **B2C
+   retail receipt**. On a retail plane, the KB searched the business-to-business term. `boleta electronica SII`
+   returns **23 repos**.
+
+`Winexnix/certificacion-core` is **Apache-2.0** (11358 B, `cfc7749b96f6`, read as bytes) and does exactly the
+job Pattern 10 said was unavailable permissively: electronic signature, **TED/CAF stamping**, folio requests,
+the SII certification set and compliance declaration, with SOAP for certification and REST for production, for
+boleta types 39/41. Pushed 2026-09-30. Two caveats for the SOW: the Apache-2.0 **`NOTICE` must be retained**
+(the author asks for credit explicitly), and the README declares *"mantenimiento cerrado"* — only the author
+merges to `main`, making this a **bus-factor-1 dependency**. Vendor it; plan to maintain the fork.
+[dbenaventep/sii-chile-cert](https://github.com/dbenaventep/sii-chile-cert) (MIT, 10★) documents the
+certification path alongside it.
+
+**Lesson for the fleet, and it is an instrument lesson, not a Chile lesson.** A star floor is a noise filter
+that silently becomes a correctness filter: on a plane where the whole national ecosystem is one 18★ library,
+`stars:>=20` does not reduce noise, it deletes the finding. And **vocabulary must match the plane** — the
+retail word was `boleta`, and the KB searched the wholesale word. Both errors are reproducible and both are
+cheap to avoid.
+
+#### Opportunities, LATAM
+
+1. **Start multi-country LATAM programmes in the credential jurisdictions, and say why.** Argentina, Brazil
+   (NFC-e), Chile (boleta), Peru and Mexico (CFDI) are all credential-gated, so a fully permissive lawful till
+   is achievable — this is the only region group where that is true. Avoid scoping São Paulo SAT CF-e or
+   Argentine `controlador fiscal` work as though open components existed.
+2. **Pattern 10 and Pattern 11 both need the revisions above before reuse.** The Chile guidance now has a
+   permissive answer, and the `opensourcepos` till carries an **unmodifiable every-page footer** that is
+   incompatible with white-label delivery (see `verticals/solutions.md`). Both are week-one conversations.
+3. **The agent layer here is already the strongest in the world.** [DeHor-Labs/mcp-fiscal-brasil](https://github.com/DeHor-Labs/mcp-fiscal-brasil)
+   (MIT, 450★) and [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) (MIT, 278★) mean a
+   LATAM fiscal agent engagement starts from working multi-country tooling rather than from scratch —
+   a genuine regional advantage worth stating in a pitch.
+
+**Adoption context (secondary sources).** The Adyen Retail Report 2026 is cited for **42% of Mexican
+consumers using AI assistants when shopping, up from 15% a year earlier**; a separate figure holds that **38%
+of Latin American companies have implemented generative AI but only 23% generate measurable economic value**.
+A Google Cloud / R/GA study reports **80% of major LATAM e-commerce platforms showing critical technical and
+AI-adoption deficiencies**. All vendor-published. **⚠️ No LATAM AI regulation specific to retail was located
+this pass**; Brazil's general AI bill **PL 2.338/2023** remains pending, as recorded elsewhere in this file.
 
 ### The finding that inverts this plane's regional hierarchy
 

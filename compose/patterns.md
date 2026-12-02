@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -2484,3 +2484,206 @@ human act with a name attached to it.
 - **`grep -i mit` is not a licence test** and neither is the API label. Licences here were matched on
   **title line plus copyright line, with `sha256`**, which is how the CC-BY hyperlink, the EUPL apps and
   the GPL relicence were all caught.
+
+---
+
+## Patterns added 2026-12-02 (pass 14) — the fiscal till plane
+
+**Numbering checked before writing**, using the fleet's corrected method rather than `^## P`:
+`grep -oE '^## Pattern [0-9]+' | grep -oE '[0-9]+' | sort -n | tail -1` → **59**, with **59 pattern headers
+and 0 duplicate IDs**. This file is clean; the duplicate-ID problem the legal KB carries does not exist here.
+These are **60–63**.
+
+**The boundary that governs all four.** On this plane the agent **computes, assembles, validates and
+explains**. It does not **sign**. A fiscal signature is a legal attestation by the merchant, and in
+certified-device jurisdictions it is physically produced by hardware the merchant does not own the keys to.
+This is the same frontier as Patterns 58–59 and legal's P58–P61/P67–P74, and here it has a sharper edge: in a
+certified-device country an agent that tries to sign is not making a technical error, it is **circumventing a
+certification**, which is a different category of problem and a different clause in the SOW.
+
+---
+
+## Pattern 60 — The German lawful till: buy the signature, own the export
+
+**The gap this closes.** Teams arrive at a German retail engagement looking for an open-source fiscalisation
+component and lose weeks discovering it cannot exist. A **TSE** is a BSI-certified security module; an open
+implementation would not hold the certificate, so there is nothing to find. Meanwhile the artefact the tax
+auditor actually reads — the **DSFinV-K** export — *does* have permissive, maintained libraries, and almost
+nobody builds on them.
+
+**Wiring.**
+
+1. **Buy the signature, do not build it.** Procure a certified TSE (hardware or cloud — fiskaly and
+   fiskaltrust are the market). Treat it as a metered external dependency with a per-transaction cost and an
+   availability SLA, and **write the offline-queue behaviour into the design**: a till that cannot reach its
+   TSE must still sell, queue and sign on recovery.
+2. **Drive the printer and the device through a 0BSD layer.**
+   [erpnet/ErpNet.FP](https://github.com/erpnet/ErpNet.FP) — **0BSD** (651 B, `f12328d75e4b`), 138★, pushed
+   **2026-12-01** — is a cross-platform HTTP server for fiscal printers. 0BSD imposes **no attribution
+   obligation at all**, so nothing propagates into the deliverable. Verified by clause absence, not by label:
+   `provided that` → 0 occurrences, `appear in all copies` → 0.
+3. **Own the DSFinV-K export outright.** Build on
+   [pretix/python-dsfinvk](https://github.com/pretix/python-dsfinvk) (**Apache-2.0**, 11358 B, `cfc7749b96f6`)
+   for Python, or [opencore/dsfinvk-java](https://github.com/opencore/dsfinvk-java) (**Apache-2.0**, 11353 B)
+   on the JVM; for a PHP/Laravel stack
+   [pushery/tax-audit-export-for-laravel](https://github.com/pushery/tax-audit-export-for-laravel) (**MIT**,
+   1064 B, pushed 2026-11-28) writes the `index.xml`, DTD and CSV set for GoBD/GDPdU/DSFinV-K.
+4. **Add differential verification.**
+   [berohndo/tse_signature_verification](https://github.com/berohndo/tse_signature_verification)
+   (**Apache-2.0**, 11357 B) checks a TSE/DSFinV-K signature. Run it over your own exports in CI, so an
+   export regression is caught by your pipeline and not by a `Kassennachschau`.
+5. **Agent surface — on the export, never the signature.** Expose the export as MCP tools answering the
+   questions an auditor and a finance lead actually ask: *"which transactions in March have no TSE
+   signature?"*, *"regenerate the DSFinV-K set for Q2 and diff it against the one we filed"*. The agent reads
+   and reconciles; the TSE signs.
+
+**Licence obligations of this build: none from ErpNet.FP (0BSD); Apache-2.0 `NOTICE` retention for the
+DSFinV-K libraries.** No copyleft anywhere, provided you do **not** pull in
+[Rocket-Quack/erpnext_tse](https://github.com/Rocket-Quack/erpnext_tse) (**GPL-3.0**, 35149 B, `3972dc9744f6`)
+— if you need it for ERPNext, isolate it per Pattern 11.
+
+**Do not use** [konfidas/TTC](https://github.com/konfidas/TTC) without a commercial conversation. Its
+`LICENSE` is 199 bytes that say: *"This project does not follow any standard license… please contact
+nt@konfidas.de."* A file that exists and grants nothing.
+
+---
+
+## Pattern 61 — The credential-jurisdiction till: a genuinely open lawful POS, and the only place it is possible
+
+**The gap this closes.** Pattern 10 built the Mexican zero-copyleft till. This generalises it to every
+**credential-gated** jurisdiction — where the state issues the merchant a certificate and the merchant
+computes the signature — and fixes two defects in Pattern 10 found this pass.
+
+**Why this group and no other.** In 🇸🇦 Saudi, 🇧🇷 Brazil (NFC-e), 🇦🇷 Argentina (ARCA), 🇨🇱 Chile (boleta),
+🇵🇪 Peru and 🇲🇽 Mexico (CFDI) there is **no certified device to buy**. The whole lawful till can therefore be
+assembled from permissive components — the only region group on this plane where that is true.
+
+**Wiring (pick the issuer for the country; everything else is shared).**
+
+1. **Till.** [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos), 4542★, pushed
+   2026-12-01 — **but read the licence correction below before committing to it.**
+2. **Printer.** [python-escpos](https://github.com/python-escpos/python-escpos) (**MIT**, 1097 B,
+   `e075f378f872`, 1328★, push 2026-11-30) or [mike42/escpos-php](https://github.com/mike42/escpos-php)
+   (**MIT**, 1157 B, `eda0140ffe6d`, 2802★ — API says `NOASSERTION`, the bytes say MIT). For receipt layout,
+   [receiptline](https://github.com/receiptline/receiptline) (**Apache-2.0**, 11357 B) is markdown-for-receipts
+   and renders to both printer commands and a digital receipt — which is what you want when the paper-receipt
+   duty is being relaxed.
+3. **Issuer, by country.**
+   - 🇧🇷 **NFC-e:** [Samuel-Oliveira/Java_NFe](https://github.com/Samuel-Oliveira/Java_NFe) (**MIT**, 1072 B,
+     `3bf9a7d536f9`, 774★, push 2026-12-01) on the JVM; [lealhugui/node-dfe](https://github.com/lealhugui/node-dfe)
+     (MIT, 259★) for Node. **Avoid `OCA/l10n-brazil`** — AGPL-3.0, see Pattern 11.
+   - 🇸🇦 **ZATCA:** [SallaApp/ZATCA](https://github.com/SallaApp/ZATCA) (**MIT**, 1108 B, `416c833b700d`, 170★)
+     or [Saleh7/php-zatca-xml](https://github.com/Saleh7/php-zatca-xml) (**MIT**, 1064 B) for PHP;
+     [wes4m/zatca-xml-js](https://github.com/wes4m/zatca-xml-js) (**MIT**, 1070 B, 92★) for JS. Onboard
+     **per device** — a multi-till store is N onboardings, which is a sizing input, not a detail.
+   - 🇦🇷 **ARCA:** [LaPyme/facturas](https://github.com/LaPyme/facturas) (**Apache-2.0**, 11357 B,
+     `c71d239df917`, 114★) for TypeScript, or [Lanuti-Franco/facturador-ARCA](https://github.com/Lanuti-Franco/facturador-ARCA)
+     (**MIT**, 1070 B, 172★).
+   - 🇨🇱 **Boleta:** [Winexnix/certificacion-core](https://github.com/Winexnix/certificacion-core)
+     (**Apache-2.0**, 11358 B, `cfc7749b96f6`) — signature, TED/CAF stamp, folios, SII certification set,
+     SOAP+REST. **Vendor it:** the README declares closed maintenance (only the author merges), so this is a
+     bus-factor-1 dependency.
+   - 🇵🇪 **SUNAT:** [thegreenter/xml](https://github.com/thegreenter/xml) (**MIT**, 1073 B, `99f0745222da`).
+   - 🇲🇽 **CFDI:** unchanged from Pattern 10 (`eclipxe13/CfdiUtils` MIT, `phpcfdi/resources-sat-catalogs`
+     Unlicense, `phpcfdi/sat-ws-descarga-masiva` MIT).
+4. **Agent surface.** [DeHor-Labs/mcp-fiscal-brasil](https://github.com/DeHor-Labs/mcp-fiscal-brasil) (**MIT**,
+   1070 B, 450★) and [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) (**MIT**, 1065 B,
+   278★) give a working multi-country starting point; `alandaitch/afip-facturacion` (**MIT**) is already
+   packaged as a Claude Code skill for Argentina.
+
+**⚠️ Two corrections to Pattern 10, both material.**
+
+- **`opensourcepos` is not plain MIT.** Its 2537-byte `LICENSE` is MIT **plus** two appended clauses: you may
+  not claim ownership, and *"The footer signatures with version, hash and URL link to the official website of
+  the project MUST BE RETAINED, MUST BE VISIBLE IN EVERY PAGE and CANNOT BE MODIFIED."* Pattern 10's *"total
+  copyleft obligation: none"* is true about copyleft and misleading as a whole: this is a **non-removable
+  third-party brand mark on every screen**, incompatible with white-label delivery under a retailer's brand.
+  Raise it in week one; the remedy is a maintainer conversation, a negotiated exception, or a different till.
+- **Chile has a permissive option** (`Winexnix/certificacion-core`, above). Pattern 10's *"there is no third
+  option"* came from a query with a `stars:>=20` floor against an **18★** repo, searching *factura* (B2B) on a
+  plane whose document is the *boleta* (B2C).
+
+---
+
+## Pattern 62 — The fiscal-evidence agent: read, reconcile, explain, and never sign
+
+**The gap this closes.** Fiscal engagements fail audits not because signatures are missing but because nobody
+can *answer questions* about them months later. Every jurisdiction on this plane produces a stream of signed
+artefacts and a reporting obligation, and in every one of them the reconciliation question — *did what we sold
+match what we reported?* — is asked by a human with a spreadsheet.
+
+**Wiring.**
+
+1. **Ingest both sides.** The till's own sale records, and the authority's view of them. The authority side
+   already has permissive clients: 🇧🇷 `sat-ws-descarga-masiva` (MIT) bulk-downloads issued documents back
+   from SAT; 🇬🇷 [firebed/aade-mydata](https://github.com/firebed/aade-mydata) (**MIT**, 1095 B,
+   `157cd75d1b44`, 167★) reads the myDATA surface; 🇹🇼 [paid-tw/einvoice](https://github.com/paid-tw/einvoice)
+   (**MIT**, 1066 B, 159★) abstracts four providers plus the Ministry of Finance behind one interface — copy
+   that shape.
+2. **Normalise to one event ledger.** One row per sale, carrying: jurisdiction, document type, the
+   authority's identifier (MARK, CAE, UUID, IRN, QR payload), signature status, report status and timestamps.
+   This is the same ledger shape as Pattern 22's price-event ledger, and the same reason: regional
+   projections differ, the underlying event does not.
+3. **Reconcile as a scheduled job, not a prompt.** Deterministic matching first — totals, counts, document
+   sequences, folio gaps. An agent that *reasons* about whether a number matches is the wrong tool; an agent
+   that **explains an already-detected mismatch** is the right one.
+4. **Put the agent on the explanation and the long tail.** MCP tools over the ledger: *"which of yesterday's
+   sales never got a signature?"*, *"we have a folio gap between 4471 and 4480 — what happened?"*, *"produce
+   the evidence pack for the March audit with every document and its authority response"*. For inbound
+   paper, [bhimrazy/receipt-ocr](https://github.com/bhimrazy/receipt-ocr) (**MIT**, 1070 B, 766★,
+   push 2026-11-29) handles the images.
+5. **Validate before you transmit.** [arsalmurad/conformo](https://github.com/arsalmurad/conformo)
+   (**Apache-2.0**, 11376 B, `79b981c13a90`) both creates and **checks** e-invoices (XRechnung, ZUGFeRD,
+   Factur-X, UBL). The validator half is the rarer and more valuable half: rejection after transmission costs
+   a deadline, rejection before it costs nothing.
+
+**The clause for the SOW.** *"The deliverable computes, assembles, validates, reconciles and explains fiscal
+documents. It does not produce the fiscal signature and does not transmit as an accredited party. The
+merchant's certified device or credential produces the signature; the merchant remains the filer of record."*
+On this plane that sentence is not boilerplate — in a certified-device jurisdiction, an agent that signs is
+circumventing a certification.
+
+---
+
+## Pattern 63 — Region-correct gate selection: the week-one deliverable that prevents the expensive mistake
+
+**The gap this closes.** The most costly error on this plane is architectural and is made before any code is
+written: scoping an open-source fiscal component in a jurisdiction where one cannot legally exist, or buying a
+certified-device integration in a jurisdiction that only has a REST API. Both are discoverable in an hour and
+both are unrecoverable in month six.
+
+**The deliverable: one page per target country, answering one question — where must the signature be
+produced?** The answer puts the country in exactly one of four buckets, and the bucket determines the
+architecture, the licence exposure, the build/buy split and the sizing.
+
+| Bucket | Gate | Countries found this pass | Architecture | Expect |
+|---|---|---|---|---|
+| **1. Certified device** | Signature must emerge from certified hardware | 🇩🇪 (TSE), 🇮🇹 (RT), 🇧🇷-SP (SAT CF-e), 🇦🇷 (controlador fiscal) | Buy the device/cloud TSE; own the **export** and the agent layer | **Zero** permissive signing supply. Do not budget to build it. |
+| **2. Credential** | State issues a certificate; merchant signs in software | 🇸🇦 🇧🇷 (NFC-e) 🇦🇷 (ARCA) 🇨🇱 🇵🇪 🇲🇽 | Fully permissive assembly (Pattern 61) | Mature MIT/Apache libraries, 60–774★ |
+| **3. Reporting API** | No signature; report over REST | 🇬🇷 🇲🇾 🇹🇼 | REST client + queue. Days, not months | Clean MIT clients, 100–170★ |
+| **4. No obligation** | Receipt is a commercial document | 🇺🇸 | Do not sell fiscalisation. Sell **nexus** + rate evidence | Largest open artefact: **16★** |
+
+**How to classify a new country in under an hour.**
+
+1. **Search the regulatory name, never the English artefact.** `dsfinv-k`, `mydata aade`, `zatca`, `atcud`,
+   `rksv`, `myinvois`, `nfce`, `boleta electronica sii`. Searching `mcp receipt` returns the coding-agent
+   observability ecosystem, because "receipt" is now the agent world's metaphor for an audit trail.
+2. **Use one concept per query and no star floor.** A long AND-restrictive query that returns zero is a bad
+   query, not a gap — and a `stars:>=20` floor deleted Chile's only permissive library (18★) from this KB for
+   a full pass.
+3. **Match the vocabulary to the plane.** Retail is *boleta*, *cupom*, *scontrino*, *Beleg* — not *factura*,
+   *fattura*, *Rechnung*. Searching the B2B word on a B2C plane returns the wrong market.
+4. **Read licences as bytes, and judge by HTTP code + size.** This pass found, in 50 files: MIT with an
+   unmodifiable every-page footer (`opensourcepos`); a `LICENSE` that explicitly refuses to be one
+   (`konfidas/TTC`); MIT asserted only in `composer.json` with no file in the tree (`fiskaly`); and 738 bytes
+   of Apache **appendix boilerplate** granting nothing (`DoubleH10/zatca-mcp`). Every one of those passes a
+   naive label check.
+5. **Check whether the bucket is about to change.** Italy is bucket 1 today and legislated toward bucket 2 —
+   software fiscalisation became legally possible on 1 January 2026, but the Agenzia's **PEM/PEL** components
+   are not yet available, with 2027 reported for the phase-out. A country mid-transition is the one case where
+   the right answer is to design for both and say so.
+
+**Why this is a billable deliverable and not a footnote.** It converts the single most expensive decision on
+the plane into a one-page artefact, before the statement of work fixes the architecture. It is the same role
+Pattern 59 plays for age assurance, and the failure it prevents is larger here: a mis-bucketed country does
+not degrade the build, it invalidates it.
