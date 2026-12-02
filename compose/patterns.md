@@ -2925,3 +2925,56 @@ boundary moves.
 **What not to promise.** There is no open breakage estimator, no dormancy engine and no licensed filing agent
 in any region. The deliverable is the reconciliation and its evidence, and the honest pitch is that the
 arithmetic is easy and the **jurisdictional rule table with dates is the asset**.
+
+## Patterns added 2026-12-02 (pass 17) — the legal-metrology plane
+
+Numbering continues from a **real** maximum of 69, measured with `grep -oE '^#{2,4} ?Pattern [0-9]+'` (the naive `grep -c '^## Pattern'` reports 73 because four section headers read "Patterns added …"). This file has **no duplicate pattern numbers** — verified with `uniq -d` this pass, unlike the media KB's compose file.
+
+## Pattern 70 — The counter agent: put the inference beside the signal path, never inside it
+
+**The problem.** A client wants AI at the weighed-goods counter — fewer mis-keyed PLUs, less shrink, better markdown on short-dated items. The naive design has a model look at the item and produce a price. That design makes your software an **unapproved weighing instrument** in every region in this KB.
+
+**The architecture that is lawful by construction.** Three boxes, and the regulated one is the one you buy:
+
+1. **Approved instrument** — a type-approved counter scale (NTEP CC + state seal in the US; MID/NAWI in the EU; INMETRO PAM in Brazil; model approval in India). It, and only it, produces the weight. Odoo's driver comments name the **Mettler-Toledo Ariva-S** with protocol option 3 as a known-good unit.
+2. **Open transport** — pick by licence posture:
+   - *In-platform, permissive-compatible:* [`odoo/odoo`](https://github.com/odoo/odoo) `addons/iot_drivers/iot_handlers/drivers/serial_scale_driver.py` (**LGPL-3.0**), plus `point_of_sale/.../scale_screen/` and the `iot_webserial` WebSerial path.
+   - *Platform-independent, out-of-process:* [`farshad-zamani/syncpulse-scale-bridge`](https://github.com/farshad-zamani/syncpulse-scale-bridge) (**GPL-3.0-or-later**, 35149 / `3972dc9744f6`) — auto-detects port/baud/protocol and serves live weight as **JSON over the network**. Consume it **over the socket as a separate process**; never link it. Its network shape is what makes the copyleft survivable, the same answer pass 11 reached for its labour-obligation core.
+   - *If you only need the protocol:* [`MurineShiftWork/serial-scale-bench`](https://github.com/MurineShiftWork/serial-scale-bench) (**BSD-3-Clause**, 1530 / `77c53bb1aa85`, 2026-11-20) or [`janelia-python/mettler_toledo_device_python`](https://github.com/janelia-python/mettler_toledo_device_python) (**BSD**, 1614 / `d45522038238`) for MT-SICS.
+3. **Agent layer** — reasons about everything *except* the number. PLU disambiguation from the camera ("kale or chard?"), tare selection by container, mislabel/shrink detection by comparing the weight the instrument reported against the SKU's expected distribution, counter queue and staffing, markdown proposals on short-dated weighed stock.
+
+**The invariant to write into the design doc and the SOW:** the weight that multiplies the price is **always** the instrument's reading, passed through unmodified and logged verbatim. The agent may **propose** (a PLU, a tare, a markdown) and **audit** (flag an implausible weight for a human), and may never **substitute**. Encode it as a type: the price path accepts only a value tagged as instrument-sourced, and the agent layer has no constructor for that type.
+
+**Why this is sellable.** The regulated component is a catalogue purchase the client already makes. Nothing in the agent layer needs approval, so there is no certification cost, no notified body and no waiting — which is exactly what cannot be said of the three other gate types in `intel/trends.md`.
+
+## Pattern 71 — The retail weight MCP server: the smallest real gap in this KB
+
+**The gap, measured.** Of ten agent-layer weight projects found this pass, **eight are consumer bathroom scales** and the retail-shaped one is GPL-3.0. There is **no MCP server for a retail weighing instrument** — searched and not found.
+
+**Why it is small.** The bathroom-scale servers and the deli counter speak the **same protocols**: MT-SICS, Toledo Continuous/8217. What is missing is retail semantics, not transport.
+
+**The recipe.**
+
+1. **Transport:** take the protocol handling from `serial-scale-bench` (**BSD-3**, auto-detects protocol on first connect — the right behaviour for a mixed estate) or read `odoo/odoo`'s `serial_scale_driver.py` for the Toledo 8217 framing and status bits. Both are permissive or LGPL; neither forces your hand.
+2. **Shape of the server:** copy the *structure*, not the code, from [`dwahdany/eufylife-scale-mcp`](https://github.com/dwahdany/eufylife-scale-mcp) (**MIT** 1070 / `efa7982c9674`, 2026-11-07, 64 files — the live line; the `osjayaprakash` original is 6 weeks and 15 files behind). It is the most complete worked example of "scale → MCP tool" in existence.
+3. **Tools to expose:** `read_stable_weight` (blocking until the instrument asserts stability — never return a settling value), `get_tare_table`, `lookup_plu`, `price_for(plu, weight)` **computed from the instrument's value only**, `instrument_identity` (model, approval marking, seal date if the estate records it).
+4. **The one tool not to expose:** anything that *writes* a metrological parameter — calibration, division size, capacity. Those are sealed. A tool that can set them is a tool that can break the approval.
+5. **Event feed:** for a fleet, `coniferconifer/ESP32-HX711-MQTT` (**Apache-2.0** 11434 / `05962a898a95`) is the eight-year-old prior art for weight-over-MQTT, and `taka-wang/py-scale` (**MIT** 1072) has an MQTT publisher **and a hardware simulator** — read it for the simulator alone, since it is dormant since 2015-02-02.
+
+**Deliverable framing:** this is a two-to-three week internal asset that is reusable across every grocery, butcher and bulk-goods engagement in all four regions, because the protocols are international while the approvals are not.
+
+## Pattern 72 — The unit-price and net-content auditor: arithmetic the retailer owes, on data the retailer already has
+
+**Why this pattern exists.** Pass 17 searched for an open-source unit-price (price-per-unit) compliance checker and a net-content/average-quantity sampling tool and **found neither**, in any licence. Unlike the instrument, **nothing here is gated**: it is arithmetic over the retailer's own catalogue and shelf-label data, and the obligation is on the *retailer*, not on a device.
+
+**The recipe, entirely from parts this KB already holds.**
+
+1. **Catalogue source:** the product-data plane (pass 1) — the PIM/GS1 layer already carries net content, unit of measure and pack configuration.
+2. **Label reality:** the storefront/shelf side. Compare the **declared** unit price on the shelf label and the web PDP against the unit price **recomputed** from price ÷ net content, in the legally required unit for that product class and region.
+3. **Three checks that find real money and real exposure:**
+   - **Disagreement:** shelf label unit price ≠ recomputed unit price → a pricing-integrity defect, and in several jurisdictions a consumer-law one.
+   - **Wrong denominator:** the unit of measure is not the one the product class requires (per 100 g vs per kg vs per litre), which is the most common real-world failure because it survives every arithmetic check.
+   - **Quiet shrink:** net content changed between catalogue versions while the shelf price did not — detectable **only** because the PIM keeps history. This is the finding clients act on fastest.
+4. **Agent layer:** an auditor agent runs the three checks across the catalogue nightly and files exceptions with the evidence attached — the same "decide once, record why" posture as P65, and deliberately **not** an auto-corrector of prices.
+
+**Scope limit, stated honestly.** The *thresholds* — which unit is required for which product class, and the tolerance regime for net content (average-quantity rules) — come from national legal-metrology instruments that **could not be read this pass** (11 of 11 primary sources HTTP 000). Build the engine with the rule table as **configuration, sourced per country from counsel**, and ship it empty rather than guessing. The engine is the asset; the thresholds are the client's legal input.

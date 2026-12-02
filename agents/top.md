@@ -1323,3 +1323,57 @@ current name.** Only `formancehq/ledger` is published above.
 ⇒ **Byte-and-tree identity is a working substitute for the 422 test**: two slugs with the same licence sha, the
 same tracked-file count and the same last-commit date are one repository. It is weaker than item 35's test
 (it needs a candidate to compare against) but it survives the API being gone.
+
+## 2026-12-02 (pass 17) — the legal-metrology plane: the agent layer that may read the weight but never set the price
+
+**The plane.** Every retailer that sells anything by weight — deli, butcher, produce, bulk, coffee, cannabis, hardware — operates a device whose output *is* the price. That device is regulated as an instrument, by model, in every jurisdiction this KB covers. This section asks the question the other 16 passes asked of documents and ledgers: **where is the open-source commons, and where is the gate?**
+
+**The answer is unusually clean, and it is the opposite of the media KB's PEAT finding.** The gate here does not sit on the software at all. It sits on the **instrument**, as a physical type, approved per model by the state. An open-source project is therefore completely unblocked *as long as it reads a number that an approved instrument produced* — and becomes unlawful the moment it computes the number itself. See `intel/trends.md` (pass 17) for the gate taxonomy entry; the practical consequence is in `compose/patterns.md` P70.
+
+### Measurement limits for this pass — read before quoting any figure
+
+- **No star, fork or open-issue count appears anywhere in this pass.** Through this session's proxy, `api.github.com`, `github.com` (HTML) and `codeload.github.com` all return **HTTP 403** for any repo not attached to the session; only `raw.githubusercontent.com` (200) and git smart-HTTP (`ls-remote`, `clone`) work. This is the fleet's second consecutive pass under that limit.
+- **Substitute, all first-hand:** `git clone --depth 1` per repo → **last-commit date + file count from `git ls-files`**, plus the **licence read as bytes** (size + sha256 prefix), counted **by location** (root vs. deeper). These four signals did work a star cannot: file count separated a 6-file stub from a 64-file server, and the date exposed a library that blogs still recommend but which has been dormant **11 years**.
+- **31 of 31** GitHub slugs written below were re-resolved with `git ls-remote` at the time of writing: **0 dead**. Two deliberate negative controls died as expected, so the probe discriminates.
+- **Slug reliability of secondary sources is poor:** of three repo names asserted by the roundup blogs that the mandated searches returned, **2 of 3 did not resolve** (`ClipForge/ClipForge`, `deskcomm/DeskcommCRM` dead; `DeskcommCRM/DeskcommCRM` alive). Blog-named slugs were not published here without resolution.
+
+### Tier 1 — the agent-reachable weight surface (permissive, alive)
+
+Every row measured 2026-12-02 by shallow clone. "Files" = tracked paths.
+
+| Agent / server | Licence (bytes / sha256-12) | Last commit | Files | What it actually does |
+|---|---|---|---|---|
+| [dwahdany/eufylife-scale-mcp](https://github.com/dwahdany/eufylife-scale-mcp) | MIT (1070 / `efa7982c9674`) | 2026-11-07 | 64 | MCP server exposing a consumer scale's weight + body composition. **The live line of this codebase** — see fork note below. |
+| [osjayaprakash/eufylife-scale-mcp](https://github.com/osjayaprakash/eufylife-scale-mcp) | MIT (1070 / `efa7982c9674`) | 2026-09-26 | 49 | Same lineage, upstream; 6 weeks and 15 files behind the fork. |
+| [bbector/vesync-mcp](https://github.com/bbector/vesync-mcp) | MIT (1070 / `9566fcf9d682`) | 2026-11-27 | 15 | MCP over the VeSync/Etekcity cloud; reads weigh-ins rather than a port. |
+| [StartupBros-com/renpho-mcp-server](https://github.com/StartupBros-com/renpho-mcp-server) | MIT (1112 / `4d423fb0871a`) | 2026-11-25 | 24 | MCP for Renpho scales; weight, trends, history. |
+| [bogdanovich/renpho-mcp-server](https://github.com/bogdanovich/renpho-mcp-server) | MIT (1070 / `f37c1275d051`) | 2026-10-31 | 20 | Same niche, independent implementation — **different licence bytes at the same size**. |
+| [jegork/renpho-mcp](https://github.com/jegork/renpho-mcp) | MIT (1063 / `bb860549c06a`) | 2026-09-07 | 24 | Third independent Renpho MCP server. |
+| [MatthewHallCom/eufylife-mcp](https://github.com/MatthewHallCom/eufylife-mcp) | MIT (1069 / `11651627616b`) | 2026-03-15 | 11 | Smaller Eufy server; documents that there is no public API and it logs in as the app does. |
+| [farshad-zamani/syncpulse-scale-bridge](https://github.com/farshad-zamani/syncpulse-scale-bridge) | **GPL-3.0-or-later** (35149 / `3972dc9744f6`) | 2026-11-19 | 44 | **The one row that is actually retail-shaped:** probes every COM port for baud/framing/protocol, then serves the live weight as **JSON on the network**. Supports MT-SICS and Toledo Continuous. Copyleft — see the warning below. |
+
+### Tier 2 — real, but staleness or licence constrains client work
+
+| Agent / server | Licence (bytes / sha256-12) | Last commit | Files | Constraint |
+|---|---|---|---|---|
+| [taka-wang/py-scale](https://github.com/taka-wang/py-scale) | MIT (1072 / `19998261f90c`) | **2015-02-02** | 15 | MT-SICS reader + **MQTT publisher** + hardware simulator — architecturally the closest thing here to an event-driven weight feed. **Dormant 11 years 10 months.** Still recommended by current roundups; the date is the reason to read it rather than deploy it. |
+| [tecnologicachile/mcp-feelfit](https://github.com/tecnologicachile/mcp-feelfit) | **NO LICENCE FILE AT ROOT** (0 at root, 0 deeper) | 2026-03-21 | 6 | No grant of any kind, and only 6 tracked files. **Not usable in a client deliverable.** Listed so nobody re-finds it and assumes the omission is an oversight that legal can wave through. |
+
+### ★ The finding that defines this plane: the commons is in the wrong vertical
+
+**Eight of the ten agent-layer projects above are consumer bathroom scales.** The MCP commons for "read a weight into an agent" is essentially complete — for body composition. For the deli counter it is **one GPL-3.0 project** (`syncpulse-scale-bridge`).
+
+Searched and genuinely not found: an MCP server, or any agent-tool wrapper, for a **retail** weighing instrument — no PLU lookup, no tare-by-product, no price-embedded label generation, no unit-price computation, no counter queue. The gap is not "immature tooling". It is that the people writing MCP servers own bathroom scales and not deli counters.
+
+**Why this is a buy signal rather than a shrug:** the protocol the retail instrument speaks is the *same* protocol these projects already speak (MT-SICS, Toledo 8217/Continuous). The missing layer is thin. See `compose/patterns.md` P70.
+
+### ⚠️ Two licence warnings specific to this tier
+
+1. **`syncpulse-scale-bridge` is GPL-3.0-or-later (35149 bytes, `3972dc9744f6`).** It is the only retail-shaped bridge, and it is the one you cannot link into a proprietary POS. Its *network* posture is the way out: it already serves weight as JSON over a socket, so consume it **as a separate process over the wire**, never as a library. This is the same structural answer the labour-obligation plane (pass 11) reached for its copyleft core.
+2. **The MIT files are not interchangeable.** Five of the rows above carry a licence of **exactly 1070 bytes** and they are **five different files** (`3344398f7d4d`, `33d5eb69a484`, `efa7982c9674`, `f37c1275d051`, `9566fcf9d682`). Size is not identity. **Hash or nothing.**
+
+### Fork and mirror relations, proved by bytes + tree size (not by claims)
+
+- **`dwahdany/eufylife-scale-mcp` is ahead of `osjayaprakash/eufylife-scale-mcp`**: identical licence sha (`efa7982c9674`), but the fork is **2026-11-07 / 64 files** against the original's **2026-09-26 / 49 files**. Link the fork. This repeats the media KB's dvrescue result — the live line is not always the better-known slug.
+- **`rnixx/HX711` is a pure mirror of `bogde/HX711`**: byte-identical licence (`3344398f7d4d`), identical file count (20) and the **identical last-commit timestamp `2022-03-17T11:27:32+02:00`**. Two slugs, one artefact.
+- **`amarildogolloshi/mettler_toledo_device_python` is a stale fork of `janelia-python/...`**: same licence sha (`d45522038238`), same 10 files, but **2016-10-20 vs 2024-08-27** — nearly 8 years behind.

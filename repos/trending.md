@@ -10,6 +10,56 @@ updated: 2026-12-02
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-02 (pass 17) — the legal-metrology infrastructure plane: a deep commons at the load cell, one driver at the instrument, nothing at the approval
+
+**The shape of the week.** The HX711 load-cell family is one of the most-forked small-hardware commons in retail-adjacent open source — 15 live variants measured below. Directly above it sits **one** production-grade instrument driver (in Odoo, LGPL-3.0). Above *that*, at the layer the law actually regulates, there is **nothing, in any licence** — and correctly so, because approval attaches to a device model, not to source.
+
+**Measurement limit:** no stars/forks/issues — `api.github.com`, `github.com` HTML and `codeload.github.com` are **HTTP 403** via this session's proxy. Substitutes are first-hand per repo: shallow clone → last-commit date, tracked-file count, licence bytes + sha256, licence files counted **by location**.
+
+### The instrument layer — moving, and inside a platform you already deploy
+
+| Repo / path | Licence (bytes / sha256-12) | Last commit | Size | Note |
+|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) → `addons/iot_drivers/iot_handlers/drivers/serial_scale_driver.py` | **LGPL-3.0** (43529 / `abc09dad5f84`) | 2026-12-02 | 51,598 tracked paths | **153-line** Toledo 8217 driver, plus POS scale screen, scale abstraction and a **WebSerial** path (`iot_webserial`). Module **renamed** `hw_drivers` → `iot_drivers`, which is why older paths 404. |
+| [MurineShiftWork/serial-scale-bench](https://github.com/MurineShiftWork/serial-scale-bench) | BSD-3-Clause (1530 / `77c53bb1aa85`) | **2026-11-20** | 40 files | Freshest permissive protocol layer; **auto-detects the protocol on first connect**. |
+| [vicheapich/scale-script](https://github.com/vicheapich/scale-script) | **NO LICENCE** | 2026-11-19 | 13 files | IND231/IND236 terminal exerciser. Valuable as protocol documentation only. |
+
+### The load-cell commons — 15 live variants, measured
+
+| Repo | Licence (bytes / sha256-12) | Last commit | Files |
+|---|---|---|---|
+| [RobTillaart/HX711](https://github.com/RobTillaart/HX711) | MIT (1107 / `020029925f73`) | 2026-10-29 | 42 |
+| [RobTillaart/HX711_MP](https://github.com/RobTillaart/HX711_MP) | MIT (1107 / `020029925f73`) | 2026-10-29 | 19 |
+| [sparkfun/OpenScale](https://github.com/sparkfun/OpenScale) | **NO LICENCE FILE** (see warning) | **2026-11-30** | 38 |
+| [DaneSlattery/hx711](https://github.com/DaneSlattery/hx711) | **THREE root licences** (see warning) | 2025-01-28 | 20 |
+| [olkal/HX711_ADC](https://github.com/olkal/HX711_ADC) | MIT (1070 / `33d5eb69a484`) | 2024-07-03 | 16 |
+| [tatobari/hx711py](https://github.com/tatobari/hx711py) | Apache-2.0 (11357 / `b40930bbcf80`) | 2024-05-22 | 14 |
+| [The-Randalorian/Rando-HX711-Arduino-Library](https://github.com/The-Randalorian/Rando-HX711-Arduino-Library) | MIT (1157 / `c43b2da88a8a`) | 2024-02-15 | 11 |
+| [endail/hx711](https://github.com/endail/hx711) | MIT (1072 / `4075edc3b7b1`) | 2024-01-22 | 47 |
+| [gandalf15/HX711](https://github.com/gandalf15/HX711) | BSD (1510 / `e4e95374f74c`) | 2023-02-07 | 23 |
+| [LuSeKa/HX711_light](https://github.com/LuSeKa/HX711_light) | **NO LICENCE**, and no `license` field in `library.properties` | 2023-05-05 | 8 |
+| [banoz/HX711](https://github.com/banoz/HX711) | MIT (1070 / `3344398f7d4d`) | 2022-07-04 | 23 |
+| [bogde/HX711](https://github.com/bogde/HX711) | MIT (1070 / `3344398f7d4d`) | 2022-03-17 | 20 |
+| [rnixx/HX711](https://github.com/rnixx/HX711) | MIT (1070 / `3344398f7d4d`) | 2022-03-17 | 20 |
+| [medlor/HX711_ADC](https://github.com/medlor/HX711_ADC) | MIT (1070 / `33d5eb69a484`) | 2022-02-08 | 15 |
+| [whandall/nbhx711](https://github.com/whandall/nbhx711) | MIT (1093 / `a73da2482f91`) | 2021-08-02 | **165** |
+| [queuetue/Q2-HX711-Arduino-Library](https://github.com/queuetue/Q2-HX711-Arduino-Library) | MIT (1101 / `fc555e407f58`) | 2018-07-15 | 7 |
+| [coniferconifer/ESP32-HX711-MQTT](https://github.com/coniferconifer/ESP32-HX711-MQTT) | Apache-2.0 (11434 / `05962a898a95`) | 2018-08-05 | 11 |
+
+**`rnixx/HX711` is a pure mirror of `bogde/HX711`** — byte-identical licence, identical 20 files, **identical last-commit timestamp `2022-03-17T11:27:32+02:00`**. One artefact, two slugs; do not count it twice.
+
+### ⚠️ The two rows that cannot be cleared, and one is the liveliest repo in the plane
+
+- **`sparkfun/OpenScale`** (2026-11-30, 38 files) — **no licence file anywhere**, and four contradictory prose claims: "various bits have different licenses", "**beerware**", firmware header "**public domain** but you buy me a beer", and "release anything derivative **under the same license**" (share-alike). Generous intent, unclearable result.
+- **`DaneSlattery/hx711`** — three root licence files: `LICENSE` = **GPL-3.0** (35149 / `3972dc9744f6`), `LICENSE-APACHE` = **Apache-2.0** (10741 / `811f4d4d7ae8`), `LICENSE-MIT` = **MIT beginning `Copyright [year] [fullname]`** (1052 / `96c3ca2cb976`) — an unfilled template naming no holder.
+
+### Platform layer, licences re-measured this pass
+
+[`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) MIT (2536 / `0ccd43e0b5ac`, committed **2026-12-02**, 1,739 paths, **one** weight path: `Token_barcode_weight.php`) · [`medusajs/medusa`](https://github.com/medusajs/medusa) MIT (1074 / `fba491b177f6`) · [`saleor/saleor`](https://github.com/saleor/saleor) BSD (1561 / `4670a9848d2a`) · [`spree/spree`](https://github.com/spree/spree) BSD (1627 / `3c923075142d`) · [`bagisto/bagisto`](https://github.com/bagisto/bagisto) MIT (1077 / `c6dca3b0db5b`) · [`sylius/sylius`](https://github.com/sylius/sylius) **MIT text in an untitled file** (1068 / `90a80b8ff2e7`) · [`vendure-ecommerce/vendure`](https://github.com/vendure-ecommerce/vendure) **GPL-3.0 or commercial** (1860 / `a1006365b4e4`) · [`nopSolutions/nopCommerce`](https://github.com/nopSolutions/nopCommerce) **AGPL-3.0** (2284 / `93ee093d8e56`).
+
+**`floreant/floreantpos` does not resolve** — the most-cited open-source hospitality POS in secondary sources, dead to `git ls-remote`. No URL published.
+
+
 ## 2026-12-02 (pass 16) — the stored-value infrastructure plane: a commons on the ledger, a desert on the duty
 
 **Instrument limit, stated before any number.** No stars, forks or issue counts in this section: `api.github.com`,

@@ -2214,3 +2214,75 @@ note for whoever does it: `grep -c '^## Pattern'` and similar **prefix** counts 
 `compose/patterns.md` that prefix count returns 69 against a true maximum of 66, inflated by three
 `## Patterns added …` group headers. **Anchor the heading probe at both ends**, exactly as the content census
 is anchored.
+
+## Added 2026-12-02 (pass 17) — the legal-metrology plane: the fourth gate type, and the first one architecture can route around
+
+### ★★★ The gate taxonomy gains a fourth entry, and it behaves unlike the first three
+
+The fleet's catalogue of what keeps open source out of a regulated market stood at three, all discovered in the last two days:
+
+| # | Gate | Attaches to | Found in | Can architecture route around it? |
+|---|---|---|---|---|
+| 1 | **Accreditation** (DSA Art. 40 vetted researchers) | the **actor** | media, pass 70 | **No** — you are accredited or you are not. |
+| 2 | **Incorporation / nationality** (CAC filing, China) | the **legal entity** | media, pass 70 | **No** — you incorporate locally or you do not ship. |
+| 3 | **Certification / approved-device list** (DPP PSE device list, AMWA certificate) | a **named product on a buyers' list** | media, pass 71 | **No** — a buyers' consortium imposes it, so no deregulation removes it. |
+| 4 | **Type approval of an instrument** (NTEP CC + state seal; EU MID/NAWI; INMETRO PAM; India model approval) | the **physical device model** | **retail, pass 17** | **YES — and this is the finding.** |
+
+**Why the fourth is different.** Gates 1–3 attach to a party or a product that the party must *be* or *own*. Gate 4 attaches to a **device in the signal path**. So the obligation can be *satisfied by someone else* and still be satisfied: buy the approved instrument, let it determine the weight, and your unlicensed, unapproved, open-source software is **lawful** — because it is a peripheral, not the instrument.
+
+This is the first gate in the fleet's catalogue that **rewards architecture instead of punishing it**, and it inverts the media KB's conclusion from the same week. In media, the entry tier was *closed*: PEAT's analysis engine belonged to the incumbent and its terms forbade commercial evaluation. Here the entry tier is *bypassed*: the incumbent sells you the regulated part as hardware, at a catalogue price, and has no interest in your software. **A plane can be heavily regulated and still be commercially open, if the regulation lands on an object you can buy.**
+
+**The measurement that proves it,** and it is one file: Odoo Community's `serial_scale_driver.py` (LGPL-3.0, 153 lines) implements the Mettler-Toledo 8217 protocol and, on an anchored grep, contains **zero** occurrences of `legal|approv|certif|trade|seal|tamper|calibrat|metrolog|NTEP|OIML|verif`. The best open retail weighing code on earth says nothing about compliance, and is compliant. See `repos/foundations.md` (pass 17).
+
+**The boundary, stated precisely, because the whole engagement sits on it:** the open layer is lawful while it *transports and reasons about* a weight an approved instrument produced. It becomes an unapproved instrument the moment its own computation determines the quantity that multiplies the price. An AI model that *infers* weight — from a camera, from shelf load cells, from a smart cart — is on the wrong side of that line by construction. See the regional note on autonomous stores in `intel/market.md`.
+
+### The commons is complete, in the wrong vertical
+
+Measured this pass: **8 of the 10** agent-layer projects that expose a weight to an LLM are **consumer bathroom scales** (Eufy ×3, Renpho ×3, VeSync, FeelFit). For retail weighing there is **exactly one** network-shaped project, and it is GPL-3.0.
+
+This is the fifth industry running in which the scarcity is **typed access to the domain's data**, not agents or models — and the sharpest instance yet, because here the protocol is *identical*. `MT-SICS` and `Toledo Continuous`/`8217` are what both the bathroom-scale projects and the deli counter speak. The missing layer is a few hundred lines and a PLU table. Nobody wrote it because the people writing MCP servers weigh themselves, not their produce.
+
+### The instrument is approved by model; the unit is approved by inspection — and retailers conflate them
+
+Corroborated across independent secondary sources in all four regions, and worth stating because it is the single most common client misconception in this plane: **buying a certified scale is step one of two.** NTEP (US) certifies a *model's design* against Handbook 44 and NCWM Publication 14; the individual unit must then be tested in place and **sealed by a state weights-and-measures inspector** before it is legal for trade. Brazil's INMETRO draws the same line explicitly — a *Portaria de Aprovação de Modelo* approves the model, **not each unit manufactured**.
+
+The 2026 Handbook 44 text reportedly requires a software-based device to **permanently display its Certificate of Conformance number**. If that holds, it is the US analogue of WELMEC's software-identification requirement — the approval is bound to an identified build. **Neither document was readable this pass** (`nvlpubs.nist.gov`, `welmec.org`: HTTP 000 / no DNS), so this is recorded as a strongly-corroborated secondary claim and explicitly **not** as quoted text.
+
+### The dormancy trap, and why dates beat popularity
+
+Without star counts this pass, the clone date did the filtering — and it did it better. `taka-wang/py-scale`, still recommended by current roundups as a Mettler-Toledo reader, last changed **2015-02-02**: dormant **11 years 10 months**. Meanwhile the liveliest project in the plane, `sparkfun/OpenScale` (2026-11-30), is the one that **cannot be cleared for a deliverable** — no licence file, and four mutually contradictory prose claims. **Popularity and recency each point at a repo you should not ship.** Only bytes resolved it.
+
+### "Open source" licence metadata keeps failing audit — now at 18% of a measured sample
+
+Across 22 repos measured in this plane: **3 have no root licence at all** and **1 has three contradictory root licences** including an unfilled `Copyright [year] [fullname]` MIT template. That is **4 of 22 (18%)** that legal cannot clear, in a plane where every project is small and every author plainly intended to be generous. The sector-wide trend recorded in item 5 of this file is holding, and the failure is almost never malice — it is a missing file.
+
+Three new failure shapes are documented in `repos/foundations.md` (pass 17): the **contradictory multi-licence at root**, the **prose licence with four claims and no file**, and the **untitled MIT** — the last one on `sylius/sylius`, a major platform, where a title-matching classifier returns *unknown* for a plainly MIT work.
+
+### ★ The byte rule reaches its strongest instance in the fleet: MIT at 1070 bytes, five different files
+
+The fleet's rule is "same size, different sha — hash or nothing". Media found MIT colliding **2-way** at 1067 bytes. This pass found MIT colliding **FIVE-WAY at exactly 1070 bytes**:
+
+| sha256-12 | Repos carrying it |
+|---|---|
+| `3344398f7d4d` | `bogde/HX711`, `rnixx/HX711`, `banoz/HX711` |
+| `33d5eb69a484` | `olkal/HX711_ADC`, `medlor/HX711_ADC` |
+| `efa7982c9674` | `osjayaprakash/eufylife-scale-mcp`, `dwahdany/eufylife-scale-mcp` |
+| `f37c1275d051` | `bogdanovich/renpho-mcp-server` |
+| `9566fcf9d682` | `bbector/vesync-mcp` |
+
+MIT additionally appeared at **1063, 1069, 1072 (two distinct shas), 1093, 1101, 1107, 1112, 1157, 1068 (untitled) and 2536 bytes** — **eleven distinct sizes in one plane**. A size-based dedupe would have merged five unrelated files and split one licence into eleven.
+
+**Cross-industry calibration continues.** GPL-3.0 here is **35,149 bytes / `3972dc9744f6`**; media recorded 35,147 / `8ceb4b9ee5ad` and healthcare 35,147–35,149. Same family, **different bytes, different shas** — so even the canonical FSF texts are not byte-stable across repos. Apache-2.0 now has a **fifth** measured size: 10,733 / 10,741 / 11,343 / 11,357 / **11,434**.
+
+### Regional AI-retail adoption, this pass — and the gap that is a gap
+
+Secondary, vendor- and consultancy-sourced; figures with incompatible scopes are given as ranges in `intel/market.md`, never as a single number.
+
+- **North America:** adoption has moved from pilot to production (Target, Gap, H&M, Walmart named), with one survey putting **89% testing but only 33% fully implemented**. Retailer-built assistants are the growth story: Amazon's Rufus MAU reported **+115% YoY** in Q1 2026, Walmart's Sparky WAU **more than doubled** in the quarter to 2026-05-01. Adobe-reported data has **39%** of surveyed consumers using AI to shop.
+- **EMEA:** the readiness gap is the story. McKinsey (March 2026) puts just **15%** of European retailers' AI investment in the commercial domain; Retail Economics data cited in trade press has **95%** using or testing AI in marketing/e-commerce but only **5%** reporting scalable ROI.
+- **APAC:** no retail-specific adoption figure could be sourced for China, India or Japan — **this is recorded as a gap, not as low adoption.** Regulation is the differentiator (see market.md).
+- **LATAM:** retail/e-commerce ranks **second by sector adoption** in one regional survey. A widely repeated "15–25% rise in average ticket" claim **carries no source in the report that states it** and was not published as a figure.
+
+### A measurement-instrument note for the fleet: my own probe failed the way the inherited warning predicted
+
+Checking which repos *claimed* a licence in prose, an unanchored `grep -ioE '(MIT|Apache|GPL|...)'` returned matches inside `li**mit**ations`, `com**mit**ted` and `**mit**ee` — the same class of error as media's `NGA`-inside-`engagement` result, reproduced in a different direction (content, not headers). **Anchor every probe on both ends, in both halves — and when a hit count looks implausibly high for an acronym, suspect the probe before the finding.** The corrected anchored probe is what produced the SparkFun four-claim result.

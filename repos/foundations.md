@@ -2219,3 +2219,92 @@ product is** — in its benign form, where the core really is MIT and the except
 | **AGPL-3.0** | **34522** | `20b067f86de3` | Jube. **~620 B below the GPL-3 cluster** — a size-bucketed detector lumps it with GPL-3 and silently loses *network* copyleft, the single most consequential distinction for a hosted deliverable. |
 | Apache-2.0 | **11358** | `cfc7749b96f6` | open-giftcard **and** agentcart — identical hash in two unrelated repos, which is what "stock" looks like. |
 
+
+## 2026-12-02 (pass 17) — the legal-metrology plane: foundations, sorted by where the gate actually sits
+
+Sorted so the sort itself carries the argument. The gate in this plane is on the **instrument**, not the code — so the open commons is strongest exactly where it touches the instrument *without becoming* one.
+
+### Step 1 — the production-grade foundation, and it is already in a platform you deploy
+
+**`odoo/odoo` ships an open serial scale driver in the community edition.** This was measured, not assumed, and it corrected a wrong hypothesis: a guessed path (`addons/hw_drivers/...`) returned 404 and the plausible conclusion — "Odoo's weighing support is Enterprise-only" — was **wrong**. A blobless tree clone (`--filter=blob:none`, 51,598 tracked paths, HEAD `64dd884`, 2026-12-02) found the module **renamed** `hw_drivers` → `iot_drivers` (`hw_drivers`: 0 paths; `pos_iot`: 0 paths).
+
+| Path in `odoo/odoo` | What it is |
+|---|---|
+| `addons/iot_drivers/iot_handlers/drivers/serial_scale_driver.py` | **153 lines.** Implements the **Mettler-Toledo 8217 weight-only protocol**, cited to the instrument's own service manual; probes the port, reads weight and status. |
+| `addons/point_of_sale/static/src/app/screens/scale_screen/` | The POS operator's scale screen (js/xml/scss). |
+| `addons/point_of_sale/static/src/app/utils/scale/scale_interface.js` | Scale abstraction, with `web_serial_scale_interface.js` beside it. |
+| `addons/iot_webserial/static/src/web_serial_scale.js` | **WebSerial** path — a browser talking to the instrument directly, no IoT box. |
+| `addons/iot_drivers/iot_handlers/drivers/bluetooth_caliper_driver_L.py` | Not a scale, but the same pattern for a second measuring instrument. |
+
+Licence: **LGPL-3.0**, `LICENSE` 43,529 bytes, sha256 `abc09dad5f84`.
+
+**★ The measurement that states this plane's thesis in one file.** An anchored grep of `serial_scale_driver.py` for `legal|approv|certif|trade|seal|tamper|calibrat|metrolog|NTEP|OIML|verif` returns **zero hits**. The best open-source retail weighing code in existence contains **nothing whatsoever** about legal metrology — and that is not a defect. The file's job is to *talk to* an approved instrument; the comments name the recommended one (Mettler-Toledo **Ariva-S**, protocol option 3). **The approval lives in the hardware; the open code is lawful because it sits outside the gate.**
+
+### Step 2 — the serial/protocol layer (read an approved instrument)
+
+| Repo | Licence (bytes / sha256-12) | Last commit | Files | Note |
+|---|---|---|---|---|
+| [MurineShiftWork/serial-scale-bench](https://github.com/MurineShiftWork/serial-scale-bench) | BSD-3-Clause (1530 / `77c53bb1aa85`) | 2026-11-20 | 40 | Two ASCII response protocols with **auto-detection on first connect**; Kern and Mettler-Toledo. Freshest permissive option in the plane. |
+| [janelia-python/mettler_toledo_device_python](https://github.com/janelia-python/mettler_toledo_device_python) | BSD (1614 / `d45522038238`) | 2024-08-27 | 10 | **MT-SICS** command set. Research-lab provenance; small and legible. |
+| [vicheapich/scale-script](https://github.com/vicheapich/scale-script) | **NO LICENCE** (0 root, 0 deeper) | 2026-11-19 | 13 | Exercises **IND231/IND236** terminals over MT-SICS and Toledo Continuous. Useful as *documentation of the protocol*; unusable as code. |
+
+### Step 3 — the load-cell layer (build an instrument that may not set a price)
+
+This is where the commons is deep — and where the legal ceiling is hard. Everything below reads an **HX711** 24-bit ADC. A device you build from these parts can weigh accurately and **still not lawfully determine what a customer pays**, in any region in this KB.
+
+| Repo | Licence (bytes / sha256-12) | Last commit | Files | Note |
+|---|---|---|---|---|
+| [RobTillaart/HX711](https://github.com/RobTillaart/HX711) | MIT (1107 / `020029925f73`) | 2026-10-29 | 42 | Best-maintained of the family; API is a **superset** of the `bogde` original. Start here. |
+| [RobTillaart/HX711_MP](https://github.com/RobTillaart/HX711_MP) | MIT (1107 / `020029925f73`) | 2026-10-29 | 19 | **Multipoint calibration** for non-linear cells. Author states it is **not** compatible with the base library — do not assume drop-in. |
+| [bogde/HX711](https://github.com/bogde/HX711) | MIT (1070 / `3344398f7d4d`) | 2022-03-17 | 20 | The ancestor the whole family forks. Dormant but canonical. |
+| [olkal/HX711_ADC](https://github.com/olkal/HX711_ADC) | MIT (1070 / `33d5eb69a484`) | 2024-07-03 | 16 | **Non-blocking** reads, multiple HX711s at once. Same byte size as `bogde`, **different file**. |
+| [endail/hx711](https://github.com/endail/hx711) | MIT (1072 / `4075edc3b7b1`) | 2024-01-22 | 47 | C++ for Raspberry Pi — the right layer if the controller is a Pi, not an MCU. |
+| [tatobari/hx711py](https://github.com/tatobari/hx711py) | Apache-2.0 (11357 / `b40930bbcf80`) | 2024-05-22 | 14 | Python on Pi. **Apache-2.0** — the patent grant matters more here than in most of this KB, because load-cell signal conditioning is patent-dense. |
+| [gandalf15/HX711](https://github.com/gandalf15/HX711) | BSD (1510 / `e4e95374f74c`) | 2023-02-07 | 23 | Pi-focused, BSD rather than MIT. |
+| [whandall/nbhx711](https://github.com/whandall/nbhx711) | MIT (1093 / `a73da2482f91`) | 2021-08-02 | **165** | Largest tree in the family by 3.5×; non-blocking. Size is the signal that it is a different kind of project. |
+| [The-Randalorian/Rando-HX711-Arduino-Library](https://github.com/The-Randalorian/Rando-HX711-Arduino-Library) | MIT (1157 / `c43b2da88a8a`) | 2024-02-15 | 11 | In the Arduino Library Manager index. |
+| [queuetue/Q2-HX711-Arduino-Library](https://github.com/queuetue/Q2-HX711-Arduino-Library) | MIT (1101 / `fc555e407f58`) | 2018-07-15 | 7 | Smallest viable implementation (7 files). Dormant 8 years. |
+| [coniferconifer/ESP32-HX711-MQTT](https://github.com/coniferconifer/ESP32-HX711-MQTT) | Apache-2.0 (11434 / `05962a898a95`) | 2018-08-05 | 11 | Retrofits a legacy scale to WiFi and publishes weight over **MQTT** — the architecture pattern, eight years early. Dormant. |
+
+Forks/mirrors of the above, recorded so they are not double-counted as independent findings: [`rnixx/HX711`](https://github.com/rnixx/HX711) (mirror of `bogde`, identical licence sha, identical 20 files, **identical commit timestamp**), [`banoz/HX711`](https://github.com/banoz/HX711) (divergent fork of `bogde`: 2022-07-04, 23 files, adds AVR/ESP8266/ESP32/STM32 targets), [`medlor/HX711_ADC`](https://github.com/medlor/HX711_ADC) (fork of `olkal`, 2022-02-08, 15 files), [`amarildogolloshi/mettler_toledo_device_python`](https://github.com/amarildogolloshi/mettler_toledo_device_python) (stale fork of `janelia-python`, ~8 years behind).
+
+### ★★★ Three NEW licence-metadata failure shapes, all measured first-hand (the fleet's 7th, 8th and 9th)
+
+The fleet already records six: licence-as-HTML-page, vendored licence, and the four earlier shapes. This pass adds three, and **all three occur in this one small plane**.
+
+**(7) THE CONTRADICTORY MULTI-LICENCE AT ROOT, WITH AN UNFILLED TEMPLATE.**
+[`DaneSlattery/hx711`](https://github.com/DaneSlattery/hx711) (2025-01-28, 20 files) has **three licence files at root**:
+
+| File | Bytes | sha256-12 | Content |
+|---|---|---|---|
+| `LICENSE` | 35149 | `3972dc9744f6` | GNU GPL **Version 3** |
+| `LICENSE-APACHE` | 10741 | `811f4d4d7ae8` | Apache License **2.0** |
+| `LICENSE-MIT` | 1052 | `96c3ca2cb976` | MIT — **beginning `Copyright [year] [fullname]`** |
+
+Three detectors give three different answers on 20 files of code: *first root file alphabetically* → **GPL-3.0**; *Rust-ecosystem convention* (`LICENSE-APACHE` + `LICENSE-MIT`) → **permissive Apache/MIT dual**; *most-restrictive-wins* → **GPL-3.0**, which contradicts the dual-licence reading entirely. And the MIT copy **names no copyright holder**, so on its own terms it grants nothing identifiable. ⇒ **Count licence files at root, read every one, and treat n>1 as a question for counsel, not a score.**
+
+**(8) THE PROSE LICENCE WITH FOUR CONTRADICTORY CLAIMS AND NO FILE.**
+[`sparkfun/OpenScale`](https://github.com/sparkfun/OpenScale) — **actively maintained (2026-11-30)**, 38 files, and **no licence file at root or anywhere below**. Its `readme.md` and sources assert, in four places, four different things:
+
+1. "Various bits of the code have different licenses applied" — i.e. **no single licence**;
+2. "Anything SparkFun wrote is **beerware**" — not an OSI licence;
+3. firmware header: "This code is **public domain** but you buy me a beer…" — a dedication, incompatible with (2);
+4. "release anything derivative **under the same license**" — a **share-alike obligation**, incompatible with (3).
+
+The intent is plainly generous. That is exactly the trap: a file-name detector reports "unlicensed, discard" and loses the most actively maintained open scale firmware there is, while a human skim reports "permissive, fine" and puts an unclearable obligation into a deliverable. **Neither reading is safe, and the repo is the liveliest in the plane.**
+
+**(9) THE UNTITLED MIT — and it is on a major platform, not a hobby repo.**
+[`sylius/sylius`](https://github.com/sylius/sylius): `LICENSE` is 1068 bytes, sha `90a80b8ff2e7`, and its **first line is `Copyright (c) 2011-2023 Paweł Jędrzejewski`** — the MIT grant follows verbatim, but the string "MIT License" **never appears**. A title-matching classifier returns *unknown* on a plainly MIT-licensed, widely deployed e-commerce framework. In this pass's own harness it was the single row that came back `FAMILY=UNDETECTED`. ⇒ **Classify on the grant text, not the title.**
+
+### Measured gaps — searched for, genuinely not there
+
+- **No open-source type-approved weighing component exists, in any licence.** This is not a gap to be filled; it is a category error (approval attaches to an instrument model, not to source). Recorded so no future pass proposes "build an NTEP-certified open scale" as an opportunity.
+- **No open-source implementation of the software requirements that legal metrology imposes** — software identification (version + checksum displayed by the instrument), separation of legally-relevant from non-relevant code, or an audit trail of metrological parameter changes. These are specified in WELMEC Guide 7.2 (EU) and NIST Handbook 44 (US); **neither document was readable this pass** (see below), so no clause is quoted or paraphrased as text.
+- **No open-source unit-price / price-per-unit compliance checker** and no net-content (average quantity) sampling tool. Searched; nothing found. Of the two, unit pricing is the better-formed opportunity because the rule is arithmetic on data a retailer already holds.
+- **`floreant/floreantpos` DOES NOT RESOLVE** and was not published as a URL anywhere in this pass. It is still widely cited as *the* open-source restaurant POS; `git ls-remote` fails on it. Treat any secondary source recommending it as out of date.
+
+### ⚠️ Primary-source gap — the fleet's TENTH consecutive pass, now confirmed across three continents
+
+No regulatory text underpinning this plane could be retrieved. **11 of 11 primary URLs returned HTTP 000 or did not resolve**: `welmec.org` (Guide 7.2, 2025/2021 editions — host does not resolve from this session), `ptb.de` (Guide 7.2 Issue 5), `nvlpubs.nist.gov` (**NIST Handbook 44-2026**), `cdn.ncwm.com`, `nist.gov`, `oiml.org` (**R 76-1**, **D 31**), `eur-lex.europa.eu` (Directive 2014/31/EU), `ncwm.com`, `gov.br/inmetro` (×2) and `inmetro.gov.br`.
+
+Everything regulatory in this pass is therefore **secondary** — standards-body summaries, law-firm notes, trade press and vendor compliance pages — and is marked as such wherever it appears. **The existence and the shape of these regimes is well corroborated across independent sources; no specific threshold, clause number or penalty figure from them should reach a client deliverable without reading the gazette.** The single most important unverified item: whether and how WELMEC 7.2's software-identification requirement constrains a *modified* open-source build. That question is the commercial crux of this plane and **it is unanswered**.

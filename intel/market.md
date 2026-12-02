@@ -804,6 +804,25 @@ the statute, and it is therefore **not asserted here**. **Canada was not searche
 transmitter** licensing for open-loop/multi-merchant stored value was **not** researched and is a known
 further gate. Mexico is treated under LATAM below.
 
+
+#### Added 2026-12-02 (pass 17) — the legal-metrology plane: one country, two gates, fifty inspectorates
+
+**The gate here is two gates, and clients routinely believe it is one.** Corroborated across independent secondary sources: **NTEP** (National Type Evaluation Program, run by NCWM) issues a **Certificate of Conformance** against **NIST Handbook 44** and **NCWM Publication 14** — and that certifies a **model's design**, not a unit. The individual instrument must then be tested in place and **sealed by a state weights-and-measures inspector** before it may lawfully determine what a customer pays. "We bought NTEP scales" is half of compliance.
+
+**What makes the region distinctive is the second gate's fragmentation.** Type approval is national; verification, sealing and re-inspection are **state** functions, with their own schedules, fees and tolerances. This is the same structural pattern the labour-obligation plane (pass 11) found in NA ordinance-level scheduling law and the age-restricted plane (pass 13) found in 29 state statutes: **the US gives you one federal technical standard and fifty enforcement regimes.** For a chain operating across state lines, the compliance artefact is not the certificate — it is the **estate record**: which unit, at which store, sealed on which date, due when.
+
+**The 2026 change worth tracking, and it is unverified.** The 2026 edition of Handbook 44 reportedly requires a **software-based device to permanently display its Certificate of Conformance number**. If accurate, that is the US analogue of WELMEC's software-identification rule and it binds an approval to an identified build. `nvlpubs.nist.gov`, `cdn.ncwm.com` and `nist.gov` all returned **HTTP 000** this pass, so **this is secondary and must be read in the Handbook before it reaches a client**.
+
+**The region's genuinely open question: autonomous stores.** NA leads the world in cashierless retail, and the architecture frequently **infers** quantity from shelf load cells, smart carts and cameras. Pattern 70's line — inference beside the signal path, never inside it — is crossed by construction when a model's estimate determines the charge. Searched specifically for whether any US jurisdiction treats weight-inferred checkout as a weighing instrument requiring approval: **nothing found, either way.** Research notes that weight sensors alone cannot distinguish items of similar weight, which is why production systems fuse weight with cameras and RFID — and that fusion is precisely what makes the legal characterisation unclear. **This is the highest-value unresolved question in the plane and it is a NA question first.** Do not advise a client on it without counsel; do flag it, because almost nobody is asking.
+
+**AI adoption context (secondary, vendor- and survey-sourced).** Adoption has crossed from pilot into production — Target, Gap, H&M and Walmart named across sources — though one survey reports **89% testing against only 33% fully implemented**. Retailer-built assistants are the visible growth: Amazon's Rufus MAU reported **+115% YoY** in Q1 2026; Walmart's Sparky WAU **more than doubled** in the quarter to 2026-05-01; Adobe-reported survey data has **39%** of consumers using AI to shop. On the rules side, **California SB 942** (AI Transparency Act) took effect **2026-01-01** requiring disclosure of generative-AI interaction, while **Colorado's AI Act was repealed and replaced** — sources conflict on the resulting timeline, so treat Colorado as unsettled.
+
+**Opportunities, North America**
+
+1. **The scale-estate compliance record** — a system of record for model approval, per-unit seal dates, re-inspection due dates and inspection outcomes across a 50-state footprint. No open-source tool exists (searched). The agent layer reads inspection correspondence and keeps the register current. Low technical risk, high audit value, and it maps onto a cost the client already carries.
+2. **Unit-price audit at national scale** — Pattern 72, run across the catalogue. NA's heterogeneity makes the *rule table* the hard part and the engine the easy part; sell the engine, take the table from counsel.
+3. **The autonomous-store characterisation review** — a short, senior advisory engagement: map where in the client's cashierless architecture a computed quantity determines a charge, and what instrument the law would attach to. Billable precisely because the answer is not published.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1625,6 +1644,31 @@ excluding payment instruments and discount vouchers is from a single commentary 
    and `fiskaly/fiskaly-sdk-php` (MIT asserted only in `composer.json`, **no licence file in the tree**).
    Arriving able to explain these is free differentiation, exactly as the Oxalis/EUPL argument was in cycle 8.
 
+
+#### Added 2026-12-02 (pass 17) — the legal-metrology plane: the only region that regulates the *software* explicitly, and it is the opening
+
+**EMEA is the region where this plane has a written software regime.** Non-automatic weighing instruments fall under **Directive 2014/31/EU (NAWI)** and measuring instruments generally under **2014/32/EU (MID)**; above them, **WELMEC Guide 7.2 — the Software Guide** is the harmonised interpretation that notified bodies actually apply. Corroborated across independent secondary sources (the guide itself was unreachable — see the limit below), Guide 7.2 defines:
+
+- **Six risk classes, A to F**, setting the required strength of software protection, examination and conformity;
+- a distinction between **type P** (purpose-built instruments) and **type U** (universal computers, i.e. a PC or till running weighing software), with the explicit statement that type U software is **much more openly accessible** than type P and that **integrity protection must therefore be enhanced**;
+- **separation** of legally-relevant from non-legally-relevant software, with the non-relevant part modifiable and the relevant part not;
+- a **software identification** (version, and in practice a checksum) that the instrument must present, with software fixed at type examination requiring a **new identification** when it changes;
+- **source code of the legally relevant software** as a required submission at the higher risk classes.
+
+**★ Why this is the opening rather than the obstacle, and it is a sharper argument than it first looks.** Read naively, "the approval is bound to an identified build" sounds fatal to open source: the licence grants you the right to modify, and modifying voids the approval, so the right is unexercisable. **But type U is the escape, and it is written into the guide.** Type U explicitly contemplates general-purpose hardware running weighing software — which means the regime's authors already decided that software on a PC can be brought inside the gate, provided it is separated and its integrity protected. **The separation requirement is an architecture requirement, and Pattern 70 satisfies it by construction:** the agent layer is non-legally-relevant software by design, because it never computes the quantity.
+
+Arriving at an EMEA grocery or weighed-goods engagement able to say *which* of your components is legally relevant, *why* the AI layer is not, and *how* the separation is enforced in the type system is **free differentiation** — the same shape of argument that the Oxalis/EUPL position gave this KB in cycle 8 and the accessibility posture gave it in pass 12.
+
+**AI-regulation context (secondary; dates conflict and must be checked against the official text).** The **EU AI Act Article 50** transparency duties are reported enforceable from **2026-08-02**, with the **Digital Omnibus** adding a transition under which providers of generative systems already on the market before that date have until **2026-12-02** — *today, as this file is written* — to comply with the marking rule. Sources also place a political agreement on the first AI Act amendments in **May 2026**, and report agreement to **delay the high-risk rules**, with Parliament having adopted the Omnibus and Council sign-off outstanding. **These timelines disagree across sources; none is quoted here as settled.** Separately, the **Omnibus Directive** imposes pricing-transparency requirements, and Poland's **UOKiK** has made algorithmic pricing an explicit enforcement priority — directly relevant to Pattern 72.
+
+**Adoption (secondary).** The readiness gap is the regional story: McKinsey (March 2026) puts only **15%** of European retailers' AI investment in the commercial domain; Retail Economics data cited in trade press has **95%** of European retailers using or testing AI in marketing and e-commerce but just **5%** reporting scalable ROI. Roughly **half** of European consumers are reported already using AI to research and compare products — the same merchant-readiness-behind-consumer-adoption inversion this file records at item 2.
+
+**Opportunities, EMEA**
+
+1. **The "which component is legally relevant" design review** — a deliverable-shaped artefact: a component map classifying every piece of the client's weighing stack as legally relevant or not, with the separation argument and the integrity controls written for a notified body's eye. Nothing open-source does this; it is senior work and it de-risks the whole programme.
+2. **Type-U weighing software on open foundations** — the one region where building the weighing application (not the instrument) on a general-purpose platform is explicitly contemplated. Odoo's LGPL-3.0 driver plus the WebSerial path is a credible starting point; the approval work is the engagement.
+3. **Unit-price and algorithmic-pricing audit** (Pattern 72) with the UOKiK priority as the wedge — pricing transparency and unit pricing are the same data problem, and one of them now has a named regulator actively enforcing.
+
 ### ⚠️ The finding that should change how a studio pitches this region
 
 Read first-hand from the Commission's own `README.md`, line 6:
@@ -2435,6 +2479,30 @@ global retail sales over five years. Bain's NRF APAC read is that *the technolog
 not*. KPMG characterises **Singapore** as favouring voluntary, accountability-based AI governance over
 prescriptive rules. **⚠️ Declared gap:** no China, Japan or Australia fiscal-till obligation was examined, and
 these consultancy figures are vendor-published and unaudited.
+
+
+#### Added 2026-12-02 (pass 17) — the legal-metrology plane: the region that regulates the listing as well as the instrument
+
+**India is the region's centre of gravity for this plane, and it is the one jurisdiction in this KB where legal metrology carries criminal-grade exposure.** The **Legal Metrology Act 2009** and the **Legal Metrology (Packaged Commodities) Rules** govern both instruments (model approval, verification, stamping) and **declarations on packaged goods** — net quantity, unit sale price, importer identity. The second half is what makes India distinctive: **the declaration obligation reaches the e-commerce listing itself**, not just the physical label.
+
+What the secondary record says, with its disputes intact:
+
+- The **Legal Metrology (Packaged Commodities) Amendment Rules, 2026** were **notified 2026-02-13** and come into force **2026-07-01**, requiring platforms to carry the mandatory declarations on listings.
+- A **country-of-origin filter** — searchable and sortable for imported products — was set for **2026-07-01** and then reportedly **deferred to 2027-07-01** (one regulatory alert cites a notification dated 2026-04-27). **The deferral could not be confirmed from an official gazette source** and the two dates circulate interchangeably. Confirm before advising.
+- Penalties changed shape, reportedly from **2026-05-01**, under the **Jan Vishwas** amendment approach: an improvement notice for a first offence, escalating monetary penalties thereafter, and the substituted text reportedly extends expressly to **digital modes of sale**. **The specific figures differ between sources and are not reproduced here as fact.**
+- A figure for the penalty for operating an instrument **without model approval** appears in one compliance blog's table. It is single-sourced and was **not** published in this KB.
+
+**China** regulates the algorithm rather than the scale, from this plane's point of view: layered rules on algorithms, deep synthesis and generative AI, with mandatory labelling and **CAC filing** — reported at **550+ generative AI services filed** by mid-2026 — plus a new rule on **anthropomorphic AI interaction services** issued **2026-04-10** and effective **2026-07-15**. For a weighed-goods engagement this is the familiar pass-70 **incorporation/nationality gate** stacked on top of the device gate: the instrument must be domestically approved *and* the customer-facing agent must be filed by a local entity.
+
+**Japan** relies on soft law for AI — the **AI Promotion Act** is described as a fundamental law without penalties — while its metrology regime is statutory and long-established. **The specific Japanese instrument-approval provisions were not retrievable this pass and are not characterised here.**
+
+**⚠️ Declared gap, not an absence of activity: no retail-specific AI adoption figure could be sourced for China, India or Japan.** The searches returned region-wide AI-governance analysis and manufacturing/robotics examples (Toyota, FANUC), with one general finding that **fewer than one third** of enterprises adopting generative AI have reached scaled deployment across multiple business units. **Treat APAC retail adoption as unmeasured in this KB rather than low.** Sources also disagree on South Korea's and Vietnam's effective dates (one places Vietnam's law in March 2026), so all APAC dates here are approximate.
+
+**Opportunities, APAC**
+
+1. **The listing-compliance agent for India** — the highest-confidence opportunity in this region's plane, because the obligation is on **data the platform already holds** and is enforced against the **listing**: net quantity, unit sale price, importer details, and the origin filter when it lands. This is Pattern 72's engine pointed at marketplace listings instead of shelf labels, and it is **not gated** by any device approval. Build it with the rule table as configuration, because the dates above are in dispute.
+2. **Instrument-estate approval records for multi-state Indian footprints** — the same artefact as NA opportunity 1, with higher stakes given the penalty regime and the stamping/verification cadence.
+3. **China: entity-and-instrument gate mapping** — a short advisory establishing which local entity files the agent and which domestic approval the instrument carries, before engineering starts. The pass-70 lesson applies unchanged: in China the gate is the entity, and no architecture routes around it.
 
 ### ⚠️ The finding that makes this region incompatible with the EU design
 
@@ -3359,6 +3427,30 @@ A Google Cloud / R/GA study reports **80% of major LATAM e-commerce platforms sh
 AI-adoption deficiencies**. All vendor-published. **⚠️ No LATAM AI regulation specific to retail was located
 this pass**; Brazil's general AI bill **PL 2.338/2023** remains pending, as recorded elsewhere in this file.
 
+
+#### Added 2026-12-02 (pass 17) — the legal-metrology plane: the region with the clearest regulator signal, and the one this KB can read least
+
+**Brazil has the best-documented regime in the region, and INMETRO is unusually explicit about the two-step gate.** From INMETRO's own published material (reached via search summaries only — see the access limit below):
+
+- **Portaria Inmetro nº 157/2022** is the technical and metrological regulation (**RTM**) for **non-automatic weighing instruments**, applying to all such instruments according to intended use.
+- Model approval is granted as a **Portaria de Aprovação de Modelo (PAM)**, and INMETRO states plainly that a PAM approves **the model, not each unit manufactured** — the same two-gate structure as NTEP, stated more clearly by the regulator than by most.
+- **Imported** non-automatic weighing instruments must have the model approved by **INMETRO (Dimel)**, with an INMETRO clearance document required for entry.
+- The **2026–2027 legal metrology regulatory agenda** was approved by **Portaria nº 246 de 2026-04-22**; a search snippet indicates it includes a project concerning scale integration, **which could not be confirmed** and is not relied on here.
+
+**★ The regulator signal that defines the regional opportunity.** INMETRO published a 2026 notice warning that **scales sold over the internet may be irregular for commercial use** — its regional office reporting that instruments without a PAM are frequently found in commercial service, *especially when bought online*. Pair that with India's listing-declaration regime above and a cross-regional pattern appears that NA and EMEA do not share: **Brazil and India police the online sale and listing of the instrument, not merely its use in the shop.** For a marketplace client, that is a catalogue-integrity problem with a regulator already naming it — and it is **not device-gated**, so it is open work.
+
+**Mexico: declared gap.** A targeted search for **NOM-010-SCFI** and **PROFECO**'s enforcement role for básculas **returned nothing usable** — zero relevant results in the same query that returned substantial Brazilian material. Mexico operates a NOM-based metrology regime with PROFECO consumer enforcement, but **this KB cannot currently state its instrument-approval requirements** and no engagement should be scoped on the assumption that it mirrors Brazil's. **This is the single most valuable LATAM research target for the next pass of this plane.**
+
+**AI-regulation context (secondary, and the sources conflict).** **Peru** has the region's **first enacted** AI law. **Brazil's PL 2338/2023** cleared the Senate in December 2024 and still awaits Chamber approval — one source suggests it may slip to 2027, while another describes a Brazilian "AI Legal Framework (2024)" as already in place; **that conflict is unresolved and the bill should be treated as pending**, consistent with what this file records elsewhere. **Mexico's** proposed federal AI law remains under Senate discussion with passage expected in 2026, though another source states Mexico still lacks AI-specific legislation. **Chile** and **Colombia** (CONPES on AI) have sectoral frameworks moving at different speeds.
+
+**Adoption (secondary).** One regional survey ranks **retail and e-commerce second by sector adoption**, driven by personalisation, dynamic pricing, demand forecasting and service automation. The same report's claim that retailers with integrated AI see a **15–25% rise in average ticket** carries **no source in the report itself** and is therefore **not published here as a figure**. One regional AI market projection of **$18.4 Bn for 2026** comes from a low-quality source; note that an identically-valued figure appears in a North America-scoped report in the same search round, which is a strong indication of a copied number rather than two measurements. Two further sources were discounted outright: one contained an unfilled `[VERIFY]` placeholder where its growth figure should be, and one was roughly 1,000 days old.
+
+**Opportunities, LATAM**
+
+1. **Marketplace instrument-listing integrity (Brazil first)** — detect and flag listings offering weighing instruments for commercial use without a PAM reference, using the regulator's own published concern as the business case. Catalogue work, no device gate, and INMETRO has already said the problem exists.
+2. **PAM-aware estate records for Brazilian chains** — model approval plus per-unit verification, including the import-clearance trail that NA and EMEA engagements do not need.
+3. **Mexico scoping study before anything else** — a deliberately small, honestly-framed engagement: establish what NOM-010-SCFI and PROFECO actually require. This KB's inability to answer it is itself the sales argument, and the work is cheap relative to the risk of assuming.
+
 ### The finding that inverts this plane's regional hierarchy
 
 **The only multi-regime age-assurance *duty* layer that exists anywhere is Brazilian-authored, MIT, and
@@ -3861,3 +3953,22 @@ compliance tooling. No credible figure for that segment was located; the availab
 and prepaid market databooks) are **paywalled descriptions**, and the general retail-AI figures encountered
 this pass have incompatible scopes. Quoting a retail-AI total as if it sized this plane would be the error
 this KB's source-grade section exists to prevent.
+
+### Added 2026-12-02 (pass 17) — positioning that follows from the legal-metrology plane
+
+**The one-line pitch.** *Globant can put AI on the weighed-goods counter without touching the regulated instrument — and we can show you, component by component, which part of your stack the law attaches to.*
+
+**Why this plane is worth a studio's attention despite looking like a compliance backwater.** It is the **first gate in this KB's catalogue that architecture can satisfy rather than merely survive** (see `intel/trends.md`, pass 17). Accreditation, incorporation and buyers' device lists all end an engagement that lacks them. Type approval does not: the client buys the approved instrument, and everything we build sits lawfully beside it. That makes this a **heavily regulated plane with an unusually low barrier to entry for open-source work** — a combination this KB has not previously recorded.
+
+**The four things to say in the room, in order:**
+
+1. **"Buying certified scales is half of compliance."** Model approval and per-unit verification are separate gates in every region measured — NTEP + state seal (US), MID/NAWI + notified body (EU), PAM + Dimel (Brazil), model approval + stamping (India). Most clients hold the first and cannot evidence the second. The **estate record** is a concrete, buildable first deliverable.
+2. **"Your AI must never compute the number that multiplies the price."** Stated as an architectural invariant, not a caveat — and enforceable in the type system (Pattern 70). This is the sentence that makes a compliance-minded buyer relax, and it is the sentence that distinguishes us from a vendor who has not thought about it.
+3. **"In the EU we can tell you which of your components is legally relevant."** WELMEC Guide 7.2's separation requirement and type U/type P distinction turn an architecture opinion into a notified-body-facing artefact. Free differentiation in EMEA.
+4. **"Your cashierless programme has an unanswered legal question, and almost nobody is asking it."** Where a model infers quantity, the Pattern 70 line is crossed by construction. We do not claim to know the answer — we know the question, which is worth more than a vendor's confidence.
+
+**What we can build, with the open parts named.** Odoo Community's LGPL-3.0 `serial_scale_driver.py` (Toledo 8217) and its WebSerial path; `serial-scale-bench` (BSD-3) or `janelia-python/mettler_toledo_device_python` (BSD) for MT-SICS; `syncpulse-scale-bridge` (GPL-3.0) **over the socket, never linked**. On top: the retail weight MCP server that **does not exist anywhere** (Pattern 71 — eight of ten existing weight-to-agent servers are bathroom scales), the unit-price/net-content auditor that **does not exist anywhere** (Pattern 72), and the scale-estate record.
+
+**The gap that is a product, not a pitch.** There is **no open-source scale-fleet management platform** — pushing PLUs, prices, tares and label layouts to a fleet of counter scales and reconciling what each sold. Four vendors sell exactly this; none is open; and **it is not device-gated**, because managing a fleet is not being an instrument. This is the strongest platform-shaped gap pass 17 found in any region.
+
+**What not to promise.** No clause, threshold or penalty figure from WELMEC 7.2, NIST Handbook 44, OIML R 76/D 31, the EU directives or INMETRO's portarias was readable this pass — **11 of 11 primary sources returned HTTP 000 or failed DNS**, the fleet's tenth consecutive pass without primary regulatory text. The regimes' *existence and shape* are well corroborated; their *numbers* are not ours to quote. Scope the rule table as client-supplied legal input and the engine as our asset. And do not scope Mexico at all until someone reads NOM-010-SCFI.

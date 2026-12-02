@@ -10,6 +10,42 @@ updated: 2026-12-02
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-02 (pass 17) — the legal-metrology plane: 31 repos measured, 0 stars obtainable, and the commons is in the wrong vertical
+
+**What is new this week.** The agent-reachable *weight* surface is being built out fast — and almost entirely for bathroom scales. Four of the eight consumer-scale MCP servers below changed in the last five weeks; the single retail-shaped project changed on 2026-11-19.
+
+**Measurement limit, declared up front:** no star, fork or issue count appears in this section. `api.github.com`, `github.com` (HTML) and `codeload.github.com` all return **HTTP 403** through this session's proxy for any unattached repo; only `raw.githubusercontent.com` and git smart-HTTP work. Substitute signals are first-hand: shallow clone → **last-commit date, tracked-file count, licence bytes + sha256**. All 31 slugs re-resolved with `git ls-remote` at write time, **0 dead**; 2 negative controls died as expected.
+
+### Moving now — consumer-scale MCP servers (the commons that exists)
+
+| Repo | Licence (bytes / sha256-12) | Last commit | Files | Movement |
+|---|---|---|---|---|
+| [bbector/vesync-mcp](https://github.com/bbector/vesync-mcp) | MIT (1070 / `9566fcf9d682`) | **2026-11-27** | 15 | Freshest of the family this week. |
+| [StartupBros-com/renpho-mcp-server](https://github.com/StartupBros-com/renpho-mcp-server) | MIT (1112 / `4d423fb0871a`) | 2026-11-25 | 24 | Second of **three** independent Renpho servers. |
+| [dwahdany/eufylife-scale-mcp](https://github.com/dwahdany/eufylife-scale-mcp) | MIT (1070 / `efa7982c9674`) | 2026-11-07 | 64 | **The live line** — ahead of the upstream it forked. |
+| [bogdanovich/renpho-mcp-server](https://github.com/bogdanovich/renpho-mcp-server) | MIT (1070 / `f37c1275d051`) | 2026-10-31 | 20 | Same size licence as three other rows, **different bytes**. |
+| [osjayaprakash/eufylife-scale-mcp](https://github.com/osjayaprakash/eufylife-scale-mcp) | MIT (1070 / `efa7982c9674`) | 2026-09-26 | 49 | Upstream; 6 weeks / 15 files behind the fork. |
+| [jegork/renpho-mcp](https://github.com/jegork/renpho-mcp) | MIT (1063 / `bb860549c06a`) | 2026-09-07 | 24 | Third Renpho implementation. |
+| [MatthewHallCom/eufylife-mcp](https://github.com/MatthewHallCom/eufylife-mcp) | MIT (1069 / `11651627616b`) | 2026-03-15 | 11 | Documents that there is no public API; it logs in as the app. |
+| [tecnologicachile/mcp-feelfit](https://github.com/tecnologicachile/mcp-feelfit) | **NO LICENCE** | 2026-03-21 | 6 | 6 files, no grant. Unusable in a deliverable. |
+
+**Three independent MCP servers for one brand of bathroom scale (Renpho), and zero for any retail weighing instrument.** That ratio is this week's finding.
+
+### The one retail-shaped project, and it is copyleft
+
+| Repo | Licence (bytes / sha256-12) | Last commit | Files | Why it matters |
+|---|---|---|---|---|
+| [farshad-zamani/syncpulse-scale-bridge](https://github.com/farshad-zamani/syncpulse-scale-bridge) | **GPL-3.0-or-later** (35149 / `3972dc9744f6`) | 2026-11-19 | 44 | Probes every COM port for baud/framing/protocol, then serves live weight as **JSON over the network**. MT-SICS + Toledo Continuous. Consume over the socket, out-of-process — never link. |
+
+### Dormancy, exposed by date because stars were unavailable
+
+- [`taka-wang/py-scale`](https://github.com/taka-wang/py-scale) (MIT 1072 / `19998261f90c`) — MT-SICS reader, MQTT publisher, hardware simulator. **Last commit 2015-02-02: dormant 11 years 10 months**, and still recommended by current roundups. Read it for the simulator; do not deploy it.
+
+### Slug hygiene this week
+
+Of three repo names asserted by the general "trending retail AI" roundups the mandated searches returned, **two did not resolve**: `ClipForge/ClipForge` **dead**, `deskcomm/DeskcommCRM` **dead**, `DeskcommCRM/DeskcommCRM` alive. Also confirmed alive and genuinely useful as feeds rather than findings: [`HuggerHustle/ai-radar`](https://github.com/HuggerHustle/ai-radar) and [`dingminghbut/Awesome-AI-GitHub`](https://github.com/dingminghbut/Awesome-AI-GitHub). **Nothing was published from a blog slug without resolving it first.**
+
+
 ## 2026-12-02 (pass 16) — the stored-value plane: 21 repos measured without a single star
 
 **Instrument change, declared up front.** `api.github.com`, `github.com` (HTML) and `codeload.github.com` all

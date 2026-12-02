@@ -1025,3 +1025,38 @@ Licence, file count and commit date are first-hand. **"Stored-value reality" is 
 Medusa** (module paths and test files inspected). For Odoo, ERPNext, Sylius, Bagisto and nopCommerce the
 capability claim comes from vendor documentation and was **not** verified in the tree this pass — verify before
 quoting it to a client. Saleor's gift-card surface is an explicit gap.
+
+## 2026-12-02 (pass 17) — the legal-metrology plane: the platform layer splits by whether it touches the instrument
+
+The useful question for this plane is not "which platform is open?" but **"does this platform talk to the weighing instrument, or does it only read what the instrument printed?"** Those are different engagements, with different risk. Every licence below was fetched and hashed this pass (`raw.githubusercontent.com`, the one GitHub host reachable from this session).
+
+### The platform layer, measured
+
+| Platform | Licence (bytes / sha256-12) | Weighing posture — measured, not assumed |
+|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43529 / `abc09dad5f84`) | **Talks to the instrument.** Ships `iot_drivers/.../serial_scale_driver.py` (Toledo 8217), a POS scale screen, a scale abstraction and a **WebSerial** browser path. The only platform in this table with a real instrument driver in the open edition. |
+| [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | MIT (2536 / `0ccd43e0b5ac`) | **Reads what the instrument printed.** Tree measured at 1,739 paths: exactly **one** weight-related path, `app/Models/Tokens/Token_barcode_weight.php` — a **price/weight-embedded barcode** token. No port, no protocol, no driver. Last commit **2026-12-02** (same day as measurement) — the liveliest platform here. |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | MIT (1074 / `fba491b177f6`) | No weighing layer. Headless commerce; weight is a product attribute, not a measurement. |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD (1561 / `4670a9848d2a`) | No weighing layer. |
+| [spree/spree](https://github.com/spree/spree) | BSD (1627 / `3c923075142d`) | No weighing layer. |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | MIT (1077 / `c6dca3b0db5b`) | No weighing layer. Laravel; strong in APAC/India deployments. |
+| [sylius/sylius](https://github.com/sylius/sylius) | **MIT text, untitled file** (1068 / `90a80b8ff2e7`) | No weighing layer. See `repos/foundations.md` pass 17, failure shape (9): the licence file never says "MIT". |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | **GPL-3.0 OR commercial** (LICENSE.md 1860 / `a1006365b4e4`) | No weighing layer. **Dual-licensed:** the file states the default without a Vendure Commercial License agreement is **GPLv3** (Community Edition). Structure the engagement before you pick it. |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | **AGPL-3.0** (LICENSE.md 2284 / `93ee093d8e56`) | No weighing layer. AGPL — the network clause makes this the most constrained option in the table for a hosted deliverative. |
+
+**Do not link `floreant/floreantpos`.** It is the most-cited open-source hospitality POS in secondary sources and **it does not resolve** (`git ls-remote` fails). No URL for it appears in this pass.
+
+### How to put the AI layer on this, lawfully
+
+The architecture that works is forced by where the gate sits, and it is the same three boxes in every region:
+
+1. **The approved instrument** determines the weight. You buy it; you never build it. It carries its own model approval and, in most regions, a per-unit verification seal.
+2. **An open driver/bridge** moves that number into software: Odoo's `serial_scale_driver.py` (LGPL-3.0, in-platform) or `syncpulse-scale-bridge` (GPL-3.0, over the wire, out-of-process).
+3. **Your agent layer** reasons about everything *except* the number: PLU disambiguation ("is this kale or chard?"), tare selection, mislabel and shrink detection, queue and staffing at the counter, markdown on short-dated weighed goods, unit-price display checks.
+
+**The line to hold, and it is the whole engagement:** an agent may *propose* and *audit*; the moment a model's output is the quantity that multiplies the price, the software has entered the regulated instrument. Keep the inference beside the signal path, never inside it.
+
+### Platforms this plane needs and that do not exist
+
+- **No open-source retail scale-management platform** — the layer that pushes PLUs, prices, tares, nutrition and label layouts to a fleet of counter scales and reconciles what each one sold. This is a real, sizeable product (Bizerba, Mettler-Toledo, Dibal, Avery Berkel all sell it) with **no open equivalent found**. It is the strongest platform-shaped gap this pass identified, and notably it is **not gated** — fleet management is not the instrument.
+- **No open-source weights-and-measures inspection tool** for the retailer's own side (self-audit of scale accuracy, seal expiry, unit-price label correctness). Searched; nothing.
