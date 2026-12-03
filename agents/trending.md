@@ -10,6 +10,52 @@ updated: 2026-12-03
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-03 (pass 23) — the trade-funds plane: 20 repos cloned, stars measurable again, and every licensed agent works for the party that is owed money
+
+**Stars are back.** Passes 17–22 of this file each recorded "0 stars obtainable". That was a measurement
+artefact, not a property of the plane: `api.github.com/repos/...` is 403 through this session's proxy, but
+`gh api -X GET search/repositories -f q='repo:owner/name'` is a different path and works. Star and fork
+counts below are measured this pass. Retail pass 10 knew this; it was lost by pass 17.
+
+### Moving this week (default-branch commit dates, not `pushed_at`)
+
+| Repo | Licence (bytes · sha256) | ★ / forks | Last commit | What moved |
+|---|---|---|---|---|
+| [chenhsunhuang/post-promotion-demand-recovery](https://github.com/chenhsunhuang/post-promotion-demand-recovery) | **none at root** | 0★ / 0f | 2026-11-27 | Promotion-event detection + demand recovery modelling. Analytics, not funds — and unlicensed |
+| [lailarallc/trade-spend-data-diagnostic](https://github.com/lailarallc/trade-spend-data-diagnostic) | MIT (1,086 B · `e0f20858ac34`) | 0★ / 0f | 2026-11-11 | Separates the *negotiated* trade rate from *avoidable* deductions — the right cut of the problem |
+| [lailarallc/retailer-deduction-recovery](https://github.com/lailarallc/retailer-deduction-recovery) | MIT (1,086 B · `e0f20858ac34`) | 0★ / 0f | 2026-11-05 | Traces deductions through five compounding failures and prices each fix |
+| [eakarsu/ai-retail-trade-promotion-deduction-recovery](https://github.com/eakarsu/ai-retail-trade-promotion-deduction-recovery) | **none at root** | 0★ / 0f | 2026-10-23 | Promotion planning + proof-of-performance + deduction validation; most complete feature set on the plane, no licence |
+| [Enterprise-DNA-OS/trade-promotions-for-claude-code](https://github.com/Enterprise-DNA-OS/trade-promotions-for-claude-code) | MIT (1,071 B · `20f71e88884e`) | 0★ / 0f | 2026-10-18 | Agent-native TPM: a database plus an agent CLI, with claim→promotion matching |
+| [Yuvaraj01-tech/deductiq](https://github.com/Yuvaraj01-tech/deductiq) | MIT (1,071 B · `f6b227e77de0`) | 0★ / 0f | 2026-10-02 | FastAPI/SQLite dispute-and-recover loop for CPG suppliers |
+| [vokrix-products/rebateclaimtracker](https://github.com/vokrix-products/rebateclaimtracker) | **none at root** | 0★ / 0f | 2026-10-02 | Vendor rebate agreements → earned/claimed/received with tier gaps. The only **buyer-as-claimant** tool found |
+
+### The divergence this file exists to record
+
+The two `lailarallc` repos reported `pushed_at` of **2026-12-03T01:03/01:04Z** — within two hours of
+measurement. Their **default branches** were last committed 2026-11-11 and 2026-11-05. Had this pass trusted
+`pushed_at`, it would have published "committed today" for two repositories whose mainlines are three and
+four weeks old. Fourth pass in this KB to catch this, and the first to catch it at sub-month resolution.
+
+### The shape of the agent tier, stated as a structural claim
+
+**Ten trade-funds repositories; four licensed, all MIT; all at zero stars; and not one serves the retailer.**
+The duty in all four regions sits on the *buyer*. The code sits on whoever can compute what they are owed —
+the CPG supplier, or (in `rebateclaimtracker`'s case) a purchaser claiming rebates from its own vendors.
+Pass 10 found that a duty produces code from whoever must *operate* a scheme. This plane has no scheme:
+a prohibition produces no artefact, so it produces no software, and the commons forms on the claimant's
+side. The fair-workweek plane found the identical shape — every artefact worker-side, duty on the employer.
+
+### Dead slugs — probed, and deliberately not published as findings
+
+| Slug | Described in search results as | `ls-remote` |
+|---|---|---|
+| `YorgT/chargeback-evidence-assistant` | MIT; merchant dispute-evidence assistant | **404** |
+| `DeborahPanzer/refund-guard` | Apache-2.0; idempotent refund/chargeback middleware with audit logging | **404** |
+
+Two negative controls were also probed and correctly returned 404. Both dead slugs arrived with a licence
+and a feature list attached — sixth and seventh in this KB's series of search-described phantoms.
+
+
 ## 2026-12-03 (pass 22) — the environmental-claim plane: 7 slugs measured, 0 stars obtainable, 6 distinct artifacts, and only 2 that Globant may lawfully build on
 
 **Measurement limit, restated because it still binds and it changes what this file can promise.**

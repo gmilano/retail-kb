@@ -10,6 +10,51 @@ updated: 2026-12-03
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-03 (pass 23) — the trade-funds infrastructure plane: one typed 812 in all of open source, a decade dead, and the buyer's own parser skips it
+
+### Moving this week
+
+| Repo | Licence (bytes · sha256) | ★ / forks | Last commit (default branch) | Note |
+|---|---|---|---|---|
+| [walmartlabs/gozer](https://github.com/walmartlabs/gozer) | Apache-2.0 (563 B · `b5b0a5afba6e`) | 76★ / 29f | 2026-09-15 | Retail X12 by the buyer: DEX 894, 856, 850 + generic. **No 812, not even "under consideration"** |
+| [databricks-industry-solutions/x12-edi-parser](https://github.com/databricks-industry-solutions/x12-edi-parser) | **"DB license"** (3,403 B · `7f363cdbfea2`) | 33★ / 21f | 2026-08-14 | Reads open, is **platform-conditioned**. Do not ship it |
+| [tmc/x12](https://github.com/tmc/x12) | MIT (1,069 B · `ef0a09f90a8a`) | 11★ / 8f | 2026-06-10 | Go X12 5010, genuinely MIT, smallest of the set |
+
+### Dormant, and it matters which ones
+
+| Repo | Licence | ★ / forks | Last commit | Dormancy |
+|---|---|---|---|---|
+| [tastypackets/x12-parser](https://github.com/tastypackets/x12-parser) | MIT (1,071 B · `1aad1568d8a7`) | 63★ / 12f | 2025-12-31 | ~11 months — and `pushed_at` says 2026-11-18 |
+| [indice-co/EDI.Net](https://github.com/indice-co/EDI.Net) | MIT (1,074 B · `c2c90f8ddbaf`) | 491★ / 172f | 2025-12-01 | ~12 months. **Most-starred artefact on the plane** |
+| [hzbarcea/x12-parser](https://github.com/hzbarcea/x12-parser) | Apache-2.0 (11,358 B · `cfc7749b96f6`) | 30★ / 22f | 2017-12-22 | ~9 years. GitHub reports `spdx=null`; the file is canonical Apache |
+| [KeyMarkInc/OopFactory.X12](https://github.com/KeyMarkInc/OopFactory.X12) | **CDDL** (16,312 B · `a3407ed4b348`) | 20★ / 22f | 2016-04-22 | ~10 yr 7 mo. **The only typed 812 in open source** |
+
+### The finding
+
+**EDI 812 Credit/Debit Adjustment is the message that carries a deduction. Of seven open X12 libraries,
+exactly one models it** — `OopFactory.X12`, via a real 2,202 B / 27-segment
+`Ansi-812-4010Specification.xml` — and that one is CDDL (file-level copyleft, GPL-incompatible) and ten
+years dormant. Meanwhile `gozer`, published by **Walmart — the buyer that takes the deductions** — models
+the purchase order, the ship notice and the DSD delivery record, lists the invoice as "under consideration",
+and does not mention 812 anywhere in its tree (verified by negative grep). Its README then devolves
+validation explicitly: *"it is now recommended that users of the framework build out validation
+capabilities so that they can enforce compliance with the guides that are agreed upon between the various
+parties."*
+
+**The stars sit away from the capability, again.** 491★ (`EDI.Net`) and 63★ (`tastypackets`) buy no 812;
+the 20★ repo is the only one that has it. Third pass in this KB where star rank and capability rank are
+unrelated — and here they are nearly inverted.
+
+★ **Tree-shape caveat:** `OopFactory.X12`'s 2,602 tracked files are an SVN-to-git migration — **1,754 under
+`branches/`, 843 under `trunk/`**. A tree-size ranking over-weights it threefold.
+
+### Dead slugs — probed, and deliberately not published as findings
+
+`YorgT/chargeback-evidence-assistant` ("MIT") and `DeborahPanzer/refund-guard` ("Apache-2.0") were both
+described feature-by-feature with a licence by search summaries; both return 404 on `git ls-remote`. Two
+negative controls correctly dead.
+
+
 ## 2026-12-03 (pass 22) — the environmental-claim plane: a permissive engine layer, a live EU compliance-logic layer, a cooling US open-data layer, and a reference-inventory layer that no licence filter can open
 
 **Measurement limit (unchanged, and it is the reason this section has no star counts).**

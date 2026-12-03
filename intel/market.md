@@ -1019,6 +1019,46 @@ its year.
 - **Do not promise federal compliance work.** There is little enforcement to defend against, and a
   correction is cheap. **Verify against FTC primary sources before any compliance statement** — this pass
   read none.
+
+#### Added 2026-12-03 (pass 23) — the trade-funds plane: the duty revived after 26 years, and the remedy is a formula
+
+**Robinson-Patman enforcement returned, and the sellable part is arithmetic.** The FTC filed a proposed
+stipulated consent decree against wine-and-spirits distributor **Southern Glazer's on 2026-10-02** on a 2-0
+Commission vote — reported across multiple law-firm analyses as the **first Robinson-Patman relief the FTC
+has secured since 2000**. Terms as reported: the order covers **26 states for six years**; a **monitor
+jointly selected** by the FTC and the respondent oversees compliance; a mandated compliance programme with
+executive and commercial-staff training and confidential reporting channels; and **no damages for past
+conduct**. The mechanism that matters commercially is the cure:
+
+> the respondent may cure a violation by paying the disfavoured retailer **1.5× the excess payment**, rising
+> to **2× the excess** if it fails to cure and the FTC prevails in an enforcement action.
+
+That is a formula over transaction data — the part of a regulatory regime that becomes code, which is the
+same property pass 10 identified in the PPWR recycled-content calculation method.
+
+⚠️ **Two honesty constraints, both of which a studio must carry into the room.**
+1. **The case was price discrimination (§2(a)), not promotional allowances (§2(d)/(e)).** Do not sell it as
+   a slotting-fee or allowance precedent. None of the sources reviewed tie the order to promotional
+   allowances.
+2. **Commentators openly disagree about what it signals.** One firm's analysis states it "does not signal a
+   resurgence of Robinson-Patman Act enforcement"; FTC Chairman Ferguson is reported as saying the Act
+   "remains good law" and that the Commission will act on evidence of unlawful price discrimination harming
+   disfavoured retailers. Present this as a **disputed trajectory with an undisputed remedy formula**.
+
+**A second data point in the same month:** on 2026-10-08 the FTC reported that **Gildan Activewear** and
+wholesale distributor **S&S Holdings** had modified their partnership agreement in response to an FTC
+investigation, which was then closed. Two matters in one month after 26 years of silence is a signal about
+*attention*, not yet about case volume.
+
+**The commercial read for North America.** Do not sell compliance here — the regime is contested and
+complaint-driven, and there is **no open-source buyer-side tool in existence** (measured, this pass). Sell
+the claimant side: a supplier that can compute the excess on a disputed transaction has a 1.5×–2× anchor,
+and a buyer that can demonstrate proportionality on promotional payments has a defence. Both are data
+problems over invoice and remittance history.
+
+**Supply, measured:** every licensed artefact on this plane is US-origin and supplier-side — `deductiq`,
+the two `lailarallc` repos, and `trade-promotions-for-claude-code`, all MIT, all 0★.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -2131,6 +2171,48 @@ the UK scheme — a real inclusion problem, and **not** a software one.
 under-one figure circulating is a secondary source. Do not assert that an EU-level food-voucher retail scheme does
 or does not exist.
 
+
+#### Added 2026-12-03 (pass 23) — the trade-funds plane: the only region whose rulebook is being rewritten within weeks of this measurement
+
+**The EU UTP Directive is mid-revision right now.** Directive **(EU) 2019/633** on unfair trading practices
+in the agri-food supply chain bans a list of buyer practices outright. Its **first evaluation was published
+2025-12-01** and found two things that define the opportunity: **uneven awareness among farmers and
+suppliers of their own rights**, and **significantly uneven enforcement between Member States**. The
+evaluation credited the Directive with reducing some practices, most notably late payments. The Commission
+announced a **revision in its 2026 work programme**; the feedback window closed **2026-02-27**; and the
+revision is reported as **due by end-2026**.
+⚠️ **Sources differ on the date** — one gives a proposal in H2 2026, another gives adoption in Q4 2026.
+Quote it as "due by end-2026, exact date disputed", not as a fixed deadline.
+
+**Already adopted, and separate: Regulation (EU) 2026/697** (March 2026) on **cross-border enforcement**.
+It adds mutual assistance between national authorities, information exchange, joint investigations and
+coordinated enforcement — and it **does not change the list of prohibited practices**, which stays in
+2019/633 and national implementing law. The commercial consequence is specific: a buyer in one Member State
+and a supplier in another are now inside one enforcement perimeter, so a retailer's deduction policy has to
+be defensible **per supplier jurisdiction**, not per buying office.
+
+⚠️ **Sourcing limit, declared:** `eur-lex.europa.eu` **does not resolve from this session's network**, so
+the Regulation's own text was not read. Everything above is from EPRS, Council and Commission summaries and
+trade press. **Confirm the article numbers and the application date against the Official Journal before
+quoting them to a client.** Tenth consecutive fleet pass without primary regulatory text.
+
+**United Kingdom — the live enforcement is about deductions specifically.** GSCOP binds designated grocery
+retailers with turnover above **£1bn**; the Groceries Code Adjudicator can fine up to **1% of annual
+turnover**. The Adjudicator's investigation into **Amazon** covers its handling of **deductions from
+supplier payments** — the plane's exact subject. In the **April 2026** compliance rankings Amazon remained
+**bottom of 14 retailers**, and the Adjudicator (Mark White) said he was "concerned" at the rise in
+suppliers reporting code issues over the preceding 12 months, with Asda and Morrisons also sliding. The code
+explicitly covers deductions for **unknown items, unagreed items and short deliveries**, plus certain gate
+and promotional fees.
+⚠️ Reported but **unconfirmed**: that GCA sponsorship transferred to Defra on 2026-07-01, with speculation
+the role could expand to cover farmers — the source snippet was truncated.
+
+**The commercial read for EMEA.** This is the strongest *advisory* sale of the four regions and the weakest
+*product* sale. A designated UK retailer under GCA scrutiny for deduction handling needs an evidence trail
+per deduction, and no open tool produces one. The EU revision means any buyer-side system built now should
+treat the prohibited-practice list as **configuration, not schema** — the list is what the revision may
+change, while 2026/697 has already fixed the enforcement architecture around it.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -3202,6 +3284,59 @@ another's compliance claims are explicitly unverified.
 **What not to promise.** No Aadhaar or ePoS integration, no IMPDS access, no claim that any repo above is
 government-sanctioned, and no entitlement quantity or portability rule — the ONORC and IMPDS portals were **not
 read**. Verify every regulatory date above against the primary instrument before it reaches a client.
+
+
+#### Added 2026-12-03 (pass 23) — the trade-funds plane: the most actively enforced region, and the enforcement names the fees
+
+**Korea is the single most on-point enforcement regime on this plane anywhere, and it is current.** Under the
+**Large-Scale Retail Business Act**, the KFTC has issued a run of actions that read like a specification of
+what this plane's software would have to check:
+
+| Respondent | Reported penalty | Conduct found |
+|---|---|---|
+| **Coupang** | ₩2.19bn | Forcing unfair reductions in supply unit prices; **passing on costs such as advertising expenses**; delaying payment (some payments **overdue by as much as 233 days**); failing to return goods without justification. Reported as the **first sanction under the payment deadline introduced April 2021** |
+| **Nonghyup Hanaro Distribution** | ₩462m | Collecting **"new product placement fees" on items that had been on the market for up to 8 years 9 months**; late contract delivery; deploying promotional staff without written agreements |
+| **Nonghyup retail arm** | ₩4.23bn | Charging 71 suppliers interest when they requested payment ahead of contractual deadlines; handling fees of **1–2% imposed on 245 suppliers, 2019–2026** |
+| **Lotte Shopping** | ~₩569m | Contract delays, late payments, worker dispatch |
+
+The Nonghyup Hanaro action is, in substance, **a slotting-fee enforcement case** — a "new product" fee
+charged on a product that is nearly nine years old. That is a testable arithmetic condition over a product
+master, and it is the clearest example this KB has found of a prohibition that software could actually
+adjudicate.
+
+**Pending, and not yet law:** the KFTC issued a legislative notice to scale penalties to the size of each
+violation, raise minimum penalties and increase them for repeat offenders (comments due **2026-09-16** for
+subsidiary rules and **2026-10-06** for the decree) — **finalisation unconfirmed**. Separately, the Act
+currently permits only administrative fines; after Coupang refused an on-site investigation the KFTC chair
+proposed adding a fine of about **1% of total revenue** for refusing an investigation — **a proposal, not
+law**. Do not sell against either.
+
+**Australia — the transition window has closed.** The remade **Food and Grocery Code of Conduct** became
+**mandatory on 2025-04-01** for large grocery businesses and very large retailers, enforced by the ACCC. The
+**transition period for pre-existing agreements ended 2026-04-01**, so the Code now covers **every** grocery
+supply agreement regardless of when it was signed — that date has passed, which makes Australia a
+remediation sale today rather than a readiness sale. A separate **prohibition on excessive pricing by very
+large retailers applies from 2026-07-01**, also already live.
+⚠️ Penalties are reported by third parties as the greatest of **A$10m, 3× the benefit, or 10% of turnover**,
+with lower maxima for lesser breaches — **I could not confirm these figures on the ACCC's own pages**, so
+attribute them rather than asserting them.
+
+**Japan — renamed and in force since 2026-01-01.** The former Act against Delay in Payment of Subcontract
+Proceeds took effect in amended, renamed form on **2026-01-01**: promissory notes banned, **transfer fees
+may no longer be charged to the supplier**, price-setting without consultation prohibited, the payment due
+date must be **a specific date within 60 days** of receipt, and scope extended by a **headcount test**
+alongside the capital test and to **specified transport contracts**.
+⚠️ **The English name is unsettled across sources** — "Fair Transaction Act", "Transaction Optimization
+Act", *Toriteki-hō* — and the official translation renames "subcontractor" to "small and medium-sized
+contractor" and "principal contractor" to "commissioning business operator". **Do not quote any one English
+title as official.**
+
+**The commercial read for APAC.** Korea and Australia are the two regimes that require a **written
+artefact** — written contracts immediately on signing (Korea), written grocery supply agreements
+(Australia). That is why this pass predicts the first buyer-side open-source tool will appear here rather
+than in the US or UK: a required document gets automated, a prohibition does not. **Supply measured on this
+plane in APAC: zero repositories.** Not low activity — nothing, and the Korean domestic retail EDI format
+was never searched, which is a declared gap in my coverage rather than a finding about the region.
 
 ### LATAM
 
@@ -4383,6 +4518,53 @@ operators was deferred**, not delivered. No government text was read for any of 
 gap**: no food-benefit retail tooling, open or otherwise, was located for **Mexico, Argentina, Colombia or Chile** —
 the LATAM finding on this plane is **Brazil's alone**, and the others are unknowns rather than absences.
 
+
+#### Added 2026-12-03 (pass 23) — the trade-funds plane: the enforcement already landed on the buyer, and it is the nearest-term remediation sale
+
+**Sixth consecutive retail pass to find LATAM ahead of its narrative.** Mexico's competition authority
+**COFECE** fined **Walmart de México** (communiqué **Cofece-50-2024**, dated **2024-12-16**) for illegal
+conduct in the supply and distribution of food, beverages and household hygiene and cleaning goods. The
+conduct found is squarely on this plane and is the most explicit buyer-side finding in any region:
+
+> **retaliating against its suppliers — sanctioning them or terminating their contracts — because of their
+> commercial relationships with other self-service chains.**
+
+The resolution ordered Walmart to implement a **competition compliance programme** and appoint a
+**senior-level compliance officer**. Press reporting puts the fine at **~MXN 100 million** with **10 years
+of supervision**; Walmart de México publicly called the resolution "unbalanced and asymmetric". An earlier
+2023 COFECE action had summoned a company over probable vertical price-fixing and other relative monopolistic
+practices in the supply and distribution of consumer goods through self-service chains.
+
+**Why this is the nearest-term commercial opportunity on the plane in any region:** the order is already
+final, it names a compliance programme and a named officer as *remedies*, and a compliance programme for
+supplier dealings is a build — policy, evidence trail, exception reporting over purchase and remittance
+data. That is remediation with an existing trigger, not readiness for a future date.
+
+⚠️ **Declared unresolved, and it must be checked before any client conversation.** Mexico has undergone
+institutional reform of its competition authorities, and **I could not confirm from these results whether
+COFECE remains the competent authority in late 2026 or whether its functions have transferred to another
+body.** Confirm the authority before quoting the case. Relatedly, press reports from **April 2026** say the
+Supreme Court upheld **art. 126(II) of the Ley Federal de Competencia Económica**, permitting daily fines on
+companies that fail to produce information in monopolistic-practice investigations (reported as *Amparo en
+Revisión 38/2026*) — **a journalistic source; the judgment was not read.**
+
+**Chile — payment terms, and a scope caveat that matters.** **Ley 21.131** sets a general maximum payment
+term of **30 calendar days** from receipt of the invoice, with longer terms only by exceptional written
+agreement. **ChileCompra Directiva N° 23/2026** (February 2026) restates the 30-day obligation for public
+buyers under art. 133 of the Reglamento and gives suppliers a complaints route (*Gestor de Reclamos por
+Pago*) with a **5-business-day** response window.
+⚠️ **That Directiva governs public procurement, not the retailer-supplier channel** — do not present it as a
+grocery-supply rule. Ley 21.131 itself is general. A reported 2026 veto that removed a ban on agreed terms
+beyond 30 days comes from a **low-authority blog and is unconfirmed**.
+
+**Brazil, Argentina, Colombia — declared coverage gap, not low activity.** This pass found **no dated
+2026–27 obligation and no tooling** for the retailer-supplier money relationship in Brazil (CADE),
+Argentina or Colombia. Argentina surfaced only a **2019** legislative proposal for supermarket controls and
+sanctions — historical, not current. A future retail pass must read CADE and the Colombian
+*pago en plazos justos* regime directly rather than inferring from search summaries.
+
+**Supply, measured: zero repositories of LATAM origin on this plane**, under any licence, alive or dead.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -5073,3 +5255,50 @@ this out loud in a pitch; it is the kind of fact a buyer cannot get from a vendo
 authorises the number you intend to publish?"* If the answer is the EF free tier and the client is not
 running an approved PEFCR study, the engagement is Pattern 85 or 87, never 86. Asking it at proposal stage
 costs nothing; discovering it at delivery costs the project.
+
+### Added 2026-12-03 (pass 23) — positioning that follows from the trade-funds plane
+
+**Market size, as a range with the scope named.** Three research firms size "trade promotion management
+software" for 2026 at approximately **US$0.88bn**, **US$1.05bn** and **US$1.71bn** — a near-2× spread that
+is a *definition* problem, not a measurement one: the lowest figure is a narrower "trade promotion
+management and optimization solution" scope. **Never quote a single number on this plane.** This is the
+third plane in this KB (after retail media, 8×, and packaging EPR) where the spread is driven by scope, and
+the fleet's media pass found the identical pattern. It is now a standing property of this KB's market intel.
+
+**Deduction magnitudes — all from vendor and consultancy blogs, none audited. Attribute, do not assert.**
+
+| Claim | Figure | Caveat |
+|---|---|---|
+| Deductions as share of gross sales (CPG) | **5–15%** | Industry studies cited by a vendor |
+| "Gross-to-net" deductions | **30–40%** | **A different definition** — do not conflate with the row above |
+| Revenue permanently lost to unrecovered deductions | **2–5%** | Vendor estimate |
+| Invalid deductions as share of trade claims | **5–10%** | Vendor estimate |
+| **Deductions that are ever disputed** | **only 20–30%** | Industry reports cited by one source — **the commercially decisive figure and the least verifiable** |
+
+That last row is the whole business case and it rests on the thinnest evidence in the table. It is also
+precisely why every open artefact on this plane is supplier-side: if 70–80% of deductions go undisputed, the
+recoverable pool is large and the claimant can compute it. Use it to frame a discovery exercise — *measure
+the client's own dispute rate* — never as a quoted benchmark.
+
+**The positioning, in one line.** On this plane Globant should sell to the party that is **owed money**, in
+every region, because that is the only side with both an incentive and a computable claim — and should sell
+the *buyer* side as defensibility and evidence, not as compliance software, because the regimes are
+complaint-driven and no reference implementation exists to anchor a compliance claim.
+
+**What differentiates the four regions, stated as a sales sequence:**
+
+1. **LATAM (Mexico)** — remediation, trigger already fired: a final COFECE order naming a compliance
+   programme and a compliance officer. Nearest-term.
+2. **APAC (Australia)** — remediation, window closed 2026-04-01; and **Korea**, where enforcement names the
+   fees and requires written agreements. Build the written artefact.
+3. **EMEA (UK)** — advisory into live GCA scrutiny of deduction handling; and an EU prohibited-practice list
+   that should be treated as configuration because the revision is due by end-2026.
+4. **North America** — a revived but **contested** regime whose one certain asset is the 1.5×/2× cure
+   formula. Sell the arithmetic, not the trajectory.
+
+**And the gate to name in the room.** The incumbents on this plane are not software vendors with a moat;
+they are **contingent-fee recovery firms**, who take a percentage of what they recover. That is the
+**fourth gate type** in this network's catalogue (after accreditation, incorporation/nationality, and
+certification/approved-device lists) and the only one that software alone can dislodge — but it means the
+competing offer is "free until we recover", so a build has to be priced against a contingency, not against a
+licence fee. Say that before a client's procurement team says it.

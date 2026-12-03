@@ -1734,3 +1734,115 @@ approved PEFCR study — so the free tier may not cover the very use the new law
 
 ⇒ **Do not scope "build an LCA pipeline" on this plane.** Scope the catalogue join instead; see
 `compose/patterns.md` Pattern 85.
+
+## 2026-12-03 (pass 23) — the trade-funds plane: the duty sits on the buyer, the code sits on the claimant
+
+**The plane.** Slotting fees, promotional allowances, rebates and the invoice deductions that settle them —
+who pays for the promotion, and what the buyer may subtract from a supplier's remittance. The KB already
+held who pays for the *packaging* (pass 10, EPR) and who pays at the *till* (pass 20, payment acceptance)
+and had never looked at the money that moves between a retailer and its suppliers.
+
+**Why this plane and not another.** A bounded, anchored vocabulary probe of this KB *before* any web search:
+`slotting` 0, `listing fee` 0, `pay-to-stay` 0, `rebate` 0, `retrospective discount` 0, `Robinson-Patman` 0,
+`Groceries Code` 0, `GSCOP` 0, `adjudicator` 0, `buying alliance` 0, `buying group` 0, `co-op advertis` 0,
+`off-invoice` 0, `net price` 0, `price discriminat` 0 — against `unfair trading practice` 1, `trade fund` 1,
+`billback` 1 and `trade spend` 4. Thirteen of nineteen terms at zero, including the **entire legal
+vocabulary**. Pass 10's nominated plane (the labour-law side of the store) was **not** taken because it has
+since been opened: `fair workweek` now returns 11 hits and `ebeirne/worker-consent-kit` is already in this
+file. A nomination inherited from an earlier pass must be re-probed before it is trusted.
+
+### What was measured, and how
+
+20 repositories cloned (`git clone --depth 1`) and measured byte-for-byte; 24 slugs probed with
+`git ls-remote`; **2 dead slugs** and **2 negative controls correctly dead**. For each repo: the
+**default branch's last commit date** (not `pushed_at` — see the divergence table below), the tracked file
+count, and the licence **read as bytes from the repository root only**, with size and sha256.
+
+★ **Stars were obtainable this pass, and that corrects a fleet-wide claim.** The last media pass recorded
+that stars/forks were unmeasurable because `api.github.com/repos/...`, `github.com` HTML and
+`codeload.github.com` all return HTTP 403 through this session's proxy, and passes 17–22 of *this* file all
+carry the phrase "0 stars obtainable". That is wrong as a general statement.
+`gh api -X GET search/repositories -f q='repo:owner/name'` is a **different path** and it is open: it
+returned `stargazers_count`, `forks_count`, `license.spdx_id` and `pushed_at` for 19 of 21 slugs.
+Retail pass 10 already knew this and the knowledge was lost by pass 17. Measured proof below:
+491★, 76★, 63★, 33★, 30★, 20★, 11★ on seven different repositories.
+
+**And a nuance nobody has recorded: a 422 from that endpoint is not a death certificate.**
+`ManojRam7/SRM_TPO_Portfolio_Project` returns 422 `"cannot be searched"` yet is git-alive (89 files, last
+commit 2026-09-24). Non-existent slugs *also* return 422, and a third absent repo returned plain `null`.
+⇒ **`ls-remote` is authoritative for existence; the search endpoint is authoritative for stars; never infer
+existence from the search endpoint.**
+
+### Tier 1 — the trade-funds agents, and every licensed one serves the party that is owed money
+
+| Agent / tool | Repo | Licence (bytes read, root only) | ★ / forks | Default-branch last commit | Files | Whose side |
+|---|---|---|---|---|---|---|
+| Trade Promotions for Claude Code | [Enterprise-DNA-OS/trade-promotions-for-claude-code](https://github.com/Enterprise-DNA-OS/trade-promotions-for-claude-code) | MIT (1,071 B · `20f71e88884e`) | 0★ / 0f | 2026-10-18 | 80 | Supplier |
+| DeductIQ | [Yuvaraj01-tech/deductiq](https://github.com/Yuvaraj01-tech/deductiq) | MIT (1,071 B · `f6b227e77de0`) | 0★ / 0f | 2026-10-02 | 20 | Supplier (CPG) |
+| Retailer Deduction Recovery | [lailarallc/retailer-deduction-recovery](https://github.com/lailarallc/retailer-deduction-recovery) | MIT (1,086 B · `e0f20858ac34`) | 0★ / 0f | 2026-11-05 | 115 | Supplier |
+| Trade Spend Data Diagnostic | [lailarallc/trade-spend-data-diagnostic](https://github.com/lailarallc/trade-spend-data-diagnostic) | MIT (1,086 B · `e0f20858ac34`) | 0★ / 0f | 2026-11-11 | 133 | Supplier |
+
+Four licensed artefacts, all MIT, all at zero stars. `trade-promotions-for-claude-code` is the most
+interesting of the four as an *agent* target: it is deliberately "just a database and Claude Code", with
+commands for recording a retailer claim, recording a deduction taken off a remittance, and matching a claim
+to the promotion that is supposed to pay for it. That is the correct decomposition of this plane, and it is
+MIT. The two `lailarallc` repos share a **byte-identical licence** (`e0f20858ac34`), as expected from one
+owner — but note they are built around a *fictional* $25M specialty-food brand, so they are a **model and a
+method, not field data**.
+
+### Tier 2 — real, and unusable as a starting point: no licence at the root
+
+| Tool | Repo | Licence | ★ / forks | Default-branch last commit | Files | Note |
+|---|---|---|---|---|---|---|
+| Trade Promotion Recovery Studio | [eakarsu/ai-retail-trade-promotion-deduction-recovery](https://github.com/eakarsu/ai-retail-trade-promotion-deduction-recovery) | **none at root** | 0★ / 0f | 2026-10-23 | 28 | Promo planning + proof-of-performance + deduction validation; React/Node/Postgres |
+| RebateClaimTracker | [vokrix-products/rebateclaimtracker](https://github.com/vokrix-products/rebateclaimtracker) | **none at root** | 0★ / 0f | 2026-10-02 | 237 | Earned/claimed/received rebate by vendor with tier gaps; the one **buyer-as-claimant** tool found |
+| SRM TPO portfolio project | [ManojRam7/SRM_TPO_Portfolio_Project](https://github.com/ManojRam7/SRM_TPO_Portfolio_Project) | **none at root** | search 422 (git-alive) | 2026-09-24 | 89 | Trade-promotion-optimisation portfolio work |
+| Post-promotion demand recovery | [chenhsunhuang/post-promotion-demand-recovery](https://github.com/chenhsunhuang/post-promotion-demand-recovery) | **none at root** | 0★ / 0f | 2026-11-27 | 24 | Promotion-event detection + demand modelling — analytics, *not* funds |
+| ClaimBack | [LightLLM/claimback](https://github.com/LightLLM/claimback) | MIT (1,079 B · `8b5bc449932c`) | 0★ / 0f | 2026-09-14 | 40 | Refund/warranty recovery with human-controlled settlements — **adjacent plane**, consumer-side |
+
+Six of the ten trade-funds repositories have **no licence file at the repository root**. Two of those six
+(`RSM-D365-Sales/trade-pro`, `dipayan/trade-promotion-management-blockchain`) were already in
+`repos/foundations.md` from pass 7; both re-probed alive this pass, both still unlicensed, and the second has
+a default-branch last commit of **2018-11-18** — eight years.
+
+### The finding that should change what a studio proposes on this plane
+
+**The legal duty rests on the buyer in all four regions. Every open artefact serves the claimant.**
+There is no retailer-side tool: no GSCOP deduction-justification tool, no Australian Food and Grocery Code
+tool, no Korean Large-Scale Retail Business Act fee-legitimacy checker, no Robinson-Patman §2(d)
+proportionality checker. Zero, under any licence, alive or dead.
+
+This **refines** pass 10's rule rather than confirming it. Pass 10 found that a dated duty produces code from
+whoever must *operate* a scheme, not from whoever must *file into* one. This plane has **no scheme to
+operate**: the duty is a *prohibition*, enforced by complaint to an adjudicator or a competition regulator.
+There is nothing to file, so there is nothing for the duty-holder to automate — and the duty-holder's
+incentive is to keep the deduction. The code therefore appears on the side that can **recover a computable
+sum**. The fair-workweek plane found exactly this shape: all three artefacts were worker-side while the duty
+sat on the employer. Two planes, two bodies of law, one mechanism:
+
+> **A concentrated, computable, recoverable claim recruits a developer. A prohibition does not, because
+> prohibition produces no artefact.**
+
+**Falsifier, recorded so a later pass can kill this:** find a buyer-side open-source tool that documents or
+justifies deductions against a code of practice. If a designated GSCOP retailer or an Australian large
+grocery business publishes one, this claim is wrong — strike it.
+
+**Sub-prediction, and it is the sharper half:** the first buyer-side code will appear where the prohibition
+**requires a written artefact**, because a required document gets automated. Korea's Act requires written
+contracts immediately on signing and the Australian Code requires written grocery supply agreements;
+Robinson-Patman and GSCOP require no comparable per-fee document. So expect Korea or Australia first, not
+the US or UK. This is the same insight as pass 10's "the artefact due *is* a calculation method".
+
+### N110 applied before calling this tier immature — and the answer is a **fourth gate type**
+
+The inherited N110 refinement says: before calling an empty tier immature, ask whether the entry level is
+already occupied by a free tool blessed by the incumbent. Here it is **not** — and the structure is the
+opposite of media's PEAT case. There is no incumbent-blessed free tool. The incumbents are TPM vendors and
+deduction-recovery firms that work on **contingency, taking a percentage of what they recover**. The entry
+level is occupied by a *pricing model*, not by software.
+
+⇒ **Fourth gate type for the fleet's catalogue**, after accreditation (DSA art.40), incorporation/nationality
+(CAC), and certification/approved-device list (DPP/AMWA): **THE CONTINGENT-FEE INCUMBENT.** No legal
+barrier, no certification, no list — but the buyer pays nothing up front, so open software has to beat "free
+until we recover". It is the only one of the four gates that software alone can actually dislodge, which
+makes it the *most* attractive of the four commercially and the easiest to underestimate.

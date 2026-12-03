@@ -3653,3 +3653,157 @@ the client's live exposure is historic copy nobody has reviewed.
   measured `dpp-core` both ways (10786 vs 10787) before standardising.
 - **Anchor licence probes too.** `grep -ci "MIT"` on the PACT licence returned **11**, every hit a substring of
   "per*mit*ted". An unanchored three-letter licence probe will misreport a bespoke data licence as MIT.
+
+## Pattern 89 — The 812 deduction ledger: model the message nobody models
+
+**Problem.** A CPG supplier receives deductions as EDI 812 Credit/Debit Adjustment lines against
+remittances. Nothing open models 812 with typed, business-named fields, so the deduction arrives as an
+opaque segment list and gets written off.
+
+**Wiring.**
+1. **Transport** — [tastypackets/x12-parser](https://github.com/tastypackets/x12-parser) (MIT, 1,071 B ·
+   `1aad1568d8a7`, 63★) for JS/streaming, or [tmc/x12](https://github.com/tmc/x12) (MIT, 1,069 B ·
+   `ef0a09f90a8a`) for Go. Both parse X12 generically; neither knows what an 812 means.
+   ⚠️ `tastypackets` has a **~11-month-stale mainline** (last commit 2025-12-31) despite a recent
+   `pushed_at` — budget for maintaining your own fork.
+2. **Segment map** — read the 812 structure from
+   [KeyMarkInc/OopFactory.X12](https://github.com/KeyMarkInc/OopFactory.X12)'s
+   `trunk/src/OopFactory.X12/Specifications/Ansi-812-4010Specification.xml` (2,202 B, 27 segments).
+   ⚠️⚠️ **This repo is CDDL (16,312 B · `a3407ed4b348`): file-level copyleft and GPL-incompatible.**
+   Use it as a **specification reference** — read the segment and element list and implement your own map.
+   **Do not vendor the file, or any file from it, into a proprietary deliverable.** The underlying ASC X12
+   812 structure is a standard, not their copyright; their *XML expression* of it is.
+3. **Claim store** — [Enterprise-DNA-OS/trade-promotions-for-claude-code](https://github.com/Enterprise-DNA-OS/trade-promotions-for-claude-code)
+   (MIT, 1,071 B · `20f71e88884e`) as the promotion/claim database, because it already models the three
+   objects this pattern needs: a retailer claim, a deduction taken off a remittance, and the match between
+   a claim and the promotion that is supposed to pay for it.
+4. **The join that creates the value** — every 812 line either matches an agreed promotion in (3) or it does
+   not. The unmatched set is the disputable pool.
+
+**Why this is the pattern and not a product.** The buyer's own open-source parser
+([walmartlabs/gozer](https://github.com/walmartlabs/gozer), Apache-2.0, 76★) models the purchase order, the
+ship notice and the DSD delivery record and **not** 812, and its README explicitly tells users to build
+their own validation. The gap is structural, not accidental.
+
+---
+
+## Pattern 90 — The claimant's recovery engine, with the North American remedy as the valuation step
+
+**Problem.** Industry sources put the share of deductions that are ever disputed at **only 20–30%**
+(vendor-sourced — see `intel/trends.md` §90; treat as a hypothesis to measure, not a benchmark). A supplier
+needs to know which deductions are worth disputing before it spends anything disputing them.
+
+**Wiring.**
+1. **Failure taxonomy** — [lailarallc/retailer-deduction-recovery](https://github.com/lailarallc/retailer-deduction-recovery)
+   (MIT, 1,086 B · `e0f20858ac34`) traces deductions through **five compounding operational failures** and
+   prices what each fix is worth. Take the taxonomy; it is the most useful artefact on the plane.
+   ⚠️ Built on a **fictional** ~$25M specialty-food brand — it is a model and a method, **not field data**.
+2. **Rate separation** — [lailarallc/trade-spend-data-diagnostic](https://github.com/lailarallc/trade-spend-data-diagnostic)
+   (MIT, same licence sha) makes the cut that matters: the **negotiated, budgeted trade rate** versus the
+   **avoidable** deduction. Only the second is recoverable, and conflating them is how recovery projects lose
+   credibility in the first review.
+3. **Dispute loop** — [Yuvaraj01-tech/deductiq](https://github.com/Yuvaraj01-tech/deductiq) (MIT, 1,071 B ·
+   `f6b227e77de0`, FastAPI/SQLite) for the investigate → dispute → recover state machine.
+4. **Valuation, North America only** — the FTC's Southern Glazer's consent decree sets a **cure of 1.5× the
+   excess payment, rising to 2× the excess** if uncured and the FTC prevails. Where a deduction is credibly
+   a price-discrimination excess, that multiplier is the anchor.
+   ⚠️ That order is **§2(a) price discrimination, not §2(d)/(e) promotional allowances** — do not apply the
+   multiplier to a slotting-fee dispute and do not present it as an allowance precedent.
+
+**Pricing warning.** The incumbent here is a **contingent-fee recovery firm** taking a percentage of what it
+recovers. A build competes against "free until we recover", so price against a contingency, not a licence.
+
+---
+
+## Pattern 91 — The buyer-side justification file that does not exist (the falsifier-closing build)
+
+**Problem.** In every region the legal duty sits on the **buyer**, and **no open-source tool helps a
+retailer justify a deduction** (measured, pass 23). A designated UK retailer under GCA scrutiny for
+deduction handling, or an Australian large grocery business after the 2026-04-01 transition, cannot buy or
+fork one.
+
+**Wiring — build the artefact the law already requires.**
+1. **Anchor on the written-agreement duty**, because that is what produces a document: Korea's Large-Scale
+   Retail Business Act requires **written contracts immediately on signing**; Australia's Food and Grocery
+   Code requires **written grocery supply agreements**. Make the agreement the schema.
+2. **Per-deduction evidence record**, keyed to a clause: deduction reason code → the agreed term that
+   authorises it → the proof-of-performance → the amount → who approved it. GSCOP's prohibited categories
+   give the negative test set: **deductions for unknown items, for unagreed items, and for short
+   deliveries**.
+3. **Arithmetic legitimacy tests**, which is where this becomes software rather than a document store. The
+   Korean enforcement record supplies real ones: a **"new product placement fee" charged on a product that
+   has been on sale for 8 years 9 months** (Nonghyup Hanaro, ₩462m) is a condition you can evaluate against
+   a product master; **advertising-cost pass-through** and **interest charged for early payment** are
+   likewise computable.
+4. **Exception reporting into the compliance programme**, because that is the remedy regulators actually
+   order — COFECE's Walmart de México order required a competition compliance programme **and a
+   senior-level compliance officer**.
+
+**Why build it.** §81 of `intel/trends.md` predicts no one will: a prohibition produces no artefact, so the
+duty-holder builds nothing. If a studio builds this it is first, and §82's prediction says the natural first
+market is **Korea or Australia** — the two regimes that already require the document.
+
+---
+
+## Pattern 92 — One deduction record, five regulatory projections
+
+**Problem.** A global retailer applies one deduction policy across jurisdictions whose prohibitions differ,
+and Regulation (EU) 2026/697 has just put cross-border buyer-supplier pairs inside a single enforcement
+perimeter with mutual assistance and joint investigations.
+
+**Wiring.** Hold **one** deduction record (Pattern 91 step 2) and project it through five tests:
+
+| Projection | The test it must pass | Note |
+|---|---|---|
+| **UK — GSCOP** | Not a deduction for an unknown item, an unagreed item or a short delivery; evidence retained | GCA can fine **1% of annual turnover**; applies above **£1bn** turnover |
+| **EU — Directive 2019/633** | Not on the prohibited-practice list of the **implementing Member State** | Treat the list as **configuration, not schema** — revision due by end-2026 |
+| **Australia — Food and Grocery Code** | Authorised by a written grocery supply agreement | Covers **all** agreements since **2026-04-01** regardless of signing date |
+| **Korea — Large-Scale Retail Business Act** | Fee legitimacy (is the "new product" actually new?); no ad-cost pass-through; payment within the legal deadline | The most actively enforced regime on this plane |
+| **US — Robinson-Patman** | Promotional payments made on **proportionally equal terms** to competing resellers | §2(d)/(e). Separate from the §2(a) price-discrimination theory in Southern Glazer's |
+
+**The design consequence**, and it is the reusable part: the prohibited-practice list is the **only** piece
+that changes per jurisdiction, so it belongs in data. The evidence record, the proof-of-performance link and
+the arithmetic tests are common. This is the same architecture as pass 10's Pattern 45 (one packaging record,
+five regulatory projections) — third plane in this KB where the right shape is one record and N projections.
+
+---
+
+## Anti-patterns added 2026-12-03 (pass 23)
+
+- **Do not ship `databricks-industry-solutions/x12-edi-parser`** in a client deliverable. 33★ and an
+  "industry-solutions" org name, but its `LICENSE` is a **"DB license"** conditioning all use on being a
+  Databricks customer, and its `NOTICE` asserts **consent to usage telemetry**. It reads open and conveys
+  nothing off-platform.
+- **Do not treat `walmartlabs/gozer` as an 812 solution.** It has no typed 812 and does not mention 812 at
+  all. Its generic parser gives you segments, not a deduction model.
+- **Do not vendor anything from `KeyMarkInc/OopFactory.X12`.** CDDL, file-level copyleft,
+  GPL-incompatible. Read the 812 specification; implement your own.
+- **Do not rank this plane by stars.** The 491★ and 63★ libraries model no 812; the 20★ one does.
+- **Do not quote "only 20–30% of deductions are disputed"** as fact, or any single TPM market size (the
+  2026 estimates span **US$0.88bn–US$1.71bn** on three different scope definitions).
+- **Do not sell FSMA-style "compliance software" here.** Every regime on this plane is complaint-driven and
+  no reference implementation exists to anchor the claim. Sell recovery to the claimant and defensibility
+  to the buyer.
+- **Do not cite the Southern Glazer's order as a slotting-fee precedent** — it is §2(a) price
+  discrimination, and commentators disagree on whether it signals any revival at all.
+
+## Method notes added 2026-12-03 (pass 23)
+
+- **Allow suffixes in licence filenames**: `^(licen[cs]e|copying|unlicense|notice)[^/]*$`. My matcher
+  rejected `LICENSE-2.0.txt` and called a **canonical Apache-2.0** repo unlicensed; GitHub reports
+  `spdx=null` for the same repo, for the same reason.
+- **Read `NOTICE` as a term-bearing file**, not attribution metadata.
+- **Count licence files by location, not existence** — `subhasundardass/TradePlus` has 14 in the tree and 1
+  at the root.
+- **Never derive a slug from a fixed-width grep window.** I nearly published
+  `n/trade-promotion-management-blockchain` as dead; the real slug is
+  `dipayan/trade-promotion-management-blockchain` and it is alive. Extract URLs:
+  `grep -oE 'https://github.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+'`.
+- **`ls-remote` is authoritative for existence; `search/repositories` is authoritative for stars.** A 422
+  from the search endpoint is **not** a death certificate — one repo returns 422 and is git-alive.
+- **Anchor both halves of a census** — body *and* headers — and use word boundaries. This pass's probe
+  scored `tenan` at 15 hits; **every one was "multi-tenant"**, so retail real estate is more virgin than it
+  appeared. Compound-word noise is the same defect as pass 10's acronym noise (`PLU` inside "plugin").
+- **Re-probe an inherited nomination before trusting it.** Pass 10 nominated the labour-law plane as virgin;
+  it has since been opened (`fair workweek` now 11 hits, `ebeirne/worker-consent-kit` already in
+  `agents/top.md`).

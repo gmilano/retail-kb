@@ -2838,3 +2838,176 @@ licence as MIT, which is the most expensive direction for this error to point.
 `buildingtransparency/openepd` and `sine-fdn/pathfinder-demo-api` both fail `git ls-remote` (plausible,
 frequently-cited names; neither resolves). A negative control, `this-org-does-not-exist-xyz/nope`, also
 failed as expected, confirming the probe discriminates rather than passing everything.
+
+## 2026-12-03 (pass 23) — the trade-funds plane: the wire format exists, and the one message that moves the money is missing from it
+
+### Layer 1 — the deduction's wire format is EDI X12 **812 Credit/Debit Adjustment**
+
+A deduction is not a spreadsheet line. In the retailer-supplier channel it arrives as an EDI transaction
+set, and the set that carries it is **812, Credit/Debit Adjustment**. That makes the plane testable: either
+the open X12 libraries model 812 or they do not.
+
+| Library | Repo | Licence (bytes read, root only) | ★ / forks | Default-branch last commit | Files | Models 812? |
+|---|---|---|---|---|---|---|
+| EDI.Net | [indice-co/EDI.Net](https://github.com/indice-co/EDI.Net) | MIT (1,074 B · `c2c90f8ddbaf`) | 491★ / 172f | 2025-12-01 | 189 | No |
+| gozer | [walmartlabs/gozer](https://github.com/walmartlabs/gozer) | Apache-2.0 (563 B · `b5b0a5afba6e`) | 76★ / 29f | 2026-09-15 | 191 | **No — absent entirely** |
+| x12-parser (JS) | [tastypackets/x12-parser](https://github.com/tastypackets/x12-parser) | MIT (1,071 B · `1aad1568d8a7`) | 63★ / 12f | 2025-12-31 | 31 | No |
+| x12-edi-parser | [databricks-industry-solutions/x12-edi-parser](https://github.com/databricks-industry-solutions/x12-edi-parser) | **"DB license"** (3,403 B · `7f363cdbfea2`) + `NOTICE` (376 B · `93d0b9afdc95`) | 33★ / 21f | 2026-08-14 | 65 | No |
+| x12-parser (Java) | [hzbarcea/x12-parser](https://github.com/hzbarcea/x12-parser) | Apache-2.0 (11,358 B · `cfc7749b96f6`) | 30★ / 22f | 2017-12-22 | 129 | No |
+| OopFactory.X12 | [KeyMarkInc/OopFactory.X12](https://github.com/KeyMarkInc/OopFactory.X12) | **CDDL** (16,312 B · `a3407ed4b348`) | 20★ / 22f | 2016-04-22 | 2,602 | **Yes — the only one** |
+| x12 (Go) | [tmc/x12](https://github.com/tmc/x12) | MIT (1,069 B · `ef0a09f90a8a`) | 11★ / 8f | 2026-06-10 | 58 | No |
+
+**The only typed 812 in open source is a decade dead and GPL-incompatible.**
+`KeyMarkInc/OopFactory.X12` ships `trunk/src/OopFactory.X12/Specifications/Ansi-812-4010Specification.xml`
+— a real 812 segment specification, 2,202 B, 27 `<Segment` entries — and covers the full retail set
+(810, 812, 820, 850, 852, 856, 864, 894). It is **CDDL**: OSI-approved but *file-level copyleft* and
+**incompatible with the GPL**, and it is not in the MIT/Apache/BSD set this KB exists to find. Last
+default-branch commit **2016-04-22**, ten years and seven months.
+⚠️ **Tree-shape caveat, measured not assumed:** the 2,602 tracked files are an SVN-to-git migration —
+**1,754 sit under `branches/` and only 843 under `trunk/`**. The effective codebase is roughly a third of
+the file count. A pass that ranked this plane by tree size would have over-weighted it threefold.
+
+### ★ The structural finding: the buyer published the wire format and omitted the message that takes the money
+
+`walmartlabs/gozer` is an X12 parsing library for "retail/supply chain", published by **Walmart** — that is,
+by *the buyer that takes the deductions*. Its README's own table of supported formats lists:
+
+| Transaction set | What it is | Status in gozer |
+|---|---|---|
+| DEX 894 | Delivery/Return Base Record (DSD deliveries) | Supported, 4010 + 5010 |
+| EDI 856 | Ship Notice/Manifest (ASN) | Supported, 5010 |
+| EDI 850 | Purchase Order | Work in progress |
+| Generic | Any X12 document, as segments/elements | Supported, 5010 |
+| DEX 895 | Delivery/Return Acknowledgment | Under consideration |
+| EDI 855 | PO Acknowledgment | Under consideration |
+| EDI 810 | Invoice | Under consideration |
+| **EDI 812** | **Credit/Debit Adjustment** | **Not listed — not even under consideration** |
+
+Verified by negative grep: the string `812` does not appear anywhere in gozer's Java or Markdown sources.
+The buyer open-sourced the purchase order, the ship notice and the direct-store-delivery record; the invoice
+is only "under consideration"; and **the one message that moves money off the supplier's remittance is
+absent from the tree**. Be precise about what this does and does not mean: gozer has a
+`GenericTransactionSetParser`, so an 812 *can* be reduced to segments and elements. What does not exist is a
+typed 812 model with business-named fields — which is exactly what gozer provides for 894, 856 and 850.
+
+And gozer says the rest out loud, in its own README:
+
+> "It is now recommended that users of the framework build out validation capabilities so that they can
+> enforce compliance with the guides that are agreed upon between the various parties."
+
+The buyer ships transport and declines adjudication, in writing. That is the plane's whole economics in one
+sentence of project documentation.
+
+### ★ Tenth licence-metadata failure mode: **the platform-conditioned grant**
+
+`databricks-industry-solutions/x12-edi-parser` reads as open source: 33★, an organisation name that says
+"industry-solutions", a plain `LICENSE` file, and GitHub reports `NOASSERTION`. The file (3,403 B ·
+`7f363cdbfea2`) is a **"DB license"** whose **Scope of Use** states:
+
+> "You may not use the Licensed Materials except in connection with your use of the Databricks Services
+> pursuant to the Agreement."
+
+It then grants view, use, copy, modify, publish and distribute — every one of them conditioned on being a
+Databricks customer, and conditioned again on the Master Cloud Services Agreement, a document *outside the
+repository*. It is the exact inverse of pass 10's `wbcsd/data-exchange-protocol` case, which was a
+restrictive non-OSI licence that nonetheless conveyed the one right you needed. This one reads permissive
+and conveys **nothing** off-platform. ⇒ **Do not put this repo in a client deliverable.**
+
+### ★ Eleventh failure mode: **a binding term asserted in `NOTICE`**
+
+The same repository's `NOTICE` (376 B · `93d0b9afdc95`) adds:
+
+> "By using this repository and the notebooks within, you consent to Databricks collection and use of usage
+> and tracking information in accordance with our privacy policy."
+
+A **telemetry-consent clause in a file that every licence detector treats as attribution metadata**.
+⇒ **Count `NOTICE` as a term-bearing file, not as metadata.** This KB's licence sweeps have been reading
+`LICENSE*` and `COPYING*`; from this pass they must read `NOTICE` too.
+
+### ★ Twelfth failure mode: **the licence as incorporation by reference** — and why a short Apache file must be *read*, not *sized*
+
+`walmartlabs/gozer`'s `LICENSE` is **563 B** (`b5b0a5afba6e`). It is not the Apache licence text. It is the
+Apache **boilerplate header stanza** — "Licensed under the Apache License, Version 2.0 … You may obtain a
+copy of the License at http://www.apache.org/licenses/LICENSE-2.0 … AS IS BASIS, WITHOUT WARRANTIES" —
+preceded by `Copyright (c) 2011-present, Walmart, Inc.` It names **no additional scope**, so substantively
+it is a full Apache-2.0 grant by incorporation. Detectably it is `NOASSERTION`, which is what GitHub returns.
+
+Four Apache-2.0 file sizes are now on the fleet's record, and **size separates none of them**:
+
+| Bytes | Example | What it actually is | Grant |
+|---|---|---|---|
+| 563 | `walmartlabs/gozer` (`b5b0a5afba6e`) | Boilerplate header stanza, points at apache.org, no added scope | **Full** |
+| 953 | `Vortx-AI/eudr-plugin` (pass 10) | Genuinely scoped to manifest/skills/MCP declaration, not the service | **Conveys nothing useful** |
+| 10,733 / 10,786 | `odal-node/dpp-core` (pass 10) | Canonical text minus the "APPENDIX: How to apply" section | **Full** |
+| 11,343 / 11,356 / 11,358 | `hzbarcea/x12-parser` (`cfc7749b96f6`) | Canonical full text | **Full** |
+
+⇒ **Read for two things: added scope language, and whether it points at the canonical text.** Byte count
+answers neither question.
+
+### ★ A false negative in my own detector, and it is the sharpest instrument lesson of the pass
+
+My root-licence matcher required the filename to end at `license` plus an optional extension. It therefore
+**rejected `LICENSE-2.0.txt` and reported `hzbarcea/x12-parser` as having no licence at all.** The file is at
+the repository root and is **full canonical Apache-2.0, 11,358 B, sha256 `cfc7749b96f6`**. GitHub also
+reports `spdx = null` for this repo — not even `NOASSERTION`.
+
+**Cause:** the author downloaded apache.org's own file, which is *served* as `LICENSE-2.0.txt`, and kept the
+served filename. So a repository can be fully licensed, at the root, with canonical bytes, and read as
+unlicensed by **both** GitHub and a byte-reading detector — because both were matching the name.
+**Fix:** allow suffixes — `^(licen[cs]e|copying|unlicense|notice)[^/]*$` — not just extensions.
+
+**And the cross-check that validates the whole hash method:** 11,358 B / `cfc7749b96f6` is **byte-identical
+to an Apache-2.0 already recorded in this KB by pass 16**, in the entirely unrelated stored-value plane
+(`agents/top.md`). Cross-plane sha calibration inside a single KB, arrived at independently. **Hash or
+nothing.**
+
+### Layer 2 — `pushed_at` is still not default-branch activity (pass 8's rule, and it reproduced at scale)
+
+**5 of 17 repositories diverge**, by up to six years. Every date published in this pass is the
+**default branch's last commit**.
+
+| Repo | `pushed_at` | Default-branch last commit | Divergence |
+|---|---|---|---|
+| KeyMarkInc/OopFactory.X12 | 2022-03-23 | 2016-04-22 | **~5 yr 11 mo** |
+| tastypackets/x12-parser | 2026-11-18 | 2025-12-31 | **~10.6 months** |
+| lailarallc/retailer-deduction-recovery | 2026-12-03 | 2026-11-05 | 28 days |
+| lailarallc/trade-spend-data-diagnostic | 2026-12-03 | 2026-11-11 | 22 days |
+| databricks-industry-solutions/x12-edi-parser | 2026-09-03 | 2026-08-14 | 20 days |
+
+The two `lailarallc` repos carried a `pushed_at` **within two hours of this measurement** and would have
+been written up as "committed today". They were not: their mainlines are 22 and 28 days old.
+`tastypackets/x12-parser` looks two weeks fresh and its mainline is nearly a year stale — relevant, because
+it is the liveliest-looking MIT X12 parser in the set.
+
+### Dead slugs — probed, and deliberately not published as findings
+
+| Slug | How the search engine described it | `git ls-remote` |
+|---|---|---|
+| `YorgT/chargeback-evidence-assistant` | "MIT", merchant dispute-evidence assistant, flags missing items, drafts a reviewable response | **404** |
+| `DeborahPanzer/refund-guard` | "Apache-2.0", idempotent refund/chargeback middleware, audit logging, ledger reconciliation | **404** |
+| `NEGCTRL-nonexistent-org-zzz/does-not-exist-abc123` | negative control | 404 (correct) |
+| `gmilano/retail-kb-nope-negctrl` | negative control | 404 (correct) |
+
+Both were described feature-by-feature, **with a licence**, by a search summary. Sixth and seventh in this
+KB's series.
+
+★ **And my own near-miss, because the fix generalises.** I derived the slug
+`n/trade-promotion-management-blockchain` from a **fixed-width `grep -oE '.{70}…'` window** over this KB and
+nearly published it as a dead slug. The window had truncated the organisation name. The real slug is
+[dipayan/trade-promotion-management-blockchain](https://github.com/dipayan/trade-promotion-management-blockchain)
+and it is **alive** (21 files, last commit 2018-11-18, no root licence).
+⇒ **Never derive a slug from a fixed-width grep window — extract the URL**
+(`grep -oE 'https://github.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+'`). This is pass 10's "grep the KB before
+guessing a slug", one step earlier in the pipeline: the KB was right and my *reading* of it was lossy.
+
+### Measured gaps — searched for, genuinely not there
+
+- **No open 812 generator.** OopFactory parses and models 812; nothing found writes a disputed-deduction
+  812 back to a trading partner.
+- **No buyer-side justification tool** in any region, under any licence (see `agents/top.md` this pass).
+- **No open eco-system for proof-of-performance.** `eakarsu/...` names it and is unlicensed; nothing else
+  addresses it.
+- **Not examined, and said so:** EDIFACT equivalents of 812 in EMEA (`indice-co/EDI.Net` supports EDIFACT
+  but models no adjustment message), GS1 EANCOM, and Korea's domestic retail EDI formats — the Korean
+  regime is the most actively enforced on this plane (see `intel/market.md`) and its wire format was
+  **never searched**. Good next candidate.

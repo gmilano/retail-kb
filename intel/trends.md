@@ -3247,3 +3247,179 @@ the Green Claims Directive's status in the 2027 Commission work programme, confi
 the member state in question, and confirm the Mexican and Chilean bill statuses in SIL and the Chilean Senate
 record. The **market-size figures circulating for retail AI are not usable for this plane at all** — no
 sizing specific to environmental-claim substantiation was located, and none was invented.
+
+## Added 2026-12-03 (pass 23) — the trade-funds plane: slotting fees, rebates, allowances and invoice deductions
+
+### 81. The commons forms on the claimant's side, not the duty-holder's — and this refines the rule rather than confirming it
+
+**[measured]** Ten trade-funds repositories; **four licensed, all MIT, all at 0★**; and not one of them
+serves the retailer. The legal duty sits on the **buyer** in all four regions — Robinson-Patman (US), GSCOP
+(UK) and the UTP Directive (EU), the Food and Grocery Code (Australia), the Large-Scale Retail Business Act
+(Korea), and COFECE's order against Walmart de México. The code sits on whoever can compute what they are
+owed: CPG suppliers in five of the artefacts, and in `vokrix-products/rebateclaimtracker` a purchaser
+claiming rebates from its own vendors.
+
+Pass 10 established that a dated duty produces code from whoever must **operate** a scheme, not from whoever
+must **file into** one. This plane has **no scheme to operate**. The duty is a *prohibition*, enforced by
+complaint to an adjudicator or competition regulator. A prohibition produces **no artefact** — there is
+nothing to file, so there is nothing to automate — and the duty-holder's incentive is to keep the deduction.
+So:
+
+> **A concentrated, computable, recoverable claim recruits a developer. A prohibition does not, because a
+> prohibition produces no artefact.**
+
+This KB's fair-workweek plane found the identical shape: every artefact worker-side, duty on the employer,
+and a worker owed $100 per clopening with a reason to build. Two planes, two bodies of law, one mechanism.
+
+**Falsifier:** a buyer-side open-source tool that documents or justifies deductions against a code of
+practice. If a designated GSCOP retailer or an Australian large grocery business publishes one, strike this.
+
+### 82. The prediction that sharpens it: the prohibition requiring a *written artefact* is the one that will produce buyer-side code
+
+Korea's Act requires **written contracts immediately on signing**; Australia's Code requires **written
+grocery supply agreements**. Robinson-Patman and GSCOP require no comparable per-fee document. A required
+document gets automated; a prohibition in the abstract does not. **Prediction recorded for a later retail
+pass: the first buyer-side open-source tool on this plane appears in Korea or Australia, not the US or UK.**
+If one appears first in the US or UK, the written-artefact mechanism is wrong — strike §82 and keep §81.
+
+This is the same insight pass 10 reached from the opposite direction, where the PPWR implementing act due
+was *itself a calculation method* and therefore the part that becomes code.
+
+### 83. The buyer published the wire format and omitted the message that takes the money
+
+**[measured]** A deduction travels as **EDI X12 812, Credit/Debit Adjustment**. Of seven open X12 libraries
+measured, **exactly one models 812**: `KeyMarkInc/OopFactory.X12`, via a real 2,202 B / 27-segment
+`Ansi-812-4010Specification.xml` — and it is **CDDL** (file-level copyleft, GPL-incompatible), 20★, last
+default-branch commit **2016-04-22**.
+
+`walmartlabs/gozer` — published by **Walmart, the buyer that takes the deductions** — supports DEX 894, EDI
+856 and EDI 850 with typed models, lists EDI 810 as "under consideration", and **does not mention 812
+anywhere in its tree** (verified by negative grep). The buyer open-sourced the purchase order, the ship
+notice and the direct-store-delivery record. The one message that moves money off a supplier's remittance is
+absent. And its README devolves the rest explicitly: *"it is now recommended that users of the framework
+build out validation capabilities so that they can enforce compliance with the guides that are agreed upon
+between the various parties."* The economics of the plane, stated in project documentation.
+
+Be precise: gozer has a generic parser, so an 812 **can** be reduced to segments. What does not exist is a
+typed 812 with business-named fields — the thing gozer does provide for 894, 856 and 850.
+
+### 84. Star rank and capability rank are nearly inverted on this plane
+
+**[measured]** 491★ (`indice-co/EDI.Net`, MIT, mainline ~12 months stale) and 63★ (`tastypackets/x12-parser`,
+MIT, mainline ~11 months stale) buy **no 812**. The **20★** repo is the only one that has it. Third pass in
+this KB where stars and capability are unrelated, and the first where they run opposite. Pass 10's rule
+holds: **do not rank a compliance tier by stars**, because stars track consumer attention and standards
+plumbing has none by construction.
+
+### 85. Correction to a fleet-wide measurement claim: stars were obtainable all along
+
+The most recent media pass recorded that stars, forks and open issues were **unmeasurable** through this
+session's proxy, because `api.github.com/repos/...`, `github.com` HTML and `codeload.github.com` all return
+HTTP 403 — and published none. Passes 17–22 of *this* KB's trending files each carry the phrase "0 stars
+obtainable".
+
+**That is wrong as a general claim.** `gh api -X GET search/repositories -f q='repo:owner/name'` is a
+**different endpoint path** and it is open: it returned `stargazers_count`, `forks_count`,
+`license.spdx_id` and `pushed_at` for 19 of 21 slugs this pass. Retail **pass 10 already recorded this**
+("that is the sanctioned exception … and it is the only star source") and the knowledge was lost by pass 17.
+A capability that is documented once and then re-derived from a different symptom gets lost. **Measured
+proof this pass: 491★, 76★, 63★, 33★, 30★, 20★, 11★.**
+
+**And the nuance that was never recorded:** a **422** from that endpoint is **not a death certificate**.
+`ManojRam7/SRM_TPO_Portfolio_Project` returns 422 "cannot be searched" and is **git-alive** (89 files, last
+commit 2026-09-24). Non-existent slugs *also* return 422, and one absent repo returned plain `null`.
+⇒ **`ls-remote` is authoritative for existence; the search endpoint is authoritative for stars.**
+
+### 86. Three new licence-metadata failure modes, all measured first-hand
+
+1. **The platform-conditioned grant.** `databricks-industry-solutions/x12-edi-parser` (33★, GitHub
+   `NOASSERTION`) has a `LICENSE` of 3,403 B (`7f363cdbfea2`) — a "DB license" whose Scope of Use says *"You
+   may not use the Licensed Materials except in connection with your use of the Databricks Services."* It
+   grants view/use/copy/modify/publish/distribute, every one conditioned on being a customer, and
+   conditioned again on an agreement **outside the repository**. It reads permissive and conveys nothing
+   off-platform — the exact inverse of pass 10's `wbcsd/data-exchange-protocol`, which was restrictive and
+   conveyed the one right you needed.
+2. **A binding term asserted in `NOTICE`.** The same repo's `NOTICE` (376 B · `93d0b9afdc95`) adds *"By
+   using this repository and the notebooks within, you consent to Databricks collection and use of usage and
+   tracking information."* A **telemetry consent** in the file every detector treats as attribution
+   metadata. ⇒ Read `NOTICE` as a term-bearing file.
+3. **The licence as incorporation by reference.** `walmartlabs/gozer`'s `LICENSE` is **563 B**
+   (`b5b0a5afba6e`) — the Apache **boilerplate header stanza** pointing at apache.org, plus a Walmart
+   copyright line, with **no added scope**. Substantively a full Apache-2.0 grant; detectably
+   `NOASSERTION`.
+
+⇒ **A short Apache file must be read, not sized.** Four sizes are now on the fleet's record and size
+separates none of them: **563 B** (pointer → full grant), **953 B** (`Vortx-AI/eudr-plugin`, genuinely
+scoped → conveys nothing), **10,733/10,786 B** (canonical minus the APPENDIX → full grant),
+**11,343–11,358 B** (canonical). Read for added scope language, and for whether it points at the canonical
+text.
+
+### 87. A fully licensed repo that both GitHub and a byte-reader called unlicensed — and the cause is the filename
+
+**[measured]** My root-licence matcher required the filename to end at `license` plus an extension, so it
+**rejected `LICENSE-2.0.txt`** and reported `hzbarcea/x12-parser` as having no licence. The file sits at the
+repository root and is **full canonical Apache-2.0, 11,358 B, sha256 `cfc7749b96f6`**. GitHub reports
+`spdx = null` for it — not even `NOASSERTION`.
+
+The cause is that the author downloaded apache.org's own file, which is *served* as `LICENSE-2.0.txt`, and
+kept the served name. A repository can therefore be fully licensed, at the root, with canonical bytes, and
+be scored unlicensed by **both** GitHub and a byte-reading detector, because both matched on the name.
+**Fix: allow suffixes — `^(licen[cs]e|copying|unlicense|notice)[^/]*$`.**
+
+**The cross-check that validates the hash method:** 11,358 B / `cfc7749b96f6` is **byte-identical to an
+Apache-2.0 already recorded in this KB by pass 16**, in the unrelated stored-value plane. Cross-plane sha
+calibration inside one KB, reached independently. **Hash or nothing.**
+
+### 88. `pushed_at` divergence, reproduced at sub-month resolution
+
+**[measured]** 5 of 17 repositories diverge between `pushed_at` and the default branch's last commit, by up
+to **~5 years 11 months** (`OopFactory.X12`: 2022-03-23 vs 2016-04-22) and **~10.6 months**
+(`tastypackets/x12-parser`: 2026-11-18 vs 2025-12-31). The two `lailarallc` repos carried a `pushed_at`
+**within two hours of measurement** and have mainlines 22 and 28 days old — on `pushed_at` this pass would
+have published "committed today" for both. Fourth pass in this KB to catch it; first at sub-month
+resolution, which is the resolution that matters when the claim is "moving this week".
+
+### 89. The platform layer holds the customer promotion and not the vendor rebate
+
+**[measured]** No open-source ERP models a vendor rebate accrual or a deduction dispute. **Apache OFBiz**
+(Apache-2.0) has a promotions engine that is entirely customer-facing — BOGO, tiered discounts,
+gift-with-purchase, coupons — documented as order-level offers. **Odoo**'s rebate capability exists only as a
+**third-party paid add-on** computing earned rebate from posted vendor bills and customer invoices with
+tiered thresholds and a settlement workflow; Odoo Community itself is **LGPL-3.0**. **ERPNext**: nothing
+surfaced — recorded as a gap in my coverage, not as absence in the product.
+
+So the gap runs the full depth: no buyer-side tool, no platform module, one CDDL wire-format implementation
+ten years dead. Pass 8's public-dataset rule explains the shape — where a plane has an open reference dataset
+the agent tier is healthy; **trade-fund terms and deduction reasons are the most commercially sensitive data
+in the retailer-supplier relationship and are published nowhere**, so there is nothing to wrap.
+
+### 90. Market figures on this plane disagree by scope, and the decisive number is the weakest
+
+**TPM software, 2026:** approximately **US$0.88bn / US$1.05bn / US$1.71bn** from three firms — a near-2×
+spread driven by category definition, not measurement. The lowest is a narrower "management and
+optimization solution" scope. Publish as a range with the scope named.
+
+**Deduction magnitudes, all vendor/consultancy blogs:** deductions **5–15%** of gross sales; "gross-to-net"
+**30–40%** (*a different definition — do not conflate*); **2–5%** of revenue permanently unrecovered;
+invalid deductions **5–10%** of trade claims; and **only 20–30% of deductions are ever disputed**. That last
+figure is the entire business case and rests on the thinnest evidence of the set. Use it to justify
+*measuring a client's own dispute rate*, never as a quoted benchmark. Pass 8 and pass 10 both reached the
+same verdict on percentages in retail compliance intel; this is now a **standing property of this KB**.
+
+### Sourcing limits for this section, stated plainly
+
+- **`eur-lex.europa.eu` does not resolve from this session's network**, so Regulation (EU) 2026/697 and
+  Directive (EU) 2019/633 were **not read in primary form**. Tenth consecutive fleet pass without primary
+  regulatory text.
+- **Mexico's competition authority may have changed.** I could not confirm whether COFECE remains the
+  competent authority in late 2026 following institutional reform. **Confirm before quoting Cofece-50-2024.**
+- The ACCC's own pages did **not** confirm the A$10m / 3× benefit / 10% turnover penalty figures; they come
+  from third parties.
+- Korea's KFTC penalty-reform decree and the proposed 1%-of-revenue investigation-refusal fine are
+  **proposals of unconfirmed status**, not law.
+- Japan's amended Act has **no settled English title** across sources.
+- The UK GCA's reported transfer to Defra on 2026-07-01 is from a **truncated** source.
+- Chile's ChileCompra Directiva N° 23/2026 governs **public procurement**, not the grocery channel; the
+  reported 2026 veto on sub-30-day terms is from a low-authority blog and is unconfirmed.
+- The Southern Glazer's order was **price discrimination (§2(a)), not promotional allowances (§2(d)/(e))**,
+  and commentators **openly disagree** on whether it signals a revival.

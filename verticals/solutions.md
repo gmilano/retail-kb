@@ -1316,3 +1316,50 @@ Searched: open-source greenwashing/claim-check tooling, DPP/ESPR implementations
 reference implementations. What exists is either a calculator (no claim), a catalogue field (no proof) or a
 copy checker (no product). **The join is the gap**, and it is the same shape as the gap recorded for the
 price/markdown engine earlier in this KB.
+
+## 2026-12-03 (pass 23) — the trade-funds plane: the platform layer has the customer promotion and not the vendor rebate
+
+Trade funds are the second-largest line in a grocery supplier's P&L after cost of goods, and the money moves
+through the same ERP that runs the orders. So the question for this layer is narrow and answerable: does any
+open-source commerce/ERP platform model a **vendor rebate, a promotional allowance accrual, or a deduction
+dispute**? Measured answer: **no.** What they model is the *customer-facing* promotion.
+
+| Platform | Licence | What it holds on this plane | Verdict for this plane |
+|---|---|---|---|
+| [Apache OFBiz](https://github.com/apache/ofbiz-framework) | Apache-2.0 | A promotions engine: BOGO, tiered discounts, gift-with-purchase, coupon codes, per-party promotions. Documented as offers applying "to the entire order" | **Customer-side only.** Nothing on vendor rebates, allowance accruals or deductions |
+| Odoo Community | LGPL-3.0 | No vendor-rebate module in the open core. Rebate capability exists as a **third-party paid add-on** ("Rebate Agreements", Cerevantix) computing earned rebate from posted vendor bills and customer invoices, with tiered thresholds and a claims/settlement workflow | **Not open core.** The capability is real and it is *sold*, which is itself the finding |
+| ERPNext | GPL-3.0 | No rebate or trade-promotion module surfaced in this pass's searches | **Unconfirmed, not absent** — stated as a gap in my coverage, not in the product |
+
+Note the licensing of the two that do exist: OFBiz is Apache-2.0 and therefore the only member of this row
+that Globant can build on without structuring the engagement around copyleft — and it is the one with
+nothing on the plane. Odoo Community is **LGPL-3.0**, not MIT, and the rebate function is outside it anyway.
+
+### Why this matters more than a missing module usually does
+
+The gap runs the whole depth of the stack, and that is unusual:
+
+1. **No buyer-side tool** — no open artefact helps a retailer justify a deduction against a code of practice
+   (see `agents/top.md`, this pass).
+2. **No platform module** — no open ERP models a vendor rebate accrual (this table).
+3. **One wire-format implementation**, CDDL and ten years dead — the single typed EDI 812 Credit/Debit
+   Adjustment in open source (see `repos/foundations.md`, this pass).
+
+A client on this plane is therefore not choosing between open platforms. They are choosing between a
+contingent-fee recovery firm and a build. That is the **contingent-fee gate** described in `agents/top.md`,
+and it is the one gate type in the fleet's catalogue that software can actually dislodge, because it is a
+pricing model rather than a legal or certification barrier.
+
+### ★ The vendored-licence trap recurred, and the count is by location
+
+`subhasundardass/TradePlus` (already in this KB from pass 7) carries **14 licence files in its tree and
+exactly one at the root** — MIT, 1,075 B, sha256 `97111fb2cd1f`. A recursive `find -iname 'licen*'` scores
+it "licensed fourteen times"; only the root file grants anything over *this* work. `lailarallc/trade-spend-data-diagnostic`
+shows the same shape at smaller scale (2 recursive, 1 at root). ⇒ **Count licence files by location, not by
+existence** — the rule media recorded, reproduced here in a different vertical.
+
+### Gap, stated as an informed gap rather than silence
+
+I did not examine: SAP/Oracle/Blue Yonder TPM modules (all proprietary, out of scope for this file);
+Korean domestic retail ERP, which is the regime with the most active enforcement on this plane and was never
+searched; and whether any Odoo *community* (OCA) module covers vendor rebates — I found only the commercial
+add-on, and absence in a single search is not absence in the repository.
