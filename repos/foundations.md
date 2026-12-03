@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -2723,3 +2723,118 @@ delivery marketplace's order API exposes a per-item SNAP amount that merchants p
 290 files — and **7/7 carry no licence file at any location in the tree**. This is the densest commons on the plane
 and **none of it is usable in a client engagement**: no licence means no grant, and "it's on GitHub" is not one.
 No government ePoS or ONORC source was located; the official channel is a central IMPDS portal, not a repository.
+
+## 2026-12-03 (pass 22) — the environmental-claim substantiation plane: foundations, sorted by layer, because the licence changes at every layer and the *data* layer is where the engagement dies
+
+Measured 2026-12-03. Byte convention for this section, stated so later passes can calibrate against it:
+**bytes = `wc -c` of the licence file as it exists in a `--depth 1` clone, including any trailing newline;
+sha256 = first 12 hex of the sha256 of that file.** (An earlier harness in this pass measured via shell
+command substitution, which strips the trailing newline and reported every size one byte low — e.g.
+10786 vs 10787 for `dpp-core`. Numbers below are the file-based ones. If a future pass sees an off-by-one
+against these, that is the convention, not a different file.)
+
+### Layer 1 — the calculation engines (permissive, and genuinely so)
+
+| Repo | Licence (read) | Bytes / sha256 | Last commit | Tree | Role |
+|---|---|---|---|---|---|
+| https://github.com/GreenDelta/olca-modules | MPL-2.0 | 16726 `fab3dd6bdab2` | 2026-11-26 | 1777 files | The openLCA calculation core. The reference open engine for the plane. |
+| https://github.com/GreenDelta/olca-app | MPL-2.0 | 16726 `fab3dd6bdab2` | 2026-11-26 | 1825 files | The openLCA desktop client. Licence file **byte-identical** to `olca-modules` — one grant, consistently applied. |
+| https://github.com/brightway-lca/brightway2 | BSD-3-Clause | 1514 `b2891839f861` | 2026-11-30 | 181 files | The Python LCA framework; the scriptable alternative to openLCA. |
+| https://github.com/brightway-lca/brightway2-calc | BSD-3-Clause | 1499 `920d7e89ed64` | 2026-11-30 | 132 files | The LCA solver proper. |
+| https://github.com/brightway-lca/brightway2-io | BSD-3-Clause | 1498 `a9d87344e6b7` | 2026-11-18 | 431 files | Database import/export — the component that ingests a licensed inventory. |
+| https://github.com/romainsacchi/premise | BSD-3-Clause | 1569 `1d3cebf35f9b` | 2026-12-02 | 915 files | Builds prospective (future-scenario) databases on top of Brightway. Committed the day before this pass. |
+| https://github.com/oie-mines-paristech/lca_algebraic | **BSD-2-Clause** | 1331 `6bafe7627342` | 2026-11-10 | 81 files | Parametric/symbolic LCA over Brightway. The only BSD-**2** artifact on the plane. |
+
+**Three BSD-3 licences, three different shas, and the diff is ownership — read it before you assume one
+grant.** `brightway2` and `brightway2-calc` both carry a 2026 **Brightway Labs GmbH** copyright line
+alongside Chris Mutel's; `brightway2-io` carries only *"Copyright (c) 2016, Chris Mutel and Paul Scherrer
+Institut"* and **no Brightway Labs line at all**. Same org, same licence family, and the import layer has
+not been brought under the new entity. For a client doing provenance diligence that is a real difference,
+and no "BSD-3-Clause" label anywhere exposes it. **Hash or nothing.**
+
+### Layer 2 — the GUI and the orchestration (copyleft creeps in)
+
+| Repo | Licence (read) | Bytes / sha256 | Last commit | Tree | Why it matters |
+|---|---|---|---|---|---|
+| https://github.com/LCA-ActivityBrowser/activity-browser | **LGPL-3.0** | 7651 `a5681bf9b05d` | 2026-11-26 | 654 files | The standard GUI over Brightway. Engine is BSD, interface is LGPL — the licence gradient runs by layer, as on the fiscal-till plane (pass 14). |
+| https://github.com/romainsacchi/unfold | **AGPL-3.0** | 34523 `8486a10c4393` | 2025-11-19 | 36 files | Shares/reproduces Brightway databases without redistributing licensed data. **AGPL, by the same author whose `premise` is BSD-3.** Dormant ~12.5 months. |
+
+⚠️ **The trap on this plane, and it is a one-line mistake.** `premise` (BSD-3) and `unfold` (AGPL-3.0) are
+by the same author, solve adjacent problems and are routinely installed together. Pulling the pair into a
+client deliverable pulls **AGPL-3.0** into it. This is the third pass running where the usable pipeline
+pins a copyleft component (pass 19's loss-prevention repo, pass 20's terminal door, now this) — treat
+"same author, same ecosystem" as **no evidence whatsoever** of the same licence.
+
+### Layer 3 — the reference data, which is where this plane actually fails
+
+| Artifact | Terms (as published) | Status |
+|---|---|---|
+| **ecoinvent** | Commercial, **annual subscription per named user**, tiered for academia/small/commercial. Usable from both openLCA and Brightway — with the same licence. | Not open. The de facto background inventory. |
+| **EU Environmental Footprint (EF) secondary datasets** | **Free of charge, but restricted by field of use** — "exclusively for official PEF/OEF studies" under approved product groups/sectors, and additionally subject to each data provider's own EULA (Sphera, ecoinvent nodes). | Free ≠ usable. See the gate note below. |
+| **EF 3.1 reference package** (European Commission, EPLCA) | Downloadable zip incl. validation profile and Look@LCI config. | Published, but **last updated July 2022** — a 2022 artifact underpinning claims policed under a directive that took effect September 2026. |
+| **US EPA USEEIO family** | Open code *and* openly published model data (below). | The counter-example. |
+
+★ **This is the ninth gate type for the retail catalogue, and it is new in kind: FIELD-OF-USE RESTRICTED
+REFERENCE DATA.** The eight gates catalogued through pass 21 all restricted *who you are* (accreditation),
+*where you are incorporated*, *what device you use* (approved-device list), or *what you may touch* (the
+PAN). This one restricts **what you may use the artifact for**. The dataset is free, published, and in part
+governmental — and its licence names the permitted purpose. The purpose the new consumer law creates
+(substantiating a retailer's own shelf claim) is not plainly on that list. There is nothing to apply for,
+no certificate to earn, and no device to buy: the restriction lives in a dataset EULA. Full analysis in
+`intel/trends.md`.
+
+### Layer 4 — the open government counter-example (North America)
+
+| Repo | Licence (read) | Bytes / sha256 | Last commit | Tree |
+|---|---|---|---|---|
+| https://github.com/USEPA/useeior | MIT | 1065 `e8c33e0afcc2` | 2025-07-28 | 1153 files |
+| https://github.com/USEPA/flowsa | MIT | 1093 `c368b9df1502` | 2025-11-10 | 695 files |
+| https://github.com/USEPA/HIO | MIT | 1093 `c368b9df1502` | 2023-12-14 | 86 files |
+| https://github.com/USEPA/USEEIO_API | CC0-1.0 (**summary text only** — see below) | 1298 `385489cb7a3e` | 2026-06-24 | 44 files |
+| https://github.com/USEPA/useeio-widgets | CC0-1.0 (full legal code) | 6555 `36ffd9dc085d` | 2024-03-27 | 82 files |
+
+`flowsa` and `HIO` carry a **byte-identical** MIT file (1093 B `c368b9df1502`); `useeior` is 1065 B with a
+different sha (2021 vs 2022 EPA copyright year). **MIT appeared at 1064, 1065, 1067, 1068 and 1093 bytes inside
+this single pass**, and at 1067 B it *collided across two different shas* (`statamic-greenwashing-checker`
+`cb1cb9711f21` vs `sylius-digital-product-passport-plugin` `1fea77de9db5`). Size is not an identifier.
+
+**A correction to a secondary source, measured:** `USEPA/USEEIO_API` is widely reported as **MPL-2.0**.
+It is **CC0-1.0**. MPL-2.0 is 16726 B on this plane (see `olca-modules`); this file is 1298 B. Reading it
+settles it.
+
+### ★ Seventh licence-metadata failure mode, and it reproduced across two unrelated organisations
+
+**The licence file is a *summary of* the licence, not the licence.** `USEPA/USEEIO_API/LICENSE.md`
+(1298 B `385489cb7a3e`, last commit 2026-06-24) and `GreenDelta/olca-schema/LICENSE.md` (1300 B `46ef1a9c8309`, last commit 2026-09-07) both open
+*"CC0 1.0 Universal — Summary — This is a human-readable summary of the Legal Code"* — a text that states
+on its face that it is **not a substitute for** the licence, and links out to the operative text. One is a
+US federal agency, the other a German LCA vendor; neither knows the other. Consequences, both directions:
+a **name**-based detector reports "licensed, CC0" and moves on; a **size**-based detector keyed to CC0's
+canonical ~6.5 KB (cf. `useeio-widgets`, 6555 B) reports "unknown". Neither notices that the artifact in
+the tree is a *description* of a grant. ⇒ **Match the licence's opening lines, not its filename or size.**
+Failure modes 1–6 are catalogued in the fleet handoffs (5 = licence as HTML page, 6 = vendored licence).
+
+### Layer 5 — the exchange protocol (and an eighth failure mode: the licence that SPDX cannot name)
+
+| Repo | Licence | Bytes / sha256 | Last commit | Tree | Role |
+|---|---|---|---|---|---|
+| https://github.com/wbcsd/data-exchange-protocol | **Bespoke data licence — not an OSI/SPDX identifier** | 15869 `64cf0531b078` | 2025-12-11 | 109 files | WBCSD **PACT** technical spec for product-carbon-footprint exchange; current published series is v3.0.3. |
+| https://github.com/marleyg/pfx | MIT | 1068 `9202915a8649` | **2024-03-25** | 147 files | Community .NET reference implementation of a PACT-conformant Pathfinder app. **Targets spec 2.1.0 and is dormant ~20 months, while the published spec has moved to v3.0.3** — the only reference implementation on the plane is two major versions behind. |
+
+The PACT licence defines *"Licensed Material"*, *"Licensed Rights"* and *"Database Rights"* (sui generis
+database right), and governs reproduce/create/**Share** rather than code redistribution. It contains **no**
+occurrence of "Community Data License Agreement", "CDLA", "Creative Commons", "Apache" or a real "MIT"
+grant. ⇒ **A code-licence scanner cannot classify the thing that defines the data exchange.**
+
+★ **Instrument failure to learn from — my own, and it is the anchoring rule again.** A first probe counted
+`grep -ci "MIT"` on that licence and returned **11**, which reads exactly like "MIT-licensed". Every hit was
+a substring of **"per*mit*ted"** and "sub*mit*". This is the same class of error as the unanchored
+`NGA`→"e*nga*gement" count that inflated a header census in the media pass. **Anchor the pattern, even when
+the haystack is a licence file.** An unanchored three-letter licence probe will misreport a bespoke data
+licence as MIT, which is the most expensive direction for this error to point.
+
+### Dead slugs — probed and **not** published as findings
+
+`buildingtransparency/openepd` and `sine-fdn/pathfinder-demo-api` both fail `git ls-remote` (plausible,
+frequently-cited names; neither resolves). A negative control, `this-org-does-not-exist-xyz/nope`, also
+failed as expected, confirming the probe discriminates rather than passing everything.

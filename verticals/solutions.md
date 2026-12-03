@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1255,3 +1255,64 @@ keywords. That rule is right and it needs three repairs:
 ones do. No SNAP retailer authorisation outcome or timeline, no WIC vendor authorisation, no claim about which
 items a state's APL contains. The authorisation and the list both belong to the agency, and neither was readable
 from this session (see `intel/trends.md` §10).
+
+## 2026-12-03 (pass 22) — the environmental-claim plane: the platform layer will happily store the claim, and not one platform can prove it
+
+Measured 2026-12-03. The question asked of each platform was narrow: **can it hold a structured
+environmental claim against a product, and does it carry anything that substantiates it?** Every platform
+below answers yes to the first and **no** to the second.
+
+### Platforms and extensions that hold the claim field
+
+| Platform / extension | Repo | Licence (read as bytes, by **location**) | Last commit | Tree | What it gives you |
+|---|---|---|---|---|---|
+| Sylius 2 — DPP plugin | https://github.com/thibmonier/sylius-digital-product-passport-plugin | MIT — root `LICENSE` 1067 B `1fea77de9db5` | 2026-11-13 | 79 files | Versioned sustainability data model, public passport page. Its own README **disclaims any regulatory-conformance promise** — the most honest artifact on the plane. |
+| Odoo 18 — Product Digital Passport | https://github.com/bezurbriggenGH/odoo-digital-product-passport | **LGPL-3** — declared *only* in `addons/product_digital_passport/__manifest__.py`; **zero licence files in the tree** | 2026-11-17 | 25 files | Material composition, recycled content, kg CO2e, circularity indicators, QR passport page + JSON endpoint. |
+| WooCommerce — pasporto | https://github.com/wppoland/pasporto | **GPL-2.0-or-later** — declared only in the plugin header and `readme.txt`; **zero licence files in the tree** | 2026-12-01 | 32 files | WordPress/WooCommerce product passport. |
+| openLCA (desktop) | https://github.com/GreenDelta/olca-app | MPL-2.0 — `LICENSE.txt` 16726 B `fab3dd6bdab2` | 2026-11-26 | 1825 files | The analyst's workbench. Free tool; the databases are sold separately. |
+| Activity Browser | https://github.com/LCA-ActivityBrowser/activity-browser | **LGPL-3.0** — `LICENSE.txt` 7651 B `a5681bf9b05d` | 2026-11-26 | 654 files | GUI over Brightway. Copyleft GUI on a BSD engine. |
+
+### ★ Ninth licence-metadata failure mode: the grant exists **only** in the package manifest
+
+Two of the three commerce extensions above have **no licence file at any location** — `licROOT=0` *and*
+`licDEEPER=0` — yet both are licensed:
+
+- **Odoo module:** `"license": "LGPL-3"` sits in `__manifest__.py`, and **not at the repository root** —
+  it is at `addons/product_digital_passport/__manifest__.py`. A first probe of `/__manifest__.py` at root
+  returned nothing at all, which reads exactly like "no licence declared anywhere". The grant is real; it
+  is one directory down, in the file the *package* names.
+- **pasporto:** `License: GPL-2.0-or-later` appears in the plugin header comment and again in `readme.txt`.
+  Nothing else in the tree grants anything.
+
+⇒ This extends the fleet's standing rule. Pass 71 established *count licence files by **location**, not
+existence* (only the root, or the path the manifest names, can grant over **this** work). This pass adds the
+inverse case: **when the root holds nothing, the manifest may still grant — and for ecosystems with a
+package manifest (Odoo, WordPress, Composer, npm, Cargo) the manifest is the normative place to look.**
+A `find -iname 'licen*'` that returns zero is therefore **not** evidence of an unlicensed work, exactly as
+a recursive find returning two is not evidence of a licensed one. Both directions of that error were
+measured, in two different industries.
+
+Practical consequence, and it is not academic: a scanner that reads only licence files would mark the Odoo
+DPP module **unlicensed** (discard a usable LGPL component) and the WooCommerce one **unlicensed** (and
+then possibly ship GPL-2.0-or-later code unknowingly). The two errors have opposite signs and the same cause.
+
+### What the platform layer does **not** have
+
+- **No platform holds substantiation.** Every artifact above stores a *number* (kg CO2e, % recycled) as a
+  free-text or numeric field. None carries the inventory, the method, the scenario or the evidence file that
+  would make that number defensible under EmpCo. The claim is storage, not proof.
+- **No platform checks the claim against the law.** The only artifact found that encodes the EmpCo
+  prohibitions is a **CMS copy-checker**, not a commerce platform — `el-schneider/statamic-greenwashing-checker`
+  (see `agents/top.md`). The check sits in the content layer, where the words are, and not in the catalogue
+  layer, where the product is. That split is the engagement.
+- **No open platform integrates the EU Ecolabel catalogue**, although the catalogue is published as CSV and
+  a public API (see `intel/market.md`, EMEA). That is the cheapest unbuilt thing on this plane.
+
+### Gap, stated as an informed gap rather than silence
+
+No open-source **retailer-side claim substantiation dossier** system was located in any region — nothing
+that binds a product, a claim, a method, a dataset version and an evidence file into something auditable.
+Searched: open-source greenwashing/claim-check tooling, DPP/ESPR implementations, LCA platforms, PACT
+reference implementations. What exists is either a calculator (no claim), a catalogue field (no proof) or a
+copy checker (no product). **The join is the gap**, and it is the same shape as the gap recorded for the
+price/markdown engine earlier in this KB.

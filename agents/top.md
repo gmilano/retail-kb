@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -1672,3 +1672,65 @@ of writing and **grepped first-hand**: `EBT` 0, `SNAP` 0, `WIC` 0, `FSA` 0, `HSA
 which is exactly what a mixed SNAP/WIC basket requires. Proposals to add it exist as open, unapproved issues
 (reported as UCP #1143 and ACP #334); **their text was not read** — `github.com` HTML and `api.github.com` are
 refused through this session's proxy — so only their *existence* is asserted here, not their content.
+
+## 2026-12-03 (pass 22) — the environmental-claim substantiation plane: the agent may draft the claim, but it cannot source the proof
+
+**Why this plane, and why now.** Directive (EU) 2024/825 ("Empowering Consumers"/EmpCo) has applied
+since **27 September 2026** — ten weeks before this pass. It bans generic environmental claims
+("eco-friendly", "green") unless the trader can show *recognised excellent environmental performance*,
+blacklists product-level offset-based "carbon neutral" claims, and bans self-made sustainability labels
+with no certification scheme or public authority behind them. The rules reach **existing stock already on
+the shelf**, not just new lines. Meanwhile the Green Claims Directive — the instrument that would have
+created an *accredited verifier* channel — was reported withdrawn on **4 November 2026** (status disputed;
+see `intel/trends.md`). **The obligation to hold proof survived; the channel for certifying it did not.**
+
+Census first, per the standing rule: this plane is new. Anchored counts across the whole KB before this
+pass: `green claim` **0**, `greenwash` **0**, `Green Claims Directive` **0**, `Empowering Consumers` **0**,
+`Green Guides` **0**, `substantiat` **0**, `life-cycle assessment` **0**, `ecolabel` **0**. Adjacent planes
+*are* covered and were deliberately not reopened: packaging EPR and material reporting is **pass 10**,
+the fiscal till **pass 14**, legal metrology **pass 17**.
+
+### What was measured
+
+**7 slugs probed, 6 distinct artifacts, 2 usable.** Every row below was re-resolved with `git ls-remote`
+and its licence read as bytes. Stars, forks and open-issue counts were **not obtainable** — see the
+measurement-limit note in `repos/trending.md`.
+
+#### Usable today (permissive, licence present at the root)
+
+| Agent | Repo | Licence (read as bytes) | Last commit | Tree | What it actually does |
+|---|---|---|---|---|---|
+| statamic-greenwashing-checker | https://github.com/el-schneider/statamic-greenwashing-checker | MIT — `LICENSE` 1067 B `cb1cb9711f21` | 2026-11-16 | 119 files | Statamic CMS addon that flags marketing copy against the **EmpCo** rules. The only artifact found that targets the operative directive by name. |
+| greenwashing-detector ("GreenCheck") | https://github.com/pd-a11y/greenwashing-detector | MIT — `LICENSE` 1064 B `6ff76b4ad280` | 2026-09-21 | 174 files | Scrapes sustainability pages plus news coverage and scores claims against several disclosure standards. Python 3.11+/Node 18+; runs on a Gemini key. |
+
+#### Measured, real, but **not usable** — no licence file anywhere in the tree
+
+Default copyright applies, so Globant cannot build on these without asking the authors. Counted by
+**location**, not existence: `licROOT=0` *and* `licDEEPER=0` for all four.
+
+| Agent | Repo | Licence | Last commit | Tree | Note |
+|---|---|---|---|---|---|
+| ai4greenwashing | https://github.com/athenarc/ai4greenwashing | **none found** | 2026-01-21 | 102 files | Knowledge-graph + RAG claim verification from **ATHENA RC** (Greece). The most credible provenance on the plane and still unusable — worth an email, not a fork. |
+| GreenClaim-Lens | https://github.com/ShreyashWeb/GreenClaim-Lens | **none found** | 2026-10-25 | 142 files | Deterministic rule engine, LLM only for grey areas; targets **India's** greenwashing rules. Self-described pre-alpha. |
+| Greenwatch | https://github.com/Aayudesh-k/Greenwatch | **none found** | 2025-10-26 | 79 files | LangGraph pipeline that extracts, verifies and scores ESG claims by generating its own evidence searches. |
+| greenlight | https://github.com/mihiraggarwal/greenlight | **none found** | 2025-07-12 | 43 files | LLM extraction → ESG-BERT filter → ClimateBERT claim detection, plus news contradiction checks. Scoped to Indian tech firms; dormant ~17 months. |
+
+**Six rows, not eight, and the reason is a fork.** `kong-pd/greenwashing-detector` was probed and is
+**the same artifact** as `pd-a11y/greenwashing-detector`: identical HEAD commit `46e8da438ef8`, identical
+tree hash `8a126dc731ce`, identical licence bytes (1064 B `6ff76b4ad280`), identical file count (174).
+It is not a second finding and was not given a row. **Instrument note for the fleet:** comparing licence
+bytes *and* file counts is weaker than comparing `git rev-parse HEAD^{tree}` — two repos can coincide on
+size, but an identical tree hash is proof of the same content. Use the tree hash.
+
+### The finding that should change what a studio proposes on this plane
+
+**The agent layer is not the constraint. The reference data is.** An agent can read a product page and
+tell you a claim is non-compliant — two licensed artifacts above already do it. What no open agent can do
+is produce the *substantiation*, because the background inventory the method needs is **field-of-use
+restricted**: the EU Environmental Footprint secondary datasets are free of charge **only for official
+PEF/OEF studies under approved product groups**, and ecoinvent is a per-named-user annual subscription
+(see `repos/foundations.md`). A retailer proving a shelf claim under EmpCo is not necessarily running an
+approved PEFCR study — so the free tier may not cover the very use the new law creates.
+
+⇒ **Do not scope "build an LCA pipeline" on this plane.** Scope the catalogue join instead; see
+`compose/patterns.md` Pattern 85.

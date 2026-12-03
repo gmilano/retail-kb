@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -3506,3 +3506,150 @@ is public, the requirement is commercial, and nobody has done the work. **That i
   and **four plausible guesses** (`openpantry/openpantry`, `jsparkes/foodbank-manager`,
   `codeforamerica/snap-eligibility-api`, `nava-pbc/benefits`) that arose naturally from secondary sources. A pass
   that trusted a comparison blog would have published all four as findings. **None appears as a URL in this KB.**
+
+## Patterns added 2026-12-03 (pass 22) — the environmental-claim substantiation plane
+
+Every repo named below was re-resolved with `git ls-remote` and had its licence read as bytes on
+2026-12-03; sizes and hashes are in `repos/foundations.md`. Where a step cannot be built from open
+components, the pattern says so instead of routing around it.
+
+## Pattern 85 — The Ecolabel join: inherit the claim instead of computing it
+
+**The problem.** Under EmpCo (applicable 27 Sep 2026) a generic environmental claim is unlawful unless the
+trader can show *recognised excellent environmental performance*. The instinctive response — build a
+footprint pipeline — hits the field-of-use gate on reference data (see `intel/trends.md` item 76) and dies
+at delivery. The directive's own worked example of acceptable proof is the **EU Ecolabel**.
+
+**The recipe.** Do not compute a number. Resolve the catalogue against the official register.
+
+1. **Ingest the register.** Pull the EU Ecolabel catalogue (Commission retailer guidance offers a **CSV via
+   the EU Open Data Portal** and a **public API**; the Commission describes 100,000+ products). Reuse of
+   Commission content runs under Decision **2011/833/EU** — **read the Commission's own licence page before
+   production**; this pass only saw a third-party reuser assert CC BY 4.0.
+2. **Resolve identity.** Join on GTIN plus licence-holder and product-group fields. This KB already holds
+   the GTIN plumbing from the product-data plane (added 2026-11-22): GTIN means UPC/EAN-JAN/ISBN-13/ITF-14,
+   `identifier_exists: false` for private label, and invented or restricted GS1 prefixes reduce visibility.
+   Reuse that work rather than redoing it.
+3. **Store the entitlement, not the adjective.** In the commerce platform, model
+   *claim → scheme → licence number → product group → register snapshot date*. Use the Sylius plugin's
+   versioned sustainability model (MIT, `thibmonier/sylius-digital-product-passport-plugin`) or the Odoo
+   module (LGPL-3 via manifest, `bezurbriggenGH/odoo-digital-product-passport`) as the field layer.
+4. **Gate the copy.** Wire `el-schneider/statamic-greenwashing-checker` (MIT, 1067 B `cb1cb9711f21`) — or its
+   rule set reimplemented in your CMS — so that marketing copy may only use a generic green adjective where
+   step 3 returned an entitlement. Default deny.
+5. **Re-snapshot on a schedule.** A licence expires; the claim must expire with it. Store the register
+   snapshot date next to the claim and fail closed when it goes stale.
+
+**Why it works commercially:** no licensed inventory, no subscription, no accredited verifier — the three
+things this plane cannot supply. **Say the limit out loud in the proposal:** it only covers claims the
+register supports, for the groups it covers, and it cannot substantiate a bespoke comparative claim.
+
+## Pattern 86 — The two-sided claim pipeline: permissive engine, quarantined data
+
+**When the client insists on a computed footprint** (a comparative claim, or a product group the Ecolabel
+does not cover), build the pipeline so the licensed component is isolated and replaceable — the same
+quarantine shape as Pattern 11 for the AGPL fiscal component.
+
+1. **Engine, permissive:** `GreenDelta/olca-modules` (MPL-2.0) for a workbench deployment, or
+   `brightway-lca/brightway2` + `brightway2-calc` (BSD-3) for a scripted one.
+2. **Parametrics:** `oie-mines-paristech/lca_algebraic` (BSD-2) for symbolic/parametric models;
+   `romainsacchi/premise` (BSD-3) for prospective scenarios.
+3. ⚠️ **Do not reflexively add `romainsacchi/unfold`.** Same author as `premise`, adjacent problem, and it is
+   **AGPL-3.0** (34523 B `8486a10c4393`). If database sharing is needed, isolate it behind a process boundary
+   and document the boundary, or do without it.
+4. ⚠️ **Do not ship the GUI into a hosted product.** `activity-browser` is **LGPL-3.0**; it is an analyst tool,
+   not a component of your SaaS.
+5. **Data boundary, declared in the SOW:** the background inventory is **the client's licence, not yours** —
+   ecoinvent per named user, or EF datasets whose free tier covers **official PEF/OEF studies only**. Name
+   which licence authorises the specific deliverable *before* build, and record the dataset version and the
+   EF reference package date (EF 3.1's package dates to **July 2022**) in the output.
+6. **Exchange, if a counterparty needs the number:** the WBCSD **PACT** spec (`wbcsd/data-exchange-protocol`,
+   a **bespoke data licence**, not SPDX-classifiable, 15869 B `64cf0531b078`). Note the only reference
+   implementation found, `marleyg/pfx` (MIT), targets spec **2.1.0**, is dormant since **2024-03-25**, and the
+   published series is **v3.0.3** — budget for writing a client, not adopting one.
+
+## Pattern 87 — The claim-register: make the dossier the product
+
+**The measured gap** (see `verticals/solutions.md`): no open system binds a product, a claim, a method, a
+dataset version and an evidence file into something auditable. Platforms store a number; calculators produce
+a number; neither retains *why it is defensible*. Under a regime with a live prohibition and no verifier to
+appeal to, the dossier **is** the defence.
+
+Build it as a thin, boring service, because its value is evidentiary rather than clever:
+
+- **Schema:** claim text (verbatim, as published) → surface it appeared on → product/GTIN → basis
+  (`register_entitlement` | `computed_lca` | `third_party_scheme`) → method + version → dataset + version +
+  licence under which it was used → evidence artifact (hash) → author → effective and expiry dates.
+- **Vocabulary reuse:** `openepcis/openepcis-dpp-ready` (Apache-2.0, 10758 B `517c707d9703`, 2515 files) for
+  GS1/ESPR/UNTP-aligned terms, and `odal-node/dpp-core` (Apache-2.0, 10787 B `0e0146f4d010`, committed
+  2026-12-03) for ESPR validation rules, GS1 Digital Link and Ed25519/JWS signing. **Count licences by
+  location before vendoring `dpp-core`:** 1 at root, 18 below it — 9 are its own crates carrying the
+  byte-identical root grant, and the rest are third-party **test fixtures** (W3C Software and Document
+  License; the JSON-Schema test suite, MIT © 2012 Julian Berman). Root + per-crate are the grant; the
+  fixtures are someone else's.
+- **Signing matters here.** A dossier whose evidence hash is signed is worth more than one that is not,
+  because the dispute arrives months after the campaign. `dpp-core` already carries the JWS machinery.
+- **Hard rule, same shape as the fiscal-evidence agent (Pattern 62) and the recall plane (pass 18): the agent
+  assembles and explains the dossier; a human signs the claim.** Nothing in this stack may publish a green
+  claim autonomously.
+
+## Pattern 88 — The claim census: find the exposure before selling the fix
+
+A first engagement on this plane is not a build. EmpCo reaches **existing stock already on the shelf**, so
+the client's live exposure is historic copy nobody has reviewed.
+
+1. **Sweep every surface** — PDP copy, category pages, packaging artwork, retail-media creative, email, app
+   store text — for the banned shapes: unqualified generic adjectives; **offset-based** product claims
+   ("carbon neutral", "climate compensated"), which are blacklisted outright; and **self-made sustainability
+   labels** with no scheme or public authority behind them.
+2. **Classify, do not score.** Three buckets: *entitled* (register-backed, Pattern 85), *substantiated*
+   (dossier exists, Pattern 87), *bare* (neither). The deliverable is the bucket counts per surface.
+3. **Benchmark honestly:** the ACCC's 2023 sweep found **57% of 247 businesses** making "concerning" claims.
+   Use it to set expectations about what the census will find, not as a finding of your own.
+4. **Triage by penalty exposure, which is regional** — Australia up to **AUD 50m per contravention**; Chile
+   reported up to **9,000 UTM**; EMEA via national transposition (**which states completed it was not
+   established** — confirm per market).
+5. Only then propose 85/86/87. The census is cheap, needs no licensed data, and sizes the rest of the work.
+
+## Anti-patterns added 2026-12-03 (pass 22)
+
+- **Do not pitch "LCA pipeline on open source" for EU claim substantiation.** Every code component is
+  permissive and the deliverable can still be unlicensable, because the **reference data's free tier names a
+  purpose** ("official PEF/OEF studies") that a retailer's own shelf claim may not meet. A permissive-licence
+  scan returns green and is wrong about the deliverable. This is the ninth gate type.
+- **Do not promise a verification or certification route in the EU.** The Green Claims Directive — the
+  accredited-verifier instrument — is **not in force**, and was reported withdrawn on 4 Nov 2026 (status
+  disputed). There is no verifier to hire. Offer evidence, not certification.
+- **Do not install `premise` and `unfold` together without reading both licences.** BSD-3 and **AGPL-3.0**,
+  same author, adjacent purpose.
+- **Do not treat the four unlicensed greenwashing detectors as a starting point.**
+  `athenarc/ai4greenwashing`, `ShreyashWeb/GreenClaim-Lens`, `Aayudesh-k/Greenwatch` and
+  `mihiraggarwal/greenlight` have **no licence file at any location**. Default copyright applies. The ATHENA RC
+  one is credible enough to be worth an email; none is worth a fork.
+- **Do not count `kong-pd/greenwashing-detector` as a second tool.** Identical HEAD commit and identical tree
+  hash to `pd-a11y/greenwashing-detector` — one artifact.
+- **Do not conclude "unlicensed" from an absent licence file.** The Odoo DPP module grants **LGPL-3** in
+  `addons/product_digital_passport/__manifest__.py` and `pasporto` grants **GPL-2.0-or-later** in its plugin
+  header, with zero licence files in either tree. Check the manifest the *package* names.
+- **Do not quote a market size for this plane.** None specific to environmental-claim substantiation was
+  located, and the retail-AI figures in circulation do not scope to it.
+
+## Method notes added 2026-12-03 (pass 22)
+
+- **Census before opening a plane, anchored at both ends.** This plane was confirmed virgin with
+  `green claim` **0**, `greenwash` **0**, `substantiat` **0**, `life-cycle assessment` **0**, `ecolabel` **0**.
+  The same census stopped three candidate planes that *looked* open: legal metrology is **pass 17**, packaging
+  EPR **pass 10**, the fiscal till **pass 14**. Run the census; it is cheaper than a wasted pass.
+- **Continue a numbered series from the measured maximum, not the visible one.** `intel/trends.md` ends at
+  item **74**; a naive `grep -c '^## [0-9]'` reports **19**, and the last item visible in a header sample was
+  **61**. This pass used 75–80. Numbers **1–17 are duplicated** in that file (each pass restarted its own
+  sub-numbering) — a **pre-existing defect, deliberately not touched**, since renumbering breaks cross-
+  references. Fix it in a dedicated pass. `compose/patterns.md` is **clean**: 84 distinct Pattern numbers, no
+  duplicates, so this pass used 85–88.
+- **Compare tree hashes to detect a fork**, not licence bytes plus file counts. `git rev-parse HEAD^{tree}`
+  proved two slugs were one artifact.
+- **State the byte convention.** `wc -c` of the licence file in a `--depth 1` clone, including trailing
+  newline. Shell command substitution strips that newline and reports every size one byte low; this pass
+  measured `dpp-core` both ways (10786 vs 10787) before standardising.
+- **Anchor licence probes too.** `grep -ci "MIT"` on the PACT licence returned **11**, every hit a substring of
+  "per*mit*ted". An unanchored three-letter licence probe will misreport a bespoke data licence as MIT.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,45 @@ updated: 2026-12-02
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-03 (pass 22) — the environmental-claim plane: 7 slugs measured, 0 stars obtainable, 6 distinct artifacts, and only 2 that Globant may lawfully build on
+
+**Measurement limit, restated because it still binds and it changes what this file can promise.**
+`api.github.com`, `github.com` HTML and `codeload.github.com` all return **HTTP 403** through this
+session's proxy for any repository not explicitly attached — the proxy emits it, with a message directing
+you to `add_repo`, and `gh api` fails identically, so it is not a credentials problem. Only
+`raw.githubusercontent.com` and git smart-HTTP (`ls-remote`, `clone`) work. **No star, fork or open-issue
+count was obtainable for any repo in this pass, and none is published.** Substitute signals, all
+first-hand: last-commit date, tree file count, and the licence read as bytes with size and sha256.
+
+**What arrived on this plane this week.** Directive (EU) 2024/825 (EmpCo) has applied since
+**27 September 2026**; the Green Claims Directive, which would have created the accredited-verifier
+channel, was reported withdrawn **4 November 2026** (status disputed). A commons has started forming
+against the prohibition in the ten weeks since — and it is almost entirely unlicensed.
+
+| Agent | Repo | Licence (bytes / sha256) | Last commit | Tree | Verdict |
+|---|---|---|---|---|---|
+| statamic-greenwashing-checker | https://github.com/el-schneider/statamic-greenwashing-checker | MIT 1067 `cb1cb9711f21` | 2026-11-16 | 119 | **Usable.** The only artifact found that names **EmpCo** as its target. |
+| greenwashing-detector | https://github.com/pd-a11y/greenwashing-detector | MIT 1064 `6ff76b4ad280` | 2026-09-21 | 174 | **Usable.** ESG claim fact-checking against several disclosure standards. |
+| ai4greenwashing | https://github.com/athenarc/ai4greenwashing | **none at any location** | 2026-01-21 | 102 | Not usable. KG+RAG verification from **ATHENA RC**; best provenance on the plane. |
+| GreenClaim-Lens | https://github.com/ShreyashWeb/GreenClaim-Lens | **none at any location** | 2026-10-25 | 142 | Not usable. Rule engine + LLM for grey areas; India-scoped, pre-alpha. |
+| Greenwatch | https://github.com/Aayudesh-k/Greenwatch | **none at any location** | 2025-10-26 | 79 | Not usable. LangGraph extract→verify→score pipeline. |
+| greenlight | https://github.com/mihiraggarwal/greenlight | **none at any location** | 2025-07-12 | 43 | Not usable, and dormant ~17 months. ESG-BERT + ClimateBERT claim detection. |
+
+**Six rows for seven slugs, and the seventh is not a finding.** `kong-pd/greenwashing-detector` has the
+**same HEAD commit `46e8da438ef8`, the same tree hash `8a126dc731ce`**, the same licence bytes and the same
+174 files as `pd-a11y/greenwashing-detector`. One artifact. The tree hash is the instrument that settles
+this — licence bytes plus file count can coincide, an identical tree hash cannot.
+
+**The trend worth recording, because it will keep moving:** **4 of 6 distinct artifacts on this plane carry
+no licence file at any location** (`licROOT=0` *and* `licDEEPER=0`, verified by clone, not inferred). A
+prohibition took effect and the commons responded within weeks — with hackathon and research code that
+cannot be commercially adopted. Watch whether the ATHENA RC repo acquires a licence; it is the one whose
+provenance would justify a client conversation.
+
+**And the gap that defines the plane:** every artifact above *detects* a bad claim. **Not one produces
+substantiation for a good one**, because the reference data needed for that is field-of-use restricted (see
+`intel/trends.md` item 76). Detection is commoditising; proof is not available at all.
 
 ## 2026-12-02 (pass 21) — the food-benefit plane: 26 repos measured, 0 stars obtainable, and every agent on the plane works for the shopper rather than the shop
 

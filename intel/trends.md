@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -3084,3 +3084,166 @@ compliance spend**, because no such segment was located under any label and the 
 else entirely. The ">250 000 authorised retailers" count is the honest way to size the *opportunity surface*, and it
 must be presented as a count of firms — **not** as an addressable market. Presenting an adjacent category or a
 sample descriptor as a market size is the error these sections exist to prevent.
+
+## Added 2026-12-03 (pass 22) — the environmental-claim substantiation plane: the ninth gate type, and the first one written into a dataset licence rather than a rulebook
+
+### 75. The prohibition arrived and the certification channel was cancelled — in the same quarter
+
+This is the cleanest natural experiment the retail KB has recorded, because both halves happened to the
+same buyer, in the same market, ten weeks apart:
+
+- **27 September 2026** — Directive (EU) **2024/825** ("Empowering Consumers", EmpCo) became applicable
+  (transposition deadline was 27 March 2026). Generic environmental claims — "eco-friendly", "green",
+  "climate neutral" as an unqualified badge — are banned **unless** the trader can demonstrate *recognised
+  excellent environmental performance*, for which the directive's own worked example is the **EU Ecolabel**.
+  Product-level claims resting on **offsetting** ("carbon neutral", "climate compensated") are blacklisted
+  outright. Sustainability **labels** with no certification scheme or public authority behind them are
+  banned. And the rules bite on **old stock already on the shelf**, not only on new lines.
+- **4 November 2026** — the **Green Claims Directive**, the instrument that would have created a
+  *pre-publication independent verification* regime (and with it an accredited-verifier market), was
+  reported withdrawn, with the 2027 Commission work programme as the vehicle.
+
+⇒ **The duty to be able to prove a claim is in force. The official way to get a claim certified is not.**
+Every prior gate in this catalogue handed the obliged party a counter to queue at. This one removes the
+queue and keeps the obligation.
+
+**Status of the withdrawal is DISPUTED and must be checked before any client statement.** Sources split
+three ways: (a) the Commission announced withdrawal on 4 Nov 2026; (b) it is *listed for* withdrawal within
+six months, making withdrawal a future step; (c) it is not formally withdrawn and the 2026 work programme
+still carried it as pending, with negotiations declared at a standstill on 9 June 2026. **No primary text
+was read for this pass** — see the gap note at the end. What is *not* in dispute: the Green Claims Directive
+is **not in force** under any source, and 2024/825 **is** the operative law.
+
+### 76. ★ The ninth gate type: FIELD-OF-USE RESTRICTED REFERENCE DATA
+
+The retail catalogue through pass 21 held eight gate types, and every one of them gated a *party* or a
+*thing*: accreditation (who you are), incorporation/nationality, approved-device lists, PCI scope (what you
+may touch), and so on. Pass 22 found one that gates **the purpose**:
+
+> The artifact is free of charge, published, documented and in part produced by the regulator itself — and
+> its licence names the permitted **use**. The use that the new consumer law creates is not plainly on the list.
+
+Measured on this plane:
+
+- **openLCA** is MPL-2.0. **Brightway2** is BSD-3. **premise** is BSD-3, **lca_algebraic** BSD-2. The
+  engines are genuinely permissive and actively maintained (commits within days of this pass).
+- The **EU Environmental Footprint secondary datasets** are free **"exclusively for official PEF/OEF
+  studies"** under approved product groups/sectors, and additionally bound by each provider node's own
+  end-user agreement (Sphera, ecoinvent). The **EF 3.1 reference package** is downloadable — and was **last
+  updated July 2022**.
+- **ecoinvent**, the de facto background inventory, is a **per-named-user annual subscription**, priced in
+  tiers. openLCA and Brightway can both read it; neither can give it to you.
+
+So a studio can assemble a complete, permissively-licensed footprint pipeline and still be unable to lawfully
+produce the number a retailer needs — not because the software is restricted, but because the **data licence
+names a different purpose** than "substantiate my shelf claim". There is nothing to apply for, no body to be
+accredited by, no device to buy. **The gate is an EULA clause, and no liberalisation of the consumer law
+touches it** — a point this plane shares with pass 71's approved-device list, which also survives
+deregulation because a private party, not the state, imposes it.
+
+**Why this is the most commercially dangerous gate in the catalogue so far:** the previous eight were
+*visible*. An accreditation you lack, a certificate you do not hold, a device not on a list — all of these
+stop a project at the proposal stage, where the cost is a conversation. A field-of-use restriction on a free
+dataset stops it at **delivery**, after the pipeline is built and works, because every component passed the
+licence filter. A permissive-licence scan of this plane returns green and is **wrong about the deliverable**.
+
+### 77. The regional hierarchy on this plane is inverted: the strictest regulator has the most restricted data, and the weakest has the open dataset
+
+Four passes in this KB have found LATAM or EMEA ahead of North America on infrastructure. This plane
+inverts it along an axis the KB has not used before — **obligation strength versus data openness**:
+
+| | Obligation on the retailer | Reference data the obligation needs |
+|---|---|---|
+| **EMEA** | **Strongest in the world.** EmpCo applicable since 27 Sep 2026, reaching existing stock; the verification channel abandoned. | **Most restricted.** EF datasets free only for official PEF/OEF studies; ecoinvent by subscription; EF reference package frozen at July 2022. |
+| **North America** | **Weakest of the four.** The **2012** FTC Green Guides remain the federal benchmark; the revision opened 20 Dec 2022, comments closed Apr 2023, and nothing has issued. Green-claims enforcement actions reportedly fell to **zero in 2023 and 2024**. California **SB 343** enforcement was **preliminarily enjoined on 14 Jul 2026**. | **Most open.** The **US EPA itself publishes** the model code (`useeior`, `flowsa`, `HIO` — MIT) and the API/data layer (`USEEIO_API`, `useeio-widgets` — CC0-1.0). |
+
+⇒ **The positioning fact:** the region where a retailer most needs a defensible number is the region where
+the open stack cannot supply it, and the region with a free, government-published environmental dataset has
+almost no live obligation to use it. A studio that reflexively pitches "EU compliance, built on open source"
+has the licence problem; a studio that pitches US clients on open EPA data is selling into a market whose
+federal enforcement is near zero and whose flagship state rule is enjoined.
+
+**Second-order observation, measured from commit dates:** the open stack's two halves are aging in opposite
+directions. The **US open-data** repos are cooling (`HIO` last commit 2023-12-14, `useeio-widgets`
+2024-03-27, `useeior` 2025-07-28), while the **EU compliance-logic** repos are white-hot (`odal-node/dpp-core`
+committed **2026-12-03**, the day of this pass; `openepcis-dpp-ready` 2026-12-01; `premise` 2026-12-02).
+Open data without an obligation decays; an obligation without open data attracts code. Both halves are
+visible in commit dates and in neither case would a star count have shown it.
+
+### 78. The one open door, and it is a join rather than a calculation
+
+EmpCo permits a generic claim where the trader shows *recognised excellent environmental performance*, and
+names the **EU Ecolabel** as the worked example. That register is **published**: the Commission's own
+retailer guidance directs retailers to match their catalogue against it either by **downloading the CSV from
+the EU Open Data Portal** or by **calling the public API**, across a catalogue the Commission describes as
+**100,000+ products**. Commission content reuse runs under Decision **2011/833/EU** (CC BY 4.0 per a
+third-party reuser; **the Commission's own licence page was not read** — verify before relying on it).
+
+⇒ **The lawful, cheap, permissively-buildable play on this plane is not an LCA pipeline. It is a catalogue
+join**: resolve each SKU against the official register, and let the register's authority carry the claim
+instead of computing one. It needs no licensed inventory, no accredited verifier and no subscription — the
+three things the rest of the plane cannot obtain. Recipe in `compose/patterns.md`, Pattern 85.
+
+**The honest limit of that play:** it only licenses the claims the register already supports, for the product
+groups it covers. It cannot substantiate a bespoke claim ("40% lower emissions than our 2019 line"), which is
+exactly where the field-of-use gate reappears. Say so in the proposal rather than at delivery.
+
+### 79. Applying the N110 refinement before calling this tier immature — and the answer is NO
+
+The standing test (inherited from the media pass) asks whether an empty-looking tier is actually *closed*:
+is the entry level already occupied by a **free tool blessed by the incumbent**, with the incumbent owning
+the engine? On this plane the answer is **no, and the shape is different**:
+
+- The entry-level tools are **not** incumbent-blessed. openLCA is MPL-2.0 from an independent vendor whose
+  commercial interest is *services and databases*, not the engine; Brightway is academic-origin BSD.
+- Nothing here resembles PEAT's pattern ("open source except for a proprietary analysis engine owned by the
+  hardware incumbent"). No engine on this plane is withheld.
+- **The withheld component is one layer down: the data.** And it is withheld by *data producers* and, in the
+  EF case, by a **field-of-use clause attached to a free government-brokered dataset**.
+
+⇒ The tier is **open at the engine and closed at the inventory**. That is a genuinely different failure from
+a closed engine, and it has a different remedy: you cannot route around a closed engine, but you *can* route
+around an inventory — by inheriting a public register's authority (item 78) instead of computing a number.
+**Record this as a distinct diagnosis and do not file it under "immature".**
+
+### 80. Regional detail, with the gaps named
+
+- **EMEA** — see above. Enforcement is national: transposition was due 27 Mar 2026 and **which member states
+  actually completed it, and how enforcement is running, was not established** by this pass.
+- **LATAM** — **no country found with a dedicated greenwashing statute in force**; all three rely on general
+  consumer law. **Brazil:** CONAR updated **Art. 36 and Annex "U"** of the advertising self-regulation code on
+  **3 August 2026**, adding a definition of greenwashing and six principles (veracity, qualification,
+  accuracy, pertinence, relevance, concreteness), requiring verifiable proof, with the CDC, Procon and the
+  Ministério Público as the legal backstop; retail greenwashing cases have already been classified, including
+  napkins sold under a **Carrefour** brand. **Chile:** no specific law; SERNAC acts under **Ley 19.496** and
+  requires the technical/scientific basis for a claim to be made available, with a sustainable-consumption
+  circular addressing greenwashing and reported penalties up to **9,000 UTM**; a bill is reported advancing in
+  the Senate (**status unverified**), and SERNAC signed a collaboration agreement with Fundación Basura in
+  March 2026. **Mexico:** no specific federal law; Profeco enforces under the LFPC, with reform initiatives
+  from **October 2025** and **February 2026** that would give Profeco and Semarnat explicit verification and
+  sanction powers — **status unconfirmed against SIL/Gaceta.**
+- **APAC** — **Australia is the live enforcement regime** and the only one this pass could document: no
+  dedicated greenwashing statute, but the Australian Consumer Law's misleading-conduct prohibition with
+  penalties up to **AUD 50m per contravention**; the ACCC lists greenwashing among its **2026–27 enforcement
+  priorities**; its 2023 internet sweep found **57% of 247 businesses** making "concerning" claims; Federal
+  Court penalties against **Clorox** over "ocean plastic" claims and proceedings against **Australian Gas
+  Networks**; ASIC runs the financial-services side, and a Senate inquiry report was expected **25 June 2026**
+  (**release and recommendations not confirmed**). **Declared gap, searched and not found:** no current rule
+  change, enforcement action or penalty figure could be established for **Japan, China or South Korea**. One
+  secondary commentary asserts Japan is tightening eco-labelling and that China's laws are strong but unevenly
+  enforced, with **no dates or instruments named**; a Korean government-linked report on greenwashing
+  regulation returned fragmentary text. These are **unknowns, not absences** — they need local-language
+  primary sources (Japan CAA, China SAMR, Korea FTC).
+- **North America** — see item 77. Note the **state-level** direction of travel is the opposite of the
+  federal one, and is itself contested in court (SB 343 enjoined 14 Jul 2026).
+
+### Sourcing limits for this section, stated plainly
+
+**Tenth consecutive pass of the fleet with no primary regulatory text read.** Nothing below EUR-Lex,
+the Commission work programmes, the FTC, the ACCC, CONAR, SERNAC, Profeco or SIL was fetched for this pass;
+every regulatory statement above rests on secondary reporting (law firms, trade press, vendor blogs) and is
+marked where it is disputed. **Before any client-facing compliance claim**: read 2024/825 on EUR-Lex, confirm
+the Green Claims Directive's status in the 2027 Commission work programme, confirm national transposition for
+the member state in question, and confirm the Mexican and Chilean bill statuses in SIL and the Chilean Senate
+record. The **market-size figures circulating for retail AI are not usable for this plane at all** — no
+sizing specific to environmental-claim substantiation was located, and none was invented.

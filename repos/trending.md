@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,54 @@ updated: 2026-12-02
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-03 (pass 22) — the environmental-claim plane: a permissive engine layer, a live EU compliance-logic layer, a cooling US open-data layer, and a reference-inventory layer that no licence filter can open
+
+**Measurement limit (unchanged, and it is the reason this section has no star counts).**
+`api.github.com`, `github.com` HTML and `codeload.github.com` return **HTTP 403** via this session's proxy
+for any unattached repo — the proxy emits it and `gh api` fails the same way, so it is not credentials.
+Only `raw.githubusercontent.com` and git smart-HTTP work. **Zero stars, forks or open-issue counts were
+obtainable or published.** Substitutes, all first-hand: last-commit date, tree file count, licence bytes +
+sha256. **Byte convention:** `wc -c` of the licence file in a `--depth 1` clone, trailing newline included.
+
+### Moving this week
+
+| Repo | Licence (bytes / sha256) | Last commit | Tree | Signal |
+|---|---|---|---|---|
+| https://github.com/odal-node/dpp-core | Apache-2.0 10787 `0e0146f4d010` | **2026-12-03** | 1786 | Committed **the day of this pass**. Rust ESPR validation rules, GS1 Digital Link, Ed25519/JWS signing. The most active artifact on the plane. |
+| https://github.com/romainsacchi/premise | BSD-3 1569 `1d3cebf35f9b` | 2026-12-02 | 915 | Prospective LCA databases over Brightway. |
+| https://github.com/openepcis/openepcis-dpp-ready | Apache-2.0 10758 `517c707d9703` | 2026-12-01 | 2515 | GS1 / ESPR / UNTP / CEN-CENELEC JTC 24 vocabulary harmonisation. |
+| https://github.com/wppoland/pasporto | **GPL-2.0-or-later, plugin header only — 0 licence files in tree** | 2026-12-01 | 32 | WooCommerce product passport. |
+| https://github.com/brightway-lca/brightway2 | BSD-3 1514 `b2891839f861` | 2026-11-30 | 181 | The Python LCA framework. |
+| https://github.com/GreenDelta/olca-modules | MPL-2.0 16726 `fab3dd6bdab2` | 2026-11-26 | 1777 | openLCA calculation core. |
+| https://github.com/LCA-ActivityBrowser/activity-browser | **LGPL-3.0** 7651 `a5681bf9b05d` | 2026-11-26 | 654 | Brightway GUI — copyleft interface on a BSD engine. |
+| https://github.com/el-schneider/statamic-greenwashing-checker | MIT 1067 `cb1cb9711f21` | 2026-11-16 | 119 | EmpCo copy checker; the only repo naming the operative directive. |
+
+### Dormant, and it matters which ones
+
+| Repo | Licence | Last commit | Dormancy | Why it matters |
+|---|---|---|---|---|
+| https://github.com/marleyg/pfx | MIT 1068 `9202915a8649` | 2024-03-25 | ~20 months | **The only PACT reference implementation found**, targeting spec **2.1.0** while the published series is **v3.0.3**. Budget to write a client, not adopt one. |
+| https://github.com/romainsacchi/unfold | **AGPL-3.0** 34523 `8486a10c4393` | 2025-11-19 | ~12.5 months | Same author as the BSD-3 `premise`. The licence trap on this plane. |
+| https://github.com/USEPA/HIO | MIT 1093 `c368b9df1502` | 2023-12-14 | ~24 months | EPA hybrid input-output models. |
+| https://github.com/USEPA/useeio-widgets | CC0-1.0 6555 `36ffd9dc085d` | 2024-03-27 | ~20 months | EPA's open data widgets. |
+| https://github.com/USEPA/useeior | MIT 1065 `e8c33e0afcc2` | 2025-07-28 | ~16 months | EPA's environmentally-extended input-output model builder. |
+
+### The divergence this file exists to record
+
+**The open stack's two halves are aging in opposite directions, and only commit dates show it.** The
+**EU compliance-logic** repos are the most active on the plane (`dpp-core` 2026-12-03,
+`openepcis-dpp-ready` 2026-12-01) — code written against an obligation that took effect 27 Sep 2026. The
+**US open-data** repos, which are the only openly-published environmental reference data found anywhere
+(EPA, MIT and CC0-1.0), are **all dormant 16–24 months**. An obligation without open data attracts code;
+open data without an obligation decays. A star count would have shown neither.
+
+### Dead slugs — probed, and deliberately not published as findings
+
+`buildingtransparency/openepd` and `sine-fdn/pathfinder-demo-api` do not resolve (`git ls-remote` fails);
+both are plausible, frequently-cited names. A deliberate negative control
+(`this-org-does-not-exist-xyz/nope`) also failed, confirming the probe discriminates rather than passing
+everything it is handed.
 
 ## 2026-12-02 (pass 21) — the food-benefit infrastructure plane: a deep AGPL rules commons, one MIT charity platform, seven unlicensed ePoS clones, and a void where the retail money is
 
