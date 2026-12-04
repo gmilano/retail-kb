@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -3423,3 +3423,265 @@ same verdict on percentages in retail compliance intel; this is now a **standing
   reported 2026 veto on sub-30-day terms is from a low-authority blog and is unconfirmed.
 - The Southern Glazer's order was **price discrimination (§2(a)), not promotional allowances (§2(d)/(e))**,
   and commentators **openly disagree** on whether it signals a revival.
+
+## Added 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: the number the tenant computes from its own POS and certifies to its landlord
+
+### 91. The plane's two key terms are among the most overloaded tokens in software, and that is why no census ever found this ground
+
+Retail passes have run censuses over this KB for 23 cycles and never surfaced occupancy. The reason is
+measurable, and it is not oversight — **`lease` and `turnover` are both pre-empted in software vocabulary,
+and `lease` is pre-empted as a *substring*.**
+
+In this KB's own corpus, a naive `grep -ri lease` returns **54 hits**. Decomposed:
+
+| Token found | Count | Is it the plane? |
+|---|---|---|
+| `release` | 40 | No |
+| `please` | 8 | No |
+| `unreleased` | 3 | No |
+| `releases` | 2 | No |
+| `released` | 2 | No |
+| **`lease`** | **1** | **Yes — a single real hit** |
+
+Pass 23 reported `lease` = 1. **Pass 23 was right and the naive re-count was wrong.** The one real hit is
+`intel/market.md` — *"a lease contract or proof of ownership of the business premises"* — and it is about
+business-registration filings, not occupancy.
+
+The same trap scales to GitHub, and on the world's most-deployed open ERP it is enormous:
+
+| Query | Hits | What the sample actually is |
+|---|---|---|
+| `lease repo:odoo/odoo` | **8,688** | `odoo/release.py`; `addons/l10n_*/i18n/*.po` ("please") |
+| `percentage rent repo:odoo/odoo` | **1,572** | **every sampled hit in `addons/rating/`** — satisfaction percentages |
+| `IFRS 16 repo:odoo/odoo` | 19 | `l10n_ae`, `l10n_sa`, `l10n_eg`, `l10n_bd`, `l10n_qa` chart-of-accounts templates |
+| `"percentage rent" repo:odoo/odoo` | **0** | — |
+| `"turnover rent" repo:odoo/odoo` | **0** | — |
+| `ASC842 repo:odoo/odoo` | **0** | — |
+
+**8,688 → 0.** A naive census would have declared the plane covered by the most-deployed open ERP in the
+world when the exact-phrase truth is zero. This is the fleet's **largest measured naive-to-true gap**,
+surpassing enterprise pass 36's `GloBE` → the Odoo globe *icon* (244 → 0).
+
+**`turnover` carries at least three unrelated senses**, and the most-starred hit on the plane proves it:
+`ibuilder/massing` (MIT, 141★) is in-browser BIM authoring whose tagline reads *"one IFC model from
+acquisition to **turnover**"* — **construction handover**. The three senses are retail sales revenue, staff
+turnover, and building handover.
+
+**Proven byte-wise, not assumed** — the top Apache-2.0 results for `lease abstraction` are distributed-systems
+locks: `jchapuis/leases4s` README has **7 occurrences of "kubernetes"**, lease-expiry language throughout, and
+**zero occurrences of `rent`, `landlord`, `tenant` or `property`**. `corvus-dotnet/Corvus.Leasing` is the same
+genus. Two more collisions worth recording: `lease liability` returns **NiceHash's terms of service (83★)**
+and **Google Analytics' terms of service (26★)** at the top, matching *"**PLEASE** READ"* plus *"liability"*;
+and `common area maintenance` returns a **W3C Strategic Highlights report (177★, GPL-3.0)**.
+
+★ **RULE FOR THE FLEET, AND IT SHARPENS THE EXISTING ONE: a substring homonym is worse than a same-word
+homonym.** Passes 23 (`tenan` → multi-tenant), enterprise 35 (`egress` → network egress) and enterprise 36
+(`GloBE` → an icon) all involved a *whole word* with a second sense. Here the plane's term **lives inside two
+of the commonest words in any codebase** (`please`, `release`), so it cannot be rescued by word-boundary
+matching alone on the raw token. **Use the exact phrase in quotes, use the unambiguous term of the plane as a
+control probe (`"percentage rent"`, `ASC842`, `"turnover rent"`), and SAMPLE the hits — never count them.**
+
+### 92. The accounting standard excludes the retail number from the artefact it mandates, and that alone explains the missing code
+
+Both mandatory regimes treat percentage rent as a **variable lease payment not based on an index or rate**.
+The consequence is a split that runs through every artefact on this plane:
+
+| Component | In the lease liability / ROU asset? | Disclosure |
+|---|---|---|
+| Fixed base rent | **Yes** | Operating (or finance) lease cost |
+| CPI / index-linked base rent | **Yes** — measured at the index at commencement, then remeasured | Operating lease cost |
+| **Percentage / turnover rent** | **NO — excluded, expensed as incurred** | **Variable lease cost, disclosed separately** |
+
+A lease whose only rent is a percentage of gross sales produces an **ROU asset and a liability of zero** at
+initial recognition. Practitioner examples reached this pass: BDO splits a year into **$100,000 operating +
+$2,000 variable**; Grant Thornton splits **$124,000 into $100,000 operating + $24,000 variable**.
+
+So the mandate creates a **disclosure duty with no computational anchor in the liability engines.** Every
+engine on this plane is built to produce the amortisation schedule — the part the standard tells it to
+compute — and the retail number sits outside that boundary by construction.
+
+★ **This is retail's structural law (finding #31, six prior confirmations) in its most literal form yet: the
+mandated step is the empty one.** Here the standard does not merely leave the step empty — **it defines the
+step as out of scope**, and the software faithfully implements that exclusion.
+
+⚠️ **Paragraph-level citations were NOT read in primary form.** The paragraph numbers circulating for this
+treatment (IFRS 16.27(b), 16.38, 16.42(b), 16.53(e)) come from practitioner commentary and from one repo's own
+reference table. **Verify against ifrs.org and the FASB codification before citing a paragraph number.**
+
+### 93. ★★★ The only executable code in open source that mentions the retail number is code whose job is to declare the number untracked
+
+Across **16 repositories cloned and read** this pass, exactly one hit for percentage / turnover / contingent /
+variable-sales rent falls in executable code rather than Markdown prose. It is
+`aacc1on/ASC_842` (TypeScript, **no licence file at root**, default-branch commit 2026-10-17), in
+`src/utils/reports/complianceDisclosures.ts`:
+
+- line 98 — `'Variable lease payment terms (CPI, usage, performance) are not captured in the system; disclose narratively if applicable.'`
+- line 151 — `` `Variable lease cost: ${formatCurrencyVal(leaseCostDisclosure.variableLeaseCost)} (not tracked).` ``
+- line 145 names the full disclosure requirement, variable lease cost included, immediately above.
+
+**The software emits its own gap as a compliance disclosure.** It knows the disclosure is required, it
+generates the sentence, and the sentence says the number is absent. This is the sharpest single artefact of
+the pass and it is **self-documenting emptiness** — the plane's thesis, written by the plane itself.
+
+**Operationally: it has no licence file, so it is a reference, not a dependency.** Cite the behaviour; do not
+fork the code.
+
+### 94. The most-starred artefact on the plane is Markdown — and it also holds the best content on the plane
+
+`ramyatrouny/ifrs-skill` (**MIT**, 32★/3f, default-branch commit 2026-08-29) leads the plane on traction.
+Measured file census: **19 `.md`, 7 `.py`** — and every `.py` is a repo-hygiene linter
+(`check_citations.py`, `check_skill_structure.py`, `check_journal_entries.py`, `check_feature_review.py`) or a
+test fixture. **It does not calculate anything.**
+
+This reproduces enterprise pass 36's `openaccountants` result exactly: **on a compliance plane, the artefact
+with the most stars is prose, not an engine.** Second industry, same shape.
+
+But the content is genuinely the best on the plane. `ifrs/compliance-templates.md` line 2715 carries one row
+that states the exclusion *and* the separate-disclosure duty *and* a retail-specific planning fact *and* a
+four-step remediation: separate each payment into fixed / index-linked / variable components; use CPI at
+commencement for the index-linked part; build a process for subsequent CPI remeasurement; add the variable
+lease expense disclosure. **MIT, so the row is reusable.**
+
+⚠️ **Its "40% of store leases include a base rent linked to CPI plus a turnover rent component" is the repo's
+own unsourced assertion.** Use it as a planning prior for scoping a discovery, **never as a quoted
+benchmark**.
+
+### 95. The processing party does hold the code — but only where its counterparties are uniform. A new boundary condition on the enterprise-36 law.
+
+Enterprise pass 36 formulated: *the mandatory artefact recruits the party that must **process** it, not the
+party that must submit it.* This plane is a clean test. The submitting party is the **tenant** (once a month
+or once a year, per lease). The processing party is the **landlord** — it receives certificates from hundreds
+of tenants, holds contractual audit rights, and has a repeated operational incentive.
+
+**The prediction holds directionally.** Every repo on this plane with real traction is landlord-side:
+
+| Repo | Licence | ★/forks | Real last commit | Side |
+|---|---|---|---|---|
+| [RadixInc/rent-roll-api-cookbook](https://github.com/RadixInc/rent-roll-api-cookbook) | MIT | 17★ / 2f | 2026-04-14 | Landlord — **MCP servers + webhook schemas** |
+| [sasha-deneux/claude-skills-cre](https://github.com/sasha-deneux/claude-skills-cre) | MIT | 9★ / 1f | 2026-07-15 | Landlord — includes `rent-roll-normalizer` |
+| [Browser-Automation-Hub/yardi-voyager-browser-automation](https://github.com/Browser-Automation-Hub/yardi-voyager-browser-automation) | MIT | 4★ / 0f | 2026-03-15 | Landlord — drives the incumbent system |
+
+**And the prediction fails on the detail that matters: not one of them is retail.** `RadixInc/rent-roll-api-cookbook`
+measures **6 occurrences of "apartment" and 0 of "retail"** — it is multifamily. Even
+`ishandutta2007/Awesome-Lease-Administration-Platform` (MIT, a real 12,329-byte curated list with 25 links,
+not a stub) contains **zero mentions of percentage rent or turnover rent**.
+
+★ **REFINEMENT, AND IT IS THE REUSABLE PART: the processing party builds only where the artefact is
+STANDARDISED ACROSS ITS COUNTERPARTIES.** The landlord that receives a thousand *identically shaped*
+rent-roll rows automates them — and that is exactly what the multifamily repos above are. The landlord that
+receives a hundred turnover certificates each defined by **a different private lease** does not build: it buys
+a generic system (Yardi, MRI) and does the retail part by hand. **Uniformity of the counterparty artefact, not
+the direction of the duty, is what summons code.**
+
+### 96. ★★★ SIXTH GATE FOR THE FLEET CATALOGUE: THE PER-INSTANCE PRIVATE SPECIFICATION
+
+The fleet's gate catalogue stood at five: **accreditation** (DSA art. 40); **incorporation / nationality**
+(CAC); **certification / approved-device list** (DPP, AMWA); **the contingent-fee incumbent** (retail 23); and
+**the third-party-controlled schema** (enterprise 36). None of them applies here. There is no accreditation,
+no certification, no approved list, no licensing body, and no incumbent lock on the calculation. **Anyone may
+build a percentage-rent engine tomorrow.** And nobody has.
+
+**The barrier is that the specification *is* a private bilateral contract, and its meaning is settled by
+courts rather than published.** DWF, on the Brent Cross dispute: *"there is no single standard form of
+turnover rent clause and each case would depend on its own lease wording."*
+
+This is a complete explanation of the measured zero. **Open source requires a shared specification to
+coordinate on.** A public schema gives contributors a common target; a private per-instance contract gives
+them nothing to converge towards. Set the two cases side by side:
+
+| | Specification | Who fixes it | Result in open source |
+|---|---|---|---|
+| **Pillar Two** (enterprise 36) | Public XSD, published errata | OECD — a third party | **Code appeared**, on the ingesting side, 10 Apache-2.0 repos from one tax authority |
+| **Percentage rent** (this pass) | **Private lease clause, court-interpreted** | **The two counterparties, separately each time** | **No code appeared, on either side** |
+
+**How it is dislodged:** not with a better licence and not with a standard — with a **clause model**, i.e. a
+configurable representation of the lease terms, so that the per-instance variation becomes *data* rather than
+*code*. **Sell the configurability and the attribution evidence, not the calculation.** See Patterns 93–96.
+
+**FALSIFIER, REGISTERED:** a permissive, maintained repository with **>20 stars** that computes percentage
+rent from POS data against a **configurable lease-clause model**, and that does **not** come from a
+property-management incumbent. If it appears, the per-instance-private-specification gate is weaker than
+claimed here and this finding should be revised.
+
+### 97. The live 2026 fight is over which sales belong to the store, and the operative specification is a 1970s sentence about mail order
+
+**`Hammerson` and `Standard Life Investments` (now **abrdn**) **v John Lewis Partnership**, Brent Cross, High
+Court — **pending, no judgment.** A **125-year** lease, base rent **£30,000 a year** plus turnover rent. The
+landlords rely on clause wording covering:
+
+> *"mail, telephone or similar orders **received or filled at or from** the demised premises"*
+
+and say click-and-collect falls inside it. John Lewis says online sales and collection charges fall outside,
+because the transaction completes when the product is **dispatched from its main distribution centre**.
+Backdated rent is sought.
+
+★ **Why this is the most concrete buildable requirement on the plane:** *"received **or filled at or from**"*
+is a **two-pronged attribution test — order-receipt location OR fulfilment location** — and both prongs map
+directly onto fields a modern OMS already carries. **A clause drafted before the web is the operative
+specification for a 2026 data-attribution problem**, and it is more precise than most modern analytics
+definitions.
+
+⚠️ **The lease date is disputed across sources: most reporting says 1979, at least one says 1972. Do not
+quote either as settled.** High Court filings were not read and the judgment had not issued at this pass.
+
+Direction of travel, from practitioner sources that agree with one another: Birketts expects turnover models
+and *"base rent plus top-up"* to **become increasingly the norm** with caps and floors, and expects
+**disputes to intensify** as omnichannel blurs physical and digital. *Estates Gazette* (**21 November 2026**)
+describes turnover rent as firmly established in luxury retail, outlet centres, destination centres and
+flagships. Price Bailey reports **79,458 UK retail companies with negative net assets**.
+
+⚠️ **Do not quote the "14.4% of shopping-centre leases" figure** circulating on this topic — low-authority
+guide, uncorroborated.
+
+### 98. Licence metadata: the MIT size rule gets its clean monotonic proof, and five of eleven engine-side repos are unlicensed
+
+Enterprise pass 36 **proved** that the only variable part of an MIT licence file is the copyright line, so
+**file size is a function of the holder's name length and discriminates nothing**. That pass saw it as
+same-size twins. This pass produces the **positive, monotonic demonstration** — six independent MIT files,
+six distinct sizes, six distinct hashes, ordered exactly by holder-string length:
+
+| Bytes | sha256 (12) | Copyright holder as written |
+|---|---|---|
+| 1,069 | `3b9a390fc426` | Rami Atrouni |
+| 1,070 | `7695d59ece17` | Scott Hosking |
+| 1,071 | `542347eae566` | NextAutomation |
+| 1,077 | `9fc3ee95133d` | Radix Underwriting |
+| 1,090 | `bfb562722af4` | Misael Holanda Neto — Newle… |
+| 1,099 | `8e7e1fc7a5af` | Essa Shakeel (https://www.ess… |
+
+**The rule is now confirmed from both directions. For MIT: hash, or nothing.**
+
+**Licence availability is the figure that decides what Globant may ship: five of the eleven engine-side repos
+have NO licence file at root** — `aacc1on/ASC_842`, `leaseaccounting/leaseaccounting`,
+`Sorabh-Gupta-Finance/leaseflow-asc842`, `SaanviPathak-git/dual-gaap-engine`, `jlvcpa/cam-reconciliation`.
+The matcher used was pass 23's corrected one (`^(licen[cs]e|copying|unlicense|notice)[^/]*$`, suffixes and
+`NOTICE` included).
+
+Two standing rules reproduced:
+
+- **`pushed_at` divergence (pass 8's rule, now its sixth fleet reproduction), and it lands on the most-starred
+  repo in the census:** `ibuilder/massing` shows `pushed_at` **2026-12-02** but a real default-branch commit of
+  **2026-09-24 — a 69-day gap**. At 141★ it is the single most-starred result anywhere in this plane's census.
+  **Selling it as "active this week" would be false** — and it is not even on this plane (see #91).
+- **Default branch ≠ `main` (pass 24 of this file's finding #24):** `jchapuis/leases4s` is on **`master`**.
+
+**The only CAM artefact in open source is one unlicensed HTML file.** `jlvcpa/cam-reconciliation` is a single
+`index.html` (28 occurrences of "reconciliation", 7 of "prorata", 6 of "pro-rata"), no licence. Common-area
+maintenance reconciliation — a universal retail occupancy cost — has **one page of unlicensed JavaScript** to
+its name.
+
+### Sourcing limits for this section, stated plainly
+
+- **No primary accounting text was read.** IFRS 16 and ASC 842 paragraph text was not retrieved; all
+  paragraph numbers in this section come from practitioner commentary or a third-party repo's reference table.
+- **No court judgment was read.** The Brent Cross dispute is pending; filings were not accessed.
+- **`eur-lex.europa.eu` still does not resolve from this session's network** (unchanged since retail pass 23
+  and enterprise pass 35). **11+ consecutive fleet passes without primary regulatory text.**
+- **The one primary-grade legislative source this pass did reach is the NSW Parliament bill page**, which is
+  where the Act number and the assent date of 26 November 2026 come from. **No proclamation of commencement
+  was located, so the Act is NOT in force.**
+- **Brazil:** Lei 8.245/1991 art. 54 was not read on Planalto and no STJ decision was read directly.
+- **No 2026 FASB update** on variable lease payments was located.
+- **No market figure specific to this plane exists in the sources reached** — see `intel/market.md`.
+- **Regional coverage is uneven by construction:** continental Europe, most of APAC, and LATAM outside Brazil
+  were not established on this plane. Those are declared gaps in `intel/market.md`, not findings of absence.

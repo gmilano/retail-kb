@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3011,3 +3011,80 @@ guessing a slug", one step earlier in the pipeline: the KB was right and my *rea
   but models no adjustment message), GS1 EANCOM, and Korea's domestic retail EDI formats — the Korean
   regime is the most actively enforced on this plane (see `intel/market.md`) and its wire format was
   **never searched**. Good next candidate.
+
+## 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: eleven engine-side repos, five with no licence, and a swarm of singletons
+
+### Layer 1 — the permissive floor you may actually build on
+
+| Repo | Licence (bytes · sha256) | ★ / forks | Real last commit | Language | Role |
+|---|---|---|---|---|---|
+| [ramyatrouny/ifrs-skill](https://github.com/ramyatrouny/ifrs-skill) | MIT (1,069 B · `3b9a390fc426`) | 32★ / 3f | 2026-08-29 | Python + Markdown | Reference content: the fixed / index-linked / turnover split, and the separate-disclosure duty. **Prose, not an engine** |
+| [SimplesficaErp/demonstracoes-cpc06-skill](https://github.com/SimplesficaErp/demonstracoes-cpc06-skill) | MIT (1,090 B · `bfb562722af4`) | 1★ / 3f | 2026-07-17 | Python (599 lines) | ★ **The plane's best engine.** CPC 06 (Brazil's IFRS 16) schedule + ROU + journals, **discount rate live from BACEN SGS 4390 / 432** |
+| [sjhosking/ifrs_16_lease_calculator](https://github.com/sjhosking/ifrs_16_lease_calculator) | MIT (1,070 B · `7695d59ece17`) | 4★ / 0f | **2024-05-06** | Python | Straight IFRS 16 liability calculator. ⚠️ **Oldest real commit on the plane — 19 months. Do not call it maintained** |
+| [Essa-Shakeel/ifrs16-lease-schedule](https://github.com/Essa-Shakeel/ifrs16-lease-schedule) | MIT (1,099 B · `8e7e1fc7a5af`) | 0★ / 0f | **2026-12-02** | JavaScript | Lease liability + ROU schedules with journal entries. **Freshest commit on the plane — two days before this pass** |
+| [RadixInc/rent-roll-api-cookbook](https://github.com/RadixInc/rent-roll-api-cookbook) | MIT (1,077 B · `9fc3ee95133d`) | 17★ / 2f | 2026-04-14 | Python | MCP servers + webhook JSON schemas for rent-roll ingestion. ⚠️ **Multifamily, not retail** |
+| [ishandutta2007/Awesome-Lease-Administration-Platform](https://github.com/ishandutta2007/Awesome-Lease-Administration-Platform) | MIT | 2★ / 0f | 2026-09-16 | Markdown | Curated landscape of lease-administration platforms, 25 links. ⚠️ **0 mentions of percentage or turnover rent** |
+
+**Six permissive repos. That is the whole permissive floor on this plane** — stated as a count because it is
+the number that decides what Globant can ship.
+
+### Layer 2 — real code, no grant: five of eleven engine-side repos have no licence file at root
+
+| Repo | Licence | Real last commit | Language | Why it still matters |
+|---|---|---|---|---|
+| [aacc1on/ASC_842](https://github.com/aacc1on/ASC_842) | **none at root** | 2026-10-17 | TypeScript | ★★★ **The sharpest artefact of the pass.** Its `src/utils/reports/complianceDisclosures.ts` emits `Variable lease cost: … (not tracked).` — the only executable reference to the retail number in the whole census, and it is a disclaimer |
+| [leaseaccounting/leaseaccounting](https://github.com/leaseaccounting/leaseaccounting) | **none at root** | 2026-07-16 | JavaScript | Large structured content tree on ASC 842 / IFRS 16 incl. variable-cost disclosure and clause-extraction pipelines. Reference only |
+| [Sorabh-Gupta-Finance/leaseflow-asc842](https://github.com/Sorabh-Gupta-Finance/leaseflow-asc842) | **none at root** | 2026-09-29 | JavaScript | Document extraction → schedules → journals → GL reconciliation. Self-described demonstration; no modification accounting, no FX, no local-GAAP conversion |
+| [SaanviPathak-git/dual-gaap-engine](https://github.com/SaanviPathak-git/dual-gaap-engine) | **none at root** | 2026-10-02 | Python | Dual IFRS / US-GAAP framing — the right shape for a multinational retailer, unusable as a dependency |
+| [jlvcpa/cam-reconciliation](https://github.com/jlvcpa/cam-reconciliation) | **none at root** | 2026-05-29 | HTML | ★ **The only CAM artefact in open source is this one `index.html`** (28× "reconciliation", 7× "prorata", 6× "pro-rata"). Common-area maintenance has one unlicensed page to its name |
+| [Yasiru-99/ifrs16-lease-calculator](https://github.com/Yasiru-99/ifrs16-lease-calculator) | **none at root** | 2026-04-18 | Python | Another independent IFRS 16 calculator |
+| [BWCoops/CompliLease](https://github.com/BWCoops/CompliLease) | **none at root** | 2025-12-17 | — | ASC 842 compliance framing; a year stale |
+| [namansureshjain/Avenue-Supermarts-IFRS-16-Analysis](https://github.com/namansureshjain/Avenue-Supermarts-IFRS-16-Analysis) | **none at root** | 2025-10-29 | Python | **The only APAC artefact located** — an IFRS 16 analysis of **Avenue Supermarts (DMart)**, a listed Indian retailer. One company, not tooling |
+| [professormoreiracontabilidade-rgb/cpc06_arrendamento_q1](https://github.com/professormoreiracontabilidade-rgb/cpc06_arrendamento_q1) | **none at root** | 2026-05-24 | — | Brazilian CPC 06 teaching material (`_q2` is its sibling) |
+| [filipegoncmartins/Retail-Occupancy-Cost](https://github.com/filipegoncmartins/Retail-Occupancy-Cost) | **none at root** | 2025-01-21 | — | The one slug whose *name* is exactly this plane. **No licence, no description.** Named here for completeness, not as an asset |
+
+**The shape is a swarm of singletons**, and it reproduces enterprise pass 36's Pillar Two result on a
+different body of law: eleven independent engine-side implementations, nine of them at **0 or 1 star**, five
+with **no licence at all**, across **five languages** — everybody building the same amortisation schedule
+alone, and nobody building the retail number.
+
+### ★ Negative controls, proven byte-wise rather than assumed
+
+These are published as *controls*, not as findings. They are what a naive census of this plane returns.
+
+| Repo | Licence | ★ | What it actually is |
+|---|---|---|---|
+| [jchapuis/leases4s](https://github.com/jchapuis/leases4s) | Apache-2.0 | 12★ | **Kubernetes distributed locks.** README: **7× "kubernetes"**, lease-expiry semantics, and **0× `rent` / `landlord` / `tenant` / `property`**. Top Apache-2.0 hit for `lease abstraction` |
+| [corvus-dotnet/Corvus.Leasing](https://github.com/corvus-dotnet/Corvus.Leasing) | Apache-2.0 | 3★ | Same genus — distributed leasing primitives, not real estate |
+| [ibuilder/massing](https://github.com/ibuilder/massing) | MIT | 141★ | **In-browser BIM authoring.** Top hit for `rent roll`, and its tagline uses `turnover` in the **construction-handover** sense. ⚠️ `pushed_at` **2026-12-02** vs real default-branch commit **2026-09-24 — 69 days** |
+
+### Layer 3 — `pushed_at` is still not default-branch activity (pass 8's rule, sixth fleet reproduction)
+
+The divergence this pass lands on **the most-starred repo in the entire census**: `ibuilder/massing` reports
+`pushed_at` 2026-12-02 but last committed to its default branch on **2026-09-24**. Also reproduced:
+**default branch ≠ `main`** — `jchapuis/leases4s` is on **`master`** (this file's trends finding #24).
+
+Every date in the tables above is a **default-branch commit date read from a clone**, not `pushed_at`.
+
+### Licence-metadata note: the MIT size rule, proven monotonic
+
+Enterprise pass 36 proved that an MIT file's only variable content is its copyright line, so **size
+discriminates nothing**. This pass is the clean positive demonstration — six MIT files, six sizes, six
+hashes, ordered exactly by holder-string length: 1,069 (Rami Atrouni) · 1,070 (Scott Hosking) · 1,071
+(NextAutomation) · 1,077 (Radix Underwriting) · 1,090 (Misael Holanda Neto — Newle…) · 1,099 (Essa Shakeel
+(https://www.ess…). **For MIT: hash, or nothing.** `NOTICE` remained in the matcher per pass 23.
+
+### Measured gaps — searched for, genuinely not there
+
+- **No repository computes percentage or turnover rent.** `percentage rent lease retail` → **0 results**;
+  `"percentage rent"` and `"turnover rent"` against `odoo/odoo` → **0 / 0**; across 16 clones, the only
+  executable mention is the `(not tracked)` disclaimer.
+- **No repository implements any Australian turnover-rent rule** (Vic s 67, SA s 51, NSW Act 73 of 2026).
+- **No repository models a lease *clause*** as configurable data — the thing Pattern 93 says to build.
+- **No open-source CAM reconciliation beyond one unlicensed HTML page.**
+
+### Declared coverage limits of this layer, not absences
+
+**Apache OFBiz and Dolibarr were not searched on this plane** (OFBiz surfaced as the strongest Apache-licensed
+retail ERP in the general sweep but was not probed for lease or turnover-rent capability). **Korean, Japanese
+and Chinese domestic lease tooling was not searched.** Unknowns, not zeros.

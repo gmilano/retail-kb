@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1363,3 +1363,72 @@ I did not examine: SAP/Oracle/Blue Yonder TPM modules (all proprietary, out of s
 Korean domestic retail ERP, which is the regime with the most active enforcement on this plane and was never
 searched; and whether any Odoo *community* (OCA) module covers vendor rebates — I found only the commercial
 add-on, and absence in a single search is not absence in the repository.
+
+## 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: the open platform layer is at exact zero, and this time the proprietary layer is a near-monopoly
+
+### What the open platform layer has — measured, with the homonym controlled
+
+The naive numbers on this plane are the largest false positives this KB has recorded, so every count below is
+an **exact-phrase** query with a control probe alongside it.
+
+| Platform | Licence | Naive query | Naive hits | Exact-phrase control | Real result |
+|---|---|---|---|---|---|
+| **Odoo** | LGPL-3.0 | `lease repo:odoo/odoo` | **8,688** | `"percentage rent"` / `"turnover rent"` / `ASC842` | **0 / 0 / 0** |
+| **Odoo** | LGPL-3.0 | `percentage rent repo:odoo/odoo` | **1,572** | every sampled hit is in `addons/rating/` | **0 on the plane** |
+| **Odoo** | LGPL-3.0 | `IFRS 16 repo:odoo/odoo` | 19 | sample = `l10n_ae`/`l10n_sa`/`l10n_eg`/`l10n_bd`/`l10n_qa` chart-of-accounts templates | **mentions a standard, implements nothing** |
+| **ERPNext** | GPL-3.0 | `lease repo:frappe/erpnext` | 1,214 | `"right-of-use"` | **1** |
+| **ERPNext** | GPL-3.0 | `ASC 842 repo:frappe/erpnext` | 4 | — | incidental |
+
+**The world's most-deployed open-source ERP has zero percentage-rent capability, and a naive census would have
+reported 8,688 hits of coverage.** See `intel/trends.md` #91 — this is the fleet's largest naive-to-true gap,
+exceeding enterprise pass 36's `GloBE` → Odoo-icon result (244 → 0) by more than an order of magnitude.
+
+### What the platform layer does **not** have
+
+**No open-source ERP, POS or retail platform produces a turnover-rent certificate, and none models a lease
+clause.** Specifically absent, measured: the breakpoint test (natural vs artificial); gross-sales inclusion /
+exclusion rules per clause; the channel-attribution rule that the Brent Cross dispute turns on; and the
+confidentiality regime Australian statute requires. Both ends of the chain exist in open source — **the POS
+that records the sale, and the accounting engine that amortises the fixed rent** — and the retail-specific
+step between them is empty. **This is retail's structural law (trends #31, now seven confirmations) and the
+platform layer is where it is most visible.**
+
+### Where the capability actually lives: proprietary, and more concentrated than on any prior plane
+
+| System | Status | What it covers on this plane |
+|---|---|---|
+| **Yardi Voyager** | Proprietary | The incumbent that actually holds retail leases, landlord-side. The **only** open path into it is a browser harness — [`Browser-Automation-Hub/yardi-voyager-browser-automation`](https://github.com/Browser-Automation-Hub/yardi-voyager-browser-automation) (MIT, 4★) |
+| **MRI Software** | Proprietary | Lease administration + retail occupancy, landlord and tenant side |
+| **Visual Lease** | Proprietary | Explicitly markets variable-rent handling for ASC 842 / IFRS 16 — i.e. the gap named above, sold |
+| **LeaseQuery / FinQuery** | Proprietary | Lease accounting, US-centric |
+| **Netgain, Black Owl, Rubli** | Proprietary | ASC 842 / IFRS 16 engines |
+| **IFRS Connect** | Proprietary, public shell | [`adamjabenn-prog/ifrsconnect-public`](https://github.com/adamjabenn-prog/ifrsconnect-public) exists, but the calculation engine and application source are **kept private** — the clearest statement on the plane of where the value is held |
+
+★ **The pattern differs from pass 23's trade-funds plane in a way that matters commercially.** There, the
+platform layer at least carried the *customer* promotion and a paid third-party rebate add-on. **Here there is
+no add-on at all** — no Odoo module, no ERPNext app, no third-party marketplace extension for percentage rent
+was located. The capability skipped the extensible platform layer entirely and exists only inside vertical
+proprietary suites. Fifth industry in which the same mechanism holds (see pass 8's rule): **where there is no
+public dataset or public schema to wrap, no open platform layer forms.**
+
+### Adjacent platforms worth knowing, and what they are not
+
+- [`SimplesficaErp/demonstracoes-cpc06-skill`](https://github.com/SimplesficaErp/demonstracoes-cpc06-skill)
+  (**MIT**) is the closest thing to a platform-grade open component on the plane: it wires **BACEN SGS**
+  (series 4390 / 432) as a live discount-rate source. It is Brazilian, it is CPC 06, and it **does not handle
+  aluguel percentual** — measured, not assumed.
+- [`RadixInc/rent-roll-api-cookbook`](https://github.com/RadixInc/rent-roll-api-cookbook) (**MIT**, 17★) is a
+  real integration pattern — **MCP servers plus webhook schemas** — and is the right *wire* for rent-roll
+  ingestion. It is **multifamily** (6× "apartment", 0× "retail"); reuse the transport, rebuild the model.
+
+### Gap, stated as an informed gap rather than silence
+
+- **Apache OFBiz was not probed on this plane.** It surfaced in the general sweep as the strongest
+  Apache-2.0 retail ERP/CRM (e-commerce, catalogue, promotion & pricing, order management) and is the single
+  most likely place for an Apache-licensed lease or occupancy module to exist. **Not searched — a coverage
+  limit of this pass, and the first thing the next occupancy pass should close.**
+- **Dolibarr, opentaps and Open Mercato were likewise not probed** for lease capability. (Licence note for
+  the next pass: opentaps is **GPLv2** and Open Mercato is **MIT** per the general sweep; neither licence was
+  verified at the repository this pass, so **do not quote them** until hashed.)
+- **No POS platform was probed for turnover-certificate export** — the sales side of the chain was assumed
+  from prior passes rather than re-measured here.

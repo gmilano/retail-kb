@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -1846,3 +1846,67 @@ level is occupied by a *pricing model*, not by software.
 barrier, no certification, no list — but the buyer pays nothing up front, so open software has to beat "free
 until we recover". It is the only one of the four gates that software alone can actually dislodge, which
 makes it the *most* attractive of the four commercially and the easiest to underestimate.
+
+## 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: the accounting agents are real, and not one of them computes the retail number
+
+### What was measured, and how
+
+**16 repositories cloned and read** (not README-sampled), licences hashed at the root with pass 23's corrected
+matcher, star/fork counts via `gh api search/repositories`, and last-commit dates taken from the **default
+branch** of each clone rather than `pushed_at`. **21 of 21 published slugs re-resolved with `git ls-remote` at
+publish time; 0 dead.** Negative control (a deliberately fake slug) correctly dead.
+
+**The census that frames everything below:** `"percentage rent" repo:odoo/odoo` → **0**,
+`"turnover rent" repo:odoo/odoo` → **0**, `percentage rent lease retail` as a repo search → **0 results
+total**. The naive counts are enormous and entirely homonym noise — see `intel/trends.md` #91.
+
+### Tier 1 — permissive and genuinely useful, though none of them touches percentage rent
+
+| Agent / repo | Licence (bytes · sha256) | ★ / forks | Real last commit | What it actually does |
+|---|---|---|---|---|
+| [ramyatrouny/ifrs-skill](https://github.com/ramyatrouny/ifrs-skill) | MIT (1,069 B · `3b9a390fc426`) | 32★ / 3f | 2026-08-29 | **Most-starred on the plane, and it is Markdown.** 19 `.md` + 7 `.py`, every `.py` a repo linter. Holds the best *content*: the fixed/index-linked/turnover split and a 4-step remediation |
+| [RadixInc/rent-roll-api-cookbook](https://github.com/RadixInc/rent-roll-api-cookbook) | MIT (1,077 B · `9fc3ee95133d`) | 17★ / 2f | 2026-04-14 | **MCP servers** (`core-mcp`, `agent-mcp`) + webhook payload/header JSON schemas for rent-roll data. ⚠️ **multifamily** (6× "apartment", 0× "retail") — take the wire, not the model |
+| [sasha-deneux/claude-skills-cre](https://github.com/sasha-deneux/claude-skills-cre) | MIT (1,071 B · `542347eae566`) | 9★ / 1f | 2026-07-15 | 8 CRE skill packs incl. `rent-roll-normalizer`, `ai-underwriting-copilot`, `lp-reporting`, `due-diligence-checklist`. Markdown skills, landlord/investor side |
+| [Browser-Automation-Hub/yardi-voyager-browser-automation](https://github.com/Browser-Automation-Hub/yardi-voyager-browser-automation) | MIT | 4★ / 0f | 2026-03-15 | Drives **Yardi Voyager**, the proprietary incumbent, from a browser harness. The only open path into the system that actually holds retail leases |
+| [SimplesficaErp/demonstracoes-cpc06-skill](https://github.com/SimplesficaErp/demonstracoes-cpc06-skill) | MIT (1,090 B · `bfb562722af4`) | 1★ / 3f | 2026-07-17 | ★ **LATAM-origin and the most interesting engine on the plane.** 599-line Python; grinds lease contracts into schedule + ROU + journal entries, and **pulls the discount rate live from BACEN SGS series 4390 / 432** with a labelled `PADRÃO (offline)` 15.00% fallback |
+| [ishandutta2007/Awesome-Lease-Administration-Platform](https://github.com/ishandutta2007/Awesome-Lease-Administration-Platform) | MIT | 2★ / 0f | 2026-09-16 | A real curated list (12,329 B, 25 links), not a stub. ⚠️ **0 mentions of percentage or turnover rent** — the dedicated list for this domain omits the retail number |
+
+**Six real rows, and they are six because six is what exists at this licence quality. No padding.**
+
+### Tier 2 — real agents, and unusable as a starting point: no licence at the root
+
+| Agent / repo | Licence | Real last commit | Note |
+|---|---|---|---|
+| [krishan17/Lease-Accounting-Transition-Agent](https://github.com/krishan17/Lease-Accounting-Transition-Agent) | **none at root** | 2026-06-23 | Transition agent (the ASC 842 / IFRS 16 adoption problem). Python |
+| [MANASAPADAVALA143/ifrsai](https://github.com/MANASAPADAVALA143/ifrsai) | **none at root** | 2026-11-25 | Claims IFRS 16 automation "compatible with ASC 842"; ⚠️ its own docs list ASC 842 as a **future goal** |
+| [mrumairshahid909981-star/Lease-Abstraction-bot](https://github.com/mrumairshahid909981-star/Lease-Abstraction-bot) | **none at root** | — | Clause extraction from lease documents — the right idea, no grant |
+| [adamjabenn-prog/ifrsconnect-public](https://github.com/adamjabenn-prog/ifrsconnect-public) | **none at root** | 2026-12-03 | Public shell of a **commercial** product; the calculation engine is explicitly kept private |
+
+### The finding that should change what a studio proposes on this plane
+
+**Every agent above computes the part of the rent that the accounting standard tells it to compute, and none
+computes the part that is retail-specific.** That is not a coincidence or a maturity gap: IFRS 16 and ASC 842
+**exclude** sales-based rent from the lease liability by definition, so an engine built to the standard is
+built to omit it (`intel/trends.md` #92).
+
+The one place the retail number appears in *executable code* anywhere in the census is
+`aacc1on/ASC_842`'s disclosure generator, and what it emits is `Variable lease cost: … (not tracked).`
+**The state of the art is a disclaimer, and it is unlicensed.**
+
+⇒ **Propose the clause model and the attribution ledger** (`compose/patterns.md` Patterns 93–94), built on the
+MIT engines above. The engines are a real head start on the schedule, the journals and — uniquely, via the
+Brazilian repo — the discount rate. The retail layer is new work, and it is new work for everyone.
+
+### N110 applied before calling this tier immature — and the answer is a **sixth gate type**
+
+The N110 refinement asks whether an empty tier is empty because a free incumbent-blessed tool already occupies
+the entry level. Here it is not, and — unlike pass 23's trade-funds plane — **there is no contingent-fee
+incumbent either.** There is no accreditation, no certification, no approved list, and no pricing model
+blocking entry. **Anyone could build this tomorrow, and nobody has.**
+
+⇒ **Sixth gate type: THE PER-INSTANCE PRIVATE SPECIFICATION.** The spec is a private bilateral lease clause
+whose meaning is settled in court, not published — *"there is no single standard form of turnover rent clause
+and each case would depend on its own lease wording"* (DWF, on the pending Brent Cross dispute). Open source
+needs a shared target to converge on; this plane offers none by construction. Compare enterprise pass 36:
+a **public** schema produced ten Apache-2.0 repos from a single tax authority. A **private** one produced
+nothing, on either side of the duty. Full treatment and the registered falsifier: `intel/trends.md` #96.

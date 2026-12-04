@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1059,6 +1059,43 @@ problems over invoice and remittance history.
 **Supply, measured:** every licensed artefact on this plane is US-origin and supplier-side — `deductiq`,
 the two `lailarallc` repos, and `trade-promotions-for-claude-code`, all MIT, all 0★.
 
+#### Added 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: the region with a mandated disclosure line and nothing that fills it
+
+**The artefact here is a disclosure, not a filing.** Under **ASC 842**, rent tied to a percentage of a
+retailer's sales is a *variable lease payment not based on an index or rate*. It is therefore **excluded
+from lease payments** (so it never enters the lease liability or the ROU asset) but **must be disclosed
+separately as variable lease cost**, apart from fixed operating lease cost. Practitioner examples reached
+this pass: BDO splits a year into **$100,000 operating lease cost + $2,000 variable lease cost**; Grant
+Thornton splits **$124,000 total into $100,000 operating + $24,000 variable**. A lease whose *only* rent is
+a percentage of gross sales produces an ROU asset and a liability of **zero** at initial recognition, with
+the whole cost recognised as variable lease cost as incurred.
+
+⚠️ **Paragraph-level citations were not read in primary form.** The treatment above is from practitioner
+commentary (BDO, Grant Thornton) and from a third-party repo's own reference table. **Verify against the
+FASB codification before putting a paragraph number in a client deliverable.**
+
+- **Primary sources that *are* reachable and useful here: SEC filings.** Westfield America's 10-K states the
+  arrangement in the operative words — *"the variable rent component is based upon a percentage of a
+  retailer's gross sales in excess of a breakpoint"* — and Macerich (FY2008) and Taubman Centers (FY2012)
+  10-Ks describe the same structure. ⚠️ **Taubman's "percentage rent ranged from 3% to 7% of total rent over
+  the last five years" is from a FY2012 filing. It is a historical datapoint, NOT a 2026 benchmark.**
+- **No statutory retail-lease regime.** Unlike APAC, the US has no retail-tenancy statute governing the
+  turnover figure; it is contract law, state by state. **There is no accreditation, certification or
+  approved-list gate on this plane in this region** — see the sixth gate in `intel/trends.md` for what the
+  actual barrier is.
+- **The measured state of the art is a disclaimer.** The only repo in the census whose *executable code*
+  references the retail number is `aacc1on/ASC_842` (**no licence file at root**), and what the code does is
+  emit `Variable lease cost: … (not tracked).` and a note that *"Variable lease payment terms (CPI, usage,
+  performance) are not captured in the system; disclose narratively if applicable."* **The mandated
+  disclosure line exists; the software that prints it declares the number absent.**
+- **Opportunity — the variable-lease-cost reconciliation.** Tie POS gross sales per store → the governing
+  lease clause → the disclosed variable-lease-cost figure, with the exclusions (returns, taxes, gift-card
+  redemptions, inter-store transfers) applied per clause. It is audit-adjacent, recurs every reporting
+  period, and is currently manual at essentially every multi-store retailer. See Pattern 95.
+- **Declared gaps:** **no 2026 FASB update on variable lease payments was located**, and **no current
+  (2026) US percentage-rent market data was located** — only the dated 10-K figures above. Searched and not
+  found; unknowns, not absences.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -1986,6 +2023,48 @@ ours to assert.** Ship the linter with an empty, counsel-authored rule pack.
   2026-12-01. Code is forming against the obligation; data is not.
 - **Declared gap:** **which member states completed transposition by 27 March 2026, and how national
   enforcement is actually running, was not established.** Confirm per market before quoting exposure.
+#### Added 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: the region where the *definition* is in court, and that is precisely the opportunity
+
+**The 2026 fight is not about the rate. It is about which sales belong to the store.** And the clause being
+litigated was drafted before the web existed.
+
+- ⚖️ **`Hammerson` + `Standard Life Investments` (now **abrdn**) **v John Lewis Partnership**, Brent Cross,
+  High Court — **PENDING, NO JUDGMENT.** A **125-year** lease carrying a base rent of **£30,000 a year** plus
+  a turnover-rent provision. The landlords rely on wording covering *"**mail, telephone or similar orders
+  received or filled at or from the demised premises**"* and say click-and-collect falls inside it. John Lewis
+  says online sales and collection charges fall outside, because the transaction completes when the product
+  is **dispatched from its main distribution centre**. Backdated rent is sought; commentary (DWF) notes the
+  tenant *"could face claims for additional rent for a number of years."*
+- ⚠️ **The lease date is disputed across sources: most reporting says 1979, at least one says 1972. Do not
+  quote either as settled.** The judgment had not issued as of this pass and **High Court filings were not
+  read.**
+- ★ **Why this is the most concrete buildable requirement on the plane:** *"received **or filled at or
+  from**"* is a **two-pronged attribution test — order-receipt location OR fulfilment location** — and both
+  prongs map directly onto fields a modern OMS already carries. A 1970s sentence about mail order is the
+  operative specification for a 2026 data-attribution problem.
+- **Market direction (vendor/practitioner sources, consistent with each other):** Birketts expects turnover
+  models and *"base rent plus top-up"* to *"become increasingly the norm"* with caps and floors, and expects
+  **turnover-rent disputes to intensify** as omnichannel blurs physical and digital. *Estates Gazette*
+  (**21 November 2026**) describes turnover rent as **firmly established** in luxury retail, outlet centres,
+  destination centres, flagship stores and brand showrooms. Price Bailey describes turnover leases as having
+  moved from a stopgap for filling vacant units to an established structure, and reports **79,458 UK retail
+  companies with negative net assets**.
+- ⚠️ **Do not quote the "14.4% of shopping-centre leases" figure** that circulates on this topic — it came
+  from a low-authority guide and was not corroborated.
+- **The engineering requirement IFRS 16 creates here is a *split*, not a total.** CPI-linked base rent **is**
+  included in the lease liability (it depends on an index); turnover rent **is not**. A system must separate
+  every payment stream into fixed / index-linked / turnover components, remeasure the index-linked part, and
+  disclose the turnover part separately.
+- **Opportunity — the clause model plus the attribution ledger.** The litigation *is* the demand signal: a
+  tenant or landlord that can answer *"which sales belong to this store under this clause"* and produce the
+  evidence pack has the only defensible position. Sell the **configurability per lease**, not a calculation.
+  See Patterns 93 and 94.
+- **Declared gaps:** **no judgment in the Brent Cross case**; `eur-lex.europa.eu` **still does not resolve
+  from this session's network** (unchanged since pass 23, now 11+ consecutive fleet passes without primary
+  regulatory text); **no EU-level instrument on turnover rent was located** — the subject appears to be
+  national and contractual rather than harmonised; and **continental European practice (France, Germany,
+  Spain, Italy, the Nordics) was not measured at all.** Unknowns, not absences.
+
 ### ⚠️ The finding that should change how a studio pitches this region
 
 Read first-hand from the Commission's own `README.md`, line 6:
@@ -3085,6 +3164,52 @@ session's network allowlist.
   pass 70 already recorded that this region's incorporation/nationality gates make EU-shaped assumptions
   unreliable here.
 - **Do not quote a market size for this plane in this region.** None was located.
+#### Added 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: the only region where the turnover figure is a statutory data-protection object, and a change landed eight days ago
+
+**This is the strongest typed requirement on the plane in any region.** Elsewhere the turnover figure is a
+contractual number. In Australia it is **confidential by statute, with an enumerated exception list** — which
+turns a reporting problem into an access-control and data-model problem.
+
+- **Victoria — Retail Leases Act 2003, s 67 (confidentiality of turnover information).** A landlord must not
+  pass on a tenant's turnover information. The exceptions are enumerated: the tenant's consent; **aggregate
+  centre-wide figures that do not identify a tenant**; the landlord's advisers; lenders; and prospective
+  purchasers. Penalty: **20 penalty units**.
+- **South Australia — Retail and Commercial Leases Act 1995, s 51** covers confidentiality of turnover
+  information. The same Act treats turnover rent as something other than base rent, because it is **not a
+  specified amount of money and varies with the lessee's turnover**.
+- **New South Wales — a live statutory change to the *definition of turnover itself*.** The **Retail Leases
+  Amendment (Review) Act 2026 is Act No 73 of 2026**: passed **17 November 2026**, sent to the Governor
+  **20 November 2026**, **assented 26 November 2026** (NSW Parliament bill page — primary-grade).
+  **Schedule 1[12] excludes the profits or takings of a pharmacy business from the definition of
+  turnover used to calculate rent for certain retail shop leases**, keyed to the **Health Practitioner
+  Regulation National Law, Schedule 5F**.
+- ⚠️⚠️ **IT IS NOT IN FORCE. DO NOT SAY IT IS.** The Act **does not commence on assent** — each change starts
+  on a day the Government proclaims, and those days may be staggered. **No proclamation was located this
+  pass.** The amendments also **do not reach leases or disclosure statements entered into or given before
+  commencement**, unless renewed afterwards (by option or by agreement). This resolves a conflict between
+  two commentaries reached earlier in the pass — one describing the measure as enacted, one as still before
+  the Legislative Council in October 2026. **Both were correct at their own date; assent is 26 November 2026
+  and commencement is still open.**
+- **NSW disclosure statements** for a shop in a shopping centre are expected to carry centre-level detail,
+  including annual turnover, anchor tenants, floor plan and tenancy mix.
+- ⚠️ **Reported but NOT verified, and the source did not make the jurisdiction clear:** that landlords may
+  not include online transactions in turnover rent unless a sufficient connection with the retail shop can
+  be shown. **Do not quote this as a rule** — but note it is the same question being litigated in EMEA, which
+  makes it worth closing properly.
+- ★ **What a compliant Australian turnover-rent system therefore needs — three requirements, all of them
+  builds rather than reports:** (a) **per-line-of-business exclusions driven by an external health statute**
+  (the pharmacy carve-out); (b) **aggregate-only disclosure with identified-tenant suppression** for
+  centre-level reporting; (c) **a confidentiality boundary with an enumerated exception list** governing who
+  may receive the figure. See Pattern 96.
+- **Supply, measured: effectively zero.** The only regional artefact located is
+  `namansureshjain/Avenue-Supermarts-IFRS-16-Analysis` (**no licence**, last commit 2025-10-29) — an IFRS 16
+  analysis of **Avenue Supermarts (DMart)**, a listed Indian retailer. It is analysis of one company, not
+  reusable tooling. **No repository implementing any Australian turnover-rent rule was found.**
+- **Declared gaps:** **Japan, China, Korea, India, Singapore and Hong Kong retail-lease regimes were not
+  searched** on this plane. Within Australia, **only Victoria, South Australia and NSW were established**;
+  Queensland's Retail Shop Leases Act 1994 surfaced but **was not read**, and the other states and
+  territories were not reached. Unknowns, not absences.
+
 ### ⚠️ The finding that makes this region incompatible with the EU design
 
 **Australian guidance bars platforms from requiring government ID or a government-accredited digital ID
@@ -4331,6 +4456,48 @@ this plane is Brazil plus an unmeasured remainder**, and that is a finding, not 
   a *claim* attract the same institutional reflex here; keep the human signature on both.
 - **Declared gap:** **no greenwashing framework, enforcement action or tooling was located for Argentina,
   Colombia or Peru.** Searched and not found — unknowns, not absences.
+#### Added 2026-12-04 (pass 24) — the occupancy & percentage-rent plane: ahead of its narrative for the SEVENTH consecutive retail pass, and holder of the only engine on the plane that wires a live central-bank rate
+
+**Brazil is the best-equipped market on this plane in any region**, on four independent counts: a statute
+written specifically for shopping centres, a measured occupancy ratio to size against, a permissive
+local-GAAP engine to extend, and a court posture that makes an evidence trail worth paying for.
+
+- **Statutory basis specific to the channel: Lei 8.245/1991 (Lei do Inquilinato), art. 54.** Shopping-centre
+  leases are governed by the conditions freely agreed between the parties — the statute explicitly privileges
+  the contract. ⚠️ **The text of art. 54 was NOT read on Planalto this pass.**
+- **Structure:** **aluguel mínimo** (a guaranteed floor) plus **aluguel percentual** levied on the store's
+  monthly **faturamento**. Reported rates: one source gives **7%** as the rule of thumb, another **5%–10%**
+  depending on segment and the tenant's bargaining power. **Publish as a range with the scope named — not as
+  a number.** Audit clauses verifying the veracity of reported sales are described as standard practice.
+- ⚖️ **The STJ takes a restrictive position on aluguel percentual**, and in an **ação revisional** the
+  provisional rent may not be set below **80% of the rent in force**. ⚠️ **No STJ decision was read directly;
+  this is from practitioner commentary.** It matters commercially: a restrictive court raises the value of a
+  defensible, reproducible sales trail on both sides of the table.
+- 📊 **The only measured occupancy-cost ratio located in ANY region this pass is Brazilian.** A **Group
+  Software 2026** study reports that **rent + condomínio + fundo de promoção together consume 13.3% of
+  faturamento** on average for shopping-centre operations. This is the one number on the plane that can size
+  an engagement, and it is LATAM-origin.
+- ★ **CPC 06 is Brazil's IFRS 16 convergence, and it carries the most interesting engine on the plane.**
+  `SimplesficaErp/demonstracoes-cpc06-skill` (**MIT**, 599-line Python, last commit 2026-07-17) **fetches the
+  discount rate live from BACEN SGS — series 4390 (Selic accumulated 12 months) and series 432 (Selic
+  target) — with a 15.00% offline fallback that it labels `PADRÃO (offline)`.** The incremental borrowing
+  rate is the hardest single input in lease accounting, and **this is the only repository in the entire census
+  that sources it automatically from a central bank.** Verified in the source, not from the README.
+  Teaching material also exists: `professormoreiracontabilidade-rgb/cpc06_arrendamento_q1` and `_q2`
+  (**no licence**).
+- ⚠️ **It does not handle aluguel percentual — measured, not assumed.** A grep across the clone for
+  `aluguel variável` / `faturamento` / `percentual` returns **nothing**. The Brazilian engine splits exactly
+  where every other engine on the plane splits: it computes the fixed liability and omits the retail number.
+- **Opportunity:** Brazil is the one market where all four pieces are present at once — extend the permissive
+  CPC 06 engine with a clause model and a turnover ledger, size the engagement against the 13.3% ratio, and
+  sell the evidence trail into a restrictive-court environment. See Patterns 93 and 94.
+- **Declared gaps, and they are wide:** **Mexico, Argentina, Chile, Colombia and Peru shopping-centre lease
+  regimes were NOT located.** This pass searched Brazil-first and did not reach them — that is a coverage
+  limit of the search, **not** a finding of low activity, and the previous six retail passes have each shown
+  this region to be further along than its narrative. `filipegoncmartins/Retail-Occupancy-Cost` (**no
+  licence**, last commit 2025-01-21) is the only other LATAM-adjacent slug found and it carries **no
+  description and no licence**. Lei 8.245 art. 54 and the STJ decisions remain unread.
+
 ### The finding that inverts this plane's regional hierarchy
 
 **The only multi-regime age-assurance *duty* layer that exists anywhere is Brazilian-authored, MIT, and
@@ -5302,3 +5469,56 @@ they are **contingent-fee recovery firms**, who take a percentage of what they r
 certification/approved-device lists) and the only one that software alone can dislodge — but it means the
 competing offer is "free until we recover", so a build has to be priced against a contingency, not against a
 licence fee. Say that before a client's procurement team says it.
+
+### Added 2026-12-04 (pass 24) — positioning that follows from the occupancy & percentage-rent plane
+
+**The plane in one sentence.** Occupancy is retail's second-largest controllable cost after labour, and the
+retail-specific part of it — percentage / turnover rent — is a number the **tenant** must compute from its
+**own POS** and certify to its **landlord**. Two mandatory accounting regimes require it to be **disclosed
+separately** and both **exclude it from the lease liability**. The result is measurable and stark: the
+computable part (fixed liability, ROU asset) has a swarm of implementations; **the retail part has none.**
+
+**⚠️ NO MARKET FIGURE EXISTS FOR THIS PLANE, AND THIS KB DECLARES THAT RATHER THAN FILLING IT.** No
+plane-specific sizing of percentage-rent or turnover-rent software was located. Lease-accounting and
+lease-administration software appear only inside broader real-estate or compliance-software categories in the
+sources reached, none of which isolate this capability. The two usable *ratios* found, both to be quoted with
+their scope:
+
+| Figure | Scope, stated | Source | Status |
+|---|---|---|---|
+| **13.3% of faturamento** | rent + condomínio + fundo de promoção, shopping-centre operations, **Brazil** | Group Software 2026 study | Only measured occupancy ratio found in any region |
+| **3%–7% of total rent** | percentage rent share, US mall REIT, **five-year range** | Taubman Centers 10-K, **FY2012** | ⚠️ **DATED 2012 — historical, not a 2026 benchmark** |
+| **5%–10% / 7%** | aluguel percentual rate on faturamento, Brazil, by segment & bargaining power | two practitioner sources, disagreeing | Publish as a range, never as a point |
+
+**Fifth consecutive confirmation of the rule from retail passes 8/10/23 and enterprise pass 36: publish a
+RANGE WITH THE SCOPE NAMED, or declare the absence.** If a client asks for sizing, measure *their* universe:
+stores × leases carrying a turnover clause × distinct clause variants × jurisdictions.
+
+**How Globant should pitch it, by what the region actually gives you:**
+
+- **EMEA — lead with the litigation.** `Hammerson`/abrdn v John Lewis is pending and the question is whether
+  click-and-collect counts. Any UK retailer or landlord with a turnover lease has unquantified exposure right
+  now. The deliverable is not a calculator; it is a **clause model plus a store-attribution ledger** that can
+  answer "which sales belong to this store under *this* wording" and produce an evidence pack. The 1972-or-1979
+  clause — *"mail, telephone or similar orders received or filled at or from the demised premises"* — is a
+  two-pronged test over OMS fields, which means it is implementable today.
+- **APAC — lead with the statute, and with the eight-day-old change.** Australia is the only jurisdiction
+  where the turnover figure is **confidential by law** with an enumerated exception list, and NSW has just
+  (assent **26 November 2026**, Act No 73 of 2026) **carved pharmacy takings out of the definition of
+  turnover**. That is three typed requirements — per-line-of-business exclusion, aggregate-only disclosure
+  with tenant suppression, and an exception-list access boundary. **Sell the readiness project before
+  commencement is proclaimed, and never claim the Act is in force.**
+- **North America — lead with the audit-adjacent reconciliation.** The ASC 842 **variable lease cost**
+  disclosure line is mandatory and the only open-source code that touches it prints *"(not tracked)"*. Tie
+  POS → clause → disclosed figure, with per-clause exclusions. It recurs every reporting period.
+- **LATAM — lead with the fact that Brazil is the best-equipped market on the plane, because it is.** A
+  channel-specific statute (Lei 8.245/1991 art. 54), a measured 13.3% occupancy ratio, a **permissive
+  MIT CPC 06 engine that already pulls the discount rate from BACEN**, and a restrictive STJ posture that
+  makes a defensible sales trail valuable. **Seventh consecutive retail pass in which this region is further
+  along than its narrative.**
+
+**What not to sell.** Not a percentage-rent *product*. The sixth gate (see `intel/trends.md` #96) is that the
+specification on this plane is a **private bilateral contract interpreted by courts**, so there is nothing to
+implement once and resell unchanged. The sellable asset is **configurability per lease** plus the
+**attribution evidence**, delivered as an engagement — and the licence position is favourable, because the
+only artefacts with real content on the plane are MIT.

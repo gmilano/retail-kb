@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -3807,3 +3807,166 @@ five regulatory projections) — third plane in this KB where the right shape is
 - **Re-probe an inherited nomination before trusting it.** Pass 10 nominated the labour-law plane as virgin;
   it has since been opened (`fair workweek` now 11 hits, `ebeirne/worker-consent-kit` already in
   `agents/top.md`).
+
+## Pattern 93 — The clause model: make the lease the configuration, so per-instance variation becomes data
+
+**The gate on this plane is that the specification is a private contract (trends #96), so a hard-coded
+calculator is worthless on the second client.** Invert it: model the *clause*, not the arithmetic.
+
+**Wire it together:**
+
+1. **Start from the only permissive engine that already does the hard input.**
+   [`SimplesficaErp/demonstracoes-cpc06-skill`](https://github.com/SimplesficaErp/demonstracoes-cpc06-skill)
+   (**MIT**, 599-line Python) pulls the discount rate live from **BACEN SGS series 4390 / 432** with a labelled
+   offline fallback. Keep its rate-sourcing and schedule generation; it is the incremental-borrowing-rate
+   problem already solved. For a non-Brazilian engagement, swap the rate source and keep the shape.
+2. **Add the schedule/journal layer from a permissive peer** —
+   [`sjhosking/ifrs_16_lease_calculator`](https://github.com/sjhosking/ifrs_16_lease_calculator) (**MIT**,
+   Python) or [`Essa-Shakeel/ifrs16-lease-schedule`](https://github.com/Essa-Shakeel/ifrs16-lease-schedule)
+   (**MIT**, JavaScript, commit 2026-12-02) for liability + ROU + journal entries.
+3. **Write the clause model yourself — this is the deliverable and nothing open source has it.** Minimum typed
+   fields, every one of which was observed in a real clause or statute this pass:
+   - `base_rent`, `index_link` (none | CPI | other), `cap`, `floor`
+   - `turnover_rate`, `breakpoint_type` (**natural** = base ÷ rate, or **artificial** = negotiated), `breakpoint_value`
+   - `gross_sales_inclusions` / `exclusions` — taxes, returns, gift-card redemptions, inter-store transfers,
+     employee sales
+   - `channel_attribution_rule` — the two-pronged `received_at` **OR** `filled_at_or_from` test (see Pattern 94)
+   - `line_of_business_exclusions` — e.g. the NSW pharmacy carve-out (Act No 73 of 2026, Sch 1[12])
+   - `reporting_cadence`, `certification_required` (officer certification), `audit_lookback_years`,
+     `audit_cost_shift_threshold_pct`
+   - `confidentiality_regime` — the exception list (Vic s 67 / SA s 51)
+4. **Take the reference table from [`ramyatrouny/ifrs-skill`](https://github.com/ramyatrouny/ifrs-skill)**
+   (**MIT**, 32★) — `ifrs/compliance-templates.md` carries the fixed / index-linked / turnover split and the
+   four-step remediation. It is prose, so it is a *specification input*, not a dependency.
+
+**Sell:** the clause library plus the ingest, as an engagement. Not a product — trends #96 explains why there
+isn't one.
+
+## Pattern 94 — The store-attribution ledger: answer "which sales belong to this store" before computing any rent
+
+**This is the live question in `Hammerson`/abrdn **v John Lewis** (trends #97), and the operative test is a
+1970s clause: *"mail, telephone or similar orders **received or filled at or from** the demised premises."***
+
+**Build the ledger before the calculator.** For every order line, record and keep:
+
+| Field | Why the clause needs it |
+|---|---|
+| `order_received_channel` + `received_location` | First prong: *"received … at"* the premises |
+| `fulfilment_location` | Second prong: *"filled at or from"* the premises |
+| `collection_location` | Click-and-collect — the disputed case |
+| `dispatch_origin` (store vs DC) | John Lewis's defence turns entirely on this field |
+| `return_location` + `return_of_which_sale` | Returns are a standard exclusion; they must net against the right store *and* the right period |
+| `delivery_destination` | Needed to test "sufficient connection with the retail shop" |
+
+**Then make it defensible.** Two sides, both buy it:
+
+- **Tenant side:** reproduce the attribution for any past period under *any* candidate reading of the clause,
+  so exposure can be quantified before a landlord asserts it. Backdated claims are the stated risk.
+- **Landlord side:** evidence the assertion. Audit rights are near-universal, with a cost-shifting threshold
+  commonly quoted at 2%–5% understatement and a lookback commonly 2–3 years.
+
+**Wire:** POS/OMS extract →
+[`RadixInc/rent-roll-api-cookbook`](https://github.com/RadixInc/rent-roll-api-cookbook) (**MIT**, 17★) for the
+**MCP server + webhook schema shape** — it is multifamily, so take the *wire*, not the asset-class model —
+→ clause model (Pattern 93) → certificate + evidence pack.
+
+⚠️ **Do not present click-and-collect attribution as settled.** The case is pending and no judgment issued.
+Model it as a configurable rule with the exposure computed **both ways**.
+
+## Pattern 95 — The ASC 842 variable-lease-cost reconciliation (North America): fill the disclosure line that the only open-source code declares untracked
+
+**The hook is that the disclosure is mandatory and the measured state of the art is a disclaimer.**
+`aacc1on/ASC_842` prints `Variable lease cost: … (not tracked).` (trends #93) — **no licence, so reference the
+behaviour, do not fork it.**
+
+**The reconciliation, which recurs every reporting period:**
+
+1. **POS gross sales by store by period**, with the clause's exclusions applied (taxes, returns, gift-card
+   redemptions, inter-store transfers).
+2. **Breakpoint test per lease** — natural vs artificial; compute the excess over the breakpoint.
+3. **Accrued vs paid percentage rent**, reconciled to the GL.
+4. **Roll up to the disclosed `variable lease cost` figure**, separately from fixed operating lease cost —
+   the split BDO illustrates as $100,000 operating + $2,000 variable.
+5. **Tie-out pack**: per-store, per-lease, per-clause, with the exclusion rules named. This is what an auditor
+   asks for and what nothing currently produces.
+
+**Compose with:** [`Sorabh-Gupta-Finance/leaseflow-asc842`](https://github.com/Sorabh-Gupta-Finance/leaseflow-asc842)
+for GL-reconciliation *shape* (**no licence — read, do not ship**) and
+[`SaanviPathak-git/dual-gaap-engine`](https://github.com/SaanviPathak-git/dual-gaap-engine) for the dual
+IFRS/US-GAAP framing (**no licence — same caution**). The shippable layer stays the MIT set from Pattern 93.
+
+**Sizing honesty:** there is **no market figure for this plane** (see `intel/market.md`). Size the client's
+own universe: stores × leases with a turnover clause × clause variants × jurisdictions.
+
+## Pattern 96 — The confidentiality-aware turnover certificate (APAC): aggregate-only disclosure with tenant suppression
+
+**Australia is the only jurisdiction measured this pass where the turnover figure is confidential by statute
+with an enumerated exception list** — which makes this an access-control build, not a reporting build.
+
+**Three requirements, straight out of the statutes:**
+
+1. **Exception-list access control.** Victoria's Retail Leases Act 2003 **s 67** bars a landlord from passing
+   on a tenant's turnover information except to an enumerated set: with tenant consent; **as aggregate
+   centre-wide figures that do not identify a tenant**; to the landlord's advisers, lenders, or prospective
+   purchasers. Penalty **20 penalty units**. South Australia's s 51 is the counterpart. Implement the
+   exception list as policy, with every disclosure logged against the limb that authorised it.
+2. **Aggregate-with-suppression.** Centre-level reporting (which NSW disclosure statements expect — annual
+   turnover, anchor tenants, tenancy mix) must not re-identify a tenant. For a centre with one dominant
+   anchor, a naive aggregate *does* re-identify. Apply a suppression rule and record it.
+3. **Per-line-of-business exclusion driven by an external statute.** NSW **Act No 73 of 2026, Schedule 1[12]**
+   excludes the profits or takings of a **pharmacy business** from the definition of turnover used to
+   calculate rent, keyed to the **Health Practitioner Regulation National Law, Schedule 5F**. A turnover engine
+   must exclude a *line of business* defined by a health statute — so the clause model needs
+   `line_of_business_exclusions` (Pattern 93) resolved against an external legal definition.
+
+⚠️⚠️ **Act No 73 of 2026 is ASSENTED (26 November 2026) BUT NOT COMMENCED. No proclamation was located.** It
+also does not reach leases or disclosure statements given before commencement unless renewed after. **Sell
+this as a readiness project and never state that the Act is in force.** This is the correct commercial posture
+anyway: the work lands before the proclaimed date, not after it.
+
+**Compose:** Pattern 93's clause model + Pattern 94's ledger + a disclosure-authorisation log. **No
+open-source artefact implements any Australian turnover-rent rule** — this layer is built, not adopted.
+
+## Anti-patterns added 2026-12-04 (pass 24)
+
+- **❌ Do not count `lease` and conclude anything.** In this KB 54 raw hits are **1** real one; on `odoo/odoo`,
+  8,688 are zero. `lease` lives inside `please` and `release`. **Use the quoted exact phrase and a control
+  probe (`"percentage rent"`, `"turnover rent"`, `ASC842`), then sample the hits.** (trends #91)
+- **❌ Do not treat `turnover` as one concept.** It means retail sales revenue, staff turnover, **and**
+  construction handover — the 141★ top hit `ibuilder/massing` uses the third sense.
+- **❌ Do not fork the sharpest artefact on the plane.** `aacc1on/ASC_842` has **no licence file at root**.
+  Five of eleven engine-side repos are unlicensed. Cite, do not ship.
+- **❌ Do not call the NSW Act "in force".** Assented 26 November 2026, **commencement by proclamation, none
+  located.** Saying otherwise misstates a client's obligation date.
+- **❌ Do not present click-and-collect turnover attribution as decided.** `Hammerson`/abrdn v John Lewis is
+  pending. Compute exposure both ways.
+- **❌ Do not quote the 1979 lease date as fact** (sources split 1979 / 1972), **nor Taubman's 3%–7%** as a
+  2026 benchmark (it is a **FY2012** 10-K), **nor the "14.4% of leases"** figure (low-authority source), **nor
+  `ifrs-skill`'s "40% of store leases"** as anything but an unsourced planning prior.
+- **❌ Do not size this plane.** No plane-specific market figure exists in the sources reached. Declare the
+  absence and measure the client's universe instead.
+- **❌ Do not sell a percentage-rent product.** The specification is a private per-instance contract settled by
+  courts (trends #96). Sell configurability and evidence.
+- **❌ Do not assume a landlord-side repo is retail.** `RadixInc/rent-roll-api-cookbook` is **multifamily**
+  (6× "apartment", 0× "retail"). Take the wire format, not the asset-class model.
+
+## Method notes added 2026-12-04 (pass 24)
+
+- **The substring homonym is a distinct and worse failure mode than the same-word homonym**, and it is now the
+  fleet's sixth consecutive homonym trap. Word-boundary matching does not save you when the plane's token is a
+  substring of two of the commonest words in any codebase. **Exact phrase + control probe + sample.**
+- **The MIT size rule now has a monotonic positive proof** (six files, six sizes, ordered by holder-name
+  length — trends #98). **For MIT: hash, or nothing.**
+- **`NOTICE` stays in the licence matcher** (pass 23's rule, carried forward). Pass 23's corrected matcher
+  `^(licen[cs]e|copying|unlicense|notice)[^/]*$` was used again and correctly reported five missing licences.
+- **Verify the *executable* layer, never the README.** Three repos here mention the retail number in prose;
+  exactly **one** does in code, and what the code says is that the number is untracked. The whole thesis of
+  the pass came from reading `.ts` and `.py`, not `.md`.
+- **A repo's star rank and its relevance rank are unrelated on this plane**, and the top of the census is
+  entirely off-plane: 177★ (W3C report), 141★ (BIM), 83★ and 26★ (terms of service). **Rank by what the code
+  does.**
+- **`pushed_at` divergence reproduced on the most-starred repo in the census** (`ibuilder/massing`, 69 days).
+  Always read the default-branch commit date — and check the branch name, because `leases4s` is on `master`.
+- **Apply N110 before calling a tier immature, and now ask which of SIX gates applies:** accreditation;
+  incorporation/nationality; certification/approved-device list; the contingent-fee incumbent; the
+  third-party-controlled schema; and **the per-instance private specification** (new this pass).

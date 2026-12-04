@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,55 @@ updated: 2026-12-03
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-04 (pass 24) — the occupancy plane: 16 repos cloned, and the only code that names the retail number says it is not tracked
+
+**The measurement that defines the week.** Across 16 cloned repositories, every mention of percentage /
+turnover / contingent rent falls in Markdown prose — **except one**, and that one is a compliance-disclosure
+generator emitting `Variable lease cost: … (not tracked).` The plane's state of the art is a disclaimer, and
+it carries no licence.
+
+**Stars remained measurable** via `gh api -X GET search/repositories -f q='repo:owner/name'` (the method
+recovered in pass 23; `api.github.com/repos/...` is still 403 through this session's proxy). All counts below
+are measured this pass, and all dates are **default-branch commit dates read from clones**, never `pushed_at`.
+
+### Moving this week (default-branch commit dates, not `pushed_at`)
+
+| Repo | Licence (bytes · sha256) | ★ / forks | Last commit | What moved |
+|---|---|---|---|---|
+| [Essa-Shakeel/ifrs16-lease-schedule](https://github.com/Essa-Shakeel/ifrs16-lease-schedule) | MIT (1,099 B · `8e7e1fc7a5af`) | 0★ / 0f | **2026-12-02** | Freshest real commit on the plane — IFRS 16 liability + ROU schedules with journal entries. Two days before this pass |
+| [adamjabenn-prog/ifrsconnect-public](https://github.com/adamjabenn-prog/ifrsconnect-public) | **none at root** | 0★ / 0f | **2026-12-03** | Commercial IFRS 16 product's public shell moved yesterday. ⚠️ Engine and app source **explicitly private** — movement here is marketing, not capability |
+| [MANASAPADAVALA143/ifrsai](https://github.com/MANASAPADAVALA143/ifrsai) | **none at root** | 0★ / 0f | 2026-11-25 | IFRS 16 automation claiming ASC 842 compatibility; ⚠️ its own docs list ASC 842 as a **future goal** |
+| [aacc1on/ASC_842](https://github.com/aacc1on/ASC_842) | **none at root** | 0★ / 0f | 2026-10-17 | ★★★ The `(not tracked)` disclaimer repo. Multi-tenant ASC 842 portfolio app, TypeScript |
+| [SaanviPathak-git/dual-gaap-engine](https://github.com/SaanviPathak-git/dual-gaap-engine) | **none at root** | 0★ / 0f | 2026-10-02 | Dual IFRS / US-GAAP engine — right shape for a multinational retailer, no grant |
+| [Sorabh-Gupta-Finance/leaseflow-asc842](https://github.com/Sorabh-Gupta-Finance/leaseflow-asc842) | **none at root** | 0★ / 0f | 2026-09-29 | Extraction → schedules → journals → GL reconciliation; self-described demo, no modification accounting or FX |
+
+### The licensed agents, and what each is for
+
+| Repo | Licence | ★ / forks | Last commit | Verdict |
+|---|---|---|---|---|
+| [ramyatrouny/ifrs-skill](https://github.com/ramyatrouny/ifrs-skill) | MIT | 32★ / 3f | 2026-08-29 | **Most stars on the plane and it does not calculate** — 19 `.md`, 7 `.py`, all `.py` being repo linters. Best *content* on the plane |
+| [RadixInc/rent-roll-api-cookbook](https://github.com/RadixInc/rent-roll-api-cookbook) | MIT | 17★ / 2f | 2026-04-14 | MCP servers + webhook schemas. ⚠️ **multifamily, not retail** |
+| [sasha-deneux/claude-skills-cre](https://github.com/sasha-deneux/claude-skills-cre) | MIT | 9★ / 1f | 2026-07-15 | 8 CRE skill packs incl. `rent-roll-normalizer`. Markdown |
+| [SimplesficaErp/demonstracoes-cpc06-skill](https://github.com/SimplesficaErp/demonstracoes-cpc06-skill) | MIT | 1★ / 3f | 2026-07-17 | ★ **LATAM, and the only engine anywhere that pulls its discount rate from a central bank** (BACEN SGS 4390 / 432) |
+
+### Three things that changed how to search this sector
+
+1. **`lease` is a substring of `please` and `release`.** In this KB, 54 raw `lease` hits decompose to 40
+   `release` + 8 `please` + 3 `unreleased` + 2 `releases` + 2 `released` + **1 real**. Pass 23's count of 1 was
+   correct; a naive re-count was not.
+2. **`turnover` has three unrelated senses** — retail sales, staff turnover, and **construction handover**. The
+   141★ top hit for `rent roll`, `ibuilder/massing`, uses the third.
+3. **The top of the census is entirely off-plane:** 177★ is a W3C report (`common area maintenance`), 83★ and
+   26★ are terms-of-service documents (`lease liability` ← *"PLEASE READ"* + *"liability"*), 141★ is a BIM
+   tool. **Rank by what the code does, never by stars.**
+
+### Source-quality notes for this section
+
+**21 of 21 published slugs re-resolved with `git ls-remote` at publish time; 0 dead.** Negative control
+correctly dead. Five of the eleven engine-side repos have **no licence file at root** (matcher:
+`^(licen[cs]e|copying|unlicense|notice)[^/]*$`, `NOTICE` included, per pass 23). `pushed_at` divergence
+reproduced on the census's most-starred repo: `ibuilder/massing`, **69 days**.
 
 ## 2026-12-03 (pass 23) — the trade-funds plane: 20 repos cloned, stars measurable again, and every licensed agent works for the party that is owed money
 

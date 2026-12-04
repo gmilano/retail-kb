@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,53 @@ updated: 2026-12-03
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-04 (pass 24) — the occupancy infrastructure plane: 8,688 hits of nothing on the biggest open ERP, and no clause model anywhere
+
+**The infrastructure result of the week is a measured zero behind a very large number.** `lease repo:odoo/odoo`
+returns **8,688** hits; the sample is `odoo/release.py` and `addons/l10n_*/i18n/*.po` ("please").
+`percentage rent repo:odoo/odoo` returns **1,572**; every sampled hit is in `addons/rating/` — satisfaction
+percentages. The exact-phrase controls settle it: `"percentage rent"` → **0**, `"turnover rent"` → **0**,
+`ASC842` → **0**.
+
+**8,688 → 0 is the fleet's largest naive-to-true gap**, past enterprise pass 36's `GloBE` → Odoo-icon result
+(244 → 0) by more than an order of magnitude.
+
+### Moving this week
+
+| Repo | Licence (bytes · sha256) | ★ / forks | Last commit (default branch) | Note |
+|---|---|---|---|---|
+| [Essa-Shakeel/ifrs16-lease-schedule](https://github.com/Essa-Shakeel/ifrs16-lease-schedule) | MIT (1,099 B · `8e7e1fc7a5af`) | 0★ / 0f | **2026-12-02** | The plane's only genuinely fresh permissive engine |
+| [adamjabenn-prog/ifrsconnect-public](https://github.com/adamjabenn-prog/ifrsconnect-public) | **none at root** | 0★ / 0f | **2026-12-03** | Public shell of a commercial engine; **source kept private by design** |
+| [jlvcpa/cam-reconciliation](https://github.com/jlvcpa/cam-reconciliation) | **none at root** | 0★ / 0f | 2026-05-29 | ★ **The entire open-source CAM corpus: one `index.html`** (28× "reconciliation", 7× "prorata", 6× "pro-rata") |
+| [leaseaccounting/leaseaccounting](https://github.com/leaseaccounting/leaseaccounting) | **none at root** | 1★ / 0f | 2026-07-16 | Deep structured content tree incl. variable-cost disclosure + clause-extraction pipelines. Reference only |
+| [ishandutta2007/Awesome-Lease-Administration-Platform](https://github.com/ishandutta2007/Awesome-Lease-Administration-Platform) | MIT | 2★ / 0f | 2026-09-16 | Real 12,329 B landscape, 25 links — and **0 mentions of percentage or turnover rent** |
+
+### Negative controls, published as controls and proven byte-wise
+
+| Repo | Licence | ★ | What it actually is |
+|---|---|---|---|
+| [jchapuis/leases4s](https://github.com/jchapuis/leases4s) | Apache-2.0 | 12★ | **Kubernetes distributed locks.** 7× "kubernetes", **0× rent/landlord/tenant/property**. Branch is **`master`**, not `main` |
+| [corvus-dotnet/Corvus.Leasing](https://github.com/corvus-dotnet/Corvus.Leasing) | Apache-2.0 | 3★ | Distributed leasing primitives — same genus |
+| [ibuilder/massing](https://github.com/ibuilder/massing) | MIT | 141★ | In-browser **BIM** authoring; `turnover` = construction handover. ⚠️ `pushed_at` 2026-12-02 vs real commit **2026-09-24 (69 days)** |
+
+### The infrastructure gap, named precisely
+
+**Nothing in open source models a lease clause as configurable data.** Not the breakpoint test (natural vs
+artificial), not per-clause gross-sales inclusions/exclusions, not the channel-attribution rule the Brent
+Cross dispute turns on, not the Australian confidentiality regime. Both ends exist — the POS that records the
+sale and the engine that amortises the fixed rent — and the retail step between them is empty.
+
+`RadixInc/rent-roll-api-cookbook` (**MIT**, 17★) is the closest usable *infrastructure*: MCP servers plus
+webhook payload/header JSON schemas for rent-roll ingestion. **It is multifamily** (6× "apartment", 0×
+"retail"). Take the transport, rebuild the model.
+
+### Source-quality notes for this section
+
+All dates above are default-branch commit dates read from clones. **21/21 slugs re-resolved with `ls-remote`
+at publish time, 0 dead**; negative control correctly dead. MIT licence sizes confirm enterprise pass 36's
+proof that MIT byte size tracks only the copyright-holder name: six files, six sizes (1,069 → 1,099), six
+hashes, monotonic in holder length. **For MIT: hash, or nothing.**
 
 ## 2026-12-03 (pass 23) — the trade-funds infrastructure plane: one typed 812 in all of open source, a decade dead, and the buyer's own parser skips it
 
