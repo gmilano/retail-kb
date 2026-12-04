@@ -10,6 +10,36 @@ updated: 2026-12-04
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-04 (pass 25) — the trader-traceability infrastructure plane: Dokan registers a trader on four fields, and Spree's 145 matching hits belong to the wrong party
+
+**Infrastructure and platform side.** The duty needs **collect + verify**. This file is the collect side, and
+it is the first retail compliance plane where the open platform layer is **not at zero** — it has the gate,
+with the wrong defaults.
+
+| Repo | Licence (bytes · sha256) | ★ | Last commit | What was measured |
+|---|---|---|---|---|
+| [spree/spree](https://github.com/spree/spree) | BSD-3-Clause (1,628 B · `01cd1df0e8d9`) | 15,872★ | 2026-12-04 | ★ **`Seller Requirements`: a real approval gate.** 7 built-ins — accept terms, profile, billing address, returns address, delivery method, shipping box, minimum products. **Zero identity fields.** 6 extensible types incl. `Document` + `Required custom fields` |
+| [getdokan/dokan](https://github.com/getdokan/dokan) | **none at root** (`develop`) | 285★ | 2026-12-04 | `includes/Registration.php`: **`fname`, `lname`, `phone`, `shopname`.** Four fields. 63 `seller verification` hits all resolve to paid-module promotion |
+| [opensanctions/followthemoney](https://github.com/opensanctions/followthemoney) | MIT (1,148 B · `1fafc45578ac`) | 128★ | **2026-12-04** | **The named schema** that explains why this plane has permissive supply at all |
+| [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | MIT (1,208 B · `f5c67549666b`) | 893★ | **2026-12-04** | The dataset + crawlers. 205 forks |
+| [WebOfTrust/vLEI](https://github.com/WebOfTrust/vLEI) | Apache-2.0 (11,357 B · `c71d239df917`) | 40★ | 2026-10-15 | Verifiable LEI specs — a trader credential needing **no** lookup. Canonical Apache byte-size confirmed |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | MIT (1,078 B · `a76aa4a4405c`) | 28,458★ | 2026-12-04 | Marketplace is a separate extension (not measured) |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause (1,562 B · `70e2aa445120`) | 23,634★ | 2026-12-04 | **`seller verification` → 0, `company registration number` → 0.** An honest zero: not a marketplace product |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | MIT (1,069 B · `54714fe4d2c1`) | 8,579★ | 2026-12-04 | 65 `company registration number` hits, B2B customer scaffolding |
+| [opensanctions/gleif](https://github.com/opensanctions/gleif) | **none at root** | 7★ | 2022-12-05 | LEI → FtM converter. Exactly the needed adapter, unlicensed, four years cold |
+| [pudo-attic/opensanctions-kyb-graph-old](https://github.com/pudo-attic/opensanctions-kyb-graph-old) | MIT | 8★ | 2023-10-01 | Registries → FtM, **retired by its author** |
+
+**Ten real rows, 10 of 10 slugs re-resolved live with `git ls-remote` at publish time, 0 dead.**
+
+★ **The measurement of the week:** Spree's 145 `company registration number` hits centre on
+`spree/core/app/models/spree/business_entity.rb` — *"**A company the store sells as**: the legal name,
+registration number, address and tax registrations printed on its invoices."* **The field that matches the
+duty's name belongs to the marketplace operator, not the trader.** Third consecutive pass where a keyword
+census would have scored a plane as covered by the artefact proving it is not.
+
+⚠️ `medusajs/medusa` (37,632★) reports `NOASSERTION` and **was not opened and read this pass.** Recorded as
+unresolved, not permissive. First task of the next pass to touch this layer.
+
 ## 2026-12-04 (pass 24) — the occupancy infrastructure plane: 8,688 hits of nothing on the biggest open ERP, and no clause model anywhere
 
 **The infrastructure result of the week is a measured zero behind a very large number.** `lease repo:odoo/odoo`

@@ -1432,3 +1432,106 @@ public dataset or public schema to wrap, no open platform layer forms.**
   verified at the repository this pass, so **do not quote them** until hashed.)
 - **No POS platform was probed for turnover-certificate export** — the sales side of the chain was assumed
   from prior passes rather than re-measured here.
+
+## 2026-12-04 (pass 25) — the trader-traceability plane: the platform layer built the gate, shipped seven defaults, and not one of them is an identity field
+
+This is the first plane in this KB where the open platform layer is **not** at zero. It has the mechanism the
+duty requires. What it does not have is the duty's content — and in one case the platform's own documentation
+says so in plain words.
+
+### Spree 6.x — `Seller Requirements`, measured from the source and the docs
+
+`spree/spree` (BSD-3-Clause, 1,628 B · `01cd1df0e8d9`, 15,872★, pushed 2026-12-04) ships a configurable
+**approval gate**: a checklist a seller must complete before being approved to trade. This is structurally
+*exactly* what DSA Art. 30 and INFORM §2 require — a seller who has not supplied the information cannot sell.
+
+**The seven built-in requirements, as documented:**
+
+| # | Built-in requirement | What it asks for | An identity field? |
+|---|---|---|---|
+| 1 | Accept terms | Reads and accepts marketplace terms | No |
+| 2 | Complete profile | Public profile: About text, logo, optional cover photo / contact email | No |
+| 3 | Billing address | Address commission invoices are made out to | No |
+| 4 | Returns address | Where customer returns are sent | No |
+| 5 | Delivery method | At least one shipping option | No |
+| 6 | Shipping box | Size and weight of the packing box | No |
+| 7 | Minimum products | At least N products listed | No |
+
+**Seven of seven are commercial readiness. Zero of seven are legal identity.** No trade-register number, no
+tax registration, no bank account, no identification document, no self-certification of trader status.
+
+**The gate is extensible, and that is why this is an opportunity rather than a dead end.** Six additional
+requirement types exist: `Payout account`, `Required custom fields`, `Seller policy`, `Seller confirmation`,
+`Manual check`, and `Document` (accepts PDF, JPEG, PNG, HEIC, WebP, Word; repeatable). The docs even
+recommend the right fields unprompted — *"A company registration number and a tax registration number, as
+**Required custom fields**"* — and note that custom fields persist onto the seller record, *"such as a
+company number that you check against a register."*
+
+★ **AND THEN THE PLATFORM'S OWN DOCUMENTATION STATES THE GAP, WHICH IS AS CLEAN A PIECE OF EVIDENCE AS THIS
+KB HAS EVER RECORDED:**
+
+> ⚠️ "A requirement records what a seller told you. **It does not verify any of it**, so a license number
+> collected as a custom field is a number in a box until somebody checks it against the register. Use a
+> **Manual check** for anything that has to be verified by a person, which makes the verification itself a
+> step on the checklist rather than something to remember."
+
+**The duty's two verbs are collect and verify. Spree implements `collect` completely and routes `verify` to
+a human.** `Manual check` is, in the platform's own words, for *"anything only your team can verify, such as
+a tax number against a public register."* The architecture is correct, the hook is there, the automation is
+absent.
+
+### Dokan — the WordPress multi-vendor leader, and it is far starker
+
+`getdokan/dokan` (**no licence at root**, default branch `develop`, 285★, pushed 2026-12-04). Measured
+directly in `includes/Registration.php`: a vendor registers with **four fields** —
+
+```
+fname      → first_name
+lname      → last_name
+phone      → phone
+shopname   → store_name
+```
+
+**That is the whole trader record.** No company number, no tax ID, no register entry, no bank account. The
+validation messages at lines 169–172 enumerate exactly these four and nothing else.
+
+⚠️ **And the `seller verification` code hits are a trap.** `search/code` returns **63** hits in Dokan for
+that phrase, which a naive census would read as coverage. Sampling the paths (the pass-24 discipline) gives
+`readme.txt`, `src/BlackFriday/components/ComparisonTable.tsx`, `includes/Admin/Promotion.php`,
+`includes/Admin/Dashboard/Pages/Modules.php` — **module-promotion and pricing-comparison surfaces.** Seller
+verification in Dokan is a **commercial module being advertised from inside the free plugin**, not a feature
+of it. 63 hits of marketing.
+
+### The rest of the platform layer, measured
+
+| Platform | Licence | ★ | `seller verification` | `company registration number` | `tax identification` | Verdict |
+|---|---|---|---|---|---|---|
+| `spree/spree` | BSD-3-Clause | 15,872★ | 37 | 145 | 22 | **Real gate, no identity defaults** |
+| `Sylius/Sylius` | MIT | 8,579★ | 2 | 65 | 3 | B2B customer scaffolding, not trader vetting |
+| `bagisto/bagisto` | MIT | 28,458★ | 24 | 38 | 2 | Marketplace is a separate extension |
+| `saleor/saleor` | BSD-3-Clause | 23,634★ | **0** | **0** | 26 | Not a marketplace product; honest zero |
+| `medusajs/medusa` | `NOASSERTION` (unresolved) | 37,632★ | 1 | 8 | **0** | Largest by stars, emptiest on this duty |
+| `getdokan/dokan` | **none** | 285★ | 63 → **all marketing** | 18 | 0 | Four-field vendor registration |
+
+★ **THE COUNT-VERSUS-SAMPLE LESSON, THIRD CONSECUTIVE PASS.** Pass 24 found 8,688 hits of nothing on the
+biggest open ERP. Pass 25 found Spree's 145 `company registration number` hits resolving to
+`spree/core/app/models/spree/business_entity.rb`, whose own header comment reads:
+
+> "**A company the store sells as**: the legal name, registration number, address and tax registrations
+> printed on its invoices"
+
+**The field exists and it points the wrong way.** `registration_number` on `BusinessEntity` is the
+**marketplace operator's own** invoicing identity, not the third-party trader's. A keyword census would have
+scored this plane as covered by the field that proves it is not. **Read the model comment, not the hit count.**
+
+### Platform-layer verdict
+
+- **Collect:** present, configurable, extensible, and shipped with the wrong seven defaults. Cheap to fix.
+- **Verify:** absent everywhere, and explicitly delegated to a human by the one platform that thought about it.
+- **Display:** the INFORM §3 consumer-facing disclosure (seller name + contact on listings above the
+  $20,000 threshold) was **not** found as a feature in any platform measured. Declared as a gap, not as a
+  proven absence — it was measured by code search, not by reading each storefront template.
+
+**HONEST GAPS:** no multi-vendor *extension* was measured (Bagisto Marketplace, Sylius plugins, Marketplace
+for Medusa) — only the cores. WooCommerce itself, Magento/Adobe Commerce open source, and PrestaShop were
+not searched. Odoo was not re-searched this pass; pass 24 measured it on an adjacent plane.

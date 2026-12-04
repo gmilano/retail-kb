@@ -1096,6 +1096,57 @@ FASB codification before putting a paragraph number in a client deliverable.**
   (2026) US percentage-rent market data was located** — only the dated 10-K figures above. Searched and not
   found; unknowns, not absences.
 
+
+#### Added 2026-12-04 (pass 25) — the trader-traceability plane in North America: the statute names the one confirmation open source cannot perform
+
+⚠️ **Secondary sources only. `ftc.gov` and `judiciary.senate.gov` did not resolve from this network.**
+
+**The duty.** The **INFORM Consumers Act** makes the marketplace, not the seller, responsible for collecting
+**and verifying** high-volume third-party seller information. Thresholds reported consistently across
+sources: a high-volume seller is one with **≥200 discrete sales of new or unused products AND ≥$5,000 in
+revenue** in any continuous 12-month period within the prior 24 months. Consumer-facing disclosure of seller
+identity and contact detail is triggered at **≥$20,000** annual gross revenue on the marketplace. A seller
+who does not supply the information within **10 days** of qualifying must be **suspended**.
+
+★ **The statute requires verification of BANK ACCOUNT information — and that is the one confirmation on this
+plane that open source cannot perform at any price.** Not because it is expensive, but because confirming a
+bank account belongs to a named business is a **regulated activity** reserved to licensed institutions. See
+`intel/trends.md` #101: this is the *licensed act* gate. **In a North America proposal, the bank-account leg
+is a partnership line item, never a development line item.** Any estimate that shows it as build work is
+wrong before it is costed.
+
+**Enforcement, and it is thin but real.** The first FTC penalty under the Act was against Temu's parent
+**Whaleco — approximately $2 M, September 2025** — reportedly not for identity failures at all but for
+**failing to provide consumers a mechanism to report suspicious sellers**, i.e. the §3 disclosure half, not
+the §2 verification half. Civil penalties are reported at up to **$53,088 per violation**. Senate Judiciary
+reported **~40,000 high-volume sellers suspended** under the Act with **~20,000 reinstated** after coming
+into compliance — ⚠️ a figure from a release this network could not open, and the single most useful number
+on the plane if it holds, because it sizes the remediation market rather than the compliance market.
+
+**Live legislative movement, one day before this pass.** The **Consumer Health and Marketplace Safety Act**
+was reportedly introduced by Rep. Dingell on **3 December 2026**. It would bar listing a covered seller's
+goods until verification information is submitted, and require **at least one randomised inspection per
+seller per year**. **Introduced only — not law, and must not be presented as a deadline.** But the direction
+is unambiguous: from *collect and verify* toward *verify before listing*, which moves the check from
+onboarding into the listing path and changes the latency requirement completely.
+
+**Supply, measured.** The US is where the duty is sharpest and the open-source estate is **not** American in
+origin — OpenSanctions is the plane's permissive core and is a European project. **No US-origin permissive
+trader-verification tool was found.** The register that *is* open here is federal/state business registration
+data, fragmented across 50 secretaries of state with no common schema — which by the media-73 law (named
+schema → open supply) predicts exactly the zero that was measured.
+
+**Opportunity in North America.** The buyer is a mid-size marketplace operator with third-party sellers
+crossing the $5,000/200 threshold and no systematic verification — i.e. almost every vertical marketplace
+built in the last five years. **The sellable artefact is the §3 disclosure surface plus the §2 record, with
+the bank-account leg subcontracted.** Whaleco shows the FTC opened on the *disclosure* half, which is pure
+engineering and carries no licensed-act problem — **so the cheapest defensible first phase is the half that
+has already been enforced.** Recipe 98.
+
+⚠️ **Do not sell an "Art. 30 equivalent" here.** INFORM is a consumer-protection and stolen-goods statute
+enforced by the FTC; it is not a platform-governance regime and its disclosure duty runs to the *buyer*, not
+to a regulator. **Gaps declared:** Canada and Mexico federal marketplace-seller rules were **not** searched;
+no state-level marketplace statute was reached.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -2292,6 +2343,62 @@ per deduction, and no open tool produces one. The EU revision means any buyer-si
 treat the prohibited-practice list as **configuration, not schema** — the list is what the revision may
 change, while 2026/697 has already fixed the enforcement architecture around it.
 
+
+#### Added 2026-12-04 (pass 25) — the trader-traceability plane in EMEA: three instruments on the same trader, and the platform is the one enforcing
+
+⚠️ **Secondary sources only. `eur-lex.europa.eu` and `digital-strategy.ec.europa.eu` did not resolve —
+the fourteenth consecutive fleet pass with no primary instrument.**
+
+**EMEA is the only region where the same trader is covered by three separate instruments at once**, and they
+do not share an artefact:
+
+- **DSA Art. 30 (traceability of traders)** — the provider must obtain the trader's information **before**
+  allowing use of the service, make **best efforts to assess whether it is reliable**, and **suspend** the
+  trader until it is supplied. The **12-month best-efforts window for traders already on-platform at
+  17 February 2024 has closed.** Trader data is retained **six months** after the contractual relationship
+  ends. ★ **Micro and small platform enterprises are exempt** — commercially decisive: **the buyer on this
+  plane is always a large marketplace.**
+- **GPSR (Reg. (EU) 2023/988)** — Art. 19 offer information, Art. 22 marketplace duties, Art. 16 the **EU
+  Responsible Person**. A different fact about a different party: not *who is the trader* but *who in the EU
+  answers for this product*.
+- **The 2024 Product Liability Directive**, which reframes marketplace exposure where no EU operator can be
+  identified.
+
+★ **THE ENFORCING PARTY IS THE PLATFORM, NOT THE REGULATOR, AND THERE IS A DATE PROVING IT. `Bol.com` made
+the responsible economic operator's name, postal and electronic contact details MANDATORY FROM 1 APRIL 2026
+and has been removing existing listings that lack manufacturer data.** Set that against the regulator's
+record: **one** formal Art. 30 proceeding reported in the entire Union, against **AliExpress**.
+
+**One delisting policy at one Dutch retailer has removed more non-compliant listings than EU-level Art. 30
+enforcement has.** This inverts the usual sales framing of this KB: **the commercial trigger in EMEA is not
+regulator risk, it is marketplace delisting risk** — immediate, commercial, and already happening. A seller
+locked out of Bol.com next quarter does not care what the Commission has opened.
+
+**Institutional detail worth carrying into a pitch:** Ireland's **CCPC** is the competent authority for DSA
+Arts. 30–32 for Irish-established providers — and Ireland is where the large marketplaces are established.
+EMEA Art. 30 questions route to Dublin, not Brussels.
+
+**Supply.** EMEA is where the plane's permissive commons actually lives: **OpenSanctions** (MIT, 893★, pushed
+the day of this pass) and **FollowTheMoney** (MIT, the plane's named schema) are European, as is
+`opencheck` (MIT, licence defect #20) and `laravel-company-lookup` (MIT, **32 official registries including
+EU VIES**). **VIES is the region's structural advantage: a free, EU-wide, machine-queryable VAT validation
+service — the one trade-adjacent register on this plane that is genuinely open at EU scale, and the reason
+the only broad register fan-out that exists is EU-flavoured.**
+
+**And the counter-case is in the same region.** The **Business Registers Interconnection System** gives no
+bulk access, and the 27 national company registers are mostly per-document paid. **Permissive supply for
+trade-register confirmation in EMEA: three repos, one at 7★, one unlicensed, one retired.** Same region, same
+duty — the open register produced tooling and the metered register did not. See `intel/trends.md` #100.
+
+**Opportunity in EMEA.** Largest and best-defined buyer set on the plane: large marketplaces, non-exempt by
+definition, under three instruments, with a closed best-efforts window and platform-level delisting already
+live. **Sell the Art. 30 record plus the GPSR Art. 16 Responsible-Person field as one trader record with two
+outputs**, because the two duties ask about different parties and clients consistently conflate them.
+VIES-first verification is the cheap, defensible, no-licence-needed core. Recipe 97.
+
+**Gaps declared:** UK post-Brexit marketplace duties (Online Safety Act, Product Regulation and Metrology
+Act 2025) **not** reached; no Middle East or Africa instrument searched — **EMEA here means EU, and that is a
+stated limitation, not coverage.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -3463,6 +3570,59 @@ than in the US or UK: a required document gets automated, a prohibition does not
 plane in APAC: zero repositories.** Not low activity — nothing, and the Korean domestic retail EDI format
 was never searched, which is a declared gap in my coverage rather than a finding about the region.
 
+
+#### Added 2026-12-04 (pass 25) — the trader-traceability plane in APAC: the region with the oldest duty and the nearest deadline, 28 days out
+
+⚠️ **Secondary sources only. `faolex.fao.org` (hosting the China E-Commerce Law text) did not resolve.**
+
+★ **THIS IS THE REGION WITH THE PLANE'S LIVE DEADLINE, AND IT IS 28 DAYS FROM THIS PASS.**
+
+**India — Consumer Protection (E-Commerce) (Amendment) Rules, 2026.** Reportedly notified **9 September
+2026**, in force **1 January 2027**. Reported content:
+
+- Revised **Rule 5(3)(a)**: pre-purchase seller details — business name (registered or not), geographic
+  address, customer care number, **website and e-mail where available**, plus ratings/aggregated feedback.
+- A **post-purchase right**: on written request after buying, a consumer may obtain the seller's **principal
+  address including headquarters and branches** for dispute resolution.
+- The seller's name on invoices **in the same font size as the marketplace's own name** — an unusually
+  prescriptive presentation rule, and the sort of requirement that is cheap in law and awkward in a
+  templating system.
+- **Rule 4(6)**: disclosure of the **importer** for imported goods.
+- Seller onboarding information must be kept **complete and updated throughout the relationship** — a
+  continuous obligation, not a one-time check.
+
+⚠️ Sources disagree on the rule numbering of the invoice clause (one places it at Rule 4(14)); the Gazette
+reference reported is **G.S.R. 789(E)** and **was not read**. **Verify before quoting a rule number to a
+client — but the 1 January 2027 date is reported consistently and is the commercial hook of this entire pass.**
+
+**China — the oldest and strictest version of the duty.** **E-Commerce Law Art. 27** requires platform
+operators to **verify and register** the identity, address, contact details and **administrative licences**
+of every business operator on the platform, keep that register updated, and **submit identity and
+tax-related information to the tax authorities**. Penalty reported at **RMB 500,000** alongside other
+measures. ★ **Note what this is: the duty is not only to verify but to REPORT the verified record onward to
+the state. That is a materially different artefact from the EU's "hold it and make best efforts" and the
+US's "hold it and disclose to the buyer" — the Chinese artefact is a filing.** ⚠️ Text not read.
+
+**Supply, and it is the region's weak point.** **No APAC-origin permissive trader-verification tool was
+found.** The permissive estate on this plane is European (OpenSanctions, FollowTheMoney) and the register
+clients target EU/global registers — `laravel-company-lookup`'s 32 registries are EU-weighted, and GLEIF is
+global but is an *identity* register, not a trade register. **For India's Rule 5(3)(a) and China's Art. 27
+there is no open adapter to the relevant national register at all.** This is a genuine, measured gap and
+the most defensible build-versus-reuse argument in the region: **in EMEA you integrate; in APAC you build
+the adapter, and should price it that way.**
+
+**Opportunity in APAC.** The 1 January 2027 India date is the only hard near-term deadline on the entire
+plane, and the obligations are **continuous** (keep onboarding data current) rather than one-off — which
+makes it a run-rate engagement, not a project. **The presentation requirements (invoice font parity,
+pre-purchase disclosure fields) are pure front-end work with no licensed-act problem and no register
+dependency, so they are deliverable inside 28 days.** The register-confirmation half is not, and should be
+staged after. Recipe 99.
+
+**Gaps declared, and they are wide.** Japan, South Korea, Singapore, Indonesia, Malaysia, the Philippines,
+Vietnam, Taiwan, Australia and New Zealand marketplace-seller rules were **NOT** reached this pass. Australia
+in particular is a known gap: the ACCC has an active interest in marketplace accountability and it was not
+searched. **An informed gap, declared: this section covers two countries of the region's dozen, and the
+reader should treat the other ten as unmeasured rather than empty.**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -4732,6 +4892,60 @@ sanctions — historical, not current. A future retail pass must read CADE and t
 
 **Supply, measured: zero repositories of LATAM origin on this plane**, under any licence, alive or dead.
 
+
+#### Added 2026-12-04 (pass 25) — the trader-traceability plane in LATAM: the tax register is the de facto identity gate, and it already works
+
+⚠️ **Secondary sources only; no primary legal instrument read for any LATAM jurisdiction.**
+
+**No LATAM analogue of DSA Art. 30 or the INFORM Consumers Act was located.** Searched in Spanish,
+Portuguese and English for a marketplace seller-identity-verification duty in Brazil and Mexico; **the
+instrument does not appear to exist.** Per the media-73 discipline, that is recorded as **a measured
+negative, not as a research failure** — and it changes what should be sold here.
+
+★ **BUT THE REGION HAS SOMETHING NO OTHER REGION ON THIS PLANE HAS: A UNIVERSAL, MANDATORY, STATE-ISSUED
+BUSINESS TAX IDENTIFIER THAT MARKETPLACES ALREADY COLLECT AS A CONDITION OF TRADING.**
+
+- **Brazil — CNPJ.** Reported as required by Amazon Brazil before a brand can register as a local seller.
+  Seller notices describe identity documents being required under Brazilian rules, **though the notices do
+  not name the legal instrument** — so the duty's *source* is unverified while its *practice* is evidenced.
+- **Mexico — RFC.** Required for local fulfilment and for inventory held in Mexico. ⚠️ **Explicitly NOT
+  universal**: Amazon's own portal states sellers using Remote Fulfillment or cross-border self-fulfilment
+  from outside Mexico **do not** need one. **Do not tell a client the RFC is a blanket requirement — the
+  exemption is exactly the cross-border long-tail that carries the most risk.**
+
+**Why this inverts the usual LATAM framing in this KB.** The recurring LATAM finding across these planes is
+*the obligation does not exist, so the absence of tooling is the correct market answer*. Here the obligation
+indeed does not exist — **and yet the identity data is already being collected anyway, by commercial
+necessity, in a strongly-typed, state-issued, checkable format.** CNPJ and RFC have check digits and
+public lookup surfaces. **LATAM is the only region where the verification problem is structurally easier than
+the EU's**, because one mandatory national identifier replaces 27 heterogeneous trade registers.
+
+★ **COMMERCIAL CONSEQUENCE, AND IT IS THE OPPOSITE OF WHAT A COMPLIANCE-LED PITCH WOULD SAY: in LATAM, sell
+trader verification as FRAUD AND TAX-INTEGRITY TOOLING, NOT AS REGULATORY COMPLIANCE.** There is no
+regulator to be afraid of and no deadline to point at, so a compliance framing has no buyer. A
+marketplace-fraud framing has one today, and it runs on data the marketplace is already holding. **The same
+engineering, sold against a different loss.**
+
+**Supply.** **No LATAM-origin trader-verification repo was found** on this plane. `laravel-company-lookup`'s
+32 registries were not enumerated and are EU-weighted; **whether any LATAM registry is among them was NOT
+verified and must not be assumed.** A CNPJ/RFC validator-plus-lookup adapter published permissively would be
+the region's missing primitive — and following the pattern retail-24 recorded (`demonstracoes-cpc06-skill`,
+a LATAM-origin engine that pulled live BACEN rates), **a LATAM team building against a single national
+register has historically produced the sharpest artefact in these planes.**
+
+**Opportunity in LATAM.** Buyer: the regional marketplaces and the cross-border long tail selling into
+Brazil and Mexico — **precisely the segment Mexico's RFC exemption leaves unverified.** Deliverable: a CNPJ/RFC
+trader record with check-digit validation and public-register confirmation, wired into the platform's
+existing onboarding gate, sold on chargeback, counterfeit and tax-exposure reduction. **It should be
+published permissively by design** — the plane's reader-built tier is elsewhere unlicensed or retired
+(`opensanctions/gleif` unlicensed, `kyb-graph-old` retired), and a LATAM project can simply decline to
+repeat that defect. Recipe 100.
+
+**Gaps declared:** Argentina, Chile, Colombia, Peru, Uruguay and Central America **not** reached. No primary
+Brazilian or Mexican instrument read. **Brazil's Digital ECA (Lei 15.211/2025) and Decree 12.880 were
+encountered and concern AGE verification of buyers, not seller identity — adjacent to pass 13, NOT this
+plane, and deliberately not reopened here.** A claimed "Ley 2573 of 2026" surfaced in a vendor guide as
+Brazilian; it appears to be **Colombian** and is **not relied on**.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and

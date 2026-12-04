@@ -1910,3 +1910,131 @@ and each case would depend on its own lease wording"* (DWF, on the pending Brent
 needs a shared target to converge on; this plane offers none by construction. Compare enterprise pass 36:
 a **public** schema produced ten Apache-2.0 repos from a single tax authority. A **private** one produced
 nothing, on either side of the duty. Full treatment and the registered falsifier: `intel/trends.md` #96.
+
+## 2026-12-04 (pass 25) — the marketplace trader-traceability plane: the commons collects the field and declines to confirm it
+
+### What was measured, and how
+
+The duty on this plane is a marketplace's obligation to **collect, verify and display** the identity of the
+third-party traders selling through it: the INFORM Consumers Act in the US, DSA Art. 30 in the EU, GPSR
+Arts. 19/22 for the product-safety half, China's E-Commerce Law Art. 27, and India's Consumer Protection
+(E-Commerce) (Amendment) Rules, 2026.
+
+**Plane boundaries, declared before searching** (three, because three adjacent planes are already held):
+
+- **vs pass 18 (product-safety recall).** Pass 18 is the *hazard* and its notification. This plane is the
+  *seller's identity*, collected before any hazard exists. Disjoint instruments, disjoint artefacts.
+- **vs pass 13 (age-restricted sales).** Pass 13 verifies the **buyer**. This plane verifies the **seller**.
+  Same verb, opposite party.
+- **vs pass 15 (landed cost & tariff classification).** Pass 15 classifies the **goods**. This plane
+  identifies the **economic operator** answerable for them.
+
+**Census anchored in the KB before any web query** (the media-73 discipline): `marketplace seller` **0**,
+`trader traceability` **0**, `INFORM Consumers` **0**, `know your business` **0**, `seller verification`
+**0**, `counterfeit` **0**, `spare part` **0**. `KYB` returned **3** and `economic operator` **5**, all
+incidental prose and **none in any data table**. Genuinely virgin ground, not a re-opening.
+
+**Instruments.** `gh api search/repositories` for stars/forks/licence/pushed_at; `gh api search/code` scoped
+with `repo:` for the platform-layer measurement; `raw.githubusercontent.com` to read every licence file at
+the root (bytes + sha256 below); `git ls-remote` on every slug at publish time. **20 of 20 slugs re-resolved
+live, 0 dead.**
+
+⚠️ **No primary legal instrument was read.** `ftc.gov`, `judiciary.senate.gov`, `eur-lex.europa.eu`,
+`digital-strategy.ec.europa.eu` and `faolex.fao.org` all failed to resolve from this network (HTTP 000 /
+ENOTFOUND). This is the **fourteenth consecutive fleet pass without a primary instrument**. Every statutory
+detail below is secondary and labelled as such.
+
+### Tier 1 — permissive, maintained, and they all confirm rather than collect
+
+Every row is MIT or Apache-2.0, every licence read at the root, every date a real commit on the default branch.
+
+| Agent / repo | Licence (bytes · sha256) | ★ / forks | Last commit | What it actually does |
+|---|---|---|---|---|
+| [opensanctions/yente](https://github.com/opensanctions/yente) | MIT (1,092 B · `880bac983029`) | 191★ / 78f | 2026-12-04 | **The confirm engine of the plane.** Self-hostable API for entity search and **bulk matching** of a data collection against sanctions/PEP data. Pushed the day of this pass |
+| [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) | MIT (1,126 B · `6c053c96eadc`) | 275★ / 52f | 2026-11-24 | Entity resolution and deduplication across FollowTheMoney streams — the part that decides whether two trader records are the same company |
+| [opensanctions/rigour](https://github.com/opensanctions/rigour) | MIT (1,093 B · `099eeaff53a6`) | 74★ / 10f | 2026-12-03 | Cleaning/validation for **names, languages and identifiers**. The identifier validators are the cheapest win on the plane: a malformed tax number fails here, free, before any lookup |
+| [StephenAbbott/opencheck](https://github.com/StephenAbbott/opencheck) | MIT (1,262 B · `8aa4a7d8acec`) — **API says `NOASSERTION`**, see defect #20 | 27★ / 2f | 2026-12-04 | Customer due-diligence checks powered by the **LEI, open corporate data and open sanctions data**. 40.6 MB, 7 open issues, pushed the day of this pass. The closest single artefact to the duty |
+| [olgasafonova/gleif-mcp-server](https://github.com/olgasafonova/gleif-mcp-server) | MIT (1,070 B · `205310498f6f`) | 8★ / 4f | 2026-11-30 | **MCP server over the GLEIF LEI database**, in Go. The only agent-native register lookup found on the plane — an LLM tool-call that resolves a legal entity |
+| [sophymarine/openregistry](https://github.com/sophymarine/openregistry) | Apache-2.0 (11,358 B · `cfc7749b96f6`) | 24★ / 3f | 2026-10-16 | MCP **and** REST over live company profiles, **directors and shareholders**. Reaches the ownership layer the other rows stop short of |
+| [intragile/laravel-company-lookup](https://github.com/intragile/laravel-company-lookup) | MIT (1,071 B · `8be27cc5bd26`) | 7★ / 1f | 2026-11-10 | Looks a company up across **32 free official business registries**, incl. **EU VIES** and GLEIF. The broadest register fan-out measured, and it is a PHP package |
+| [ggravlingen/pygleif](https://github.com/ggravlingen/pygleif) | MIT (1,063 B · `0ab58b875c5d`) | 23★ / 4f | 2026-12-01 | Python client for the GLEIF API. Smallest MIT file measured on the plane at 1,063 B |
+
+**Eight real rows, and they are eight because eight is what exists at this licence quality. No padding.**
+
+★ **Read the "what it does" column as a set and the finding is already visible: every one of the eight
+CONFIRMS an identity against a register. Not one of them COLLECTS a trader record from a seller.** The
+collect half lives in the commerce platforms (see `verticals/solutions.md`), the confirm half lives here, and
+nothing in open source joins them. That is the plane's whole structure, and Recipe 97 is the join.
+
+### Tier 2 — real, and unusable as a starting point
+
+| Agent / repo | Licence | ★ | Last commit | Why it is here and not above |
+|---|---|---|---|---|
+| [opensanctions/gleif](https://github.com/opensanctions/gleif) | **none at root** | 7★ | 2022-12-05 | FollowTheMoney converter for the LEI concatenated files. Exactly the adapter the plane needs, **no licence and four years cold** |
+| [pudo-attic/opensanctions-kyb-graph-old](https://github.com/pudo-attic/opensanctions-kyb-graph-old) | MIT | 8★ | 2023-10-01 | Corporate registries converted to FollowTheMoney. In the `-attic` org and named `-old`: **the author has retired it.** Read it for the mapping, do not depend on it |
+| [SouthBowyerTug/gazette-osint-company-registries](https://github.com/SouthBowyerTug/gazette-osint-company-registries) | MIT | 73★ | 2026-11-13 | OSINT search across government registries of many countries. ⚠️ **Created and last pushed the same day** (2026-11-13) and untouched since — a publication, not a project |
+
+### Two noise findings, one of which confirms a cross-KB rule
+
+★ **`Rastaman4e/-1` (83★) — the NICEHASH terms-of-service document — was the top-starred hit for
+`legal entity identifier`.** This is the *same repo* media-73 caught topping three unrelated regulatory
+queries in a different KB. **The rule now holds across two industries and is promoted from observation to
+instrument: a repository whose body is a long legal document is a universal false positive of regulatory
+vocabulary.** Two more appeared in the same single query — `mdxedia/Awsome-Cash` (37★, website ToS) and
+`NestieGuilas/Marketing-Platform-` (26★, Google Analytics ToS). **Three legal-document repos in one query's
+top eight.** Sample the hits; never count them.
+
+★ **NEW NOISE TYPE, AND IT COMES WITH A MEASURED INSTRUMENT — the star-inflated keyword-stuffed repo.**
+`DevnorsAI/devnors-data-python` (954★) and `DevnorsAI/devnors-data-mcp` (882★) were the top two hits for
+`company registry` — bilingual keyword-stuffed descriptions, 26 KB and 38 KB, created the same day, and
+**3 forks each**. The **star-to-fork ratio** separates them from every genuine repo on the plane with no
+overlap whatsoever:
+
+| Repo | ★ | forks | ★:fork |
+|---|---|---|---|
+| `DevnorsAI/devnors-data-python` | 954 | 3 | **318.0** |
+| `DevnorsAI/devnors-data-mcp` | 882 | 3 | **294.0** |
+| `ggravlingen/pygleif` | 23 | 4 | 5.7 |
+| `opensanctions/nomenklatura` | 275 | 52 | 5.2 |
+| `opensanctions/followthemoney` | 128 | 28 | 4.5 |
+| `opensanctions/opensanctions` | 893 | 205 | 4.3 |
+| `WebOfTrust/vLEI` | 40 | 15 | 2.6 |
+| `opensanctions/yente` | 191 | 78 | 2.4 |
+
+**Genuine repos on this plane: 2.4–5.7. The two suspects: 294 and 318. A ~50× gap with an empty band
+between.** Stars can be bought; forks cannot, because a fork requires someone to actually want the code.
+**RULE: compute ★:fork before trusting a star count. Above ~50 with a three-figure star count, treat the
+stars as unevidenced and keep the repo out of the tables.** Both DevnorsAI repos are therefore excluded
+from Tier 1 despite being the most-starred hits of the plane's broadest query.
+
+### Licence-metadata defect #20 — and it is a new form
+
+`StephenAbbott/opencheck` reports **`NOASSERTION`** from the API. The file at the root is **1,262 B**,
+sha256 `8aa4a7d8acec`, and it is **canonical MIT plus an appended three-line scope note**:
+
+> "Note: this MIT licence applies to OpenCheck's OWN source code only. Data retrieved from third-party open
+> data sources is licensed under each source's own terms — see ATTRIBUTIONS.md."
+
+**Caught by the size delta exactly as the media-72 rule prescribes** (+192 B over the ~1,070 B MIT family,
+which no copyright line explains), then **confirmed by reading the file**, not by keyword detection. Third
+consecutive confirmation of that rule.
+
+**The new form.** Defect #17 flattened a *disjunction* (MIT **or** Apache). #18 was a *partition by
+component* (schema → Apache, docs → FDL). #19 was a header-only *stub* with a scope cut-out. **#20 is a
+CODE/DATA SPLIT: the grant over the software is clean and total, and the grant over the data the software
+retrieves is explicitly not given.** It understates the restriction in the only way that matters here,
+because **a verification tool without its reference data is an empty shell.** This single licence file is
+the plane's commercial problem stated in three lines by a developer who saw it coming.
+
+**And it re-proves the media-73 rule the hard way: `NOASSERTION` is not a signal with a direction. It is an
+absence of information. Every instance gets opened and read.**
+
+### Confirmations of existing KB instruments
+
+- **The MIT byte-size family tracks the copyright-holder line, 4th confirmation** (enterprise-36's
+  explanation). Measured this pass: 1,063 (`pygleif`) · 1,069 (`Sylius`) · 1,070 (`gleif-mcp-server`) ·
+  1,071 (`laravel-company-lookup`) · 1,078 (`bagisto`) · 1,092 (`yente`) · 1,093 (`rigour`) · 1,126
+  (`nomenklatura`) · 1,148 (`followthemoney`) · 1,208 (`opensanctions`). A monotone spread with no outlier.
+- **Canonical Apache-2.0 is 11,357 B**, confirmed exactly by `WebOfTrust/vLEI` (sha `c71d239df917`).
+  `sophymarine/openregistry` is **11,358 B** — one byte over, a trailing newline, grant intact. Recorded as
+  a measurement, **not** a defect.

@@ -3685,3 +3685,184 @@ its name.
 - **No market figure specific to this plane exists in the sources reached** — see `intel/market.md`.
 - **Regional coverage is uneven by construction:** continental Europe, most of APAC, and LATAM outside Brazil
   were not established on this plane. Those are declared gaps in `intel/market.md`, not findings of absence.
+
+## Added 2026-12-04 (pass 25) — the marketplace trader-traceability plane: who the seller is, collected by the platform and confirmed by nobody
+
+### 99. The duty has two verbs, and open source implemented exactly one of them
+
+Every instrument on this plane uses the same pair of verbs. The marketplace must **collect** trader
+information and must **verify** it. INFORM §2 requires collection *and* verification of bank account, tax ID
+and contact details. DSA Art. 30 requires the information be obtained and that the provider make **best
+efforts to assess whether it is reliable**. GPSR Art. 22 requires the marketplace to check a Responsible
+Person exists. China's E-Commerce Law Art. 27 requires platforms to **verify and register** seller identity
+and licences.
+
+**Measured against the commons, the split is total:**
+
+| Verb | Where it lives in open source | Quality |
+|---|---|---|
+| **Collect** | The commerce platforms. Spree's `Seller Requirements` gate: 7 built-ins, 6 extensible types, document upload, custom fields persisted to the seller record | **Complete and configurable.** BSD-3, 15,872★, pushed today |
+| **Verify** | The entity-data estate. OpenSanctions/yente/FtM/rigour, GLEIF clients, `opencheck` | **Complete for the registers that are open, absent for the rest** |
+| **Join the two** | **Nothing.** Not one repo measured wires a platform's seller record to a register lookup | **Zero** |
+
+Spree's documentation does not merely leave the gap, it **names** it: *"A requirement records what a seller
+told you. It does not verify any of it, so a license number collected as a custom field is a number in a box
+until somebody checks it against the register."* The platform's recommended answer is `Manual check` — a
+human.
+
+**This is not a maturity gap. It is a boundary gap.** `collect` happens entirely inside the marketplace's own
+process: a form, a validation, a column. `verify` requires an authenticated call out to a register somebody
+else owns. **Open source completed the verb that stays inside its own process boundary and stopped at the
+verb that has to leave it.**
+
+### 100. ★★★ The controlled comparison, inside a single duty — tighter than anything the fleet has run
+
+Media-73's comparison was strong but cross-continental (one OECD XSD → 10 Apache repos; 27 EU media mandates
+→ 0). The objection to it is always that continents differ. **This plane removes that objection: one duty,
+one deadline, one set of jurisdictions, four required confirmations, four registers of differing openness.**
+
+| Confirmation the duty requires | Register | Access terms | Permissive supply measured |
+|---|---|---|---|
+| Sanctions / PEP status | OpenSanctions + upstream lists | Open, redistributable | **6 MIT repos; 893★ flagship; 3 pushed on the day of this pass** |
+| Legal entity identity | GLEIF LEI — ≈3.16 M records, daily files, XML/CSV/JSON | Free of charge, bulk download | **4 permissive repos** (`pygleif`, `gleif-mcp-server`, `vLEI`, `laravel-company-lookup`) |
+| Trade-register entry | 27+ national company registers | Mostly per-document fees | **3 repos: one 7★, one unlicensed, one retired by its author** |
+| Bank account | The banking system | **Reserved to licensed entities** | **0. And not for want of effort** |
+
+**The duty is the constant. The supply is the variable. The only thing that co-varies is register access.**
+
+★ **FORMULATION: PERMISSIVE SUPPLY TRACKS THE ACCESSIBILITY OF THE REGISTER BEING CONFIRMED AGAINST, ONE
+CONFIRMATION AT A TIME — NOT THE EXISTENCE, SEVERITY OR DEADLINE OF THE DUTY. THEREFORE THE UNIT OF MARKET
+ANALYSIS FOR A COMPLIANCE PLANE IS NOT THE DUTY BUT EACH INDIVIDUAL CONFIRMATION IT REQUIRES.**
+
+A proposal scoped to "DSA Art. 30 compliance" prices four unlike problems as one: a solved problem, a nearly
+solved problem, an expensive problem, and an impossible one. **Price the confirmations, never the article.**
+
+### 101. ★★★ A new gate for the fleet catalogue: THE LICENSED ACT
+
+Half of #100 is already explained by an existing gate. Trade registers charging per document is
+**cost-per-unit** (media 72) — a known type, correctly reused here rather than renamed.
+
+**The bank-account confirmation is not.** It is not expensive; it is *not for sale at any price* to an
+unlicensed party. Verifying that a bank account belongs to a named business requires being a regulated
+payment institution, holding open-banking permissions, or operating under one that does. No licence choice,
+no budget and no amount of code gets an open-source project there.
+
+**Every gate in the catalogue so far restricts a party, a thing, a purpose, a price, or a specification.
+This one restricts THE ACT ITSELF. The confirmation is a regulated activity.**
+
+| Existing gate | What it restricts | Dislodged by |
+|---|---|---|
+| Accreditation (DSA art. 40) | who you are | applying |
+| Incorporation / nationality (CAC) | where you are | incorporating |
+| Certification / approved list (DPP, AMWA) | your product | certifying |
+| Contingent-fee incumbent (retail 23) | the commercial model | out-executing |
+| Third-party-controlled schema (enterprise 36) | the format | the schema being published |
+| Per-instance private specification (retail 24) | the spec | a clause model |
+| Cost per unit (media 72) | the price | budget |
+| Undocumented interface over reserved data (media 73) | the rights | a negotiated licence |
+| ★ **The licensed act (this pass)** | **the verb** | **partnering with a licensee. Never by building** |
+
+**Commercial consequence, and it is the most actionable line in this pass: the bank-account leg of INFORM §2
+is a PARTNERSHIP line item, not an engineering one.** Any proposal that shows it as development work is
+wrong before it is costed.
+
+⚠️ **KB HYGIENE DEFECT FOUND WHILE WRITING THIS.** The fleet's gate catalogue is being numbered
+**independently in two KBs and they have diverged.** retail-24 called the per-instance private specification
+the **sixth**, counting five before it. media-73 called the undocumented interface the **seventh**, counting
+six — a different six, because media-72 had added cost-per-unit, which retail never saw, and media never saw
+retail-24's addition. **Both numbers were right locally and the union is nine, as tabulated above.**
+**RULE: cite gate types by NAME, never by ordinal. An ordinal assigned inside one KB is not a fleet fact.**
+
+### 102. The platform field that exists and points the wrong way
+
+`search/code` gives `spree/spree` **145** hits for `company registration number`. Sampling resolves the
+central one to `spree/core/app/models/spree/business_entity.rb`, whose header reads: *"**A company the store
+sells as**: the legal name, registration number, address and tax registrations printed on its invoices."*
+
+**`registration_number` is the marketplace operator's own invoicing identity, not the trader's.** The field
+whose name matches the duty belongs to the opposite party. A keyword census scores this plane as covered by
+the very artefact that proves it is not — the same shape as pass 24's 8,688 hits of nothing, now for the
+**third consecutive pass**. **Read the model comment, not the hit count.**
+
+Dokan is the cleaner measurement: `includes/Registration.php` collects `fname`, `lname`, `phone`,
+`shopname`. **Four fields, and the WordPress multi-vendor leader registers a trader on none of the duty's.**
+Its 63 `seller verification` hits resolve to `Admin/Promotion.php`, `Pages/Modules.php` and a Black Friday
+comparison table — **a paid module advertised from inside the free plugin.**
+
+### 103. Licence metadata: defect #20, the code/data split
+
+`StephenAbbott/opencheck` reports `NOASSERTION`; the root file is **1,262 B**, sha `8aa4a7d8acec`, and it is
+canonical MIT **plus** an appended note: *"this MIT licence applies to OpenCheck's OWN source code only. Data
+retrieved from third-party open data sources is licensed under each source's own terms."*
+
+**Caught by size delta (+192 B over the ~1,070 B MIT family), confirmed by reading — third consecutive
+vindication of the media-72 rule.** A new form: #17 flattened a disjunction, #18 partitioned by component,
+#19 was a header stub with a cut-out, **#20 splits code from data.** It understates the restriction in the
+only way that matters, since **a verification tool without reference data is an empty shell** — the same
+rights-not-code conclusion media-73 reached about the German KEK graph, here stated voluntarily by the
+developer in his own licence file.
+
+**Instrument confirmations:** the MIT byte-size family tracks the copyright-holder line for a **4th** time
+(1,063 → 1,208 across ten repos, monotone, no outlier). Canonical Apache-2.0 confirmed at **11,357 B**
+(`vLEI`, `c71d239df917`); `openregistry` at 11,358 B is a trailing newline, **not** a defect.
+
+### 104. Two noise types, one promoted to an instrument
+
+**Confirmed across KBs:** `Rastaman4e/-1`, the NICEHASH terms-of-service document, was the **top-starred hit
+for `legal entity identifier`** — the same repo media-73 caught topping three unrelated regulatory queries in
+a different industry. Two more in the same top eight (`mdxedia/Awsome-Cash`, website ToS;
+`NestieGuilas/Marketing-Platform-`, Google Analytics ToS). **A repo whose body is a long legal document is a
+universal false positive of regulatory vocabulary. Now holds in two industries.**
+
+★ **NEW, AND IT COMES WITH A MEASURED THRESHOLD — THE STAR-INFLATED KEYWORD REPO.**
+`DevnorsAI/devnors-data-python` (954★/3f) and `devnors-data-mcp` (882★/3f) topped `company registry`.
+Star-to-fork ratio against every genuine repo on the plane:
+
+- **Genuine: 2.4 – 5.7** (`yente` 2.4, `vLEI` 2.6, `opensanctions` 4.3, `followthemoney` 4.5,
+  `nomenklatura` 5.2, `pygleif` 5.7)
+- **Suspects: 294 and 318**
+
+**A ~50× gap with an empty band between them.** Stars can be purchased; forks cannot, because a fork needs
+somebody to actually want the code. **RULE: compute ★:fork before trusting any three-figure star count.
+Above ~50, treat the stars as unevidenced and keep the repo out of the tables.** Both were excluded despite
+being the most-starred hits of the plane's broadest query.
+
+### 105. What the regulators did, and the one date that makes this sellable in December
+
+⚠️ **All secondary.** `ftc.gov`, `judiciary.senate.gov`, `eur-lex.europa.eu`,
+`digital-strategy.ec.europa.eu` and `faolex.fao.org` **all failed to resolve from this network** — the
+**fourteenth consecutive fleet pass with no primary instrument.**
+
+- **India is the live deadline. The Consumer Protection (E-Commerce) (Amendment) Rules, 2026** were
+  reportedly notified **9 September 2026** and take effect **1 January 2027 — 28 days after this pass.**
+  Reported changes: revised Rule 5(3)(a) seller details (business name, geographic address, customer care
+  number, website, e-mail, ratings); a post-purchase right to the seller's principal address for dispute
+  resolution; the seller's name on invoices **in the same font size** as the platform's; and Rule 4(6)
+  disclosure of the **importer**. ⚠️ Sources disagree on rule numbering for the invoice clause; the Gazette
+  reference reported is **G.S.R. 789(E)** and was **not** read.
+- **US:** INFORM Consumers Act thresholds reported consistently as **200 discrete sales + $5,000 revenue** in
+  a continuous 12-month period within the prior 24 months, disclosure at **$20,000** annual gross revenue,
+  and **10 days** to supply information before suspension. The **first FTC penalty** was against Temu's
+  parent **Whaleco, ~$2 M, September 2025**, reportedly for failing to provide a seller-reporting mechanism.
+  Senate Judiciary reported **~40,000 high-volume sellers suspended, ~20,000 reinstated** — ⚠️ the release
+  itself did not resolve. A **new bill**, the Consumer Health and Marketplace Safety Act, was reportedly
+  introduced **3 December 2026 — the day before this pass** — adding pre-listing verification and
+  **randomised annual seller inspections**. Introduced only; **not law**.
+- **EU:** DSA Art. 30 obliges collection before service and **suspension** until supplied; the 12-month
+  best-efforts window for traders already on-platform at **17 February 2024** has closed. Trader data kept
+  **six months** after the contract ends. **Micro and small platforms are exempt** — which matters
+  commercially: the buyer is a large marketplace, always. **One** formal Art. 30 proceeding reported, against
+  **AliExpress**. Ireland's **CCPC** is the competent authority for Arts. 30–32 for Irish-established
+  providers — and that is where the large marketplaces are established.
+- **GPSR:** Art. 19 offer information, Art. 22 marketplace duties, Art. 16 EU Responsible Person. **Bol.com
+  made the responsible economic operator's name and contact details mandatory from 1 April 2026** and has
+  been removing listings without manufacturer data — the clearest evidence that platforms, not regulators,
+  are the enforcing party.
+- **China:** E-Commerce Law **Art. 27** requires platforms to verify and register seller identity, address,
+  contact and administrative licences, and to submit identity **and tax** information to the tax authority.
+  Penalty reported at **RMB 500,000** with other measures. ⚠️ Text not read — `faolex.fao.org` did not resolve.
+
+⚠️ **GLEIF licensing is DISPUTED and is recorded as disputed, not resolved.** The AWS Open Data registry
+lists the LEI dataset as **CC0**; GLEIF's own pages point to its **LEI Data Terms of Use**. **Do not tell a
+client the LEI data is CC0 on the strength of the mirror.** The free-of-charge daily bulk download is not in
+doubt; the redistribution right is.

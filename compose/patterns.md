@@ -3970,3 +3970,191 @@ open-source artefact implements any Australian turnover-rent rule** — this lay
 - **Apply N110 before calling a tier immature, and now ask which of SIX gates applies:** accreditation;
   incorporation/nationality; certification/approved-device list; the contingent-fee incumbent; the
   third-party-controlled schema; and **the per-instance private specification** (new this pass).
+
+## Pattern 97 — The verified seller gate (EMEA): wiring Spree's `Manual check` to VIES and GLEIF so a human stops being the verifier
+
+**Problem.** DSA Art. 30 requires the marketplace to obtain trader information **and make best efforts to
+assess whether it is reliable**, suspending the trader until supplied. Spree ships the gate and explicitly
+does not verify: *"a license number collected as a custom field is a number in a box until somebody checks
+it against the register."* The human in that sentence is the cost.
+
+**What exists, and what has to be written.**
+
+| Layer | Use this | Licence | State |
+|---|---|---|---|
+| Collect + gate | [`spree/spree`](https://github.com/spree/spree) `Seller Requirements` | BSD-3-Clause | **Exists.** 6 extensible types incl. `Required custom fields`, `Document`, `Manual check` |
+| VAT confirmation | EU **VIES** via [`intragile/laravel-company-lookup`](https://github.com/intragile/laravel-company-lookup) | MIT | **Exists**, 32 registries |
+| Entity identity | [`olgasafonova/gleif-mcp-server`](https://github.com/olgasafonova/gleif-mcp-server) or [`ggravlingen/pygleif`](https://github.com/ggravlingen/pygleif) | MIT | **Exists** |
+| Sanctions / PEP screen | [`opensanctions/yente`](https://github.com/opensanctions/yente), self-hosted, bulk-match mode | MIT | **Exists** |
+| Identifier hygiene | [`opensanctions/rigour`](https://github.com/opensanctions/rigour) validators | MIT | **Exists** |
+| Trader record shape | [`opensanctions/followthemoney`](https://github.com/opensanctions/followthemoney) `Company` / `Address` / `Identification` | MIT | **Exists — use it, do not invent a schema** |
+| **The join** | — | — | ★ **DOES NOT EXIST. THIS IS THE BUILD.** |
+
+**Wiring, concretely.**
+
+1. Create Spree **custom fields** on seller records: `vat_number`, `trade_register_number`,
+   `registry_jurisdiction`, `lei` (optional). Then add one `Required custom fields` requirement that asks
+   the seller for them. Per Spree's docs, custom-field answers persist onto the seller record, which is what
+   makes them queryable later — a checklist-only answer would not be.
+2. Run **`rigour`** validators on submit. A malformed VAT or register number fails here at zero marginal
+   cost, before any network call. **Order matters: never spend a lookup on a string that cannot be valid.**
+3. On validation pass, call **VIES** (via `laravel-company-lookup`, or directly) and **GLEIF**. Store the
+   raw response, the timestamp and the resolved name — **the evidence, not just the verdict.**
+4. **Name-match** the VIES/GLEIF registered name against the seller's declared trading name using
+   `nomenklatura`'s resolution rather than string equality. Trading names legitimately differ from
+   registered names; a naive comparison generates false suspensions, which is the expensive failure mode.
+5. Screen the resolved entity and its directors through **self-hosted `yente`** in bulk, nightly, not just
+   at onboarding — DSA Art. 30 reliability is a continuing posture and India's rules make "keep updated"
+   explicit.
+6. Resolve the Spree **`Manual check`** requirement **programmatically** when steps 3–5 pass, and leave it
+   for a human only on mismatch. **This is the whole economic point: the human moves from reviewing every
+   seller to reviewing only the exceptions.**
+7. Retain per DSA Art. 30: delete trader data **six months** after the contractual relationship ends. Put
+   this in the schema as a retention column from day one, not as a later cleanup job.
+
+**What NOT to promise.** Bank-account confirmation (see Pattern 98) and national trade-register documents
+beyond VIES. **VIES confirms VAT registration; it is not a trade-register extract and must not be sold as
+one.**
+
+**Boundary with Pattern 99 (GPSR).** This pattern answers *who is the trader*. GPSR Art. 16 asks *who in the
+EU answers for this product* — a different party. Build one trader record with two outputs; do not conflate.
+
+## Pattern 98 — The INFORM disclosure surface first (North America): ship the half that has actually been enforced
+
+**Problem.** INFORM §2 requires verification including **bank account** information — the *licensed act*
+gate (`intel/trends.md` #101), which no amount of engineering opens. Teams stall the whole programme on it.
+
+★ **The unblocking observation: the FTC's only penalty to date (Whaleco/Temu, ~$2 M, Sept 2025) was
+reportedly for failing to give consumers a way to REPORT suspicious sellers — the §3 disclosure half.** That
+half is pure front-end and data-plumbing, has no register dependency and no licensure problem, and it is the
+half with an enforcement precedent. **Ship it first.**
+
+**Recipe.**
+
+1. **Threshold detection.** Compute the high-volume test from order data: **≥200 discrete sales of new or
+   unused products AND ≥$5,000 revenue** in any continuous 12-month window inside the prior 24 months. Note
+   the shape: a **rolling** window, not a calendar year, and "new or unused" excludes a used-goods seller —
+   both are easy to get wrong in SQL and both change who is in scope.
+2. **The 10-day clock.** On a seller crossing the threshold, open a timer and a notification; on expiry
+   without complete information, **suspend**. Model it as a state machine on the seller record with an
+   audit trail — the defensible artefact is the clock's history, not its current value.
+3. **Disclosure surface at the $20,000 tier.** Render seller identity and contact — a **working phone
+   number, email, or other direct electronic messaging method** — on the listing.
+4. **The reporting mechanism.** A clear, per-listing path for buyers to report a suspicious seller, with
+   ticketing behind it. **This is the thing that was actually fined for being absent.**
+5. **Then, and only then,** contract the bank-account leg to a licensed provider. Put it in the proposal as
+   a partnership line item with a named partner, never as development.
+
+**Reuse from Pattern 97** for the identity half: `rigour` → registry lookup → `yente`. US business
+registration is 50 fragmented state registers with no common schema, so **expect to buy the trade-register
+confirmation here rather than integrate it** — the open adapter that exists for EMEA does not exist for the US.
+
+## Pattern 99 — The 28-day India package: presentation duties now, register confirmation after
+
+**Problem.** The Consumer Protection (E-Commerce) (Amendment) Rules, 2026 reportedly take effect
+**1 January 2027**, and there is no open adapter to any Indian register. A single-phase programme misses
+the date.
+
+★ **Split the duty by what it depends on. The presentation requirements depend on nothing external and are
+deliverable inside the window; the confirmation requirements depend on registers that have no open adapter
+and cannot be.**
+
+**Phase 1 — ships before 1 January 2027, no external dependency:**
+
+1. **Rule 5(3)(a) pre-purchase seller panel**: business name (registered or not), geographic address,
+   customer care number, website and e-mail where available, ratings/aggregated feedback. A template change
+   plus the fields on the seller record.
+2. **Invoice font parity** — the seller's name on the invoice in the **same font size** as the marketplace's.
+   Trivial in law, genuinely fiddly in a PDF/templating pipeline; find it early. Touches the invoice
+   renderer, which in Spree is `BusinessEntity`-driven (⚠️ and note that entity is the *operator's* identity
+   — see `intel/trends.md` #102 — so the seller's name has to come from the seller record, not from it).
+3. **Rule 4(6) importer disclosure** for imported goods: one more field, surfaced on the listing.
+4. **Post-purchase principal-address request flow**: an authenticated request path that releases the
+   seller's principal address, including headquarters and branches, to a buyer for dispute resolution. Log
+   every release — this one has an obvious abuse surface.
+5. **"Complete and updated throughout the relationship"**: a staleness job that re-asks sellers whose
+   details have aged, using Spree's `Seller Requirements` re-ask mechanism (the same mechanism that re-asks
+   terms after an effective date).
+
+**Phase 2 — after the date, priced as adapter work:** confirmation against Indian registers (GSTIN, MCA /
+CIN). ★ **Build-not-integrate, and say so in the estimate.** `laravel-company-lookup`'s 32 registries are
+EU-weighted and **whether any Indian register is included was not verified** — do not assume it.
+
+⚠️ **Verify the rule numbers against Gazette G.S.R. 789(E) before putting them in a client document.**
+Sources disagree on the invoice clause's numbering and this pass could not read the Gazette.
+
+## Pattern 100 — The LATAM trader record sold as fraud control, not compliance
+
+**Problem.** No LATAM analogue of Art. 30 or INFORM was located. A compliance-framed pitch therefore has no
+buyer, no deadline and no regulator — and will not close.
+
+★ **But the data is already there. CNPJ (Brazil) and RFC (Mexico) are mandatory, state-issued, check-digit
+business identifiers that marketplaces already collect to trade. LATAM is the only region on this plane
+where ONE national identifier replaces the EU's 27 heterogeneous trade registers — the verification problem
+is structurally EASIER here than in Europe.**
+
+**Recipe.**
+
+1. **Validate offline first.** CNPJ and RFC both carry check digits. Implement the check-digit validation
+   locally — **this alone removes a meaningful share of junk and fraudulent registrations at zero marginal
+   cost and with no dependency on anyone.** Extend `opensanctions/rigour`'s identifier-validator pattern
+   rather than inventing a structure.
+2. **Confirm against the public lookup surface** for each identifier, storing response + timestamp as
+   evidence.
+3. **Model the record in FollowTheMoney** (`Company`, `Identification`), so the output is portable into any
+   screening or graph tooling later instead of being trapped in a bespoke table.
+4. **Screen through self-hosted `yente`.**
+5. **Target the exemption.** ⚠️ Mexico's RFC is **not** universal — Amazon's own portal states Remote
+   Fulfillment and cross-border self-fulfilment sellers **do not** need one. **That cross-border long tail
+   is the unverified population and therefore the actual risk concentration. Scope the engagement there.**
+6. **Sell it against chargebacks, counterfeit listings and tax exposure** — losses the marketplace already
+   books — **not against a regulator that does not exist.** Same engineering, different buyer, different
+   business case.
+7. ★ **Publish it permissively.** The plane's reader-built tier is unlicensed (`opensanctions/gleif`) or
+   retired (`kyb-graph-old`). A CNPJ/RFC validator-and-lookup adapter under MIT would be the region's
+   missing primitive, and declining to repeat that defect costs nothing.
+
+## Anti-patterns added 2026-12-04 (pass 25)
+
+- **Pricing "DSA Art. 30 compliance" as one line item.** The article requires four unlike confirmations —
+  sanctions (solved, MIT, free), entity identity (nearly solved), trade register (expensive), bank account
+  (**impossible without a licence**). One price for four problems is wrong on all four. **Price the
+  confirmations, never the article.** (`intel/trends.md` #100)
+- **Showing bank-account verification as development work.** It is a *licensed act*: a regulated activity no
+  budget or codebase substitutes for. It is a partnership line item. (#101)
+- **Trusting a star count without the fork count.** `DevnorsAI/devnors-data-python` has 954★ and **3 forks**
+  (★:fork = 318) against 2.4–5.7 for every genuine repo on this plane. **Compute ★:fork; above ~50 on a
+  three-figure star count, treat the stars as unevidenced.** (#104)
+- **Reading `registration_number` as trader data.** In Spree it hangs off `BusinessEntity` — *"a company the
+  store sells as"* — the **marketplace operator's** invoicing identity. The field whose name matches the duty
+  belongs to the opposite party. (#102)
+- **Concluding coverage from a code-search count.** Dokan returns 63 hits for `seller verification`; all
+  sample to paid-module promotion. Third consecutive pass where counts misled and sampling corrected.
+- **Treating `NOASSERTION` as a weak permissive signal.** It resolved to clean MIT here (`opencheck`,
+  defect #20) and to AGPL-3.0 in media-73, within weeks. It is an absence of information with **no
+  direction**. Open and read every instance — and this pass left `medusajs/medusa` unresolved and said so
+  rather than guessing.
+- **Selling an "Art. 30 equivalent" in North America or LATAM.** INFORM is a consumer-protection/stolen-goods
+  statute whose disclosure runs to the *buyer*; LATAM has no such duty at all. Different artefact, or none.
+- **Claiming the GLEIF LEI data is CC0.** The AWS Open Data mirror says CC0; GLEIF's own pages point to its
+  LEI Data Terms of Use. Free-of-charge bulk download is not in doubt; **redistribution is, and the mirror is
+  not the licensor.**
+
+## Method notes added 2026-12-04 (pass 25)
+
+- **Search the register, not the regulation.** Querying the plane's formal vocabulary (`trader traceability`,
+  `INFORM Consumers`) returned 0 in-KB and mostly vendor SEO on the web. The tools surfaced under the
+  practitioner's words — `KYB`, `company registry`, `legal entity identifier`, `GLEIF`. **Second
+  confirmation of the media-73 rule: the formal vocabulary of a regulated plane is the worst query for
+  finding its tools, because the tools are named by the people who use them.**
+- **Sort foundations by the register, not by the duty.** Doing so made the controlled comparison visible in
+  one table; sorting by layer or licence would have hidden it.
+- **Cite gate types by NAME, never by ordinal.** retail-24 called its addition the sixth gate; media-73
+  called its addition the seventh, counting a different six. Both were locally right; the union is nine.
+  **An ordinal assigned inside one KB is not a fleet fact.** (#101)
+- **A one-day repo is a publication, not a project.** `SouthBowyerTug/gazette-osint-company-registries`
+  (73★) was created and last pushed on the same day. Check `created_at` against `pushed_at` before treating
+  a repo as maintained.
+- **`search/code` with `repo:` is the cheap substitute for cloning.** It measured six platforms, two of them
+  ~1 GB, in a handful of calls — but it returns **counts that mislead**, so every count that mattered was
+  resolved to paths and then to file contents.

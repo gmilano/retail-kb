@@ -3088,3 +3088,78 @@ hashes, ordered exactly by holder-string length: 1,069 (Rami Atrouni) · 1,070 (
 **Apache OFBiz and Dolibarr were not searched on this plane** (OFBiz surfaced as the strongest Apache-licensed
 retail ERP in the general sweep but was not probed for lease or turnover-rent capability). **Korean, Japanese
 and Chinese domestic lease tooling was not searched.** Unknowns, not zeros.
+
+## 2026-12-04 (pass 25) — the marketplace trader-traceability plane: foundations sorted by which register they confirm against, because that is the only variable that predicts the licence
+
+The duty is one duty. It requires four separate confirmations — **identity, tax registration, trade-register
+entry, and bank account** — and the open-source supply for each tracks **how open the register is**, not
+the duty. Sorting the foundations any other way hides the finding.
+
+### Layer 0 — the named schema, and why this plane has permissive supply at all
+
+| Repo | Licence (bytes · sha256) | ★ / forks | Last commit | Role |
+|---|---|---|---|---|
+| [opensanctions/followthemoney](https://github.com/opensanctions/followthemoney) | MIT (1,148 B · `1fafc45578ac`) | 128★ / 28f | 2026-12-04 | **The named schema of the plane.** Data model + processing tools for investigative entity graphs: `Company`, `Person`, `Ownership`, `Directorship`, `Address`, `Identification` |
+| [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | MIT (1,208 B · `f5c67549666b`) | 893★ / 205f | 2026-12-04 | The dataset and its crawlers — international sanctions, persons of interest, politically exposed persons. 205 forks, the healthiest fork count on the plane |
+| [opensanctions/yente](https://github.com/opensanctions/yente) | MIT (1,092 B · `880bac983029`) | 191★ / 78f | 2026-12-04 | Self-hostable matching API over the above. **Bulk matching** is the operative feature: a marketplace's whole trader table screened in one pass |
+| [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) | MIT (1,126 B · `6c053c96eadc`) | 275★ / 52f | 2026-11-24 | Entity resolution across FtM streams |
+| [opensanctions/rigour](https://github.com/opensanctions/rigour) | MIT (1,093 B · `099eeaff53a6`) | 74★ / 10f | 2026-12-03 | Name/language/identifier cleaning and validation |
+| [WebOfTrust/vLEI](https://github.com/WebOfTrust/vLEI) | Apache-2.0 (11,357 B · `c71d239df917`) | 40★ / 15f | 2026-10-15 | Open specifications for GLEIF **verifiable** LEIs — the cryptographic path to a trader credential that does not need a lookup at all |
+
+**Six rows, all permissive, all maintained, three of them pushed on the day of this pass.** This is the
+densest permissive commons any retail compliance plane in this KB has produced.
+
+★ **AND IT IS A POSITIVE CONFIRMATION OF THE MEDIA-73 LAW, WHICH HAD ONLY BEEN TESTED NEGATIVELY.**
+Media-73 concluded: *the open offer follows the existence of a named schema, not the existence of a duty* —
+evidenced by 27 EU media-ownership mandates with no common schema producing **zero** permissive tools.
+Here the antecedent is satisfied: **FollowTheMoney is a named, documented, permissively licensed schema, and
+the permissive estate around it is six repos deep and alive today.** Same law, opposite sign, and it holds.
+
+### Layer 1 — the collect side: the commerce platforms that hold the trader record
+
+| Repo | Licence (bytes · sha256) | ★ | Last commit | What it contributes to the duty |
+|---|---|---|---|---|
+| [spree/spree](https://github.com/spree/spree) | BSD-3-Clause (1,628 B · `01cd1df0e8d9`) | 15,872★ | 2026-12-04 | ★ **The only open platform with a real seller-approval gate.** Configurable `Seller Requirements` checklist, seven built-in requirements, six extensible types incl. `Document` upload and `Required custom fields`. See `verticals/solutions.md` for what the seven actually are |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | MIT (1,078 B · `a76aa4a4405c`) | 28,458★ | 2026-12-04 | Laravel commerce; marketplace is a separate extension. `company registration number` → 38 code hits, `seller verification` → 24 |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause (1,562 B · `70e2aa445120`) | 23,634★ | 2026-12-04 | GraphQL commerce core. `tax identification` → 26 hits, **`seller verification` → 0, `company registration number` → 0**. Not a marketplace product |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | MIT (1,069 B · `54714fe4d2c1`) | 8,579★ | 2026-12-04 | Symfony commerce. `company registration number` → 65 hits, overwhelmingly B2B customer/address scaffolding |
+| [getdokan/dokan](https://github.com/getdokan/dokan) | **none at root** (`develop` is the default branch) | 285★ | 2026-12-04 | The WordPress multi-vendor marketplace by install base. **Measured in `includes/Registration.php`: a vendor registers with `fname`, `lname`, `phone`, `shopname`. Four fields. No tax ID, no trade-register number, no company number, no bank account** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | `NOASSERTION` (not resolved this pass — flagged, see below) | 37,632★ | 2026-12-04 | Largest by stars. `tax identification` → 0, `seller verification` → 1 |
+
+**Six rows.** ⚠️ **Honest gap: `medusajs/medusa`'s `NOASSERTION` was NOT opened and read this pass.** The
+media-73 rule says every instance must be, and I ran out of plane to do it on a repo that is peripheral to
+the finding. **It is recorded as unresolved, not as permissive, and it is the first task of the next retail
+pass that touches the platform layer.**
+
+### Layer 2 — the register adapters, and this is where the licence quality falls off a cliff
+
+| Repo | Licence | ★ | Last commit | Note |
+|---|---|---|---|---|
+| [intragile/laravel-company-lookup](https://github.com/intragile/laravel-company-lookup) | MIT (1,071 B · `8be27cc5bd26`) | 7★ | 2026-11-10 | 32 official registries incl. EU VIES + GLEIF. **The best register fan-out on the plane has seven stars** |
+| [opensanctions/gleif](https://github.com/opensanctions/gleif) | **none at root** | 7★ | 2022-12-05 | LEI concatenated files → FollowTheMoney. The exact adapter needed, unlicensed and four years cold |
+| [pudo-attic/opensanctions-kyb-graph-old](https://github.com/pudo-attic/opensanctions-kyb-graph-old) | MIT | 8★ | 2023-10-01 | Corporate registries → FtM. Retired by its author (`-attic`, `-old`) |
+
+★ **THE CONTROLLED COMPARISON, AND IT IS INSIDE A SINGLE DUTY — WHICH MAKES IT TIGHTER THAN ANY
+CROSS-JURISDICTION COMPARISON THIS FLEET HAS RUN.** One obligation, four required confirmations, four
+registers of different openness, four completely different supply outcomes:
+
+| Required confirmation | The register | How open | Permissive open-source supply |
+|---|---|---|---|
+| **Sanctions / PEP status** | OpenSanctions + source lists | Fully open, redistributable | **Six MIT repos, 893★ flagship, pushed today** |
+| **Legal entity identity** | GLEIF LEI (≈3.16 M records, daily files, XML/CSV/JSON) | Free of charge, bulk-downloadable | **Four permissive repos** — `pygleif`, `gleif-mcp-server`, `vLEI`, `laravel-company-lookup` |
+| **Trade-register entry** | 27+ national company registers, mostly per-document fees | Closed or metered | **Three repos: one 7★, one unlicensed, one retired.** Effectively nothing |
+| **Bank account** | The banking system | Requires being a licensed/regulated entity | **Zero. Structurally impossible in the commons** |
+
+**Same duty. Same deadline. Same jurisdictions. The supply varies by ~6 repos to 0, and the only variable
+that moves with it is how open the register is.** Not the duty, not the penalty, not the number of
+jurisdictions, not the deadline.
+
+★ **FORMULATION — and it refines the fleet law rather than repeating it: PERMISSIVE SUPPLY TRACKS THE
+ACCESSIBILITY OF THE REGISTER BEING CONFIRMED AGAINST, ONE CONFIRMATION AT A TIME. Therefore the unit of
+market analysis for a compliance plane is NOT the duty. It is each individual confirmation the duty
+requires.** A proposal priced against "DSA Art. 30 compliance" prices four unlike problems as one and will
+be wrong on all four. Price the confirmations.
+
+**FALSIFIER REGISTERED:** a maintained, permissively licensed, multi-jurisdiction **trade-register** client
+appearing while those registers stay metered — or the EU's own Business Registers Interconnection System
+opening to bulk access and permissive tooling **failing** to appear within ~12 months.

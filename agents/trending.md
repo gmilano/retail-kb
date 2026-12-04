@@ -10,6 +10,31 @@ updated: 2026-12-04
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-04 (pass 25) — the trader-traceability plane: eight permissive agents that all confirm, and none that collects
+
+**New this week on this plane.** Every agent-side artefact found is a **confirmation** tool — it takes an
+identity and checks it against a register. Not one **collects** a trader record from a seller. The collect
+side is in the commerce platforms (`repos/trending.md`), and nothing joins them.
+
+| Repo | Licence (bytes · sha256) | ★/forks | Last commit | Note |
+|---|---|---|---|---|
+| [opensanctions/yente](https://github.com/opensanctions/yente) | MIT (1,092 B · `880bac983029`) | 191★/78f | **2026-12-04** | Bulk entity matching API. Pushed the day of this pass |
+| [opensanctions/rigour](https://github.com/opensanctions/rigour) | MIT (1,093 B · `099eeaff53a6`) | 74★/10f | 2026-12-03 | Identifier validators — cheapest win on the plane |
+| [StephenAbbott/opencheck](https://github.com/StephenAbbott/opencheck) | MIT (1,262 B · `8aa4a7d8acec`) ⚠️ API says `NOASSERTION` | 27★/2f | **2026-12-04** | CDD via LEI + open corporate + open sanctions data. Licence defect #20 |
+| [ggravlingen/pygleif](https://github.com/ggravlingen/pygleif) | MIT (1,063 B · `0ab58b875c5d`) | 23★/4f | 2026-12-01 | GLEIF API client |
+| [olgasafonova/gleif-mcp-server](https://github.com/olgasafonova/gleif-mcp-server) | MIT (1,070 B · `205310498f6f`) | 8★/4f | 2026-11-30 | **Only agent-native register lookup on the plane.** MCP over GLEIF, in Go |
+| [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) | MIT (1,126 B · `6c053c96eadc`) | 275★/52f | 2026-11-24 | Entity resolution |
+| [intragile/laravel-company-lookup](https://github.com/intragile/laravel-company-lookup) | MIT (1,071 B · `8be27cc5bd26`) | 7★/1f | 2026-11-10 | 32 official registries incl. EU VIES + GLEIF |
+| [sophymarine/openregistry](https://github.com/sophymarine/openregistry) | Apache-2.0 (11,358 B · `cfc7749b96f6`) | 24★/3f | 2026-10-16 | MCP + API over directors and shareholders |
+
+**Eight real rows. Eight is what exists at this licence quality.**
+
+⚠️ **Excluded on measurement, not taste:** `DevnorsAI/devnors-data-python` (954★/**3 forks**) and
+`devnors-data-mcp` (882★/**3 forks**) topped the `company registry` query. ★:fork of **318** and **294**
+against **2.4–5.7** for every genuine repo here. **Stars unevidenced; kept out of the tables.**
+`Rastaman4e/-1` (83★, a NICEHASH terms-of-service document) was the top hit for `legal entity identifier` —
+the same repo media-73 caught in another industry.
+
 ## 2026-12-04 (pass 24) — the occupancy plane: 16 repos cloned, and the only code that names the retail number says it is not tracked
 
 **The measurement that defines the week.** Across 16 cloned repositories, every mention of percentage /
