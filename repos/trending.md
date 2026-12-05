@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,79 @@ updated: 2026-12-04
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-05 (pass 26) — the consumer-credit infrastructure plane: seven commerce platforms, and `annual percentage rate` is zero in every one of them
+
+**Infrastructure and platform side.** CCD2 (applied **2026-11-20**) regulates the **merchant's own** deferred
+payment, not just the third-party BNPL button. So the question for this file is narrow and answerable: **can
+the open commerce layer hold a credit agreement?** It was measured across seven platforms with
+`search/code` and every count that mattered was resolved to paths.
+
+| Repo | Licence | ★ | `installment` | `BNPL` | **`annual percentage rate`** | **`credit agreement`** |
+|---|---|---|---|---|---|---|
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | GPL-3.0 | 9,700★+ | 5 | **22** | **0** | **0** |
+| [spree/spree](https://github.com/spree/spree) | BSD-3-Clause | 15,872★ | **20** | 4 | **0** | **0** |
+| [magento/magento2](https://github.com/magento/magento2) | OSL-3.0/AFL-3.0 | 11,900★+ | 9 | 0 | **0** | **0** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | MIT + EE carve-out | 37,000★+ | 1 | 0 | **0** | **0** |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause | 23,634★ | 1 | 0 | **0** | **0** |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | MIT | 8,579★ | 0 | 0 | **0** | **0** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | MIT | 28,458★ | 0 | 0 | **0** | **0** |
+
+**Seven platforms. `annual percentage rate` 0/7. `credit agreement` 0/7. Both at exact zero, with no
+exceptions.**
+
+★ **THE MEASUREMENT OF THE WEEK, and it is what the counts conceal.** Every non-zero cell was resolved to
+file paths:
+
+- **WooCommerce's 22 `BNPL` hits** centre on
+  `plugins/woocommerce/client/admin/client/task-lists/fills/PaymentGatewaySuggestions/components/WCPayBNPL/Suggestion.js`
+  — **and its `suggestion.scss`.** This is an **onboarding widget that suggests the merchant switch on
+  WooPayments BNPL.** The platform's richest seam of BNPL vocabulary is a **marketing surface and a
+  stylesheet.**
+- **Spree's 20 `installment` hits** are Stripe/PayPal provider code, **VCR cassette fixtures**
+  (`spec/vcr/create_payment_intent.yml` and seven siblings) and `docs/integrations/payments/stripe.mdx`. The
+  only model-layer hit is `payment_method_rules/order_total_rule.rb` — a rule that **shows or hides a payment
+  method by basket total.**
+- **Magento's 9** are all `Magento/Paypal/Model/SmartButtonConfig.php` and `ButtonStyles.php`: the **CSS of
+  the "Pay in 4" button.**
+
+⇒ **The open commerce layer models buy-now-pay-later as a BUTTON, a BUTTON'S STYLESHEET, or an UPSELL NUDGE.
+Not one of the seven models it as a credit agreement.** And CCD2 regulates precisely the case where there is
+no third-party button to delegate to — the retailer's own deferred payment. **The platform tier is at exact
+zero for the only variant the new EU law puts on the retailer.**
+
+**Fourth consecutive pass where a keyword census would have scored a plane as covered by the very artefact
+that proves it is not** (retail-23, -24, -25, now -26). The rule is no longer a caution; it is this KB's most
+reliable measurement.
+
+### The register side, which is where the permissive code actually lives
+
+| Repo | Licence (bytes · sha256) | ★/forks | Created | Last commit | What was measured |
+|---|---|---|---|---|---|
+| [apache/fineract](https://github.com/apache/fineract) | **Apache-2.0** via `LICENSE_SOURCE` 12,314 B · `ebcf7d0c2c06` + `LICENSE_RELEASE` 12,386 B · `64462b2d76ac`. ⚠️ **`LICENSE`/`LICENSE.md`/`LICENSE.txt`/`COPYING` all 404 — licence defect #21** | 2,701★/3,050f | 2015-12-22 | **2026-12-04** | 140,331 KB Java. `annualNominalInterestRate` **36**, `annual percentage rate` **2** — **one prose doc, one code comment on an interest-rate-FREQUENCY picklist.** No APR engine |
+| [moov-io/metro2](https://github.com/moov-io/metro2) | **Apache-2.0** (11,357 B · `c71d239df917` — **sha-identical to `WebOfTrust/vLEI` in retail-25**) | 131★/59f | 2020-06-01 | **2026-12-04** | **Cloned: 161 files.** `pkg/file`, `pkg/lib/constants.go`, `pkg/server`, `cmd/metro2`, `api/openapi.yaml`, fuzz corpora, CodeQL. Reader, writer **and validator** |
+| [teamupstart/metro_2](https://github.com/teamupstart/metro_2) | **MIT** (1,074 B · `c72b5e52af9a`) | 23★/20f | **2014-08-28** | 2026-11-11 | Ruby. **Twelve years maintained** |
+| [openMF/web-app](https://github.com/openMF/web-app) | **MPL-2.0** | 406★/1,075f | 2018-05-22 | **2026-12-05** | 1,004,496 KB. Mifos X UI. File-level copyleft |
+| [FinAegis/core-banking-prototype-laravel](https://github.com/FinAegis/core-banking-prototype-laravel) | **Apache-2.0** (11,344 B · `c8d8607c1371`) | 214★/61f | 2024-08-14 | **2026-12-04** | 46,056 KB PHP, 61 DDD domains, event sourcing. Self-described **prototype** |
+| [klarna/react-native-klarna-inapp-sdk](https://github.com/klarna/react-native-klarna-inapp-sdk) | **Apache-2.0** (11,343 B · `15d690e6d39d`) | 28★/— | — | 2026-11-12 | ★ **The vendor open-sources the INTEGRATION under Apache-2.0 and none of the credit logic.** Klarna's other SDKs (`kco_rest_php`, `kco-mobile-sdk`, `kco_rest_dotnet`) are Apache-2.0 and **all marked DEPRECATED or MOVED** |
+| [Genie-sa/better-auth-bnpl](https://github.com/Genie-sa/better-auth-bnpl) | **MIT** (1,067 B · `e35a9c99ac02`) | 14★/2f | 2026-04-26 | 2026-11-21 | 524 KB TypeScript. Checkout/webhooks/orders for **Tabby and Tamara** — the only MENA-specific BNPL artefact found |
+| [getsan4u/loan-origination-system](https://github.com/getsan4u/loan-origination-system) | **Apache-2.0** (11,616 B · `52771ff926a8`, canonical + prepended DigiFi copyright) | 31★/105f | 2019-08-08 | 2019-08-07 | 119,797 KB. **Seven years cold.** ★:fork **0.30** |
+
+**Eight real rows, 8 of 8 re-resolved live with `git ls-remote` at publish time, 0 dead. 27 of 27 slugs
+verified across the whole pass, 0 dead.**
+
+⚠️ **`DevnorsAI`-style star inflation did NOT recur here, but its mirror image did.** `getsan4u`
+(31★/105 forks) and `openMF/web-app` (406★/1,075 forks) both have **more forks than stars**. retail-25's rule
+catches ★:fork **above** ~50; this is the inverse ratio and it means something different. **`openMF` is a
+Google-Summer-of-Code project — the forks are contributors. `getsan4u` is an abandoned commercial product
+dump — the forks are people who took a copy.** ⇒ **A fork-heavy ratio is not a fraud signal. Read
+`created_at` against `pushed_at` to tell a teaching corpus from a corpse.**
+
+⚠️ **Not opened this pass and recorded as such:** `woocommerce/woocommerce`, `magento/magento2`,
+`Sylius/Sylius` and `bagisto/bagisto` were measured by `search/code` and **not cloned.** Their star counts
+above are approximate and taken from search metadata, not re-read; the **code-search counts are first-hand**
+and the paths were resolved. Spree's, Saleor's and Medusa's star counts carry over from retail-25, where they
+were verified.
 
 ## 2026-12-04 (pass 25) — the trader-traceability infrastructure plane: Dokan registers a trader on four fields, and Spree's 145 matching hits belong to the wrong party
 

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -4158,3 +4158,213 @@ is structurally EASIER here than in Europe.**
 - **`search/code` with `repo:` is the cheap substitute for cloning.** It measured six platforms, two of them
   ~1 GB, in a handful of calls — but it returns **counts that mislead**, so every count that mattered was
   resolved to paths and then to file contents.
+
+## Pattern 101 — The APR kernel (EMEA): build the one number nine platforms do not have, and make it the asset
+
+**The gap, measured.** `annual percentage rate` returns **zero hits** across `apache/fineract`, `odoo/odoo`,
+`frappe/erpnext`, `frappe/lending`, `spree/spree`, `saleor/saleor`, `medusajs/medusa`, `Sylius/Sylius`,
+`bagisto/bagisto`, `woocommerce/woocommerce` and `magento/magento2`. The single repository on GitHub that
+calls itself an APR/TAEG engine, `AlaGio/apr-taeg-calculator`, was cloned: **two files, 136 B of README, no
+code.** CCD2 Art. 4 and **Annex III** make this figure mandatory in every consumer-credit disclosure in the
+Union.
+
+**Wire it like this.**
+
+1. **Schedule layer — reuse, do not write.** Take [`roniemartinez/amortization`](https://github.com/roniemartinez/amortization)
+   (MIT, 1,071 B · `c662350c2e45`, 29★, pushed 2026-11-30) for Python, or
+   [`timmson/loan-schedule.js`](https://github.com/timmson/loan-schedule.js) (MIT, 1,068 B · `c4870c9fe9d1`,
+   pushed 2026-12-01) for TypeScript. Both are maintained this month. **Decide flat vs reducing balance
+   explicitly** — [`zung-ai/zung-loan-schedule`](https://github.com/zung-ai/zung-loan-schedule) (MIT, 33 KB)
+   is the smallest artefact that implements both and is worth reading for that reason alone.
+2. **APR layer — this is the new code and it is small.** Annex III defines APR as the rate that equates the
+   present value of drawdowns to the present value of repayments and charges. It is a **root-find on an
+   irregular cash-flow series**: build the dated cash-flow vector (including fees, insurance where
+   conditional, and any charge the directive makes includible), then solve with bisection or Brent. **Budget
+   days, not weeks — and budget the test suite as the real deliverable.**
+3. **Test layer — this is where the money is and where everyone will cut.** The APR is a **publicly failable
+   test** (`intel/trends.md` #107 criterion (c)): a regulator, a competitor or a consumer group can recompute
+   it. Build a **golden-case corpus** from the directive's own worked examples plus the national
+   implementations in scope, and version it alongside the member-state requirements register from Pattern 102.
+4. **Disclosure layer.** Render the SECCI from the same cash-flow object that produced the APR, so the form
+   and the rate cannot drift. **Never compute the APR in one service and typeset the form in another.**
+5. **Ledger layer.** Hang all of it off **Fineract** (Apache-2.0) as product + schedule + accrual +
+   accounting. `annualNominalInterestRate` is already modelled in 36 places; you are adding the statutory rate
+   beside the nominal one, not replacing it.
+
+★ **Why this is an asset and not a cost line.** It is a **small, testable, jurisdiction-parameterised kernel
+that nine major open platforms lack and every EU creditor needs.** Build it once, licence-clean, and it is
+reusable across every EMEA consumer-credit engagement. **This is the single most reusable artefact identified
+in the last four retail passes.**
+
+⚠️ **Do not claim Annex III conformance from a formula alone.** The includible-charges question is where
+national implementations diverge, and that is a legal determination per member state, not arithmetic.
+
+## Pattern 102 — The member-state requirements register (EMEA): sell the moving target, because it is moving
+
+**The fact that creates this pattern.** CCD2 applies from **2026-11-20** and **23 of 27** member states missed
+transposition; the Commission issued **reasoned opinions to 16** in **October 2026**; as of **2026-11-17**
+EUR-Lex reportedly listed **no national measures for eight states** (Spain, the Netherlands, Poland, Bulgaria,
+Cyprus, Luxembourg, Portugal, Romania). Ecommerce Europe asked for a one-year delay and **was refused**.
+
+**So a pan-European retailer cannot build one rulebook, and the rulebook it needs changes as laws land.**
+
+1. **Versioned requirements register as data, never as code.** One row per (member state × product × article),
+   with: the national instrument and its date, the Art. 2 exemption analysis, the includible-charges rule for
+   APR, the national Art. 31 rate or cost cap, the withdrawal mechanics under Art. 26, and the **evidence
+   owner**. Model it the way Pattern 93 modelled a lease: **make the law the configuration.**
+2. **Seed it from the only open gap analysis in existence.**
+   [`liamles22/credit-scoring-ccd2-v2`](https://github.com/liamles22/credit-scoring-ccd2-v2) (MIT, 1,062 B ·
+   `5d4a87218c7d`) ships `reports/ccd2_gap_assessment.md` — a 5,949 B article-by-article map of Arts. 10–11,
+   14, 18(1)–(9), 19, 26 and 31 with a **status per requirement** (`partial` / `not evidenced` / `outside
+   scope`). **Lift its structure, cite it, and keep its honesty: its own verdict is "Compliance cannot be
+   established."**
+3. **Drive the engine from the register.** Fineract product definitions, the Pattern 101 APR parameters and
+   the SECCI template all read the same rows. A new member state is a row, a redeploy and a golden-case
+   addition — **not a release.**
+4. **Bill it as a retainer.** Eight un-notified states, infringement proceedings in flight and national caps
+   still landing. **This is the most durable revenue shape on the plane and the only one that survives
+   contact with the directive's actual rollout.**
+
+⚠️ **Never present the register as legal advice, and never let an arbitrary affordability threshold be
+described as a statutory rule** — the `liamles22` next-steps section makes exactly this warning and it is
+correct.
+
+## Pattern 103 — Furnish the file, not the form (North America): the half with a machine on the other end
+
+**Why this is the North America recipe.** The US consumer-credit duty with permissive supply is not
+disclosure, it is **furnishing**: reporting the account to Equifax, Experian, TransUnion and Innovis in
+**Metro 2**. Four machine counterparties must parse what you send, and that is exactly why the code exists
+(`intel/trends.md` #107).
+
+1. **Writer and validator.** [`moov-io/metro2`](https://github.com/moov-io/metro2) — **Apache-2.0**, 11,357 B ·
+   `c71d239df917`, 131★, pushed **2026-12-04**. Cloned and inspected: 161 files of Go, `pkg/file`,
+   `pkg/lib/constants.go`, `pkg/server`, `cmd/metro2`, `api/openapi.yaml`, **fuzz corpora** and CodeQL. Run it
+   as a sidecar service behind its own OpenAPI, and **use its validator on your own output before
+   transmission** — that is the half most implementations skip.
+2. **Ruby estates.** [`teamupstart/metro_2`](https://github.com/teamupstart/metro_2) — MIT, 1,074 B ·
+   `c72b5e52af9a`, maintained since **2014** and committed **2026-11-11**. Twelve years of maintenance is the
+   durability argument you want in front of a risk committee.
+3. **The remediation path is the commercial opening.** `andrew-goad/metro2-remediation-sandbox` (MIT, pushed
+   **2026-12-05**) simulates **how a bank corrects credit reporting after an error** — the dispute and
+   correction cycle, which is where furnisher liability actually bites. ⚠️ **1★, and not cloned this pass.
+   Verify before building on it.**
+4. **Keep the state licensing question separate from the engineering.** **New York and Illinois are the only
+   states with enacted BNPL licensing laws**; New York's rules were still **proposed, not final**, with a
+   reported **16% rate cap** and a **45-day** application window after effectiveness, and the law commences
+   **180 days after finalisation**. **A licence is not a build. Show it as a precondition on the plan, never
+   as a work package.**
+
+⚠️ **Do not sell "CCD2 compliance" in North America.** There is no federal BNPL disclosure regime — the CFPB's
+interpretive rule was **withdrawn**. The sellable artefact here is **furnishing accuracy and dispute
+remediation**, which is pure engineering against a published format.
+
+## Pattern 104 — The instalment record the retailer already owns (LATAM + APAC): sell it as the ledger, not as compliance
+
+**Why the framing inverts here.** LATAM has the largest instalment-retail base on earth — `meses sin
+intereses`, `crediário`, `cuotas` — and **the least BNPL-specific regulation**: Mexico's Ley Fintech (2018)
+has no BNPL regime, and Brazil's **Pix Parcelado** formalises the behaviour without a card. APAC is the
+opposite: **Australia has regulated BNPL as a low-cost credit contract since 2025-06-10**, with an Australian
+Credit Licence, reg. 69G fee caps, AFCA membership and a **90→120-day** extended assessment window; **South
+Korea caps BNPL at about KRW 300,000 per customer and a provider's credit at 15% of prior-quarter payments**;
+Singapore runs an industry Code of Conduct under MAS oversight.
+
+**One build, two sales stories, because the artefact is the same object.**
+
+1. **Model the credit agreement as a first-class entity, because no commerce platform does.** Across seven
+   open commerce platforms `credit agreement` returns **zero** and `annual percentage rate` returns **zero**;
+   the `installment` and `BNPL` hits resolve to **Stripe/PayPal provider code, VCR fixtures, button CSS and an
+   upsell widget** (`repos/trending.md`, this pass). **The record does not exist in the platform. Write it.**
+2. **Get the arithmetic from a Brazilian-authored library.**
+   [`yanomateus/loan-calculator`](https://github.com/yanomateus/loan-calculator) — MIT, 1,070 B ·
+   `1c7c2c76f26e`, 127 KB Python — ships **PMT, amortization schedules and a grossup solver.** ★ **Grossup is
+   the `crediário` arithmetic specifically**: it is how a Brazilian retailer embeds financing cost into the
+   displayed instalment. **This is the plane's clearest instance of LATAM-origin code fitting a LATAM duty.**
+3. **Sell it in LATAM as margin and receivables control, never as compliance.** There is no duty to comply
+   with. The buyer's problem is **which instalment plans are profitable, what the implied financing cost is,
+   and what the receivable is worth** — Pattern 100's framing, applied to credit instead of to trader records.
+4. **Sell the same object in APAC as the licence evidence pack.** Australia's regime needs the assessment
+   record, the 120-day window, the fee-cap arithmetic against reg. 69G and the AFCA complaint trail. **Same
+   entity, same schedule engine, different reports.**
+5. **Where a scoring layer is needed, start from `ing-bank/skorecard`** (MIT, 1,077 B · `5b4446d870c9`, 116★)
+   rather than a scratch model: it is the only artefact on this plane published by a supervised EU bank, and
+   provenance is itself an argument. Pair it with
+   [`jstephenj14/Monotonic-WOE-Binning-Algorithm`](https://github.com/jstephenj14/Monotonic-WOE-Binning-Algorithm)
+   (MIT, 1,067 B · `061d4f195917`, 119★) because **monotonicity is what makes a reason code survive a model
+   refit** — see the anti-pattern below.
+
+⚠️ **Do not reuse a US-trained model as the LATAM or APAC decision engine.** Every open model on this plane is
+fitted on Lending Club data; `liamles22`'s own gap assessment names this as its central limitation.
+
+## Anti-patterns added 2026-12-05 (pass 26)
+
+- **Tabling a repository from its description.** `AlaGio/apr-taeg-calculator` describes itself as an
+  "Open-source engine to calculate APR (Annual Percentage Rate / TAEG)" and **contains two files and 136
+  bytes of README with no code.** It is the most on-plane repository in existence by description and the
+  emptiest by content. **Clone before tabling. Always.** (`agents/top.md`, this pass)
+- **Reading "no licence file at root" as unlicensed.** `apache/fineract` returns 404 on `LICENSE`,
+  `LICENSE.md`, `LICENSE.txt`, `COPYING` and `LICENCE` and is Apache-2.0 under `LICENSE_SOURCE` (12,314 B) and
+  `LICENSE_RELEASE` (12,386 B). **Licence defect #21.** Add those filenames to the probe. Its 749 B
+  `APACHE_LICENSETEXT.md` is the per-file source header, **not** the licence, and misleads the other way.
+- **Trusting an acronym query because the acronym is long.** media-74 ruled a four-letter regulatory acronym
+  has no collision. **`SECCI` (five letters) returned 4,632 repositories and ZERO relevant, because it is the
+  stem of `sección`; `ESIS` (four) returned 32 in-repo hits and zero relevant; `TAEG` returned 510, all
+  Secureworks Taegis and the Korean flag.** ⇒ **Length does not predict collision. Substring-containment in a
+  common word of any language in the corpus does — and this KB queries in Spanish by default, so the risk is
+  structural here.**
+- **Pricing "BNPL compliance" as one EMEA deliverable.** The retailer's own deferred payment is **regulated
+  credit in the EU** (CCD2, 50-day / 14-day scope) and the merchant **and the broker are exempt in the UK**
+  (FCA, from 2026-07-15). Same product, opposite obliged party, four months apart. **Price the jurisdiction.**
+- **Promising Fineract computes the APR.** It models `annualNominalInterestRate` in 36 places and mentions
+  `annual percentage rate` twice — once in prose docs, once as **a code comment on an interest-rate-frequency
+  picklist** (`LoanDropdownReadPlatformServiceImpl.java:114`). **The ledger is free; the statutory rate is new
+  build.**
+- **Offering Odoo as the starting point.** Its 216 `installment` hits resolve to `addons/account_payment/i18n/*.po`
+  **translation catalogues**. There is no loan or credit module.
+- **Assuming ERPNext still has lending.** It was deprecated in v14 and **deleted in v15**
+  (`erpnext/patches/v15_0/remove_loan_management_module.py`). It lives on as `frappe/lending`, a separate
+  **GPL-3.0** app. A client on v13 has it; a client on v15 does not. **Say which in the SOW.**
+- **Shipping reason codes that move.** `liamles22`'s own validation finds **the first reason code changes
+  across refits for about 10% of sampled cases.** CCD2 Art. 18(8) requires an explanation of the assessment.
+  **An explanation that is not stable across a model refit is not an explanation.** Constrain monotonicity and
+  pin the explanation to a model version.
+- **Quoting a BNPL market figure without saying what it measures.** 2026 global GMV estimates span **~$526B
+  to ~$680B** because sources mix core BNPL GMV, card-linked instalments and broader definitions; provider
+  **revenue** is a different number again (~$28B for 2026 on one estimate). **State the measure or state a
+  range.**
+
+## Method notes added 2026-12-05 (pass 26)
+
+- **Isolate ONE precondition by holding the others constant, in the same industry and the same week.** The
+  Metro 2 vs CCD2 comparison in `intel/trends.md` #107 works because (a), (c), (d) and (e) hold on both sides
+  and only the counterparty differs. **A two-region comparison inside one plane is worth more than a
+  five-region survey across three.**
+- **★ Go looking for the counter-example before publishing the rule.** `AnaCredit` was queried *specifically
+  to try to break* this pass's headline finding, and it nearly did: machine-ingested, obliged, dated,
+  formatted — and **6 repos, all 0★, all unlicensed.** Reporting it forced the better explanation (obliged-
+  population purchasing power) and **reconciled this pass with healthcare-22 on a single variable.** A finding
+  that has not been shot at is not a finding.
+- **Search the practitioner's word, then the regulator's, and record which worked.** Third confirmation of the
+  media-73 rule: `trader traceability`-style formal vocabulary fails. Here the formal terms (`SECCI`,
+  `consumer credit directive`, `pre-contractual information`) returned 0, 1 and 0 — **and that was the
+  finding**, not a failed search. The practitioner's words (`credit scorecard`, `amortization schedule`,
+  `Metro 2`) returned the whole estate. **When the formal vocabulary returns nothing on a plane with a live
+  obligation, report the zero; do not reach for a different query and call it coverage.**
+- **Resolve every count to paths, then read the file.** `woocommerce` 22 `BNPL` hits → an onboarding
+  suggestion widget **and its stylesheet**; `magento` 9 `installment` hits → PayPal **button styles**;
+  `odoo` 216 → **`.po` files**; `fineract` 2 `annual percentage rate` → **a comment**. **Four platforms, four
+  counts, four nothings.** Fourth consecutive pass where a count misled and path resolution corrected it.
+- **A deprecation patch filename is a finding.** `remove_loan_management_module.py` and
+  `show_loan_management_deprecation_warning.py` told the whole ERPNext story in two paths, faster than any
+  changelog or clone. **Grep the patch directory of any platform before concluding it never had a
+  capability** — absence and withdrawal are different facts with different commercial consequences.
+- **Read `created_at` against `pushed_at`, and read fork:star in BOTH directions.** retail-25's rule catches
+  ★:fork **above** ~50 (unevidenced stars). The inverse ratio means something else entirely:
+  `openMF/web-app` at 406★/1,075f is a **Google Summer of Code** project whose forks are contributors;
+  `getsan4u/loan-origination-system` at 31★/105f is an **abandoned commercial dump** whose forks are copies.
+  **Same ratio shape, opposite interpretation; the dates decide.**
+- **The Apache-2.0 canonical band is now settled — stop re-deriving it.** Five independent measurements with
+  `APPENDIX` present and grant verbs intact: **11,337 / 11,343 / 11,344 / 11,357 / 11,358 B.** Treat
+  11,337–11,358 B as canonical. Over-complete variants seen: **11,616 B** (canonical + prepended copyright) and
+  **12,314 / 12,386 B** (ASF source/release split). GPL-3.0 canonical confirmed again at **35,149 B**
+  (`frappe/lending`, sha `3972dc9744f6`), matching media-74's measurement in another industry. **And the
+  governing rule still holds: the byte count narrows the candidate set and never identifies the licence.**

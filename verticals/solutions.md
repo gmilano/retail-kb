@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1535,3 +1535,63 @@ scored this plane as covered by the field that proves it is not. **Read the mode
 **HONEST GAPS:** no multi-vendor *extension* was measured (Bagisto Marketplace, Sylius plugins, Marketplace
 for Medusa) — only the cores. WooCommerce itself, Magento/Adobe Commerce open source, and PrestaShop were
 not searched. Odoo was not re-searched this pass; pass 24 measured it on an adjacent plane.
+
+## 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane: the platform layer has the instalment schedule, has never had the statutory rate, and the biggest ERP took lending OUT
+
+The "Odoo pattern" — take a real, customisable platform and put AI on top — **fails on this plane for a
+reason no previous retail pass has recorded: the entry-level platform had this capability and REMOVED it.**
+
+### The platform tier, measured rather than described
+
+| Platform | Repo | Licence (bytes · sha256) | ★/forks | Last commit | The consumer-credit capability, verified by resolving code hits to paths |
+|---|---|---|---|---|---|
+| **Apache Fineract** | [apache/fineract](https://github.com/apache/fineract) | **Apache-2.0** — `LICENSE_SOURCE` 12,314 B · `ebcf7d0c2c06`, `LICENSE_RELEASE` 12,386 B · `64462b2d76ac`. ⚠️ **the five standard licence filenames all 404** (defect #21) | 2,701★/3,050f | **2026-12-04** | ✅ **The only permissive platform on the plane.** Full loan product, schedule, charges, accrual and accounting, 140,331 KB of Java. ⚠️ `annualNominalInterestRate` **36 hits**, `annual percentage rate` **2** — one prose doc and **one code comment on an interest-rate-FREQUENCY picklist**. **The ledger is there; the statutory rate is not.** |
+| **Mifos X** (UI over Fineract) | [openMF/web-app](https://github.com/openMF/web-app) | **MPL-2.0** | 406★/1,075f | **2026-12-05** | Angular/TS back-office, 1,004,496 KB. **File-level copyleft: modified files must be released, unmodified ones need not.** Workable inside a client deployment and a real question for a hosted Globant product — weaker than Apache, far weaker a constraint than AGPL |
+| **Frappe Lending** | [frappe/lending](https://github.com/frappe/lending) | **GPL-3.0** (35,149 B · `3972dc9744f6` — **same canonical GPL-3.0 fingerprint media-74 measured on `Goseimyr/openTTPA`**) | 374★/343f | **2026-12-04** | ⚠️ **This is where ERPNext's lending went.** 13,104 KB Python, `installment` **49 hits**. `annual percentage rate` **0**, `amortization` **0**, `credit agreement` **0**. **GPL-3.0 invites the managed-service argument — fine inside a client's walls, a real problem as a hosted multi-tenant Globant product** |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | GPL-3.0 | — | — | 🔴 **LENDING WAS DEPRECATED AND THEN DELETED.** The top `loan` hits in the tree are literally `erpnext/patches/v14_0/show_loan_management_deprecation_warning.py` and **`erpnext/patches/v15_0/remove_loan_management_module.py`**. `annual percentage rate` **0** |
+| **Odoo** (Community) | [odoo/odoo](https://github.com/odoo/odoo) | LGPL-3.0 | — | — | 🔴 **No loan or credit module at all.** `installment` returns **216 hits** and they resolve to **`addons/account_payment/i18n/*.po` translation catalogues** (Indonesian, Albanian, Icelandic, Afrikaans, Gujarati, Vietnamese, Bosnian…) plus `payment_paymob/models/payment_provider.py`. `loan` returns **177** and they resolve to **CLA documents, coding-guideline markdown and more `.po` files**. `annual percentage rate` **0** |
+| **FinAegis** (reference) | [FinAegis/core-banking-prototype-laravel](https://github.com/FinAegis/core-banking-prototype-laravel) | **Apache-2.0** (11,344 B · `c8d8607c1371`) | 214★/61f | **2026-12-04** | 46,056 KB PHP, 61 DDD domains, event sourcing. **Self-described prototype** — adopt the domain decomposition, not the runtime |
+
+★ **Across nine codebases — seven commerce platforms (`repos/trending.md` this pass), two ERPs, and the one
+dedicated open lending application — `annual percentage rate` returns ZERO. Without exception.** The figure
+that CCD2 Art. 4 and Annex III make mandatory in every single consumer-credit disclosure in the European
+Union does not appear anywhere in the open platform layer.
+
+### ★ The new failure mode: retreat, not absence
+
+Pass 21 found a platform layer that **held the till but not the eligibility list**. Pass 24 found it at
+**exact zero**. Pass 25 found it holding **the gate with the wrong defaults**. This pass finds something new:
+**ERPNext shipped Loan Management, deprecated it in v14, and deleted it in v15.** The capability was present
+and was withdrawn into a separate GPL-3.0 application.
+
+**Why this matters commercially and not just as trivia.** It means the plane's absence is not immaturity that
+time will fix. A maintainer group with 374★ of demand looked at consumer lending inside a general ERP and
+**moved it behind a stronger copyleft licence and a separate install.** Lending is being treated as a
+regulated specialism rather than an ERP feature — which is correct, and which is exactly why the "customise
+the platform" play is weaker here than on any plane this KB has surveyed.
+
+### Entry recommendation, and it has a licence caveat rather than a maturity caveat
+
+- **Where the client self-hosts and self-operates:** **Apache Fineract.** Apache-2.0, 2,701★, committed the
+  day before this pass, and the only permissive option. **Budget the APR engine and the disclosure generator
+  as new build** — they are not in it, and the measurement above is first-hand.
+- **Where Globant must RUN the service:** Fineract still, and **not** `frappe/lending` (GPL-3.0) or
+  `openMF/web-app` (MPL-2.0) as the core. Keep both as reference implementations. MPL's per-file obligation
+  is survivable; GPL-3.0 on a hosted multi-tenant product is the same argument this KB refused in passes 13,
+  19 and 25.
+- **Where the client is already on ERPNext:** `frappe/lending` is the pragmatic route and the licence cost is
+  the client's, exactly as pass 10 concluded for `saschafo/packaging_compliance`. **State in the SOW that
+  ERPNext core no longer contains this module**, because a client on v13 will have it and a client on v15
+  will not.
+- **Never** present Odoo as a starting point on this plane. Its 216 `installment` hits are translation
+  strings for a payment provider's name.
+
+### The proprietary layer, named for honesty
+
+The platforms that do implement CCD2 disclosure and APR are vendor products — the European BNPL and
+consumer-credit providers themselves (Klarna, Riverty, Mondu for B2B) and the core-banking and
+loan-origination vendors. ⚠️ **Klarna publishes its integration SDKs under Apache-2.0 and none of its credit
+logic** — `klarna/react-native-klarna-inapp-sdk` (11,343 B · `15d690e6d39d`, 28★, 2026-11-12) is live and
+`kco_rest_php`, `kco-mobile-sdk` and `kco_rest_dotnet` are all Apache-2.0 and all marked DEPRECATED or MOVED.
+**The vendor gives away the button and keeps the agreement. That is the same boundary the commons shows, drawn
+by the opposite party for the opposite reason.**

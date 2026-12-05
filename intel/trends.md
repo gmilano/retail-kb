@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -3866,3 +3866,195 @@ being the most-starred hits of the plane's broadest query.
 lists the LEI dataset as **CC0**; GLEIF's own pages point to its **LEI Data Terms of Use**. **Do not tell a
 client the LEI data is CC0 on the strength of the mirror.** The free-of-charge daily bulk download is not in
 doubt; the redistribution right is.
+
+## Added 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane: credit extended at the checkout, regulated 15 days ago, and the mandated number exists nowhere in open source
+
+### 106. The tenth gate type, and the first where the gate is a DOCUMENT HANDED TO A PERSON
+
+Pass 25 closed with a method note worth obeying: **cite gate types by name, never by ordinal**, because an
+ordinal assigned inside one KB is not a fleet fact. So: this is the **pre-contractual disclosure gate**.
+
+Every previous retail gate was a permission, a registration, a certificate, a licensed act or an approval
+granted by an institution. This one is discharged by **giving the consumer a document before they sign** —
+the Standard European Consumer Credit Information form, plus the APR computed to the Annex III formula, plus
+adequate explanations under Art. 14. **Nobody collects it. No regulator parses it. No counterparty validates
+it.** A compliant PDF, generated once per application and never read by a machine, fully discharges the duty.
+
+**The dates are hard and they have already passed:**
+
+| Instrument | Status | Date |
+|---|---|---|
+| **Directive (EU) 2023/2225 (CCD2)** | **In application** | **2026-11-20** (transposition was due 2025-11-20) |
+| **UK: FCA regulation of Deferred Payment Credit**, PS26/1 | **In force** | **2026-07-15** |
+| **Australia: BNPL as low-cost credit contracts**, NCCP Act | **In force** | **2025-06-10** |
+| **Sweden: SFS 2026:1011** + credit/BNPL gambling-funding ban | In force | 2026-11-20 / 2026-04-01 |
+| **New York: BNPL lender licensing** (signed 2025-05-09) | **Proposed rules, not final** | effective 180 days after finalisation |
+| **US federal: CFPB BNPL interpretive rule** | **WITHDRAWN** | — |
+
+### 107. ★ THE FINDING: a duty discharged toward a MACHINE produces permissive code; a duty discharged toward a PERSON does not — and the counter-example that nearly killed this and sharpened it instead
+
+financial-22's T133 and healthcare-22's Trend 42 hold that a dated obligation produces permissive code only
+with (a) a machine-readable artefact, (b) a counterparty obliged to ingest, (c) a publicly failable test, and
+(d) an obliged party that is itself a software producer. media-74 proposed a fifth: (e) the channel must
+actually be open.
+
+**This plane isolates (b) better than anything the fleet has measured, because it holds (a), (c), (d) and (e)
+roughly constant across two regions in the same industry in the same calendar year.**
+
+| | North America: **Metro 2** furnishing | EMEA: **CCD2** pre-contractual disclosure |
+|---|---|---|
+| Machine-readable artefact (a) | Fixed-width record spec | APR defined by **formula** in Annex III; SECCI a prescribed form — **(a) holds on both** |
+| Counterparty obliged to ingest (b) | **Equifax, Experian, TransUnion, Innovis — four institutions, all machines** | **The consumer. A human being.** |
+| Publicly failable test (c) | A malformed file is rejected | A wrong APR is actionable — **(c) holds on both** |
+| Obliged party a software producer (d) | Any creditor, incl. fintechs | Any creditor, incl. fintechs — **(d) holds on both** |
+| Channel open (e) | Yes | **Yes — the duty applied 15 days before this measurement** |
+| **Permissive supply, measured** | **`moov-io/metro2` Apache-2.0 131★ pushed 2026-12-04; `teamupstart/metro_2` MIT, maintained since 2014** | **`pre-contractual information credit` → 0 repos. `consumer credit directive` → 1 repo, 0★, created the day the directive applied. The one self-described APR engine contains 136 B of README and no code** |
+
+⇒ **Proposed sharpening of (b): the obliged ingester must be a MACHINE.** A duty satisfied by handing a human
+a document terminates in a PDF; no parser ever has to agree with another parser, so no shared implementation
+is worth writing. A duty satisfied by transmitting a file to an institution requires two independent parsers
+to agree, and that is what a permissive library is *for*.
+
+⚠️ **AND HERE IS THE COUNTER-EXAMPLE, WHICH WAS TESTED ON PURPOSE AND IS REPORTED BECAUSE IT NEARLY REFUTES
+THE ABOVE. `AnaCredit` → 6 repositories, ALL ZERO STARS, ALL UNLICENSED.** AnaCredit is the ECB's granular
+credit reporting: a machine-readable artefact, a defined format, national central banks obliged to ingest,
+hard dates, in force for years. On the rule as just stated it should have permissive supply. **It has none.**
+
+**What separates Metro 2 from AnaCredit is not the counterparty — both are machines. It is the OBLIGED
+POPULATION:**
+
+- **Metro 2 furnishers:** every creditor, debt buyer, utility, fintech, credit-repair shop and consumer
+  advocate in the United States. Tens of thousands of parties, **mostly small, mostly unregulated, many
+  unable to buy a vendor stack** — and the consumer-dispute side needs to *validate* the same file, which is
+  why `moov-io/metro2` ships a **validator** and fuzz corpora rather than just a writer.
+- **AnaCredit reporters:** a few thousand supervised credit institutions, **uniformly regulated, every one of
+  them already running a purchased regulatory-reporting platform.**
+
+⇒ **THIS RECONCILES healthcare-22 WITH THIS PASS ON A SINGLE VARIABLE. healthcare-22 found an obligation
+producing VENDOR REVENUE instead of a commons. This pass found one producing a commons. The difference is
+whether the obliged population CAN AFFORD TO BUY.** A duty laid on a small, heterogeneous, partly unregulated
+population generates permissive code. A duty laid on a small, uniform, well-capitalised and supervised
+population generates invoices. **The artefact's machine-readability determines whether code is POSSIBLE; the
+obliged population's purchasing power determines whether it is OPEN.**
+
+**Falsifiable prediction for the next retail pass.** If a member state requires SECCI-equivalent data to be
+**transmitted to a mandatory credit register** in a defined format — Belgium's CKP at the National Bank, or
+France's FICP — permissive supply should appear in **that** member state before any other, because that
+converts the human recipient into a machine one. If it does not appear there either, the population-purchasing-
+power term above is doing all the work and the machine-recipient term should be dropped rather than kept.
+
+### 108. The arithmetic the market wants is solved 64 times over; the arithmetic the law requires is solved zero times
+
+| Query | Repositories | Best star count | Content |
+|---|---|---|---|
+| `amortization schedule` | **772** | 29★ MIT, maintained 2026-11-30 | Six independent MIT libraries in Python, Java, PHP, JS and TS |
+| `annual percentage rate loan` | **12** | **2★** | **One repo with any code at all** (`brenobaptista/apr-service`, 0★, dormant since 2023, not written to Annex III) |
+
+Both are closed-form arithmetic of comparable difficulty. The instalment schedule is **what the lender wants
+to show the customer**; the APR is **what the regulator makes the lender show.** Open source built the first
+exhaustively and the second not once.
+
+★ **This inverts retail-15 (the landed-cost plane), which found "the arithmetic is solved, the judgement is
+unlicensed."** Here the *judgement* layer is the rich one — `amphibian-dev/toad` 528★ MIT,
+`ing-bank/skorecard` 116★ MIT published by a supervised bank, `itlubber/scorecardpipeline` 267★ MIT — and the
+**mandated arithmetic is the hole.** ⇒ **Do not generalise "arithmetic is cheap, judgement is dear." The
+predictor is not difficulty and not judgement: it is whether anyone is OBLIGED TO CHECK THE ANSWER.**
+
+### 109. The same product, and the retailer is inside the duty in the EU and outside it in the UK
+
+This is the sharpest regional inversion this KB has recorded, because it is **one product, two regimes, four
+months apart, and the obliged party swaps.**
+
+- **EU (CCD2, from 2026-11-20):** third-party BNPL is regulated credit, **and so is the supplier's own
+  deferred payment** where the price is payable within 50 days — reportedly tightened to **14 days** for a
+  seller that is not an SME and sells online at a distance, with a third party permitted neither to offer nor
+  to buy the credit. **The retailer itself can be the regulated creditor.**
+- **UK (FCA, from 2026-07-15):** the FCA regulates **lenders** offering DPC to finance merchant purchases.
+  **Merchants offering their own DPC directly are NOT regulated, and BROKING of DPC is exempt.** Pre-15-July
+  agreements stay unregulated.
+
+⇒ **The same retailer, offering the same pay-in-3, is a regulated creditor in Dublin and an unregulated
+merchant in Belfast.** Any proposal that prices "BNPL compliance" as one deliverable across EMEA is wrong on
+both sides of the Irish Sea. **Price the jurisdiction, never the product.**
+
+### 110. Twenty-three of twenty-seven member states missed the transposition deadline, and the application date did not move
+
+⚠️ **Secondary sources only; `eur-lex.europa.eu` was not reachable from this network (see the channel gap
+below).**
+
+- **23 of 27** member states missed the 2025-11-20 transposition deadline.
+- The Commission sent **letters of formal notice to 23** states in **January 2026** and **reasoned opinions to
+  16** in **October 2026**. ★ **This figure is corroborated first-hand**: `liamles22/credit-scoring-ccd2-v2`'s
+  gap assessment cites the Commission's October 2026 infringement package for "incomplete notification of
+  transposition by 16 member states at that date," and that file was read in full.
+- **Ecommerce Europe and national associations formally asked for a one-year extension to 2027. The
+  Commission refused; the application date held at 2026-11-20.**
+- As of **2026-11-17**, EUR-Lex reportedly listed **no national measures for eight states**: **Spain, the
+  Netherlands, Poland, Bulgaria, Cyprus, Luxembourg, Portugal and Romania.** ⚠️ The reporting source itself
+  cautions that missing notification does not prove a missing law. **Treat as a notification gap, not a
+  compliance gap.**
+- Adopted and dated: **Germany** (BGBl. 2026 I Nr. 139, published 2026-05-18), **Italy** (Legislative Decree
+  212 of 2025-12-31), **Austria** (VKrÄG 2026), **Sweden** (SFS 2026:1011).
+
+⇒ **The commercial consequence runs the opposite way to intuition.** An in-force directive with eight
+un-notified member states means a pan-European retailer **cannot build one rulebook** and must hold a
+per-member-state requirements register that changes as laws land. **That is a recurring engagement, not a
+project** — and it is the most durable revenue shape on this plane.
+
+### 111. Where this plane sits against agentic commerce, which is moving the opposite way
+
+Checkout is migrating **off** the retailer: Google's Universal Commerce Protocol with a "Buy for me" button
+for selected US retailers, Meta's Facebook checkout on the Agentic Commerce Protocol, and OpenAI phasing out
+in-chat Instant Checkout in favour of third-party apps. Bain's late-2026 read is the one to quote in a
+pitch: consumers **trust retailer-owned agents about three times more** to complete a transaction, and Bain
+advises retailers to keep control of checkout, data and fulfilment or be commoditised.
+
+⇒ **The tension is exact and it is a selling point.** Agentic commerce pulls the checkout toward a platform
+intermediary at the same moment CCD2 pulls **credit liability** back onto the retailer that offers its own
+deferred payment. **A retailer can outsource the checkout surface and still be the regulated creditor.** Say
+this plainly in a CCD2 engagement: the button can move; the duty does not follow it.
+
+### 112. Regional AI-retail adoption, this pass — and the gap that must be stated rather than implied
+
+⚠️ **The mandated query `top open source AI agents retail 2026 github MIT` returned NOTHING retail-specific.**
+It surfaced general agent frameworks only (OpenHands, browser-use, LangChain, Agno, DeerFlow). Recorded so no
+later pass re-runs it expecting a retail answer: **the roundup corpus has no retail vertical.** Likewise
+`github trending retail AI 2026` surfaced SourceForge directory pages and Shopify marketing, and the only
+MIT retail-AI project it named (`upsidelab/enthusiast`) was **not verified this pass**.
+
+- **North America:** federal BNPL oversight **receded** (CFPB interpretive rule withdrawn); the action moved
+  to the states, with **New York and Illinois the only two with enacted BNPL licensing laws** as of mid-2026.
+- **EMEA:** the densest regulation and the thinnest supply. Also the only live consumer-litigation signal:
+  Dutch consumer group **SMC** is preparing a class action against **Klarna** over inadequate
+  creditworthiness checks (Klarna disputes it; **no formal claim filed** at the time of reporting).
+- **APAC:** the most mature BNPL credit regime anywhere — Australia since **2025-06-10**. Singapore runs an
+  industry **Code of Conduct** under MAS oversight rather than a statute. **South Korea caps BNPL at about
+  KRW 300,000 per customer** and caps a provider's credit at **15% of prior-quarter payments**. South Korea's
+  AI framework law took effect **January 2026** (a pilot year with limited enforcement); Vietnam's AI law
+  **2026-03-01**; Taiwan's AI Basic Act passed **December 2025**.
+- **LATAM:** the largest installed base of instalment retail on earth and the least BNPL-specific regulation.
+  **Mexico's Ley Fintech (2018) contains no BNPL-specific regime**; `meses sin intereses` is contractual and
+  card-scheme practice, not statute. Brazil's **Pix Parcelado** formalises the behaviour without a card.
+  ⚠️ A claim that Brazil's Central Bank requires BNPL providers to register as payment institutions under
+  **Resolution 80/2021** appeared in one vendor blog and **could not be confirmed against a BCB source — it is
+  NOT propagated as fact.**
+
+### ⚠️ Channel gap — one cheap probe, stated and not re-litigated
+
+legal-25 settled the cause and media-74 spent one curl loop; this pass did the same. **`eur-lex.europa.eu`
+was not reachable; `raw.githubusercontent.com` returned 200 in the same session.** **Fifteenth consecutive
+fleet pass without a primary regulatory instrument.**
+
+**Honest consequence:** every regulatory date, article number and figure in pass 26 is a **search result with
+a named source**, not a byte-read — CCD2's application date and its 50-day/14-day supplier-credit scope; the
+FCA's 2026-07-15 start, merchant and broking exemptions and temporary-permissions window (15 May–1 July
+2026); Australia's 2025-06-10 commencement, Australian Credit Licence requirement, reg. 69G fee caps and the
+90→120-day assessment window; ASIC RG 281; the NY law of 2025-05-09 and its proposed 16% rate cap and 45-day
+transition; the CFPB withdrawal; Korea's KRW 300,000 and 15% caps; Sweden's SFS 2026:1011; the German,
+Italian and Austrian transposing instruments; the 23/27, 23-notice and 16-reasoned-opinion counts.
+
+★ **By contrast, EVERY repository fact in pass 26 is first-hand:** 27 of 27 slugs re-resolved with
+`git ls-remote` (0 dead), 21 licence files read by bytes with sha256, three repos **cloned and listed**
+(`moov-io/metro2` 161 files, `liamles22/credit-scoring-ccd2-v2` 159 files, `AlaGio/apr-taeg-calculator`
+**2 files**), the Fineract APR site read line by line, and every code-search count that mattered resolved to
+paths.

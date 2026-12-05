@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3163,3 +3163,94 @@ be wrong on all four. Price the confirmations.
 **FALSIFIER REGISTERED:** a maintained, permissively licensed, multi-jurisdiction **trade-register** client
 appearing while those registers stay metered — or the EU's own Business Registers Interconnection System
 opening to bulk access and permissive tooling **failing** to appear within ~12 months.
+
+## 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane: foundations sorted by WHO RECEIVES the mandated artefact, because that is the only variable that predicts the licence
+
+Pass 25 sorted by the register being confirmed. This pass sorts by **who the duty hands the document to**,
+because on this plane that single variable separates a maintained Apache-2.0 estate from nothing at all.
+
+### Tier 1 — the duty transmits a FILE to an INSTITUTION (North America: Metro 2) → permissive, maintained, old
+
+| Repo | Licence (bytes · sha256) | ★/forks | Created | Last commit | Verified first-hand |
+|---|---|---|---|---|---|
+| [moov-io/metro2](https://github.com/moov-io/metro2) | **Apache-2.0** (11,357 B · `c71d239df917`) | 131★/59f | 2020-06-01 | **2026-12-04** | **Cloned: 161 files, Go.** `pkg/file/`, `pkg/lib/constants.go`, `pkg/server/`, `cmd/metro2/`, `api/openapi.yaml`, **fuzz corpora under `test/fuzz/testdata/`**, CodeQL + zizmor + bench + release workflows. Reader, writer **and validator** of the consumer-credit reporting file. Production-grade |
+| [teamupstart/metro_2](https://github.com/teamupstart/metro_2) | **MIT** (1,074 B · `c72b5e52af9a`, LICENSE.txt, title line stripped) | 23★/20f | **2014-08-28** | 2026-11-11 | Ruby. **Twelve years old and still committed to this month.** The durability datum of the pass |
+
+**Two repos, two permissive licences, one of them a decade-plus continuously maintained.** Metro 2 is the
+format in which a US furnisher reports a consumer account to Equifax, Experian, TransUnion and Innovis. The
+specification is obtainable, the ingesting counterparty is a machine, and **four** institutions must parse
+what you send.
+
+### Tier 2 — the duty hands a FORM to a PERSON (EMEA: CCD2 SECCI + APR) → effectively nothing
+
+| Artefact the law mandates | Open-source supply, measured |
+|---|---|
+| **SECCI** (Standard European Consumer Credit Information, Arts. 10–11) | `pre-contractual information credit` → **TOTAL 0 repositories on GitHub.** Zero |
+| **APR / TAEG** (Art. 4 + Annex III formula) | `APR annual percentage rate loan` → **12 repos**, top star count **2**. The one claiming to be an engine, `AlaGio/apr-taeg-calculator`, is **two files and 136 B of README with no code** (cloned and verified) |
+| **Creditworthiness assessment** (Art. 18) | [liamles22/credit-scoring-ccd2-v2](https://github.com/liamles22/credit-scoring-ccd2-v2) — MIT (1,062 B · `5d4a87218c7d`), **0★**, created **2026-11-20**, the day the directive applied. 159 files. The **only** repo on GitHub matching `consumer credit directive` (total count **1**) |
+| **Right of withdrawal** (Art. 26), **database notification** (Art. 19) | Not found under any licence |
+
+★ **The asymmetry is the finding, and both sides were measured in the same hour of the same day.** Same
+industry, same calendar year, same obliged-party type (a creditor, frequently a fintech and therefore itself
+a software producer). **The duty with a machine recipient has 131★ of Apache-2.0 and a twelve-year-old MIT
+library. The duty with a human recipient has one zero-star notebook created on the day it came into force.**
+
+### Tier 3 — the platform that could hold the credit record, and the licence problem is a filename
+
+| Repo | Licence (bytes · sha256) | ★/forks | Size | Last commit | Verified first-hand |
+|---|---|---|---|---|---|
+| [apache/fineract](https://github.com/apache/fineract) | **Apache-2.0** — `LICENSE_SOURCE` 12,314 B · `ebcf7d0c2c06` and `LICENSE_RELEASE` 12,386 B · `64462b2d76ac`. ⚠️ **`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE` all 404.** Licence defect #21 | 2,701★/3,050f | 140,331 KB | **2026-12-04** | Java. The largest open-source lending platform there is. **`annualNominalInterestRate` → 36 hits. `annual percentage rate` → 2, and both were read: one is prose documentation, the other is a CODE COMMENT.** See below |
+| [openMF/web-app](https://github.com/openMF/web-app) | **MPL-2.0** | 406★/1,075f | 1,004,496 KB | **2026-12-05** | Mifos X web UI over Fineract. **File copyleft — per-file obligation, workable, but it is not MIT/Apache** |
+| [FinAegis/core-banking-prototype-laravel](https://github.com/FinAegis/core-banking-prototype-laravel) | **Apache-2.0** (11,344 B · `c8d8607c1371`, APPENDIX present) | 214★/61f | 46,056 KB | **2026-12-04** | PHP. 61 DDD domains, event sourcing. Its own name says **prototype**; treat as a reference architecture |
+| [getsan4u/loan-origination-system](https://github.com/getsan4u/loan-origination-system) | **Apache-2.0** (11,616 B · `52771ff926a8` — canonical plus a prepended *"Copyright 2019 The DigiFi Authors"*) | 31★/105f | 119,797 KB | 2019-08-07 | DigiFi LOS. **Seven years cold.** ★:fork is **0.30** — more forks than stars, the signature of an abandoned product dump, not of unevidenced stars |
+
+### ★ Fineract has no APR
+
+The one occurrence of `annual percentage rate` in Apache Fineract's source tree is at
+`fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/service/LoanDropdownReadPlatformServiceImpl.java:114`
+and it reads, in full:
+
+```java
+// support for monthly and annual percentage rate (MPR) and (APR)
+public List<EnumOptionData> retrieveInterestRateFrequencyTypeOptions() {
+    return Arrays.asList(interestRateFrequencyType(PeriodFrequencyType.MONTHS), interestRateFrequencyType(PeriodFrequencyType.YEARS),
+            interestRateFrequencyType(PeriodFrequencyType.WHOLE_TERM));
+}
+```
+
+**It is a comment on a picklist of interest-rate *frequencies*.** MONTHS, YEARS, WHOLE_TERM. Fineract models
+the **nominal** rate in 36 places and computes the **statutory** rate in none. ⇒ **In a CCD2 engagement,
+Fineract is the ledger and the product catalogue. The APR is yours to build, and so is the disclosure.**
+Price it that way.
+
+### Tier 4 — the arithmetic the market wanted, which is solved several times over
+
+| Repo | Licence (bytes · sha256) | ★/forks | Last commit | Note |
+|---|---|---|---|---|
+| [roniemartinez/amortization](https://github.com/roniemartinez/amortization) | MIT (1,071 B · `c662350c2e45`) | 29★/12f | 2026-11-30 | Python. Schedules, maintained |
+| [kfiku/LoanJS](https://github.com/kfiku/LoanJS) | MIT (1,100 B · `25b3db41e096`) | 30★/14f | 2023-07-25 | JS. Equal and decreasing instalments |
+| [yanomateus/loan-calculator](https://github.com/yanomateus/loan-calculator) | MIT (1,070 B · `1c7c2c76f26e`) | 23★/6f | 2022-07-16 | **PMT, amortization and a grossup solver.** Brazilian-authored; grossup is the `crediário` arithmetic |
+| [zung-ai/zung-loan-schedule](https://github.com/zung-ai/zung-loan-schedule) | MIT (1,064 B · `575414b2f87b`) | 15★/14f | 2026-09-28 | 33 KB. Flat **and** reducing balance, PHP + Node |
+| [ArtyomPanfutov/loan-amortization-calculator](https://github.com/ArtyomPanfutov/loan-amortization-calculator) | MIT (1,072 B · `6eebfcb0d5b3`) | 15★/8f | 2023-04-20 | Java. Early-repayment handling |
+| [timmson/loan-schedule.js](https://github.com/timmson/loan-schedule.js) | MIT (1,068 B · `c4870c9fe9d1`) | 12★/7f | **2026-12-01** | TypeScript, actively maintained |
+| [brenobaptista/apr-service](https://github.com/brenobaptista/apr-service) | MIT (1,070 B · `7095cd21702b`) | 0★/0f | 2023-04-11 | 278 KB TypeScript, vehicle-loan APR. **The only APR code found with any content at all**, and it is unstarred, dormant and not written to Annex III |
+
+★ **`amortization schedule` → 772 repositories. `annual percentage rate` → 12, of which one has content.**
+Both are closed-form arithmetic of comparable difficulty. **The schedule is what the lender wants to show the
+customer; the APR is what the regulator makes it show. Open source built the first 64 times over and the
+second not once.** This inverts retail-15, which found the arithmetic solved and the *judgement* unlicensed.
+Here the judgement layer is the rich one (528★ MIT scorecards) and **the mandated arithmetic is the hole.**
+
+### What was searched and found empty — declared, not hidden
+
+- `dunning collections arrears` → **TOTAL 0.** The arrears and forbearance path CCD2 Art. 35 mandates has no
+  open implementation under any licence.
+- `open banking account information affordability` → **TOTAL 0.** The obvious way to evidence Art. 18 living
+  expenses — read the bank account — has no permissive library joining those two ideas.
+- `credit register central bank reporting` → **TOTAL 0.**
+- `SCHUFA` → 31 repos, all scrapers, bots or WordPress mirrors; nothing usable. Germany is an honest zero.
+- **`AnaCredit` → 6 repos, ALL 0★, ALL UNLICENSED.** This is the pass's own counter-example and it is
+  discussed in `intel/trends.md` #107, because it nearly refutes the headline finding and ends up sharpening
+  it instead.
+- **Not searched, and it matters:** Japanese, Korean, Chinese and Arabic queries were not run. India's RBI
+  Digital Lending Directions were not reached by the regional query and were not separately searched.

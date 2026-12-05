@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1147,6 +1147,53 @@ has already been enforced.** Recipe 98.
 enforced by the FTC; it is not a platform-governance regime and its disclosure duty runs to the *buyer*, not
 to a regulator. **Gaps declared:** Canada and Mexico federal marketplace-seller rules were **not** searched;
 no state-level marketplace statute was reached.
+#### Added 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane in North America: the federal rule was withdrawn, and the only duty with open code sends a file to a machine
+
+⚠️ **Secondary sources only. `eur-lex.europa.eu` did not resolve from this network; US regulator sites were
+not probed. Every regulatory figure below is a search result with a named source. All repository facts are
+first-hand.**
+
+**The duty, and it moved backwards.** The **CFPB withdrew its 2024 interpretive rule** treating certain BNPL
+products as credit cards under Regulation Z. Federal BNPL-specific oversight has **receded**, not advanced.
+The action moved to the states: as of mid-2026, **New York and Illinois are the only two states with enacted
+BNPL-specific licensing laws.**
+
+**New York, which is the one to plan around.** Governor Hochul signed the enabling law on **2025-05-09** in
+the FY26 budget. DFS published proposed regulations on **2026-07-15** establishing a licensing framework —
+no person other than an exempt organisation may act as a BNPL lender without a licence; firms already
+operating must apply **within 45 days** of the effective date; loans would be subject to a **16% interest-rate
+limitation** consistent with New York's general usury law, plus fee restrictions and extensive disclosures.
+Comments closed **2026-09-14**. ⚠️ **The rule was NOT confirmed final by any source read, and the law
+commences 180 days after finalisation. It is a precondition on a plan, not a deadline.**
+
+★ **The one US consumer-credit duty with real permissive supply is not disclosure — it is FURNISHING.**
+Reporting a consumer account in **Metro 2** to Equifax, Experian, TransUnion and Innovis puts **four machine
+counterparties** on the other end of the duty, and the commons responded accordingly:
+
+- [`moov-io/metro2`](https://github.com/moov-io/metro2) — **Apache-2.0** (11,357 B · `c71d239df917`), 131★/59f,
+  pushed **2026-12-04**. **Cloned: 161 files of Go** with `pkg/file`, `pkg/lib/constants.go`, `pkg/server`,
+  `cmd/metro2`, `api/openapi.yaml`, fuzz corpora and CodeQL. Reader, writer **and validator**.
+- [`teamupstart/metro_2`](https://github.com/teamupstart/metro_2) — **MIT** (1,074 B · `c72b5e52af9a`), 23★/20f,
+  created **2014-08-28**, committed **2026-11-11**. **Twelve years of continuous maintenance.**
+- [`andrew-goad/metro2-remediation-sandbox`](https://github.com/andrew-goad/metro2-remediation-sandbox) — MIT,
+  1★, 5,517 KB, created 2026-04-14, pushed **2026-12-05**. Simulates how a bank **corrects** credit reporting
+  after an error. ⚠️ **1★ and not cloned this pass — verify before building on it.**
+
+**Supply, and the direction of origin is the opposite of retail-25's.** Pass 25 found the US duty sharpest and
+the estate European. **Here the US duty has the only maintained permissive estate on the plane, and it is
+American in origin** (Moov is a US fintech-infrastructure project). The predictor is the same one media-73
+named: **a published, named, machine-ingested schema produces open supply.**
+
+**Opportunity in North America.** The buyer is a retailer or marketplace running its own instalment or
+deferred-payment programme and furnishing — or failing to furnish — to the bureaus. **The sellable artefact is
+furnishing accuracy plus dispute remediation**, which is pure engineering against a published format with a
+validator already written. **Recipe 103.**
+
+⚠️ **Do not sell a "CCD2 equivalent" here.** There is no federal pre-contractual disclosure regime for BNPL
+and the interpretive rule that came closest was withdrawn. **Gaps declared:** Canada's provincial consumer-
+credit regimes and **Mexico's CNBV** were not searched on this plane; no state statute other than New York and
+Illinois was reached; the Illinois law's content was **not** read.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -2399,6 +2446,78 @@ VIES-first verification is the cheap, defensible, no-licence-needed core. Recipe
 **Gaps declared:** UK post-Brexit marketplace duties (Online Safety Act, Product Regulation and Metrology
 Act 2025) **not** reached; no Middle East or Africa instrument searched — **EMEA here means EU, and that is a
 stated limitation, not coverage.**
+#### Added 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane in EMEA: the hardest live duty on the plane, eight member states un-notified, and a supply of one zero-star repository
+
+⚠️ **Secondary sources only; `eur-lex.europa.eu` was unreachable from this network. All repository facts are
+first-hand.**
+
+★ **This is the densest regulation and the thinnest supply this KB has measured on any plane, and the duty is
+ALREADY LIVE.**
+
+**The duty.** **Directive (EU) 2023/2225 (CCD2) applied on 2026-11-20 — 15 days before this pass.** It brings
+third-party BNPL into regulated consumer credit **and reaches the supplier's own deferred payment** where the
+full price is payable within **50 days** of delivery; reportedly **14 days** where the seller is not an SME and
+sells online at a distance, with a third party permitted neither to offer nor to buy that credit. Credit
+agreements existing on 2026-11-20 remain under the old rules until they end. The mandated artefacts are the
+**SECCI** (Arts. 10–11), **adequate explanations** (Art. 14), the **APR to the Annex III formula** (Art. 4),
+the **creditworthiness assessment in the consumer's interest** (Art. 18), **automated-processing rights**
+(Art. 18(8)), **database-consultation notification** (Art. 19), **withdrawal** (Art. 26) and **national
+measures on excessive rates** (Art. 31).
+
+**The United Kingdom went the other way, four months earlier.** The **FCA began regulating deferred payment
+credit on 2026-07-15** (PS26/1). It regulates **lenders** financing merchant purchases — **merchants offering
+their own DPC directly are NOT regulated, and BROKING of DPC is exempt.** Agreements made before 2026-07-15
+remain unregulated. The temporary-permissions registration window ran **2026-05-15 to 2026-07-01** and is
+closed. BNPL is brought under the Consumer Duty with FOS access.
+
+⇒ ★ **The same retailer, offering the same pay-in-3, is a regulated creditor in Dublin and an unregulated
+merchant in Belfast.** See `intel/trends.md` #109. **No EMEA proposal may price this as one deliverable.**
+
+**Transposition, and the Commission did not blink.** **23 of 27** member states missed the 2025-11-20
+deadline. Letters of formal notice went to **23** in **January 2026**; **reasoned opinions to 16** in
+**October 2026** — ★ **this last figure is corroborated first-hand**, because `liamles22`'s
+`reports/ccd2_gap_assessment.md` cites the Commission's October 2026 infringement package for it and that file
+was read in full. **Ecommerce Europe and national associations formally requested a one-year extension to
+2027 and the Commission refused.** As of **2026-11-17**, EUR-Lex reportedly listed **no national measures for
+eight states: Spain, the Netherlands, Poland, Bulgaria, Cyprus, Luxembourg, Portugal and Romania** — ⚠️ the
+source itself warns that missing notification does not prove a missing law. **Treat as a notification gap.**
+Adopted and dated: **Germany** (BGBl. 2026 I Nr. 139, 2026-05-18), **Italy** (Legislative Decree 212 of
+2025-12-31), **Austria** (VKrÄG 2026), **Sweden** (SFS 2026:1011). Sweden additionally banned credit and BNPL
+as a funding source for licensed gambling from **2026-04-01**.
+
+**Supply, measured against the duty article by article, and it is the starkest table on the plane:**
+
+| Mandated artefact | Open-source supply |
+|---|---|
+| SECCI / pre-contractual information | `pre-contractual information credit` → **0 repositories** |
+| APR / TAEG (Annex III) | **12 repos, top 2★.** The only self-described engine, `AlaGio/apr-taeg-calculator`, is **2 files and 136 B of README with no code** (cloned) |
+| Creditworthiness (Art. 18) | [`liamles22/credit-scoring-ccd2-v2`](https://github.com/liamles22/credit-scoring-ccd2-v2) — MIT (1,062 B · `5d4a87218c7d`), **0★**, created **2026-11-20**, 159 files. The **only** repo on GitHub matching `consumer credit directive` |
+| Arrears / forbearance (Art. 35) | `dunning collections arrears` → **0 repositories** |
+| Withdrawal (Art. 26), Art. 19 notification | Not found under any licence |
+| Germany-specific | `SCHUFA` → 31 repos, all scrapers, bots or WordPress mirrors. **An honest zero** |
+
+**The MENA datum, and it is the only region-specific BNPL artefact found anywhere.**
+[`Genie-sa/better-auth-bnpl`](https://github.com/Genie-sa/better-auth-bnpl) — **MIT** (1,067 B ·
+`e35a9c99ac02`), 14★/2f, created 2026-04-26, pushed 2026-11-21, 524 KB TypeScript: checkout, webhooks, orders
+and admin flows for **Tabby and Tamara**. **Gulf BNPL has a permissive integration library and the EU does
+not.**
+
+**Litigation signal.** Dutch consumer group **SMC** is preparing a class action against **Klarna** over
+allegedly inadequate creditworthiness checks. Klarna disputes the allegations and **no formal claim had been
+filed** at the time of reporting. ⚠️ **Do not present this as a decided case.**
+
+**Opportunity in EMEA — and it is the best-shaped opportunity on this plane.** Two artefacts, both reusable:
+**(1) the APR kernel** (Recipe 101) — a small, testable, jurisdiction-parameterised component that **nine
+major open platforms lack and every EU creditor needs**; and **(2) the member-state requirements register**
+(Recipe 102) — billable as a retainer precisely because eight states are un-notified, infringement
+proceedings are live and national Art. 31 caps are still landing. **The licence position is favourable:
+Fineract is Apache-2.0 and the APR kernel is new code you own.**
+
+⚠️ **Gaps declared:** no primary text was read. Spain, the Netherlands and Poland were not checked against
+national sources. Belgium's CKP and France's FICP were **identified as the natural experiment for
+`intel/trends.md` #107's prediction and NOT searched** — that is the first task of the next retail pass on
+this plane.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -3623,6 +3742,69 @@ Vietnam, Taiwan, Australia and New Zealand marketplace-seller rules were **NOT**
 in particular is a known gap: the ACCC has an active interest in marketplace accountability and it was not
 searched. **An informed gap, declared: this section covers two countries of the region's dozen, and the
 reader should treat the other ten as unmeasured rather than empty.**
+#### Added 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane in APAC: the oldest BNPL credit regime on earth, three incompatible designs, and still no permissive code
+
+⚠️ **Secondary sources only. All repository facts are first-hand.**
+
+★ **APAC regulated this product before anyone else and has done it three different ways — a statute, a code
+of conduct, and a hard numeric cap. For a Globant engagement this is the region where the requirement is
+clearest and the open-source base is identical to everywhere else: nothing.**
+
+**Australia — the deepest regime, in force since 2025-06-10.** The **National Consumer Credit Protection Act**
+now treats BNPL as a **low-cost credit contract (LCCC)**. Measured consistently across sources:
+
+- A provider of credit under an LCCC **must hold and maintain an Australian Credit Licence.**
+- **Responsible lending obligations apply** to contracts entered on or after 2025-06-10, with **modified**
+  requirements for LCCCs — ★ **the assessment window for reasonable inquiries, verification and the
+  unsuitability assessment is extended from 90 days to 120 days.** That number is a system requirement, not
+  trivia: it sets the staleness tolerance of the affordability record.
+- **Fee caps live in reg. 69G** of the NCCP Regulations, assessed across all LCCCs between the same provider
+  and consumer in a 12-month fee period. **A BNPL contract that breaches the caps is still regulated — it just
+  loses the LCCC modifications.** ⚠️ One secondary source gives the caps as **A$200** in the first 12 months
+  and **A$125** thereafter; **this could not be confirmed against the regulation and is NOT propagated as
+  fact.**
+- **AFCA membership is mandatory** for all BNPL providers from 2025-06-10. ASIC published **Regulatory Guide
+  281** on low-cost credit contracts.
+
+**South Korea — regulation by arithmetic.** The revised **Electronic Financial Transactions Act** limits a
+BNPL customer to about **KRW 300,000** (~USD 300), caps a provider's total credit at **15% of prior-quarter
+payments**, and **prohibits BNPL from being used to repay personal financial debt.** ★ **This is the only
+regime on the plane whose primary control is a computable ceiling rather than a disclosure** — which makes it
+the easiest to implement correctly and the easiest to breach silently at scale.
+
+**Singapore — a code, not a statute.** MAS oversight alongside a FinTech Association **BNPL Code of Conduct**
+that caps consumer credit, standardises fees and prohibits excessive debt accumulation. **A code of conduct is
+an audit against a document, not a filing against a schema** — which by `intel/trends.md` #107 predicts the
+zero that was measured.
+
+**India — identified and not reached.** BNPL providers are reported to need stronger regulated lending
+partnerships or their own lending licences. ⚠️ **The RBI's Digital Lending Directions were NOT returned by the
+regional query and were NOT separately searched. This is an uninvestigated gap, not a refuted one.**
+
+**Adjacent AI regulation that lands on the same decision engine.** South Korea's **AI framework law took
+effect January 2026**, with the government signalling **2026 as a pilot period with limited enforcement**.
+**Vietnam's Law on Artificial Intelligence took effect 2026-03-01.** **Taiwan passed its AI Basic Act in
+December 2025.** ⇒ **An automated creditworthiness decision in Seoul is simultaneously a credit-law object and
+an AI-law object.** CCD2 Art. 18(8) has a structural counterpart here, and the reason-code stability problem
+(`compose/patterns.md` anti-patterns, this pass) is the same problem in both.
+
+**Supply, measured.** Nothing APAC-specific. The permissive estate an APAC build would draw on is the generic
+one: `ing-bank/skorecard` (MIT, 116★), `amphibian-dev/toad` (MIT, 528★),
+`jstephenj14/Monotonic-WOE-Binning-Algorithm` (MIT, 119★), plus a schedule library. **`annual percentage rate`
+is zero across all nine platforms examined, Australia included.**
+
+**Opportunity in APAC.** ★ **This is the region where the deliverable is a LICENCE EVIDENCE PACK rather than a
+disclosure generator.** Australia's regime wants the assessment record, the 120-day window, the reg. 69G fee
+arithmetic and the AFCA complaint trail — **all of which are the same credit-agreement entity Recipe 104
+builds, reported differently.** Korea wants a ceiling monitor: per-customer exposure against KRW 300,000 and
+provider exposure against 15% of prior-quarter payments, computed continuously. **Both are engineering against
+numbers, with no licensed-act problem and no legal-opinion dependency** — which makes APAC the fastest region
+on this plane to a defensible fixed price.
+
+⚠️ **Gaps declared:** **no Japanese, Korean, Chinese or Arabic query was run on this plane.** This is exactly
+the gap healthcare-22 found decisive in APAC and it is left open deliberately. Japan's Installment Sales Act,
+Indonesia, the Philippines, Thailand, Malaysia, Vietnam, Taiwan, Hong Kong and New Zealand were **not reached**.
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -4946,6 +5128,62 @@ Brazilian or Mexican instrument read. **Brazil's Digital ECA (Lei 15.211/2025) a
 encountered and concern AGE verification of buyers, not seller identity — adjacent to pass 13, NOT this
 plane, and deliberately not reopened here.** A claimed "Ley 2573 of 2026" surfaced in a vendor guide as
 Brazilian; it appears to be **Colombian** and is **not relied on**.
+#### Added 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane in LATAM: the world's largest instalment-retail base, the least BNPL regulation, and the only region whose own code fits its own duty
+
+⚠️ **Secondary sources only, and thinner here than in any other region on this plane. All repository facts are
+first-hand.**
+
+★ **The inversion that defines this region on this plane: LATAM has the deepest instalment culture on earth
+and almost no BNPL-specific law. Everywhere else on this plane the duty leads and the code is missing. Here
+there is no duty — and LATAM-origin permissive code exists anyway.**
+
+**The commercial reality, which is not a regulation.** `meses sin intereses`, `crediário`, `cuotas` and
+`parcelado` are **contractual and card-scheme practice**, deeply embedded in retail pricing and merchandising
+rather than imposed by a credit statute. Instalment retail is not a product a LATAM merchant adds; it is how
+the price is quoted.
+
+**Brazil.** **Pix Parcelado** formalises BNPL-like behaviour **without a card** — the most consequential
+structural change on this plane in the region, because it moves instalment credit onto the instant-payment
+rail the central bank operates. ⚠️ **A claim that the Banco Central requires BNPL providers to register as
+payment institutions under Resolution 80/2021 appeared in ONE vendor blog and could NOT be confirmed against
+a BCB source. It is NOT propagated as fact and must not be quoted in a proposal.** Brazil's AI bill (PL 2338)
+was Senate-approved **2024-12-10** with the Chamber still pending as of May 2026 — **so an automated credit
+decision in Brazil is not yet an AI-law object, unlike in Seoul.**
+
+**Mexico.** ⚠️ **The Ley Fintech (2018) contains NO BNPL-specific regime.** Oversight of AI-driven financial
+models runs through the **CNBV**, which authorised **FIDUZ** as an Independent Investment Advisor with an
+AI-based business model in **May 2026** — a precedent that an AI-driven financial model can be authorised, not
+a BNPL rule. **Mexico has no specific artificial-intelligence law.** Market movement is real: **Kueski Pay**
+expanded QR-based in-store BNPL into pharmacies, electronics and convenience formats, and banks in Mexico and
+Brazil have begun shipping **card-linked instalment** features.
+
+★ **The code datum, and it is the best LATAM finding on this plane.**
+[`yanomateus/loan-calculator`](https://github.com/yanomateus/loan-calculator) — **MIT** (1,070 B ·
+`1c7c2c76f26e`), 23★/6f, 127 KB Python — ships **PMT, amortization schedules and a grossup solver**, and is
+**Brazilian-authored**. **Grossup is the `crediário` arithmetic specifically**: it is the computation by which
+a retailer embeds financing cost into a displayed instalment price. **This is the plane's clearest instance of
+LATAM-origin permissive code fitting a LATAM commercial practice, and it is the second consecutive retail pass
+in which this region holds a permissive MIT engine that the duty-heavy regions lack** (pass 24 found the MIT
+CPC 06 engine pulling its discount rate from BACEN).
+
+**Opportunity in LATAM — and the framing must invert.** There is no compliance duty to sell. **Sell the
+instalment record as margin control and receivables intelligence:** which plans are profitable, what the
+implied financing cost of each `meses sin intereses` tier actually is, what the receivable is worth, and what
+the default experience by tier and channel has been. **Recipe 104**, and it is the same build as the APAC
+licence-evidence pack with different reports.
+
+★ **And there is a dated, defensible second sale: CCD2 reaches LATAM retailers selling into the EU.** A
+Brazilian or Mexican retailer selling cross-border into the Union on its own deferred-payment terms is inside
+CCD2's supplier-credit scope from 2026-11-20. **That is an EMEA duty with a LATAM buyer, and it is the only
+hard deadline this region has on this plane.**
+
+⚠️ **Gaps declared, and they are wide.** **Argentina, Chile, Colombia, Peru, Uruguay, Paraguay, Ecuador,
+Bolivia, Venezuela, Central America and the Caribbean were not reached on this plane.** Argentina's
+`Ahora 12`-style programmes and Chile's `CMF` consumer-credit rules were **not searched**. Brazil's own
+consumer-credit disclosure rules under the **CDC** were **not examined** — which is a notable omission, because
+they are the closest LATAM analogue to CCD2's disclosure duty and would test `intel/trends.md` #107 in this
+region. Query languages run were EN/ES/PT.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -5736,3 +5974,91 @@ specification on this plane is a **private bilateral contract interpreted by cou
 implement once and resell unchanged. The sellable asset is **configurability per lease** plus the
 **attribution evidence**, delivered as an engagement — and the licence position is favourable, because the
 only artefacts with real content on the plane are MIT.
+
+### Added 2026-12-05 (pass 26) — positioning that follows from the point-of-sale consumer-credit plane
+
+**The one-line position.** *"Your checkout now extends regulated credit in the EU, your platform has never
+once computed the rate the law requires, and the only open-source engine that claims to is an empty
+repository. We build the kernel, and we keep the per-country rulebook current for you."*
+
+**What makes this defensible rather than a claim.** Nine codebases were measured first-hand this pass —
+`apache/fineract`, `odoo/odoo`, `frappe/erpnext`, `frappe/lending`, `spree/spree`, `saleor/saleor`,
+`medusajs/medusa`, `Sylius/Sylius`, `bagisto/bagisto`, plus `woocommerce/woocommerce` and `magento/magento2`
+— and **`annual percentage rate` returns zero in every one.** That sentence can be said in a client meeting
+and defended line by line.
+
+- **EMEA — lead with the APR kernel and sell the register as the annuity.** The duty is live (2026-11-20),
+  **eight member states are un-notified**, the Commission **refused** a one-year delay, and national Art. 31
+  caps are still landing. Two deliverables: Recipe 101 (the kernel — small, testable, reusable across every
+  EMEA engagement) and Recipe 102 (the member-state requirements register — a retainer, not a project).
+  **Never price the EU and the UK as one thing**: CCD2 can make the retailer the creditor; the FCA exempts the
+  merchant and the broker outright.
+- **North America — sell furnishing and remediation, not disclosure.** The CFPB rule was withdrawn; the duty
+  with real open code is Metro 2, where **four bureaus must parse what you send**. `moov-io/metro2` is
+  Apache-2.0, 131★ and committed the day before this pass, **and it ships a validator** — so phase one is
+  cheap, verifiable and carries no licensed-act problem. State the New York and Illinois licences as
+  **preconditions on the plan**, never as work packages.
+- **APAC — sell the licence evidence pack.** Australia has the deepest regime anywhere (since 2025-06-10):
+  Australian Credit Licence, reg. 69G fee caps, AFCA membership, and the **90→120-day** assessment window that
+  sets the staleness tolerance of the affordability record. Korea's controls are **computable ceilings**
+  (~KRW 300,000 per customer; 15% of prior-quarter payments). **Numbers, not legal opinions — the fastest
+  region on this plane to a defensible fixed price.**
+- **LATAM — lead with margin, not compliance, and then sell the EU deadline.** The largest instalment base on
+  earth and almost no BNPL-specific law. The sale is receivables and margin intelligence over the instalment
+  record (Recipe 104), and the one hard deadline is **CCD2 reaching LATAM retailers selling cross-border into
+  the Union**. ★ **And this region again holds permissive MIT code the duty-heavy regions lack** —
+  `yanomateus/loan-calculator`'s **grossup solver** is the `crediário` arithmetic, Brazilian-authored.
+  **Second consecutive retail pass where LATAM is further along than its narrative.**
+
+**What not to sell.** Not "BNPL compliance" as a product. The obliged party changes across the Irish Sea, the
+artefact changes between the EU and the US, and the control changes between Australia and Korea. **The
+reusable asset is the APR kernel plus the requirements register; everything else is an engagement.** And do
+not promise Fineract computes the APR — it mentions the phrase twice, once in prose and once in a code
+comment on a picklist of interest-rate frequencies.
+
+## Market size — pass 26 addendum
+
+★ **Unlike retail passes 71–74 of the media KB, this plane HAS numbers — but they measure the thing being
+regulated, not the cost of regulating it.** Both must be quoted, and separately.
+
+**What is actually sized (the regulated activity).** Global BNPL **GMV** estimates for 2026 span
+**~US$526B to ~US$680B**, with ~**US$560B** the most frequently converged figure for 2025 and
+**5–6% of global e-commerce payments**. ⚠️ **The spread is not noise — it is definitional**: sources mix core
+BNPL GMV, card-linked instalments and broader "pay-later" definitions. Provider **revenue** is a different
+measure again: one estimate puts it at **~US$28.4B for 2026**, up from ~US$23.4B in 2025, with a ~US$90B
+projection for 2035. Company-level anchors: **Affirm** reported FY GMV of **US$50.2B** (+37%); **Klarna**
+guided 2026 GMV to **US$149–151B**. **Always state the measure or state the range.**
+
+**What is NOT sized, and this is the fourth consecutive fleet plane to refuse a headline compliance number.**
+There is no figure, globally or in any region, for **consumer-credit disclosure compliance tooling** — not for
+APR computation, not for SECCI generation, not for CCD2 readiness. The sized categories above measure the
+**credit extended**, which is the thing disclosed, **not the cost of disclosing it**.
+
+**Countable units to use instead, per region:**
+- **EMEA:** obliged creditors × member states in scope × (products × national Art. 31 variants); SECCI
+  renders per application; **member-state rulebook revisions per year** — the register's billing unit.
+- **North America:** accounts furnished per month × bureaus (4) × dispute/correction cycles; state licences
+  held.
+- **APAC:** LCCC assessments per period × the 120-day staleness window; for Korea, continuous exposure checks
+  against two ceilings.
+- **LATAM:** instalment plans × tiers × channels, priced against implied financing cost and realised default.
+
+### Gap register — pass 26
+
+| Gap | Status | What would close it |
+|---|---|---|
+| **No primary regulatory text read.** `eur-lex.europa.eu` unreachable; 15th consecutive fleet pass without a primary instrument | **Open, cause known** (legal-25) | A working channel. Every date/article in pass 26 is a named-source search result; **all repo facts are first-hand** |
+| **Belgium CKP / France FICP not searched** — the natural experiment for `intel/trends.md` #107 | **Open, highest value** | ★ **First task of the next retail pass on this plane.** A mandatory credit register converts CCD2's human recipient into a machine one; permissive supply should appear there first, or the machine-recipient term should be dropped |
+| **Australia reg. 69G fee caps (A$200 / A$125)** from one secondary source | **Unverified, not propagated** | Read the NCCP Regulations |
+| **BCB Resolution 80/2021 BNPL registration** from one vendor blog | **Unverified, not propagated** | A Banco Central source |
+| **NY DFS rule finalisation status** after 2026-09-14 comment close | **Unknown** | A DFS filing check |
+| **India RBI Digital Lending Directions** | **Uninvestigated, not refuted** | A dedicated India search |
+| **No CJK or Arabic query run on this plane** | **Open, deliberate** | Exactly the gap healthcare-22 found decisive in APAC |
+| **Brazil's CDC consumer-credit disclosure rules not examined** | **Open** | The closest LATAM analogue to CCD2 disclosure; would test #107 in-region |
+| **Argentina, Chile, Colombia, Peru, Uruguay + Central America & Caribbean** | **Not reached** | Per-country search; `Ahora 12`, CMF rules |
+| **Canada, Mexico CNBV, Illinois statute text** | **Not reached** | Per-jurisdiction search |
+| **`upsidelab/enthusiast`** (named by a roundup as MIT retail AI) | **Unverified** | `git ls-remote` + licence byte read |
+| **`andrew-goad/metro2-remediation-sandbox`** — MIT, 1★, pushed 2026-12-05 | **Resolved, not cloned** | Clone before building on it (Recipe 103) |
+| **`woocommerce`, `magento2`, `Sylius`, `bagisto` star counts** | From search metadata, **not re-read** | Their **code-search counts and paths are first-hand** |
+| **`boredbird/woe` licensor says "The Python Packaging Authority"** — licence defect #22 | **Open item** | ★ Ask the author to correct the copyright holder. Clean MIT grant, wrong licensor, **cannot carry a provenance warranty as-is** |
+| **No repo was EXECUTED this pass** — all cloned or listed only | **Declared** | The first billable hour on Recipe 101 is a feasibility test, not a build |

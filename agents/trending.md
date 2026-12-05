@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,59 @@ updated: 2026-12-04
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane: six permissive tools, zero agents, and the only APR engine on GitHub is an empty repo
+
+**New this week on this plane.** CCD2 applied **15 days before this measurement** (20 November 2026) and the
+FCA's deferred-payment-credit regime has been live since **15 July 2026**. The agent-side response is
+**nothing**: `credit risk agent LLM underwriting` → **7 repos**, top **1★**, five at zero, all student
+projects on Lending Club data. `affordability assessment lending` → **11 repos**, top **1★**. Reported as a
+near-zero rather than padded, exactly as pass 10 did for packaging EPR.
+
+**What is real is the tool tier an agent would call.** All licences read by bytes from
+`raw.githubusercontent.com/<slug>/HEAD`; all slugs re-resolved with `git ls-remote` at publish time.
+
+| Repo | Licence (bytes · sha256) | ★/forks | Last commit | Note |
+|---|---|---|---|---|
+| [amphibian-dev/toad](https://github.com/amphibian-dev/toad) | MIT (1,065 B · `693ddf743ab3`) | 528★/184f | 2026-06-16 | Largest permissive credit-scorecard toolkit, 22,202 KB |
+| [itlubber/scorecardpipeline](https://github.com/itlubber/scorecardpipeline) | MIT (1,065 B · `b66c1ce5de41`) | 267★/33f | 2026-09-05 | End-to-end scorecard modelling, 186,370 KB |
+| [boredbird/woe](https://github.com/boredbird/woe) | MIT (1,080 B · `f7d262bc47c9`) ⚠️ **licensor reads "The Python Packaging Authority"** | 255★/98f | 2019-10-29 | Dormant 7 years. **Licence defect #22** |
+| [jstephenj14/Monotonic-WOE-Binning-Algorithm](https://github.com/jstephenj14/Monotonic-WOE-Binning-Algorithm) | MIT (1,067 B · `061d4f195917`) | 119★/47f | 2022-10-26 | Monotonicity is what makes a CCD2 Art. 18(8) reason code defensible |
+| [ing-bank/skorecard](https://github.com/ing-bank/skorecard) | MIT (1,077 B · `5b4446d870c9`) | 116★/33f | 2025-02-09 | **The only artefact on the plane published by a supervised EU bank** |
+| [liamles22/credit-scoring-ccd2-v2](https://github.com/liamles22/credit-scoring-ccd2-v2) | MIT (1,062 B · `5d4a87218c7d`) | 0★/0f | **2026-12-04** | **Created 2026-11-20, the day CCD2 applied.** Cloned: 159 files, `src/affordability.py`, `src/reason_codes.py`, `src/fairness.py` |
+
+**Six real rows. Six is what exists at this licence quality, and not one of them is an agent.**
+
+★ **THE MEASUREMENT OF THE WEEK — the only APR engine in open source contains no code.**
+`AlaGio/apr-taeg-calculator` (MIT, 1,063 B · `3a3b0540b4b9`, 0★) calls itself an *"Open-source engine to
+calculate APR (Annual Percentage Rate / TAEG)"*. **Cloned: two files. `README.md` is 136 BYTES. `LICENSE` is
+the other one. There is no code.** The APR is the one figure CCD2 Annex III defines by formula and Art. 4
+makes mandatory in every disclosure. **Retail's clone-before-tabling rule is the only reason this is not in
+the table above as a finding.**
+
+★ **And `consumer credit directive` returns ONE repository across the whole of GitHub.** Total count 1. It
+is the `liamles22` row, and its own `reports/ccd2_gap_assessment.md` (5,949 B, read in full) concludes
+**"Compliance cannot be established."**
+
+⚠️ **Three homonym traps in one pass, and two of them falsify a fleet rule.** media-74 ruled that *"a
+four-letter acronym coined by a 2024 regulation has no collision."* Measured here:
+
+- **`SECCI` → 4,632 repositories, ZERO relevant.** Every hit is a Spanish-language programming course,
+  because `SECCI` is the stem of **`sección`**. Five letters, coined by a directive, and the single worst
+  precision this KB has recorded.
+- **`ESIS` → 32 hits inside `apache/fineract` alone, zero mortgage-related** (`SECURITY.md`,
+  `ShareProduct.java`, `ShareProductDataV1.avsc`). Four letters.
+- **`TAEG` → 510 repos**, all Secureworks **Taegis** and the Korean **Taegeukgi** flag.
+
+⇒ **CORRECTED RULE: acronym LENGTH does not predict collision. SUBSTRING-CONTAINMENT IN A COMMON WORD OF ANY
+LANGUAGE IN THE CORPUS DOES.** Before trusting an acronym query, test the acronym as a prefix in English,
+Spanish, Portuguese, French, German and Korean. `SECCI ⊂ sección` is fatal and no letter count would have
+caught it — **and it is the most dangerous trap yet recorded for retail specifically, because this KB runs
+Spanish-language queries as standard practice.**
+
+⚠️ `Rastaman4e/-1` (83★, the NICEHASH terms-of-service document) was the **top hit for `responsible
+lending`**. Caught in media-73, again in retail-25, now a third time. **It is a permanent fixture of
+finance-adjacent English queries. Filter it by slug.**
 
 ## 2026-12-04 (pass 25) — the trader-traceability plane: eight permissive agents that all confirm, and none that collects
 

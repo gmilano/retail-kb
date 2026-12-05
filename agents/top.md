@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2038,3 +2038,117 @@ absence of information. Every instance gets opened and read.**
 - **Canonical Apache-2.0 is 11,357 B**, confirmed exactly by `WebOfTrust/vLEI` (sha `c71d239df917`).
   `sophymarine/openregistry` is **11,358 B** — one byte over, a trailing newline, grant intact. Recorded as
   a measurement, **not** a defect.
+
+## 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane: the agent layer may price the instalment, and the one engine that claims to compute the legal rate is 136 bytes of README
+
+**What this plane is.** Not the card at the till (**pass 20**, payment acceptance) and not the customer's own
+money already on deposit (**pass 16**, stored value). This is the exact inverse of pass 16: **credit extended
+at the checkout against money the customer has not yet earned** — buy-now-pay-later, pay-in-3/4, instalments,
+`meses sin intereses`, `crediário`. The duty arrived 15 days before this pass: **Directive (EU) 2023/2225
+(CCD2) applied on 20 November 2026**, and the **FCA began regulating deferred payment credit on 15 July
+2026**.
+
+**Virgin plane, censused with `grep -w` over all eight files before a single search was run.** `installment`
+**0**, `SECCI` **0**, `CCD2` **0**, `creditworthiness` **0**, `affordability` **0**, `usury` **0**, `TILA`
+**0**, `Reg Z` **0**, `lender` **0**, `financing` **0**, `Klarna` **0**, `Afterpay` **0**, `Affirm` **0**,
+`BNPL` **1**, `instalment` **1**. The 33 `credit` hits were sampled and every one is *store* credit (pass 16),
+a credit **card** (pass 20), a recycling credit (pass 10) or the English verb "give credit".
+
+### The agent layer, and it has to be reported as a near-zero
+
+★ **There is no credible AI agent on this plane.** `credit risk agent LLM underwriting` returns **7
+repositories**; the highest has **1 star**, five have **zero**, and every one is a student or portfolio
+project on the Lending Club public dataset. `affordability assessment lending` returns **11**, top star count
+**1**. This is the same result pass 10 recorded for packaging EPR, reached by the same method, and it is
+reported rather than padded.
+
+**What is real is one tier down — the agent's tools.** These are the components an agent on this plane would
+have to call, and they are genuinely permissive, maintained and large. All licences below were read by bytes
+from `raw.githubusercontent.com/<slug>/HEAD/<file>`; all slugs re-resolved live with `git ls-remote`.
+
+| Capability | Repo | Licence (bytes · sha256) | ★/forks | Last commit | What was verified first-hand |
+|---|---|---|---|---|---|
+| Scorecard / WoE binning | [amphibian-dev/toad](https://github.com/amphibian-dev/toad) | MIT (1,065 B · `693ddf743ab3`) | 528★/184f | 2026-06-16 | 22,202 KB Python. The largest permissive credit-scorecard toolkit in open source |
+| Acceptance models, bank-authored | [ing-bank/skorecard](https://github.com/ing-bank/skorecard) | MIT (1,077 B · `5b4446d870c9`) | 116★/33f | 2025-02-09 | scikit-learn compatible. **Published by a supervised EU bank** — the only such artefact on the plane |
+| End-to-end scorecard pipeline | [itlubber/scorecardpipeline](https://github.com/itlubber/scorecardpipeline) | MIT (1,065 B · `b66c1ce5de41`) | 267★/33f | 2026-09-05 | 186,370 KB. Excel reporting built in |
+| Monotonic binning | [jstephenj14/Monotonic-WOE-Binning-Algorithm](https://github.com/jstephenj14/Monotonic-WOE-Binning-Algorithm) | MIT (1,067 B · `061d4f195917`) | 119★/47f | 2022-10-26 | 89 KB. Monotonicity is what makes a reason code defensible under CCD2 Art. 18(8) |
+| WoE transformation | [boredbird/woe](https://github.com/boredbird/woe) | MIT (1,080 B · `f7d262bc47c9`) ⚠️ **licensor defect, see below** | 255★/98f | 2019-10-29 | Dormant 7 years. Listed with its date so no later pass rediscovers it as live |
+| CCD2 gap assessment + affordability | [liamles22/credit-scoring-ccd2-v2](https://github.com/liamles22/credit-scoring-ccd2-v2) | MIT (1,062 B · `5d4a87218c7d`) | 0★/0f | **2026-12-04** | **Cloned: 159 files.** `src/affordability.py`, `src/reason_codes.py`, `src/fairness.py`, `src/calibration.py`. **Created 2026-11-20 — the day CCD2 applied.** See the section below |
+
+**Six real rows. Six is what exists at this licence quality, and not one of them is an agent.**
+
+### ★ The measurement of the pass: the only APR engine on GitHub contains no code
+
+`AlaGio/apr-taeg-calculator` (MIT, 1,063 B · `3a3b0540b4b9`, 0★, 18 KB) describes itself as an *"Open-source
+engine to calculate APR (Annual Percentage Rate / TAEG) for loans, credits, and finance applications."* It is
+the single most on-plane repository in existence by its own description.
+
+⚠️ **It was cloned. It contains TWO FILES: `README.md` and `LICENSE`. The README is 136 BYTES — a title and
+one sentence. There is no code of any kind.** The APR is the one number CCD2 Annex III defines by formula and
+Art. 4 makes mandatory in every disclosure, and **the entire open-source supply for computing it is an empty
+repository.**
+
+This is why retail's clone-before-tabling rule exists. A description-level census would have tabled an engine
+that does not exist.
+
+### The honest CCD2 artefact, read article by article
+
+`liamles22/credit-scoring-ccd2-v2` is the **only** repository on GitHub returned by the query `consumer
+credit directive` — total count **1**, across all of GitHub. Its `reports/ccd2_gap_assessment.md` (5,949 B,
+read in full) maps Arts. 10–11, 14, 18(1)–(9), 19, 26 and 31 to project evidence and reaches the verdict
+**"Compliance cannot be established."** It states plainly that a probability of default "does not establish
+that a borrower can sustainably meet payments," marks Art. 18(6), 18(9) and Art. 19 **not evidenced**, and
+marks pre-contract information (Arts. 10–11, 14), withdrawal (Art. 26) and rate caps (Art. 31) **outside
+scope**.
+
+★ **Its own declared limitation is the plane's central problem: it is fitted on US Lending Club loans and
+used to reason about an EU directive.** The author says so in the first paragraph. **There is no open EU
+consumer-credit decision dataset**, so every open model on this plane is trained on American data and
+assessed against European law. **Quote this repo in a proposal as the gap register, never as the engine** —
+and credit the author's honesty, because it is the reason the artefact is usable at all.
+
+Its Art. 18(8) finding is the one a Globant engagement will hit first: reason codes exist, but **"the first
+reason changes across refits for about 10% of sampled cases."** An explanation that is not stable across a
+model refit is not an explanation a regulator will accept.
+
+### ⚠️ Licence defect #21 — the ASF split-filename false negative, and it hits the biggest repo on the plane
+
+**`apache/fineract` (2,701★, 3,050 forks, 140,331 KB, pushed 2026-12-04) returns `NO LICENCE FILE AT ROOT`**
+against this KB's standard byte probe (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE` — all
+**404** on `develop`). It is Apache-2.0 and always has been. The text lives under ASF-specific names that no
+previous pass probed:
+
+- `LICENSE_SOURCE` — **12,314 B** · `ebcf7d0c2c06`, `APPENDIX` present, opens `Apache License`
+- `LICENSE_RELEASE` — **12,386 B** · `64462b2d76ac`, `APPENDIX` present, opens `Apache License`
+- `APACHE_LICENSETEXT.md` — **749 B**, and this one is **not the licence**: it is the ASF per-file source
+  header boilerplate. Reading it alone would mislead in the opposite direction.
+
+⇒ **ADD `LICENSE_SOURCE`, `LICENSE_RELEASE` and `APACHE_LICENSETEXT.md` TO THE PROBE LIST.** A "no licence
+file" verdict is this KB's loudest red flag, and on ASF projects it is wrong. The ASF splits source licensing
+from release licensing because a release bundles dependencies; the consequence for us is a false negative on
+the largest open-source lending platform in existence.
+
+### ⚠️ Licence defect #22 — correct licence, wrong licensor
+
+`boredbird/woe` carries a 1,080 B `LICENSE.txt` that GitHub reports, correctly, as MIT. Its first line reads
+**"Copyright (c) 2017 The Python Packaging Authority (PyPA)"**. The author shipped the `sample-project`
+boilerplate and never replaced the copyright holder. The grant is clean MIT and the *code* is the author's.
+
+**This is a new defect class and it is a diligence problem, not a licence problem:** the named licensor is an
+organisation that has never held rights in this software. Every previous defect in the register changed or
+obscured the *grant*; this one changes the *grantor*. **Operational rule: usable, but it cannot be the
+subject of a provenance warranty to a client without the author correcting the file.** Same signature
+appeared on `teamupstart/metro_2` (1,074 B · `c72b5e52af9a`) in a benign form — MIT text with the title line
+stripped, holder correctly named.
+
+### Apache-2.0 canonical byte band, now settled with five points
+
+media-74 opened this and this pass closes it. Measured here, all with `APPENDIX` present and grant verbs
+intact: `klarna/react-native-klarna-inapp-sdk` **11,343 B**, `FinAegis/core-banking-prototype-laravel`
+**11,344 B** (`c8d8607c1371`), `moov-io/metro2` **11,357 B** (`c71d239df917` — **byte-identical sha to
+`WebOfTrust/vLEI` in retail-25**), plus media-74's 11,337 B and 11,358 B. ⇒ **Canonical Apache-2.0 with
+appendix = 11,337–11,358 B. Treat anything in that band as canonical; read the first line and the grant verbs
+anyway.** Over-complete variants also measured: `getsan4u/loan-origination-system` **11,616 B**, which is
+canonical plus a prepended *"Copyright 2019 The DigiFi Authors"* notice.
+
+**Commons Clause scan (media-74 instrument 7): run over all 21 licence files read this pass. Zero hits.**
