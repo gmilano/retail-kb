@@ -10,6 +10,35 @@ updated: 2026-12-05
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-05 (pass 27) — the supply-chain forced-labour plane: the one maintained screen on the plane audited 31 others and all 31 failed
+
+**New this week, and the freshest things on the plane are two unlicensed browser tools and one bot.**
+
+| Repo | Licence | ★ | Signal | Why it matters |
+|---|---|---|---|---|
+| [Mattbusel/us-restricted-parties](https://github.com/Mattbusel/us-restricted-parties) | **MIT** (1,070 B · `4e90aac25f48`); data CC BY 4.0 | 3★ | Last commit **2026-11-20**, 58 files, CI + `.zenodo.json` | Rebuilds the five US lists absent from OFAC/CSL **daily**; ships a `coverage` action that **fails a build** when a list is stale or name-less |
+| [b9402062-star/BOM-Restricted-Party-Screener](https://github.com/b9402062-star/BOM-Restricted-Party-Screener) | ⛔ **none** (11 variants) | 0★ | **Committed 2026-12-05T15:01:45Z by `restricted-party-list-bot`** | ★ The cron-aggregator signature, third fleet instance, first in retail. UFLPA + FCC + EU + OFAC, with per-source fallback |
+| [pjrpjr/uflpa-bom-prescan](https://github.com/pjrpjr/uflpa-bom-prescan) | ⛔ **none** (11 variants) | 0★ | 2026-11-24, **7 files**, human committer | A working 100% browser-local UFLPA BOM pre-scan. Real code, zero rights |
+| [GlobalFishingWatch/forcedlabor](https://github.com/GlobalFishingWatch/forcedlabor) | **Apache-2.0**, NOASSERTION resolved (9,905 B · `aa0361a71699`) | 2★ | **2026-11-30** | The only maintained forced-labour *model* from a named organisation |
+| [mila-studios/ai4h_aims-au](https://github.com/mila-studios/ai4h_aims-au) | ⚠️ **CC-BY-4.0** (18,658 B) | 15★ | 2026-08-15 | Statement analysis — the *reader* tier, which is where this plane's code actually lives |
+
+★★★ **The headline of the week is a zero that moved and a zero that did not.** On **2026-07-31** DHS added
+**43 companies** to the UFLPA Entity List (published in the Federal Register **2026-08-03**, the largest
+single expansion ever) — and **within six weeks a dated, Apache-2.0 rulepack keyed to `2026-08-03` existed
+on GitHub**, with two more UFLPA screeners committed in the last eleven days. Over the same period the
+**CSDDD**, whose Omnibus I amendment was published in the Official Journal on **2026-02-26**, moved its
+transposition deadline out to **2028-07-26** and its application to **2029-07-26** — and its open-source
+supply is **31 repositories of which zero are real projects**. ⇒ 🔴 **A list that moves recruits code in
+weeks. A deadline that moves out releases the code that was never written.** The deadline→tooling thesis
+this KB has been testing since pass 10 survives, but **in its refined form: what the deadline must attach to
+is a list, not a narrative.**
+
+⚠️ **Unresolved count conflict, recorded and not averaged:** law-firm and DHS-derived secondary sources give
+the post-expansion Entity List as **187 entities**; `Mattbusel/us-restricted-parties` publishes
+`us_dhs_uflpa.jsonl` with **190 records** and its README speaks of **190 UFLPA entities**. The likely
+explanation is entities versus rows, but **I did not reconcile it, and a client deliverable must not quote
+either number as "the" count without re-deriving it from the Federal Register notice.**
+
 ## 2026-12-05 (pass 26) — the point-of-sale consumer-credit plane: six permissive tools, zero agents, and the only APR engine on GitHub is an empty repo
 
 **New this week on this plane.** CCD2 applied **15 days before this measurement** (20 November 2026) and the

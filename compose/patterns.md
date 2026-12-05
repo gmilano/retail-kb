@@ -4368,3 +4368,155 @@ fitted on Lending Club data; `liamles22`'s own gap assessment names this as its 
   **12,314 / 12,386 B** (ASF source/release split). GPL-3.0 canonical confirmed again at **35,149 B**
   (`frappe/lending`, sha `3972dc9744f6`), matching media-74's measurement in another industry. **And the
   governing rule still holds: the byte count narrows the candidate set and never identifies the licence.**
+
+## Pattern 105 — The list-coverage audit (North America, start here): bill the audit before the build
+
+**Premise, measured:** of 31 open-source name screens audited on 2026-11-20, **all 31 failed** a coverage
+check and **22 carried none of DoD 1260H, the FCC Covered List or the UFLPA Entity List**. Any retail client
+that already says "we screen against sanctions" is therefore, on the base rate, **not screening against the
+forced-labour import ban**.
+
+**Wire it:**
+1. Take the client's existing screen — in practice `opensanctions/yente` (**MIT**) or a vendor built on the
+   trade.gov Consolidated Screening List.
+2. Add [`Mattbusel/us-restricted-parties`](https://github.com/Mattbusel/us-restricted-parties) (**MIT**
+   code, **CC BY 4.0** data) as a GitHub Action step. Its `coverage` command **fails the build** when a list
+   is absent, older than the agency's last update, or loaded with empty names.
+3. Load `us_dhs_uflpa.jsonl` (**190 records**) and `us_dod_1260h.jsonl` (174) explicitly. **Do not rely on
+   an OpenSanctions topic filter to include them — the measured default drops export-control parties.**
+4. Join to the supplier master and the BOM in the client's platform (Odoo/ERPNext/Spree/Sylius all hold
+   both; **none of them holds the duty — 28/28 code-search zeros this pass**).
+5. Report coverage as a number per list, with the agency's last-update date beside it.
+
+**Deliverable:** a coverage report naming each missing list and each stale one. **This is a one- to two-week
+engagement that needs no new model and produces a finding the client's auditor can read.**
+⚠️ **Not legal advice, and the asset's own README says it: a list can be present and still be matched badly.**
+
+## Pattern 106 — The dated rulepack, vendored (North America + EMEA): screen against a version, not against "the latest"
+
+**Premise:** the UFLPA Entity List **moved on 2026-07-31, effective 2026-08-03** (43 additions, largest
+expansion yet). A screen that cannot say *which version of the list* cleared a shipment cannot defend the
+shipment later.
+
+**Wire it:**
+1. Vendor [`YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System`](https://github.com/YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System)
+   (**Apache-2.0**, canonical 11,357 B) **as a reference rulepack only** — extract
+   `data/rulepacks/uflpa_us_2026-08-03.json` from its ZIP. ⛔ **Never depend on it as an upstream: its whole
+   project lives inside a single archive entry, so you cannot diff, blame or pin it.**
+2. Pin every screen run to a rulepack **version id and date**, and store that id on the shipment record.
+3. Take the list bytes themselves from `us-restricted-parties` releases (each release ships
+   `manifest.json` with counts, hashes and source documents, and `CHANGES.md` with names added and removed).
+4. Emit, per shipment: the rulepack id, the list versions, the matched/cleared names, and the source URL for
+   each list.
+
+**Deliverable:** **the defensible evidentiary record** — which is, for the third industry running
+(media-73, media-75, enterprise-36), the object that actually sells on a plane with no filing.
+**Here it is sellable for a harder reason than usual: under a rebuttable presumption the importer carries
+the burden of proof, so the record is not a nice-to-have, it is the defence.**
+
+## Pattern 107 — The register-to-screen bridge (LATAM): turn Brazil's Lista Suja into a supplier control
+
+**Premise, measured:** Brazil publishes the **Cadastro de Empregadores** (the "Lista Suja") under
+**Portaria Interministerial MTE/MDHC/MIR nº 18 of 2024-09-13**, names stay listed for **two years**, the
+April 2026 update took the register to **613 entries** (+169) and the **2026-10-06** update added **54
+individuals and 28 legal entities covering 553 workers** while removing **151** expired names [secondary
+sources]. Open-source response: **`lista suja` returns one repository on all of GitHub, and it is a
+newsroom's investigation script, unlicensed.**
+
+**Wire it:**
+1. Ingest the register from the MTE publication on `gov.br` on the update cadence, not on a guess — the
+   file is republished, not streamed.
+2. Normalise employer identity on **CNPJ/CPF**, which pass 25 already established as LATAM's de facto
+   identity gate and the one field that actually works in-region.
+3. Match with `opensanctions/nomenklatura` (**MIT**) for the name-variant work; keep CNPJ as the key.
+4. **Diff each publication against the last and alert on additions *and* on the two-year expiries** — a
+   removed name is a commercial fact too.
+5. Sell it as **supplier risk and brand exposure, not compliance**, because the ordinance itself carries no
+   penalty: the consequence comes from banks, buyers and consumers acting on public information.
+
+**Deliverable:** a screened supplier master with a dated register snapshot per decision.
+★ **Build it permissive by design.** Every reader-built tool on this plane worldwide is unlicensed or
+copyleft; a LATAM project that simply does not repeat the defect would own **the only permissive artefact
+on its half of the plane** — the same instruction media-75 justified empirically, now true in retail too.
+
+## Pattern 108 — The statement reader (EMEA + APAC): the only product a narrative duty supports
+
+**Premise:** CSDDD's application is **2029-07-26** and its supply is 31 repositories of which none is real.
+But modern-slavery *statements* already exist in volume under the UK, Australian and Canadian regimes, and
+**every maintained non-screening repo on this plane reads them rather than writes them.**
+
+**Wire it:**
+1. Corpus: [`emendezguzman/rationales_forced_labour`](https://github.com/emendezguzman/rationales_forced_labour)
+   (**CC0-1.0** — public domain, the cleanest rights position on the plane) for indicator-level annotation.
+2. Baseline: [`mila-studios/ai4h_aims-au`](https://github.com/mila-studios/ai4h_aims-au) (⚠️ **CC-BY-4.0, a
+   content licence on analysis code — attribution required, no patent grant**) and the dormant-but-MIT
+   [`the-future-society/Project-AIMS-AI-against-Modern-Slavery`](https://github.com/the-future-society/Project-AIMS-AI-against-Modern-Slavery).
+3. Registry: [`bhrrc/modernslaveryregistry.org`](https://github.com/bhrrc/modernslaveryregistry.org)
+   (**GPL-3.0** — keep it at arm's length from proprietary client code; it is a service, not a library).
+4. Risk prior: [`GlobalFishingWatch/forcedlabor`](https://github.com/GlobalFishingWatch/forcedlabor)
+   (**Apache-2.0**) where the commodity is seafood; `ShannonGFEMS/FLARE` (**MIT**) as the generic classifier.
+5. **Who buys it:** not the obliged retailer — it has nothing to file. **The buyers are the investor, the
+   auditor, the NGO and the procurement team screening a counterparty's published statement**, which is why
+   the existing code was written by exactly those parties.
+
+**Deliverable:** a scored read of a counterparty's statement against indicator rationales, with the quoted
+source sentence surfaced for human review. ⚠️ **Do not sell it to the entity that must publish the
+statement; sell it to whoever must believe one.**
+
+## Anti-patterns added 2026-12-05 (pass 27)
+
+- ★★ **Reading `ls-tree` as a measure of a project, and this corrects pass 26's own rule.** Pass 26 wrote
+  "clone before tabling, always", because `AlaGio/apr-taeg-calculator` was 136 B of README. This pass found
+  the **opposite failure of the same instrument**: `YucongDuan/Open-Supply-Chain-Evidence-Passport…` shows
+  **3 files** and is a **complete 106-entry project inside a 4,426,402 B ZIP** — `pyproject.toml`, CI, a
+  built `.pyz`, EPCIS artefacts and a Federal-Register-dated rulepack. ⇒ **`ls-tree` measures the TREE, not
+  the PROJECT. One archive entry is not emptiness; it is an undistributed project. Open the archive before
+  judging in either direction.** (I had provisionally written this repo off and was wrong.)
+- **Trusting `pushed_at` as a freshness date.** `Mattbusel/us-restricted-parties` reports
+  `pushed_at` **2026-12-05** and its last commit on `main` is **2026-11-20** — a fifteen-day overstatement.
+  ⇒ **`pushed_at` moves on tags, branches and CI. Confirm freshness with `git log -1` on the verified
+  default branch** — two extra seconds, and it is the number every table in this KB publishes.
+- **Quoting the UFLPA Entity List count.** Secondary sources say **187 entities**; the maintained dataset
+  publishes **190 records**. **Entities and rows are different units. Re-derive from the Federal Register
+  notice or quote neither.**
+- **Selling CSDDD readiness in 2026.** Transposition **2028-07-26**, application **2029-07-26**, first
+  reports on FY2030, harmonised civil liability **removed**. The client has three years and no artefact.
+  **Sell the live screen; mention CSDDD as the reuse case.**
+- **Calling an acronym count a supply measurement.** `LkSG` returns **43** and the hits are content-farm
+  repos named `lksg` with the description `content`; `conflict minerals` returns **28** and the top result
+  is a **329★ FTC robotics SDK**; `chain of custody` returns **1,221** forensics and blockchain projects.
+  **Read the top descriptions before quoting any acronym total.**
+- **Promising that a screening engine covers this plane because it is well starred.** Measured: 31 of 31
+  audited screens failed, and the misses correlate with *stars*, not against them — a 90.9K★ dashboard
+  missed 153 of 190 UFLPA entities. **Audit the list inventory, not the star count.**
+- **Treating Brazil's Lista Suja as a compliance obligation.** The ordinance **imposes no penalty of its
+  own**. Pitch it as supplier risk and brand exposure; a client told it is a legal requirement will
+  discover otherwise and distrust the rest of the deck.
+
+## Method notes added 2026-12-05 (pass 27)
+
+- ★★★ **Complete the two-by-two instead of confirming the diagonal.** Pass 26's machine-versus-person law
+  was true and could not explain Brazil. Putting **list × chokepoint** on two axes and measuring **all four
+  cells inside one subject matter and one year** (EUDR 496 / UFLPA 12 / Lista Suja 1 / CSDDD 31-and-zero)
+  produced a stronger law than a fifth confirming instance would have. **When an existing rule has an
+  anomaly, the anomaly is the next axis.**
+- **Census the term the prior pass used to record a ZERO, and do not mistake it for coverage.** `UFLPA` and
+  `CSDDD` each returned 2 hits in this KB, and both were **an earlier pass writing down that the terms
+  returned nothing on GitHub**. A census that counted those as coverage would have killed this plane before
+  it started. ⇒ **Attribute every non-zero to a section and read the line.**
+- **Run the region's own language before declaring the region empty.** media-75 recorded that LATAM "came
+  back empty" and suspected no Portuguese or Spanish query had been run. Running them here produced the
+  entire LATAM tier: `trabalho escravo` **32**, `lista suja` **1**, `trabajo forzoso` **1**,
+  `diligencia debida derechos humanos` **0**. **The zeros are now informed zeros.**
+- **Positive controls in the same loop as the specimens, every time.** `rust-lang/rust` LICENSE-MIT
+  (1,068 B → filtered **1,020 B** / `fe2a9817987f`) and `apache/.github` (**11,357 B** / `c71d239df917`)
+  both hit their known constants, which is what licenses the five MIT and two Apache readings around them.
+  **GPL-3.0's current text was independently confirmed twice more with identical sha** (`bhrrc` and
+  `bri-ne`, 35,149 B / `3972dc9744f6`).
+- **Invent negative controls for liveness.** 16 of 16 real slugs resolved with `git ls-remote`; the three
+  invented ones — `cbp/uflpa-entity-list-api`, `mte/lista-suja-oficial`,
+  `opensanctions/forced-labour-screener` — were all correctly **dead**. The last is the useful one: **the
+  obvious repo that ought to exist does not.**
+- **Code-search the platform tier rather than reasoning about module lists.** Seven platforms × four terms =
+  **28 queries, 28 zeros**, in one minute. That is a stronger statement than any amount of reading about
+  what Odoo does, and it is repeatable by the next pass verbatim.

@@ -10,6 +10,42 @@ updated: 2026-12-05
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-05 (pass 27) — the supply-chain forced-labour infrastructure plane: 28 exact zeros across seven platforms, and 838 screening repos of which 8 are on the plane
+
+**The platform layer, code-searched rather than assumed (28 queries, all first-hand):**
+`odoo/odoo`, `frappe/erpnext`, `spree/spree`, `Sylius/Sylius`, `woocommerce/woocommerce`, `medusajs/medusa`
+and `bagisto/bagisto` return **0** for each of `modern slavery`, `forced labour`, `UFLPA` and
+`supplier audit`. **28/28 zeros — the seventh consecutive industry with no platform module for the plane,
+and the first established by code search across seven platforms in a single pass.**
+
+**Where the capacity is, and where it is not:**
+
+| Query | Repos | |
+|---|---|---|
+| `entity list` | **1,627** | ⚠️ **noise — an ORM/programming phrase, not the trade list** |
+| `supply chain traceability` | **1,257** | adjacent estate, large |
+| `chain of custody` | **1,221** | ⚠️ noise — forensics and blockchain |
+| `social audit` | **899** | ⚠️ noise — social-media auditing |
+| `OFAC` | **838** | the real screening estate |
+| `sanctions screening` | **681** | |
+| `supplier audit` | **479** | ⚠️ noise — generic vendor QA |
+| `EPCIS` | **269** | GS1 event layer (held by the DPP plane) |
+| `modern slavery` | **121** | the plane's headline term, and the top hit is dead since 2023 |
+| `conflict minerals` | **28** | ⚠️ **noise — top result is a 329★ FTC robotics SDK** |
+| `CSDDD` | **31** | ⛔ **zero real projects** |
+| `LkSG` | **43** | ⚠️ **noise — content-farm repos literally named `lksg`** |
+| `UFLPA` | **12** | ★ **small and real** |
+| `restricted party screening` | **8** | ⇒ the plane's true supply |
+| `lista suja` | **1** | a newsroom's script |
+
+🆕 **Noise mode #9, and it is a new species for the fleet: the auto-generated content-farm repo.** `LkSG`
+returns 43, and the hits are repositories *named* `lksg` whose entire description is the word `content`
+(`yarmcream1/lksg`, `dirt1823/lksg`, `Girind18/lksgh1`). This is **not** a language homonym like media-75's
+`SLAPP` (an English verb) or pass 26's `SECCI` (the stem of `sección`). It is **junk repositories whose
+names are short letter strings**, and **any three-to-five-letter statutory acronym will collide with them**.
+⇒ **Corrected rule: before trusting an acronym count, read the top descriptions. A homonym produces
+plausible wrong results; a content farm produces empty ones, and the two need different handling.**
+
 ## 2026-12-05 (pass 26) — the consumer-credit infrastructure plane: seven commerce platforms, and `annual percentage rate` is zero in every one of them
 
 **Infrastructure and platform side.** CCD2 (applied **2026-11-20**) regulates the **merchant's own** deferred

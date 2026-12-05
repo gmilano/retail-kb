@@ -4058,3 +4058,139 @@ Italian and Austrian transposing instruments; the 23/27, 23-notice and 16-reason
 (`moov-io/metro2` 161 files, `liamles22/credit-scoring-ccd2-v2` 159 files, `AlaGio/apr-taeg-calculator`
 **2 files**), the Fineract APR site read line by line, and every code-search count that mattered resolved to
 paths.
+
+## Added 2026-12-05 (pass 27) — the supply-chain forced-labour plane: who made the good, and the one variable that decides whether anybody writes the code
+
+### 113. The eleventh gate type, and the first one that is a LIST OF OTHER PARTIES rather than anything about you
+
+Pass 17 found the gate is a certification, pass 21 an approved list you join, pass 26 a document handed to a
+person. **This plane's gate is different in kind: it is a published list of *third parties* you must not
+trade with, and your compliance is a function of names you do not control.** The UFLPA Entity List is the
+pure case — DHS adds a company, and from the effective date every importer's bill of materials is either
+clean or presumptively banned, with no application, no certificate and no filing. **You cannot apply for
+this gate, you can only screen against it**, and the screen must be re-run every time the list moves.
+
+⇒ **Commercially this inverts the usual sale.** On the ten earlier gate types the deliverable was *your*
+artefact — a filing, a form, a certificate. Here the deliverable is **a continuously current copy of
+somebody else's list, joined to your own supplier master**, and the engagement is a data-freshness problem
+before it is a compliance problem. That is why the only maintained asset on the plane is a **daily rebuild
+of list files** and not an application at all.
+
+### 114. ★★★ THE FINDING: a duty recruits open-source code only where a SCREENABLE LIST and a CONSEQUENCE AT A CHOKEPOINT meet — and the two-by-two is complete, inside one subject and one year
+
+Pass 26 established that a duty discharged toward a **machine** produces permissive code and one discharged
+toward a **person** does not. That result holds, and it is **incomplete**: it cannot explain why Brazil's
+Lista Suja, a machine-readable public register, produces one repository. This pass fills the cell by
+measuring four duties that all target forced labour in a retailer's supply chain, **all live in 2026**:
+
+| | **Consequence at a chokepoint** | **No chokepoint consequence** |
+|---|---|---|
+| **Published screenable list** | **UFLPA** (US) — shipment denied at the border; `UFLPA` → **12 repos, the top ones real, two pushed today** | **Brazil Lista Suja** — Portaria Interministerial nº 18/2024 **imposes no penalty of its own**; `lista suja` → **1 repo, and it is a newsroom's** |
+| **No list** | **EUDR** (EU) — files a DDS to a government system, goods blocked; `EUDR` → **496 repos** | **CSDDD** (EU) — narrative statement, liability from 2029; `CSDDD` → **31 repos, ZERO real** |
+
+**All four counts are first-hand `gh api search/repositories` totals taken in one session.** The diagonal is
+the result: **496 and 12 where a consequence bites, 1 and 0 where it does not.**
+
+⇒ **FORMULATION: open-source supply follows an ARTEFACT THAT A GATEKEEPER CHECKS ON A DATED TRANSACTION.
+A list without a gatekeeper is a dataset — it gets read, not screened. A duty without a list is a narrative
+— it gets analysed, not implemented.** EUDR shows the artefact can be a *filing* instead of a *list*; what
+is non-negotiable is the gatekeeper and the date.
+
+**Falsifier, registered with its own trigger date.** The **EU Forced Labour Regulation (EU) 2024/3015**
+applies from **2027-12-14** and creates *both* conditions: a chokepoint (goods withdrawn from the market)
+**and** a list — its **database of forced-labour risk areas and products**, which was **legally due on
+2026-06-14 and has still not been published** [named-source search result, not a primary read]. **Prediction:
+permissive screening code appears on the EU side when the DATABASE publishes, not when the regulation
+applies.** If the regulation applies in December 2027 with the database still missing and permissive EU
+supply appears anyway, #114 is wrong. If the database publishes first and supply follows it within weeks —
+as it followed the 2026-08-03 Entity List expansion — #114 is confirmed on a second legislature.
+**Re-measure `CSDDD` (31, zero real) and the EU half of `forced labour` (29) at that point.**
+
+### 115. CSDDD is the cleanest natural experiment this KB has run, because the deadline moved and the supply did not appear
+
+Omnibus I — **Directive (EU) 2026/470**, published in the Official Journal **2026-02-26**, in force
+**2026-03-18** — moved CSDDD transposition to **2028-07-26** and application to **2029-07-26**, with first
+reports covering financial years from **2030-01-01**, and **removed the harmonised EU civil-liability
+regime**, leaving liability to member-state law. One July-2026 source reports **no member state had
+transposed the amended directive** [all secondary; `eur-lex.europa.eu` has not resolved for this fleet in
+sixteen consecutive passes].
+
+**Measured consequence: `CSDDD` → 31 repositories, and I opened the list.** `Haris-21/CSDDD` and
+`polkaumaal/csddd` are empty; `csddddd/csddddd` is a profile config; `sigmalutyjmencik-debug/Csddd` and
+`morenochristopher62/csdddy` are junk. The one substantive hit, `GSkuza/eu-pl-law-tracker` (**no licence**,
+1★), is a general EU/Polish legislation scraper — **not an implementation of the duty.**
+
+⇒ ★ **Three years of lead time and the largest in-scope population in the world produced nothing, while a
+list expansion six weeks old produced a dated rulepack.** The variable is not time, budget or company size;
+it is whether there is something to check on a shipment. 🔴 **Pitch consequence: do not sell CSDDD readiness
+as a 2026 engagement. Sell the UFLPA/FLR screen that is live now and will be reusable when CSDDD arrives,
+and say plainly that the 2029 date is the reason.**
+
+### 116. The capacity does not vanish, it redirects — and this is the third industry in which the ratio has been measured
+
+| Estate | Repos |
+|---|---|
+| `OFAC` | **838** |
+| `sanctions screening` | **681** |
+| `restricted party screening` | **8** |
+| `denied party screening` | **4** |
+| `human rights due diligence` | **5** |
+
+**838 against 8.** healthcare-23 measured 1,211 sepsis-prediction repos against ~0 on the mandated measure;
+media-75 measured a 16,296★ forensics estate against zero legal-defence tooling. **The mechanism is now
+established across three industries: engineers with the skill and the data build the adjacent problem that
+has a corpus, not the regulated one that has a duty.**
+
+★★ **And the redirection is measurable in a second, sharper way this pass: the code that DID appear on the
+narrative half of the plane READS the compliance artefact instead of producing it.** Every maintained
+non-screening repo on this plane analyses statements or registers rather than generating them —
+`mila-studios/ai4h_aims-au` (statement analysis, CC-BY-4.0, 2026-08-15),
+`bhrrc/modernslaveryregistry.org` (the statement registry, GPL-3.0),
+`bri-ne/ConflictMinerals_SECsearch` (reads SEC disclosures, GPL-3.0),
+`juditecypreste/Politicos-na-Ficha-Suja-do-Trabalho-Escravo` (reads Brazil's register, unlicensed).
+⇒ **A narrative duty creates a READER market, not a PRODUCER market, and the readers are researchers, NGOs
+and newsrooms — none of whom is the obliged party.** The obliged retailer writes nothing because a narrative
+needs no software; the people who want to hold it to account write everything, because reading 10,000
+statements does.
+
+### 117. ★★ The most-starred screen on the plane is wrong about the plane, and it was a third party who measured it
+
+`Mattbusel/us-restricted-parties`'s README reports a coverage audit run on **2026-11-20** against **31
+open-source name screens and sanctions datasets**: **all 31 failed**; **22 carried none of DoD 1260H, the
+FCC Covered List or the UFLPA Entity List**; **20 never screen the BIS Entity List**; a **29.7K★** KYC
+template's topic filter **drops 3,691 export-control parties**; a **90.9K★** dashboard **matched none of 153
+of 190 UFLPA entities** until a merged fix; **207 DoD 1260H entities loaded with empty names** through one
+standard loader until another merged fix. [Author's published measurement, read first-hand in the README;
+**I did not re-run it.**]
+
+⇒ 🔴 **This corrects pass 25 of this KB on a point of fact.** Pass 25 tabled `opensanctions/yente` as the
+plane's confirm engine; it is, for identity — **and its default configuration omits the forced-labour list
+entirely.** The gap is not in the engine, it is in what gets loaded into it. ⇒ **FIRST BILLABLE HOUR ON ANY
+CLIENT ALREADY RUNNING A SCREEN: audit list coverage, not match quality.** The measured base rate says the
+screen is probably missing the list that carries the import ban, and that is a finding the client can act on
+before anything is built.
+
+### 118. Regional AI-retail adoption, this pass — and the gaps stated rather than implied
+
+Context for this plane, all **named-source search results, no primary reports opened**: Deloitte reports
+**38%** of retailers using AI/GenAI for demand planning and forecasting; Gartner is cited for **40%** of
+enterprise applications carrying task-specific agents by end-2026. **EMEA** — McKinsey puts end-to-end AI
+transformation at **€240–320 billion** of value for European retail over five years, while a TCS study finds
+only **24%** currently use AI for autonomous decision-making; the **EU AI Act's** next tranche of
+obligations is cited at **2026-08-02**. **APAC** — Deloitte (March 2026) expects the region to drive about
+**two-thirds** of new global retail sales over five years and reports agentic-AI adoption at **29% moving to
+76% within two years** (⚠️ **185 respondents across four markets — a small base for a two-year forecast**).
+**North America** — one aggregator puts AI-in-retail at **$18.4B globally for 2026 with North America at
+39.4% / $5.90B**, while Mordor values the Americas segment at **$6.43B for 2026**; ⚠️ **two houses, two
+definitions — use the direction, never the point.** **LATAM** — Adyen's 2026 retail report is cited for
+**42%** of Mexican consumers using AI assistants when shopping, up from **15%** a year earlier; a Google
+Cloud/R-GA study finds **80%** of major LATAM e-commerce platforms have critical technical or AI-adoption
+deficiencies, and **38%** of LATAM companies have implemented GenAI with only **23%** generating measurable
+value.
+
+📋 **The honest gaps, written down because silence looks like coverage.** Regional *regulation* coverage for
+AI in retail came back thin in every region: **no detailed US or Canadian breakdown was found**, APAC
+returned only Singapore's voluntary accountability-based posture, and LATAM returned nothing beyond a
+passing GDPR-style privacy reference. **That is an informed gap, not an absence of regulation**, and
+whoever next searches it should query national instruments by name rather than the phrase
+"AI retail regulation".

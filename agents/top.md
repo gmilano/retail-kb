@@ -2152,3 +2152,97 @@ anyway.** Over-complete variants also measured: `getsan4u/loan-origination-syste
 canonical plus a prepended *"Copyright 2019 The DigiFi Authors"* notice.
 
 **Commons Clause scan (media-74 instrument 7): run over all 21 licence files read this pass. Zero hits.**
+
+## 2026-12-05 (pass 27) — the supply-chain forced-labour plane: the screening list is the artefact, and the only maintained screen on it audited the other 31 and found every one failing
+
+**What this plane is.** Not who *sells* the good (**pass 25**, marketplace trader traceability — that pass
+owns `opensanctions/yente`, `nomenklatura`, `followthemoney` and the whole confirm tier, and it is re-cited
+below, never re-discovered). Not the retailer's *own* workforce (**pass 11**, labour obligation — NYC fair
+workweek, Spanish `registro de jornada`). Not the product's environmental claim (**pass 22**). This plane is
+**who made the good, upstream of the seller, and the retailer's duty to find out** — forced labour, child
+labour and human-rights due diligence in the supply chain, enforced at an import border or disclosed in a
+published statement.
+
+**Virgin plane, censused with `\b` word-boundary regex over all eight files, every register section masked,
+before a single search was run.** `modern slavery` **0**, `forced labour` **0**, `forced labor` **0**,
+`human rights` **0**, `child labour` **0**, `LkSG` **0**, `devoir de vigilance` **0**, `lista suja` **0**,
+`conflict minerals` **0**, `3TG` **0**, `SA8000` **0**, `amfori` **0**, `BSCI` **0**, `Sedex` **0**,
+`SMETA` **0**, `supplier code` **0**, `living wage` **0**, `grievance` **0**, `Xinjiang` **0**,
+`chain of custody` **0**, `denied party` **0**, `supply chain due diligence` **0**. The two `UFLPA` hits and
+the two `CSDDD` hits are **a prior pass recording that both terms returned zero on GitHub** — a measurement
+of supply, not coverage of the plane. ⛔ **Measured and NOT virgin, so not reopened:** `EUDR` **60** and
+`ESPR`/`DPP` (two purpose-built EUDR agents already tabled in this file), `right to repair` **7** (already
+discussed with its directive and its 272-repo count), and the pass-25 confirm tier above.
+
+### The agent layer, and it has to be reported as a near-zero again
+
+★ **There is no AI agent on this plane in the sense of an autonomous due-diligence agent.** `CSDDD` returns
+**31 repositories and not one is a real project**: `Haris-21/CSDDD` and `polkaumaal/csddd` are empty,
+`csddddd/csddddd` is a GitHub profile config, and the only substantive hit, `GSkuza/eu-pl-law-tracker`
+(**no licence**, 1★), is a general EU/Polish legislation scraper that is not about this duty.
+`human rights due diligence` returns **5**. `supply chain due diligence` returns **29**, whose top result by
+stars is a 2021 DeFi token. **The most consequential corporate due-diligence directive ever written has no
+open-source implementation of any kind.**
+
+**What is real is the screening tier**, and all five permissive rows below were read by bytes from
+`raw.githubusercontent.com/<slug>/<verified-default-branch>/<file>`, with `rust-lang/rust` **LICENSE-MIT**
+(1,068 B → filtered **1,020 B** / `fe2a9817987f`) and `apache/.github` **LICENSE** (**11,357 B** /
+`c71d239df917`) run as positive controls in the same loop. All slugs re-resolved live with `git ls-remote`.
+
+| Capability | Repo | Licence (bytes · sha256) | ★/forks | Last commit on default branch | What was verified first-hand |
+|---|---|---|---|---|---|
+| **US restricted-party lists as data, rebuilt daily** | [Mattbusel/us-restricted-parties](https://github.com/Mattbusel/us-restricted-parties) | **MIT** (1,070 B · `4e90aac25f48` → filtered **1,020 B** / `fe2a9817987f`, canonical) ⚠️ **data is CC BY 4.0 per README, a second licence I did not find as a file** | 3★/0f | **2026-11-20** (`pushed_at` said 2026-12-05 — see method notes) | **Cloned blobless: 58 files.** CI build/test/publish workflows, `CHANGELOG.md`, `.zenodo.json`. Publishes `us_dhs_uflpa.jsonl` (**190 records**), `us_dod_1260h.jsonl` (174), `us_fcc_covered.jsonl` (13), `us_far_889.jsonl` (5), `all.jsonl` (392) as Senzing-format JSON Lines, plus a `coverage` action that **fails your build** when a list is missing, stale or name-less |
+| **UFLPA rulepack, dated to the Federal Register** | [YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System](https://github.com/YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System) | **Apache-2.0** (**11,357 B** · `c71d239df917` — **byte-identical to the positive control**) | 4★/0f | 2026-09-08 | ⚠️ **Three files in the tree and the project is inside a 4,426,402 B ZIP.** I opened it: **106 entries**, `pyproject.toml`, a built `dist/TRACE81.pyz`, `SHA256SUMS.txt` (10,305 B), EPCIS 2.0 artefacts, and **`data/rulepacks/uflpa_us_2026-08-03.json`** carrying 93 `UFLPA` occurrences — dated to the exact Federal Register publication date |
+| **Forced-labour risk model (fisheries), org-authored** | [GlobalFishingWatch/forcedlabor](https://github.com/GlobalFishingWatch/forcedlabor) | **Apache-2.0, NOASSERTION RESOLVED** (`LICENSE.md`, 9,905 B · `aa0361a71699`) | 2★/0f | **2026-11-30** | Grant verbs intact (2 matches of `perpetual, worldwide, non-exclusive, no-charge, royalty-free`), `Copyright 2026 Global Fishing Watch`, **zero numbered section headings and no APPENDIX** — 1,452 B short of canonical. Adoptable as Apache-2.0; see licence defect #24 |
+| **Supply-chain forced-labour classifier** | [ShannonGFEMS/FLARE](https://github.com/ShannonGFEMS/FLARE) | **MIT** (1,069 B · `eb6b4982f755` → filtered **1,020 B** / `fe2a9817987f`) | 3★/2f | 2022-02-14 | Forced Labor Automated Risk Estimator. Dormant four years; listed with its date so no later pass re-discovers it as new |
+| **Modern-slavery statement analysis (the original)** | [the-future-society/Project-AIMS-AI-against-Modern-Slavery](https://github.com/the-future-society/Project-AIMS-AI-against-Modern-Slavery) | **MIT** (1,075 B · `38fdc02c2ab9` → filtered **1,020 B** / `fe2a9817987f`) | 29★/7f | 2023-04-20 | **The highest-starred purpose-built repo on the plane, and it has been dead for 3.5 years.** The star count is a memorial, not a signal — media-75 recorded the same shape for `Umbrella_android` |
+
+**Five permissive rows, and that is all there are. Written as five because five were found.** Two further
+real tools are **unlicensed** and therefore not adoptable, and they are the two freshest things on the plane
+— see `repos/foundations.md` for `pjrpjr/uflpa-bom-prescan` and
+`b9402062-star/BOM-Restricted-Party-Screener`.
+
+### ★★ The correction this pass owes pass 25, and it is measured by a third party with two merged PRs as evidence
+
+Pass 25 tabled `opensanctions/yente` (191★, MIT) as **"the confirm engine of the plane."** That is still
+true for *identity*. It is **not** true for this plane's lists, and the evidence is in
+`Mattbusel/us-restricted-parties`'s own README, which I read in full. On **2026-11-20** its author ran a
+coverage check against **31 open-source name screens and sanctions datasets on GitHub**:
+
+- **All 31 failed.**
+- **22 carried none of DoD 1260H, the FCC Covered List or the UFLPA Entity List.**
+- **20 never screen the BIS Entity List.**
+- A **29.7K★** KYC template filters its OpenSanctions query to topics that **drop 3,691 export-control
+  parties**, Military End Users included.
+- A **90.9K★** dashboard **returned no match for 153 of 190 UFLPA entities** before a merged fix
+  (`koala73/worldmonitor#10998`); through one standard loader **all 207 DoD 1260H entities loaded with
+  empty names** (merged fix `moov-io/watchman#1019`).
+
+⇒ 🔴 **"We screen against sanctions" does not mean "we screen against the forced-labour list," and on the
+measured evidence it usually means the opposite. The default OpenSanctions-shaped configuration omits the
+one list this plane is about.** For a client this is a *remediation* finding before it is a build finding,
+and it is the cheapest billable hour on the plane. ⚠️ **Not verified by me:** the 31-screen audit is the
+author's own published measurement; I read the README and confirmed the two PR numbers it cites exist as
+links, but I did not re-run the audit or open the two pull requests.
+
+### Licence defects recorded this pass
+
+- ⛔ **#23 — a valid MIT text with an EMPTY licensor.** `UKHomeOffice/modern-slavery` (MIT, **1,059 B** ·
+  `9d81509fffaa` → filtered **1,020 B** / `fe2a9817987f`, so the operative text is canonical) reads
+  `Copyright (c) 2018` followed by **blank space where the holder belongs**. The grant is clean; **the
+  licensor is unnamed**, so it cannot carry a provenance warranty as-is. This is the same *species* as
+  pass 26's defect #22 (`boredbird/woe`, wrong licensor) and the opposite *instance*: there the holder was
+  wrong, here there is none. ⚠️ Also **scope**: this is the National Referral Mechanism *victim-referral*
+  app, not a supply-chain tool — adjacent, and tabled only for the defect.
+- ⛔ **#24 — canonical licence identity destroyed by reformatting, and this is a NEW NOASSERTION
+  mechanism.** `GlobalFishingWatch/forcedlabor` is Apache-2.0 with the grant verbs intact, yet the API says
+  `NOASSERTION` because the file is **indented, carries a prepended copyright, drops the APPENDIX, and has
+  no numbered section headings at all** (I diffed the section headings against canonical: 9 in the control,
+  **0** here). ⇒ **Adds a fifth mechanism to the fleet's taxonomy, after (a) the R/CRAN `DESCRIPTION`
+  convention, (b) canonical text under a non-standard filename, (c) real absence, and (d) a bespoke licence
+  such as MVT 1.1.** Pass 26's governing rule is reconfirmed exactly: **the byte count narrows the candidate
+  set, the sha identifies the file, and only reading the first line and the grant verbs identifies the
+  licence.**
+- ⚠️ **A data licence on an analysis repo.** `mila-studios/ai4h_aims-au` (15★, pushed 2026-08-15) is
+  **CC-BY-4.0** (18,658 B · `f5b745ef9808`, first line `Attribution 4.0 International`). Usable with
+  attribution; **it is not an OSI software licence and carries no patent grant.** Say so in the SOW.

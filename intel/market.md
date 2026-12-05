@@ -1194,6 +1194,38 @@ and the interpretive rule that came closest was withdrawn. **Gaps declared:** Ca
 credit regimes and **Mexico's CNBV** were not searched on this plane; no state statute other than New York and
 Illinois was reached; the Illinois law's content was **not** read.
 
+
+#### Added 2026-12-05 (pass 27) — the supply-chain forced-labour plane in North America: the only region with a list, a gatekeeper and a shipment to stop, and the only one with real code
+
+**The duty.** The **UFLPA** (US) operates a **rebuttable presumption**: goods wholly or partly from listed
+entities are presumed made with forced labour and denied entry, and the importer must rebut with clear and
+convincing evidence. On **2026-07-31** DHS announced **43 additions** — published in the Federal Register
+**2026-08-03**, taking the list to **187 entities**, a ~**30%** increase and the largest single expansion to
+date. The additions fall in high-priority sectors including **apparel, cotton, aluminium, copper and
+tomatoes**. CBP is reported to have denied entry to more than **24,300 shipments** worth close to **$1
+billion** under the Act; apparel detentions were reported at **377 shipments in H1 2025** against **876 for
+all of 2024**. **Canada's** Fighting Against Forced Labour and Child Labour in Supply Chains Act (in force
+**2024-01-01**) runs a separate, *narrative* regime: annual reports across **eight mandatory categories**,
+due **2026-05-31** for the third cycle, with revised guidance and an **online questionnaire**; CBSA
+forced-labour detentions were reported at roughly **50 shipments in 2025**. [All regulatory figures are
+named-source search results; **no primary instrument was read** — `eur-lex` and federal PDF portals have not
+resolved for this fleet in sixteen passes.]
+
+**The supply, first-hand.** `UFLPA` → **12 repositories**, and unusually for this KB **the top ones are
+real**: one canonical-Apache dated rulepack, one MIT daily list rebuild with CI, and two working screeners
+pushed within the last eleven days — **one of them committed today by a bot**. Against that, `CSDDD` → 31
+with zero real, and `human rights due diligence` → **5** globally.
+
+★★ **The region's commercial fact is a measured failure, not an opportunity in the abstract.** An audit of
+**31 open-source name screens on 2026-11-20 found all 31 failing**, with **22 carrying none of DoD 1260H,
+the FCC Covered List or the UFLPA Entity List**. ⇒ **The North American sale is remediation of an existing
+screen (Pattern 105), priced as an audit, and it does not wait for anything.** The buyer is the importer of
+record and the trade-compliance function, and the burden of proof is already theirs.
+
+📋 **Gaps for this region:** the **Illinois-style state statutes and California's Transparency in Supply
+Chains Act were not searched**; Canada's eight reporting categories were not read in the statute; and **no
+US or Canadian AI-in-retail regulatory breakdown was found** by any query run this pass.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -2518,6 +2550,46 @@ national sources. Belgium's CKP and France's FICP were **identified as the natur
 `intel/trends.md` #107's prediction and NOT searched** — that is the first task of the next retail pass on
 this plane.
 
+
+#### Added 2026-12-05 (pass 27) — the supply-chain forced-labour plane in EMEA: wrote the hardest duty in the world, moved it to 2029, and produced 31 repositories of which none is real
+
+**The duty, and it is now three duties on different clocks.** **CSDDD** was amended by **Omnibus I —
+Directive (EU) 2026/470**, published in the Official Journal **2026-02-26** and in force **2026-03-18**:
+transposition **2028-07-26**, application **2029-07-26**, first reports covering FY from **2030-01-01**, and
+the **harmonised EU civil-liability regime removed** in favour of member-state law. One July-2026 source
+reports **no member state had transposed** the amended text. Separately the **EU Forced Labour Regulation
+(EU) 2024/3015** applies from **2027-12-14** (with Arts. 5(3), 7, 8, 9(2), 11, 33, 35 and 37(3) already
+applying since **2024-12-13**); the Commission adopted **non-binding guidelines** on **2026-06-26**
+(⚠️ one source gives publication as **2026-09-03** — **conflict recorded, not resolved**) and launched a
+**Forced Labour Single Portal** on **30 June**. ★ **Two hard deadlines have already been missed: the
+regulation's database of forced-labour risk areas and products was legally due 2026-06-14 and has not been
+published, and only ELEVEN member states had designated competent authorities against a 2025-12-14
+deadline.** Germany's **LkSG** remains the only broadly-applied national due-diligence statute in force.
+[All secondary; no primary read.]
+
+**The supply, first-hand and bluntly negative.** `CSDDD` → **31 repositories and I opened the list**: empty
+repos, a profile config, junk, and one general EU/Polish legislation scraper with **no licence**.
+`LkSG` → **43**, and the hits are **content-farm repositories literally named `lksg` whose description is
+the word `content`** — noise mode #9, a new species for this fleet. `supply chain due diligence` → **29**,
+top result a 2021 DeFi token. `forced labour` → **29**; `forced labor` → **46**, whose highest-starred
+result is an unrelated 27★ conspiracy repo.
+
+⇒ ★★★ **EMEA is the control arm of this pass's central experiment (`intel/trends.md` #114): the largest
+in-scope population on earth, the hardest obligations ever drafted, three years of lead time — and zero
+implementations, because there is no list to screen and no shipment to stop.** The region's own EUDR, by
+contrast, files a statement into a government system and has **496 repositories**. **Same legislature, same
+decade, same subject, one variable.**
+
+🔴 **Commercial line for EMEA, and it is a refusal as much as a pitch:** do not sell CSDDD readiness as a
+2026 engagement. **Sell the FLR screen that will be mandatory in December 2027 and reusable for CSDDD, and
+tell the client the database is late — because the missing database is exactly what their competitors are
+also waiting for.** The dated falsifier in #114 is also the region's project trigger.
+
+📋 **Gaps:** **no primary legal instrument was read, sixteenth consecutive fleet pass**; France's *devoir de
+vigilance* and Norway's Transparency Act were **not searched** (`devoir de vigilance` is at 0 in this KB);
+and no German-language query was run, so **Germany's measured zero is weak** in exactly the way
+healthcare-23 warned.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -3804,6 +3876,43 @@ on this plane to a defensible fixed price.
 ⚠️ **Gaps declared:** **no Japanese, Korean, Chinese or Arabic query was run on this plane.** This is exactly
 the gap healthcare-22 found decisive in APAC and it is left open deliberately. Japan's Installment Sales Act,
 Indonesia, the Philippines, Thailand, Malaysia, Vietnam, Taiwan, Hong Kong and New Zealand were **not reached**.
+
+
+#### Added 2026-12-05 (pass 27) — the supply-chain forced-labour plane in APAC: the region that is converting transparency into enforcement, and nothing has been enacted yet
+
+**The duty, and every item in it is a proposal.** **Australia** has run the Modern Slavery Act for seven
+years **with no penalties for non-compliance**. On **2026-07-16** the government announced a **new criminal
+offence** aimed at entities above **AUD 100 million** consolidated revenue that fail to prevent modern
+slavery in their supply chains, with a **reasonable-steps defence**, plus **civil penalties** for breaching
+reporting duties and for false or misleading statements. The **Anti-Slavery Commissioner's October 2026
+framework** proposes **mandatory risk-based due diligence** for all reporting entities, graduated regulator
+enforcement and a **civil right of action for victims**; the **McMillan Review** recommended lowering the
+threshold to **AUD 50 million**. **None of this is law yet.** **South Korea** has two mandatory-HRDD bills
+before the National Assembly covering companies above **500 employees or ₩200 billion (~US$144M)** in sales;
+the **National Human Rights Commission urged a fast-track on 2026-08-20**, and commentary expects **no full
+effect before 2027 at the earliest**. **Japan**'s 2022 METI guidelines remain **non-binding**; a 2026 METI
+report puts human-rights due-diligence implementation at **42.1% among large manufacturers**, and advocacy
+groups are pressing for a forced-labour **import ban** that does not exist. [All secondary.]
+
+**The supply, first-hand.** There is no APAC-specific tier to table. The region's duties are disclosure
+duties or proposals, and `modern slavery` → **121** worldwide with its highest-starred purpose-built repo
+(`Project-AIMS`, MIT, 29★) **dead since 2023-04-20**; the freshest statement-analysis work,
+`mila-studios/ai4h_aims-au` (**CC-BY-4.0**, 15★, 2026-08-15), **is built on the Australian regime** and is
+therefore the region's real artefact — **and it reads statements rather than producing them.**
+
+⇒ ★ **APAC is the pass's cleanest prospective test of #114.** Australia is moving from *narrative* to
+*enforcement with penalties* **without creating a list**. #114 predicts that penalties alone will **not**
+produce permissive supply — what would produce it is a list or a border check. **If Australia enacts the
+offence and permissive Australian compliance tooling appears anyway, #114 is weakened on its chokepoint
+term.** Re-measure `modern slavery` (121) and the Australian slice after enactment.
+
+**Commercial line:** the sellable object in APAC today is the **reasonable-steps evidence file** — the
+record that discharges a defence that does not exist yet, for a client that will need it on enactment.
+Pattern 106's dated evidentiary record transfers directly; Pattern 108 is the near-term revenue.
+
+📋 **Gaps:** **no CJK query was run** (healthcare-23 found exactly that gap decisive in APAC, and pass 26
+declared the same gap open — **it is now open for a second consecutive retail pass**); India's position was
+not searched at all; and APAC AI-retail *regulation* returned only Singapore's voluntary posture.
 
 ### LATAM
 
@@ -5184,6 +5293,47 @@ consumer-credit disclosure rules under the **CDC** were **not examined** — whi
 they are the closest LATAM analogue to CCD2's disclosure duty and would test `intel/trends.md` #107 in this
 region. Query languages run were EN/ES/PT.
 
+
+#### Added 2026-12-05 (pass 27) — the supply-chain forced-labour plane in LATAM: the region holds the best register on the plane and the weakest consequence, and this pass closed its language gap
+
+**The duty.** Brazil runs the **Cadastro de Empregadores** — the *Lista Suja* — under **Portaria
+Interministerial MTE/MDHC/MIR nº 18 of 2024-09-13**. Names are published for **two years**. The April 2026
+update added **169** entries to reach **613**; the **2026-10-06** update added **54 individuals and 28 legal
+entities covering 553 workers** and **removed 151** names whose two-year period had expired. ★ **The
+ordinance itself imposes no penalty** — its effects come from decisions by banks, buyers, consumers and
+other agents acting on public information. Elsewhere in the region there is **no binding human-rights
+due-diligence statute**: Chile has a bill before the Cámara (and an INDH finding that no specific
+legislation exists), Mexico has a 2020 draft General Law on Corporate Responsibility and Due Diligence that
+has not passed, and Colombia appears only on lists of countries "developing" such initiatives. **The real
+LATAM exposure is indirect and commercial: CSDDD and UFLPA reach Latin American suppliers through their
+buyers, not through local law.** [All secondary.]
+
+★★ **The language gap media-75 named as the first task of the next LATAM pass is now closed, and it changed
+the result.** Queries run in Portuguese and Spanish, first-hand: `trabalho escravo` → **32**,
+`lista suja` → **1**, `trabajo forzoso` → **1**, `diligencia debida derechos humanos` → **0**,
+`debida diligencia` → **28 and noisy**. ⇒ **The zeros are now informed zeros rather than unsearched ones.**
+
+**The supply, and its shape is the finding.** The single `lista suja` repository on GitHub is
+[`juditecypreste/Politicos-na-Ficha-Suja-do-Trabalho-Escravo`](https://github.com/juditecypreste/Politicos-na-Ficha-Suja-do-Trabalho-Escravo)
+(**5★, NO LICENCE** proved with 11 filename variants on verified `main`, last commit 2025-03-30) — the code
+behind an investigation **cross-matching politicians elected in 2024 against the register**. ⇒ **The richest
+forced-labour register in the region is read by a newsroom and screened by nobody.** This is the exact
+mechanism of #114's empty cell: **a list with no gatekeeper is a dataset, and datasets attract readers, not
+screens.**
+
+**Commercial line, and it inverts the usual LATAM framing.** The buyer is **not a regulator** — there is
+nothing to file. It is the **exporter and its buyer's procurement function**: a Brazilian, Mexican or
+Chilean supplier whose European or US customer is inside UFLPA, FLR or CSDDD scope needs to evidence its own
+chain, and Brazil's register plus CNPJ identity (pass 25's established LATAM identity gate) makes that
+cheaply possible. **Pattern 107 is the build.** ★ **And build it permissive: every reader-built tool on this
+plane worldwide is unlicensed or copyleft, so a LATAM project that simply does not repeat the defect would
+hold the only permissive artefact on its half of the plane.**
+
+📋 **Gaps:** Argentina, Peru, Uruguay and Central America were **not reached**; the Chilean bill's
+tramitación status was **not confirmed**; and I did **not** verify whether the MTE publishes the register in
+a machine-readable form or only as a web table — **that single unverified fact decides whether Pattern 107's
+step 1 is an afternoon or a fortnight.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -6016,6 +6166,39 @@ reusable asset is the APR kernel plus the requirements register; everything else
 not promise Fineract computes the APR — it mentions the phrase twice, once in prose and once in a code
 comment on a picklist of interest-rate frequencies.
 
+
+### Added 2026-12-05 (pass 27) — positioning that follows from the supply-chain forced-labour plane
+
+**What a studio can say with evidence, and what it must not.**
+
+1. ★★ **Lead with an audit, not a build.** The measured base rate is that **31 of 31 open-source name
+   screens failed a list-coverage check**, and **22 of them carried none of DoD 1260H, the FCC Covered List
+   or the UFLPA Entity List**. Any retail client that believes it already screens is, on the evidence,
+   probably not screening for the forced-labour import ban. **Pattern 105 is a one- to two-week, no-model
+   engagement that produces an auditor-readable finding.** It is the strongest cold-open this KB has
+   produced on any plane, because the client's own stack supplies the proof.
+2. **Correct the record on `yente` internally before a client does it for us.** Pass 25 of this KB tabled
+   `opensanctions/yente` as the confirm engine of the trader plane. It remains excellent for identity, and
+   **its default topic configuration omits this plane's lists**. The engine is not the gap; **the list
+   inventory is.**
+3. **Price the jurisdiction, as pass 26 taught.** The same retailer is **inside a live duty in the US**
+   (UFLPA, rebuttable presumption, shipments already denied), **inside a duty that starts in December 2027
+   in the EU** (FLR, with its risk database already overdue), **inside a narrative duty in Canada and
+   Australia** (reports, no penalties — yet), and **inside no local duty at all in most of LATAM**.
+   **Four regions, four different products, and selling the EU one in 2026 is selling 2029.**
+4. **Sell the defensible evidentiary record.** Third plane running (media-73, media-75, enterprise-36) and
+   the first where the buyer *carries the burden of proof by statute*: under a rebuttable presumption the
+   importer must rebut. **The record is the defence, not a by-product of it.**
+5. ⛔ **Budget to write the ingest and storage layer, and say so in the SOW.** media-75's scoping rule holds
+   here exactly: **the live datasets on this plane are unlicensed** (two working UFLPA screeners, the
+   Brazilian register script, the satellite fisheries dataset), the registry is **GPL-3.0**, the statement
+   baseline is **CC-BY-4.0**, and the one clean MIT asset's **data is CC BY 4.0 with attribution**.
+   **You will reuse the list files and the matcher; you will build the join, the audit trail and the
+   evidence store.**
+6. **Do not promise a market number.** None exists for this plane (see the pass-27 addendum below).
+   Measure the client's own universe instead: **suppliers × tiers × jurisdictions in scope × list-refresh
+   cycles per year**, which is also the billing unit.
+
 ## Market size — pass 26 addendum
 
 ★ **Unlike retail passes 71–74 of the media KB, this plane HAS numbers — but they measure the thing being
@@ -6062,3 +6245,62 @@ APR computation, not for SECCI generation, not for CCD2 readiness. The sized cat
 | **`woocommerce`, `magento2`, `Sylius`, `bagisto` star counts** | From search metadata, **not re-read** | Their **code-search counts and paths are first-hand** |
 | **`boredbird/woe` licensor says "The Python Packaging Authority"** — licence defect #22 | **Open item** | ★ Ask the author to correct the copyright holder. Clean MIT grant, wrong licensor, **cannot carry a provenance warranty as-is** |
 | **No repo was EXECUTED this pass** — all cloned or listed only | **Declared** | The first billable hour on Recipe 101 is a feasibility test, not a build |
+
+## Market size — pass 27 addendum
+
+**There is no market figure for this plane, and that is the eighth consecutive confirmation of the
+retail 8/10/23 rule.** No sizing exists — globally or in any region — for **forced-labour or human-rights
+supply-chain due-diligence tooling**: not for restricted-party screening of forced-labour lists, not for
+modern-slavery statement production or analysis, not for CSDDD readiness. What is reachable measures either
+the **regulated activity** or an **adjacent software category**, and neither may be presented as this
+plane's market.
+
+**What is actually countable, and it is enforcement volume rather than spend** [secondary sources]:
+**>24,300 shipments** denied entry under the UFLPA, worth close to **$1 billion**; **187 entities** on the
+Entity List after the **2026-08-03** expansion (⚠️ **the maintained dataset publishes 190 records — entities
+versus rows, conflict unresolved**); **~50** CBSA forced-labour detentions in 2025; **613** entries on
+Brazil's register in April 2026, **553 workers** covered by the October 2026 update; **42.1%** HRDD
+implementation among large Japanese manufacturers; **11** of 27 member states having designated an FLR
+competent authority.
+
+**Adjacent AI-in-retail figures, quoted only with their spread** [secondary]: global AI-in-retail at
+**$18.4B for 2026** with North America at **39.4% / $5.90B** from one aggregator, against **$6.43B** for the
+Americas from Mordor — ⚠️ **two houses, two definitions; use the direction, never the point.** McKinsey's
+**€240–320B** five-year value estimate for European retail is a value-at-stake estimate, **not a software
+market**, and must never be quoted as one.
+
+**Countable units to use instead, per region:**
+- **North America:** suppliers × tiers screened × **list-refresh cycles per year** (the Entity List moved
+  twice in 2026); plus shipments at risk × detention exposure. **This is the billing unit.**
+- **EMEA:** obliged entities × member states × **list/database publication events** once the FLR risk
+  database exists; CSDDD work is priced for **2028–29**, not now.
+- **APAC:** reporting entities × **reasonable-steps evidence files** per cycle, priced against the proposed
+  AUD 100M (or 50M) threshold.
+- **LATAM:** suppliers × **register publication cycles** (two-year listing, republished not streamed) ×
+  buyer-driven attestation requests.
+
+★ **The honest read, and it is the same conclusion media-75 reached by another route: a segment with no
+vendors and no figure is not unmeasured, it is unformed — and here the proof is in the supply.** The most
+on-plane artefacts are a 0★ bot repo with no licence, a 3★ MIT dataset maintained by one person, and a
+29★ project dead since 2023. **The billable objects are the audit, the join, the evidence store and the
+negotiated grant.**
+
+### Gap register — pass 27
+
+| Gap | Status | What would close it |
+|---|---|---|
+| **No primary regulatory text read — sixteenth consecutive fleet pass.** `eur-lex.europa.eu` unreachable (cause settled in legal-25); I spent **zero** calls re-testing it | **Open, cause known** | A working channel. **Every regulatory date and figure in pass 27 is a named-source search result; every repo fact is first-hand** |
+| **EU FLR risk database** — legally due **2026-06-14**, not published | ★ **Open, and it is #114's dated falsifier** | Re-measure `CSDDD` (31) and EU `forced labour` (29) when it publishes. **This is a deliverable, not an observation** |
+| **UFLPA Entity List count: 187 entities vs 190 records** | **Conflict, unresolved** | Re-derive from the Federal Register notice of 2026-08-03 |
+| **No CJK query run** — second consecutive retail pass with this gap open | **Open, deliberate** | Exactly the gap healthcare-22 found decisive in APAC. India not searched at all |
+| **No German-language query** — so Germany's LkSG zero is **weak** | **Open** | Real German supply-chain terminology, as healthcare-23 required for its own German zero |
+| **France *devoir de vigilance*, Norway Transparency Act** | **Not searched** | Both are in-force statutes; `devoir de vigilance` is at 0 in this KB |
+| **US state statutes** — California Transparency in Supply Chains Act, Illinois-style laws | **Not reached** | Per-state search; pass 26 left the same US state layer unmeasured |
+| **Is Brazil's Cadastro de Empregadores machine-readable?** | **Unverified, and it is the cheapest high-value check** | One fetch of the MTE publication. **It decides whether Pattern 107 step 1 is an afternoon or a fortnight** |
+| **Argentina, Peru, Uruguay, Central America; Chilean bill status** | **Not reached** | Per-country search |
+| **The 31-screen coverage audit** | **Read, not reproduced** | Re-run the author's `coverage` check independently; open `koala73/worldmonitor#10998` and `moov-io/watchman#1019` |
+| **`opensanctions/yente` default topic filter** — the claim that it drops export-control parties | **Second-hand (author's README)** | Read `yente`'s own default config. ★ **It would confirm or kill the strongest sales line in this pass** |
+| **No repo was EXECUTED this pass** — cloned, `ls-tree`d, licence-read and ZIP-opened only | **Declared** | The first billable hour on Pattern 105 is a feasibility test, not a build |
+| **`Shubham-Safaya/threadpass`** (DPP + UFLPA textile one-pager, 0★, no licence) | **Resolved as live, not tabled** | Low value; recorded so it is not re-discovered |
+| **The FINOS/Linux Foundation 2026 report on AI and open source** | **Open, SIXTH consecutive pass deferred** | ★ **Somebody should simply read it** |
+

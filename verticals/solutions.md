@@ -1595,3 +1595,44 @@ logic** — `klarna/react-native-klarna-inapp-sdk` (11,343 B · `15d690e6d39d`, 
 `kco_rest_php`, `kco-mobile-sdk` and `kco_rest_dotnet` are all Apache-2.0 and all marked DEPRECATED or MOVED.
 **The vendor gives away the button and keeps the agreement. That is the same boundary the commons shows, drawn
 by the opposite party for the opposite reason.**
+
+## 2026-12-05 (pass 27) — the supply-chain forced-labour plane: the platform layer is at 28 exact zeros, and the seventh consecutive industry to measure it that way
+
+**The measurement, run with `gh api -X GET search/code` against seven open commerce and ERP platforms and
+four terms, 28 queries, first-hand:**
+
+| Platform | Licence | `modern slavery` | `forced labour` | `UFLPA` | `supplier audit` |
+|---|---|---|---|---|---|
+| `odoo/odoo` | LGPL-3 / dual | **0** | **0** | **0** | **0** |
+| `frappe/erpnext` | GPL-3.0 | **0** | **0** | **0** | **0** |
+| `spree/spree` | BSD-3-Clause | **0** | **0** | **0** | **0** |
+| `Sylius/Sylius` | MIT | **0** | **0** | **0** | **0** |
+| `woocommerce/woocommerce` | GPL-3.0 | **0** | **0** | **0** | **0** |
+| `medusajs/medusa` | MIT | **0** | **0** | **0** | **0** |
+| `bagisto/bagisto` | OSL-3.0 | **0** | **0** | **0** | **0** |
+
+**28 of 28 exact zeros. No open ERP, commerce platform or CRM has a supplier social-audit, modern-slavery or
+restricted-party module of any kind.** media-75 recorded the sixth consecutive industry with this result;
+this is the **seventh**, and it is the first time the zero has been established by code search across seven
+platforms in one pass rather than inferred from a module list.
+
+⚠️ **What this zero does and does not mean.** It does not mean the platforms are irrelevant: every one of
+them holds the **supplier master** and the **purchase order**, which are the two records any screen must run
+against. It means **the screen itself is always net-new build**, and that the platform tier contributes the
+data model, never the duty. Pass 26 reached the identical conclusion about the instalment schedule versus
+the statutory rate: **the ledger is free; the regulated computation is new build.**
+
+### The platform-shaped assets that DO exist on this plane, and what each one actually is
+
+| Layer | Asset | Licence | Status | How to use it |
+|---|---|---|---|---|
+| **Reference list data** | [Mattbusel/us-restricted-parties](https://github.com/Mattbusel/us-restricted-parties) | **MIT** code; **CC BY 4.0** data (README) | **Live, rebuilt daily**, 58 files, CI | The only maintained source for the five US lists absent from OFAC and the CSL. Consume the release artefacts at a stable URL; do not re-scrape the Federal Register |
+| **Entity resolution** | [opensanctions/yente](https://github.com/opensanctions/yente) + [nomenklatura](https://github.com/opensanctions/nomenklatura) | **MIT** | **Maintained** (held by **pass 25** — re-cited, not re-discovered) | The matching engine. ⚠️ **Its default topic filter omits this plane's lists** — see `agents/top.md` this pass. Wire the UFLPA list in explicitly |
+| **Rulepack / evidence dossier** | [YucongDuan/Open-Supply-Chain-Evidence-Passport…](https://github.com/YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System) | **Apache-2.0** | **ZIP-distributed**, 106 entries inside | Read `uflpa_us_2026-08-03.json` as a dated reference rulepack. Vendor it; never depend on it |
+| **Risk model** | [GlobalFishingWatch/forcedlabor](https://github.com/GlobalFishingWatch/forcedlabor) | **Apache-2.0** (NOASSERTION resolved) | **Pushed 2026-11-30** | A real org's forced-labour risk model, fisheries-specific. The only maintained *model* on the plane |
+| **Statement corpus** | [emendezguzman/rationales_forced_labour](https://github.com/emendezguzman/rationales_forced_labour) | **CC0-1.0** | Static, 2024 | Training/evaluation data for reading statements. Public domain |
+
+**Five platform-tier assets, and five is the number found.** ⛔ **There is no Odoo-for-forced-labour and
+nothing resembling one.** The honest architecture is: **the client's existing platform supplies the supplier
+master, `yente` supplies the matching, `us-restricted-parties` supplies the lists, and everything between
+them is the engagement.**

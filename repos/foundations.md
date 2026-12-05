@@ -3254,3 +3254,91 @@ Here the judgement layer is the rich one (528★ MIT scorecards) and **the manda
   it instead.
 - **Not searched, and it matters:** Japanese, Korean, Chinese and Arabic queries were not run. India's RBI
   Digital Lending Directions were not reached by the regional query and were not separately searched.
+
+## 2026-12-05 (pass 27) — the supply-chain forced-labour plane: foundations sorted by WHETHER THE DUTY PUBLISHES A SCREENABLE LIST, because that is the variable that predicts everything else
+
+Pass 26 sorted by **who receives** the mandated artefact and found that a machine recipient produces
+permissive code and a human recipient does not. This plane holds that result and isolates the next variable,
+**inside one subject matter and one calendar year**: of four duties that all target forced labour in a
+retailer's supply chain, **two publish a named, versioned, machine-readable list of parties to screen
+against and two do not** — and the supply splits on exactly that line, not on how hard the duty binds.
+
+| Duty | List to screen against? | Consequence | Repos measured (`gh api search/repositories`, first-hand) |
+|---|---|---|---|
+| **EUDR** (EU) — files a Due Diligence Statement into a government IT system | No list, but **a filing to a machine** | Goods blocked | **496** |
+| **UFLPA** (US) — import ban, rebuttable presumption | ★ **Yes — the Entity List, in the Federal Register** | **Shipment denied at the border** | **12**, and the top ones are real |
+| **Brazil Lista Suja** — public register of employers | ★ **Yes — the Cadastro de Empregadores** | **None in the ordinance itself** | **1**, and it is journalism |
+| **CSDDD** (EU) — conduct due diligence, publish a statement | No list, no filing | Member-state civil liability, from 2029 | **31, and zero are real** |
+
+⇒ **A list alone does not recruit code (Brazil) and a hard duty alone does not recruit code (CSDDD). The
+conjunction does.** The full argument, its falsifier and its dates are `intel/trends.md` **#114**.
+
+### Tier 1 — list + chokepoint (North America, UFLPA) → small, real, fresh, and mostly unlicensed
+
+| Repo | Licence (bytes · sha256) | ★/forks | Last commit | Tree | Verified first-hand |
+|---|---|---|---|---|---|
+| [Mattbusel/us-restricted-parties](https://github.com/Mattbusel/us-restricted-parties) | **MIT** (1,070 B · `4e90aac25f48`); ⚠️ data **CC BY 4.0** per README | 3★/0f | **2026-11-20** | **58 files** | Rebuilds the five US lists that are in **neither OFAC nor the trade.gov Consolidated Screening List**, three of which exist only as Federal Register prose or an HTML table. `us_dhs_uflpa.jsonl` = **190 records** |
+| [YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System](https://github.com/YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System) | **Apache-2.0** (11,357 B · `c71d239df917`) | 4★/0f | 2026-09-08 | **3 files — and a 4.4 MB ZIP holding 106** | `data/rulepacks/uflpa_us_2026-08-03.json`, EPCIS 2.0 artefacts, a built `.pyz`. **Usable as a dated reference rulepack, not as an upstream dependency** — you cannot diff, blame or depend on a ZIP |
+| [pjrpjr/uflpa-bom-prescan](https://github.com/pjrpjr/uflpa-bom-prescan) | ⛔ **NO LICENCE** (11 filename variants on verified `main`) | 0★/0f | 2026-11-24 | **7 files** | A genuinely working **100% browser-local** BOM pre-scan: `engine.js`, `rules_data.js`, `samples.js`, `index.html`. Human committer. **Real code, zero rights** |
+| [b9402062-star/BOM-Restricted-Party-Screener](https://github.com/b9402062-star/BOM-Restricted-Party-Screener) | ⛔ **NO LICENCE** (11 variants on verified `main`) | 0★/0f | **2026-12-05T15:01:45Z, committed by `restricted-party-list-bot`** | **7 files** | ★ `.github/workflows/refresh.yml` + `refresh_lists.py` + `data/company_list.json` + `data/refresh_log.json`. I read `refresh_lists.py`: each source is wrapped in try/except, **falls back to the previous list rather than blanking it**, and always exits 0 so the cron never fails loudly. Sources: **UFLPA, FCC, EU Sanctioned Entities and OFAC** |
+
+★★ **The fourth row is the fleet's cron-aggregator signature, and this is its THIRD independent appearance
+and the FIRST in retail.** media-75 established it on four press-freedom trackers: **zero stars plus a
+same-day push plus a bot committer is the signature of a cron-maintained aggregator, not of generated
+filler** — because such a tool has no audience by construction, so stars measure a quantity that does not
+exist for it. ⛔ **And, exactly as in media-75 and media-73, the live auto-refreshing dataset on the plane
+carries no licence file anywhere in its tree. THREE INDUSTRIES, SAME SHAPE: THE GAP IS RIGHTS, NOT CODE.**
+
+🆕 **The test also fired in the NEGATIVE direction for the first time, which media-75 never got to check.**
+`bolinli03252-wq/clearule` (0★, pushed **2026-12-05**, description naming CBP, Section 301 and UFLPA) is
+**2 files — `README.md` and `index.html` — last committed by "Trader".** That is a landing page, not a
+tool, and it is excluded. ⇒ **The same two cheap calls that rescue four real projects also reject a
+plausible one. `ls-tree | wc -l` plus the committer identity discriminates in both directions.**
+
+### Tier 2 — list without a consequence (LATAM, Brazil's Lista Suja) → one repo, and it is a newsroom's
+
+| Repo | Licence | ★ | Last commit | Verified first-hand |
+|---|---|---|---|---|
+| [juditecypreste/Politicos-na-Ficha-Suja-do-Trabalho-Escravo](https://github.com/juditecypreste/Politicos-na-Ficha-Suja-do-Trabalho-Escravo) | ⛔ **NO LICENCE** (11 variants on verified `main`) | 5★ | 2025-03-30 | Code behind a published investigation **cross-matching politicians elected in 2024 against the dirty list**. `lista suja` returns **1 repository on all of GitHub** and this is it; `trabalho escravo` returns **32**, of which the rest are unrelated |
+
+⇒ **The list is read by journalists, not screened by retailers.** Brazil publishes the single richest
+forced-labour register in the region and the open-source response to it is one unlicensed newsroom script.
+Portuguese and Spanish were both queried this pass (`trabalho escravo` 32, `trabajo forzoso` **1**,
+`diligencia debida derechos humanos` **0**, `debida diligencia` 28 and noisy) — **closing the LATAM language
+gap that media-75 named as the first task of the next LATAM pass.**
+
+### Tier 3 — a narrative duty (modern-slavery statements) → the code that appears READS the artefact, it does not produce it
+
+| Repo | Licence (bytes · sha256) | ★/forks | Last commit | What it is |
+|---|---|---|---|---|
+| [mila-studios/ai4h_aims-au](https://github.com/mila-studios/ai4h_aims-au) | ⚠️ **CC-BY-4.0** (18,658 B · `f5b745ef9808`) — a content licence on analysis code | 15★/9f | **2026-08-15** | Analysis of modern-slavery **statements** filed under the Modern Slavery Acts. The freshest thing in this tier |
+| [bhrrc/modernslaveryregistry.org](https://github.com/bhrrc/modernslaveryregistry.org) | **GPL-3.0** (**35,149 B** · `3972dc9744f6`) | 8★/6f | 2023-03-08 | The Business & Human Rights Resource Centre's statement registry. Dead 3.5 years |
+| [emendezguzman/rationales_forced_labour](https://github.com/emendezguzman/rationales_forced_labour) | **CC0-1.0** (7,048 B · `a2010f343487`) | 1★/1f | 2024-07-22 | A rationale-annotated **corpus** for detecting indicators of forced labour. Public-domain dedication — the cleanest rights position on the plane |
+| [emlab-ucsb/slavery-in-fisheries](https://github.com/emlab-ucsb/slavery-in-fisheries) | ⛔ **NO LICENCE** (11 variants on verified `master`) | 10★/2f | 2020-11-30 | Code and data for the published work on using **satellites** to reveal the global extent of forced labour at sea |
+| [bri-ne/ConflictMinerals_SECsearch](https://github.com/bri-ne/ConflictMinerals_SECsearch) | **GPL-3.0** (**35,149 B** · `3972dc9744f6`) | 1★/1f | 2024-10-14 | Searches SEC specialised-disclosure filings for conflict-minerals use. The *reader* pattern again, applied to a US filing duty |
+
+**Ten foundation repos tabled across three tiers (4 + 1 + 5), and the count is ten because ten were
+verified — row counts were checked by script before committing, which is how this sentence was
+corrected from "nine".**
+★ **GPL-3.0's current canonical text is confirmed twice more in this pass, by two unrelated repos with
+IDENTICAL sha256** (`bhrrc` and `bri-ne`, both **35,149 B** / `3972dc9744f6`) — matching media-74's and
+pass 26's measurement of `frappe/lending`. Per media-75's rule, **equal sha across repos is the only thing
+that proves file identity**, and here it does.
+
+### Where the engineering capacity actually is, measured — the third industry to show this shape
+
+| Query | Repos | Reading |
+|---|---|---|
+| `OFAC` | **838** | The screening estate is large |
+| `sanctions screening` | **681** | …and maintained |
+| `supply chain traceability` | **1,257** | …and the traceability estate is larger still |
+| `EPCIS` | **269** | The GS1 event layer exists (held by the DPP plane) |
+| `restricted party screening` | **8** | ⇒ **the forced-labour slice of that estate** |
+| `denied party screening` | **4** | |
+| `human rights due diligence` | **5** | |
+
+⇒ **838 against 8.** healthcare-23 measured 1,211 prediction repos against ~0 compliance repos; media-75
+measured a large forensics estate against zero legal-defence tooling. **Third industry, same mechanism:
+capacity does not vanish, it redirects to the adjacent problem that has a dataset.** 🔴 **And the pitch
+consequence is identical to healthcare's: "there are 838 screening repos" is a MISLEADING number on this
+plane. The honest line is eight.**
