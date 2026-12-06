@@ -3429,3 +3429,69 @@ own recorded Apache constant, and now confirmed from a fourth industry. And a bo
 a template-generated Apache grant on a 7-file skeleton repo with a devcontainer and a `requirements.txt`.
 ⛔ **Not tabled as a finding: it is a test repository, and a pristine licence file is evidence of a template,
 not of a project.**
+
+## 2026-12-06 (pass 29) — the repair & spare-parts obligation plane: foundations sorted by WHICH SIDE OF THE COUNTER THEY SIT ON, because that is the only variable that predicts whether a licence exists at all
+
+The sort key for every previous plane was the duty, the register or the recipient. Here it is **the counter**.
+Sort these repositories by whether they serve the *repairer*, the *consumer* or the *retailer*, and the licence
+outcome is predicted almost perfectly — including the fact that one of the three columns is empty.
+
+### Layer 1 — the repairer's side of the counter: one repository, and it is the best-engineered artefact on the plane
+
+| Repo | Licence, read by bytes | ★ | Pushed | Role |
+|---|---|---|---|---|
+| [afkzonagroup/fixform](https://github.com/afkzonagroup/fixform) | **Apache-2.0** — `LICENSE` **11,358 B** · `cfc7749b96f6`; **`NOTICE` 620 B** | 0★/0f | **2026-12-06** | The **European Repair Information Form** (Dir (EU) 2024/1799 Art. 4, Annex I). Validation, the Art. 4(5) **30-day** validity window, 24 locales, HTML/text/e-mail rendering, web component, React/Vue, CLI, server handler. `src/law.ts` pins `MINIMUM_VALIDITY_DAYS = 30` and `applicationDate: '2026-07-31'` **with the CELEX and ELI identifiers in the source** |
+
+⚠️ **Byte note, because this KB keeps a constant and this is not it.** **11,358 B** is one byte off this KB's
+Apache positive control (`apache/.github`, **11,357 B** · `c71d239df917`) and the sha256 differs
+(`cfc7749b96f6`). I did not treat the difference as a scope change: the file's head and tail are canonical
+Apache-2.0 boilerplate and the appendix is present. **Declare the constant you compared against at every
+number** — the single byte is a copyright-line difference, not a grant difference.
+
+### Layer 2 — the consumer's and community's side: five repositories, 112 licence probes, 112 × HTTP 404
+
+| Repo | Licence, probed | ★ | Pushed | Role |
+|---|---|---|---|---|
+| [openrepair/datastandard](https://github.com/openrepair/datastandard) | ⛔ **NONE** — 14 filenames × 2 branches = **28 × 404** | 6★/0f | 2024-05-30 | The **Open Repair Data Standard** (v0.3), the schema the whole repair commons cites |
+| [TheRestartProject/OpenRepairDataStandard](https://github.com/TheRestartProject/OpenRepairDataStandard) | ⛔ **NONE** — **28 × 404** | 6★/0f | 2020-10-21 | Its 2017 predecessor, still live |
+| [openrepair/data](https://github.com/openrepair/data) | ⛔ **NONE** — **28 × 404**. `README.md` **line 21** declares [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | — | — | The published Open Repair Alliance datasets — **305,649 powered items** per the Alliance's own figure |
+| [openrepair/tools](https://github.com/openrepair/tools) | ⛔ **NONE** — **28 × 404** | — | — | The scripts that read the data |
+| [benjaminursu-hub/csv-triage](https://github.com/benjaminursu-hub/csv-triage) | ✅ **MIT** — 1,070 B · `ca967a050994` | 0★/0f | 2026-10-16 | An **ORDS-profile** CSV quality checker. The only permissively-licensed thing in this layer, and it is seven weeks old |
+
+🔴 **THE DEFECT HERE IS NOT COPYLEFT, IT IS A CLAIM WITH NO INSTRUMENT.** `openrepair/data` asserts **CC BY-SA
+4.0 — share-alike — in a README line**, and files no licence. This KB has ruled before (media-77, pass 28) that a
+manifest or README declaration is *the author's act but not a grant file*. Here the consequence is specific and
+expensive: **a model or derived dataset trained on 305,649 repair records inherits a share-alike claim that no
+instrument in the repository actually makes.** There is nothing to comply with and nothing to rely on. ⇒ For a
+client deliverable, treat the Open Repair Alliance data as **unlicensed, and ask the Alliance directly** —
+which is a two-week procurement item, not an afternoon.
+
+### Layer 3 — the retailer's side of the counter: **empty, and this is the pass's finding**
+
+| Searched | `total_count` | Result |
+|---|---|---|
+| `warranty period calculator` | **0** | Nothing computes a guarantee period |
+| `legal guarantee repair` | **10** | Read: none is a seller-side guarantee engine |
+| `European Repair Information Form` | **1** | And it is the **repairer's** form, not the seller's |
+| the **+12-month liability extension** inside `fixform` itself | **0 matches** | `grep -rn` over `src/` returns only a `BodyTooLarge extends Error` and a month-range check |
+| `ecodesign spare parts` | **1** | — |
+| `repair shop management` | **733**, read top 8: **85★ NONE, 38★ NONE, 35★ MIT, 21★ NONE, 20★ Apache-2.0 (pushed 2021), 19★ NONE, 15★ GPL-2.0 (pushed 2016), 15★ NONE** | **5 of 8 unlicensed, top result unlicensed, and all 8 are workshop CRUD — mostly automotive, mostly student projects** |
+
+⇒ ★★★ **THE COUNTER PREDICTS THE LICENCE, AND THE RETAILER'S SIDE IS THE EMPTY ONE.** The repairer's duty has
+one Apache-2.0 implementation. The community's data layer has five repositories and zero licence files. **The
+retailer's duty — the one obligation on this plane that lands on a seller, the extension of the legal-guarantee
+liability period by 12 months when a consumer chooses repair over replacement — has no implementation in any
+language this pass probed.** For the eighth consecutive plane in this KB the engine the *client* owes is the
+missing one; what is new is that here the adjacent engine is **already built and permissive**, so the work is a
+join rather than a green field.
+
+### Negative controls, invented before searching
+
+Five slugs that ought to exist on a live EU directive were constructed and resolved with `git ls-remote`:
+`ec-europa/repair-information-form`, `etalab/indice-de-durabilite`, `openrepair/ords-validator`,
+`fixform/erif-spec`, `europa-eu/2024-1799-reference`. **5 of 5 dead.** The informative two are
+**`etalab/indice-de-durabilite`** — France replaced the *réparabilité* index with the *durabilité* index and
+**published no schema repository for the replacement**, while the superseded index's schema (`etalab/schema-indice-reparabilite`,
+Licence Ouverte 2.0) is still the only one that exists — and **`ec-europa/repair-information-form`**: the
+Commission wrote Annex I and shipped no machine-readable form, which is precisely why a Lithuanian two-person
+partnership owns the only implementation.

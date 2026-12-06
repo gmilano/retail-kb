@@ -10,6 +10,52 @@ updated: 2026-12-06
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-06 (pass 29) — the repair obligation plane: three new counting traps, and the plane's own English keyword is contaminated about 48,000 to 1
+
+★★★ **The measurement of this pass is a vocabulary failure, and it explains why three earlier passes mis-filed
+this plane as "thin supply".** Every count below is first-hand, `gh api -X GET search/repositories`, 2026-12-06.
+
+| Query | `total_count` | What the top results by stars actually are | Verdict |
+|---|---|---|---|
+| `repairability` | **48,626** | `PaddlePaddle/PaddleGAN` 8,038★ (image repair), `mangiucugna/json_repair` 5,149★, `go-fastdfs` 4,142★, `josdejong/jsonrepair` 2,421★, `ChuckPa/DBRepair` 1,784★, `sn4k3/UVtools` 1,666★, `bkerler/mtkclient` 1,665★ | ⛔ **0 of the top 8 concern product repair.** Contamination ≈ **48,000 : 1** against the one real artefact on the plane |
+| `repairability score` | **297** | `tikalk/adlc-team-skills` 147★ (**agent skills: `team-repair`**), `Shmayro/singularity-claude` 29★ (**skills that "score, repair and harden themselves"**), `Ready-Art/Synthetic-Dataset-Generator` 13★ | ⛔ **The plane's own phrase has been captured by LLM agent tooling.** Exactly one real hit at 11★ (see below) |
+| `right to repair` | **275** | `CyberSys/CreamInstaller` **588★ GPL-3.0 — a Steam DRM/DLC unlocker**, then `jakka351/Opium-Den-OEM` 65★ (automotive, unlicensed), `dspl1236/VAG-CP-Docs` 34★, `gediz/bmw-unified-db` 18★ | ⛔ **0 of the top 6 are retail.** Still automotive — plus a game-DRM tool now sitting on top of it |
+
+🔴 **A DATED PREDICTION, RE-MEASURED, AND IT MOVED THE WRONG WAY.** Pass 10 recorded `right to repair` → **272
+repos whose top results are automotive**, and pass 12 repeated it. **Today: 275.** Thirty-plus days, the EU
+directive live since 31 July 2026, and the net movement is **+3 repositories and a Steam DRM unlocker taking
+the top slot**. ⇒ **The retail repair corpus did not grow. The keyword got noisier.**
+
+### New this week — and the one that matters is four weeks old
+
+| New this week | Repo | Licence, proved | ★ | Created / pushed | What it is |
+|---|---|---|---|---|---|
+| 🆕 **The ERIF, and the only one on earth** | [afkzonagroup/fixform](https://github.com/afkzonagroup/fixform) | **Apache-2.0** (11,358 B · `cfc7749b96f6`) + **NOTICE** 620 B | 0★/0f | **created 2026-11-08 · pushed 2026-12-06** | `European Repair Information Form` → **`total_count` 1**. 83 files / 792,663 B, 22 test files, 24 locales **verified by counting `data/annex-i.json` (97,378 B, 24 entries)**. ⚠️ CLA + trademark reservation |
+| 🟢 ORDS tooling, 7 weeks old | [benjaminursu-hub/csv-triage](https://github.com/benjaminursu-hub/csv-triage) | **MIT** (1,070 B · `ca967a050994`) | 0★/0f | created 2026-10-15 · pushed 2026-10-16 | Rule-based CSV checks against an Open Repair Data Standard profile |
+| 🟡 A French-language guide, not code | [popalAzerk/donotr469](https://github.com/popalAzerk/donotr469) | ⛔ **NONE — 28 × 404** | 0★/0f | created 2026-08-30 · pushed 2026-09-14 | *"Guide loi européenne de réparation (directive 2024/1799)"*. Recorded so nobody mistakes it for an implementation |
+| 🟡 A repair-data standard that is not ORDS | [Fix-That-Shirt/repair-archive](https://github.com/Fix-That-Shirt/repair-archive) | **CC BY 4.0** (697 B · `f89a14f9f88a`) | 0★/0f | created & pushed 2026-09-30 | A "Repair Traditions Atlas" and a competing "Repair Record data standard". ⚠️ **A content licence on a schema** |
+| 🔴 The only repairability-score dataset, and it is from 2013 | [xiongchiamiov/ifixit-repairability-scores](https://github.com/xiongchiamiov/ifixit-repairability-scores) | **WTFPL** (472 B · `838ba1c7363a`) | 11★/1f | **pushed 2013-10-14** | An unofficial listing of iFixit scores. **13 years stale** |
+
+### The language rule paid for a third consecutive pass — and this time it paid in negatives
+
+Pass 27 established the standing order (*run the region's language before declaring a region empty*) and pass 28
+was saved by it. This pass ran **French, Spanish, Portuguese and German** and the order produced **informed
+negatives rather than a rescue**, which is still worth the queries:
+
+- 🇫🇷 `reparabilite` **4** — and one is the real thing (`etalab/schema-indice-reparabilite`, **Licence Ouverte 2.0**,
+  7,520 B, which the **API had reported as `NOASSERTION`**). The other three: a **software**-repairability essay,
+  a maintenance-KPI stub, and a laptop obsolescence tracker. `indice de durabilite` **2** — **neither is the
+  French index** (one is "durabilité professionnelle", one a QGIS *tourism* sustainability plugin).
+- 🇩🇪 `Reparaturindex` **0**.
+- 🇪🇸 `reparabilidad` **1**, and it is an ecological-symbiosis index, not a retail artefact. `garantia legal consumidor` **0**. `garantia legal Chile SERNAC` **0**.
+- 🇧🇷 `peças de reposição` **22** — read, and **all 22 are industrial or automotive spare-part stock control**;
+  top six are **1★, 0★, 0★, 0★, 0★, 0★ and six of six have no licence**. `reparabilidade` **0**.
+- 🇦🇺🇮🇳 `consumer guarantee Australia ACL` **0**. `right to repair India` **2** — a Samsung microwave repair
+  service page (2020) and a **robotic hair-transplant machine** (2017).
+
+⇒ **The order is not a rescue mechanism, it is a measurement.** Three passes in, it has produced one
+counterexample (pass 28) and, here, **nine region-placed zeros that would otherwise have been silence**.
+
 ## 2026-12-06 (pass 28) — the pre-market product register plane: the dealer-side tool this pass set out to prove missing turned out to exist, 22 days old, in Spanish, with no licence file
 
 ★★★ **The single most useful event of this pass was being wrong in public.** Working in English, I had measured

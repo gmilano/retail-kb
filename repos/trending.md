@@ -10,6 +10,62 @@ updated: 2026-12-06
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-06 (pass 29) — the repair obligation infrastructure plane: four regions, and for the first time in this KB the retailer is the *least* obligated party in three of them
+
+★★★ **Every previous plane in this KB put a duty on the retailer and then asked whether open source helped.
+This plane inverts the question.** Measured 2026-12-06: four regions run a repair/spare-parts obligation, and
+**three of the four place it on the manufacturer or importer and not on the seller at all** — in Brazil the
+exclusion is explicit in the case law on the statute. The supply tracks the duty, not the market size.
+
+| Region | Instrument | Who carries the duty | Does it reach the retailer? | Measured GitHub supply, this pass |
+|---|---|---|---|---|
+| **EMEA** | **Directive (EU) 2024/1799**, national measures applying **from 2026-07-31**; France's *indice de durabilité* | Manufacturer — **but a seller selling under its own brand is treated as the manufacturer**, and the *seller* carries the repair-vs-replace choice under the legal guarantee **+ a 12-month extension of the liability period if repair is chosen** | ✅ **The only region that does** | `European Repair Information Form` **1** · `2024/1799` **5** (only 1 relevant) · `reparabilite` **4** · `indice de durabilite` **2** (neither is the index) · `Reparaturindex` **0** |
+| **North America** | State patchwork: NY, **MN (2024-07-01)**, **CA SB 244 (2024-07-01)**, CO, **OR SB 1596**, WA | **Manufacturer only** | ⛔ **No retailer duty identified** | `right to repair` **275** — top result is a **Steam DRM unlocker (588★)**, rest automotive · `parts pairing` **121** · `warranty period calculator` **0** |
+| **APAC** | **ACL s.58** consumer guarantee (AU); Korea **draft** R2R; Japan **none** | **Manufacturer or importer** must supply spare parts and repair facilities for a reasonable time | ⛔ No | `consumer guarantee Australia ACL` **0** · `right to repair India` **2**, both irrelevant (a microwave service page; a hair-transplant robot) |
+| **LATAM** | **Brazil CDC art. 32**; **Chile Ley 21.398** | **Fabricante e importador.** Commentary on art. 32 states the point directly: *o comerciante não tem responsabilidade pela ausência dessas peças* | ⛔ **No — and uniquely, by express exclusion** | `peças de reposição` **22**, all read: **all industrial/automotive stock control, top six 1★/0★×5, six of six unlicensed** · `reparabilidade` **0** · `garantia legal consumidor` **0** |
+
+⇒ 🔴 **THE DUTY'S ADDRESSEE PREDICTS THE SUPPLY, AND THE ONE REGION THAT ADDRESSES THE RETAILER IS THE ONLY ONE
+WITH A REAL REPOSITORY.** EMEA is the only region whose instrument reaches a seller, and EMEA is the only region
+with a production-shaped artefact on this plane (`afkzonagroup/fixform`, Apache-2.0, 28 days old, pushed the day
+of this pass). Three regions address the manufacturer, and between them they have **zero** repositories that
+implement anything on the plane. **This is the same law pass 28 found for registers, stated the other way
+round:** publishing a duty recruits code only when the duty lands on someone who ships software.
+
+### The display gate — and only one country on earth has one
+
+Pass 28's plane turned on a **label next to the price**. This plane has the identical shape in exactly one
+jurisdiction, and it is national, not regional:
+
+- 🇫🇷 **France's *indice de durabilité*** replaced the *indice de réparabilité* and must be shown **in-store on
+  the shelf, in immediate proximity to the product and its price**, and **online on every purchase page, at
+  least as visible as the price**. Scope: televisions and washing machines, with electric bicycles, food
+  processors, hair dryers and audio speakers following during 2026. **Smartphones are excluded.** Other
+  families (laptops, dishwashers) remain under the **old** *réparabilité* index — so a French retailer must
+  display **two different indices on two different scopes at the same time**.
+- ⚠️ **Sources conflict on the dates and I did not resolve it.** One source gives **2025-01-08** (televisions)
+  and **2025-04-08** (washing machines); another says these products display the index **from January 2026**.
+  **Both are secondary.** Penalty figures quoted range from **€3,000 (natural person) / €15,000 (company)** for
+  the old index to **up to €15,000** DGCCRF for the new one, all from commercial blogs.
+- ⛔ **Nothing implements either index.** `indice de durabilite` **2**, neither relevant; the only schema that
+  exists (`etalab/schema-indice-reparabilite`, **Licence Ouverte 2.0**, 7,520 B · `6fa876f0d97f`) describes the
+  **superseded** index and was last pushed **2024-10-11**. The invented control `etalab/indice-de-durabilite`
+  is **dead**. ⇒ **France replaced a published, schema-backed index with an unpublished one, and the retailer
+  carries the display duty for both.**
+
+### Two new forms of the licence defect, described without a fleet number
+
+The fleet's global counter for "forms of the licence defect" is still colliding between KBs, so these are
+described, not numbered:
+
+- ★ **The share-alike claim with no instrument.** `openrepair/data` declares **CC BY-SA 4.0 in README line 21**
+  and files **no licence** (28 × 404). A copyleft *claim* without a copyleft *grant* is worse than either: there
+  is no text to comply with, and no permission to rely on. **Four Open Repair Alliance repositories, 112 probes,
+  112 × 404.**
+- ★ **The content licence on a schema.** `Fix-That-Shirt/repair-archive` ships **CC BY 4.0** (697 B ·
+  `f89a14f9f88a`) over what it calls a *"Repair Record data standard"*. A CC licence governs the document; it
+  says nothing usable about implementing the schema in code. ⇒ **Read what the licence is *for*, not just
+  whether it is permissive.**
+
 ## 2026-12-06 (pass 28) — the pre-market register infrastructure plane: four regions mandate the register, one publishes an API, and the supply ratio is 47 to 0 to 0 to 0
 
 ★★★ **The measurement that defines this pass, all first-hand via `gh api -X GET search/repositories` on

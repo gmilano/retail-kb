@@ -4392,3 +4392,142 @@ privacy references. **This is the second consecutive retail pass to record that 
 a property of the query rather than of the world.** ⇒ **Pass 27's advice was to query national instruments by
 name; I did not do that either, and repeating the generic phrase a third time will produce a third thin
 answer. The next pass should name the instruments or drop the question.**
+
+## Added 2026-12-06 (pass 29) — the repair & spare-parts obligation plane: the first plane in this KB where the retailer is the least obligated party, and the first where the adjacent engine was already built
+
+Plane chosen by a bounded vocabulary probe of this KB **before any web search**: `right to repair` **8**
+(flagged three times, never worked), `repairability` **1**, `repair index` **0**, `legal guarantee` **0**,
+`spare part` **1**, `warranty` **19** (all claims-agent and licence-text matches, none a guarantee-period
+engine). Against `GS1` **88**, `EPCIS` **64** and `escheat` **28** — i.e. **this KB had mentioned the plane and
+never measured it.** Four candidate planes were tried and three died in the census: deposit return schemes
+(`deposit return` **6** / `DRS` **6** — already worked as a dated gap inside pass 10), `digital product
+passport` **6** and `textile` **14** (pass 8 and pass 22 territory), and GS1 2D-barcode migration
+(`Sunrise 2027` **9**, `Digital Link` **14** — covered since pass 1). **The plane that survived was the fourth
+one tried**, which is the same ratio pass 28 reported.
+
+### 1. The duty's addressee, not the duty's existence, predicts whether anyone writes the code
+
+Pass 28 established that a mandatory register recruits repositories only if it publishes an API (47 against
+0/0/0). **This plane establishes the step before it.** Four regions impose a repair/spare-parts obligation.
+**Three of them impose it on the manufacturer or importer, and those three have zero repositories between
+them.** The one region whose instrument reaches a *seller* is the one with a real repository. **[measured]**
+
+| Region | Addressee | Repositories implementing the plane |
+|---|---|---|
+| EMEA (Dir (EU) 2024/1799) | Manufacturer, **plus the seller** (remedy choice, +12 months) and **private-label sellers treated as manufacturers** | **1** (`afkzonagroup/fixform`, Apache-2.0) |
+| North America (6 states) | Manufacturer only | **0** |
+| APAC (ACL s.58, KR draft, JP none) | Manufacturer / importer | **0** |
+| LATAM (CDC art. 32, Ley 21.398) | **Fabricante e importador — retailer expressly excluded** | **0** |
+
+⇒ **Generalised: an obligation recruits code in proportion to how close its addressee is to someone who ships
+software.** A register with an API recruits readers (pass 28). A duty on a seller recruits one implementation.
+A duty on a manufacturer recruits none. **A consumer guarantee, which creates a liability but no artefact,
+recruits none however old it is — and Australia's is older than the EU's.**
+
+### 2. The repairer's artefact is built and the seller's arithmetic is not, four months after the deadline
+
+National measures under Directive (EU) 2024/1799 have applied **since 2026-07-31**. Four months on:
+
+- **The ERIF** — Art. 4 + Annex I, **optional for the repairer** — has **exactly one** implementation on earth
+  (`European Repair Information Form` → `total_count` **1**). It is **Apache-2.0** (11,358 B · `cfc7749b96f6`),
+  **created 2026-11-08**, **pushed 2026-12-06**, **0★**, and it is better engineered than almost anything this
+  KB has tabled: 83 files / 792,663 B, 22 test files, SPDX headers throughout, and a `src/law.ts` that pins every
+  rule to a CELEX identifier — including **Regulation (EEC, Euratom) 1182/71 Art. 3** for counting periods in
+  days. **24 locales verified by counting `data/annex-i.json`** (97,378 B, 24 entries), not by trusting a README.
+- **The seller's +12-month extension of the legal-guarantee liability period** has **zero** implementations —
+  including **inside that repository**, where `grep` over `src/` returns only a `BodyTooLarge extends Error`
+  and a month-range check. `warranty period calculator` → **0**, in every language probed. **[measured]**
+
+⇒ ★★★ **This is the eighth consecutive plane where the engine the client owes is the missing one — and the
+first where the adjacent engine is already built and permissive.** Every prior plane's answer was "nothing
+exists, build it". Here the answer is **"the hard part exists under Apache-2.0 and the missing part is a date
+calculation"**, which changes the shape of the engagement from a project to a join.
+
+### 3. Three new counting traps, and one of them explains three earlier passes' mis-filing
+
+**[measured, all 2026-12-06]**
+
+- `repairability` → **48,626**. Top 8 by stars: PaddleGAN (image repair), `json_repair`, `go-fastdfs`,
+  `jsonrepair`, `DBRepair`, `UVtools`, `mtkclient`. **0 of 8 concern product repair. Contamination ≈ 48,000 : 1.**
+- `repairability score` → **297**. Top results are **LLM agent self-repair skills** (`adlc-team-skills` 147★
+  with a `team-repair` skill; `singularity-claude` 29★, "skills that score, repair and harden themselves").
+  **The plane's own phrase has been captured by agent tooling** — the same species of trap as pass 12's
+  "accessibility means something else entirely in agent tooling", and the second time this KB has caught it.
+- `right to repair` → **275**, top result **`CyberSys/CreamInstaller` 588★ GPL-3.0, a Steam DLC unlocker.**
+
+🔴 **And the dated re-measurement.** Pass 10 recorded **272** on that last query with "top results are
+automotive"; pass 12 repeated it. **Today: 275, with a game-DRM tool on top.** Over a month that included the
+directive going live, the corpus gained **three repositories and lost signal.** ⇒ **The first time this KB has
+re-measured one of its own flagged gaps on the identical query and found the noise worse than at flagging.**
+**A flagged gap is not a bookmark; it decays.**
+
+### 4. The repair commons grants nothing, and asserts share-alike in prose
+
+Four Open Repair Alliance / Restart Project repositories — `openrepair/datastandard`,
+`TheRestartProject/OpenRepairDataStandard`, `openrepair/data`, `openrepair/tools` — were probed at **14
+filenames × 2 branches each**. **112 probes, 112 × HTTP 404, zero licence files. [measured]** The dataset's
+only grant is **`README.md` line 21 declaring CC BY-SA 4.0** over what the Alliance reports as **305,649
+powered items**.
+
+⇒ **A share-alike *claim* with no share-alike *instrument* is worse than clean copyleft.** With GPL you know
+the price; here there is **nothing to comply with and nothing to rely on**, and a derived dataset or model
+inherits an assertion nobody filed. This is a new form of the licence defect: not a missing file, not a
+manifest declaration contradicting a file, but **a copyleft claim made only in prose by the party that could
+have granted it.** Treat the corpus as unlicensed and **ask the Alliance** — a procurement step, not a download.
+
+### 5. One country on earth makes the retailer display a repairability number, and it has no schema
+
+France's *indice de durabilité* must appear **on the shelf in immediate proximity to the product and its
+price**, and **online at least as visible as the price** — structurally identical to pass 28's energy label. But:
+it **replaced** the *indice de réparabilité* and **the replacement has no published schema** (`indice de
+durabilite` → **2**, neither relevant; invented control `etalab/indice-de-durabilite` → **dead**), while the
+**superseded** index's schema still exists and is usable (`etalab/schema-indice-reparabilite`, **Licence Ouverte
+2.0**, 7,520 B · `6fa876f0d97f`, **API reported `NOASSERTION`**, stale since 2024-10-11). Scope splits the
+retailer's problem in two: TVs and washing machines on the new index, **laptops and dishwashers still on the
+old**, **smartphones excluded**, four more families during 2026. ⚠️ **Commencement dates conflict across
+secondary sources (2025-01-08 / 2025-04-08 vs "January 2026") and Légifrance was not read.**
+
+### 6. 🔴 Correction to pass 28 — in the EU, `energy_efficiency_class` is the *legacy* channel
+
+Found while checking whether any ad feed asks for a repairability attribute. Google's **2025 Merchant Center
+specification update** states that **`energy_efficiency_class` is being replaced in EU countries by the general
+`certification` attribute**, and that the energy-efficiency-class attributes **remain available only for
+products targeting Norway, Switzerland and the United Kingdom**. Pass 28 correctly identified the ad feed as
+the reason a retail platform has an energy-label field at all; **what it did not record is that in the EU that
+field is now superseded.** ⇒ The live EU channel is **generic**, which means **the pipe that could carry a
+durability index already exists and is empty** — a sharper finding than an absent field.
+
+### 7. The open platform layer is not at zero on this plane, and that is unusual
+
+`addons/repair/__manifest__.py` was read from the Odoo repository on three branches: **17.0 (1,507 B), 18.0
+(1,648 B), master (1,639 B)**, each `'name': 'Repairs'` and each **`'license': 'LGPL-3'`** — i.e. **Community
+edition. [measured]** For five consecutive planes this KB has recorded the open platform layer at an exact zero.
+**Here it is not.** But Odoo models the repair *job*, and the directive regulates the guarantee *period*: ⇒
+**the deliverable is the join between an existing repair order and an existing warranty date, driven by a
+remedy-election event that neither end emits.** The LGPL-3.0 isolation rules from Pattern 11 apply unchanged.
+
+Meanwhile the *workshop* commons is student-shaped: `repair shop management` → **733**, and the top 8 by stars
+are **85★ NONE, 38★ NONE, 35★ MIT, 21★ NONE, 20★ Apache-2.0 (pushed 2021), 19★ NONE, 15★ GPL-2.0 (pushed 2016),
+15★ NONE** — **5 of 8 unlicensed, the top result unlicensed, all 8 workshop CRUD and mostly automotive. [measured]**
+
+### 8. The commons sits on the repairer's side of the counter — and this is the second time
+
+Pass 11 found that on the labour-obligation plane "the open code is on the workers' side". **This plane repeats
+it with a different counter:** the artefacts that exist serve **the repairer** (the ERIF form) and **the
+community** (the ORDS data), and the retailer's side is empty. ⇒ **Two independent planes now support the same
+generalisation: open source accumulates where the obligation's *beneficiary* writes code, not where its
+*subject* does.** A retailer is almost always the subject. **That is precisely why a studio has something to
+sell here** — and it is a better explanation of this KB's recurring "the engine the client owes is missing"
+result than "vendors got there first".
+
+### 9. Regional AI-retail adoption, this pass
+
+NA: generative AI most-used, **agentic still early**, **marketing 70%** of respondents (Business Research
+Group); market share irreconcilable at **39.4% / $5.90bn (2026)** vs Mordor's **66.83% (2025)**; Amazon Ads +
+Walmart Connect **89.5% of incremental** retail-media spend. EMEA: McKinsey **€240–320bn** over five years;
+**24%** using AI for autonomous decisions (TCS); EU AI Act provisions reported enforcing **2026-08-02**. APAC:
+**two-thirds of new global retail sales** over five years and **~29% → 76%** agentic adoption in two years
+(Deloitte); *"the technology is ready, but organizations are not"* (Bain). LATAM: **42%** of Mexican shoppers
+using AI assistants, up from **15%** (Adyen); **38% implemented / 23% producing value**; **80% of major LATAM
+e-commerce platforms with critical technical deficiencies** (Google Cloud / R/GA). ⚠️ **All secondary, mostly
+vendor and consultancy, and the NA share pair is a definition problem — do not average it.**

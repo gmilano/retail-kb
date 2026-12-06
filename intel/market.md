@@ -1262,6 +1262,55 @@ regulations and its own reporting database are unmeasured); and the FTC EnergyGu
 **No US or Canadian AI-retail regulatory instrument was identified either — the second consecutive retail pass
 to record that same thin result, which makes it a property of the query rather than of the world.**
 
+#### Added 2026-12-06 (pass 29) — the repair & spare-parts obligation plane in North America: six states, a parts-pairing ban with three different start dates, and **no duty on the retailer at all**
+
+**The structural fact.** North America is the only region on this plane where the obligation is **neither a
+consumer guarantee nor a display rule, but a supply-and-interoperability mandate on the manufacturer** — and
+where the open-source question therefore has nothing to do with retail software.
+
+**The instruments, as reported by secondary sources (none of the statutes was read this pass):**
+
+| State | Scope reported | Effective | Parts pairing |
+|---|---|---|---|
+| **California** (SB 244) | Manufacturers of electronics and appliances must make parts, tools and documentation available to consumers and independent shops | **2024-07-01** | ⚠️ One source states California has **no** parts-pairing ban |
+| **Minnesota** | Electronics repair | **2024** (law dated 2024) | Not clearly addressed in any source found |
+| **Oregon** (SB 1596) | Consumer electronics sold since 2015-07-01; phones since 2021-07-01 | **2025-01-01** for the pairing prohibition | ✅ **Bans pairing** — applies to equipment manufactured and sold **after 2025-01-01** |
+| **Colorado** | Parts for gear sold since July 2021 | — | ✅ Bans pairing, but **only on gear first made and sold after 2026-01-01** |
+| **Washington** | As Colorado | — | ✅ Bans pairing **and** prohibits misleading alerts about unpaired parts |
+| **New York** (Digital Fair Repair Act) | Electronics | **2023** | — |
+
+⚠️ **The sources disagree and I am recording the disagreement rather than picking a winner.** All six rows come
+from vendor blogs and repair-industry trackers; **one says Colorado and Oregon ban pairing outright**, another
+says **California has no ban**, and Minnesota's pairing status is not addressed by any source found. **No
+statute text was read.** Before any of this reaches a client deck, the state statutes have to be read.
+
+⛔ **THE RETAILER DUTY: NOT FOUND, AND THE SEARCH IS WORTH RECORDING.** Across every source consulted, **no
+retailer-specific duty was identified in any North American right-to-repair statute.** The duties run to
+manufacturers. ⇒ **For a North America retail engagement this plane is not a compliance plane at all.** It is
+either a *merchandising* question (can a retailer market repairability it has no obligation to disclose?) or a
+*supplier-contract* question (does the client's private-label manufacturer satisfy six state regimes?).
+
+**Measured supply, 2026-12-06.** `right to repair` → **275** repositories, and the top result by stars is
+`CyberSys/CreamInstaller` at **588★ GPL-3.0 — a Steam DLC unlocker**, followed by automotive component-protection
+documentation (`jakka351/Opium-Den-OEM` 65★ unlicensed, `dspl1236/VAG-CP-Docs` 34★, `gediz/bmw-unified-db` 18★).
+**0 of the top 6 are retail.** `parts pairing` → **121**. `warranty period calculator` → **0**.
+
+⇒ 🔴 **A DATED KB PREDICTION, RE-MEASURED, AND IT MOVED THE WRONG WAY.** Pass 10 recorded this query at **272
+repos, "top results are automotive"**, and pass 12 repeated it. **Today it is 275** — net **+3** over a month in
+which the EU directive went live — **and the top slot is now occupied by a game-DRM tool.** The corpus did not
+grow toward retail; the keyword simply got noisier. **This is the first time this KB has re-measured one of its
+own flagged gaps on the same query and found the signal-to-noise ratio worse than when it was flagged.**
+
+**AI-retail regional datum for this pass (secondary, and the figures conflict).** A Business Research Group
+survey of North American retailers found generative AI the most-used type across several functions with
+**agentic AI still in early adoption**, and **marketing the most common use at 70%** of respondents; the same
+survey suggests retailers may overestimate the impact. Market-size readings disagree sharply: one low-authority
+source puts North America at a **39.4% share worth $5.90bn in 2026**, while Mordor Intelligence puts the region
+at **66.83% of 2025 market value** — **a 27-point gap on a share figure, which is a definition problem, not a
+measurement one.** Amazon Ads and Walmart Connect are reported to capture **89.5% of incremental** retail-media
+spending in 2026. **No North American AI-retail regulatory instrument was identified — the third consecutive
+retail pass to record that same thin result, which continues to make it a property of the query.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -2675,6 +2724,81 @@ separately (though `marcmarine/energy-label` ships GB support); Switzerland and 
 Google's feed spec; **CPNP, WEEE-producer and textile-fibre registers were measured for supply but their legal
 texts were not read.**
 
+#### Added 2026-12-06 (pass 29) — the repair & spare-parts obligation plane in EMEA: the only region whose instrument reaches a seller, the only region with a real repository, and the number the seller owes is implemented nowhere
+
+**This is the region of the plane.** Directive (EU) 2024/1799 on common rules promoting the repair of goods
+entered into force 2024-07-30, and **national measures apply from 2026-07-31** (Art. 22(1), third
+subparagraph) — a date now **four months in the past**, which makes this a live duty and not a runway.
+
+**What the directive puts on the manufacturer** — a duty to repair goods within the scope of Annex II, on
+request, for a reasonable price.
+
+**What it puts on the *retailer*, which is the part this KB cares about and the part the coverage buries:**
+
+1. ★★★ **A private-label seller IS the manufacturer.** A seller that sells goods under its own brand is treated
+   as the manufacturer for the purposes of the directive. ⇒ **Every grocery and electronics retailer with an
+   own-brand range in scope has the full manufacturer repair duty, not the seller's lighter one.** For a
+   European retail client this single sentence is usually the whole engagement.
+2. ★★★ **The seller carries the remedy choice, and repair costs the seller 12 extra months.** Under the legal
+   guarantee the seller must be able to inform the consumer about the choice between repair and replacement and
+   about the effect of repair on the liability period — and **where the consumer chooses repair, the seller's
+   liability period is extended by 12 months.** ⇒ **The retailer's deliverable on this plane is one number.**
+3. **The European Repair Information Form (ERIF)** — Art. 4 and Annex I — is **optional for the repairer**, not
+   the retailer. If used, it must be given **free of charge on a durable medium before the contract**, and
+   **cannot be altered for 30 calendar days**; consumer acceptance inside that window binds the repairer to
+   those terms. If not used, the repairer must still convey cost and terms before the consumer agrees.
+
+⚠️ **Verification limit, stated plainly: `eur-lex.europa.eu` does not resolve from this environment.** The
+primary text could not be read this pass. Items 1–3 come from compliance-commentary sites **plus one unusually
+good secondary source: the source code of `afkzonagroup/fixform`**, whose `src/law.ts` pins
+`applicationDate: '2026-07-31'` to Art. 22(1) third subparagraph and `MINIMUM_VALIDITY_DAYS = 30` to Art. 4(5),
+and cites CELEX `32024L1799`, `32019L0771` and `31971R1182` (the rule for counting periods in days in EU acts).
+**Code that cites its article numbers is better evidence than a blog, and it is still not the Official Journal.**
+⇒ **`eur-lex.europa.eu` is now the top network-configuration item for this KB.** The 12-month extension in
+particular is **a secondary claim carrying an exact number and it must be read against Art. 16 before it is
+quoted to a client.**
+
+**Transposition is visibly happening.** Ireland's implementing instrument — the **European Union (Common Rules
+Promoting the Repair of Goods) (No. 2) Regulations 2026** — is published with business guidance by the CCPC. The
+`(No. 2)` in the title is itself informative: there was a first set.
+
+**France goes further than the directive, and it is the only display duty on earth on this plane.** The
+*indice de durabilité* replaces the *indice de réparabilité*, scores out of 10, and adds reliability and
+robustness to repairability. It must be shown **in-store on the shelf in immediate proximity to the product and
+its price**, and **online on every purchase page at least as visible as the price** — the exact shape of pass
+28's energy label. Scope: televisions and washing machines, with **electric bicycles, food processors, hair
+dryers and audio speakers following during 2026**; **smartphones are excluded**; and **laptops and dishwashers
+remain under the old *réparabilité* index** — so a French retailer displays **two indices on two scopes
+simultaneously**. ⚠️ **Dates conflict across secondary sources**: one gives **2025-01-08** (TVs) and
+**2025-04-08** (washing machines), another says these display the index **from January 2026**. Penalties quoted
+range from **€3,000 / €15,000** (natural person / company, old index) to **up to €15,000** DGCCRF. **All
+commercial blogs; Légifrance was not read.**
+
+**Measured supply, 2026-12-06 — the only region with any, and it is one repository.**
+
+| Query | `total_count` | What is actually there |
+|---|---|---|
+| `European Repair Information Form` | **1** | [afkzonagroup/fixform](https://github.com/afkzonagroup/fixform) — **Apache-2.0** (11,358 B · `cfc7749b96f6`) + NOTICE 620 B, created **2026-11-08**, pushed **2026-12-06**, 0★. Cloned: **83 files / 792,663 B**, 22 test files, 24 locales **verified by counting** `data/annex-i.json` (97,378 B, 24 entries) |
+| `2024/1799` | **5** | Only one is relevant (the same repo). One other is a French-language **guide**, unlicensed |
+| `reparabilite` | **4** | One real: `etalab/schema-indice-reparabilite`, **Licence Ouverte 2.0** (7,520 B · `6fa876f0d97f`) — **the API said `NOASSERTION`; the file is a genuine permissive grant.** It describes the **superseded** index and was last pushed **2024-10-11** |
+| `indice de durabilite` | **2** | **Neither is the French index** — one is "durabilité professionnelle", one a QGIS *tourism* sustainability plugin |
+| `Reparaturindex` | **0** | — |
+| the **+12-month extension**, including inside `fixform` itself | **0** | `warranty period calculator` → **0** in any language |
+
+⇒ ★★★ **THE REPAIRER'S FORM IS BUILT; THE SELLER'S ARITHMETIC IS NOT.** Four months into a live duty, the
+*optional* artefact owed by the *repairer* has a production-shaped Apache-2.0 implementation written by a
+two-person Lithuanian partnership in four weeks. The *mandatory* consequence owed by the **seller** — recomputing
+a legal-guarantee period when a consumer elects repair — exists in **no repository in any language probed**, and
+**France replaced a schema-backed index with one that has no schema repository at all** (the invented control
+`etalab/indice-de-durabilite` is **dead**).
+
+**AI-retail regional datum (secondary).** McKinsey estimates end-to-end AI transformation could unlock
+**€240–320bn** across European retail over five years; a TCS study reports **only 24% currently use AI for
+autonomous decision-making**. The **EU AI Act** remains the central instrument, with key provisions reported as
+enforcing from **2026-08-02** and transparency duties for AI-generated or AI-manipulated content from August
+2026 — relevant to this plane only indirectly, but note that **a generated repairability claim is an
+environmental claim** and therefore lands in pass 22's plane as well as this one.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4041,6 +4165,58 @@ English and Japanese terms — informative, since Top Runner is the oldest such 
 QR rollout status, China's register access terms and Brazil-style public searchability for any APAC register
 were **not verified**. Regional AI-retail *regulation* again returned only Singapore's voluntary
 accountability-based posture.
+
+#### Added 2026-12-06 (pass 29) — the repair & spare-parts obligation plane in APAC: the oldest duty on the plane, carried by a consumer-guarantee statute rather than a repair statute, and enforced once in three and a half years
+
+**The structural fact, and it is the opposite of what the region's reputation predicts.** APAC does not lack a
+repair obligation — **Australia has had one longer than the EU**, and it is not a repair statute at all. Under
+**section 58 of the Australian Consumer Law**, the manufacturer or importer must provide **spare parts and
+repair facilities for a reasonable time after purchase**. It is a **consumer guarantee**, which means: no
+register, no label, no form, no filing, and **nothing for a retailer's software to emit**.
+
+**The region, country by country:**
+
+| Country | Instrument | Status, as reported | What it asks of a retailer |
+|---|---|---|---|
+| **Australia** | **ACL s.58** consumer guarantee (spare parts + repair facilities, reasonable time) | **Live, and long-standing** | ⛔ Nothing — duty is on manufacturer/importer |
+| **Australia** (agricultural machinery) | Extension of the motor-vehicle-style framework to farm machinery | **State and territory Treasurers agreed 2025-11-28**; government confirmed legislation to be tabled **from February 2026**. ⚠️ **Not confirmed as tabled** | ⛔ Not retail |
+| **Australia** (consumer electronics) | — | ⛔ **No electronics-specific right-to-repair legislation** | — |
+| **South Korea** | Draft R2R framework for digital electronics, reported to propose **mandatory repairability ratings and labelling** plus duties to supply manuals and spare parts | ⚠️ **Draft. Enactment not confirmed** | ⚠️ **If enacted, Korea becomes the second jurisdiction on earth with a repairability *labelling* duty** — the one to watch |
+| **Japan** | — | ⛔ **No repair-specific law.** A Waseda University analysis notes no law squarely compels parts or repair information, and that the **Anti-monopoly Act** is the lever where a manufacturer ties sales to repair services | ⛔ Nothing |
+| **China** | Reported (2024 review) to have "instigated some activities" via regulation or ministry-run portals | ⚠️ **No 2026 obligation for consumer electronics found** | ⛔ Nothing found |
+| **India** | **Right to Repair portal** (ministry-run) | Reported in the same 2024 review | ⛔ Nothing found |
+
+⚠️ **The enforcement datum is the useful one, and the sources conflict.** One source reports the **ACCC
+commenced Federal Court proceedings against Subaru Australia in August 2026** over alleged failures to give
+independent repairers equal access under the motor-vehicle information scheme; another reports the ACCC has
+issued **exactly one infringement notice in three and a half years** under that scheme. **These do not fully
+agree and both are 2026 sources of mixed quality.** A third notes the existing scheme gives independent
+mechanics *information but not parts* — i.e. **the statutory review will decide whether Australia's right to
+repair stops at information or reaches the parts shelf.**
+
+⇒ **The region's architecture, stated once:** APAC is the only region where the duty is **old, broad, judged
+case-by-case against "reasonable time", and therefore unprogrammable.** A consumer guarantee has no artefact. ⇒
+**There is nothing for an open-source project to implement, and the measurement confirms it exactly.**
+
+**Measured supply, 2026-12-06.** `consumer guarantee Australia ACL` → **0**. `right to repair India` → **2**,
+both read and **both irrelevant**: a 2020 Samsung microwave repair-service page and a **2017 robotic
+hair-transplant machine**. `repairability` → 48,626 globally and **0 of the top 8 by stars concern product
+repair** (see `agents/trending.md` pass 29 for the full contamination table). **No APAC-origin repository on
+this plane was found, in any of the languages probed.**
+
+⇒ 🔴 **AND THIS IS AN INFORMED ZERO, NOT A SILENCE.** The region with the **oldest** repair obligation on the
+plane has **no repositories implementing it** — because a consumer guarantee creates a *liability*, not a *data
+artefact*. Pass 28 found that a register with an API recruits 47 repositories and a register without one
+recruits none. **This plane adds the prior step: an obligation with no artefact at all recruits nothing, however
+old it is.** ⇒ **Watch Korea.** If the Korean draft is enacted with mandatory ratings and labelling, it converts
+an APAC liability into an APAC *artefact*, and on pass 28's law that is the moment supply appears.
+
+**AI-retail regional datum (secondary).** Deloitte (March 2026) reports APAC will drive about **two-thirds of
+the world's new retail sales over the next five years**, with **~29% of firms adopting agentic AI today, expected
+to reach 76% within two years**. Bain's NRF APAC 2026 write-up: *the technology is ready, but organizations are
+not*. KPMG reports adoption limited by fragmented omnichannel data, and that **Singapore emphasises voluntary,
+accountability-based AI governance over prescriptive regulation** — **the third consecutive retail pass in which
+regional AI-retail *regulation* returns only Singapore's voluntary posture.**
 
 ### LATAM
 
@@ -5509,6 +5685,65 @@ located. Whether INMETRO's PBE database is publicly downloadable today was **not
 the cheapest high-value check available in this region, because it decides whether Pattern 113 step 1 in Brazil
 is an afternoon or a quarter.**
 
+#### Added 2026-12-06 (pass 29) — the repair & spare-parts obligation plane in LATAM: the only region on earth that writes the retailer **out** of the duty in so many words, and that is the pitch
+
+**The structural fact, and it is unique in this KB across 29 planes.** Every other plane this KB has measured
+either imposes a duty on the retailer or is silent about the retailer. **LATAM is the first plane-region pair
+where the retailer is expressly excluded.**
+
+**Brazil — CDC art. 32.** Manufacturers and importers must keep spare parts available **while the product is in
+production or being imported**, and the sole paragraph extends the offer **for a reasonable period after
+production or importation ceases** (*período razoável de tempo*). Legal commentary on the article states the
+exclusion directly: **_o comerciante não tem responsabilidade pela ausência dessas peças_** — the retailer is
+not liable for the absence of those parts.
+
+- The duty is characterised in the compiled case law as an **obligation of result, continuous, and independent
+  of any formal request or use of an authorised network**.
+- ★ **Art. 32 fixes no period**, and commentary is explicit that **art. 18 §1 (the 30-day cure period for a
+  defect) does not apply to it**, because art. 32 sets no fixed term. In one vehicle case a court treated **30
+  days** as reasonable for a repair involving parts replacement, **absent exceptional circumstances**.
+- A bill would guarantee the offer for a period **never shorter than the product's useful life**. ⚠️ **Status
+  not confirmed; treat as a proposal, not law.**
+
+**Chile — Ley 21.398 ("Pro Consumidor").** Extended the legal guarantee **from three to six months**; the
+consumer — **not the seller** — chooses between repair, replacement and refund; and **where repair is chosen it
+is free, covering both parts and labour**. ⚠️ **Sources conflict on commencement**: one gives **2021-12-24**,
+another **March 2022**. For a workshop's own repair warranty, one source notes Chilean law sets **no statutory
+term but obliges the trader to state its own on the receipt** — a different duty from the six-month rule on new
+goods, and worth separating in any client note.
+
+**Mexico.** ⚠️ **Not established this pass.** A secondary mention states a repair's warranty **cannot be less
+than 90 days**; PROFECO and the Ley Federal de Protección al Consumidor **were not read**, and a Spanish-language
+search returned no Mexican material. **Recorded as an open item, not as a finding.**
+
+**Measured supply, 2026-12-06 — Portuguese and Spanish run per the standing order, and both produce informed negatives.**
+
+| Query | `total_count` | Read result |
+|---|---|---|
+| `peças de reposição` | **22** | **All 22 are industrial or automotive spare-part stock control.** Top six: **1★, 0★, 0★, 0★, 0★, 0★ — and six of six have no licence.** Examples: `rcampos2000/estoque-manutencao` (industrial maintenance parts stock), `OblivionGrimes/projeto-repo` (glass parts for industry) |
+| `reparabilidade` | **0** | — |
+| `reparabilidad` | **1** | An "Índice de Simbiosis Ecológica" used **before building an object**, not a retail artefact |
+| `garantia legal consumidor` | **0** | — |
+| `garantia legal Chile SERNAC` | **0** | — |
+
+⇒ ★★★ **THE EXCLUSION IS THE OPPORTUNITY, AND IT INVERTS THIS PLANE'S REGIONAL HIERARCHY.** In EMEA a retail
+client must build the guarantee arithmetic because the directive makes it owe the number. **In LATAM a retail
+client owes nothing on this plane** — which means every repair capability a LATAM retailer ships is
+**discretionary, commercial and differentiating** rather than compliance spend. Chile is the sharper case: the
+**consumer** elects the remedy and **repair is free including parts**, so the retailer's exposure is a *cost*
+to be forecast, not a *duty* to be evidenced. ⇒ **The LATAM deliverable on this plane is a remedy-cost model,
+not a compliance engine** — and it is the only region where that sentence is true.
+
+**AI-retail regional datum (secondary).** Adyen's Retail Report 2026, via Mexico Business News, puts Mexican
+shopper use of AI assistants at **42%, up from 15% a year earlier**. Enterprise adoption lags consumer use:
+**38% of LATAM companies have implemented generative AI, and only 23% generate measurable economic value.** A
+Google Cloud / R/GA study (Retail Garage 2026) found **80% of major LATAM e-commerce platforms show critical
+deficiencies in technical performance and AI adoption** — which, placed against this plane, means **the
+platforms that would host a discretionary repair capability are the same ones failing a basic technical
+baseline.** Euromonitor projects Mexican retail sales **+40% over five years, 15 points above the LATAM
+average**. ⚠️ **No LATAM-specific AI-retail regulation was identified** — only a vendor comment referencing GDPR
+as a standard, which is not a LATAM instrument. **Fourth consecutive pass with that result.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -6374,6 +6609,31 @@ comment on a picklist of interest-rate frequencies.
    Measure the client's own universe instead: **suppliers × tiers × jurisdictions in scope × list-refresh
    cycles per year**, which is also the billing unit.
 
+### Added 2026-12-06 (pass 29) — positioning that follows from the repair & spare-parts obligation plane
+
+**The pitch is different in every region on this plane, and for once that is not a complication — it is the
+product.** This is the first plane in 29 where the duty's *addressee* changes by region, so the same capability
+has to be sold four different ways.
+
+| Region | Who owes what | How the studio sells it | Size of the build |
+|---|---|---|---|
+| **EMEA** | The client owes a **number** (legal-guarantee period **+12 months** on a repair election) and, if it has an own-brand range, **the full manufacturer repair duty** | **Compliance, and the deadline has already passed (2026-07-31).** Open with the private-label question — *"which of your own-brand lines are in Annex II scope?"* — because that one answer decides whether the engagement is a field on an order line or a repair operation | **Small-to-medium, and it is a join, not a green field:** Odoo's `repair` module (LGPL-3, verified) + an existing warranty date + a remedy-election event |
+| **EMEA, France only** | A **durability index displayed next to the price**, on two indices and two scopes at once | **Merchandising + data, not legal.** The index has **no schema repository** for its current form; the superseded one is Licence Ouverte 2.0 and stale | **Medium**, and it is mostly data sourcing, exactly like pass 28's label |
+| **North America** | **Nothing.** The duties run to manufacturers across six states | **Supplier assurance, not compliance.** Sell *"can you prove your private-label manufacturers satisfy six divergent state regimes, three of which ban parts pairing from three different dates?"* | **Medium** — a supplier attestation register, no customer-facing surface |
+| **APAC** | **Nothing** (a consumer guarantee creates liability, not an artefact) | **Watch-and-wait, and say so.** The honest pitch is *"there is nothing to build until Korea enacts"* | **Zero today** |
+| **LATAM** | **Nothing, by express exclusion** (Brazil CDC art. 32) | **Pure commercial differentiation.** In Chile the consumer elects the remedy and repair is free including parts — so the deliverable is a **remedy-cost forecast**, not an evidence trail | **Small, and it is analytics** |
+
+★★★ **The one-sentence positioning.** *"On repair, Europe owes you a number, North America owes you a supplier
+audit, Asia-Pacific owes you nothing yet, and Latin America has written you out of the statute — so we build
+the number once and sell the same model as compliance in the EU, as assurance in the US, and as margin in
+Brazil and Chile."*
+
+⚠️ **And the honest caveat to carry into the room**, because this KB's credibility is the asset: **the exact
+12-month figure is a secondary claim.** `eur-lex.europa.eu` does not resolve from this environment, so Art. 16
+of Directive (EU) 2024/1799 was **not read**. The number is corroborated by compliance commentary and by the
+article-citing source of the only implementation on the plane — **and it still must be read against the
+Official Journal before it is quoted as a deliverable's specification.**
+
 ## Market size — pass 26 addendum
 
 ★ **Unlike retail passes 71–74 of the media KB, this plane HAS numbers — but they measure the thing being
@@ -6532,3 +6792,45 @@ covers two of those groups, and no open product feed generator can carry the att
 | **`\bink\b`-style unresolved census residue**: `registration number` **14** and `recall` **129** were not attributed line by line | **Open, low value** | Both are generic and sit in other planes; recorded so a later pass does not read them as coverage |
 | **The FINOS/Linux Foundation 2026 report on AI and open source** | **Open, SEVENTH consecutive pass deferred** | ★★ **Somebody should simply read it. Carrying it an eighth time is worse than retiring it** |
 | **Apache OFBiz and Dolibarr module-by-module** | **Open — inherited from the fleet, never opened in retail** | Pay it or formally retire it. **This pass did neither and says so** |
+
+## Market size — pass 29 addendum
+
+**This plane has no market-size figure, and that is a finding rather than a gap.** Repair obligations are not
+bought as a category: in EMEA the spend lands inside legal-guarantee operations and own-brand compliance, in
+North America inside supplier assurance, and in LATAM inside returns-cost forecasting. **No source consulted
+this pass sized "repair compliance software", and no vendor category exists for it.** ⇒ Size it the way pass 27
+sized its plane: on the client's own universe. The billing unit on this plane is
+**own-brand SKUs in Annex II scope × jurisdictions × remedy elections per year** — the third of which the client
+already measures, because it is the return rate.
+
+**Secondary figures carried into the regional sections this pass**, recorded here so no one quotes them as
+measurements: McKinsey's **€240–320bn** five-year European retail AI value; TCS's **24%** of European retailers
+using AI for autonomous decision-making; Deloitte's APAC **~29% → 76% in two years** agentic adoption and
+**two-thirds of new global retail sales**; Adyen's Mexican **42% (from 15%)** consumer AI-assistant use; the
+LATAM **38% implemented / 23% producing value** split; Google Cloud / R/GA's **80%** of LATAM e-commerce
+platforms with critical technical deficiencies; Euromonitor's Mexican **+40% / +15 points**; and North America's
+irreconcilable share readings — **39.4% ($5.90bn, 2026)** versus Mordor's **66.83% (2025 value)**. ⚠️ **The last
+pair is a 27-point gap on the same quantity and it is a definition problem, exactly like the 8× retail-media
+gap recorded in the pass-3 addendum. Do not average them.**
+
+### Gap register — pass 29
+
+| Gap | Status | What to do |
+|---|---|---|
+| **`eur-lex.europa.eu` does not resolve from this environment** | 🔴 **NEW, and it blocked the central number of this pass** | **Top network-configuration item for this KB.** Art. 16 of Dir (EU) 2024/1799 (the **+12-month** extension) and Art. 4/Annex I could not be read against the Official Journal |
+| **The +12-month liability extension is a secondary claim carrying an exact number** | 🔴 **Open — flagged, quotable only with the caveat** | Read Art. 16 the moment EUR-Lex is reachable. **It is the specification of the deliverable** |
+| **France's *indice de durabilité*: commencement dates conflict (2025-01-08 / 2025-04-08 vs "January 2026")** | 🔴 **Open** | Read Légifrance. **A display duty whose start date is unknown cannot be put in a statement of work** |
+| **France's current index has no schema repository** (`etalab/indice-de-durabilite` dead; only the superseded index is published, LO 2.0, stale since 2024-10-11) | 🟡 **Measured, informative** | Ask Etalab. **A schema-less display duty is the pass-28 pattern repeating** |
+| **The Open Repair Alliance grants nothing: 4 repos, 112 licence probes, 112 × 404; CC BY-SA 4.0 declared in a README line only** | 🔴 **Open — procurement item** | **Ask the Alliance directly before any model touches the 305,649 records.** Two weeks, not an afternoon |
+| **North America: no retailer duty identified in any of six state statutes — and no statute text was read** | 🟡 **Informed negative, with its own caveat** | Read the six statutes before the negative is sold as assurance |
+| **US state parts-pairing status: sources contradict each other (CO/OR "outright" vs CA "no ban"); Minnesota unaddressed** | 🔴 **Open** | Read the statutes. **This KB is currently carrying a contradiction, and says so** |
+| **Korea's R2R draft: enactment unconfirmed** | 🟡 **Watch item, and the highest-value one on the plane** | If enacted with mandatory ratings + labelling, APAC acquires an artefact and pass 28's law predicts supply follows |
+| **Australia farm-machinery legislation: "to be tabled from February 2026" — not confirmed tabled** | 🟡 **Open** | Check the parliamentary record |
+| **ACCC enforcement: "proceedings against Subaru Australia, Aug 2026" vs "one infringement notice in 3.5 years"** | 🟡 **Open, sources disagree** | Check the ACCC's own announcements |
+| **Mexico: PROFECO / LFPC not read; only a secondary "90 days" mention** | 🟡 **Open** | A Spanish-language primary-source pass |
+| **Brazil: the bill extending art. 32 to "never shorter than useful life" — status unknown** | 🟡 **Open** | Check the Congress record |
+| **`## Opportunities by region` duplicate heading in this file** | 🔴 **STILL UNFIXED — inherited from passes 14, 77-media and 28** | Measured again this pass: **one tree, four `###` regions, no duplicate region headers.** The reported duplicate `## Opportunities by region` was **not reproduced**; the structure read cleanly. **Someone should close this item as stale rather than carrying it a fourth time** |
+| **`###` vs `####` region-block depth inconsistency** | 🟢 **Measured and consistent in retail** | **This KB uses `###` for the four regions and `####` for per-pass additions, consistently.** The inconsistency noted in the fleet note belongs to **media**, not retail. **Closed for retail** |
+| **Apache OFBiz and Dolibarr module-by-module review** | **Open — inherited from the fleet, EIGHTH consecutive pass deferred** | **This pass touched OFBiz's returns/warranty model from the outside only and says so.** Pay it or formally retire it |
+| **The FINOS/Linux Foundation 2026 report on AI and open source** | **Open, EIGHTH consecutive pass deferred** | ★★ **Located 2026-08-31 and never read. Carrying it a ninth time is worse than retiring it** |
+| **The CKP (Belgium) / FICP (France) item from `retail` pass 26** | **Open, fourteenth pass untouched** | Not this plane; not adopted |

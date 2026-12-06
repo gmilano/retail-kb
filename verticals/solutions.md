@@ -1698,3 +1698,56 @@ file and grep it before it reaches a client deliverable.**
 `open-ppwr/openppwr` (Apache-2.0), `saschafo/packaging_compliance` (AGPL-3.0), `odal-node/dpp-core` (Apache-2.0)
 and `openfoodfacts/openfoodfacts-server` (AGPL-3.0) are **already in this file** from the packaging and
 fresh-food passes and are the adjacent passport and product-data layers. **Not re-measured, not re-tabled.**
+
+## 2026-12-06 (pass 29) — the repair obligation plane: the platform layer has the warranty record and the RMA, has never had a repairability index, and the one platform field this plane needs does not exist
+
+The pattern of the last eight passes holds again, and for the first time it holds on an obligation the platform
+layer *looks* ready for. Every commerce platform in this file already models a **warranty period** and a
+**return/RMA flow**. None of them models the two things this plane actually requires.
+
+### What the platform layer has, and what the duty needs
+
+| The duty | What a platform already holds | What is missing, measured |
+|---|---|---|
+| **Seller must offer repair-or-replace under the legal guarantee** (EMEA, from 2026-07-31) | An RMA/returns flow and a warranty end-date on the order line | ⛔ **The choice itself is not modelled as an event.** The directive makes the consumer's choice legally consequential; a platform records a return *reason*, not a *remedy election* |
+| **+12 months on the liability period when repair is chosen** (EMEA) | A single warranty-expiry date, usually computed as purchase date + fixed term | ⛔ **No platform in this file recomputes a guarantee period from a remedy election.** `warranty period calculator` → **0 repositories**, in any language |
+| **Display a durability/repairability score next to the price** (France only) | A product attribute system that can hold any number, and a price-adjacent shelf/PDP slot (the same slot pass 28 found for the energy label) | ⛔ **No platform ships the field, no platform ships the formula, and the formula's own schema repository covers the superseded index** |
+| **Supply spare parts for a reasonable period** (APAC, LATAM, and the manufacturer side of EMEA) | A product catalogue that can carry a parts hierarchy | ⚠️ **Not a retailer duty in APAC or LATAM** — so the platform gap here is real but it is not the client's problem |
+
+### The one field that does exist, and where it came from
+
+Pass 28 found that the platform layer's single energy-label field was put there by **an ad-feed specification**,
+not a regulator. This plane has the same story with a different ending: **the repairability field does not exist
+in the platform layer at all**, and the reason is that **no ad feed asks for it**. Google's Merchant Center
+product specification carries `energy_efficiency_class` (with `min_`/`max_` companions) and carries **no
+repairability or durability attribute** under those names.
+
+🔴 **AND A CORRECTION TO PASS 28, FOUND WHILE CHECKING THAT.** Google's 2025 specification update states that
+**`energy_efficiency_class` is being replaced in EU countries by the general `certification` attribute**, and
+that the energy-efficiency-class attributes **remain available only for products targeting Norway, Switzerland
+and the United Kingdom** (per a separate note, from April 2025). Pass 28 read the retail platform layer's
+*single energy-label field* as the ad channel's doing; that is still true, but **in the EU that field is now
+the legacy one**. The live EU channel is `certification` — which is **generic**, and therefore *could* already
+carry a durability index today.
+
+⇒ **The field that reaches a retail platform is the field a demand surface requests — and here the surface
+has gone one better and shipped a generic slot nobody fills.** France's index is owed to the *consumer standing
+in front of a shelf*; the machine-readable channel to carry it **exists** (`certification`), has existed since
+the 2025 spec update, and **nothing populates it with a durability or repairability value**. That is a sharper
+finding than an absent field: the pipe is laid and dry.
+
+### The platform-layer verdict for this plane
+
+| Platform | Licence | What it gives you on this plane | What you must build |
+|---|---|---|---|
+| **Medusa** / **Saleor** | MIT (see pass 12 correction) / BSD-3 | Order line with a warranty term; a returns flow you can extend with custom event types | The remedy-election event, the **+12-month** recomputation, and a durability attribute with a price-adjacent render slot |
+| **Odoo** (Community) | **LGPL-3, read first-hand** | Repair orders — **genuinely the closest fit in the open platform layer**. Verified by reading `addons/repair/__manifest__.py` on three branches: **17.0 (1,507 B), 18.0 (1,648 B), master (1,639 B)**, all `'name': 'Repairs'`, all `'license': 'LGPL-3'` — i.e. **Community, not Enterprise**. A repair order, parts lines and a link back to the sale | It models the **workshop's** job, not the **seller's guarantee arithmetic**. The link from a repair order back to an extended legal-guarantee period is the missing join |
+| **Apache OFBiz** | Apache-2.0 | A returns and warranty data model deep enough to extend | Same two gaps; **and the module-by-module review is still an open fleet debt, seventh consecutive pass** |
+| **nopCommerce** | ⛔ nopCommerce Public License v4.0 (AGPL + mandatory visible link) | — | **Still the sharpest trap in this file; do not white-label** |
+
+⇒ ★★★ **The engagement-shaped observation.** Odoo's `repair` module means the open platform layer is **not** at a
+zero on this plane — which is unusual, and it is the first plane in five where that sentence can be written.
+But Odoo models the repair *job*; the directive regulates the guarantee *period*. **The deliverable is a join
+between an existing repair order and an existing warranty date, driven by a remedy-election event that neither
+end currently emits** — days of modelling, not a green field, and the LGPL-3.0 boundary rules from Pattern 11
+apply unchanged.

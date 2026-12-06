@@ -4703,3 +4703,189 @@ an acquisition-and-reconciliation pipeline — and that is a different sale.**
   died in the census this pass — fiscalisation (`fiscalisation` 31), gift-card escheatment (`escheat` 22) and
   packaging EPR (`EPR` 81) were all already covered, and food labelling turned out to belong to **pass 8**.
   **The plane that survived was the fourth one tried.**
+
+## Pattern 114 — The remedy-election ledger (the EMEA flagship, and the whole plane turns on one date)
+
+**Problem it solves:** Directive (EU) 2024/1799 has applied since **2026-07-31**. When a consumer elects repair
+instead of replacement under the legal guarantee, **the seller's liability period is extended by 12 months**.
+No commerce platform recomputes a guarantee period from a remedy election, and `warranty period calculator`
+returns **0 repositories** in every language probed (pass 29, measured). The client owes a date and has no
+system that can produce it.
+
+```
+[Medusa (MIT) | Saleor (BSD-3) | OFBiz (Apache-2.0)]   ← the order line and its warranty term
+          ↓ emit a NEW event type on the return/claim flow
+[RemedyElection{order_line, elected: REPAIR|REPLACE, elected_at, jurisdiction}]
+          ↓ append-only, never update the warranty date in place
+[Guarantee ledger]  base_period + Σ(extensions)  → effective_until, with the reason for each term
+          ↓ the repair itself
+[Odoo `repair` module — LGPL-3, verified: addons/repair/__manifest__.py on 17.0/18.0/master]
+          ↓ when the repair order closes, the ledger already holds the extended date
+[Customer-facing guarantee date + the audit trail that proves how it was derived]
+```
+
+**Why a ledger and not a column.** The extension is **per-election**, a consumer can elect repair more than
+once, and in an audit the question is never *"what is the date"* but *"why is it that date"*. A mutable
+`warranty_expires_at` destroys the only evidence that matters. **This is the pass-5 price-event-ledger pattern
+applied to a date instead of a price**, and for the same reason.
+
+**The LGPL-3.0 boundary.** Odoo's `repair` is Community and **LGPL-3**, so **Pattern 11's isolation rules apply
+unchanged**: the ledger is a separate service reached over HTTP, never a module compiled into the Odoo tree.
+
+⚠️ **Before this is quoted as a specification: the 12-month figure is a secondary claim.**
+`eur-lex.europa.eu` does not resolve from this environment, so **Art. 16 of the directive was not read against
+the Official Journal.** Build the extension term as **configuration, not a constant** — `extension_months` per
+jurisdiction — and the pattern survives the number turning out to be different.
+
+## Pattern 115 — Adopt the only ERIF implementation on earth (and the three conditions that come with it)
+
+**Problem it solves:** the European Repair Information Form (Art. 4 + Annex I) is the directive's one named
+artefact. A client running an in-house or franchised repair operation is a **repairer** as well as a seller, and
+`European Repair Information Form` returns **exactly 1** repository.
+
+```
+[afkzonagroup/fixform — Apache-2.0, 11,358 B · cfc7749b96f6, + NOTICE 620 B]
+   ├── validation + the Art. 4(5) 30-day immutability window
+   ├── 24 EU locales  (verified: data/annex-i.json, 97,378 B, 24 entries)
+   ├── render: HTML / text / e-mail · web component · React · Vue
+   └── CLI + server handler
+          ↓ the form the repairer issues
+[Consumer accepts inside 30 days → the repairer is bound to those terms]
+          ↓ acceptance is also a remedy election
+[Pattern 114's RemedyElection event]  → +12 months on the seller's liability
+```
+
+★★★ **The join is the value.** The form binds the **repairer**; the election binds the **seller**. They are the
+same business in a retail engagement and **nothing connects them today** — `grep` over `fixform`'s `src/` finds
+no liability-period logic at all. **Wire the acceptance callback into the guarantee ledger and the plane is
+closed end to end.**
+
+**The three adoption conditions, read from the tree, not inferred:**
+1. **`NOTICE` is present (620 B)** → **Apache-2.0 §4(d) applies**: every redistribution must carry it. Put it
+   in the build, not in a wiki.
+2. **`CLA.md` v1.0** assigns contribution rights to **MB AFKzona Group, a small Lithuanian partnership**.
+   Upstreaming a fix is a **legal** step — budget it or plan to carry a fork.
+3. **`TRADEMARKS.md`** reserves the name, and says so in the author's own words: *"The Apache License 2.0 lets
+   you use, change and redistribute the code. It does not grant rights to the name."* **Fork it; do not ship a
+   client deliverable called Fixform.**
+
+⚠️ **And a bus-factor note to say out loud:** 0★, 0 forks, created **28 days** before this pass, one
+two-person maintainer. The code quality is high (22 test files, SPDX headers, CELEX citations) and the
+**sustainability risk is real**. Vendor it at a pinned commit.
+
+## Pattern 116 — The private-label repair-duty triage (the first question to ask in any EMEA engagement)
+
+**Problem it solves:** a seller selling under its own brand is **treated as the manufacturer** under the
+directive. That single rule decides whether the engagement is *a field on an order line* or *a repair
+operation with parts, documentation and a reasonable-price duty*. Most retailers do not know which of their
+own-brand lines fall in Annex II scope.
+
+```
+[Client's product master]
+   ↓ 1. filter: is the SKU sold under a client-owned brand?           → if no, the seller duty only (Pattern 114)
+   ↓ 2. filter: is the product category within Annex II scope?        → the whole cost driver sits here
+   ↓ 3. join: which supplier actually manufactures it, and under what contract?
+[Private-label repair-duty register]
+   ├── EMEA: the client IS the manufacturer → repair on request, reasonable price, Annex II
+   ├── North America: the client's MANUFACTURER owes 6 state regimes  → Pattern 117
+   ├── APAC: manufacturer/importer owes ACL s.58 parts + facilities   → the importer may be the client
+   └── LATAM: nobody at retail owes anything (CDC art. 32 excludes the comerciante)
+```
+
+**Why this is pattern-shaped and not a slide.** Step 3 is the one nobody has: the product master usually knows
+the *supplier*, not the *manufacturer*, and in APAC the duty attaches to the **importer** — which, for a
+private-label range, **is frequently the retailer itself**. ⇒ **An own-brand retailer can be the obligated
+party in EMEA as manufacturer and in APAC as importer while owing nothing in LATAM, on the same SKU.** Build
+the register once, project it four ways — the pass-34 "one record, four projections" shape.
+
+## Pattern 117 — Supplier parts-pairing attestation (the only North America build on this plane)
+
+**Problem it solves:** across six US states the duty runs to **manufacturers**, and **no retailer duty was
+identified** (pass 29). So the NA deliverable is not compliance — it is **assurance over the client's
+private-label suppliers**, three of whose obligations start on **three different dates**.
+
+```
+[Private-label supplier list]  ← from Pattern 116 step 3
+          ↓ one attestation record per supplier × state regime
+[Attestation register]
+   ├── parts / tools / documentation available on fair terms?   (CA SB 244, MN, NY)
+   ├── parts pairing: prohibited?  → OR: equipment made & sold AFTER 2025-01-01
+   │                               → CO, WA: first made & sold AFTER 2026-01-01
+   └── WA only: no misleading alerts about unpaired parts
+          ↓ the dates are the whole design
+[Effective-date engine: a supplier can be compliant for one model year and not the next]
+```
+
+🔴 **Do not build this against this KB's current table.** Pass 29 recorded that **the secondary sources
+contradict each other** — one says Colorado and Oregon ban pairing outright, another says **California has no
+pairing ban**, and **Minnesota's status is addressed by none of them**. **No statute text was read.** ⇒ **Step
+zero of this pattern is a lawyer reading six statutes.** Shipping an attestation register built on vendor-blog
+dates would make the studio the source of the client's wrong answer — which is the single worst outcome on an
+assurance engagement.
+
+## Anti-patterns added 2026-12-06 (pass 29)
+
+- ⛔ **Searching `repairability` and believing the result.** **48,626 repositories, and 0 of the top 8 by stars
+  concern product repair** — they are JSON repair, GAN image repair, database repair and phone flash tools.
+  Contamination ≈ **48,000 : 1**. `repairability score` is worse in kind: its top hits are **LLM agent
+  self-repair skills**. ⇒ **On this plane the only queries that measure anything are the instrument's own
+  words** (`European Repair Information Form` → 1, `2024/1799` → 5).
+- ⛔ **Treating the Open Repair Alliance datasets as open.** **Four repositories, 112 licence probes, 112 × 404.**
+  The CC BY-SA 4.0 is **one line of a README**, and share-alike at that. ⇒ **Never train or derive on it for a
+  client without written permission.** A copyleft claim with no instrument is the worst case, not the mildest.
+- ⛔ **Selling repair compliance into North America, APAC or LATAM.** Three of four regions put the duty on the
+  manufacturer or importer; **Brazil's case law excludes the retailer in so many words.** Pitching compliance
+  where there is no duty is how a studio loses the room. **Sell assurance (NA), watch-and-wait (APAC) and
+  margin (LATAM) instead** — and see the pass-29 positioning block for the one-sentence version.
+- ⛔ **Storing the guarantee date as a mutable column.** The directive makes a **consumer's election** change
+  the date. An audit asks *why*, not *what*. **Ledger, not column.**
+- ⛔ **Shipping a fork of `fixform` under its own name.** The author reserved the trademark **and wrote down
+  that Apache-2.0 §6 does not grant it.** The licence being permissive does not make the name available.
+- ⛔ **Quoting "+12 months" as a specification on this KB's authority alone.** It is a **secondary** claim and
+  this pass could not reach EUR-Lex. **Configuration, not a constant.**
+- ⛔ **Carrying a flagged gap as a bookmark.** `right to repair` was flagged at **272** in pass 10 and repeated
+  in pass 12. Re-measured today: **275, with a Steam DRM tool on top.** ⇒ **A gap left unworked does not keep
+  its value; its signal-to-noise ratio decays.** Work it or retire it.
+
+## Method notes added 2026-12-06 (pass 29)
+
+- ★ **The addressee of the duty is the strongest supply predictor found so far.** Pass 28: a register with an
+  API recruits 47 readers, one without recruits 0. Pass 29 adds the prior step: **a duty on a seller recruits
+  one implementation; a duty on a manufacturer recruits none; a consumer guarantee with no artefact recruits
+  none however old it is.** Australia's s.58 duty predates the EU directive by decades and has **0**
+  repositories. ⇒ **Ask "who must emit what" before searching, and the count is predictable.**
+- ★ **Count the data file, do not read the README.** `fixform` claims 24 EU languages. The claim was verified by
+  **counting entries in `data/annex-i.json` (97,378 B → exactly 24)** and by counting distinct locale keys in
+  `src/i18n/messages.ts` (**24**). Pass 28's lesson (a README over mock data) generalises: **every numeric claim
+  in a README has a file that can be counted.**
+- ★ **Read the governance files, not just the licence.** This repo's licence is clean Apache-2.0 and **three
+  separate files constrain the engagement anyway**: `NOTICE` (§4(d) redistribution), `CLA.md` (contributions
+  assigned to a Lithuanian partnership), `TRADEMARKS.md` (name reserved, with §6 cited by the author).
+  ⇒ **Add `NOTICE`, `CLA*`, `TRADEMARKS*`, `CONTRIBUTING*` and `SECURITY*` to the probe set. A permissive
+  licence is the floor of the review, not the end of it.**
+- ★ **Declare which constant you compared against, every time.** `fixform`'s Apache LICENSE is **11,358 B ·
+  `cfc7749b96f6`**; this KB's positive control (`apache/.github`) is **11,357 B · `c71d239df917`**. **One byte
+  and a different hash.** I inspected head, tail and the appendix and treated it as canonical. **A one-byte
+  delta is a copyright line, not a scope change — but say so rather than silently matching.**
+- ★ **The API's `NOASSERTION` was wrong again, and in the useful direction.**
+  `etalab/schema-indice-reparabilite` reports `NOASSERTION` and ships **Licence Ouverte 2.0** (7,520 B ·
+  `6fa876f0d97f`) — a real, attribution-only government grant. **Fifth time in this KB.** ⇒ **Never record a
+  negative licence finding from the API alone.**
+- ★ **A licence can be the wrong *kind* of licence.** `Fix-That-Shirt/repair-archive` ships **CC BY 4.0** (697 B)
+  over a *data standard*. CC governs the document; it says nothing usable about implementing the schema in code.
+  ⇒ **Ask what the licence is *for*, not only whether it is permissive.**
+- ★ **Invented negative controls, 5 of 5 dead, and two of them are the finding.**
+  `ec-europa/repair-information-form` (the Commission wrote Annex I and shipped no machine-readable form — which
+  is *why* a two-person partnership owns the only implementation) and **`etalab/indice-de-durabilite`** (France
+  replaced a schema-backed index with one that has **no schema repository**). ⇒ **Controls that ought to exist
+  are worth more than controls that obviously should not.**
+- ★ **Run the region's language — and accept negatives as the payoff.** Pass 27 set the standing order and pass
+  28 was rescued by it. This pass ran **French, German, Spanish and Portuguese** and got **no rescue and nine
+  region-placed zeros** (`Reparaturindex` 0, `reparabilidade` 0, `garantia legal consumidor` 0,
+  `garantia legal Chile SERNAC` 0, `consumer guarantee Australia ACL` 0, and `peças de reposição` 22 read down
+  to **all-industrial, six of six unlicensed**). ⇒ **The order's value is that a zero becomes a measurement
+  instead of a silence. Keep it standing.**
+- ⚠️ **Record the network limit at the number it blocked, not in a footnote.**
+  **`eur-lex.europa.eu` does not resolve from this environment**, which is why the central quantity of this
+  plane — the **+12-month** extension — is secondary. It is written next to every instance of the number in
+  this pass, and it is now this KB's **top network-configuration item**.

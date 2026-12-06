@@ -2332,3 +2332,62 @@ gap in `intel/market.md`.]
 and are the right layer for the 2D code that will carry the registry link under the 2026 proposal; `open-ppwr/openppwr`
 and `odal-node/dpp-core` (both Apache-2.0) are **already in this KB** and are the passport layer this register is
 being wired into. **None was re-measured this pass and none is re-tabled. Check the KB before guessing a slug.**
+
+## 2026-12-06 (pass 29) — the repair & spare-parts obligation plane: the repairer's artefact has exactly one implementation on earth, it is Apache-2.0 and 28 days old, and the number the *seller* owes has none
+
+★★★ **The plane this KB flagged three times and never worked.** `right to repair` was recorded as a dated gap
+in pass 10 (272 repos, "top results are *automotive*"), repeated in pass 12 and again in `verticals/solutions.md`.
+This pass worked it as a plane and the flag turns out to have been measuring the wrong thing: the retail supply
+is not merely thin, **the duty itself mostly does not land on the retailer** — and where it does, it lands as
+two numbers, one of which now has a real implementation and the other of which has none.
+
+**All figures below measured first-hand on 2026-12-06** via `gh api -X GET search/repositories`, existence via
+`git ls-remote`, licences read by **HTTP status + RAW byte count + RAW sha256** from `raw.githubusercontent.com`
+across **14 filenames × 2 branches = 28 probes** per repository.
+
+### Tier 1 — the one artefact of this plane
+
+| Agent-layer artefact | Repo | Licence, proved | ★ | Created / pushed | What it is |
+|---|---|---|---|---|---|
+| 🆕 **The ERIF, and the only implementation on earth** | [afkzonagroup/fixform](https://github.com/afkzonagroup/fixform) | **Apache-2.0** (`LICENSE` **11,358 B** · `cfc7749b96f6`) **+ `NOTICE` 620 B** | 0★/0f | **created 2026-11-08 · pushed 2026-12-06 (the day of this pass)** | The European Repair Information Form (Dir (EU) 2024/1799 Art. 4 + Annex I) as a library: validation, the 30-day validity rule, HTML/text/e-mail renderers, a web component, React and Vue wrappers, a CLI and a server handler. **Cloned and read: 83 files / 792,663 B**, 22 test files, SPDX header in every source file, and `src/law.ts` citing CELEX `32024L1799`, `32019L0771` and **`31971R1182`** (how EU acts count periods in days). `data/annex-i.json` is **97,378 B and holds exactly 24 entries** — the 24-language claim **verified by counting, not by reading the README**. |
+
+⚠️ **Three conditions to put in the engagement note before anyone adopts it**, all read from the tree:
+1. **`NOTICE` is present**, so Apache-2.0 §4(d) applies: any redistribution must carry it. Most Apache repos in
+   this KB have no NOTICE and this obligation never arises; here it does.
+2. **`CLA.md` v1.0 (2026-11-08)** assigns contribution rights to **MB AFKzona Group, a small partnership
+   registered in Lithuania**. Contributing back is a legal step, not a pull request.
+3. **`TRADEMARKS.md`** reserves the name and says so plainly: *"The Apache License 2.0 lets you use, change and
+   redistribute the code. It does not grant rights to the name (section 6 of the licence)."* **Fork it, do not
+   ship it under its own name.** ⇒ A correctly-licensed repo can still constrain the deliverable's branding —
+   and this is the first repo in this KB where the author wrote that constraint down himself.
+
+### Tier 2 — the dataset and schema layer, and why none of it is a grant
+
+| Artefact | Repo | Licence, proved | ★ | Pushed | Verdict |
+|---|---|---|---|---|---|
+| France's own repairability-index schema | [etalab/schema-indice-reparabilite](https://github.com/etalab/schema-indice-reparabilite) | **Licence Ouverte 2.0 / Open Licence 2.0** (`master/LICENSE.md` **7,520 B** · `6fa876f0d97f`) — **API reported `NOASSERTION`; the file is a real permissive grant** | 0★/1f | 2024-10-11 | ✅ **Usable.** The French state's attribution-only licence, published by Etalab. Stale but authoritative: this is the shape the index is *declared* in. |
+| The repair commons' data standard | [openrepair/datastandard](https://github.com/openrepair/datastandard) | ⛔ **NO LICENCE FILE — 28 × HTTP 404** | 6★/0f | 2024-05-30 | ⛔ Grants nothing |
+| Its predecessor | [TheRestartProject/OpenRepairDataStandard](https://github.com/TheRestartProject/OpenRepairDataStandard) | ⛔ **NO LICENCE FILE — 28 × HTTP 404** | 6★/0f | 2020-10-21 | ⛔ Grants nothing |
+| The 305,649-record dataset | [openrepair/data](https://github.com/openrepair/data) | ⛔ **NO LICENCE FILE — 28 × HTTP 404.** Its `README.md` line 21 **declares CC BY-SA 4.0** | — | — | ⚠️ **Declared, not granted — and share-alike either way** |
+| Its scripts | [openrepair/tools](https://github.com/openrepair/tools) | ⛔ **NO LICENCE FILE — 28 × HTTP 404** | — | — | ⛔ Grants nothing |
+| An ORDS-profile data-quality checker | [benjaminursu-hub/csv-triage](https://github.com/benjaminursu-hub/csv-triage) | **MIT** (1,070 B · `ca967a050994`) | 0★/0f | 2026-10-16 | ✅ Usable; rule-based CSV checks with an Open Repair Data Standard profile |
+| The only repairability-score dataset in open source | [xiongchiamiov/ifixit-repairability-scores](https://github.com/xiongchiamiov/ifixit-repairability-scores) | **WTFPL** (472 B · `838ba1c7363a`) | 11★/1f | **2013-10-14** | ⚠️ Permissive to the point of uselessness in an enterprise review, and **13 years stale** |
+
+🔴 **THE REPAIR COMMONS GRANTS NOTHING IN ITS OWN REPOSITORIES.** Four Open Repair Alliance / Restart Project
+repositories — the standard, its predecessor, the data and the tools — **112 licence probes, 112 × 404, zero
+licence files.** The dataset's only grant is **one line in a README declaring CC BY-SA 4.0**, which is this KB's
+"declaration, not a grant file" defect *and* share-alike if honoured. ⇒ **A model or derived dataset built on
+the 305,649 repair records inherits a share-alike claim that is asserted in prose by a party that never filed
+it.** For a client deliverable this is worse than a clean copyleft: there is nothing to comply *with*.
+
+### What the agent layer does **not** contain, measured
+
+The seller-side number this plane actually turns on — **the 12-month extension of the legal-guarantee liability
+period when the consumer chooses repair** (the Art. 16 amendment to Dir (EU) 2019/771) — has **no
+implementation anywhere, including inside `fixform` itself**: `grep -rn "12.*month|liability period|extend"`
+over its `src/` returns **only unrelated matches** (a `BodyTooLarge extends Error`, a month-range check in
+`core/time.ts`). `warranty period calculator` → **0 repositories**.
+
+⇒ ★★★ **The repairer's artefact is built. The seller's arithmetic is not.** The ERIF is owed by the repairer and
+has a production-shaped Apache-2.0 implementation 28 days after it was created. The guarantee extension is owed
+by **the retailer** — the party this KB exists to serve — and is at an exact zero in every language probed.
