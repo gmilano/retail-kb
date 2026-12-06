@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -4194,3 +4194,201 @@ returned only Singapore's voluntary accountability-based posture, and LATAM retu
 passing GDPR-style privacy reference. **That is an informed gap, not an absence of regulation**, and
 whoever next searches it should query national instruments by name rather than the phrase
 "AI retail regulation".
+
+## Added 2026-12-06 (pass 28) — the pre-market product register plane: what must be in a public database before a retailer may list a product, and why publishing that database recruited 47 readers and one writer
+
+### 119. The fifth term of the fleet's law, and it is MACHINE-READABILITY OF THE REGISTER — not the register
+
+Pass 27 established that a duty recruits open-source code where **a screenable list** meets **a consequence at a
+chokepoint**. This plane satisfies both terms **four times over** and produces supply only once.
+
+Four regions mandate a pre-market, per-model energy-label register. Each has the hardest chokepoint in retail —
+**no record, no legal sale.** All counts first-hand, `gh api -X GET search/repositories`, 2026-12-06:
+
+| Region | Register | Machine access | Supply |
+|---|---|---|---|
+| EMEA | EPREL (Reg (EU) 2017/1369) | **public API, key-gated** | `EPREL` **47** |
+| North America | DOE CCMS; California MAEDbS | none found | **0** across 4 queries |
+| APAC | India BEE; Japan Top Runner; China Energy Label | none found | **0** across 6 queries, incl. CJK |
+| LATAM | Brazil PBE/INMETRO | none found | **0** on 4 official-name queries |
+
+⇒ 🔴 **A PUBLISHED REGISTER IS NOT A SCREENABLE LIST. "Screenable" has to mean API-screenable.** California's
+MAEDbS is public and states it "may only be accessed by authorized users"; DOE's CCMS is public and refreshes
+roughly fortnightly, and bulk access to it has been pursued through a public-records request. **Both are lists.
+Both sit behind a chokepoint. Neither has produced a single repository.** [Register characteristics: named-source
+search results; the registries themselves were not reached — see §127 and the channel gap.]
+
+### 120. ★★★ THE FINDING: one regime, two markets, opposite supplies — and the dividing line is the CHANNEL, not the duty
+
+**47 repositories read the register. One writes to it.**
+
+The read side: a typed npm client (`topten-dev/eprel-client`, MIT), a CORS proxy (`marcmarine/eprel-api-proxy`,
+MIT), a bulk async collector (`oisaev/eprel_collector`, MIT), an SVG label renderer (`marcmarine/energy-label`,
+MIT, 5★), a consumer comparator, tyre explorers, several hosted Apify scrapers.
+
+The write side: **`Sschaefter/EPREL_Dataconverter` — no licence under 15 filename variants on `master`, 237
+files, 76,061,699 B, containing a vendored `EprelExchangeModel-2.7.10-SNAPSHOT.jar`, 37 DLLs, committed Visual
+Studio IDE state, and Selenium.WebDriver with three copies of `geckodriver.exe`.** Read first-hand.
+
+⇒ 🔴 **SELENIUM IS THE PROOF. The register publishes a read API and no write API, so the only person on earth who
+automated filing did it by driving the web form in a browser.** And this completes media-77's fourth term rather
+than contradicting it: **filing is one record per model, done once, by hand, in a portal — hand-feasible, so no
+code. Reading is continuous and bulk — so code.** ⇒ **PUBLISHING A REGULATORY REGISTER CREATES SUPPLY ON THE
+READ SIDE AND NONE ON THE WRITE SIDE. To recruit writers you need a machine FILING channel with a cadence, not a
+published database. COUNT THE DIRECTION OF TRAVEL BEFORE COUNTING THE REPOSITORIES.**
+
+### 121. ★★★ The sixth term, and the one that actually explains the anomaly: BOTH SIDES WERE ALREADY ABSORBED
+
+A duty with a machine-readable register, a chokepoint and a real consequence should, on §119's own logic, have
+produced dealer-side open source. It has almost none. **The missing variable is a proprietary intermediary that
+already did the integration.**
+
+- **Read/display side — Google.** Merchant Center has moved EU energy labelling onto a **`certification`**
+  attribute that draws on the register, and reports `energy_efficiency_class` as retained only for the UK,
+  Norway and Switzerland. **Google reads the register so the retailer does not have to.**
+- **Write side — vendors.** `gepard.io` sells automation of exactly the step the open write side lacks: data
+  preparation, validation and submission to the register. [Vendor marketing, named as such; no figures.]
+
+⇒ 🔴 **THE LAW'S SIXTH TERM: a duty recruits open-source code only if NO DOMINANT PRIVATE INTERMEDIARY HAS
+ALREADY ABSORBED THE INTEGRATION. Where one has, the duty is real, the register is open, the chokepoint bites —
+and supply is still zero, because the work is done and cannot be forked.**
+
+★★ **This gives the KB's supply taxonomy a fourth shape.** media-75 recorded a graveyard; media-76 a healthy
+ecosystem; media-77 a pile of first drafts. **retail-28 records an ABSORBED market: real duty, open register,
+and the integration already performed by proprietary parties on both sides of it.** It is distinct from
+media-77's substrate saturation, where the absorber was a *permissive* general-purpose substrate anyone could
+fork. **Here the absorber is a commercial channel nobody can.**
+
+### 122. The open feed tier cannot carry the label — four of four, measured by cloning
+
+The dealer must display the label on every online listing. In practice that data travels in a product feed.
+**Four open-source Google feed generators cloned and grepped — 958 files between them:**
+
+| Repo | Licence | Files | `certification` | `energy_efficiency_class` | `eprel` |
+|---|---|---|---|---|---|
+| `run-as-root/Magento-2-Google-Shopping-Feed` | MIT (1,073 B · `956aff64f023`) | 167 | 0 | 0 | 0 |
+| `mage-os/module-shopping-feed` | OSL-3.0 (10,363 B · `a1725c9d04b7`) | 751 | **0 on-plane** | 0 | 0 |
+| `lukesnowden/google-shopping-feed` | MIT (1,069 B · `4b1108741b68`) | 10 | 0 | 0 | 0 |
+| `nopSolutions/GoogleShopping-plugin-for-nopcommerce` | GPL-3.0 (per API) | 30 | 0 | 0 | 0 |
+
+⚠️ **The one apparent non-zero was opened and is not one**: `mage-os` matched `certification` in its own
+`LICENSE.txt` and in a note about "platform security certification". ⇒ **An EU retailer using any open-source
+Google feed generator ships a feed that cannot carry its legally required energy label.** That is the pass's
+clearest product statement and it is a two-file change, not a programme.
+
+### 123. The 2026 legislative event, and it moves the work from the supplier to the dealer
+
+**COM(2026) 565 of 2026-06-24, procedure 2026/0169(COD)** amends Reg (EU) 2017/1369 and Reg (EU) 2020/740 and
+repeals Reg (EC) 106/2008 and Reg (EU) 174/2013. Reported contents: the **greying-out** rule is removed as
+unworkable; **the supplier's duty to upload a label image to the registry is dropped, because the registry
+generates the label itself**; product information sheets become fully digital with wider use of registry links
+and QR codes; third-country representatives' responsibilities are clarified. Council stage — presidency
+compromise **12871/26**, and **15528/26 of 2026-11-06** carrying CODEC 2094. ⚠️ **Not adopted and not in the
+Official Journal as far as these results show; contents are named-source summaries, not a primary reading.**
+
+⇒ 🔴 **THE CONSEQUENCE THAT DECIDES WHERE TO BUILD: the supplier-side rendering problem is being legislated out
+of existence — the registry will make the label — while the dealer-side display duty is untouched and is being
+pushed further into links and QR codes. The one maintained permissive renderer on the plane
+(`marcmarine/energy-label`) is therefore a dealer-side asset from here on, not a supplier-side one. Build on the
+dealer side. The supplier side is being absorbed by the regulator.**
+
+### 124. ★★★ The pass's own conclusion was falsified by its own method, and that is the finding worth copying
+
+Working in English I had the gap measured precisely — register with an API, dealer duty, four feed generators at
+zero — and was ready to write *the dealer side is unbuilt*. **Pass 27's standing order to query the region's own
+language produced the counterexample on the first Spanish query:**
+
+**`Facilo-es/labelfill`** — a WooCommerce plugin that fills the EU energy label and the product fiche from the
+register by registration number. **18 files / 124,889 B of PHP, `created_at` 2026-11-14, pushed 2026-11-30 — 22
+days old at this measurement. 0★. No licence file in 15 variants; header declares GPLv2-or-later.** Absent from
+`EPREL` sorted by stars (it is 0★), absent from every English phrasing, present immediately in Spanish.
+
+⇒ 🔴 **AN ENGLISH-ONLY STATEMENT ABOUT SUPPLY IS NOT A CAUTIOUS STATEMENT, IT IS A WRONG ONE — and the error
+runs in the expensive direction: it would have had us quote a greenfield build for something a third party had
+shipped three weeks earlier.** ★ **The gap is real and it is now dated: 22 days from being closed by someone
+else.** That is a competitive fact, which is worth more in a first meeting than the gap ever was.
+
+### 125. Two new noise mechanisms in one pass, and a fix that transfers to every industry
+
+**(a) The acronym crosses word boundaries inside a common identifier.** `eprel` matched in Odoo (3),
+WooCommerce (4) and Bagisto (2). **I fetched the files: `resolvePreload`, `ensurePreloaded`.** ⇒ 🔴 **The KB's
+census instrument (`\b`-anchored grep) and the discovery instrument (GitHub code search) do not share matching
+semantics. A GitHub non-zero can be substring noise your own census could never produce — so a zero in one does
+not transfer to the other, in either direction.**
+
+**(b) Noise by corpus inclusion — the term is a dictionary entry.** `能效标识` returns **338** and the top 20 by
+stars contains **zero** on-plane repos: `fighting41love/funNLP` (84,913★, Chinese word lists),
+`Dujltqzv/Some-Many-Books` (26,957★), a music player, `x86-bare-metal-examples`, several `china-dictatorship`
+copies. **Not a homonym — an entry inside very large word-list corpora.**
+⇒ 🔴 **THE FIX: ADD THE PROCESS WORD. `能效标识` (the label) = 338 noise. `能效等级` = 662. `能效标签` = 210.
+`中国能效标识` = 34. `能效标识 备案` (the label + the ACT OF FILING) = 0, a TRUE zero. In any language whose
+corpora are word-list-heavy, query the VERB, not the NOUN.**
+
+★ **And this is how pass 27's open CJK debt got paid: with a measurement, not a promise. The answer is the
+opposite of what pass 27 expected — the CJK query does not open APAC, it produces the fleet's largest
+false-positive count to date, and the region's true supply is zero.**
+
+### 126. Licence metrology: MIT raw byte size is noise, Apache's is a weak label, and there is a mechanism
+
+**Seven MIT grants read by bytes in one loop with the control:** 1,067 · **1,068 (control)** · 1,069 · 1,069 ·
+1,072 · 1,073 · 1,075. **Spread 9 bytes.**
+
+★★ **The decisive pair: `marcmarine/energy-label` and `lukesnowden/google-shopping-feed` are both exactly
+1,069 B with different sha256 (`a3d3f8233615` vs `4b1108741b68`).** Two unrelated MIT grants, identical size,
+different content.
+
+⇒ 🔴 **`repos/foundations.md` records raw byte counts "so the next pass can detect a relicence by size change
+alone." For MIT that is impossible, and the mechanism is structural: Apache-2.0's variable text sits in an
+appendix most adopters never touch, so Apache files cluster within a few bytes; MIT's variable text is line 1,
+the copyright holder, so MIT files scatter by the length of a name. APACHE RAW SIZE IS A USABLE WEAK LABEL.
+MIT RAW SIZE IS NOISE. Compare hashes; keep the byte count as a label only.**
+
+✅ **Controls reproduced:** `apache/.github` **11,357 B / `c71d239df917`** — this KB's own Apache constant,
+confirmed from a fourth industry, and reproduced a second time by `guilhermenunesfhp/teste_eprel`'s
+template-generated grant. ⚠️ **Declared normaliser: all my figures are RAW bytes and RAW sha256. I did not
+reproduce this KB's filtered MIT constant (1,020 B / `fe2a9817987f`) — stripping the control's copyright line
+gives 1,023 B. The two constants measure different things; say which you used at every number.**
+
+### 127. An instrument correction to a method note pass 27 told us to run verbatim
+
+Pass 27 closed by recommending platform-tier code search as **"repeatable by the next pass verbatim"**, on the
+strength of 28 queries returning 28 zeros. **Run verbatim here it produced nine non-zeros across four platforms
+and every one was false.** 🔴 **KEEP THE METHOD, ADD THE STEP: a zero from `search/code` is evidence; a non-zero
+is a hypothesis. Fetch the file and grep it.** ★ **And doing so paid: the same discipline that exposed three
+false positives also found the pass's best structural finding — Spree's `energy_efficiency_class`, real, and
+sitting in a Google feed presenter (§121).**
+
+**Channel gap — seventeenth consecutive retail pass with no primary regulatory text, and I spent one attempt.**
+`eprel.ec.europa.eu` and `energy-efficient-products.ec.europa.eu` both returned **HTTP 000 / `connect_rejected`
+403 at the egress proxy** — not allowed for this session. ⇒ **CONSEQUENCE, STATED HERE AND NOT BURIED: every
+regulatory, registry and label-display fact in pass 28 is a named-source search result, not a primary reading —
+the dealer display duty, the registration duty and its 2019-01-01 start, the ">1.5 million models by spring
+2023" and "15 of 30+ product groups carry a label" figures, the API's key-gating and its exclusion of unverified
+suppliers, Implementing Reg (EU) 2024/994, all of COM(2026) 565, the CPNP access list, and every US, Indian,
+Japanese, Chinese and Brazilian register characteristic. Every REPO fact is first-hand.**
+
+### 128. Regional AI-retail adoption, this pass — and the gaps written down rather than implied
+
+All **named-source search results, no primary reports opened**. **North America** — one analysis reports AI
+traffic to US retail sites up **1,324%** between October 2024 and May 2026, with adoption strongest in
+consumer-facing uses and slower in supply chain and in-store; market sizing conflicts badly, one aggregator
+putting North America at **39.4% / USD 5.90B for 2026** against Mordor's **USD 6.43B** for its Americas
+segment, and ZipDo citing a **26.83%** North American share of 2025 revenue. ⚠️ **Three houses, three
+definitions — use the direction, never the point.** **EMEA** — McKinsey puts end-to-end AI transformation at
+**EUR 240–320 billion** of European retail value over five years while a TCS study finds only **24%** using AI
+for autonomous decision-making; the **EU AI Act's** transparency obligations for certain AI-generated content are
+cited as enforcing from **2026-08-02**. **APAC** — Deloitte (March 2026) expects the region to drive about
+**two-thirds** of new global retail sales over five years and reports agentic-AI adoption at **29% moving to
+76% within two years** (⚠️ **small survey base, as pass 27 already flagged**); KPMG names fragmented omnichannel
+data and an applied-retail-AI skills shortage as the limits, and Singapore's voluntary accountability-based
+posture remains the only concrete regional instrument found. **LATAM** — Adyen's 2026 report is cited for **42%**
+of Mexican consumers using AI assistants when shopping, up from **15%**; a Google Cloud/R-GA study finds **80%**
+of major LATAM e-commerce platforms carrying critical technical or AI-adoption deficiencies, and **38%** of LATAM
+companies have implemented GenAI with only **23%** generating measurable value.
+
+📋 **The honest gaps.** Regional *regulation* coverage for AI in retail came back thin again in every region —
+**no US federal or state instrument was identified**, APAC returned only Singapore, LATAM only passing
+privacy references. **This is the second consecutive retail pass to record that same thin result, which makes it
+a property of the query rather than of the world.** ⇒ **Pass 27's advice was to query national instruments by
+name; I did not do that either, and repeating the generic phrase a third time will produce a third thin
+answer. The next pass should name the instruments or drop the question.**

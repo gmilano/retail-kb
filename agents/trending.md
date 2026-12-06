@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,53 @@ updated: 2026-12-05
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-06 (pass 28) — the pre-market product register plane: the dealer-side tool this pass set out to prove missing turned out to exist, 22 days old, in Spanish, with no licence file
+
+★★★ **The single most useful event of this pass was being wrong in public.** Working in English, I had measured
+the gap precisely — a register with an API, a dealer duty to display the label next to the price, and four
+open-source Google feed generators implementing the carrying attribute **zero** times — and was ready to write
+"the dealer side is unbuilt". **Then pass 27's own standing order (run the region's language before declaring a
+region empty) produced the counterexample on the first Spanish query.**
+
+| New this week | Repo | Licence, proved | ★ | Created / pushed | What it is |
+|---|---|---|---|---|---|
+| 🆕 **The plane's only dealer-side implementation on earth** | [Facilo-es/labelfill](https://github.com/Facilo-es/labelfill) | **No licence file in 15 variants on `main`**; `labelfill.php` + `readme.txt` declare `License: GPLv2 or later` | 0★/0f | **created 2026-11-14 · pushed 2026-11-30** | WooCommerce plugin, **18 files / 124,889 B**, PHP. Fills the EU energy label *and* the product fiche from the register by registration number. `class-api.php`, `class-arrow.php`, `class-display.php`, `class-product-fields.php`, `class-refresh.php`, `class-wizard.php`; builds `eprel.ec.europa.eu/qr/` links. ⛔ Copyleft declared, text not shipped |
+| 🟢 Moving — the render layer | [marcmarine/energy-label](https://github.com/marcmarine/energy-label) | **MIT** (1,069 B · `a3d3f8233615`, raw) | 5★/0f | pushed **2026-11-26** | SVG label generator, v1.2.0, 57 files, React package, QR module. ⚠️ **2 of 15 labelled product groups** |
+| 🟢 Moving — the feed layer | [run-as-root/Magento-2-Google-Shopping-Feed](https://github.com/run-as-root/Magento-2-Google-Shopping-Feed) | **MIT** (1,073 B · `956aff64f023`, raw) | 45★ | pushed **2026-11-30** | 167 files. ⛔ `certification` **0**, `energy_efficiency_class` **0**, `eprel` **0** |
+| 🟢 Moving — pushed the day of this pass | [mage-os/module-shopping-feed](https://github.com/mage-os/module-shopping-feed) | **OSL-3.0** (10,363 B · `a1725c9d04b7`, raw) | 18★ | pushed **2026-12-06** | 751 files. Same three zeros |
+| 🆕 LATAM, one day old at measurement | [julirossi150-dotcom/elegi-eficiente](https://github.com/julirossi150-dotcom/elegi-eficiente) | **NONE** (per API) | 0★ | pushed **2026-12-05** | Argentine appliance comparator built on the energy-efficiency label |
+
+🔴 **THE RULE, AND IT IS NOW PAID FOR TWICE.** Pass 27 ran Portuguese and Spanish and recovered an entire LATAM
+tier. This pass ran them and recovered **the one repository that implements the exact product the pass had just
+finished proving nobody had built**. ⇒ **An English-only conclusion about supply is not a cautious conclusion.
+It is a wrong one. `Facilo-es/labelfill` is absent from `EPREL` sorted by stars (it is 0★), absent from every
+English phrasing of "energy label", and present on the first query in Spanish.**
+
+### ⚠️ Two noise mechanisms in one pass, and both are new kinds
+
+**(1) The acronym is a camelCase substring of one of the commonest identifiers in web code.** Searching `eprel`
+inside platform repositories returned confident non-zeros: odoo **3**, woocommerce **4**, bagisto **2**.
+**I fetched the files and read the matched text: `resolvePreload` and `ensurePreloaded`.** "resolv**ePrel**oad".
+⇒ 🔴 **The KB's census instrument (`\b`-anchored grep) and the discovery instrument (GitHub code search) do not
+share matching semantics. GitHub matches across word boundaries; your census regex never will. A GitHub non-zero
+can be pure substring noise that your own census could not have produced — so a zero in one does not transfer to
+the other, in either direction.**
+
+**(2) Noise by corpus inclusion — the term is a dictionary entry.** `能效标识` (Chinese, "energy efficiency
+label") returns **338**. The top 20 by stars contains **zero** on-plane repositories: `fighting41love/funNLP`
+(**84,913★**, Chinese sensitive-word and vocabulary lists), `Dujltqzv/Some-Many-Books` (**26,957★**, a book
+list), a music player, `x86-bare-metal-examples`, several copies of `china-dictatorship`, a document parser.
+**The phrase is not a homonym — it is an entry inside very large Chinese word-list and README corpora.**
+⇒ 🔴 **THE FIX, AND IT IS REUSABLE ACROSS EVERY INDUSTRY: ADD THE PROCESS WORD. `能效标识` (the label) = 338
+noise; `能效等级` = 662; `能效标签` = 210; `中国能效标识` = 34; `能效标识 备案` (the label + the ACT OF FILING)
+= 0 — a TRUE zero.** Query the verb, not the noun, in any language whose corpora are word-list-heavy.
+
+**Noise series, by kind:** retail 23 (`tenan`, a word fragment), enterprise 35 (`egress`), enterprise 36
+(`GloBE`), media 72 (`EAD`/`AtoM`), media 73 (a long legal doc), media 74 (`DSA`), media 75 (`SLAPP`, a verb),
+media 76 (`UPEPA`, a true zero), media 77 (`jornaleiro`, a theorem named after the occupation),
+**retail 28a (`eprel` inside `ePreload`, a camelCase substring that crosses word boundaries)** and
+**retail 28b (`能效标识`, a dictionary entry inside word-list corpora)**.
 
 ## 2026-12-05 (pass 27) — the supply-chain forced-labour plane: the one maintained screen on the plane audited 31 others and all 31 failed
 

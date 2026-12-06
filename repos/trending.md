@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,67 @@ updated: 2026-12-05
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-06 (pass 28) — the pre-market register infrastructure plane: four regions mandate the register, one publishes an API, and the supply ratio is 47 to 0 to 0 to 0
+
+★★★ **The measurement that defines this pass, all first-hand via `gh api -X GET search/repositories` on
+2026-12-06.** Four regions each run a mandatory, pre-market, per-model energy-label register. Each has a hard
+chokepoint: no record, no legal sale. **They differ in exactly one thing — whether the register is reachable by
+machine — and the supply tracks that and nothing else.**
+
+| Region | Register | Machine access | GitHub supply, measured this pass |
+|---|---|---|---|
+| **EMEA** | EPREL (Reg (EU) 2017/1369), public | **Public API, key-gated via a request screen** | `EPREL` **47** · `energy labelling` **279** · `energy label` **329** · `product fiche` **30** · `ecodesign` **137** |
+| **North America** | DOE Compliance Certification Database; California MAEDbS | **None found.** CCMS refreshes ~fortnightly; MAEDbS states it "may only be accessed by authorized users"; bulk CCMS data has been sought through a public-records request | `DOE compliance certification database` **0** · `MAEDbS` **0** · `California appliance efficiency database` **0** · `EnergyGuide label` **0** |
+| **APAC** | India BEE star-label database; Japan Top Runner; China Energy Label | **None found** | `BEE star label India` **0** · `beestarlabel` **0** · `star rating appliance BEE` **0** · `Top Runner appliance Japan` **0** · `省エネラベル` **0** · `China energy label CEL` **0** · `能效标识 备案` **0** |
+| **LATAM** | Brazil PBE/INMETRO | **None found** | `INMETRO PBE energia` **0** · `selo procel` **0** · `ENCE etiquetagem` **0** · `etiquetado energetico` **0** — but `etiqueta energetica` **3**, `PBE INMETRO` **2**, `etiqueta eficiencia energetica` **1** |
+
+⇒ 🔴 **THE REGISTER'S EXISTENCE RECRUITS NOTHING. THE API RECRUITS EVERYTHING — ON ONE SIDE ONLY.** Three
+regions publish mandatory per-model registers and have **zero** repositories between them. The fourth publishes
+an API and has 47. **And all 47 read; one writes.**
+
+### The write side, in bytes
+
+⛔ **`Sschaefter/EPREL_Dataconverter`** — the only filing-side repository on the plane. **No licence file under 15
+filename variants on `master`** (its only branch, per `ls-remote`). **237 files / 76,061,699 B**, read first-hand:
+a 10,393,600 B `.msi`, a vendored **`EprelExchangeModel-2.7.10-SNAPSHOT.jar`** (8,640,863 B), **Selenium.WebDriver
+3.141.0 with three copies of `geckodriver.exe`**, 37 DLLs, 23 `.vb` files, committed `.vs/` IDE state, and no
+`.cs` at all. 🔴 **Selenium is the finding: a read API and no write API means the only automated filer on earth
+drives the registry's web form in a browser.**
+
+### The platform tier — 7 platforms, and the one real hit belongs to Google, not to the regulator
+
+★★★ **The finding that reorders the plane.** Code-searching the commerce platforms for the regulator's
+vocabulary produced one substantive hit, and it is not where a compliance story would put it:
+
+- **`spree/spree` → `spree/core/app/presenters/spree/data_feeds/google_presenter.rb`** carries
+  `energy_efficiency_class`, `min_energy_efficiency_class`, `max_energy_efficiency_class`. **I read the file.**
+  Those are **Google Merchant Center feed attributes**, in a Google feed presenter.
+- `saleor/saleor`, `medusajs/medusa`, `sylius/sylius`, `odoo/odoo`, `bagisto/bagisto`, `woocommerce/woocommerce`:
+  **no real on-plane hit** — their apparent `eprel` matches are `resolvePreload` / `ensurePreloaded`, verified by
+  fetching the files.
+
+⇒ 🔴 **THE ONLY ENERGY-LABEL FIELD IN THE OPEN COMMERCE PLATFORM TIER EXISTS BECAUSE AN AD-FEED SPECIFICATION
+ASKED FOR IT, NOT BECAUSE A REGULATION DID. Search the FEED SPEC, not the statute, to find where a compliance
+field already lives.**
+
+★★ **And the spec has since moved the field, which is why the open tier is now behind on both counts.** Google
+has shifted EU energy labelling onto a **`certification`** attribute that draws on the register, and reports
+`energy_efficiency_class` as retained only for the UK, Norway and Switzerland. **Four open feed generators, 958
+files, cloned and grepped: `certification` 0 on-plane, `energy_efficiency_class` 0, `eprel` 0 — all four.**
+⚠️ **Source conflict, registered and not averaged: one Google help page dates the end of the transition to
+2024-09-01, another to April 2025.**
+
+### Liveness, with invented negative controls
+
+**12 of 12 real slugs resolved** with `git ls-remote --heads`. **All 5 invented controls correctly dead** —
+`ec-europa/eprel-api`, `eprel/eprel-client`, `cpnp-eu/cosmetic-notification-portal`,
+`ec-europa/eprel-exchange-model`, `google/merchant-center-certification-eprel`. ★ **The last two are the useful
+ones: neither the registry's own exchange model nor the ad channel's own certification bridge has a public
+repository, and both are exactly the repositories that ought to exist.**
+⚠️ **`Sschaefter/EPREL_Dataconverter` has `master` and no `main`; `marcmarine/energy-label` has `beta` and
+`main`. The branch trap is live on this plane — read the branch from `ls-remote` or the search payload, never
+assume.**
 
 ## 2026-12-05 (pass 27) — the supply-chain forced-labour infrastructure plane: 28 exact zeros across seven platforms, and 838 screening repos of which 8 are on the plane
 

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3342,3 +3342,90 @@ measured a large forensics estate against zero legal-defence tooling. **Third in
 capacity does not vanish, it redirects to the adjacent problem that has a dataset.** 🔴 **And the pitch
 consequence is identical to healthcare's: "there are 838 screening repos" is a MISLEADING number on this
 plane. The honest line is eight.**
+
+## 2026-12-06 (pass 28) — the pre-market product register plane: foundations sorted by WHICH SIDE OF THE REGISTER THEY SIT ON, because read-side and write-side supply differ by a factor of forty-seven to one
+
+**The sort key, and why it is this one.** Pass 25 sorted by which register a repo confirms against; pass 26 by who
+receives the mandated artefact; pass 27 by whether the duty publishes a screenable list. On this plane all of those
+are constant — one register, one receiving authority, one published list — and the supply still splits violently.
+**The variable that survives is direction of travel: code that READS the register versus code that WRITES to it.**
+`EPREL` returns **47** repositories; the write side has **one**, unlicensed.
+
+### Layer 1 — Read side: getting data out of the register (where all the supply is)
+
+| Repo | Licence (raw bytes · raw sha256) | ★/forks | Last push | Files | Why it is a foundation |
+|---|---|---|---|---|---|
+| [topten-dev/eprel-client](https://github.com/topten-dev/eprel-client) | **MIT** (1,067 B · `d96f214c5764`) | 0★/0f | 2026-04-20 | 38 | Typed TypeScript client, on npm, CI green. **The only maintained API client on the plane.** Written by **Topten**, the European efficiency NGO — not by an obliged party |
+| [marcmarine/eprel-api-proxy](https://github.com/marcmarine/eprel-api-proxy) | **MIT** (1,069 B · `a3d3f8233615`) | 0★/0f | 2026-10-26 | — | CORS proxy. ★ **Mandatory infrastructure, not a convenience: the registry API is not callable from a browser, so any front-end build needs this or its equivalent** |
+| [oisaev/eprel_collector](https://github.com/oisaev/eprel_collector) | **MIT** (1,072 B · `3e9d8ce3989d`) | 1★/0f | 2023-12-13 | 33 | Python/asyncio bulk collector with a `value_change_log` model — **the only repo on the plane that models the register CHANGING over time**, which is what a dealer actually needs. Dormant 3 years. Russian README |
+
+### Layer 2 — Render side: turning register data into the legal artefact
+
+| Repo | Licence (raw bytes · raw sha256) | ★/forks | Last push | Files | Why it is a foundation |
+|---|---|---|---|---|---|
+| [marcmarine/energy-label](https://github.com/marcmarine/energy-label) | **MIT** (1,069 B · `a3d3f8233615`) | 5★/0f | **2026-11-26** | 57 | **The plane's flagship and the only maintained producer-side tool.** SVG label generation, React package, QR module, documented, tested, released at v1.2.0. ⚠️ **Coverage is 2 of the 15 labelled product groups and it throws for the other 13 — scope the product-group gap in writing before quoting a timeline** |
+
+### Layer 3 — Dealer side: the duty that is actually billable, and the tier that cannot carry it
+
+The dealer, not the supplier, must display the label **close to the price on every listing where the product
+appears, including distance selling and list views with no add-to-cart**, and may show either the full label or
+the class arrow linked to the label and the product fiche. [Commission dealer FAQ, via search.] The open feed
+tier is where that lands in practice — and **it does not implement the attribute that carries it.**
+
+★★★ **Measured first-hand this pass by cloning all four and grepping the trees — 958 files between them:**
+
+| Repo | Licence (read by bytes) | ★ | Last push | Files | `certification` | `energy_efficiency_class` | `eprel` |
+|---|---|---|---|---|---|---|---|
+| [run-as-root/Magento-2-Google-Shopping-Feed](https://github.com/run-as-root/Magento-2-Google-Shopping-Feed) | **MIT** (`main/LICENSE`, 1,073 B · `956aff64f023`) | 45★ | **2026-11-30** | 167 | **0** | **0** | **0** |
+| [mage-os/module-shopping-feed](https://github.com/mage-os/module-shopping-feed) | **OSL-3.0** (`main/LICENSE.txt`, 10,363 B · `a1725c9d04b7`) | 18★ | **2026-12-06 — pushed the day of this pass** | 751 | **0 on-plane** | **0** | **0** |
+| [lukesnowden/google-shopping-feed](https://github.com/lukesnowden/google-shopping-feed) | **MIT** (`master/LICENSE.md`, 1,069 B · `4b1108741b68`) | 68★ | 2024-01-24 | 10 | **0** | **0** | **0** |
+| [nopSolutions/GoogleShopping-plugin-for-nopcommerce](https://github.com/nopSolutions/GoogleShopping-plugin-for-nopcommerce) | GPL-3.0 (per API; not read by bytes) | 13★ | 2026-11-05 | 30 | **0** | **0** | **0** |
+
+⚠️ **The one apparent non-zero was verified and is not one.** `mage-os/module-shopping-feed` matched
+`certification` twice: once inside its own `LICENSE.txt`, once in a compatibility note about "platform security
+certification". **I read both lines. The tier is a clean 4 of 4 zeros.** 🔴 **A non-zero you have not opened is
+not a finding — and on this plane that cut both ways, because the same instrument also produced false positives
+(see the method note in `compose/patterns.md`).**
+
+⇒ **CONSEQUENCE, AND IT IS THE PASS'S PRODUCT STATEMENT: an EU retailer using any open-source Google feed
+generator ships a feed that cannot carry its legally required energy label.** The attribute Google now wants for
+EU products is `certification`, which references the registry; the attribute it is retiring is
+`energy_efficiency_class`. **Neither is in any of the four.**
+
+### Layer 4 — The register's own exchange format, and why nobody builds on it
+
+⛔ **`Sschaefter/EPREL_Dataconverter` vendors `EprelExchangeModel-2.7.10-SNAPSHOT.jar` (8,640,863 B) with no
+licence file under 15 variants.** The EU does publish an exchange model; **`ec-europa/eprel-exchange-model` is
+dead** (invented and probed as a negative control, correctly dead), and I located **no official repository for
+it**. ⇒ **The write-side format exists as a JAR inside one unlicensed VB.NET project and nowhere else that is
+findable. If a client needs to file at volume, obtaining that model through official channels is step zero and
+it is not a GitHub task.**
+
+### ★ Licence metrology — this pass retires a measurement practice of this very file, and the proof is two files
+
+🔴 **`repos/foundations.md` records raw licence byte counts "so the next pass can detect a relicence by size change
+alone". On MIT that is not merely weak — it is impossible, and this pass has the clean counterexample.**
+
+**Seven MIT grants read by bytes in one loop with the control:** 1,067 (`topten-dev/eprel-client`),
+**1,068 (control, `rust-lang/rust`)**, 1,069 (`marcmarine/energy-label`), **1,069 (`lukesnowden/google-shopping-feed`)**,
+1,072 (`oisaev/eprel_collector`), 1,073 (`run-as-root/Magento-2-Google-Shopping-Feed`),
+1,075 (`danielgrosssavoy/eprel_smart_buy`). **Spread: 9 bytes.**
+
+★★ **And the decisive pair: `marcmarine/energy-label` and `lukesnowden/google-shopping-feed` are BOTH exactly
+1,069 B and have DIFFERENT sha256 (`a3d3f8233615` vs `4b1108741b68`).** Two unrelated MIT grants, identical byte
+count, different content. ⇒ **Byte size cannot distinguish two different MIT files from each other, so it
+certainly cannot detect a relicence. COMPARE HASHES; KEEP THE BYTE COUNT ONLY AS A LABEL.**
+
+★ **The mechanism, which makes this predictive rather than anecdotal.** media-77 measured a ±3 B spread across
+five Apache-2.0 grants. I measure **9 B across seven MIT grants** — three times wider, and the reason is
+structural: **Apache-2.0's variable text sits in an appendix most adopters never touch, so Apache files cluster
+tightly; MIT's variable text is line 1, the copyright holder, so MIT files scatter by the length of a name.**
+⇒ 🔴 **Apache raw size is a usable weak label. MIT raw size is noise. Do not treat the two licences with the
+same instrument.**
+
+✅ **Controls, both reproduced.** `apache/.github` **LICENSE = 11,357 B / `c71d239df917`** — reproducing this KB's
+own recorded Apache constant, and now confirmed from a fourth industry. And a bonus specimen:
+**`guilhermenunesfhp/teste_eprel`'s LICENSE is byte-identical to that control** (11,357 B / `c71d239df917`) —
+a template-generated Apache grant on a 7-file skeleton repo with a devcontainer and a `requirements.txt`.
+⛔ **Not tabled as a finding: it is a test repository, and a pristine licence file is evidence of a template,
+not of a project.**

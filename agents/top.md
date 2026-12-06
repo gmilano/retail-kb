@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2246,3 +2246,89 @@ links, but I did not re-run the audit or open the two pull requests.
 - ⚠️ **A data licence on an analysis repo.** `mila-studios/ai4h_aims-au` (15★, pushed 2026-08-15) is
   **CC-BY-4.0** (18,658 B · `f5b745ef9808`, first line `Attribution 4.0 International`). Usable with
   attribution; **it is not an OSI software licence and carries no patent grant.** Say so in the SOW.
+
+## 2026-12-06 (pass 28) — the pre-market product register plane: four regions mandate an energy-label register, one publishes an API, and that one has 47 repositories against zero for the other three
+
+**What this plane is.** Not the product's *environmental claim* (**pass 22**). Not the *packaging* or the digital
+product passport (the PPWR/ESPR pass — `open-ppwr/openppwr`, `odal-node/dpp-core` are already tabled there and
+are re-cited below, never re-discovered). Not the *recall* after a product is found unsafe (the GPSR/Safety Gate
+pass, which owns `thartmannsgruber-ai/eu-product-safety-engine`). Not *who sells* it (**pass 25**) nor *who made*
+it (**pass 27**). This plane is **the compliance record that must exist in a register BEFORE a retailer may list a
+product, and the label the retailer must then display next to the price** — EU energy labelling under
+Regulation (EU) 2017/1369 and its EPREL registry, with the cosmetics (CPNP), WEEE-producer, textile-fibre and
+toy-safety regimes as the comparison cells.
+
+**Virgin plane, censused with `\b` word-boundary regex over all eight files before a single search was run.**
+`EPREL` **0**, `2017/1369` **0**, `energy labelling` **0**, `energy label` **0**, `energy efficiency class` **0**,
+`ecodesign` **0**, `product fiche` **0**, `model identifier` **0**, `nested label` **0**, `distance selling` **0**,
+`CPNP` **0**, `cosmetic product` **0**, `PIF` **0**, `product information file` **0**, `WEEE` **0**,
+`stiftung-ear` **0**, `fibre composition` **0**, `1007/2011` **0**, `toy safety` **0**, `EN 71` **0**,
+`declaration of conformity` **0**, `CE marking` **0**, `CE mark` **0**, `technical documentation` **0**,
+`market surveillance` **0**, `ICSMS` **0**, `placing on the market` **0**, `pre-market` **0**.
+⛔ **Measured and NOT virgin, so not reopened:** `GPSR` **27** / `Safety Gate` **9** (the product-safety pass),
+`EPR` **81** / `packaging` **72** / `PPWR` **24** (the packaging pass), `2024/1781` **1** (an ESPR cross-reference),
+`accessibility` **151** / `WCAG` **39**, `retail media` **88**, `EPCIS` **41** / `openEPCIS` **48** / `GS1` **107**
+and `FSMA 204` **12** (pass 8's fresh-food traceability plane), `fiscalisation` **31** and `escheat` **22**
+(the fiscal-receipt and gift-card planes). **Every one of those non-zeros was attributed to a section and the
+line was read** — which is what killed three candidate planes before this one was chosen.
+
+### The agent layer, and for once the honest answer is not "near-zero" but "the wrong side of the duty"
+
+★★★ **There is no autonomous compliance agent on this plane. What there is, is a reader market.** Of the
+**47** repositories `EPREL` returns, the substantive ones fetch, cache, scrape, explore or re-render the
+registry's contents. **The number that file a registration is one**, it has no licence, and it is described
+below. One regime, two markets, opposite supplies.
+
+**All five permissive rows were read by bytes** from
+`raw.githubusercontent.com/<slug>/<branch-verified-by-ls-remote>/<file>`, with `rust-lang/rust` **LICENSE-MIT**
+(**1,068 B** · `b71bd43a069c`) and `apache/.github` **LICENSE** (**11,357 B** · `c71d239df917`) run as positive
+controls **in the same loop**. ⚠️ **Declare your normaliser: these are RAW bytes and RAW sha256.** The Apache
+figure reproduces this KB's own recorded constant exactly; the MIT figure does **not** reproduce this KB's
+`1,020 B` / `fe2a9817987f`, because that one is filtered and mine is not — stripping the copyright line from
+the control gives **1,023 B**, not 1,020. **Say which you used at every number.**
+
+| Capability | Repo | Licence (raw bytes · raw sha256) | ★/forks | Last push | What was verified first-hand |
+|---|---|---|---|---|---|
+| **Render a legal EU energy label as SVG from registry data** | [marcmarine/energy-label](https://github.com/marcmarine/energy-label) | **MIT** (1,069 B · `a3d3f8233615`) | 5★/0f | **2026-11-26** | **Cloned: 57 files**, v1.2.0, `src/EnergyLabel.ts` + `src/eprel.ts` + `src/qrcode.ts` + `packages/react-energy-label`, docs and CI. **The highest-starred and only maintained producer-side tool on the plane.** ⚠️ **Implements 2 product groups — `smartphonestablets20231669` and `refrigeratingappliances2019` — and throws for the rest. Against the 15 labelled groups the Council counts, that is 2/15.** Keywords include `great-britain`, so it targets the GB label too |
+| **Reach the registry API from a browser at all** | [marcmarine/eprel-api-proxy](https://github.com/marcmarine/eprel-api-proxy) | **MIT** (1,069 B · `a3d3f8233615` — **byte-identical to the row above, same author, same grant**) | 0★/0f | 2026-10-26 | "Proxy server for accessing the EPREL API with CORS support." ★ **Its existence is the finding: the registry's API cannot be called from a front end, so the plane's one maintained author had to ship a second repo to make his first one usable.** ⚠️ **It never appeared in `EPREL` sorted by stars — at 0★ it sits below any top-25 cut. I found it only by reading the flagship's source for outbound URLs** |
+| **Typed client for the registry API** | [topten-dev/eprel-client](https://github.com/topten-dev/eprel-client) | **MIT** (1,067 B · `d96f214c5764`) | 0★/0f | 2026-04-20 | **Cloned: 38 files**, TypeScript, published to npm as `eprel-client`, CI green, Node ≥24. References **`eprel.ec.europa.eu/screen/requestpublicapikey`** ⇒ **the public API is key-gated behind a manual request screen.** ⚠️ **Its own README says "Schemas are manually generated so mistakes may exist"** — the registry publishes an OpenAPI schema and this client still hand-writes its types. ★ **`topten-dev` is Topten, the European efficiency NGO** (its sibling repos are `topten-image-tools` "for Topten editors" and `topten-maintenance-page`) — **an NGO wrote the plane's API client, not an obliged party** |
+| **Bulk collection of the data a label needs** | [oisaev/eprel_collector](https://github.com/oisaev/eprel_collector) | **MIT** (1,072 B · `3e9d8ce3989d`) | 1★/0f | 2023-12-13 | **Cloned: 33 files**, Python 3.11 / Poetry / asyncio / aiohttp, models for `products_by_category`, `products_common_info`, `value_change_log`, `pdf_commit`; hits `/api/products/`, `/qr/`, `/screen/product/`. ★ **README is in RUSSIAN** — a sixth language on this plane, invisible to every English, Spanish, Portuguese and Chinese query I ran. Dormant three years; listed with its date so no later pass re-discovers it as new |
+| **Consumer-side comparison front end** | [danielgrosssavoy/eprel_smart_buy](https://github.com/danielgrosssavoy/eprel_smart_buy) | **MIT** (1,075 B · `1a634cbcd15b`) | 0★/0f | 2026-04-07 | **Cloned: 37 files.** Compares appliances on efficiency, running cost and repairability. ⛔ **Read the tree before believing the README: `src/features/washing-machines/data/mockWashingMachines.ts` — it runs on MOCK DATA.** Real repo, real licence, **not a registry integration**. Recorded so it is not mistaken for one |
+
+**Five permissive rows, and that is all there are. Written as five because five were found.** The two repositories
+that matter most on this plane are **not** in the table above, because neither can be adopted:
+
+| Repo | Licence status, proved | Why it is the most important artefact here anyway |
+|---|---|---|
+| [Facilo-es/labelfill](https://github.com/Facilo-es/labelfill) | **NO LICENCE FILE in 15 filename variants on `main`** — but `labelfill.php` and `readme.txt` both declare `License: GPLv2 or later` | ★★★ **The exact dealer-side product this pass identified as missing, and it already exists.** WooCommerce plugin, **18 files / 124,889 B**, PHP, `created_at` **2026-11-14**, pushed **2026-11-30** — **22 days old**. Fills the label *and* the product fiche from the registry by registration number: `class-api.php`, `class-arrow.php` (the class-arrow-plus-link option the Commission's dealer FAQ permits), `class-display.php`, `class-product-fields.php`, `class-refresh.php`, `class-wizard.php`. Builds `eprel.ec.europa.eu/qr/` links (5 occurrences) and cites the registry's own terms-of-service URL. ⛔ **Copyleft declared, text not shipped: not adoptable for proprietary client work, but it is the reference implementation and the author can be asked.** 🔴 **It is Spanish, 0★, and it appeared in NO English query** |
+| [Sschaefter/EPREL_Dataconverter](https://github.com/Sschaefter/EPREL_Dataconverter) | **NO LICENCE FILE in 15 filename variants on `master`** (and `master` is its only branch — `ls-remote` says so) | ★★ **The only filing-side tool on the plane, and it is the write side's epitaph.** **Cloned: 237 files / 76,061,699 B.** Contents read first-hand: a **10,393,600 B `.msi` installer**, an **8,640,863 B vendored `EprelExchangeModel-2.7.10-SNAPSHOT.jar`** (the EU's own exchange model, at an unreleased snapshot version), **`Selenium.WebDriver` 3.141.0 and three separate copies of `geckodriver.exe`**, 37 DLLs, 23 `.vb` files, and committed Visual Studio IDE state (`.vs/**/FileContentIndex`, `.suo`, `VSWorkspaceState.json`). **No `.cs` source at all.** 🔴 **Selenium is the whole finding: the registry publishes a read API and no write API, so the one person who automated filing did it by driving the web form in a browser.** ⛔ Unadoptable twice over — no grant from the author, plus a redistributed EU artefact at a snapshot version |
+
+### What the comparison cells say, and the variable is not what pass 27 would predict
+
+Pass 27 established that a duty recruits open-source code where **a screenable list** meets **a consequence at a
+chokepoint**. Every cell below has a chokepoint — you may not place the product on the market without the record —
+and every cell has a register. **They differ only in whether the register is machine-readable, and the supply
+follows that variable and nothing else.** All counts first-hand this pass via `gh api -X GET search/repositories`:
+
+| Regime | Register | Machine-readable? | GitHub supply, measured |
+|---|---|---|---|
+| **EU energy labelling** (2017/1369) | EPREL, public | **Yes — public API, key-gated** | `EPREL` **47**, of which 5 permissive and real |
+| **EU cosmetics** (1223/2009) | CPNP, non-public | **No** — no public search, no API | `CPNP cosmetic` **2**, `cosmetic product notification` **8**, `cosmetic notification portal EU` **0** |
+| **WEEE / battery producer registration** | National registers, per member state | **No** — per-state web lookups | `WEEE registration` **0**, `WEEE producer register` **0**, `stiftung ear` **0** |
+| **EU textile labelling** (1007/2011) | **No register at all** — label-only duty | n/a | `fibre composition textile` **2** |
+| **Toy safety / CE declaration of conformity** | **No register** — documentation held by the manufacturer | n/a | `toy safety EN71` **0**; generic `declaration of conformity` **26**, `CE marking` **78** |
+
+⚠️ **One premise of mine was wrong and the correction strengthens the row rather than weakening it.** I expected
+CPNP to be closed to everyone but authorities and poison centres. It is not: the Commission lists **competent
+authorities, European poison centres, responsible persons — and distributors of cosmetic products**, i.e. the
+retailer has access, with poison centres restricted by Article 13(6) to medical-treatment use.
+⇒ **CPNP grants the obliged party AND the retailer access and still has no code. Access is not the variable;
+BULK MACHINE ACCESS is.** [Commission CPNP pages via search; the portal itself was not reached — see the channel
+gap in `intel/market.md`.]
+
+### Cross-references, not re-discoveries
+
+`gs1/gs1-syntax-engine` (Apache-2.0) and `gs1/GS1_DigitalLink_Resolver_CE` (Apache-2.0) are **already in this KB**
+and are the right layer for the 2D code that will carry the registry link under the 2026 proposal; `open-ppwr/openppwr`
+and `odal-node/dpp-core` (both Apache-2.0) are **already in this KB** and are the passport layer this register is
+being wired into. **None was re-measured this pass and none is re-tabled. Check the KB before guessing a slug.**

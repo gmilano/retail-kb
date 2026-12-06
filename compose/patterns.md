@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -4520,3 +4520,186 @@ statement; sell it to whoever must believe one.**
 - **Code-search the platform tier rather than reasoning about module lists.** Seven platforms × four terms =
   **28 queries, 28 zeros**, in one minute. That is a stronger statement than any amount of reading about
   what Odoo does, and it is repeatable by the next pass verbatim.
+
+## Pattern 109 — The dealer-side label service (EMEA): the duty nobody has productised, with 22 days of warning
+
+**Premise.** The supplier registers the model; **the dealer must display the label close to the price on every
+listing where the product appears, including distance selling and list views with no add-to-cart**, showing
+either the full label or the class arrow linked to the label and the product fiche. [Commission dealer FAQ, via
+search.] Under **COM(2026) 565 / 2026/0169(COD)** the supplier's label-image upload is being dropped because the
+registry generates the label itself — **so the rendering burden moves entirely to the dealer, and the fiche
+becomes fully digital with wider link/QR use.** This is the one step on the plane where the obliged party is the
+retailer and the work is real.
+
+**Wire it:**
+1. **Reach the API at all** — [`marcmarine/eprel-api-proxy`](https://github.com/marcmarine/eprel-api-proxy)
+   (**MIT**, 1,069 B · `a3d3f8233615`). ★ **Not optional. The registry API is not callable from a browser; this
+   is why its author shipped a second repo.** Deploy it as a server-side component, not a client shim.
+2. **Typed access** — [`topten-dev/eprel-client`](https://github.com/topten-dev/eprel-client) (**MIT**,
+   1,067 B · `d96f214c5764`, npm, Node ≥24). ⚠️ **Its own README warns its schemas are hand-written. Validate
+   responses; do not trust the types as a contract.** Obtain an API key via the registry's request screen —
+   **that is a lead-time item, not a sprint task.**
+3. **Render the artefact** — [`marcmarine/energy-label`](https://github.com/marcmarine/energy-label) (**MIT**,
+   1,069 B · `a3d3f8233615`, 5★, 57 files, v1.2.0, React package included). ⚠️ **It covers 2 of the 15 labelled
+   product groups and throws for the rest. Put the product-group matrix in the statement of work before anyone
+   quotes a date.** Extending it to a third group is the cleanest first contribution on this plane.
+4. **Read the reference implementation first** —
+   [`Facilo-es/labelfill`](https://github.com/Facilo-es/labelfill), 18 files of PHP that already do steps 1–3 for
+   WooCommerce. ⛔ **Declared GPLv2-or-later with no licence text: read it, do not vendor it.**
+5. **Fallback** — the Commission permits the class arrow plus links instead of the full label. **Ship that
+   first.** It is the cheapest compliant state and `labelfill`'s `class-arrow.php` shows the shape.
+
+**Billable shape.** A product-group gap analysis, the proxy and key, the arrow-plus-link fallback across all
+listing views, then full labels per product group in priority order.
+
+## Pattern 110 — The feed-attribute bridge: a two-file change that four open feed generators are all missing
+
+**Premise.** ★★★ **Measured first-hand this pass by cloning all four and grepping 958 files: `certification` **0**
+on-plane, `energy_efficiency_class` **0**, `eprel` **0** — in `run-as-root/Magento-2-Google-Shopping-Feed` (MIT,
+167 files), `mage-os/module-shopping-feed` (OSL-3.0, 751 files), `lukesnowden/google-shopping-feed` (MIT, 10
+files) and `nopSolutions/GoogleShopping-plugin-for-nopcommerce` (GPL-3.0, 30 files).** Google has moved EU energy
+labelling onto a `certification` attribute drawing on the register, retaining `energy_efficiency_class` for the
+UK, Norway and Switzerland. ⇒ **An EU retailer on any open feed generator ships a feed that cannot carry its
+legally required energy label.**
+
+**Wire it:**
+1. Start from [`run-as-root/Magento-2-Google-Shopping-Feed`](https://github.com/run-as-root/Magento-2-Google-Shopping-Feed)
+   (**MIT** — the only permissive, actively-pushed, non-trivial one of the four; 2026-11-30).
+   ⛔ **Avoid `mage-os/module-shopping-feed` as a base for proprietary work: OSL-3.0.**
+2. Add a product attribute for the register identifier, populated from Pattern 109's client.
+3. Emit `certification` for EU-targeted listings; emit `energy_efficiency_class` with its min/max scale for
+   UK/NO/CH listings. ⚠️ **Source conflict, registered and not averaged: Google's own pages date the end of the
+   transition to 2024-09-01 in one place and April 2025 in another. Read the current Merchant Center spec before
+   you write the mapping — do not take either date from this KB.**
+4. Contribute it upstream under MIT. **This is the one place on the plane where a small, permissive, upstreamable
+   contribution lands in an installed base.**
+
+**Why this one is worth doing first.** It is the shortest distance between a measured zero and a retailer's
+legal exposure, and the measurement is reproducible by anyone in under five minutes.
+
+## Pattern 111 — The register-change watcher: the only repo that models the register changing is dormant and Russian
+
+**Premise.** A dealer's exposure is not a snapshot. A model's class is rescaled, a registration is withdrawn, a
+supplier loses verification — **and the listing keeps showing yesterday's label.** Of 47 repositories on the
+plane, **exactly one models the register over time**: `oisaev/eprel_collector`'s `value_change_log` model.
+
+**Wire it:**
+1. [`oisaev/eprel_collector`](https://github.com/oisaev/eprel_collector) (**MIT**, 1,072 B · `3e9d8ce3989d`,
+   Python/asyncio/aiohttp, 33 files) for the collection loop and the change-log shape. ⚠️ **Dormant since
+   2023-12-13 and the README is in Russian. Treat it as a design, not a dependency.**
+2. Diff per model identifier on a schedule; alert on class change, withdrawal, or disappearance from the API.
+3. Store the evidence. **The dealer's defence is "what the register said on the day we displayed it", and that
+   is a record nobody is keeping.**
+4. Feed Pattern 110's attribute from the watcher's current state, never from a cached import.
+
+## Pattern 112 — The unverified-supplier blind-spot audit: the first billable hour, and it is a measurement
+
+**Premise.** ⚠️ **Reported since October 2024: suppliers who are not verified cannot register, and their models
+are excluded from general searches AND not exported through the API.** [Consultancy sources, not official
+documentation — flagged accordingly, and this is the single highest-value item for a client to confirm with the
+registry directly.]
+
+⇒ 🔴 **THE TRAP, AND IT IS THE REASON TO AUDIT BEFORE BUILDING: a retailer whose label display is driven by the
+API will silently render NOTHING for models whose supplier is unverified — and it is the DEALER, not the
+supplier, who is liable for the missing label.** API-driven compliance inherits a third party's administrative
+status as a silent failure mode.
+
+**Wire it:**
+1. Take the client's own EU assortment.
+2. Resolve every model against the API (Pattern 109, steps 1–2).
+3. **Count the misses and classify them**: wrong identifier, product group with no label, or absent from the
+   API. The third bucket is the finding.
+4. Report the bucket sizes before proposing any build.
+
+★ **This mirrors pass 27's strongest sales line exactly — "audit list coverage, not match quality" — in a plane
+where the list is the client's own catalogue.** The measured base rate is unknown here and that is precisely why
+the audit sells: **nobody in the client's organisation knows the number, and the person who produces it owns the
+remediation.**
+
+## Pattern 113 — The non-EU register harvester (North America, APAC, LATAM): three regions, no API, and a different product
+
+**Premise.** Three regions mandate the same kind of register and publish **no API**: DOE's CCMS and California's
+MAEDbS (which states it "may only be accessed by authorized users"), India's BEE star-label database, Japan's
+Top Runner, China's Energy Label, Brazil's PBE/INMETRO. **Supply measured at zero across 14 queries including
+CJK, Spanish and Portuguese.** ⇒ **Pattern 109 does not port. Without an API the product is not a client, it is
+an acquisition-and-reconciliation pipeline — and that is a different sale.**
+
+**Wire it:**
+1. **Acquire deliberately, per jurisdiction.** CCMS refreshes roughly fortnightly and bulk access has been
+   pursued via a public-records request; MAEDbS has terms to read before any automated access.
+   ⚠️ **Do not point a scraper at a government register as a first move: establish the lawful channel, in
+   writing, per jurisdiction.** This is a legal task before it is an engineering one.
+2. **Reconcile on the model identifier**, which differs per regime, then normalise to one internal product key.
+3. **Reuse the LATAM analysis work rather than redoing it** —
+   [`jeppa1/analise-pbev-2025-veiculos-eletricos`](https://github.com/jeppa1/analise-pbev-2025-veiculos-eletricos)
+   (**MIT**, 1★, 2025-11-14) is the only licensed Brazilian artefact found; `Leocarletto/INMETRO_PBEV2026_eda`
+   (**no licence**, 2026-06-23) and `julirossi150-dotcom/elegi-eficiente` (**no licence**, Argentina, 2026-12-05)
+   are live and unlicensed. **Three of four LATAM artefacts cannot be used; name that in the estimate.**
+4. **Query the register's own name in the local language, with the process word.** `能效标识 备案` is a true
+   zero; `能效标识` alone is 338 repositories of noise. See the method notes.
+
+## Anti-patterns added 2026-12-06 (pass 28)
+
+- ⛔ **Concluding "unbuilt" from English queries.** This pass had the dealer-side gap fully measured and was
+  wrong: `Facilo-es/labelfill` had shipped it 22 days earlier in Spanish, at 0★, invisible to every English
+  phrasing. **The error runs in the expensive direction — quoting a greenfield build for something a third party
+  already shipped.**
+- ⛔ **Treating a non-zero from `search/code` as a finding.** Nine non-zeros across four platforms this pass;
+  **all nine false** (`resolvePreload`, `ensurePreloaded`, and a licence file matching its own licence name).
+  Fetch the file and grep it.
+- ⛔ **Detecting a relicence by licence byte count.** Two unrelated MIT grants on this plane are both exactly
+  **1,069 B with different sha256**. For MIT the instrument cannot even separate two different files.
+- ⛔ **Promising a label for any product group.** `marcmarine/energy-label` covers **2 of 15** and throws for the
+  rest. The product-group matrix belongs in the statement of work.
+- ⛔ **Driving compliance display off the API without auditing coverage first.** Unverified suppliers' models are
+  reported as absent from the API, and the **dealer** carries the liability for the blank label. See Pattern 112.
+- ⛔ **Vendoring `Sschaefter/EPREL_Dataconverter` or anything in it.** No licence under 15 filename variants on
+  `master`, and it redistributes the EU's own exchange model as an **unreleased `-SNAPSHOT` JAR**. Two
+  independent blockers.
+- ⛔ **Pointing a scraper at a government register as a first move.** See Pattern 113, step 1.
+- ⛔ **Citing either Google transition date from this KB.** Google's own pages conflict (2024-09-01 vs April
+  2025). Read the live spec.
+
+## Method notes added 2026-12-06 (pass 28)
+
+- ★★★ **When a rule has a confirming instance, test it on the case where it should fire hardest.** Pass 27's law
+  (screenable list × chokepoint) was confirmed four times. This plane satisfies both terms in **four regions**
+  and produces supply in **one** — which forced two new terms out of it: **machine-readability of the register**,
+  and **whether a private intermediary already absorbed the integration**. **A rule's fifth confirmation teaches
+  less than its first clean exception.**
+- ★★★ **Count the DIRECTION of travel, not the repositories.** `EPREL` returns 47 and the plane looks healthy.
+  **47 read; 1 writes, unlicensed, via Selenium.** The aggregate count hid the entire finding. ⇒ **On any
+  register-based plane, split the census into read-side and write-side before interpreting a single number.**
+- ★★ **Add the process word in word-list-heavy languages.** `能效标识` = 338 pure noise (top hits are
+  `funNLP` at 84,913★ and a book list at 26,957★); `能效标识 备案` — the label plus the act of filing — **= 0, a
+  true zero.** Query the verb, not the noun. **This is how pass 27's open CJK debt was settled: with a
+  measurement whose answer was the opposite of what the debt assumed.**
+- ★★ **The census regex and the search engine do not match the same way.** `\b`-anchored grep cannot produce
+  `eprel` from `resolvePreload`; GitHub code search does. **A zero in one does not transfer to the other, in
+  either direction.** State which instrument produced each zero.
+- ★ **Read the flagship's source for outbound URLs.** `marcmarine/eprel-api-proxy` — mandatory infrastructure for
+  anything front-end on this plane — never appeared in `EPREL` sorted by stars, because it has none. **It was
+  found by grepping the flagship repo for `https?://`.** ⇒ **A 0★ dependency of a 5★ project is invisible to
+  every ranked query. Follow the edges, not the ranking.**
+- ★ **Whose name is in the licence field?** media-77 ruled that a framework skeleton's manifest licence grants
+  nothing. `Facilo-es/labelfill` declares GPLv2-or-later in a **WordPress plugin header naming the author's own
+  plugin** — the author's act, not furniture, and still unusable because of what it grants. ⇒ **The test is not
+  "file versus manifest", it is "whose name is in the field" — and a correctly-attributed grant can still fail
+  the engagement.**
+- ★ **A 404 on `LICENSE` is a filename miss, not an absence.** My first probe reported no licence for
+  `lukesnowden/google-shopping-feed` and `mage-os/module-shopping-feed`. Both have one — `LICENSE.md` and
+  `LICENSE.txt`. **Both were then read by bytes.** The 15-variant sweep is the minimum before saying anything,
+  in either direction.
+- ★ **Positive controls in the same loop, and declare the normaliser.** `rust-lang/rust` LICENSE-MIT
+  (**1,068 B** · `b71bd43a069c`) and `apache/.github` (**11,357 B** · `c71d239df917`) ran beside every specimen.
+  **All figures this pass are RAW bytes and RAW sha256**; I could not reproduce this KB's filtered MIT constant
+  (1,020 B / `fe2a9817987f`) — stripping the control's copyright line gives **1,023 B**. **Say which constant you
+  used at every number.**
+- ★ **Invent negative controls that ought to exist.** 5 of 5 invented slugs correctly dead. The informative two
+  are `ec-europa/eprel-exchange-model` and `google/merchant-center-certification-eprel`: **neither the
+  registry's own exchange format nor the ad channel's certification bridge has a public repository, and those are
+  precisely the two that should.**
+- ⚠️ **Attribute every non-zero before declaring a plane virgin, and do it to the line.** Three candidate planes
+  died in the census this pass — fiscalisation (`fiscalisation` 31), gift-card escheatment (`escheat` 22) and
+  packaging EPR (`EPR` 81) were all already covered, and food labelling turned out to belong to **pass 8**.
+  **The plane that survived was the fourth one tried.**

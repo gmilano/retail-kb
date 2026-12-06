@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1225,6 +1225,42 @@ record and the trade-compliance function, and the burden of proof is already the
 📋 **Gaps for this region:** the **Illinois-style state statutes and California's Transparency in Supply
 Chains Act were not searched**; Canada's eight reporting categories were not read in the statute; and **no
 US or Canadian AI-in-retail regulatory breakdown was found** by any query run this pass.
+
+
+#### Added 2026-12-06 (pass 28) — the pre-market product register plane in North America: two mandatory registers, a hard chokepoint, no API, and zero repositories
+
+**The duty.** Federally regulated appliance models must be certified to the **DOE Compliance Certification
+Database (CCMS)**; California adds certification to the **Modernized Appliance Efficiency Database System
+(MAEDbS)**, and products sold in the state must appear in it. The chokepoint is as hard as anything in retail:
+**no certification record, no lawful sale.** Consumer-facing disclosure runs through the FTC's EnergyGuide
+labelling rules. [All named-source search results; no primary text read — see the channel gap.]
+
+**The measurement, first-hand this pass:** `DOE compliance certification database` **0**, `MAEDbS` **0**,
+`California appliance efficiency database` **0**, `EnergyGuide label` **0**.
+
+⇒ 🔴 **THE REGION THAT FALSIFIES "A PUBLISHED LIST RECRUITS CODE". North America has two mandatory, public,
+per-model registers behind a sale-blocking chokepoint and has produced no open-source supply at all.** The
+difference from EMEA is not the duty, the consequence or the publicity of the list — **it is the absence of an
+API.** CCMS is reported to refresh roughly fortnightly and bulk access to it has been pursued through a
+public-records request; MAEDbS is publicly searchable while stating it "may only be accessed by authorized
+users". **Two published lists, neither machine-addressable, zero repositories.**
+
+**What this makes sellable here, and it is not Pattern 109.** Without an API the product is an
+acquisition-and-reconciliation pipeline (**Pattern 113**), and step one is legal rather than technical:
+establish the lawful bulk channel per jurisdiction, in writing. ⚠️ **Do not point a scraper at CCMS or MAEDbS as
+an opening move.**
+
+**The one North American hook that does have an API behind it is the ad channel, not the regulator.** Google
+Merchant Center retains `energy_efficiency_class` for UK/Norway/Switzerland listings and has moved EU listings
+to a register-backed `certification` attribute — so a US-headquartered retailer's EU and UK storefronts need
+**two different mappings in the same feed pipeline** (**Pattern 110**). ⚠️ **Google's own pages conflict on when
+the transition ended (2024-09-01 versus April 2025); read the live spec, not this KB.**
+
+📋 **Stated gaps for this region, because silence looks like coverage.** No US state-level energy-labelling
+instrument beyond California was searched; **Canada was not searched at all** (NRCan's energy-efficiency
+regulations and its own reporting database are unmeasured); and the FTC EnergyGuide rule text was not read.
+**No US or Canadian AI-retail regulatory instrument was identified either — the second consecutive retail pass
+to record that same thin result, which makes it a property of the query rather than of the world.**
 
 ### EMEA
 
@@ -2590,6 +2626,55 @@ vigilance* and Norway's Transparency Act were **not searched** (`devoir de vigil
 and no German-language query was run, so **Germany's measured zero is weak** in exactly the way
 healthcare-23 warned.
 
+
+#### Added 2026-12-06 (pass 28) — the pre-market product register plane in EMEA: the only region on earth with an API on this register, and the only one with any supply at all — 47 repositories, of which one writes
+
+**The duty.** Under **Regulation (EU) 2017/1369** the supplier must register each new model in **EPREL** before
+the first unit is placed on the Union market — reported as in force since **2019-01-01**, with **more than 1.5
+million models registered by spring 2023**. The **dealer** must then display the label **close to the price on
+every listing where the product appears, including distance selling and list views with no add-to-cart**,
+showing either the full label or the class arrow linked to the label and the product fiche. The Council records
+**more than 30 ecodesign product groups, of which 15 carry an energy label**; scope is reported as expanding
+continuously to 2027. EPREL's functioning rules are attributed to **Implementing Regulation (EU) 2024/994**.
+⚠️ **All of the above are named-source search results. EPREL's own hosts were refused by this session's egress
+proxy — see the channel gap.**
+
+**The measurement, first-hand this pass:** `EPREL` **47**, `energy labelling` **279**, `energy label` **329**,
+`energy efficiency class` **88**, `ecodesign` **137**, `product fiche` **30**.
+★★★ **And the split that is the whole finding: 47 read the register, ONE writes to it** —
+`Sschaefter/EPREL_Dataconverter`, unlicensed under 15 filename variants, 237 files / 76,061,699 B, automating
+the filing by **driving the web form with Selenium and three copies of `geckodriver.exe`.**
+
+⇒ 🔴 **EMEA IS THE REGION THAT PROVES THE API IS THE VARIABLE — AND THE REGION THAT PROVES AN API ONLY BUYS YOU
+THE READ SIDE.** Permissive read-side supply exists and is real: `topten-dev/eprel-client` (MIT, npm, and
+**written by Topten, an efficiency NGO rather than any obliged party**), `marcmarine/eprel-api-proxy` (MIT,
+mandatory because the API is not browser-callable), `oisaev/eprel_collector` (MIT, and the only repo anywhere
+that models the register **changing**), and `marcmarine/energy-label` (MIT, 5★, the only maintained renderer —
+⚠️ **2 of the 15 labelled product groups**).
+
+**The live legislative event, and it moves the money.** **COM(2026) 565 of 2026-06-24 / 2026/0169(COD)** amends
+2017/1369 and 2020/740 and repeals 106/2008 and 174/2013: greying-out removed as unworkable, **the supplier's
+label-image upload dropped because the registry generates the label itself**, fiches fully digital with wider
+link/QR use. Council stage — compromise **12871/26**, document **15528/26 of 2026-11-06** (CODEC 2094).
+⚠️ **Not adopted, not in the Official Journal per these results.** ⇒ **The supplier-side rendering problem is
+being legislated away; the dealer-side display duty is not. Build dealer-side (Pattern 109).**
+
+**The trap that is also the first invoice.** ⚠️ Reported since October 2024: unverified suppliers cannot
+register and their models are **excluded from general searches and not exported through the API**. ⇒ 🔴 **A
+dealer whose label display is API-driven renders a blank for those models — and the DEALER carries the
+liability.** That is **Pattern 112**, it is a measurement rather than a build, and nobody in the client's
+organisation knows the number.
+
+**And the competitive fact.** `Facilo-es/labelfill` — a WooCommerce plugin doing exactly the dealer-side job,
+**created 2026-11-14, pushed 2026-11-30, 18 files, 0★, GPLv2-or-later declared with no licence text, in
+Spanish.** ⇒ **The EMEA gap is real and 22 days from being closed by someone else. Lead with that, not with the
+gap.**
+
+📋 **Stated gaps.** No primary EU text read; the UK's post-Brexit energy-labelling regime was **not** searched
+separately (though `marcmarine/energy-label` ships GB support); Switzerland and Norway were touched only through
+Google's feed spec; **CPNP, WEEE-producer and textile-fibre registers were measured for supply but their legal
+texts were not read.**
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -3913,6 +3998,49 @@ Pattern 106's dated evidentiary record transfers directly; Pattern 108 is the ne
 📋 **Gaps:** **no CJK query was run** (healthcare-23 found exactly that gap decisive in APAC, and pass 26
 declared the same gap open — **it is now open for a second consecutive retail pass**); India's position was
 not searched at all; and APAC AI-retail *regulation* returned only Singapore's voluntary posture.
+
+
+#### Added 2026-12-06 (pass 28) — the pre-market product register plane in APAC: the region with the oldest labelling programmes on earth, a true zero of open supply, and the pass that finally settled its CJK debt
+
+**The duty.** Three mature, independent regimes, all register-based. **India** — the Bureau of Energy Efficiency
+runs the star-label programme with a public product database at `beestarlabel.com`; the **Bureau of Energy
+Efficiency (Appliance Labelling) Regulations, 2025** are reported as notified on **2025-07-10**, and BEE has
+proposed **QR codes on star labels linking to the registered appliance database**. **Japan** — the Top Runner
+programme and its 省エネラベル labelling. **China** — the China Energy Label with its own product database.
+[Named-source search results; none of these registers was reached and the QR rollout's status is unconfirmed.]
+
+**The measurement, first-hand this pass:** `BEE star label India` **0**, `beestarlabel` **0**,
+`star rating appliance BEE` **0**, `Top Runner appliance Japan` **0**, `省エネラベル` **0**,
+`China energy label CEL` **0**, `中国能效标识` **34**, and the decisive one — **`能效标识 备案` (the label plus
+the act of filing) = 0, a TRUE zero.**
+
+★★★ **PASS 27'S OPEN CJK DEBT IS PAID, AND THE ANSWER IS THE OPPOSITE OF WHAT THE DEBT ASSUMED.** Pass 27's gap
+register carried "**No CJK query run — second consecutive retail pass with this gap open**" and called it the gap
+healthcare-22 found decisive in APAC. **Run here, the CJK query does not open the region — it produces the
+fleet's largest false-positive count to date.** `能效标识` returns **338** and the top 20 by stars contains
+**zero** on-plane repositories: `fighting41love/funNLP` (**84,913★**, Chinese sensitive-word and vocabulary
+lists), `Dujltqzv/Some-Many-Books` (**26,957★**, a book list), a music player, `x86-bare-metal-examples`,
+several copies of `china-dictatorship`, a document parser. **The term is a dictionary entry inside very large
+word-list corpora, not a homonym.** Companion counts: `能效等级` **662**, `能效标签` **210**.
+⇒ 🔴 **THE FIX, REUSABLE IN EVERY INDUSTRY: ADD THE PROCESS WORD. The noun is corpus noise; the verb is the
+duty. `能效标识` = 338 noise, `能效标识 备案` = 0 true zero.**
+
+⇒ **APAC therefore reads as an INFORMED ZERO, which is a different and more valuable thing than an unmeasured
+one.** India is the closest analogue to EPREL anywhere outside Europe — a public per-model database with a QR
+plan to link consumers straight into it — **and it has produced no repositories, because it publishes no API.**
+That is the cleanest possible confirmation of this pass's fifth term: **the register and the QR code are not
+enough; the machine channel is the variable.**
+
+**What this makes sellable here.** Pattern 113, not Pattern 109 — acquisition and reconciliation per
+jurisdiction, with the lawful bulk channel established in writing first. ★ **India is the one market where
+the QR proposal, if it lands, would create an addressable identifier per model; a studio that has already built
+the reconciliation layer would be the only party ready for it.**
+
+📋 **Stated gaps.** No Korean, Thai, Vietnamese or Indonesian query was run. Japan returned **0** on both its
+English and Japanese terms — informative, since Top Runner is the oldest such programme in the world. India's
+QR rollout status, China's register access terms and Brazil-style public searchability for any APAC register
+were **not verified**. Regional AI-retail *regulation* again returned only Singapore's voluntary
+accountability-based posture.
 
 ### LATAM
 
@@ -5334,6 +5462,53 @@ tramitación status was **not confirmed**; and I did **not** verify whether the 
 a machine-readable form or only as a web table — **that single unverified fact decides whether Pattern 107's
 step 1 is an afternoon or a fortnight.**
 
+
+#### Added 2026-12-06 (pass 28) — the pre-market product register plane in LATAM: the region holds the plane's only dealer-side implementation on earth, it is 22 days old, and three of its four artefacts cannot be licensed
+
+**The duty.** Brazil's **PBE** (Programa Brasileiro de Etiquetagem) is run by **INMETRO** and issues the **ENCE**
+comparative label, with a product database behind it; the **Selo Procel** sits alongside it. Mexico's NOM energy
+labelling and Argentina's efficiency labelling run on the same register-and-label pattern. [Named-source search
+results; no register reached, and present-day public searchability of the PBE database was **not** confirmed.]
+
+**The measurement, first-hand this pass — and the English terms are not where the region lives:**
+`INMETRO PBE energia` **0**, `selo procel` **0**, `ENCE etiquetagem` **0**, `etiquetado energetico` **0** —
+against `etiqueta energetica` **3**, `PBE INMETRO` **2**, `etiqueta eficiencia energetica` **1**.
+
+★★★ **AND THE SINGLE MOST IMPORTANT REPOSITORY OF THIS ENTIRE PASS IS HERE, IT IS SPANISH, AND NO ENGLISH QUERY
+WOULD EVER HAVE SHOWN IT.** `Facilo-es/labelfill` — a WooCommerce plugin that **fills the EU energy label and
+the product fiche from the register by registration number**, renders the class arrow, refreshes stored values
+and ships an onboarding wizard. **18 files / 124,889 B of PHP, `created_at` 2026-11-14, pushed 2026-11-30 — 22
+days old. 0★/0 forks. No licence file under 15 filename variants on `main`; the plugin header and `readme.txt`
+declare `License: GPLv2 or later`.** ⇒ 🔴 **This pass had already measured the dealer-side gap precisely in
+English and was about to write "unbuilt". The region's own language falsified its conclusion on the first query.
+An English-only statement about supply is not a cautious statement — it is a wrong one, and the error runs in
+the expensive direction.**
+
+**The rest of the region's artefacts, and the licensing reads badly:**
+
+| Repo | Licence | Pushed | What it is |
+|---|---|---|---|
+| [`Facilo-es/labelfill`](https://github.com/Facilo-es/labelfill) | ⛔ **none; header declares GPLv2+** | **2026-11-30** | The plane's only dealer-side implementation |
+| [`julirossi150-dotcom/elegi-eficiente`](https://github.com/julirossi150-dotcom/elegi-eficiente) | ⛔ **NONE** | **2026-12-05** — one day before this pass | Argentine appliance comparator on the efficiency label |
+| [`Leocarletto/INMETRO_PBEV2026_eda`](https://github.com/Leocarletto/INMETRO_PBEV2026_eda) | ⛔ **NONE** | 2026-06-23 | Exploratory analysis of Brazil's PBEV 2026 vehicle data |
+| [`jeppa1/analise-pbev-2025-veiculos-eletricos`](https://github.com/jeppa1/analise-pbev-2025-veiculos-eletricos) | ✅ **MIT** | 2025-11-14 | EV efficiency and range analysis on PBEV 2025 data — **the only licensed Brazilian artefact found** |
+
+⇒ **THREE OF FOUR LATAM ARTEFACTS ARE UNUSABLE AND THE FOURTH IS AN ANALYSIS NOTEBOOK. Name that in any
+estimate.** ★ **And the shape differs from pass 27's LATAM finding: there the region was the richest in
+regulation and had a commercial market; here it is the richest in FRESH, ON-PLANE, UNLICENSED code — two of four
+repositories pushed within a week of this pass.** ⇒ 🔴 **LATAM's constraint on this plane is not capability and
+not regulation. It is that nobody adds a licence file. That makes "ask the author for a grant" the highest-value
+unperformed action in the region — and in 28 retail passes nobody has ever attempted it.**
+
+**What this makes sellable here.** Pattern 113 for the Brazilian and Mexican registers (no API found, so
+acquisition-and-reconciliation), and Pattern 109 for the EU-facing storefronts of LATAM exporters — **where
+`labelfill` is the reference implementation to read, not to vendor.**
+
+📋 **Stated gaps.** Chile, Peru, Colombia and Uruguay were **not searched**. Mexico's NOM register was not
+located. Whether INMETRO's PBE database is publicly downloadable today was **not confirmed** — ★ **and that is
+the cheapest high-value check available in this region, because it decides whether Pattern 113 step 1 in Brazil
+is an afternoon or a quarter.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -6304,3 +6479,56 @@ negotiated grant.**
 | **`Shubham-Safaya/threadpass`** (DPP + UFLPA textile one-pager, 0★, no licence) | **Resolved as live, not tabled** | Low value; recorded so it is not re-discovered |
 | **The FINOS/Linux Foundation 2026 report on AI and open source** | **Open, SIXTH consecutive pass deferred** | ★ **Somebody should simply read it** |
 
+
+## Market size — pass 28 addendum
+
+**No figure exists for this plane, and that is now the tenth consecutive confirmation of retail 8/10/23.**
+A direct search for energy-label or product-compliance software sizing returned **no market figure, no analyst
+estimate and no spend number** — only the registry's own documentation and one vendor's marketing pages.
+⇒ **Do not manufacture a number. The honest framing is a volume, not a market.**
+
+**The solid figures, all PHYSICAL or REGULATORY rather than financial** (named-source search results, no primary
+documents read):
+
+| Quantity | Figure | Source quality |
+|---|---|---|
+| Models registered in EPREL | **more than 1,500,000 by spring 2023** | Commission page via search. ★ **The strongest number on the plane — and it is a count of compliance artefacts, not of money** |
+| EU ecodesign product groups | **more than 30**, of which **15 carry an energy label** | Council document, 2026 |
+| EPREL in force since | **2019-01-01** | Commission / consultancy, consistent across sources |
+| Scope expansion | reported as continuous **to 2027** | Austrian FFG presentation ⚠️ single source |
+| Open-source coverage of labelled groups | **2 of 15** (`marcmarine/energy-label`) | ★ **First-hand: read from the repo's own docs and `PRODUCT_GROUPS`** |
+| On-plane repositories, read side vs write side | **47 : 1** | ★ **First-hand this pass** |
+| Open Google feed generators carrying the label attribute | **0 of 4** (958 files cloned and grepped) | ★ **First-hand this pass** |
+
+⛔ **The commercial market exists and is proprietary on both sides, which is the pass's sizing answer.** Google
+Merchant Center intermediates the read/display side through a register-backed `certification` attribute;
+`gepard.io` sells automation of register data preparation, validation and submission on the write side.
+**Neither publishes a figure, and neither can be forked.** ⇒ **A plane whose integration has already been
+absorbed by proprietary intermediaries will never show up in a software-market table, because the spend is
+booked as advertising operations and as PIM licensing.**
+
+★ **The only honest sizing sentence for a client deck:** *"More than 1.5 million product models were registered
+in the EU's energy-label registry by 2023, across 15 labelled product groups; the open-source tooling for it
+covers two of those groups, and no open product feed generator can carry the attribute the label travels in."*
+**Every clause of that is sourced above and two of the three are first-hand.**
+
+### Gap register — pass 28
+
+| Gap | Status | What would close it |
+|---|---|---|
+| **No primary regulatory text read — seventeenth consecutive fleet pass.** `eprel.ec.europa.eu` and `energy-efficient-products.ec.europa.eu` both returned **HTTP 000 / `connect_rejected` 403** at the egress proxy. **I spent one attempt and did not retry** | **Open, cause known** | Those two hosts allowed in the session's network settings. **Every regulatory, registry and label-display fact in pass 28 is a named-source search result; every repo fact is first-hand** |
+| **`Facilo-es/labelfill` is GPLv2-or-later with no licence text, and nobody has asked the author for a grant** | ★★★ **Open, and it is the highest-value unperformed action in 28 retail passes** | One email. **It is the only dealer-side implementation on earth and it is 22 days old.** The same applies to `julirossi150-dotcom/elegi-eficiente` and `Leocarletto/INMETRO_PBEV2026_eda`, both live and unlicensed |
+| **COM(2026) 565 / 2026/0169(COD) not read** — contents are Parliament/Council summaries via search | ★ **Open, and it is this pass's dated falsifier** | Read the proposal. **If the supplier label-image upload really is dropped, `marcmarine/energy-label` changes from a supplier tool to a dealer tool, and Pattern 109's premise is confirmed in law** |
+| **The unverified-supplier API exclusion is consultancy-sourced, not official** | **Open, and it is the strongest sales line in this pass** | ★ **Confirm with the registry directly. It decides whether Pattern 112 is a real risk register entry or a vendor myth** |
+| **Google's transition date conflicts with itself** — 2024-09-01 on one help page, April 2025 on another | **Conflict, unresolved, NOT averaged** | Read the live Merchant Center spec. **Do not cite either date from this KB** |
+| **Implementing Regulation (EU) 2024/994 attributed by a consultancy blog** | **Unverified attribution** | One EUR-Lex read, when the channel allows |
+| **CPNP premise corrected mid-pass** — I assumed authorities-and-poison-centres only; the Commission also lists responsible persons **and distributors** | ✅ **Closed, and the correction strengthened the finding**: CPNP grants the retailer access and still has zero code ⇒ access is not the variable, bulk machine access is | — |
+| **Is INMETRO's PBE database publicly downloadable today?** | **Unverified, and the cheapest high-value check in LATAM** | One fetch. **It decides whether Pattern 113 step 1 in Brazil is an afternoon or a quarter** |
+| **Canada not searched at all** (NRCan energy-efficiency regulations and reporting database) | **Open** | One region-specific search. North America was measured as US-plus-California only |
+| **UK post-Brexit energy-labelling regime not searched separately** | **Open** | `marcmarine/energy-label` ships GB support, so the divergence is already real in code |
+| **Chile, Peru, Colombia, Uruguay; Mexico's NOM register** | **Not reached** | Per-country search in Spanish |
+| **Korea, Thailand, Vietnam, Indonesia not queried** | **Open** | Per-country, in-language, **with the process word** (see pass 28's method notes) |
+| **No repo was EXECUTED this pass** — cloned, tree-read, licence-read and grepped only | **Declared** | The first billable hour on Pattern 109 is a feasibility test, not a build |
+| **`\bink\b`-style unresolved census residue**: `registration number` **14** and `recall` **129** were not attributed line by line | **Open, low value** | Both are generic and sit in other planes; recorded so a later pass does not read them as coverage |
+| **The FINOS/Linux Foundation 2026 report on AI and open source** | **Open, SEVENTH consecutive pass deferred** | ★★ **Somebody should simply read it. Carrying it an eighth time is worse than retiring it** |
+| **Apache OFBiz and Dolibarr module-by-module** | **Open — inherited from the fleet, never opened in retail** | Pay it or formally retire it. **This pass did neither and says so** |

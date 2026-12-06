@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1636,3 +1636,65 @@ the statutory rate: **the ledger is free; the regulated computation is new build
 nothing resembling one.** The honest architecture is: **the client's existing platform supplies the supplier
 master, `yente` supplies the matching, `us-restricted-parties` supplies the lists, and everything between
 them is the engagement.**
+
+## 2026-12-06 (pass 28) — the pre-market product register plane: the platform layer has exactly one energy-label field, an ad-feed specification put it there, and the only plugin that does the real job is 22 days old and copyleft
+
+**What the platform layer owes on this plane.** The supplier registers the model; **the dealer must display the
+label close to the price on every listing where the product appears — in store, in distance selling, and in list
+views with no add-to-cart — showing either the full label or the class arrow linked to the label and the product
+fiche.** [Commission dealer FAQ, via search; the Commission's own hosts were unreachable from this session — see
+the channel gap.] That duty lands squarely on the storefront, which makes this a platform-layer question.
+
+### The measurement, and it is not the one a compliance narrative predicts
+
+★★★ **Seven platforms code-searched, then every non-zero opened and read.** The result is one real field, and the
+regulator did not ask for it:
+
+| Platform | On-plane energy-label support, verified by reading the file | Verdict |
+|---|---|---|
+| **Spree** | ✅ **`spree/core/app/presenters/spree/data_feeds/google_presenter.rb`** carries `energy_efficiency_class`, `min_energy_efficiency_class`, `max_energy_efficiency_class` | ★ **The tier's only energy-label field — and it is in a GOOGLE FEED PRESENTER.** Present because Merchant Center asked, not because Brussels did |
+| **Odoo** | ⛔ None. Its 3 apparent `eprel` matches are `resolvePreload` in `addons/survey/.../survey_preload_image_mixin.js` | False positive, read first-hand |
+| **WooCommerce** | ⛔ None in core. Its 4 apparent `eprel` matches are `ePreload`-family identifiers | False positive — **but see the plugin below, which is where WooCommerce's real answer lives** |
+| **Bagisto** | ⛔ None. 2 apparent matches = `ensurePreloaded` in `ProductDataGridExport.php` | False positive, read first-hand |
+| **Saleor** | ⛔ 0 on every term | True zero |
+| **Medusa** | ⛔ 0 on every term | True zero |
+| **Sylius** | ⛔ 0 on every term | True zero |
+
+⇒ 🔴 **THE PLATFORM-TIER RULE FOR THIS PLANE: do not ask whether the platform supports the regulation. Ask
+whether the platform supports the FEED SPEC the regulation's data travels in. That is where the field is, that
+is who maintains it, and that is what breaks when the spec changes — and it has changed.**
+
+### The one platform extension that actually does the job
+
+| Platform | Extension | Licence status, proved | ★ | Age at this pass | What it does |
+|---|---|---|---|---|---|
+| **WooCommerce** | [Facilo-es/labelfill](https://github.com/Facilo-es/labelfill) | **No licence file in 15 filename variants on `main`**; the plugin header and `readme.txt` both declare **`License: GPLv2 or later`** | 0★/0f | **created 2026-11-14, pushed 2026-11-30 — 22 days** | 18 files / 124,889 B of PHP. Fills the label **and** the product fiche from the register by registration number; renders the class arrow; refreshes stored values; ships an onboarding wizard; builds the register's own QR links |
+
+⛔ **Not adoptable for proprietary client work: GPLv2-or-later is copyleft, and the text is not even shipped.**
+✅ **Adoptable as a reference implementation and as proof the integration is tractable at 18 files** — and the
+author is one email away from being asked for a dual licence, which in **28 retail passes nobody has ever
+attempted** (see the debt register).
+
+★ **Licence doctrine, third ecosystem, and it resolves the opposite way to media-77.** media-77 established
+that a **framework skeleton's** manifest licence field grants nothing, because the field came from the template
+(`name: laravel/laravel` ⇒ furniture). Here the declaration sits in a **WordPress plugin header** whose
+`Plugin Name:` is **the author's own plugin**, not WooCommerce's package name. By media-77's own diagnostic that
+makes it **the author's act, not furniture**. ⇒ 🔴 **THE TEST IS NOT "FILE VERSUS MANIFEST". IT IS "WHOSE NAME IS
+IN THE FIELD." An author's own name in a declaration is a real grant that happens to be incomplete; a
+framework's name in the same field is decoration.** And the third case this pass adds is the one that stings:
+**a real grant, correctly attributed, that is still unusable because of what it grants.**
+
+### ⚠️ The instrument warning this layer must carry forward
+
+Pass 27 closed with a method note telling future passes to code-search the platform tier **"repeatable by the
+next pass verbatim"**, on the strength of 28 queries returning 28 zeros. **That note is safe only in the zero
+direction.** Run verbatim on this plane it produced **nine non-zeros across four platforms, and every single one
+was false** — `resolvePreload`, `ensurePreloaded`, and a licence file matching its own licence name.
+🔴 **KEEP THE METHOD, ADD THE STEP: a zero from `search/code` is evidence; a non-zero is a hypothesis. Fetch the
+file and grep it before it reaches a client deliverable.**
+
+### Not re-tabled
+
+`open-ppwr/openppwr` (Apache-2.0), `saschafo/packaging_compliance` (AGPL-3.0), `odal-node/dpp-core` (Apache-2.0)
+and `openfoodfacts/openfoodfacts-server` (AGPL-3.0) are **already in this file** from the packaging and
+fresh-food passes and are the adjacent passport and product-data layers. **Not re-measured, not re-tabled.**
