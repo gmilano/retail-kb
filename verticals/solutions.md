@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1751,3 +1751,45 @@ But Odoo models the repair *job*; the directive regulates the guarantee *period*
 between an existing repair order and an existing warranty date, driven by a remedy-election event that neither
 end currently emits** — days of modelling, not a green field, and the LGPL-3.0 boundary rules from Pattern 11
 apply unchanged.
+
+## The subscription-lifecycle platform tier — added 2026-12-07 (pass 30)
+
+**The platform layer owns the renewal date and the payment mandate, has never owned the consent record or the
+statutory notice, and the one concept it does advertise is the one that protects the merchant.**
+
+Measured 2026-12-07 by fetching each project's own `README.md` and counting term occurrences — **four
+platforms, and `cancel` / `renewal` / `reminder` / `consent` / `notice` are at zero in all four**, while
+`dunning` appears in Kill Bill and Lago. The table and the explicit limits of that measurement are in
+`repos/trending.md` (pass 30). **A README is positioning, not a feature inventory — the row of zeros is
+evidence about what these projects think they are for, and nothing more.**
+
+### What the tier gives you on this plane, and what it cannot
+
+| Platform | Licence | Holds | Does **not** hold |
+|---|---|---|---|
+| [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 (5,888★, pushed 2026-12-07) | Subscription entitlements, the renewal/billing date, dunning | A jurisdiction-aware notice window; a consent record with a statutory retention clock |
+| [getlago/lago](https://github.com/getlago/lago) | **AGPL-3.0** (10,975★, pushed 2026-12-07) | Usage metering, invoicing, dunning | The same two; and the licence itself is the engagement question |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause (23,640★) | Orders, customers, channels | Any subscription-duty concept |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ **NOASSERTION per API** (37,687★) | Commerce primitives, agent-facing APIs | Any subscription-duty concept |
+| [openmeterio/openmeter](https://github.com/openmeterio/openmeter) | Apache-2.0 (2,490★) | Usage aggregation | Price-change notice scheduling |
+
+### 🔴 The field that does not exist in any open commerce platform
+
+**`consent_anchor`** — the tuple *(what the customer agreed to, when, through which medium, and under which
+jurisdiction's rules)*. Every requirement in the one typed catalogue of this law resolves against an anchor:
+the catalogue's five anchor types are **`renewal`, `cancellation_deadline`, `trial_end`, `price_change` and
+`charge`**. A platform that stores only `next_billing_date` can satisfy requirements anchored on `renewal` and
+**cannot express the other four at all** — `cancellation_deadline` in particular is a different date from the
+renewal date in every statute that uses it, and **11 of the catalogue's 215 requirements hang off it with a
+30-to-60-day window.**
+
+⇒ ★★★ **This is the cleanest "missing field" finding in this KB since the energy-label field of pass 28, and it
+is cleaner: there, one platform had the field and put it there for an ad feed. Here, no platform has the field,
+and the duty is unsatisfiable without it.**
+
+### The customisation that follows
+
+The tier is usable as a substrate and useless as a compliance answer. **Build the consent ledger and the
+anchor resolver beside the billing engine, never inside it** — the statutory retention clock (three years, or
+one year past termination, whichever is longer, in California) outlives subscription records in every billing
+schema this KB has looked at, and a ledger that is deleted with the subscription is evidence destroyed.

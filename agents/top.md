@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2391,3 +2391,59 @@ over its `src/` returns **only unrelated matches** (a `BodyTooLarge extends Erro
 ⇒ ★★★ **The repairer's artefact is built. The seller's arithmetic is not.** The ERIF is owed by the repairer and
 has a production-shaped Apache-2.0 implementation 28 days after it was created. The guarantee extension is owed
 by **the retailer** — the party this KB exists to serve — and is at an exact zero in every language probed.
+
+## 2026-12-07 (pass 30) — the recurring-commerce cancellation & auto-renewal plane: the commons built nine ways to *catch* a violation and zero ways to *comply*, and every one of them was created after the federal rule died
+
+★★★ **The first plane in this KB where the entire open-source supply is adversarial.** Nine repositories sit on
+this plane. Every one of them is an **auditor, scanner or checker** — it inspects somebody else's cancellation
+flow and reports whether it breaks the law. **Not one is a cancellation flow, a consent ledger or a
+renewal-notice scheduler.** The obligated party — the retailer — has nothing to install. What exists is nine
+ways to be found out.
+
+**All figures below measured first-hand on 2026-12-07.** Discovery and metadata via
+`gh api -X GET search/repositories` (with `repo:<slug>` for per-repository fields, because **`gh api
+repos/{owner}/{repo}` returns HTTP 403 in this environment** — see the method notes). Existence via
+`git ls-remote --exit-code <url> HEAD`, **9/9 live, plus 3/3 invented negative controls correctly dead**.
+Licences read by **HTTP status + RAW byte count + RAW sha256** from `raw.githubusercontent.com` across
+**16 filename variants** on the default branch.
+
+### Tier 1 — permissive, and the two that are actually substantial
+
+| Agent-layer artefact | Repo | Licence, proved | ★ | Created / pushed | What it is |
+|---|---|---|---|---|---|
+| 🥇 **The only one still being worked on** | [checkbox-site/checkbox](https://github.com/checkbox-site/checkbox) | **MIT** (`LICENSE` **1,065 B** · `9200d7b2fac8`) | 0★/1f | created **2026-11-01** · pushed **2026-12-05** (2 days before this pass) | 2,635 KB TypeScript. Checks Stripe subscription checkouts, e-mails and cancel flows against US auto-renewal law; **the CLI runs offline**. Self-describes as covering FTC ROSCA, California ARL and 27 states. The only repo on the plane with a fork. |
+| 🥈 **The most jurisdictionally specific** | [dragonincjp-droid/us-click-to-cancel-auditor](https://github.com/dragonincjp-droid/us-click-to-cancel-auditor) | **MIT** (`LICENSE` **1,082 B** · `9b5918632337`) | 0★/0f | created **2026-11-25** · pushed 2026-11-25 | 78 KB TypeScript. "Zero-Playwright" HTTP auditor whose **description names the statutes individually**: CA AB 2863, NY ARL, **NYC Oct 2026 Rule**, **CO SB 25-145 B2B SaaS**, federal ROSCA, CA SB 478 drip fees. Ships HTML/JS remediation and a standby MCP server. ⇒ **Its description was a research lead that paid: three of those instruments were unknown to this KB and all three verified.** |
+| The largest tree | [GerardoRdz96/reclause](https://github.com/GerardoRdz96/reclause) | **MIT** (`LICENSE` **1,070 B** · `fdd67f0e26d4`) | 0★/0f | created 2026-06-27 · pushed 2026-08-01 | 3,413 KB TypeScript — the biggest on the plane. "Deterministic, statute-cited" ARL / negative-option scanner. Self-labelled *educational, not legal advice*. Four months stale. |
+| ★ **The law itself, as data** | [checkbox-site/auto-renewal-laws](https://github.com/checkbox-site/auto-renewal-laws) | **CC-BY-4.0** (`LICENSE` **18,657 B** · `9ba9550ad484`; first line *"Attribution 4.0 International"*) | 0★/0f | 2026-11-01 | **Not code — the statute as a typed catalogue.** See `repos/foundations.md` for the full measurement. **215 requirements / 36 laws / 53 jurisdictions**, every row carrying a citation, `source_url`, `effective_date`, a notice window and an `exposure` object. |
+| Reference implementations | [checkbox-site/templates](https://github.com/checkbox-site/templates) | **MIT** (`LICENSE` **1,065 B** · `9200d7b2fac8` — **byte-identical to its sibling**) | 0★/0f | 2026-11-01 | 52 KB. Next.js and Express + Stripe subscription templates with the auto-renewal checks wired in. ⇒ **The closest thing on the plane to a build-side artefact, and it is a scaffold, not an engine.** |
+
+### Tier 2 — real, but the licence or the maintenance disqualifies it
+
+| Artefact | Repo | Licence, proved | ★ | Created / pushed | Verdict |
+|---|---|---|---|---|---|
+| The broadest *claim* on the plane | [AiSophical/FairCancel](https://github.com/AiSophical/FairCancel) | **AGPL-3.0** (`LICENSE` **34,523 B** · `0d96a4ff68ad`) | 0★/0f | created **2026-05-19** · pushed **2026-05-19** | ⚠️ **Claims "ROSCA, 35+ US states, EU, UK, Visa, Mastercard" — the only repo on the plane claiming non-US coverage, and the claim is unverified.** 257 KB Python, **created and last pushed on the same day**: dumped, never maintained. 🟢 **Its licence hash is this KB's own AGPL-3.0 constant — see the method notes for the cross-pass match.** AGPL on a compliance engine that would sit in a checkout path is a hard conversation with a client's counsel. |
+| ⛔ Auto-generated | [openclaw-mcp-vps/subscription-cancellation-compliance-checker](https://github.com/openclaw-mcp-vps/subscription-cancellation-compliance-checker) | ⛔ **NO LICENCE FILE — 16 × HTTP 404.** Absence **affirmable**: channel proved open by `README.md` 200, `package.json` 200, `tsconfig.json` 200 | 0★/0f | 2026-05-13 · 2026-05-13 | ⛔ Grants nothing. Its own description reads *"OpenClaw auto-generated tool"* — machine-produced, 27 KB, single-day. **Named here so the next pass does not mistake it for supply.** |
+| ⛔ Unlicensed demos | [Chazzz/click-to-cancel-2](https://github.com/Chazzz/click-to-cancel-2) · [therealcpain/nyc-click-to-cancel-demo](https://github.com/therealcpain/nyc-click-to-cancel-demo) | ⛔ **NO LICENCE FILE — 16 × HTTP 404 each.** Absence **affirmable**: `.gitignore` 200 for the first; `README.md` 200 + `index.html` 200 + `app.js` 200 for the second | 0★/0f each | 2025-09-24 / 2026-09-13 | ⛔ Grants nothing. The second is a **demo of the NYC rule specifically**, built the month before that rule took effect. |
+
+### The dateable finding: 9 of 9 post-date the vacatur
+
+The FTC's Negative Option Rule was vacated by the Eighth Circuit on **2025-07-08**. The creation dates of every
+repository on this plane: **2025-09-24, 2026-05-13, 2026-05-19, 2026-06-27, 2026-09-13, 2026-11-01 ×3,
+2026-11-25.** ⇒ ★★★ **Every single one was created *after* the federal rule was struck down, and three of the
+nine in the same five weeks.** The supply did not follow the federal rule — **it followed the rule's collapse
+into state and municipal law.** The newest repo on the plane names a *city* ordinance in its description.
+
+### What the agent layer does not contain, measured
+
+- `"cancellation button"` → **6 repositories** in all of GitHub. `kundigungsbutton` → **0**, despite Germany
+  having mandated that exact button since 2022-07-01 and the Bundesgerichtshof ruling on it twice in 2026.
+- `"automatic renewal" compliance` → **1**. `"subscription compliance"` → **5**. `"ARL compliance"` → **0**.
+- **No renewal-notice scheduler exists.** The duty's hardest artefact is a date calculation against 23 distinct
+  statutory windows (see `intel/trends.md`), and nothing on GitHub implements it.
+- **No consent ledger exists.** California § 17602 requires the enrolment consent record to be *retained for
+  three years, or one year after termination, whichever is longer*. Nothing implements that retention rule.
+
+⇒ ★★★ **The asymmetry restated as a sentence a client will recognise: there are nine open-source ways to
+discover that your checkout is illegal, and none to make it legal.** Pass 28 found a 47-to-1 split between the
+read side and the write side of a register; pass 29 found the repairer's side built and the seller's side empty.
+**This pass is the sharpest instance yet of the same shape: the auditor's side is 9, the obligated side is 0.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1310,6 +1310,62 @@ at **66.83% of 2025 market value** — **a 27-point gap on a share figure, which
 measurement one.** Amazon Ads and Walmart Connect are reported to capture **89.5% of incremental** retail-media
 spending in 2026. **No North American AI-retail regulatory instrument was identified — the third consecutive
 retail pass to record that same thin result, which continues to make it a property of the query.**
+
+#### Added 2026-12-07 (pass 30) — the cancellation & auto-renewal plane in North America: the only duty in this KB that descended from the federal government to a city, and the region where the exposure is counted per consumer
+
+**This is the region of the plane.** It holds the vacated rule, the 30-jurisdiction patchwork that replaced it,
+the first municipal rule in the country, and 9 of the 9 open-source repositories on the plane.
+
+- ⏰ **The federal rule is gone.** The FTC's **Negative Option Rule** was **vacated in full by the Eighth
+  Circuit on 2025-07-08**, on procedural grounds (no preliminary regulatory analysis under FTC Act § 22 for a
+  rule above $100m annual impact); the court did not reach the merits and vacated the whole rule despite its
+  severability clause. Practitioner commentary is split on whether the FTC re-issues it; bipartisan bills to
+  codify parts of it have been introduced and have not advanced.
+- **What survives federally, measured not inferred:** **ROSCA, 15 U.S.C. § 8403(1)–(3), eff. 2010-12-29**, and
+  **EFTA / Regulation E, 12 C.F.R. § 1005.10(b),(d), eff. 1980-05-10** — 7 requirements in total, none of them
+  the vacated rule. **`private_right_of_action: "ag_only"`.** Penalties **up to $53,088 per violation, counted
+  per consumer**, plus redress — **Amazon $2.5bn, Adobe $150m** as the worked examples.
+- **California is the de facto floor.** **AB 2863** (approved 2024-09-24, in force 2025-01-01) applies to
+  contracts entered into, amended or extended **on or after 2025-07-01**. Measured from the catalogue, the
+  statutory stratigraphy is visible: **§ 17602(c)(1) eff. 2010-12-01 · § 17602(c) (Stats. 2017) eff. 2018-07-01
+  · § 17602(d) eff. 2022-07-01 · § 17602(c)(2), (e), (f) all eff. 2025-07-01.** **California carries 22
+  requirements, the most of any jurisdiction.** Duties include **express affirmative consent before enrolment**,
+  **consent records kept 3 years or 1 year past termination, whichever is longer**, a **direct online
+  cancellation path in the same manner as sign-up**, **annual reminders**, **advance notice of price changes**,
+  and coverage of **free-to-pay conversions**.
+- 🥇 **New York City, and it is first in the nation.** DCWP adopted the **Click-to-Cancel rule 2026-07-10,
+  effective 2026-10-01**, at **Title 6 RCNY ch. 5 pt. 8, §§ 5-110 to 5-110.3**. Verified independently in the
+  CC-BY catalogue, which carries **8 NYC requirements all effective 2026-10-01**: disclose material terms
+  before consent; **cancellation as easy to use as the consent mechanism**; **an online cancellation option
+  (website or e-mail) even for in-person sign-ups** — where NY *state* law permits telephone-or-online, **the
+  city requires online**; no obstructing, ignoring or unreasonably delaying a cancellation; **renewal notice
+  15–45 days before the cancellation deadline**; notice of material changes including price increases;
+  **notice 3–21 days before a free trial longer than a month converts**; and **refund of everything charged
+  after the consumer's first cancellation attempt.** Penalties **from $525, uncapped per violation up to
+  $3,500**. Jurisdiction reaches any company selling to NYC consumers **regardless of where it is headquartered**.
+- **Colorado broke the consumer-only assumption.** **SB 25-145**: cancellation provisions from **2025-08-06**,
+  broadened coverage from **2026-02-16** redefining the protected party as **"a person" buying for any
+  purpose — B2B in scope**. One-step online cancellation for online sign-ups. **A retention offer is permitted
+  only if a prominent immediate-cancel button is on the same page.** Price-increase notice **5–30 days**.
+  Violation = deceptive trade practice under the Colorado CPA. The 2021 statute's **25–40 day** reminder for
+  terms ≥ 12 months survives. ⚠️ **Sources disagree on the phasing; enacted text not read.**
+- **The patchwork, mapped:** **30 jurisdictions carry requirements** (`US-FED, AK, AR, CA, CO, CT, DC, DE, FL,
+  GA, HI, ID, IL, KY, LA, MA, MD, ME, MN, NC, ND, NM, NY, NY-NYC, OR, SC, TN, UT, VA, VT`) and **23 are
+  catalogued with none** — including **Texas, Pennsylvania, Ohio, New Jersey, Washington, Arizona, Michigan,
+  Missouri, Nevada and Wisconsin**. ⇒ **Nearly half the states, including the second-largest, have no
+  auto-renewal statute in the one catalogue that exists. "No requirement in the data" is not "no risk": ROSCA
+  and FTC Act § 5 still reach every state.**
+- **Supply:** all 9 on-plane repositories are US-focused and **all 9 post-date the vacatur**. 4 × MIT,
+  1 × CC-BY-4.0, 1 × AGPL-3.0, 3 unlicensed. **All 0★.**
+
+**AI-retail regional datum for this pass (secondary, and unchanged in shape from pass 29).** A Business
+Research Group survey has generative AI the most-used type across North American retail functions with
+**agentic AI still early**; one market-stats page puts active deployment at **58% in 2026** while Mordor puts
+the region at **66.83% of 2025 market value** — **the same definition problem this file flagged at pass 3 and
+pass 29, still unresolved.** Amazon Ads and Walmart Connect are reported at **89.5% of incremental** retail-media
+spending in 2026. **No North American AI-retail regulatory instrument was identified — the fifth consecutive
+pass with that result, which makes it a property of the query.** ⇒ **The instrument that does bind retail AI
+here is consumer-protection law, and this plane is it.**
 
 ### EMEA
 
@@ -2799,6 +2855,52 @@ enforcing from **2026-08-02** and transparency duties for AI-generated or AI-man
 2026 — relevant to this plane only indirectly, but note that **a generated repairability claim is an
 environmental claim** and therefore lands in pass 22's plane as well as this one.
 
+#### Added 2026-12-07 (pass 30) — the cancellation & auto-renewal plane in EMEA: the region with the strictest rule on earth for the cancellation page, and a 26-day-old proposal that may overwrite it
+
+- ⏰ **The Digital Fairness Act was presented on 2026-11-11 — 26 days before this pass.** The Commission's
+  stated aim is that consumers can **end contracts as easily as they start them**, and the proposal names
+  **subscription traps, drip pricing and dark patterns** as manipulative digital-market practices. Commentary
+  expects an **EU-wide cancellation button** to follow. ⚠️⚠️ **THE TWIST, AND IT IS THE OPPOSITE OF WHAT A
+  STUDIO WOULD ASSUME: the DFA pursues FULL HARMONISATION (recital 11 as reported), so individual and
+  *stricter* requirements of Germany's § 312k BGB could be DISPLACED rather than reinforced.** ⇒ **For once the
+  EU instrument may *lower* a national ceiling. Do not promise a client that the German build is future-proof;
+  promise that it is lawful today and flag the DFA as a live design risk.** ⚠️ **PRIMARY TEXT NOT READ — see
+  the gap register; `commission.europa.eu` does not resolve in this environment.**
+- 🥇 **Germany has the strictest cancellation-page rule measured on any plane in this KB.** **§ 312k BGB**, in
+  force since **2022-07-01**, requires a cancellation button for online paid consumer contracts; the first
+  button must be labelled **"Verträge hier kündigen"** or equally unambiguous wording. **A missing, hidden or
+  mislabelled button, or a non-compliant confirmation page, triggers a Sonderkündigungsrecht — the consumer may
+  terminate at any time without notice.** ⇒ **The remedy is not a fine, it is the loss of the contract term
+  itself. That is a revenue consequence, not a compliance cost, and it is the strongest commercial argument on
+  this plane.**
+- **Two 2026 BGH rulings narrowed it further** (⚠️ **reported in law-firm commentary; case numbers and dates
+  not confirmed against the court's own publications**): **I ZR 200/25, reported 2026-07-16** — the confirmation
+  page may contain **only the cancellation form and the confirm button**; pause options, discounts and
+  alternatives there **violate** § 312k and are actionable by Abmahnung. **I ZR 243/25, reported 2026-10-21** —
+  the button is required **in apps**, not only on websites; and a service is "paid" only where the consumer owes
+  **money**, so handing over **personal data alone does not** bring a contract in scope.
+- ⇒ ★★★ **Germany and Colorado regulate the same pixel in opposite directions** (Colorado permits a retention
+  offer beside an immediate-cancel button; Germany forbids anything but the form and the button). **Because
+  Germany's is the strict superset, a German-compliant page is lawful in Colorado and a Colorado-compliant page
+  is unlawful in Germany. Build the German page once.** See `intel/trends.md` trend 5.
+- **The UK is unmeasured on this plane and that is a real gap.** The DMCC Act 2024's subscription-contract
+  regime was **not** researched this pass; `AiSophical/FairCancel` *claims* UK coverage and the claim is
+  unverified. **Do not take a UK engagement on this plane off this file.**
+- **Supply: zero.** **`kundigungsbutton` → 0 repositories in all of GitHub**, four and a half years after
+  Germany made that exact button mandatory and two BGH rulings into its interpretation. The CC-BY catalogue
+  covers **30 jurisdictions and all 30 are US** — **`non-US-prefixed keys: NONE`**, measured. ⇒ ***!!! **THE
+  STRICTEST RULE ON EARTH FOR THIS PLANE HAS NO OPEN-SOURCE IMPLEMENTATION AND NO OPEN DATASET. EVERY TOOL ON
+  THIS PLANE IS AMERICAN. AN EMEA ENGAGEMENT STARTS FROM ZERO CODE AND ZERO DATA, AND THAT IS THE STRONGEST
+  BUILD CASE IN THIS FILE.*** !!!***
+
+**AI-retail regional datum (secondary).** The **EU AI Act Article 50** transparency obligations are reported
+applying from **August 2026** (one source: enforcement of key provisions **2026-08-02**), reaching retailers
+using virtual models, AI-generated advertising and customer-facing AI — **including UK retailers serving EU
+customers**. **McKinsey** estimates **€240–320bn** of value from scaled end-to-end AI in European retail over
+five years. Retail Insight Network reports AI as a standard tool across European retail with adoption split by
+data maturity; a global TCS study finds only **24%** using AI for autonomous decision-making. **Kaspi.kz
+(Kazakhstan) and its assistant Kasper** recur as the regional example.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4217,6 +4319,57 @@ to reach 76% within two years**. Bain's NRF APAC 2026 write-up: *the technology 
 not*. KPMG reports adoption limited by fragmented omnichannel data, and that **Singapore emphasises voluntary,
 accountability-based AI governance over prescriptive regulation** — **the third consecutive retail pass in which
 regional AI-retail *regulation* returns only Singapore's voluntary posture.**
+
+#### Added 2026-12-07 (pass 30) — the cancellation & auto-renewal plane in APAC: the only region where the duty is still in the future, and the one jurisdiction that regulates the *enrolment screen* instead of the cancellation screen
+
+- ⏰ **Australia: the duty is legislated and not yet live.** The **Competition and Consumer Amendment (Unfair
+  Trading Practices) Bill 2026** passed (reported **2026-07-02**) and **commences 2027-07-01**. It adds a
+  general ban on unfair trading practices, **specific rules for subscription traps** — including **notification
+  requirements for renewals and for the end of introductory or discounted periods** — and drip-pricing
+  disclosure. **Penalties up to A$100m.** The general ban applies to conduct on or after 2027-07-01 **even where
+  the supply was made earlier**. 🟢 **CONFIRMATION OF THIS KB'S OWN DATUM: an earlier pass recorded
+  "subscription provisions commence 2027-07-01" inside the regional price table; re-measured independently this
+  pass from three law-firm sources and the Treasury minister's release — it holds.**
+- ⇒ **Australia is the only jurisdiction on this plane where a studio can build *before* the duty lands.** A
+  client has **~7 months**. Every other region on this plane is already in breach or already compliant. **That
+  is the single most sellable timing in this file.**
+- 🥇 **Japan regulates the screen the other three regions ignore.** The **特定商取引法 (Act on Specified
+  Commercial Transactions), § 12-6**, governs the **最終確認画面 — the final confirmation screen** — for 定期購入
+  (subscription purchase), in force since **2022-06-01**. Six mandatory items: **分量 (quantity), 販売価格
+  (price), 支払時期・方法 (timing and method of payment), 引渡し時期 (delivery timing), 申込期間 (application
+  period, where one exists), 撤回・解除に関する事項 (withdrawal and cancellation terms)** — and for subscriptions,
+  the **second-and-subsequent price and the total payable**. Enforcement is real and recent: reporting
+  indicates **10 of 11 dispositions since 2024 paired exaggerated advertising with a final-confirmation-screen
+  violation**, with **分量 and 販売価格 the most frequently breached**, and **business-suspension orders issued
+  in March 2026**. The Consumer Affairs Agency is reported to have published an **interim report on 2026-09-10**
+  moving toward regulating unclear presentation of total payment and contract duration. ⚠️ **All of this is
+  secondary (Japanese trade press and consultancy blogs); the statute and the CAA's own publications were NOT
+  read — see the gap register.**
+- ⇒ ***!!! **JAPAN IS THE ONLY JURISDICTION ON THIS PLANE WHOSE PRIMARY DUTY IS A *PRE-PURCHASE DISCLOSURE
+  SCREEN*, AND IT IS THEREFORE THE ONLY ONE WHOSE ARTEFACT IS A RENDERED PAGE RATHER THAN A SCHEDULED NOTICE.
+  THAT MAKES IT THE ONE REGION ON THIS PLANE WHERE THE DELIVERABLE IS TESTABLE BY SCREENSHOT DIFFING IN CI,
+  WITH NO CLOCK, NO SCHEDULER AND NO ANCHOR RESOLVER. IT IS THE CHEAPEST ENTRY POINT ON THE WHOLE PLANE AND
+  THE ONE A STUDIO CAN DEMO IN A DAY.*** !!!*** It also aligns with trend 3: **the law is front-loaded onto
+  enrolment, and Japan is the proof.**
+- **Supply:** `定期購入` → **18 repositories in all of GitHub**, and the top hit by stars is a **27,027★
+  personal reading list** matched on a CJK substring. The genuine supply beneath it is **four 0★ repositories**
+  — a subscription-delivery service demo (`akidon1012/subnity-demo`), a shopping exercise, a commuter-pass
+  ledger, and a **Welcart WordPress plugin for editing auto-delivery intervals**
+  (`omoikane-works/auto-delivery-interval-editor-for-welcart`). **None is a compliance artefact; none has a
+  licence file worth citing.** ⇒ **The world's most prescriptive subscription-disclosure rule has produced four
+  zero-star repositories.**
+- **Korea, China, India, Singapore: UNMEASURED on this plane.** No query was run for Korean 전자상거래법
+  subscription provisions, China's e-commerce rules on 自动续费, or India's dark-pattern guidelines as applied to
+  auto-renewal. ⚠️ **India's dark-pattern guidelines are already named in this file's price-plane table — that
+  is the nearest adjacent hook and it was not followed this pass.**
+
+**AI-retail regional datum (secondary).** Deloitte has APAC driving **~two-thirds of new global retail sales**
+over the next five years, with agentic AI adoption at **~29% today, expected 76% within two years**, and names
+**Alibaba, Lazada and Grab** as agentic-commerce leaders. KPMG Singapore lists fragmented omnichannel data and
+**compliance cost** as headwinds and notes Singapore's preference for **voluntary, accountability-based AI
+governance over prescriptive rules**. Bain's NRF APAC 2026 read: agentic commerce is exciting, the **agentic
+operating model** matters more. ⇒ **Singapore's voluntary-governance stance is exactly why this plane matters
+in APAC: the binding rules here are consumer-protection rules, not AI rules.**
 
 ### LATAM
 
@@ -5744,6 +5897,53 @@ baseline.** Euromonitor projects Mexican retail sales **+40% over five years, 15
 average**. ⚠️ **No LATAM-specific AI-retail regulation was identified** — only a vendor comment referencing GDPR
 as a standard, which is not a LATAM instrument. **Fourth consecutive pass with that result.**
 
+#### Added 2026-12-07 (pass 30) — the cancellation & auto-renewal plane in LATAM: the strongest cancellation right on earth, and it does not reach retail
+
+- 🥇 **Brazil's rule is the most consumer-favourable on this plane, by some distance.** **Decreto
+  11.034/2022, art. 14** (which revoked the 2008 SAC decree, in force 180 days after its April 2022
+  publication): a cancellation request made through the SAC takes **immediate effect, regardless of contractual
+  compliance**, the provider **may not condition termination on signing any document**, and **cancellation must
+  be available through every channel used for contracting**. The consumer may demand the **protocol and the
+  call recording** (retained, per one source, at least 90 days).
+- ⚠️⚠️ **AND HERE IS THE FINDING THAT INVERTS THE REGION, AND IT IS A SCOPE FINDING, NOT A STRENGTH FINDING:
+  the decree applies to services *regulated by the federal government* — telecommunications, banking, health
+  plans. Streaming, apps, subscription clubs and gyms are generally OUTSIDE it.** ⇒ ***!!! **THE STRONGEST
+  CANCELLATION RIGHT MEASURED IN THIS ENTIRE KB DOES NOT APPLY TO THE SUBSCRIPTION COMMERCE A RETAIL CLIENT
+  ACTUALLY RUNS. A RETAILER'S ASSINATURA CLUB IN BRAZIL FALLS BACK TO THE *GENERAL* CDC PROVISIONS, WHICH NAME
+  NO BUTTON, NO CHANNEL-PARITY RULE AND NO NOTICE WINDOW. EVERY PREVIOUS PASS OF THIS KB THAT MEASURED A LATAM
+  DUTY FOUND IT WEAK IN SUBSTANCE; THIS ONE IS FEROCIOUS IN SUBSTANCE AND NARROW IN SCOPE, WHICH IS A DIFFERENT
+  FAILURE MODE AND A MORE DANGEROUS ONE — BECAUSE THE HEADLINE READS AS COVERAGE.*** !!!*** **Check the client's
+  sector before quoting art. 14 at them.**
+- ⚠️ **A possible successor decree, UNCONFIRMED: `Decreto 13.135/2026`**, reported by one Brazilian radio
+  outlet as effective **2 November** and changing deadlines for sending and retaining records. **Single
+  low-authority source, not checked against Planalto. Do not cite it to a client.** 📌 **Next pass touching
+  Brazil: resolve this first — it is cheap and it is load-bearing.**
+- **Congress has pending bills on precisely the gap.** Brazilian legal commentary describes the
+  "assinatura que não cancela" problem as **partly guaranteed today and partly still a promise in Congress** —
+  i.e. the scope hole above is recognised domestically and a legislative fix is in progress, unpassed. ⇒ **A
+  client building to the *stricter* standard now is building to where Brazil is going, and the German design
+  (trend 5) already satisfies it.**
+- **Mexico: UNMEASURED, and it is this region's largest gap.** No PROFECO instrument on subscription
+  cancellation or automatic renewal was identified; the search returned nothing on point. **This is not a
+  finding of absence — it is an unperformed measurement**, and it matters because Mexico is the LATAM market
+  with the strongest AI-retail adoption numbers in this file. **Argentina, Chile, Colombia and Peru: likewise
+  unmeasured.**
+- **Supply: zero, and no dataset.** The CC-BY catalogue is **100% US** (`non-US-prefixed keys: NONE`,
+  measured). No Portuguese- or Spanish-language cancellation-compliance repository was found. ⇒ **A LATAM
+  engagement on this plane has no code and no data, exactly as in EMEA — but unlike EMEA it also has no settled
+  duty to build against for the retail sector.**
+
+**AI-retail regional datum (secondary), unchanged from pass 29 and repeated here because the sources are the
+same.** Adyen's Retail Report 2026 via Mexico Business News: **42%** of Mexican shoppers using AI assistants,
+up from **15%** a year earlier. Enterprise adoption lags consumer use: **38%** of LATAM companies have
+implemented generative AI and only **23%** generate measurable economic value. A Google Cloud / R/GA study
+(Retail Garage 2026) found **80%** of major LATAM e-commerce platforms showing **critical deficiencies in
+technical performance and AI adoption** — ⇒ **placed against this plane, the platforms that would host a
+compliant cancellation flow are the same ones failing a basic technical baseline.** Euromonitor projects
+Mexican retail sales **+40% over five years, 15 points above the LATAM average**. Stripe is pushing agentic
+payments regionally. ⚠️ **No LATAM-specific AI-retail regulation was identified — fifth consecutive pass with
+that result.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -6634,6 +6834,42 @@ of Directive (EU) 2024/1799 was **not read**. The number is corroborated by comp
 article-citing source of the only implementation on the plane — **and it still must be read against the
 Official Journal before it is quoted as a deliverable's specification.**
 
+### Added 2026-12-07 (pass 30) — positioning that follows from the cancellation & auto-renewal plane
+
+1. **Lead with the anchor resolver, not with "compliance".** The plane's whole technical difficulty is that
+   `renewal`, `cancellation_deadline`, `trial_end`, `price_change` and `charge` are five different dates, a
+   billing system stores one, and **23 distinct statutory windows** hang off them. **A function from
+   (subscription, jurisdiction) to five dates, plus a scheduler, plus a consent ledger with a retention
+   clock — that is the engagement, it is weeks not quarters, and nothing in open source does it.**
+2. **Sell the German page as the global design.** Germany's § 312k, as narrowed by the BGH in 2026, is the
+   strict superset: **a page built to it is lawful in Colorado, and the reverse is unlawful in Germany.** One
+   design, every market, and a defensible reason for the choice. This is the rare plane where "build to the
+   strictest" is provable rather than cautious.
+3. **Price the risk per consumer, not per incident.** ROSCA penalties run **up to $53,088 per violation,
+   counted per consumer**, with **Amazon at $2.5bn** and **Adobe at $150m** as the public examples, and
+   **no private right of action** — meaning the counterparty is an attorney general, not a class. **One defective
+   checkout template multiplies by the subscriber base.** That is the number that funds this work, and it is the
+   largest exposure figure in this file.
+4. **Take Australia now.** It is the **only** jurisdiction on the plane where the duty is legislated and **not
+   yet in force** (**2027-07-01**, penalties to **A$100m**). A client there can be built correctly instead of
+   remediated. **~7 months of runway is the best timing available on any plane in this KB.**
+5. **Demo Japan first.** § 12-6's six-item 最終確認画面 is a **rendered page**, not a scheduled notice — so it is
+   testable by screenshot diffing in CI with no clock, no scheduler and no anchor resolver. **It is the cheapest
+   credible demo on the plane and it can be built in a day.**
+6. **In Brazil, check the sector before quoting the law.** Decreto 11.034 art. 14 is ferocious — immediate
+   effect, every channel, no forms — and **generally does not reach streaming, apps, subscription clubs or
+   gyms**. Quoting it at a retail client whose club falls outside it is the kind of error that loses the room.
+   **Sell the stricter build as where Brazil is heading**, since bills on exactly this gap are live in Congress.
+7. **Rename the workstream.** Not "click to cancel". **Sign-up is the largest stage of this law (74 of 215
+   requirements) and cancellation is third (57).** A proposal scoped to the cancel button under-scopes the duty
+   by two thirds and will be re-scoped in front of the client.
+8. **Use the CC-BY catalogue, and fail the build on its own flag.** `checkbox-site/auto-renewal-laws` is
+   **CC-BY-4.0, 215 requirements, citation and effective date per row** — attribution is the only cost, and it
+   removes the entire legal-research line item for the US. **But every row self-declares
+   `legal_review_status: "draft"`.** ⇒ **Put the field in the pipeline and gate on it: ship the engine, and let
+   counsel clear rows. That turns an unreviewed dataset from a liability into a workflow — and it is a
+   differentiator no competitor reading the same README will have noticed.**
+
 ## Market size — pass 26 addendum
 
 ★ **Unlike retail passes 71–74 of the media KB, this plane HAS numbers — but they measure the thing being
@@ -6834,3 +7070,100 @@ gap recorded in the pass-3 addendum. Do not average them.**
 | **Apache OFBiz and Dolibarr module-by-module review** | **Open — inherited from the fleet, EIGHTH consecutive pass deferred** | **This pass touched OFBiz's returns/warranty model from the outside only and says so.** Pay it or formally retire it |
 | **The FINOS/Linux Foundation 2026 report on AI and open source** | **Open, EIGHTH consecutive pass deferred** | ★★ **Located 2026-08-31 and never read. Carrying it a ninth time is worse than retiring it** |
 | **The CKP (Belgium) / FICP (France) item from `retail` pass 26** | **Open, fourteenth pass untouched** | Not this plane; not adopted |
+
+## Market size — pass 30 addendum
+
+**No new retail market-size figure was measured this pass, and the plane does not have one.** There is no
+published market size for subscription-compliance tooling; the mandated market queries returned the same
+consultancy forecasts this file already carries. Recorded instead, as the closest quantifications of this
+plane's commercial weight — **all of them exposure figures rather than market figures**:
+
+| Figure | Value | Source grade |
+|---|---|---|
+| ROSCA civil penalty ceiling | **$53,088 per violation, counted per consumer** | From the `exposure` object of the CC-BY catalogue; **self-declared `draft`** |
+| FTC redress, Amazon | **$2.5bn** | Named in the same catalogue as a worked example; widely reported |
+| FTC redress, Adobe | **$150m** | Same |
+| NYC DCWP penalties | **from $525, uncapped per violation, up to $3,500** + restitution of all charges after the first cancellation attempt | Law-firm alerts + city announcements; **two independent sources** |
+| Australia UTP penalties | **up to A$100m** | Law-firm commentary + Treasury minister's release |
+| Germany § 312k remedy | **not a fine — a Sonderkündigungsrecht: the consumer may terminate at any time without notice** | German law-firm commentary; **statute not read** |
+
+⇒ ★★★ **This plane's economics are not a market, they are a loss function — and that is why it sells.** Every
+other plane in this KB has been pitched against a market-size estimate of debatable definition (see the
+**27-point share gap** this file has carried since pass 3). **This one is priced off a per-consumer penalty and
+a contract-term forfeiture, both of which a CFO can compute from their own subscriber count.**
+
+**New secondary AI-retail figures this pass**, recorded for continuity and not independently verified:
+McKinsey **€240–320bn** of value from scaled AI in European retail over five years; Deloitte, APAC driving
+**~two-thirds** of new global retail sales with agentic adoption **~29% → 76%** in two years; TCS, only **24%**
+using AI for autonomous decision-making; Gartner, **40%** of enterprise applications carrying task-specific
+agents by end-2026; Retail Insider, AI platforms driving **$20.9bn** of retail spending in 2026 (~4× 2025).
+
+### 📋 Gap register — pass 30
+
+**Instruments and measurements, ranked by what the next pass should do first.**
+
+1. 🔴 **`curl -sI` IS BLIND IN THIS ENVIRONMENT — SECOND INDEPENDENT CONFIRMATION, DIFFERENT KB, DIFFERENT
+   PLANE.** A live repository and an **invented** one both return **403**. The run instruction still mandates it.
+   **The instrument that discriminates: `git ls-remote --exit-code <url> HEAD` (9/9 live, 3/3 invented controls
+   dead).** 📌 **Fleet action: amend the instruction. Two passes have now raised this independently.**
+2. 🔴 **`gh api repos/{owner}/{repo}` returns HTTP 403 for unattached repositories — NEW THIS PASS.** It is a
+   session-scope refusal, not a rate limit. **Substitute: `gh api -X GET search/repositories -f q='repo:<slug>'`**,
+   which carries licence, stars, forks, size, language, default branch and both timestamps. ⚠️ **It returned
+   HTTP 422 for `vendure-ecommerce/vendure` — a 422 is UNMEASURED, not absent.**
+3. 🔴 **THE FLEET'S `.gitignore` CHANNEL-CONTROL RULE IS FALSIFIED.** `.gitignore` returned **404** for two
+   repositories whose `README.md` returned **200**. **Corrected rule: probe a LIST of candidate control paths
+   and require at least one 200 before affirming an absence. No single control path is reliable — in either
+   direction.** Generalising from one specimen is what installed the wrong rule.
+4. 🟢 **RAW LICENCE HASHES TRAVEL BETWEEN PASSES; NORMALISED ONES DO NOT.** `AiSophical/FairCancel` measured
+   **34,523 B · `0d96a4ff68ad`** — byte-identical to this KB's own Open Food Facts AGPL-3.0 figure from an
+   earlier pass on an unrelated repo. **First cross-pass licence-hash confirmation in this KB.** 📌 **Fleet
+   action: publish RAW byte counts and RAW sha256. Publish a normalised hash only beside its normaliser.**
+5. 🔴 **AND AN ADDITION TO THAT, BECAUSE MY OWN HYPOTHESIS DIED.** My four MIT specimens share one normalised
+   body (`47f1215a73ab`, normaliser published in the method notes) while the **`rust-lang/rust` positive control
+   gives `c2b6a779db10`**. I hypothesised the cause was a missing copyright line and **tested it: rust's file has
+   three copyright-matching lines, same as the others. THE HYPOTHESIS WAS FALSE.** The real cause is that
+   **rust ships a genuinely different MIT *wording*** (no `MIT License` title line, different line structure).
+   ⇒ **The fleet's "MIT constant" is several numbers for TWO reasons, not one: different normalisers AND
+   different upstream MIT templates. State which template you compared against, not just which normaliser.**
+6. ⛔ **NO PRIMARY NORMATIVE TEXT WAS READ — FIFTH CONSECUTIVE PASS IN THIS FLEET, BUT THE CAUSE IS NOW NAMED
+   AND IT IS NOT NEGLIGENCE.** `commission.europa.eu` **does not resolve in this environment** (network policy),
+   which killed the one primary read attempted this pass (the Digital Fairness Act page). 📌 **This is a
+   CONFIGURATION item, not a discipline item: allow `commission.europa.eu`, `eur-lex.europa.eu`,
+   `leginfo.legislature.ca.gov`, `www.nyc.gov`, `leg.colorado.gov`, `www.planalto.gov.br`, `laws.e-gov.go.jp`.**
+   Unread this pass: the Eighth Circuit opinion, AB 2863, 6 RCNY 5-110, SB 25-145, § 312k BGB, BGH I ZR 200/25
+   and I ZR 243/25, the DFA proposal, 特定商取引法 § 12-6, Decreto 11.034 and 13.135, the Australian UTP Act.
+7. ⚠️ **UNMEASURED JURISDICTIONS, worst first: the UK** (DMCC Act 2024 subscription regime — **not researched,
+   and `FairCancel` claims UK coverage unverified; do not take a UK engagement off this file**); **Mexico**
+   (no PROFECO instrument identified — an unperformed measurement, not an absence); **Korea, China, India,
+   Singapore**; **Argentina, Chile, Colombia, Peru**; **Canada**. **Africa and the Gulf unreached for the sixth
+   consecutive pass.**
+8. ⚠️ **THE PLATFORM-LAYER TEST THAT MATTERS WAS NOT RUN.** The zeros in `verticals/solutions.md` are counted
+   in **READMEs**, which are positioning, not feature inventories. **The real question — does any open billing
+   platform model a notice window against a statutory anchor — needs the source trees.** This session's GitHub
+   code search does not reach out-of-scope repositories and **no third-party repository was cloned or executed
+   this pass.** 📌 **Cheap next step: clone Kill Bill and Lago and grep their schemas for a notice/anchor concept.**
+9. ⚠️ **`medusajs/medusa` reports `NOASSERTION`** while earlier passes of this KB record it as MIT. **Not
+   resolved this pass. Read its licence file by bytes before relying on either answer.**
+10. ⚠️ **`apache/ofbiz` (804★) was last pushed 2020-04-27** and its own description says development moved to
+    `ofbiz-framework`. **Earlier passes cite the stale mirror. Fix the citations.**
+11. ⚠️ **`Decreto 13.135/2026` (Brazil) — single low-authority source, effective date reported as 2 November,
+    unverified.** Load-bearing for any Brazilian SAC claim. **Resolve first, it is cheap.**
+12. ⚠️ **Colorado SB 25-145's phasing** (2025-08-06 vs 2026-02-16) **is reported inconsistently across sources;
+    enacted text not read.** The B2B extension is the part a client will challenge.
+13. ⚠️ **`AiSophical/FairCancel`'s claim of "EU, UK, Visa, Mastercard" coverage is UNVERIFIED** — AGPL-3.0,
+    created and last pushed the same day, never maintained. **The card-network rules (Visa/Mastercard
+    subscription-merchant requirements) are a whole unmeasured layer of this plane and they are contractual,
+    not statutory.**
+14. ⚠️ **The CC-BY catalogue's own limits, to pass to any client who receives it:** `legal_review_status`
+    **`draft` on 215/215 rows**; **23 of 53 jurisdictions carry zero requirements** (including TX, PA, OH, NJ,
+    WA); and the **NYC key/id mismatch** (`US-NY-NYC` vs `US-NY.NYC.`) will break a naive join.
+15. ⚠️ **NOTHING WAS EXECUTED AND NO ACCEPTANCE TEST WAS RUN — eighth-plus consecutive pass in this fleet.**
+    ⇒ **But this plane has the cheapest possible test and the next pass should just run it: the CC-BY catalogue
+    is 215 rows of public data with citations, so an anchor resolver (Pattern 118) can be evaluated against it
+    with no client, no personal data, no credential and no paid dependency.** 📌 **A pass that implements
+    Pattern 118 against this dataset and reports pass/fail per requirement is the highest-value, lowest-cost
+    work left on this plane.**
+16. 🟢 **RETIRED: the "no regional AI-retail regulatory instrument" query.** Five consecutive passes, same null
+    result in NA and LATAM. **It is a property of the query. Stop spending a search on it** — the rules that
+    bind retail AI in those regions arrive through consumer-protection and payments law, which is what this
+    plane measures.

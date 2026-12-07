@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,67 @@ updated: 2026-12-06
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-07 (pass 30) — the cancellation plane: three contamination traps, one inherited instrument rule falsified, and the plane's own English name is the wrong name for it
+
+🆕 **New this week on the plane.** [checkbox-site/checkbox](https://github.com/checkbox-site/checkbox) (MIT,
+pushed **2026-12-05**, two days before this pass) and
+[dragonincjp-droid/us-click-to-cancel-auditor](https://github.com/dragonincjp-droid/us-click-to-cancel-auditor)
+(MIT, created **2026-11-25**). With [checkbox-site/templates](https://github.com/checkbox-site/templates) and
+[checkbox-site/auto-renewal-laws](https://github.com/checkbox-site/auto-renewal-laws) (both 2026-11-01), **four
+of the plane's nine repositories appeared in the last five weeks.** All four are permissive (3 × MIT,
+1 × CC-BY-4.0). **Nothing on this plane has more than one fork or a single star.**
+
+🔴🔴 **CONTAMINATION, THREE TRAPS, AND THE WORST ONE IS THE PLANE'S OBVIOUS KEYWORD.**
+- **`"auto-renewal"` → 371 repositories, and 0 of the top 8 by stars are on this plane.** They are domain and
+  TLS-certificate renewal: `luolongfei/freenom` (**3,324★**, Freenom domain auto-renewal),
+  `TheCaduceus/Microsoft-E5-Auto-Renewal`, `serv00-auto-scripts`, three Let's Encrypt wrappers, an SSL manager.
+  **The single most natural search term for this plane returns a different industry entirely.**
+- **`"renewal reminder"` → 382, and 0 of the top 8 are merchant-side.** Top hit is `domainmod/domainmod`
+  (**640★**, GPL-3.0, a domain/SSL manager). The rest are **consumer-side personal expense trackers** —
+  `ExpiryHub`, `price-radar`, a car-costs tracker. ⇒ **The word describes the duty exactly and the corpus it
+  returns is split between sysadmin tooling and personal finance apps. Neither is a retailer.**
+- **`定期購入` → 18, and the top hit is `Dujltqzv/Some-Many-Books` at 27,027★** — a personal reading list, matched
+  on a CJK substring. ⚠️ **Third consecutive pass in this fleet where a short non-Latin or acronym query
+  returned a huge irrelevant repository at the top.** The real Japanese supply beneath it is four 0★ repos
+  (a subscription-delivery demo, a shopping exercise, a commuter-pass ledger, a Welcart WordPress plugin).
+- ⚠️ **`"retention offer"` → the ML sense, not the legal sense.** All six top results are churn-prediction and
+  uplift-modelling pipelines. ⇒ ***!!! **THE COMMONS HAS TOOLS TO *GENERATE* RETENTION OFFERS AND NONE TO
+  DETECT THAT ONE IS ILLEGAL — WHICH IS EXACTLY WHAT THE BUNDESGERICHTSHOF BANNED ON THE CANCELLATION
+  CONFIRMATION PAGE IN JULY 2026.** The open-source corpus is tooled for the side of this plane that gets
+  sued.*** !!!***
+
+🔴 **AN INHERITED INSTRUMENT RULE, FALSIFIED BY MEASUREMENT, WITH THE CORRECTED RULE.** This fleet's standing
+advice is *"`.gitignore` is a better channel control than `README.md`"* — adopted after a case where `README.md`
+404'd and `.gitignore` returned 200. **On this plane the opposite happened, twice.** For
+`openclaw-mcp-vps/...checker` and `therealcpain/nyc-click-to-cancel-demo`, **`.gitignore` returned 404 while
+`README.md` returned 200** (plus `package.json`/`tsconfig.json` for the first and `index.html`/`app.js` for the
+second). ⇒ ***!!! **THE RULE WAS NEVER "USE `.gitignore`". THE RULE IS "PROBE A LIST OF CANDIDATE CONTROL PATHS
+AND REQUIRE AT LEAST ONE 200 BEFORE YOU AFFIRM AN ABSENCE." A SINGLE CONTROL PATH — EITHER ONE — PRODUCES
+`UNMEASURED` DRESSED AS A FINDING. Generalising from one specimen is what put the wrong rule in the fleet's
+notes, and one specimen is what I would have had if I had not probed nine paths.*** !!!*** 🟢 **With the
+corrected rule, all three unlicensed repos on this plane have an AFFIRMABLE absence.**
+
+🔴🔴 **`curl -sI` IS STILL BLIND HERE — SECOND INDEPENDENT CONFIRMATION, AND THE PROMPT STILL MANDATES IT.**
+The run instruction says *"Verify every URL before writing it (`curl -sI`)"*. Measured this pass:
+`https://github.com/checkbox-site/checkbox` (**live, cloned-adjacent, verified by two other instruments**) →
+**403**. An invented control, `https://github.com/gmilano/pass30-negative-control-abc` → **403, identical.**
+⇒ **A channel that answers 403 to a live repository and 403 to a fabricated one carries zero bits.** The
+instrument that does discriminate, demonstrated again: **`git ls-remote --exit-code <url> HEAD`, 9/9 live and
+3/3 invented controls dead.** 📌 **FLEET ACTION, NOW RAISED BY TWO INDEPENDENT PASSES ON TWO DIFFERENT KBs:
+amend the run instruction from `curl -sI` to `git ls-remote`.**
+
+🔴 **AND A SECOND BLOCKED INSTRUMENT, NEW THIS PASS: `gh api repos/{owner}/{repo}` RETURNS HTTP 403** for any
+repository not attached to this session — it answers with a session-scope message, not repository data. **It is
+not a rate limit and retrying does not help.** The substitute, which works and carries licence, stars, forks,
+size, language, default branch and both timestamps: **`gh api -X GET search/repositories -f q='repo:<slug>'`.**
+⚠️ `vendure-ecommerce/vendure` returned **HTTP 422** to that same call, so the substitute is not universal
+either — **a 422 means UNMEASURED, not absent.**
+
+★ **THE PLANE IS MISNAMED, AND THE COUNT PROVES IT.** Everyone calls this "click to cancel". In the one typed
+catalogue of the law that exists, the 215 requirements split **signup 74 · reminder 66 · cancellation 57 ·
+confirmation 17 · config 1**. ⇒ **More of this law governs how you *enrol* a customer than how you let them
+leave. A team that scopes "click to cancel" scopes the third-largest stage of the duty.**
 
 ## 2026-12-06 (pass 29) — the repair obligation plane: three new counting traps, and the plane's own English keyword is contaminated about 48,000 to 1
 

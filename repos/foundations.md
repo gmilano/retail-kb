@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3495,3 +3495,75 @@ Five slugs that ought to exist on a live EU directive were constructed and resol
 Licence Ouverte 2.0) is still the only one that exists — and **`ec-europa/repair-information-form`**: the
 Commission wrote Annex I and shipped no machine-readable form, which is precisely why a Lithuanian two-person
 partnership owns the only implementation.
+
+## 2026-12-07 (pass 30) — the cancellation & auto-renewal plane: foundations sorted by WHETHER THE ARTEFACT IS THE LAW, THE AUDIT OR THE IMPLEMENTATION, because the third column is empty
+
+Pass 28 sorted by which side of a register a repo sat on. Pass 29 sorted by which side of the counter. **Here
+the sort key is the artefact's relationship to the duty — is it the law, is it an audit of the law, or is it an
+implementation of the law?** Sorted that way, this plane has a rich first column, a crowded second column and
+**an empty third**.
+
+### Layer 1 — the law as data: one repository, and it is the most reusable thing on the plane
+
+| Repo | Licence, read by bytes | Pushed | Role |
+|---|---|---|---|
+| [checkbox-site/auto-renewal-laws](https://github.com/checkbox-site/auto-renewal-laws) | **CC-BY-4.0** — `LICENSE` **18,657 B** · `9ba9550ad484`, first line *"Attribution 4.0 International"*; `laws.json` additionally declares `license: {id: "CC-BY-4.0"}` **in the data itself** | 2026-11-01 | **US federal, state, DC and New York City automatic-renewal law as a typed catalogue.** Published by **Checkbox (a System1 company)** — the same data that backs their commercial checker. |
+
+**Measured by downloading the data and counting — not by reading the README:**
+
+- `data/laws.json` **437,308 B**, `data/requirements.csv` **214,243 B**, `data/VERSION` = **`2026.11.01.1`**.
+- `counts` declares **215 requirements · 36 laws · 53 jurisdictions**. The CSV holds **215 rows** — ✅ reconciles.
+- ⚠️ **But only 30 jurisdictions actually carry a requirement.** **23 of the 53 are catalogued with zero**:
+  `US-AL, US-AZ, US-IN, US-IA, US-KS, US-MI, US-MS, US-MO, US-MT, US-NE, US-NV, US-NH, US-NJ, US-OH, US-OK,
+  US-PA, US-RI, US-SD, US-TX, US-WA, US-WV, US-WI, US-WY`. ⇒ **That is scope, not coverage, and it includes
+  Texas, Pennsylvania, Ohio, New Jersey and Washington. An integrator who filters by jurisdiction gets an empty
+  set for 23 of 53 and must not read it as "compliant".**
+- **Per-requirement fields an engine can actually use:** stable `id` (e.g. `US-CA.17602.a.3`), `jurisdiction`,
+  `law`, `stage`, `citation`, `source_url`, `effective_date`, `sunset_date`, `applies_when` (free trial, trial
+  length, term length, online signup, consumer-only, payment methods), `notice_window`
+  (min/max days before or after an **anchor**), `severity`, `exposure` (private right of action, remedies,
+  damages, cure period), `check_ids`, `legal_review_status`.
+- 🔴 **`legal_review_status` is `"draft"` for 215 of 215 rows, and `"draft"` at the top level too.**
+  `last_reviewed: 2026-10-29`, `schema_version: 1.0`, `rules_version: 1.4.0`. The README says every requirement
+  is *"pending attorney review"*. ⇒ ***!!! **THIS IS THE FIRST DATASET THIS KB HAS FOUND THAT SHIPS ITS OWN
+  CONFIDENCE STATE AS A MACHINE-READABLE FIELD ON EVERY ROW. Pass 14 had to invent a source-grade section for
+  this KB because sources do not grade themselves. This one does — and it grades itself NOT YET REVIEWED.
+  THAT IS A REASON TO TRUST THE PUBLISHER AND A REASON NOT TO SHIP THE DATA INTO A COMPLIANCE DECISION
+  UNREVIEWED. Both at once. Put the field in the pipeline and fail the build on it.*** !!!***
+- ⚠️ **One internal inconsistency an integrator will hit on day one:** the jurisdiction *key* for New York City
+  is **`US-NY-NYC`** while the requirement *ids* under it are prefixed **`US-NY.NYC.`** (e.g.
+  `US-NY.NYC.6RCNY5-110.1.c`). **Hyphen in the key, dot in the id. Do not join on a derived prefix.**
+
+### Layer 2 — the audit side: five permissive repositories, all 0★, four of them five weeks old
+
+Full table with licence bytes in `agents/top.md` (pass 30). In licence terms the layer is unusually clean:
+**4 × MIT** (`1,065 B` ×2 identical · `1,070 B` · `1,082 B`, **all four sharing one normalised body**),
+**1 × CC-BY-4.0**, **1 × AGPL-3.0**, **3 × no licence file at all** (absence affirmable in all three).
+
+### Layer 3 — the implementation side: **EMPTY, and that is the finding**
+
+There is no open-source repository that:
+
+1. **records enrolment consent to a retention schedule** — California § 17602 requires the consent record kept
+   **three years, or one year after termination, whichever is longer**; nothing implements that rule;
+2. **schedules a statutory renewal notice against an anchor date** — the catalogue holds **23 distinct
+   (min, max, anchor) windows across 5 anchor types**; nothing implements an anchor resolver;
+3. **offers a cancellation path that provably mirrors the sign-up channel** — the duty NYC, Colorado and
+   California all express as "as easy as, and in the same medium as, enrolment".
+
+⇒ ★★★ **Those three are the plane's whole deliverable, they are each a few hundred lines of ordinary code, and
+the commons contains none of them.** This is not a hard-technology gap. It is a gap because the people who
+understand the statute sell audits, and the people who build checkouts have not read the statute.
+
+### Layer 4 — what a build would actually sit on (nothing on this plane, so: the billing layer)
+
+| Repo | Licence (API) | ★ | Pushed | Why it is the substrate anyway |
+|---|---|---|---|---|
+| [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 | 5,888★ | 2026-12-07 | The only permissive subscription-billing engine at scale. Owns the renewal date — which is the anchor the duty needs. |
+| [getlago/lago](https://github.com/getlago/lago) | AGPL-3.0 | 10,975★ | 2026-12-07 | Metering/usage billing. **AGPL — structure the engagement around it or stay off it.** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **NOASSERTION** | 37,687★ | 2026-12-07 | ⚠️ API reports NOASSERTION; this KB has recorded Medusa as MIT at earlier passes. **Re-read its licence file before relying on either answer — not done this pass.** |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause | 23,640★ | 2026-12-07 | Permissive commerce core; holds the order and the customer channel. |
+| [openmeterio/openmeter](https://github.com/openmeterio/openmeter) | Apache-2.0 | 2,490★ | 2026-12-07 | Apache-2.0 metering; relevant where the subscription is usage-priced and the price-change notice duty bites. |
+
+⚠️ **`apache/ofbiz` (804★) was last pushed 2020-04-27 and says so: development moved to `ofbiz-framework`.**
+Earlier passes of this KB cite `apache/ofbiz`; **cite `ofbiz-framework` instead.**

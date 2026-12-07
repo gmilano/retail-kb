@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -4531,3 +4531,126 @@ Walmart Connect **89.5% of incremental** retail-media spend. EMEA: McKinsey **�
 using AI assistants, up from **15%** (Adyen); **38% implemented / 23% producing value**; **80% of major LATAM
 e-commerce platforms with critical technical deficiencies** (Google Cloud / R/GA). ⚠️ **All secondary, mostly
 vendor and consultancy, and the NA share pair is a definition problem — do not average it.**
+
+## Added 2026-12-07 (pass 30) — the recurring-commerce cancellation & auto-renewal plane: the only duty in this KB that descended two levels of government, and the first whose open-source commons is entirely adversarial
+
+### 1. A federal duty was created, judicially destroyed, and then re-appeared one level down — twice
+
+Every regulatory plane in this KB so far has had a duty that was *created* by a legislature or regulator and
+then either applied or didn't. **This one is the first that went backwards and then sideways.**
+
+- The FTC's **Negative Option Rule** (the "click-to-cancel" rule) was **vacated in its entirety by the Eighth
+  Circuit on 2025-07-08** — on procedural grounds, for skipping the preliminary regulatory analysis that
+  § 22 of the FTC Act requires above a $100m annual economic impact. **The court did not reach the merits, and
+  it vacated the whole rule despite its severability clause.**
+- What the federal floor reverted to, **measured from the one typed catalogue of this law rather than inferred**:
+  the catalogue's `US-FED` jurisdiction holds **7 requirements, and not one of them is the vacated rule.** They
+  are **ROSCA, 15 U.S.C. § 8403(1)–(3), effective 2010-12-29**, and **EFTA / Regulation E,
+  12 C.F.R. § 1005.10(b),(d), effective 1980-05-10**.
+- ⇒ ***!!! **THE FEDERAL FLOOR OF THIS PLANE DID NOT MOVE BY A YEAR. IT REVERTED BY FIFTEEN YEARS AND BY
+  FORTY-FIVE. AND THE 1980 INSTRUMENT IS A *PAYMENTS* RULE — REGULATION E'S PREAUTHORISED-TRANSFER NOTICE
+  DOING DUTY AS A SUBSCRIPTION NOTICE. THIS PLANE IS WELDED TO THE PAYMENT-ACCEPTANCE PLANE OF PASS 20, AND
+  NOBODY DESIGNED IT THAT WAY.*** !!!***
+- Then the duty descended again — **to a city**. New York City's DCWP adopted a **Click-to-Cancel rule on
+  2026-07-10, effective 2026-10-01**, described by the city as the **first municipal rule of its kind in the
+  United States** (announced by Mayor Mamdani and Commissioner Levine). **Penalties start at $525, are uncapped
+  per violation up to $3,500**, and DCWP may order **restitution of everything charged after the consumer's
+  first cancellation attempt**.
+
+⇒ **Two levels of descent — federal → 30 state-level jurisdictions → municipal — inside 16 months.** No other
+plane in this KB has that shape. The practical consequence for a studio: **there is no national answer to give
+a client, and from 2026-10-01 there is not even a state-level one.**
+
+### 2. ROSCA has no private right of action, and the penalties are the largest on any plane in this KB
+
+Read from the catalogue's `exposure` object for the federal jurisdiction: **`private_right_of_action:
+"ag_only"`** — enforcement is the FTC and state attorneys general only. Remedies: **civil penalties up to
+**$53,088 per violation, counted per consumer**, plus consumer redress — with the catalogue naming
+**Amazon at $2.5bn** and **Adobe at $150m** as the worked examples. ⇒ **Per-consumer counting is what makes
+this plane's exposure unbounded: a defect in one checkout template multiplies by the subscriber base.** That is
+a different risk shape from every per-incident plane in this KB, and it is the argument that funds the work.
+
+### 3. The plane's name is wrong, and the count says so
+
+215 requirements by stage: **signup 74 · reminder 66 · cancellation 57 · confirmation 17 · config 1.**
+**Sign-up disclosure and consent is the largest single stage of this law, and cancellation is third.** ⇒ **A
+team that scopes "click to cancel" has scoped 57 of 215 requirements and will be surprised by 74 more at the
+point of enrolment.** Name the workstream *auto-renewal lifecycle*, not *click to cancel*.
+
+### 4. The engineering core is an anchor resolver, and nothing in open source implements one
+
+**60 of the 66 reminder requirements carry an explicit day window, and they resolve to 23 distinct
+(min, max, anchor) triples across 5 anchor events.** The distribution, measured:
+
+| min–max days | anchor | rows |
+|---|---|---|
+| 30–60 before | `cancellation_deadline` | 11 |
+| 15–45 before | `renewal` | 5 |
+| 7–30 before | `price_change` | 4 |
+| 3–21 before | `trial_end` | 3 |
+| 0 (immediate) | `price_change` | 13 |
+| 15–45 / 3–21 / 5–30 before | `cancellation_deadline` | 2 each |
+| 30–60 before | `renewal` | 2 |
+
+⇒ ***!!! **THE HARD PART IS NOT SENDING AN E-MAIL. IT IS THAT `cancellation_deadline`, `renewal`, `trial_end`,
+`price_change` AND `charge` ARE FIVE DIFFERENT DATES, AND A BILLING SYSTEM STORES ONE OF THEM. THE DELIVERABLE
+ON THIS PLANE IS AN ANCHOR RESOLVER — A FUNCTION FROM (subscription, jurisdiction) TO FIVE DATES — AND THEN A
+SCHEDULER OVER 23 WINDOWS. THAT IS A WEEK OF WORK AND IT DOES NOT EXIST ANYWHERE IN THE COMMONS.*** !!!***
+
+### 5. Two jurisdictions impose opposite rules on the same screen element, and that settles the design
+
+- **Colorado** (SB 25-145): a retention offer on the cancellation page is **permitted — but only if a prominent
+  button that cancels immediately sits on the same page.**
+- **Germany** (§ 312k BGB, as read by the Bundesgerichtshof in **I ZR 200/25, reported 2026-07-16**): the
+  confirmation page may contain **only the cancellation form and the confirm button**. Pause offers, discounts
+  and alternatives on that page **violate** § 312k.
+
+⇒ ★★★ **The constraint is asymmetric, and that makes the decision trivial: a page built to the German rule is
+lawful in Colorado, and a page built to the Colorado rule is unlawful in Germany. Build the German page once
+and ship it everywhere.** This is the first time this KB has been able to reduce a four-region design question
+to a single dominant jurisdiction, and it is worth more than any amount of per-market tailoring.
+
+### 6. The commons is tooled for the wrong side of this plane
+
+`"retention offer"` on GitHub returns churn-prediction and **uplift-modelling** pipelines — the machine-learning
+sense. **There are open-source tools to decide which cancelling customer to make an offer to, and none to
+determine whether making that offer on that page is legal.** ⇒ Combined with trend 5: **the open-source
+retention toolchain, applied on the confirmation page, is a § 312k violation generator.**
+
+### 7. All nine on-plane repositories post-date the rule's death, and the newest names a city
+
+Creation dates: **2025-09-24, 2026-05-13, 2026-05-19, 2026-06-27, 2026-09-13, 2026-11-01 ×3, 2026-11-25** —
+**9 of 9 after the 2025-07-08 vacatur, and 4 in the last five weeks.** The newest repository's description names
+**NYC's October 2026 rule** and **Colorado's B2B extension**. ⇒ **Open-source supply on this plane tracks
+sub-national rulemaking with a lag of weeks. That is a sharper signal than any market forecast in this file,
+and it is free to re-measure: watch `checkbox-site/*` and the creation dates of new ARL scanners.**
+
+### 8. Colorado extended the duty to businesses, which breaks the "consumer-only" assumption
+
+SB 25-145's February 2026 change redefines the protected party from a consumer to **"a person" purchasing
+subscription services for any purpose — bringing B2B subscriptions in scope** (cancellation provisions from
+**2025-08-06**, broadened coverage from **2026-02-16**; one-step online cancellation for online sign-ups;
+price-increase notice 5–30 days; violation = deceptive trade practice under the Colorado CPA; the 2021 statute's
+reminder window of 25–40 days before renewal for terms of 12 months or more survives). ⚠️ **Sources differ on
+which provisions landed on which of those two dates — phased rollout is the best-supported reading, and the
+enacted text was not read this pass.** ⇒ **Every B2B SaaS and wholesale-subscription engagement in this KB's
+scope just acquired a consumer-protection surface. The catalogue's `applies_when.consumer_only` flag is the
+field that encodes it.**
+
+### 9. Regional AI-retail adoption, this pass
+
+New figures, all secondary and all vendor or consultancy sourced: **McKinsey** puts scaled end-to-end AI in
+European retail at **€240–320bn** of value over five years; **Deloitte** has APAC driving **~two-thirds of new
+global retail sales** over five years with agentic AI adoption at **~29% today → 76% within two years**; a
+**TCS** study finds only **24%** using AI for autonomous decision-making; **Gartner** projects **40% of
+enterprise applications** carrying task-specific agents by end-2026; **Retail Insider** projects AI platforms
+driving **$20.9bn** of retail spending in 2026, ~4× 2025. LATAM figures are unchanged from pass 29 (Adyen:
+**42%** of Mexican shoppers using AI assistants, up from 15%; **38%** of LATAM companies with GenAI implemented
+and **23%** generating measurable value; Google Cloud / R/GA: **80%** of major LATAM e-commerce platforms with
+critical technical deficiencies).
+
+🔴 **AND THE FIFTH CONSECUTIVE NULL RESULT ON THE SAME QUESTION.** The mandated regional queries returned **no
+North American and no LATAM AI-retail regulatory instrument** again. **Five passes, same query family, same
+null.** ⇒ **This is now a property of the query, not of the world, and this KB should stop spending a search on
+it.** The regulation that actually binds retail AI in those regions is reached through consumer-protection and
+payments law — **which is precisely what this plane is** — not through anything named "AI".

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,45 @@ updated: 2026-12-06
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-07 (pass 30) — the cancellation infrastructure plane: the open billing layer names the one concept that protects revenue and none of the three that discharge the duty
+
+**Measured this pass, by fetching each platform's own `README.md` from `raw.githubusercontent.com` and counting
+occurrences.** Four open billing/commerce platforms, all pushed **2026-12-07** (the day of this pass), all alive:
+
+| Platform | Licence (API) | ★ | `cancel` | `renewal` | `reminder` | `consent` | `notice` | `dunning` |
+|---|---|---|---|---|---|---|---|---|
+| [killbill/killbill](https://github.com/killbill/killbill) | Apache-2.0 | 5,888★ | 0 | 0 | 0 | 0 | 0 | **1** |
+| [getlago/lago](https://github.com/getlago/lago) | AGPL-3.0 | 10,975★ | 0 | 0 | 0 | 0 | 0 | **1** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | NOASSERTION | 37,687★ | 0 | 0 | 0 | 0 | 0 | 0 |
+| [openmeterio/openmeter](https://github.com/openmeterio/openmeter) | Apache-2.0 | 2,490★ | 0 | 0 | 0 | 0 | 0 | 0 |
+
+⇒ ★★★ **`dunning` — chasing a customer whose payment failed — is the only one of the six concepts the open
+billing layer puts in its own shop window. `cancel`, `renewal`, `reminder`, `consent` and `notice` are at an
+absolute zero across all four.** The commons has built the revenue-protecting half of the subscription
+lifecycle and described none of the consumer-protecting half.
+
+⚠️⚠️ **THE LIMIT OF THIS MEASUREMENT, STATED BEFORE ANYONE QUOTES IT.** A `README.md` is a marketing surface,
+not a feature inventory. **Kill Bill and Medusa both certainly can cancel a subscription** — the finding is
+about what the projects *foreground*, not what their code can do. **The real test — does any of them model a
+jurisdiction-aware notice window against a statutory anchor date — WAS NOT PERFORMED**, because this session's
+GitHub code search does not reach repositories outside its scope and **no third-party repository was cloned or
+executed this pass.** Treat the row of zeros as a measurement of *positioning*, and see the gap register.
+
+⚠️ **`apache/ofbiz` is a stale mirror and this KB should stop citing it as live.** Metadata read this pass:
+**804★, pushed 2020-04-27**, description *"Main development has moved to the ofbiz-frameworks repo"*. Earlier
+passes of this KB cite OFBiz as a current Apache-2.0 retail foundation; **that is true of the project and not
+of this repository.** Point at `ofbiz-framework`, not `ofbiz`.
+
+🟢 **A CROSS-PASS LICENCE CONSTANT THAT ACTUALLY TRAVELLED.** `AiSophical/FairCancel`'s `LICENSE` measured
+**34,523 B · sha256 `0d96a4ff68ad`** (raw bytes, raw sha256, no normalisation). This KB recorded **34,523 B ·
+`0d96a4ff68ad`** for **Open Food Facts'** AGPL-3.0 in `verticals/solutions.md`, at an earlier pass, on an
+unrelated repository in a different plane. **Identical to the byte and to the hash.** ⇒ ***!!! **THIS IS THE
+FIRST CROSS-PASS LICENCE-HASH CONFIRMATION IN THIS KB, AND IT WORKED FOR ONE REASON: BOTH FIGURES ARE RAW.
+THE FLEET'S NORMALISED "MIT CONSTANT" HAS NEVER ONCE RECONCILED BETWEEN TWO KBs, BECAUSE A NORMALISED HASH
+FINGERPRINTS THE NORMALISER AS WELL AS THE FILE. A RAW BYTE COUNT AND A RAW SHA256 ARE PORTABLE BETWEEN PASSES,
+BETWEEN PLANES AND BETWEEN KBs. PUBLISH RAW FIGURES; PUBLISH NORMALISED ONES ONLY BESIDE THEIR
+NORMALISER.*** !!!***
 
 ## 2026-12-06 (pass 29) — the repair obligation infrastructure plane: four regions, and for the first time in this KB the retailer is the *least* obligated party in three of them
 

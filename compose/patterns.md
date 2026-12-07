@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -4889,3 +4889,227 @@ assurance engagement.
   **`eur-lex.europa.eu` does not resolve from this environment**, which is why the central quantity of this
   plane — the **+12-month** extension — is secondary. It is written next to every instance of the number in
   this pass, and it is now this KB's **top network-configuration item**.
+
+## Pattern 118 — The statutory anchor resolver (the flagship of this plane, and the one thing nothing in open source does)
+
+**Problem it solves.** Every renewal-notice duty on this plane is expressed as *"N to M days before X"*, and
+**X is five different events**: `renewal`, `cancellation_deadline`, `trial_end`, `price_change`, `charge`. A
+billing engine stores one date (the next billing date). Measured from the CC-BY catalogue: **60 of 66 reminder
+requirements carry an explicit window, resolving to 23 distinct (min, max, anchor) triples**, of which
+**11 hang off `cancellation_deadline` at 30–60 days** — a date no commerce platform in this KB models at all.
+**`"renewal reminder"` returns 382 repositories on GitHub and 0 of the top 8 are merchant-side compliance.**
+
+```
+[checkbox-site/auto-renewal-laws  (CC-BY-4.0, 215 requirements, 36 laws)]
+        ↓  load data/requirements.csv — flat, 215 rows, one per requirement
+        ↓  KEEP the row's `legal_review_status`; do NOT drop it
+[Requirement{id, jurisdiction, stage, notice_min_days_before, notice_max_days_before, notice_anchor, exposure}]
+        ↓
+[ANCHOR RESOLVER — the component you write, ~200 lines]
+   (subscription, jurisdiction) → {
+        renewal:             next_billing_date            ← Kill Bill / Lago already own this
+        cancellation_deadline: renewal − cancel_notice_period   ← NOT the renewal date
+        trial_end:           trial_start + trial_length
+        price_change:        effective_date of the pending price mutation
+        charge:              the authorisation date, not the invoice date   ← Regulation E sense
+   }
+        ↓  cross-join requirements × resolved anchors, filter by `applies_when`
+[NOTICE SCHEDULE — one row per (subscriber, requirement), with the window and the citation]
+        ↓
+[Kill Bill (Apache-2.0) for the lifecycle  +  your own outbox for the sends]
+        ↓
+[Evidence ledger: what was sent, when, under which requirement id, at which catalogue version]
+```
+
+**Wiring notes, all measured.** Kill Bill is **Apache-2.0, 5,888★, pushed 2026-12-07** and owns the renewal
+date — it is the substrate. **Do not put the resolver inside it**: the catalogue is versioned
+(`data/VERSION` = `2026.11.01.1`) and the law changes faster than a billing engine's release cycle. **Pin the
+catalogue version in the evidence ledger** so that a notice sent in March can be defended against the rules as
+they stood in March. ⚠️ **Gate the build on `legal_review_status`: all 215 rows currently read `draft`.** Ship
+the engine, let counsel clear rows, and the gate becomes the client's audit trail.
+
+**Acceptance test — and this one is genuinely runnable, unlike most in this file.** The catalogue is 215 rows
+of public data with a citation and an effective date per row. **Build a fixture subscription per jurisdiction,
+resolve the five anchors, and assert that every reminder requirement whose `applies_when` matches produces
+exactly one scheduled notice inside its window.** No client, no personal data, no credential, no paid
+dependency. **This has not been run (see the gap register) and it is the cheapest high-value test on the plane.**
+
+## Pattern 119 — The German cancellation page, built once and shipped everywhere
+
+**Problem it solves.** Four regions regulate the same screen and two of them regulate it in opposite
+directions. **Colorado permits a retention offer on the cancellation page if a prominent immediate-cancel
+button sits beside it; Germany's § 312k, as read by the BGH in I ZR 200/25 (reported 2026-07-16), permits
+nothing on the confirmation page but the cancellation form and the confirm button.** Germany's rule is the
+strict superset, so there is exactly one page to build.
+
+```
+[Cancellation entry point — reachable from the app AND the website]
+   ⤷ BGH I ZR 243/25 (reported 2026-10-21): the button is required IN APPS, not only on the web
+   ⤷ first button labelled "Verträge hier kündigen" (or equally unambiguous)
+        ↓
+[Confirmation page — NOTHING on it but the form and the confirm button]
+   ⛔ no pause option   ⛔ no discount   ⛔ no "are you sure"   ⛔ no alternative plan
+   ⇒ this is what makes it lawful in Germany AND sufficient in Colorado, NYC and California
+        ↓
+[Channel-parity check: cancellation available through EVERY medium used to take consent]
+   ⤷ NYC 6RCNY5-110.1.c/d: as easy as the consent mechanism, and ONLINE even for in-person sign-ups
+   ⤷ Brazil Decreto 11.034 art. 14: every channel used for contracting, effect IMMEDIATE  (⚠️ sector scope)
+        ↓
+[Immediate termination + evidence row  →  the consent ledger of Pattern 120]
+```
+
+**Where the retention offer goes instead.** Not on the confirmation page — **before the cancellation flow
+starts, or after it completes**. The open-source uplift-modelling tools (`"retention offer"` on GitHub returns
+churn/uplift pipelines, not compliance tools) are usable **only** at those two points. ⇒ **Wiring an uplift
+model into the confirmation page is the single most likely way for a competent ML team to create a § 312k
+violation, and it is the default thing they will do.**
+
+## Pattern 120 — The consent ledger with a statutory retention clock
+
+**Problem it solves.** California § 17602 requires the enrolment consent record kept **three years, or one
+year after termination, whichever is longer**. Billing schemas in this KB delete subscription records with the
+subscription. **Nothing in open source implements this retention rule.**
+
+```
+[Enrolment — express affirmative consent BEFORE the first charge  (CA AB 2863, eff. 2025-07-01)]
+        ↓  append-only, NEVER updated in place, NEVER deleted with the subscription
+[ConsentRecord{subscriber, offer_terms_hash, medium, jurisdiction, consented_at, catalogue_version}]
+        ↓  `medium` is load-bearing: it is what the channel-parity duty is measured against
+[Retention policy: max(consented_at + 3y, terminated_at + 1y)  ← a computed, per-row expiry]
+        ↓
+[Disclosure bundle on demand: terms as shown, medium, timestamp, and the requirement ids satisfied]
+```
+
+⚠️ **Store the medium of consent, not just the fact of it.** NYC, California and Colorado all express the
+cancellation duty *relative to how the customer enrolled* — **a consent record without the medium cannot prove
+compliance with the duty that depends on it**, and a ledger deleted with the subscription is evidence
+destroyed before the retention period expires.
+
+## Pattern 121 — The Japan final-confirmation-screen gate (the one-day demo)
+
+**Problem it solves.** 特定商取引法 § 12-6 requires six items on the 最終確認画面 before a 定期購入 completes:
+**分量, 販売価格, 支払時期・方法, 引渡し時期, 申込期間 (where one exists), 撤回・解除に関する事項** — plus, for
+subscriptions, **the second-and-subsequent price and the total payable**. Reporting indicates **10 of 11
+dispositions since 2024 paired a final-screen violation with exaggerated advertising**, with **分量 and
+販売価格 the most-breached items**, and business-suspension orders in **March 2026**.
+
+```
+[Checkout final confirmation screen (the real one, rendered)]
+        ↓
+[Six-item assertion, one test per item, each naming § 12-6]
+   分量 · 販売価格 · 支払時期・方法 · 引渡し時期 · 申込期間 · 撤回・解除
+        + subscription-specific: 2nd-and-later price, total payable
+        ↓
+[Prominence check: the enforcement pattern is a LEGIBILITY failure, not an omission —
+ dispositions turn on the first-period price being emphasised and later prices set small and grey]
+        ↓
+[CI: screenshot diff + DOM assertions on every deploy]
+```
+
+⇒ ★★★ **This is the only artefact on the whole plane that is a rendered page rather than a scheduled notice —
+no clock, no anchor resolver, no scheduler.** It is testable in CI on day one and demonstrable to a client in
+an afternoon. **Start an APAC engagement here.** ⚠️ **All sourcing is Japanese trade press and consultancy
+blogs; the statute and the Consumer Affairs Agency's own publications were not read.**
+
+## Pattern 122 — The Australian pre-commencement build (the only runway on this plane)
+
+**Problem it solves.** Australia's Unfair Trading Practices regime commences **2027-07-01** with penalties to
+**A$100m**, covering **subscription traps** and **notification of renewals and of the end of introductory or
+discounted periods**. **Every other jurisdiction on this plane is already in force.** A client here can be
+built correctly rather than remediated — with roughly **seven months** of runway from this pass.
+
+```
+[Today → 2027-07-01]
+   1. Inventory: every auto-renewing SKU, every introductory/discounted period, every trial
+   2. Anchor resolver (Pattern 118) with the AU windows, FROM THE STATUTE — the CC-BY catalogue is
+      100% US (`non-US-prefixed keys: NONE`, measured), so AU windows must be sourced by hand
+   3. Cancellation page built to the German design (Pattern 119) — already a superset
+   4. Consent ledger (Pattern 120) running before commencement, so the first renewal after
+      2027-07-01 already has a provable enrolment record behind it
+   5. The general ban applies to CONDUCT on or after 2027-07-01 even for EARLIER supply
+      ⇒ the back book is in scope: remediate existing subscribers, not just new ones
+```
+
+⚠️ **Point 5 is the one a client will miss, and it is the expensive one:** the ban reaches conduct after
+commencement **even where the supply predates it**, so the existing subscriber base needs the same notices as
+new sign-ups. **Scope the back book in the first proposal or it becomes a change request.**
+
+## Pattern 123 — The licence and instrument gate, v12 (four new failure modes from this pass)
+
+**Problem it solves.** Four instruments that return plausible values instead of errors, all measured this pass.
+
+```
+BEFORE publishing any repository row:
+  1. EXISTENCE: git ls-remote --exit-code <url> HEAD   (NO -h)
+     ⛔ NEVER curl -sI  → 403 for a LIVE repo and 403 for an INVENTED one, confirmed twice
+     ✅ ALWAYS run ≥1 invented negative control in the same loop
+  2. METADATA: gh api -X GET search/repositories -f q='repo:<slug>'
+     ⛔ NOT gh api repos/{owner}/{repo} → HTTP 403, session-scope refusal, not a rate limit
+     ⚠️ HTTP 422 from the search substitute = UNMEASURED, not absent
+  3. LICENCE: 16 filename variants, read by BYTES (raw count + raw sha256), check for text
+     AFTER the grant (the carve-out form) — none found this pass, and it was looked for
+  4. ABSENCE: probe a LIST of control paths, require ≥1 HTTP 200 before affirming absence
+     ⛔ NOT .gitignore alone → 404 on two repos whose README.md returned 200
+     ✅ .gitignore, README.md, package.json, tsconfig.json, index.html, app.js, …
+  5. PUBLISH RAW FIGURES. A normalised hash fingerprints the normaliser too — and, newly,
+     the upstream TEMPLATE: rust's MIT is a different WORDING, not a different normalisation.
+```
+
+⚠️⚠️ **Pattern 123 was executed end to end this pass. Patterns 118–122 were NOT.** The honest statement is
+that **118 is the one with no excuse left**: its acceptance test needs only the 215-row public CC-BY dataset.
+
+## Anti-patterns added 2026-12-07 (pass 30)
+
+- ⛔ **Scoping the workstream as "click to cancel".** Sign-up is **74 of 215** requirements and cancellation is
+  **57**. A proposal built around the cancel button under-scopes the duty by roughly two thirds and gets
+  re-scoped in front of the client.
+- ⛔ **Wiring an uplift model into the cancellation confirmation page.** It is the default architecture a
+  competent ML team will reach for, the open-source retention toolchain is built for exactly it, and in Germany
+  it is a § 312k violation per BGH I ZR 200/25.
+- ⛔ **Quoting Brazil's Decreto 11.034 art. 14 to a retail client without checking the sector.** The right is
+  immediate and channel-complete and **generally does not reach streaming, apps, subscription clubs or gyms**.
+- ⛔ **Treating "no requirement in the catalogue" as "no duty".** **23 of 53 jurisdictions carry zero rows**,
+  including **Texas, Pennsylvania, Ohio, New Jersey and Washington** — and **ROSCA and FTC Act § 5 still reach
+  all of them**.
+- ⛔ **Shipping the CC-BY catalogue into a compliance decision unreviewed.** Every one of its 215 rows
+  self-declares `legal_review_status: "draft"`. **Use the field; do not ignore it.**
+- ⛔ **Searching this plane with its own obvious keyword.** `"auto-renewal"` → 371 repositories, **0 of the top
+  8 on-plane** (Freenom domain renewal at 3,324★, Let's Encrypt wrappers, SSL managers).
+- ⛔ **Citing `apache/ofbiz`.** Last pushed **2020-04-27**; its own description points to `ofbiz-framework`.
+
+## Method notes added 2026-12-07 (pass 30)
+
+- ★ **The census saved this pass from re-ploughing pass 8.** Before searching, 50-odd terms were censused across
+  the KB with `[\s\-–_]*` between words. **Food labelling looked virgin and was not** — `food labelling`
+  returned a pass-29 method note saying it *"turned out to belong to pass 8"*. **The plane that survived was the
+  second one tried**, and it survived because its zeros were contrasted against the KB's own vocabulary
+  (`subscription` 31, `recurring` 10, `membership` 6, `mandate` 91 — all attributed to other senses) rather than
+  taken at face value.
+- 🔴 **AND THE ACRONYM TRAP FIRED AGAIN, EXACTLY AS THE FLEET PREDICTED.** `PEAL` (Plain English Allergen
+  Labelling) censused at **15 occurrences — and all 15 are substrings of "repeal" and "appeal".** **Zero were
+  the acronym.** ⇒ **Never census an acronym. Census the phrase the KB would actually write.**
+- ★ **The normaliser, published so the number is reproducible.** `N` = drop lines matching `/copyright/i`;
+  collapse whitespace runs to one space; lowercase; keep `[a-z ]` only. Under `N`, **4 of 4 MIT specimens on
+  this plane give `47f1215a73ab`, length 851**, despite raw sizes of 1,065 / 1,070 / 1,082 B.
+- 🔴 **A HYPOTHESIS OF MINE DIED UNDER TEST, AND THAT IS THE POINT.** The `rust-lang/rust` positive control gave
+  a different normalised body (`c2b6a779db10`, length 878). **I hypothesised a missing copyright line and
+  tested it: rust's file has three copyright-matching lines, same as the others. FALSE.** The real cause is a
+  genuinely different upstream MIT **wording** (no `MIT License` title line). ⇒ **The fleet's "MIT constant" is
+  several numbers for TWO reasons — normaliser AND template. A control that diverges is not automatically a
+  broken control; it can be a different specimen, and only a test tells you which.**
+- ★ **Every instrument self-tested on a known positive AND a known negative before its output was believed.**
+  The trailing-newline check was run against a hand-made file with a newline and one without (`yes`/`no`
+  correctly) **before** being pointed at anything real — the fleet's catalogued failure mode is an instrument
+  that returns a plausible value instead of an error, and `ENDS_NL=no` on every file is exactly what a broken
+  check looks like.
+- ★ **Measure from the flat file when the nested one fights you.** My first `jq` paths against `laws.json`
+  returned **`requirement count: 0` and 53 null jurisdiction names** — **my schema guess, not the data's
+  fault.** The `counts` object (**215 / 36 / 53**) and `requirements.csv` (**215 rows**) reconcile exactly.
+  ⇒ **A zero from a path you guessed is not a measurement. Reconcile two independent views before publishing a
+  count.**
+- ⚠️ **Scope ≠ coverage, and the difference was only visible by counting.** The catalogue *declares* 53
+  jurisdictions; **only 30 carry a requirement row.** Reading `counts.jurisdictions` alone would have published
+  "53 US jurisdictions regulate auto-renewal", which is false by 23.
+- **Not done, declared:** no third-party repository was cloned or executed; no primary normative text was read
+  (`commission.europa.eu` does not resolve here); the platform-layer zeros are counted in READMEs, not source
+  trees.
