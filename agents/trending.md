@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,79 @@ updated: 2026-12-07
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-08 (pass 31) — the total-price plane: four repos in thirteen days, one created the day of this pass, and the plane's own statutory keyword belongs to the bond and electricity markets
+
+🆕 **New on the plane in the thirteen days before this pass — four of the nine, and one is hours old.**
+[twisha3/NudgeTrace](https://github.com/twisha3/NudgeTrace) was **created 2026-12-08, the day of this pass**
+(3.2 MB, 74 files, MV3 + TF-IDF, and the **only** repo on the plane naming India, Australia and Brazil
+together — 44/6/6 hits). [Kaustav23/quick-commerce-drip-pricing-tracker](https://github.com/Kaustav23/quick-commerce-drip-pricing-tracker)
+**2026-11-27**; [dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor](https://github.com/dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor)
+**2026-11-25**; [cagataycode/dark-pattern-detector](https://github.com/cagataycode/dark-pattern-detector)
+**2026-11-24**. [AndreaAcanfora/trapradar](https://github.com/AndreaAcanfora/trapradar) is from 2026-11-08.
+⇒ **Five of nine created inside five weeks. All nine are 0★. No repo on this plane has a single star or fork.**
+
+⚠️ **THE OWNER OVERLAP WITH LAST PASS, WHICH IS WORTH WATCHING RATHER THAN CELEBRATING.** The MIT auditor above
+is from **`dragonincjp-droid`, the same owner as pass 30's `us-click-to-cancel-auditor`** — both MIT, both
+created **2026-11-25**, both single-branch HTTP auditors naming US and UK instruments. ⇒ **One actor is
+assembling a family of consumer-protection auditors across adjacent planes.** 🔴 **And read what it actually
+weights before quoting it: `465` ×66 against `464` ×6. It is primarily a 16 CFR Part 465 *fake-review* auditor
+with drip pricing attached — not a pricing engine.**
+
+🔴🔴 **CONTAMINATION, AND FOR THE SECOND CONSECUTIVE PASS THE PLANE'S MOST NATURAL ENGLISH KEYWORD BELONGS TO A
+DIFFERENT INDUSTRY.**
+- **`all-in pricing`: phrase = 24 repositories, the same words unquoted = 1020. A 42× inflation**, so the
+  unquoted query is almost pure noise. **And the 24 real ones are not retail.** "All-in price" is a
+  **fixed-income** term — clean price plus accrued interest (`sihlangu-mthembu/rsa-bond-calculator`) — and an
+  **energy-tariff** term — spot + grid tariff + taxes + VAT (`x2q/evcc-elpriser`, `mateokadiu/wattslot`,
+  `Sikerdebaard/energyzero-all-in-gasprice`, `x2q/node-red-contrib-elpriser`). The remainder are travel and
+  ticket shopping aids, and the tail of the result set is a spam repository. **Not one of the 24 is a
+  merchant-side retail compliance tool.** ⇒ **This is the term California's own statute is named after in
+  commentary, and it retrieves nothing from the plane.**
+- **`junk fees`: 11 repositories, centre of gravity in HOUSING AND UTILITIES, not retail** — lease analysers
+  (`LeaseBuddy_TidalHack`, `ShaunJee/ClauseClear`), bill auditors (`BillSense-`, a telecom retention
+  negotiator), car-dealer pages. **Which matches where US enforcement actually went: the FTC prioritised hidden
+  fees in rental housing in 2026.**
+- ⇒ **The productive query for retail is `drip pricing` — 11 repositories, high on-plane fraction.** Pass 30
+  found `auto-renewal` owned by domain and TLS renewal; pass 31 finds this plane's keyword owned by bonds and
+  electricity. **Statutory terms of art are short generic noun phrases, and short generic noun phrases are
+  already taken.**
+
+🔴🔴 **THE LICENCE DEFECT, AND IT IS A FAILURE MODE THE FLEET HAS NOT RECORDED BEFORE.**
+[my788525/us-tenant-statutes-2026](https://github.com/my788525/us-tenant-statutes-2026) matched `junk fees`,
+**says `(MIT)` in its own description and titles its licence file `MIT License`** — and the API returns
+`NOASSERTION`. **The API is right, third consecutive fleet pass.** Its `LICENSE` is **437 B raw → 380 B
+normalised, md5 `34a3ff749335`, missing the MIT constant `745e05f91f85` by 652 bytes.** Reading the bytes shows
+why: the text **stops after the grant clause**, swapping the permission-notice requirement for a weaker
+*"subject to the above copyright notice."* and **omitting the whole warranty disclaimer and liability
+limitation**. 🔵 **Media pass 80's defect was text ADDED before the licence (a Commons Clause); this is
+mandatory text DELETED after it. A byte count sees "a short licence" and nothing more.** ⚠️ **It is also
+off-plane for retail** — landlord-tenant security deposits — **so it is named as a false positive and cited in
+no table.**
+
+🥇 **THE ONE ARTEFACT ON THE PLANE WORTH THE TRIP, AND GLOBANT MAY NOT USE IT.**
+`Kaustav23/quick-commerce-drip-pricing-tracker` carries **the only typed, clause-cited encoding of India's 13
+prohibited dark patterns in existence** — frozen dataclasses with an `annexure_clause` field per pattern
+(drip pricing = **Annexure 1, Clause 2**; basket sneaking = **Clause 3**), a genuinely India-shaped fee
+taxonomy (`rain_surge_fee`, `small_cart_fee`, `packaging_fee`, `platform_fee`, `handling_fee`) and
+`GST_RATE_ON_SURCHARGES = 0.18`. **It has NO LICENCE FILE.** ⇒ **Specification only, re-implemented
+(`Pattern 128`).** 🔵 It also supplied a datum the trade press did not: **an August 2026 Rajya Sabha disclosure
+recording the CCPA penalising nine platforms ~₹20 lakh total, ₹7 lakh of it on Zepto Marketplace.**
+
+🔴 **NINE IMPLEMENTATIONS, ZERO THAT RENDER A LAWFUL PRICE — SECOND CONSECUTIVE PLANE WITH THAT SHAPE.** Eight
+of the nine detect violations from outside the merchant (extensions, scrapers, graders, a Yale Law School
+research storefront); the ninth, `imonroe/fee-clear`, is a **paid SaaS assessment funnel** — Stripe checkout,
+an `UnlockReportButton`, a `pricing/` page, and a `competitive_analysis/` folder profiling **Termly, iubenda
+and OneTrust** — **also with no licence file**, despite holding the **deepest engagement with the California
+statute anywhere in open source** (`SB 478` ×72, `California` ×114, `mandatory` ×178). ⇒ **Pass 30 called the
+cancellation commons "nine ways to catch a violation and zero ways to comply." Two planes, disjoint authors,
+same result ⇒ a property of the duty class: a breach visible from outside the merchant recruits adversarial
+supply, because a detector needs no access and a renderer needs the cart.**
+
+⚠️ **`CCPA` IS A HOMONYM AND IT WILL COST THE NEXT PASS A DAY.** In this corpus it is **India's Central
+Consumer Protection Authority**, not the California Consumer Privacy Act — 120 occurrences in the India
+tracker, every one checked referring to the Indian body. **Same class of trap as the `CONAR` collision media
+pass 80 found across Brazil, Chile and Mexico.**
 
 ## 2026-12-07 (pass 30) — the cancellation plane: three contamination traps, one inherited instrument rule falsified, and the plane's own English name is the wrong name for it
 

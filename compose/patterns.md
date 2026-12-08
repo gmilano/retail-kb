@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -5113,3 +5113,211 @@ that **118 is the one with no excuse left**: its acceptance test needs only the 
 - **Not done, declared:** no third-party repository was cloned or executed; no primary normative text was read
   (`commission.europa.eu` does not resolve here); the platform-layer zeros are counted in READMEs, not source
   trees.
+
+## Pattern 124 — The typed charge taxonomy and the nine-jurisdiction conformance table (the flagship of this plane, and it is executable)
+
+**Problem it solves:** `intel/trends.md` #1 — one cart is lawfully **four different headline numbers** under
+**three different transforms**, and no repository or platform implements more than one.
+
+**The artefact ships in this repo.** `compose/pass31_allin_renderer.py` (112 lines, pure stdlib, no
+dependencies) was **written and executed during pass 31**; the output quoted throughout this pass is its
+actual stdout, reproducible with `python3 -I compose/pass31_allin_renderer.py`.
+
+**The taxonomy — this is the reusable part, not the rule table.** A charge is
+`Charge(kind, label, amount_min, amount_max, avoidable, payee)` where:
+
+- `kind` ∈ `item | service | admin | booking | handling | delivery | gov_tax | card_surcharge | optional`
+- `avoidable` — can the consumer escape it **without buying something else or taking a membership**? (CMA209's
+  test, and the one that decides UK inclusion)
+- `payee` ∈ `merchant | platform | courier | government` — **the dimension Brazil's Portaria 61/2026 requires
+  and no commerce platform exposes**
+- `amount_max` — present only for a **variable** charge, and it is what Massachusetts' `max()` reads
+
+**Wire it:**
+
+1. Map the platform's line items onto `Charge`. On **Medusa** this is where the existing `tax_inclusive`
+   machinery (320 code hits) supplies `gov_tax` for free; everything else is net-new.
+2. `render(cart, jurisdiction)` returns `(transform, {headline, adjacent_charges?, payee_split?, uses_ceiling})`.
+3. Assert the conformance table in CI. **The nine-jurisdiction table is a fixture, not a judgement call** —
+   when a rule changes you change one `include` set and the test tells you which storefronts move.
+
+**Acceptance test, and it was actually run:** the eight-line reference cart must produce
+**`{2230, 2400, 2780, 3030}`** and **`{AGGREGATE, ADJACENT, DECOMPOSE}`**. Pass 31 ran it and it does.
+⚠️ **The rule table encodes my reading of secondary sources, because no primary normative host resolves in
+this environment (see Method notes). The *mechanism* is verified; each `include` set must be re-derived from
+statute before client delivery.**
+
+## Pattern 125 — The Massachusetts `max()` gate (the cheapest unit test on the plane)
+
+**Problem:** 940 CMR 38.00 defines Total Price as the **maximum price a consumer must pay**. Every other
+aggregate jurisdiction is satisfied by the configured value. **Nothing in open source implements this.**
+
+**Recipe:** for every charge where `amount_max is not None and amount_max != amount_min` — surge, fuel,
+seasonal delivery, weight-banded handling — Massachusetts takes the ceiling.
+
+```
+assert render(cart, "US-MA").headline  == 2780   # surge enters at 250
+assert render(cart, "UK").headline     == 3030   # surge enters at 100, tax enters at 400
+assert render(cart, "US-CA").headline  == 2230   # surge at 100, tax and shipping out
+```
+
+⇒ **One operator, three different numbers.** Ship this as a single CI assertion before building anything
+else; it is the fastest proof to a US client that a per-jurisdiction renderer is not optional.
+**Safe harbour to check first:** 940 CMR 38.00 grants auto dealers compliance via 940 CMR 5.02/5.03/5.04, and
+a **June 2026 AG advisory** states that listing a doc fee separately from the advertised price does **not**
+comply even if prominently disclosed.
+
+## Pattern 126 — The Medusa tax-inclusive extension (cheapest path to the EU/UK/MX/IN rule)
+
+**Why Medusa:** `tax_inclusive` appears **320 times** in its code — the heaviest tax-inclusive implementation
+of the twelve platforms measured. **The EU/UK/India/Mexico rules need tax inside the displayed total, which
+Medusa already does.**
+
+**Wire it:** extend the existing tax-inclusive price computation with the `Charge` taxonomy from
+`Pattern 124`, adding only `avoidable` and `payee`; keep Medusa's tax path untouched. ⇒ **Germany, the UK,
+India and Mexico fall out of a primitive that already exists.** ⚠️ **Medusa is `NOASSERTION` at the repo root
+(37,700★). Read the licence per package before delivery** — this is the same caution pass 30 recorded.
+
+## Pattern 127 — The Vendure proprietary plugin (the only clean commercial door in the platform layer)
+
+**The licence fact that makes it work:** Vendure is **dual-licensed GPLv3-or-commercial** and its `LICENSE.md`
+carries an **additional permission under GPL v3 section 7** (`plugin-exception.txt`) expressly allowing
+**plugins to be distributed under a different licence**. Of twelve platforms measured, it is the only one
+publishing such a carve-out.
+
+**Recipe:** ship the `Pattern 124` renderer as a **Vendure plugin**, proprietary, delivered per client; the
+GPLv3 core is untouched and no copyleft reaches the client's codebase.
+⚠️ **I read `LICENSE.md` (1,861 B → 1,818 B normalised, md5 `94a26a3eb0a4`) but did NOT fetch
+`plugin-exception.txt`. Read it before pricing the engagement — the exception's scope is the whole value of
+this pattern.** 🔵 Vendure is live at **394 refs** even though `gh api search/repositories` omits it entirely.
+
+## Pattern 128 — The India annual compliance certificate (the only generatable deliverable on this plane)
+
+**Why this is different from everything else here:** on this plane the duty is discharged by printing a number
+and leaves **no artefact behind** — nothing is filed. **India is the exception.** The September 2026
+E-Commerce Rules amendment requires an **annual self-audit** against the CCPA 2023 Guidelines **and a
+prominently displayed certificate of compliance**.
+
+**Wire it:**
+
+1. Take the 13-pattern structure from `Kaustav23/quick-commerce-drip-pricing-tracker` as a **specification
+   only** — ⛔ **it has NO LICENCE FILE; do not vendor its code.** Re-implement the typed definitions, citing
+   Annexure 1 clause numbers (drip pricing is **Clause 2**, basket sneaking **Clause 3**).
+2. Run `Pattern 124` with `jurisdiction="IN"` over the live catalogue; any charge with
+   `revealed_at_checkout == True` is a Clause 2 finding.
+3. Emit the dated self-audit record and the displayable certificate.
+
+**Commercial note:** enforcement is real and named — an **August 2026 Rajya Sabha disclosure** records **nine
+platforms penalised ~₹20 lakh total**, including **₹7 lakh on Zepto Marketplace**, plus BookMyShow and IndiGo.
+⚠️ **Sources conflict on whether the annual audit runs from 2027-01-01 or the advisory window closes
+2026-12-31, and cite rule 4(9) vs 4(15). Resolve before dating a certificate.**
+
+## Pattern 129 — The Brazil payee-split renderer (the one transform nothing implements)
+
+**Problem:** Senacon **Portaria 61/2026** requires transport/delivery intermediation platforms to publish, per
+transaction, the **total paid** and its split into the **platform's share**, the **courier's share**
+(including tips and extras) and the **establishment's share**. **No commerce platform exposes a payee
+dimension on a charge; no repository implements this.**
+
+**Recipe:** the `payee` field of `Pattern 124` *is* the implementation — `render(cart, "BR")` returns
+`payee_split` directly. In the reference cart: `{merchant 2000, platform 230, courier 400, government 400}`.
+
+⇒ 🔴 **Sell this with `Pattern 124`, never alone, and state the collision explicitly: an aggregate-only
+display is lawful in Mexico and unlawful in Brazil; a decomposed display is required in Brazil and
+insufficient as a headline everywhere else. A LATAM programme covering both countries needs both renderings of
+the same cart.** Dates to put in the proposal: published **2026-03-24**, adequação closed **2026-04-23**,
+enforcement since **2026-04-24**.
+
+## Pattern 130 — The Australian adjacency layout (nineteen months of runway, and it is a layout problem)
+
+**Problem:** the Unfair Trading Practices Act 2026 (Royal Assent reported **2026-07-06**, commencement
+**2027-07-01**) requires mandatory transaction-based charges to be shown **at the same time as, and close to,
+the base price — legibly, prominently, unambiguously**. **It does not require them summed.** Payment
+surcharges and supplier-borne taxes are out of scope.
+
+**Recipe:** `render(cart, "AU")` returns a GST-inclusive base (**2400**) plus an `adjacent_charges` map; the
+deliverable is a **layout contract plus a visual-regression test**, not an arithmetic one — the only
+jurisdiction on this plane where that is true.
+
+⇒ 🟢 **This is the longest pre-commencement window on any live plane in this KB. It is the one jurisdiction
+where a build can be finished, tested and shipped before the duty bites** — the same argument `Pattern 122`
+made for Australia on the cancellation plane, now available again on a second plane.
+
+## Anti-patterns added 2026-12-08 (pass 31)
+
+- ⛔ **Do not sell a single "all-in price" field.** Four distinct lawful numbers over nine jurisdictions,
+  measured. A single global field is wrong in at least five of them.
+- ⛔ **Do not assume the US rules are the easy ones.** The platform primitive that exists (`tax_inclusive`)
+  serves Mexico, Germany, the UK and India. The one that does not exist (`mandatory fee`, **0 hits in all five
+  platforms searched**) is what California and Massachusetts turn on. **Sequencing a multi-region programme
+  US-first is sequencing it hardest-first.**
+- ⛔ **Do not cite 16 CFR Part 464 to a retail client as covering them.** Its "covered good or service" is
+  **live-event tickets or short-term lodging**. For retail goods the federal hook is FTC Act § 5 deception,
+  and the operative text is a **state** statute.
+- ⛔ **Do not vendor any of the five unlicensed repositories on this plane**, including the three largest and
+  the only typed encoding of India's 13 patterns. **Specification only, re-implemented.**
+- ⛔ **Do not treat `fee-clear` as a library.** 94 files, Stripe checkout, paid report unlock, a `pricing/`
+  page and a `competitive_analysis/` folder profiling Termly, iubenda and OneTrust. **It is a competitor, and
+  it has no licence file.**
+- ⛔ **Do not search this plane with `all-in pricing` unquoted** (1020 hits, 42× inflated) **or with
+  `junk fees`** (housing and utilities). **`drip pricing` as a phrase is the productive query.**
+- ⛔ **Do not grep `fee` without word boundaries.** `grep -ioF fee` returned three hits across the platform
+  READMEs that were **"might fe*el*"** and **"*Fee*dback portal" ×2**. Word-boundary `\bfees?\b` gives 11
+  zeros and one 4.
+- ⛔ **Do not read `CCPA` as Californian on a retail-compliance corpus.** 120 of 120 checked occurrences in the
+  India tracker mean the **Central Consumer Protection Authority**.
+
+## Method notes added 2026-12-08 (pass 31)
+
+- ✅ **SOMETHING WAS FINALLY EXECUTED, and this closes pass 30's gap-register item 15** ("nothing was executed
+  and no acceptance test was run — eighth-plus consecutive pass in this fleet"). `Pattern 124`'s renderer was
+  written, run, **corrected after its first run**, re-run, and committed to this repo at
+  `compose/pass31_allin_renderer.py` so the next pass can re-run it rather than trust it.
+  🔴 **The first run was WRONG and the correction is the most instructive part**: it excluded VAT from the UK
+  total, producing five distinct numbers. **A German-language source (PAngV: the *Gesamtpreis* must include VAT
+  and all other price components) revealed the error**, the table was fixed, and the corrected run gives four.
+  ⇒ **An English-only reading got the base case wrong — the same lesson media pass 80 recorded in a different
+  industry, now reproduced here.**
+- 🔴🔴 **A LICENCE RECALLED IS A LICENCE INVENTED. I wrote eleven platform licences from memory and five were
+  wrong** (Spree asserted AGPL-dual, actually **BSD-3-Clause** — the error would have disqualified a usable
+  platform; WooCommerce GPL-3.0 → **GPL-2.0**; Odoo LGPL-3.0 → **NOASSERTION**; PrestaShop OSL-3.0 →
+  **NOASSERTION**; nopCommerce GPL-3.0 → **NOASSERTION**). **45% error rate on facts that decide shippability.**
+  All are corrected in `repos/foundations.md` with the wrong values recorded so no later pass re-inherits them.
+- 🟢 **The normalised-hash rule from media pass 80 replicates exactly in a second industry.** Three MIT
+  licences at **1,072 / 1,082 / 1,062 raw bytes** — three different counts — all collapse to **1,032 B,
+  md5 `745e05f91f85`**, the same constant media measured. **Licence identity is the normalised hash; byte
+  counts move with the holder's name.**
+- 🔴 **And it caught a failure mode the fleet had not recorded: mandatory text REMOVED.**
+  `my788525/us-tenant-statutes-2026` is titled `MIT License`, described as `(MIT)`, and normalises to
+  **380 B / md5 `34a3ff749335`** — missing the constant by 652 B. It **drops the permission-notice requirement
+  and the entire warranty disclaimer and liability limitation.** Media's defect was text *added* before the
+  licence (Commons Clause); this is text *deleted* after it. **Both invisible to a byte count. The API's
+  `NOASSERTION` was right for the third consecutive fleet pass.**
+- ⛔ **`search/repositories` UNDER-reports, not just over-reports.** `vendure-ecommerce/vendure` has **394
+  refs** and a 200-OK README, and the search API returns only `vendure-ecommerce/.github` for it. **Media
+  pass 80 caught the API reporting metadata for 0-ref repos; this is the inverse.** ⇒ **`git ls-remote -h` is
+  still the only liveness instrument not yet caught lying — 14 live / 0 dead against 2 bogus controls at 0
+  refs this pass.**
+- 🔴 **`curl -sI` remains a dead channel — fourth consecutive pass.** The scheduled prompt still prescribes it.
+  Used instead: `git ls-remote -h` for liveness, and `curl -s -o FILE -w '%{http_code}'` on
+  `raw.githubusercontent.com/<slug>/HEAD/<file>` — **status only, never body length** (the 14-byte
+  `404: Not Found` body trap healthcare c27 fell into). All twelve platform READMEs returned a real **200**.
+- 🟢 **The README-surface limit pass 30 flagged is now quantified: it has false negatives AND true negatives.**
+  On tax the README said 0 and the code said **320** (false negative). On mandatory fees both said **0** (true
+  negative). ⇒ **A README zero becomes evidence of absence only once a code search agrees.** Going one level
+  deeper with `gh api search/code ... repo:<slug>` is cheap and is the direct improvement on pass 30's method.
+- ⛔ **Third-party test execution was DENIED by this session's policy.** `Kaustav23/quick-commerce-drip-pricing-tracker`
+  ships `tests/test_verdict_engine.py`; I vetted it first (no `os`, `subprocess`, `socket`, network, `eval`,
+  `exec`, `pickle` or env access anywhere — pure dataclasses/`re`/`math`/pandas) and the run was still refused.
+  **I did not work around it.** I read the engine statically instead and wrote my own implementation, which is
+  the better artefact anyway because it is ours to licence. ⇒ **Next pass: the measurement that remains unrun
+  is this plane's *detection* side, and it needs a sanctioned way to execute third-party tests.**
+- ⛔ **NO PRIMARY NORMATIVE TEXT WAS OPENED — and this pass finally has the REASON rather than the confession.**
+  Five-plus consecutive fleet passes have declared this gap without diagnosing it. **The cause is the network
+  policy: `www.ecfr.gov`, `oag.ca.gov` and `commission.europa.eu` all fail DNS resolution in this session**
+  (`getaddrinfo ENOTFOUND`), so 16 CFR 464, the California AG's SB 478 guidance and COM(2026) 1100 final are
+  unreachable **by any tool here**, not merely unvisited. ⇒ 📌 **This is an environment fix, not a diligence
+  fix. Allow-listing `ecfr.gov`, `oag.ca.gov`, `commission.europa.eu`, `gov.uk`, `mass.gov` and
+  `gesetze-im-internet.de` would convert the fleet's longest-standing recurring gap into a solved problem in
+  one configuration change.** A broader probe of which hosts resolve was itself blocked by policy, so the list
+  above is the three measured failures, not the boundary.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2447,3 +2447,72 @@ into state and municipal law.** The newest repo on the plane names a *city* ordi
 discover that your checkout is illegal, and none to make it legal.** Pass 28 found a 47-to-1 split between the
 read side and the write side of a register; pass 29 found the repairer's side built and the seller's side empty.
 **This pass is the sharpest instance yet of the same shape: the auditor's side is 9, the obligated side is 0.**
+
+## 2026-12-08 (pass 31) — the total-price & mandatory-fee disclosure plane: nine implementations, every one of them points at the merchant, and the only structured encoding of the one enforcing regulator's rules has no licence
+
+**The plane.** Whether the first price a shopper sees is the price they pay. Trade press calls it *junk fees*;
+statute calls it *total price* (16 CFR 464, 940 CMR 38), *all-in pricing* (SB 478 commentary), *Gesamtpreis*
+(PAngV), *monto total a pagar* (LFPC art. 7 Bis) and *drip pricing* (CCPA 2023, DMCC s.230). **This KB had
+never measured it: `junk fee` returned 0 hits across all eight files before this pass, `total price` 1, and all
+four hits for `drip pricing` were entries in an earlier pass's grep keyword list rather than prose.**
+
+### The supply, measured by cloning all of it
+
+**Nine repositories carry real work on this plane. All nine were cloned and read; none was taken on API
+metadata.** Columns are measured, not reported: licences by normalised hash (see below), term counts by
+`grep -rioF` over the working tree excluding `.git`.
+
+| What the implementation actually does | Repo | Licence as measured | Size | On-plane evidence counted in its own tree |
+|---|---|---|---|---|
+| 🥇 **Broadest jurisdiction coverage on the plane** — HTTP-only auditor, no browser driver | [dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor](https://github.com/dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor) | **MIT** · `LICENSE` 1,082 B raw → **1,032 B norm, md5 `745e05f91f85`** | 692 KB / 29 files | `DMCC` ×135 · `16 CFR` ×48 · `465` ×66 · `464` ×6 · `CMA` ×46 · `SB 478` ×12 · `940 CMR` ×4 · `ROSCA` ×7 |
+| 🥇 **The only typed, clause-cited encoding of India's 13 prohibited patterns** — and it cannot be used | [Kaustav23/quick-commerce-drip-pricing-tracker](https://github.com/Kaustav23/quick-commerce-drip-pricing-tracker) | ⛔ **NO LICENCE FILE** | 388 KB / 10 files | `CCPA` ×120 · `drip` ×102 · `dark pattern` ×49 · frozen dataclasses with `annexure_clause` per pattern |
+| **Deepest engagement with the California statute anywhere in open source** — and it is a product, not a library | [imonroe/fee-clear](https://github.com/imonroe/fee-clear) | ⛔ **NO LICENCE FILE** | 1,456 KB / 94 files | `mandatory` ×178 · `California` ×114 · `junk fee` ×75 · `SB 478` ×72 · `drip` ×50 · `total price` ×45 · `464` ×28 · `1770` ×11 |
+| **Only repo that names three regions at once** (India, Australia, Brazil) | [twisha3/NudgeTrace](https://github.com/twisha3/NudgeTrace) | ⛔ **NO LICENCE FILE** | 3,232 KB / 74 files | `drip` ×65 · `India` ×44 · `dark pattern` ×37 · `Australia` ×6 · `Brazil` ×6 · `464` ×6 · `465` ×5 |
+| Browser extension, Manifest V3, detection performed locally | [AndreaAcanfora/trapradar](https://github.com/AndreaAcanfora/trapradar) | **MIT** · `LICENSE` 1,072 B raw → **1,032 B norm, md5 `745e05f91f85`** | 356 KB / 23 files | `dark pattern` ×12 · `drip` ×3 |
+| **An agent skill rather than an app** — audits a storefront against EU/UK/US prohibitions | [kinerette/claude-code-ecommerce-dark-patterns](https://github.com/kinerette/claude-code-ecommerce-dark-patterns) | **MIT** · `LICENSE` 1,062 B raw → **1,032 B norm, md5 `745e05f91f85`** | 328 KB / 13 files | `DMCC` ×30 · `16 CFR` ×16 · `California` ×15 · `drip` ×14 · `dark pattern` ×13 · `ROSCA` ×9 |
+| Chrome extension; highest raw `drip` density of any repo measured | [cagataycode/dark-pattern-detector](https://github.com/cagataycode/dark-pattern-detector) | ⛔ **NO LICENCE FILE** | 684 KB / 26 files | `drip` ×194 · `dark pattern` ×16 |
+| Web agent built for a vendor hackathon | [Vamp6969/darksight](https://github.com/Vamp6969/darksight) | ⛔ **NO LICENCE FILE** | 332 KB / 15 files | `drip` ×12 · `CCPA` ×9 · `dark pattern` ×8 |
+| **Academic instrument, not a tool** — storefront built for Yale Law School drip-pricing research | [eric-sun92/surveyALP](https://github.com/eric-sun92/surveyALP) | ⛔ **NO LICENCE FILE** | 6,472 KB / 82 files | `CMA` ×44 · `drip` ×28 · last pushed **2024-01-17**, the only pre-2025 repo on the plane |
+
+**All nine are 0★.** Every URL above re-resolved by `git ls-remote -h` against two bogus controls: **14 live,
+0 dead, controls 0 refs** (see method notes in `compose/patterns.md`).
+
+### 🔴🔴 The finding that decides whether Globant can use any of it
+
+**Every one of the nine detects a violation. Not one renders a lawful price.** Eight are consumer-side or
+auditor-side (extensions, scrapers, graders, a research storefront); the ninth, `fee-clear`, is a paid SaaS
+assessment funnel — it ships `app/api/stripe/create-checkout-session/route.ts`, an `UnlockReportButton`, a
+`pricing/` page and a `competitive_analysis/` folder profiling Termly, iubenda and OneTrust. **There is no
+merchant-side library on this plane in any licence, anywhere.**
+
+⇒ **This is the second consecutive plane in this KB with that exact shape.** Pass 30 recorded the cancellation
+commons as *"nine ways to catch a violation and zero ways to comply."* This plane is nine and zero again, on a
+different duty, with a disjoint set of authors. **Two independent instances make it a property of the duty
+class, not of one plane: an obligation whose breach is visible from outside the merchant's systems recruits
+adversarial supply, because a detector needs no access and a renderer needs the cart.**
+
+### 🔴 The licence defect of this pass, and it is a failure mode the fleet has not yet recorded
+
+[my788525/us-tenant-statutes-2026](https://github.com/my788525/us-tenant-statutes-2026) matched the plane's
+keyword, **states `(MIT)` in its own description, titles its licence file `MIT License`** — and the GitHub API
+returns `NOASSERTION`. **The API is right, for the third consecutive fleet pass.** Its `LICENSE` is **437 B
+raw → 380 B normalised, md5 `34a3ff749335`**, which **misses the MIT constant `745e05f91f85` by 652 bytes**.
+Reading it shows why: the text stops dead after the grant clause, replacing the permission-notice requirement
+with the weaker *"subject to the above copyright notice."* and **omitting the entire warranty disclaimer and
+liability limitation**.
+
+🔵 **This is a new failure mode. Media pass 80's carve-out defect was text ADDED before the recognised licence
+(a Commons Clause). This is mandatory text REMOVED from the end.** Both are invisible to a byte count — 437 B
+reads as "a short licence" — and both are caught instantly by the normalised hash. ⚠️ **And it is the worst
+clause to lose on this particular artefact: the repo is a dataset of statutory deadlines a client would rely
+on, and the licensor has not disclaimed warranty on it.** The repo is also **off-plane for retail** — it is
+landlord-tenant security deposits — so it is named here as a false positive and **no row above cites it**.
+
+### 🔵 Where the plane's real agent opportunity sits
+
+The duty is a **rendering** duty, which is unusual for this KB: it is discharged at the moment a price is
+printed, not by filing an artefact with anyone. Nothing has to be submitted, so there is no form to generate
+and no portal to integrate — **which is precisely why the commons built detectors instead.** The engineerable
+asset is the **rule table plus a renderer**, and this pass built and executed one (`Pattern 124`): nine
+jurisdictions, **four distinct lawful headline numbers for one identical cart, under three different
+transforms**. No repository above implements more than one transform.

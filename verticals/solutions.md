@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1793,3 +1793,76 @@ The tier is usable as a substrate and useless as a compliance answer. **Build th
 anchor resolver beside the billing engine, never inside it** — the statutory retention clock (three years, or
 one year past termination, whichever is longer, in California) outlives subscription records in every billing
 schema this KB has looked at, and a ledger that is deleted with the subscription is evidence destroyed.
+
+## 2026-12-08 (pass 31) — the total-price & mandatory-fee plane: the platform layer already owns the tax arithmetic this duty needs, owns the cart the duty is rendered from, and has no field anywhere for the one charge type the Anglo statutes turn on
+
+**Why this plane lands on the platform layer harder than most in this KB.** Every previous plane here ended in
+an artefact filed with somebody — a register, a return, a screen, a notification. **This duty is discharged by
+printing a number.** There is no portal, no form and no counterparty. ⇒ **The platform that renders the price
+*is* the compliance surface. You cannot bolt this on beside the commerce platform; it has to be inside it.**
+
+### What the real platforms ship, measured this pass
+
+Twelve platforms' READMEs fetched from `raw.githubusercontent.com/<slug>/HEAD/README.md` (**all HTTP 200**),
+then the same concepts searched in code via `gh api search/code`. Licences are API `spdx_id` read this pass,
+or normalised hashes of bytes fetched this pass — **not recalled** (see the correction table in
+`repos/foundations.md`; I got five of eleven wrong from memory before measuring).
+
+| Platform | Licence as measured | ★ | Has the tax primitive? | Has the mandatory-fee primitive? |
+|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | NOASSERTION | 37,700★ | ✅ **`tax_inclusive` ×320** | ⛔ `"mandatory fee"` ×0 |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** | 15,879★ | ✅ `tax_inclusive` ×86 | ⛔ ×0 — its `fees` concept is customs duties + its own platform fees |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-2.0** | 10,623★ | ✅ `tax_inclusive` ×9, **`price_includes_tax` ×2 (a real setting)** | ⛔ ×0 |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | 23,640★ | ⛔ ×0 | ⛔ ×0 — but `"total price"` ×23, the highest of the five |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | **GPL-3.0 OR Vendure Commercial**, + **GPL §7 plugin exception** | 394 refs (★ unobtainable: `search/*` omits this repo entirely) | ⛔ ×0 | ⛔ ×0 |
+| [odoo/odoo](https://github.com/odoo/odoo) | **NOASSERTION** | 56,374★ | not searched | not searched |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT** | 28,491★ | not searched | not searched |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | **NOASSERTION** | 10,192★ | not searched | not searched |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | **NOASSERTION** | 9,276★ | not searched | not searched |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | **MIT** | 8,579★ | not searched | not searched |
+| [solidusio/solidus](https://github.com/solidusio/solidus) | **BSD-3-Clause** | 5,350★ | not searched | not searched |
+| [shopware/shopware](https://github.com/shopware/shopware) | **MIT** | 3,489★ | not searched | not searched |
+
+⚠️ **Stated so nobody over-reads the table: the last seven rows were measured for licence, stars and README
+only. The code search was run on five platforms, not twelve.** `not searched` means exactly that.
+
+### ⇒ The platform-tier conclusion, and it reverses the intuition an Anglophone team will bring
+
+★★★ **The open platform layer has built the half of this duty that serves tax authorities and none of the half
+that serves shoppers.** `tax_inclusive` is a first-class, heavily-used concept — **320 hits in Medusa alone** —
+because VAT/GST-inclusive display has been required in the EU, UK, India and Mexico for years and the
+platforms had to support it to sell there. **`"mandatory fee"` is an exact zero in all five platforms
+searched.**
+
+**So the ranking of implementation cost by jurisdiction is the opposite of what it looks like:**
+
+| Jurisdiction | What its rule needs | Cost on today's platforms |
+|---|---|---|
+| **Mexico** (LFPC art. 7 Bis), **Germany/EU** (PAngV, PID 98/6/EC), **India** (GST-inclusive display) | tax inside the displayed total | 🟢 **Cheap — the primitive exists and is mature** |
+| **UK** (DMCC s.230 + CMA209) | tax **and** admin/service/booking/delivery inside the headline | 🟠 **Half built** — tax yes, fee types no |
+| **California** (Civ. Code 1770(a)(29)), **Colorado**, **Oregon**, **Connecticut** | mandatory non-tax fees in, tax and reasonable shipping out | 🔴 **Expensive — requires a charge type the data model does not have** |
+| **Massachusetts** (940 CMR 38.00) | the **maximum** price, i.e. `max()` over any variable fee, not `sum()` of a representative one | 🔴🔴 **Most expensive — a different operator, not a different field** |
+| **Australia** (UTP Act 2026, from 2027-07-01) | base price and mandatory charges shown **adjacently** | 🔴 **No platform has an adjacency concept at all** |
+| **Brazil** (Senacon Portaria 61/2026) | the total **and** its split by payee | 🔴 **No platform exposes a payee dimension on a charge** |
+
+⇒ **The sellable observation: a retailer who already trades lawfully in Germany and Mexico is not "most of the
+way there" for California. The German build used a primitive that exists; the Californian build needs one
+invented.** This is the inverse of how multi-region commerce programmes are normally sequenced.
+
+### 🥇 The one platform-layer door that is actually open
+
+**Vendure is dual-licensed GPLv3-or-commercial and carries an additional permission under GPL v3 section 7
+(`plugin-exception.txt`) that expressly permits plugins under a different licence.** Of the twelve platforms,
+it is the only one publishing an explicit extension carve-out. ⇒ **A proprietary total-price renderer can ship
+as a Vendure plugin without touching the GPLv3 core** (`Pattern 127`). On **Medusa** the door is different and
+also open: **NOASSERTION at the repo root, but the `tax_inclusive` machinery is the thing worth extending**,
+and the licence must be read per package before anything is delivered (`Pattern 126`). ⚠️ **I did not read
+`plugin-exception.txt`; its scope is reported from `LICENSE.md`'s own description and must be verified.**
+
+### ⛔ The platform gap this plane leaves, stated as a gap
+
+**No open commerce platform models a charge as `(amount, avoidable, payee, variable?)`** — and those four
+properties are precisely what all nine jurisdictions' rules read. Until a charge carries them, every
+jurisdiction's renderer is a bespoke query over untyped line items. **That typed taxonomy, not a UI component,
+is the reusable asset on this plane**, and `Pattern 124` ships it together with the executed nine-jurisdiction
+conformance table.

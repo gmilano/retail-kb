@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,75 @@ updated: 2026-12-07
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-08 (pass 31) — the total-price infrastructure plane: the open platform layer has built the tax half of this duty 320 times over and the mandatory-fee half exactly zero times
+
+**Measured this pass two ways on purpose, because pass 30 flagged that a `README.md` is a marketing surface and
+this pass tested that limit.** Twelve platform READMEs fetched from
+`raw.githubusercontent.com/<slug>/HEAD/README.md` — **all HTTP 200, status checked, body length never used as
+evidence** — then the same concepts searched inside the code with `gh api search/code ... repo:<slug>`.
+
+| Platform | Licence as measured this pass | ★ | README `\bfees?\b` | code `"total price"` | code `"tax_inclusive"` | code `"mandatory fee"` |
+|---|---|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | NOASSERTION | 37,700★ | 0 | 9 | **320** | **0** |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause | 23,640★ | 0 | **23** | 0 | **0** |
+| [spree/spree](https://github.com/spree/spree) | BSD-3-Clause | 15,879★ | **4** | 3 | **86** | **0** |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | GPL-2.0 | 10,623★ | 0 | 22 | 9 | **0** |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | GPL-3.0 OR Vendure Commercial, + GPL §7 plugin exception | ★ unobtainable | 0 | 0 | 0 | **0** |
+
+⇒ ★★★ **`"mandatory fee"` is an EXACT ZERO in all five platforms searched, while `tax_inclusive` runs to 320 in
+Medusa and 86 in Spree, and WooCommerce ships the real `price_includes_tax` setting.** The open commerce layer
+built the half of the all-in price duty that serves **tax authorities** — because VAT/GST-inclusive display has
+been mandatory in the EU, UK, India and Mexico for years and the platforms had to support it to sell there —
+and **none** of the half that serves shoppers.
+
+🔴 **CONSEQUENCE, AND IT INVERTS HOW A MULTI-REGION PROGRAMME IS NORMALLY SEQUENCED.** The rules that are cheap
+to implement on today's platforms are **Mexico's art. 7 Bis, Germany's PAngV and India's GST-inclusive
+display** — the primitive exists and is mature. The rules that are **expensive** are **California's,
+Colorado's, Oregon's, Connecticut's and Massachusetts'**, because the charge *type* those statutes turn on —
+unavoidable-but-not-tax — **has no representation in any platform's data model.** ⇒ **A retailer trading
+lawfully in Germany and Mexico is not "most of the way there" for California. The German build used a
+primitive that exists; the Californian build needs one invented.**
+
+⚠️⚠️ **THE README INSTRUMENT HAS BOTH A FALSE NEGATIVE AND A TRUE NEGATIVE HERE, AND THAT IS THE USEFUL PART.**
+On tax it said **0** and the code said **320** — a total false negative. On mandatory fees both said **0** — a
+true negative. ⇒ **A README zero is evidence of absence only once the code search agrees.** Pass 30's caveat
+was right; this pass quantified it, and `gh api search/code` is the cheap way to settle it.
+
+🔴 **AND A SUBSTRING TRAP FIRED THAT WOULD HAVE PUBLISHED A WRONG CENSUS.** `grep -ioF "fee"` over the twelve
+READMEs returned **saleor 1, shopware 2** — and in context those are **"might fe*el* more complex"** and
+**"*Fee*dback portal"** ×2. **Three of seven apparent hits were substrings of unrelated words.**
+Word-boundary `\bfees?\b` gives the true census: **eleven zeros and one 4.** 🔵 **Spree's four are real and
+still off-target** — two are *customs fees & duties* (the landed-cost plane, pass 15), one is a doc link, and
+one is Spree's own pitch, **"Zero platform fees. Zero transaction fees."** ⇒ **Spree models the fee it charges
+the merchant, not the fee the merchant charges the shopper.** It is nonetheless the only open commerce platform
+with a documented `fees` core concept.
+
+🥇 **THE ONE DOOR THAT IS ACTUALLY OPEN IN THE PLATFORM LAYER, AND A ONE-WORD SPDX STRING HIDES IT.** Vendure's
+`LICENSE.md` (**1,861 B raw → 1,818 B normalised, md5 `94a26a3eb0a4`**) is **dual — GPLv3 as Community Edition
+or a commercial agreement** — and carries an **additional permission under GPL v3 section 7
+(`plugin-exception.txt`) expressly allowing plugins under a different licence.** Of the twelve platforms it is
+the only one publishing such a carve-out. ⇒ **A proprietary total-price renderer can ship as a Vendure plugin
+with no copyleft reaching the client (`Pattern 127`).** ⚠️ **`plugin-exception.txt` itself was NOT fetched —
+read it before pricing the engagement.**
+
+⛔ **NEW INSTRUMENT TRAP FOR THE WHOLE FLEET: `search/repositories` UNDER-REPORTS LIVE REPOSITORIES.**
+`vendure-ecommerce/vendure` returns **394 refs** under `git ls-remote -h` and its README returns **HTTP 200**,
+yet `gh api search/repositories -f q='vendure in:name user:vendure-ecommerce'` returns **only
+`vendure-ecommerce/.github`** — the real repository is absent from the result set, which is why its star count
+is marked unobtainable above rather than guessed. 🔵 **Media pass 80 caught the same API reporting `license`
+and `pushed_at` for repositories with ZERO git refs. This is the exact inverse. ⇒ The search API both
+over-reports dead repos and under-reports live ones; `git ls-remote -h` is the only liveness instrument not yet
+caught lying.** ⚠️ **And the licence filename trap fired in its extension form: Vendure's `LICENSE` returns
+404, `LICENSE.md` returns 200.** Media recorded the *case* variant (`License` ≠ `LICENSE`); **probe the whole
+set `LICENSE LICENSE.md LICENSE.txt LICENCE* COPYING*` before concluding anything is unlicensed.**
+
+⛔ **THE INFRASTRUCTURE GAP, STATED AS A GAP.** **No open commerce platform models a charge as
+`(amount, avoidable, payee, variable?)`** — and those four properties are exactly what all nine jurisdictions'
+rules read: `avoidable` is CMA209's test, `payee` is what Brazil's Portaria 61/2026 requires, and `variable?`
+is what Massachusetts' `max()` operator reads. **Until a charge carries them, every jurisdiction's renderer is
+a bespoke query over untyped line items.** That typed taxonomy — not a UI component — is the reusable asset,
+and it ships executable in this repo at `compose/pass31_allin_renderer.py` (`Pattern 124`).
 
 ## 2026-12-07 (pass 30) — the cancellation infrastructure plane: the open billing layer names the one concept that protects revenue and none of the three that discharge the duty
 

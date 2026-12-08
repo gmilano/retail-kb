@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3567,3 +3567,138 @@ understand the statute sell audits, and the people who build checkouts have not 
 
 ⚠️ **`apache/ofbiz` (804★) was last pushed 2020-04-27 and says so: development moved to `ofbiz-framework`.**
 Earlier passes of this KB cite `apache/ofbiz`; **cite `ofbiz-framework` instead.**
+
+## 2026-12-08 (pass 31) — the total-price & mandatory-fee plane: foundations sorted by WHICH OF THE THREE TRANSFORMS THEY CAN ALREADY PERFORM, because the plane is not one rule with local variants — it is three incompatible operations on the same cart
+
+This pass measured nine jurisdictions and **executed** a renderer across all of them (`Pattern 124`). The
+result is that "show the total price" is **three different functions**, and a foundation is useful here only
+insofar as it can carry one of them:
+
+- **AGGREGATE** — publish one number containing every unavoidable charge. UK, Germany/EU, India, Mexico,
+  California, Massachusetts, and the (scope-limited) US federal rule.
+- **ADJACENT** — publish the base price and the mandatory charges *together*, legibly, without necessarily
+  summing them. Australia alone.
+- **DECOMPOSE** — publish the total *and* how it splits between the parties who receive it. Brazil alone.
+
+**Nothing in open source performs more than one.** Most perform none.
+
+### Layer 1 — the commerce platforms: they own the cart, and they are the only place a renderer can live
+
+Measured two ways on purpose, because pass 30 flagged that a `README.md` is a marketing surface and this pass
+tested that limit. **Twelve platform READMEs fetched from `raw.githubusercontent.com/<slug>/HEAD/README.md`,
+all HTTP 200** (status only — never body length; see the method notes). Then the same concepts searched inside
+the code with `gh api search/code ... repo:<slug>`.
+
+| Platform | Licence | README: `\bfees?\b` | Code: `"total price"` | Code: `"tax_inclusive"` | Code: `"mandatory fee"` |
+|---|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | NOASSERTION | 0 | 9 | **320** | **0** |
+| [saleor/saleor](https://github.com/saleor/saleor) | BSD-3-Clause | 0 | 23 | 0 | **0** |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** | **4** | 3 | **86** | **0** |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | **GPL-3.0 OR Vendure Commercial (dual)** · `LICENSE.md` 1,861 B → **1,818 B norm, md5 `94a26a3eb0a4`** | 0 | 0 | 0 | **0** |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-2.0** | 0 | 22 | 9 | **0** |
+| [odoo/odoo](https://github.com/odoo/odoo) | **NOASSERTION** | 0 | — | — | — |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) · [Sylius/Sylius](https://github.com/Sylius/Sylius) · [bagisto/bagisto](https://github.com/bagisto/bagisto) · [solidusio/solidus](https://github.com/solidusio/solidus) · [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) · [shopware/shopware](https://github.com/shopware/shopware) | **NOASSERTION · MIT · MIT · BSD-3-Clause · NOASSERTION · MIT** respectively | **0 each** | — | — | — |
+
+⇒ ★★★ **THE RESULT THAT SHOULD DRIVE THE SELL, AND IT INVERTS THE OBVIOUS EXPECTATION.** The open platform
+layer **already has the tax half** of the all-in price problem — `tax_inclusive` appears **320 times in Medusa
+and 86 in Spree**, and WooCommerce ships the actual `price_includes_tax` setting (2 hits) — and it has **an
+exact zero of the mandatory-fee half: `"mandatory fee"` is 0 in all five platforms searched.**
+
+**Consequence, stated plainly: the rule that is cheapest to implement on today's platforms is Mexico's
+art. 7 Bis and Germany's PAngV — tax-inclusive display, which the primitives already support. The rule that is
+most expensive is California's, Massachusetts' and the UK's — because the charge *type* those statutes turn on
+(unavoidable-but-not-tax) has no representation in the data model at all.** An engagement that assumes the US
+rules are the easy ones because the platforms are Anglophone has the difficulty exactly backwards.
+
+⚠️ **The README instrument has both a false negative and a true negative here, and that is worth keeping.**
+On tax it understated the platform layer completely (0 in the README, 320 in the code). On fees it was
+correct (0 and 0). ⇒ **A README zero is evidence of absence only once the code search agrees.** Pass 30's
+caveat was right and this pass quantified it.
+
+### Layer 2 — the one platform that models a fee at all
+
+[spree/spree](https://github.com/spree/spree) is the only one of the twelve whose README mentions a fee under
+word-boundary matching, and it is the only open commerce platform with a documented **`fees` core concept**
+(`/developer/core-concepts/fees`). ⚠️ **But read what the four hits are before building on it:** two are
+*customs fees & duties* (the landed-cost plane, pass 15), one is the doc link, and one is **Spree's own
+commercial pitch — "Zero platform fees. Zero transaction fees."** ⇒ **Spree models the fee it charges the
+merchant, not the fee the merchant charges the shopper.** The primitive is adjacent, not aligned.
+
+🔴 **This is where a naive `grep -F` would have published a wrong number.** `grep -ioF "fee"` returned
+**saleor 1, shopware 2** — and in context those are **"might fe**el** more complex"** and **"**Fee**dback
+portal"** ×2. **Three of seven apparent hits across the twelve were substrings of unrelated words.** Only
+word-boundary `\bfees?\b` gives the real census, which is **11 zeros and one 4.**
+
+### Layer 3 — the instrument layer: what encodes a rule rather than detecting a breach
+
+| Which transform it can serve | Repo | Licence as measured | What is actually inside |
+|---|---|---|---|
+| **AGGREGATE, multi-jurisdiction** — the only permissive artefact that names more than two instruments | [dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor](https://github.com/dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor) | **MIT** (1,032 B norm, `745e05f91f85`) | `DMCC` ×135, `16 CFR` ×48, `CMA` ×46, `SB 478` ×12, `940 CMR` ×4 — but `465` ×66 vs `464` ×6: **it is primarily a fake-review auditor with drip pricing attached.** Do not sell it as a pricing engine. |
+| **AGGREGATE, India** — the only typed encoding of the 13 prohibited patterns in existence | [Kaustav23/quick-commerce-drip-pricing-tracker](https://github.com/Kaustav23/quick-commerce-drip-pricing-tracker) | ⛔ **NO LICENCE FILE** | frozen dataclasses carrying `annexure_clause` per pattern; `GST_RATE_ON_SURCHARGES = 0.18`; a fee taxonomy that is genuinely India-shaped (`rain_surge_fee`, `small_cart_fee`, `packaging_fee`, `handling_fee`, `platform_fee`) |
+| **AGGREGATE, California** — deepest single-jurisdiction work on the plane | [imonroe/fee-clear](https://github.com/imonroe/fee-clear) | ⛔ **NO LICENCE FILE** | 94 files, Next.js + Prisma + Stripe; `SB 478` ×72. **A commercial product with a paid report unlock, not a foundation.** |
+| **ADJACENT** | — | — | ⛔ **NOTHING. No repository implements the Australian adjacency rule.** |
+| **DECOMPOSE** | — | — | ⛔ **NOTHING. No repository implements the Brazilian payee split.** |
+| Detection only (eight repos) | see `agents/top.md` | 3 × MIT, 5 unlicensed | every one of them grades a price after the fact |
+
+### ⇒ The foundation conclusion for this plane
+
+**The platforms supply the cart and half the tax arithmetic. The commons supplies detection. Nobody supplies
+the rule table, and nobody supplies two transforms at once.** The gap is not a missing library — it is a
+missing **typed charge taxonomy** in which `unavoidable` and `payee` are first-class fields, because those two
+booleans are what all nine jurisdictions' rules actually read. `Pattern 124` ships that taxonomy and the
+executed conformance table; `Pattern 126` wires it onto Medusa's existing `tax_inclusive` machinery.
+
+⚠️⚠️ **Licence shape of this plane, and it is the fifth consecutive confirmation in this KB: the deep work is
+unlicensed and the shallow work is MIT.** The three largest repositories on the plane (`surveyALP` 6.5 MB,
+`NudgeTrace` 3.2 MB, `fee-clear` 1.5 MB) **have no licence file between them.** The three MIT artefacts are
+692 KB, 356 KB and 328 KB. **Globant may build on 1.4 MB of the 14.0 MB measured — 10%.**
+
+### 🔴🔴 Licence measurement corrections made during this pass, recorded because the error rate was high
+
+**I first wrote this section's platform licences from recollection and then measured them. Five of eleven were
+wrong.** They are corrected in the table above; the wrong values are listed here so that no later pass
+re-inherits them from a diff or a summary:
+
+| Platform | What I asserted from memory | What the API actually returns | Why it matters |
+|---|---|---|---|
+| `spree/spree` | AGPL-3.0 / BSD-3 dual | **BSD-3-Clause** | AGPL would have ruled Spree out of closed client work. It is permissive. **The error was disqualifying a usable platform.** |
+| `woocommerce/woocommerce` | GPL-3.0 | **GPL-2.0** | different copyleft generation, different compatibility matrix |
+| `odoo/odoo` | LGPL-3.0 | **NOASSERTION** | LGPL linking exemption does **not** apply; Odoo's split-edition licensing must be read per module |
+| `PrestaShop/PrestaShop` | OSL-3.0 | **NOASSERTION** | OSL-3.0 may well be in the tree, but the classifier does not confirm it |
+| `nopSolutions/nopCommerce` | GPL-3.0 | **NOASSERTION** | nopCommerce ships its own public licence; it is not GPL |
+
+⇒ 🔴 **RULE, and it applies to every pass in this fleet: a licence recalled is a licence invented. Five in
+eleven is a 45% error rate on facts that decide whether Globant may ship.** Every licence in this pass's
+tables is either an API `spdx_id` read this pass or a normalised hash of bytes fetched this pass.
+
+### 🟢 Two instrument findings from the same exercise, both new to this KB
+
+**1. `search/repositories` silently omits live, major repositories.**
+[vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) returns **394 refs** under
+`git ls-remote -h` and its README returns **HTTP 200** from `raw.githubusercontent.com`, yet
+`gh api search/repositories -f q='vendure in:name user:vendure-ecommerce'` returns **only
+`vendure-ecommerce/.github`** — the real repository is **not in the result set at all**. ⇒ **A repo's absence
+from `search/*` is not evidence that it does not exist.** This is the mirror image of media pass 80's trap
+(where `search/repositories` reported `license` and `pushed_at` for repos with **zero** git refs): **the search
+API both over-reports dead repos and under-reports live ones. `git ls-remote` is the only liveness instrument
+that has not yet been caught lying.**
+
+**2. The licence filename trap fired again, and the fix is to enumerate, not to guess.**
+Vendure's licence is at **`LICENSE.md`**; a request for **`LICENSE` returns 404**. Media pass 80 recorded the
+*case* form of this (`License` ≠ `LICENSE`); this is the *extension* form. ⇒ **Probe the set
+`LICENSE LICENSE.md LICENSE.txt LICENCE* COPYING*` before concluding a repo is unlicensed** — and note that
+**five of this plane's nine repositories genuinely have no licence file under any of those names**, which was
+confirmed by globbing the cloned trees rather than by asking for one filename.
+
+### 🥇 What reading Vendure's actual licence bought, which a one-word SPDX string would have hidden
+
+`LICENSE.md` (1,861 B raw → **1,818 B normalised, md5 `94a26a3eb0a4`**) is **dual**: GPLv3 as Community
+Edition, or a commercial agreement with Vendure GmbH. **And it carries an additional permission under GPL v3
+section 7, in `plugin-exception.txt`, which expressly allows Vendure plugins to be distributed under a
+different licence.**
+
+⇒ ★★★ **This is the single most commercially useful licence fact on the plane. A total-price renderer built as
+a Vendure *plugin* can be proprietary and delivered to a client, while the GPLv3 core stays untouched.** Of
+the twelve platforms measured, Vendure is the only one that publishes an explicit extension carve-out of this
+kind. **`Pattern 127` is built on it.** ⚠️ **I did not fetch `plugin-exception.txt` itself — the scope of the
+exception is quoted here from `LICENSE.md`'s description of it and must be read before it is relied on.**

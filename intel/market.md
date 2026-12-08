@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1367,6 +1367,64 @@ spending in 2026. **No North American AI-retail regulatory instrument was identi
 pass with that result, which makes it a property of the query.** ⇒ **The instrument that does bind retail AI
 here is consumer-protection law, and this plane is it.**
 
+
+#### Added 2026-12-08 (pass 31) — the total-price & mandatory-fee plane in North America: the federal rule reaches two verticals and retail is not one of them, so the operative text is a state statute — and one state uses a different operator from all the others
+
+- 🔴🔴 **THE SCOPE FACT THAT DECIDES EVERY US CONVERSATION ON THIS PLANE.** The FTC's **Rule on Unfair or
+  Deceptive Fees, 16 CFR Part 464**, effective **2025-05-12**, defines a *covered good or service* as
+  **live-event tickets or short-term lodging** — hotels, motels, inns, short-term and vacation rentals —
+  and covers any business offering, displaying or advertising them, including platforms, resellers and travel
+  agents. **That is the entire scope. General retail goods are outside it.** For retail the federal hook is
+  only **FTC Act § 5** deception. ⇒ **Quoting "the FTC junk fees rule" to a retail client as binding on them
+  is wrong**, and `compose/patterns.md` carries it as an anti-pattern.
+- 🥇 **California is the broad instrument.** **SB 478**, codified at **Civil Code § 1770(a)(29)**, in force
+  **2024-07-01**, described by the state Attorney General as covering **most businesses**. Only
+  **government-imposed taxes and fees** and **reasonable shipping costs** may sit outside the advertised price;
+  optional add-ons such as gift wrap or expedited shipping may stay separate. **Disclosure is not a defence —
+  the law governs how the price is presented, not what may be charged.** Since **2025-07-01** the required
+  disclosures must meet the *clear and conspicuous* definition at **Civ. Code § 1791(u)**. **SB 1524** carved
+  out restaurants, bars and certain food vendors; **AB 537** handles short-term lodging. ⚠️ A plaintiff-side
+  firm reports private suits with statutory damages **from $1,000 per violation plus fees** — **single-source,
+  not verified against the statute.**
+- 🔴 **Massachusetts is the strictest, and it is strict in a way no other jurisdiction is.** **940 CMR 38.00**
+  was finalised **2025-03-03** and applies from **2025-09-02**. It defines **Total Price as the MAXIMUM price a
+  consumer must pay**, bars displaying that total less prominently than other pricing information, requires
+  disclosure **before personal information is requested**, and requires every optional or waivable fee to be
+  labelled as such **with instructions for avoiding it**. *Government Charges* are carved out. ⇒ ★★★ **This is
+  a different OPERATOR, not a different field: for any charge expressed as a range, Massachusetts requires
+  `max()` where every other aggregate jurisdiction takes the configured value.** In this pass's executed
+  reference cart it moves the lawful headline to **2780 — +250 over the UK and +550 over California**
+  (`Pattern 125`). **Auto-dealer safe harbour** via 940 CMR 5.02/5.03/5.04, and a **June 2026 AG advisory**
+  states that listing a doc fee separately from the advertised price does **not** comply even if prominently
+  disclosed. ⚠️ One source dates the regulations to February 2024, conflicting with the other sources.
+- **The patchwork, and it is growing through 2026.** **Colorado 2026-01-01** (any price shown must be
+  accompanied by a total at least as prominent as other pricing detail; government and shipping charges
+  excluded) · **Oregon 2026-01-01** · **Connecticut 2026-07-01** (cross-industry) · **Minnesota** and
+  **Virginia** reported in force, **dates not established** · **New York S 363 pending**. **NCSL maintains a
+  2026 consumer-pricing/junk-fees legislation tracker.** 🔵 **Taxes are excluded almost everywhere; shipping is
+  the variable — most states exclude it and one commentator reads Illinois' wording as requiring it.** State
+  AGs continued enforcement through 2026, and the **FTC's own 2026 priority on hidden fees went to rental
+  housing**, not retail.
+- ⇒ 🔴 **THE SECOND INSTANCE, ONE PASS APART, OF A MECHANISM THIS KB NAMED.** Pass 30 recorded the cancellation
+  duty created federally, judicially vacated, and re-appearing at state and then city level. **This plane shows
+  the same end-state by a different route: no vacatur, the federal rule was simply drafted narrow.** ⇒ **For US
+  retail consumer-protection duties the default working assumption should now be that the operative text is a
+  state statute, and the federal instrument is either narrower than its press coverage or absent.**
+- **Supply:** of the nine on-plane repositories, the deepest US work is `imonroe/fee-clear` (`SB 478` ×72,
+  `California` ×114) and it is **a paid SaaS funnel with no licence file**. The broadest is the MIT
+  `dragonincjp-droid` auditor, which names `SB 478` ×12 and `940 CMR` ×4 but weights **16 CFR 465 (fake
+  reviews) ×66 against 464 ×6**. **Nothing implements the Massachusetts `max()` rule. All US-focused repos are
+  0★.**
+
+**AI-retail regional datum for this pass (secondary).** BCG holds that retailers must change operating models
+to keep pace; a Business Research Group survey finds adoption surging while retailers **may overestimate
+meaningful impact**, with **agentic AI still in early adoption**. Sizing remains irreconcilable: **39.4%
+regional share at USD 5.90 B for 2026** against **USD 6.43 B for 2026** from another firm — **the same
+definition problem this file flagged at pass 3, pass 29 and pass 30, still unresolved.** eMarketer projects
+**AI platforms at 1.5% of US retail e-commerce sales in 2026**. An NRF post (July 2026) flags a federal
+**Great American Artificial Intelligence Act** bill plus state-level bills as items to watch. 🟢 **Per pass 30's
+retirement I did not spend a search on a North American AI-retail regulatory instrument; the regional sweep
+again surfaced none, and the instrument that does bind retail AI here is consumer-protection law — this plane.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -2901,6 +2959,62 @@ five years. Retail Insight Network reports AI as a standard tool across European
 data maturity; a global TCS study finds only **24%** using AI for autonomous decision-making. **Kaspi.kz
 (Kazakhstan) and its assistant Kasper** recur as the regional example.
 
+
+#### Added 2026-12-08 (pass 31) — the total-price & mandatory-fee plane in EMEA: the only region where the duty is already horizontal, already enforced with turnover-based fines, and about to be re-enacted as a directly applicable Regulation
+
+- 🥇 **The UK has the most developed version of this duty anywhere, and it has been live for twenty months.**
+  The **DMCC Act 2024** consumer provisions, including the **drip pricing prohibition**, took effect
+  **2025-04-06**. Under **s.230** the price shown to a consumer must include **any fee they cannot avoid**, and
+  adding such a charge later in checkout is prohibited. The CMA published final price-transparency guidance
+  **CMA209 on 2025-11-18**, which treats **booking, admin and service fees as standard and unavoidable** and so
+  requires them **inside the headline price**, requires **mandatory order-level delivery charges in the
+  headline from the outset**, and holds that **a charge remains mandatory if the only way to avoid it is to buy
+  something else or pay for a membership.** Scope reaches anyone who sells, advertises, markets or promotes to
+  consumers **at any point in the purchase process, including overseas traders targeting UK consumers.**
+  **Penalties up to 10% of global turnover.** ⚠️ **Two reported enforcement actions could not be verified and
+  are NOT citable: a £4.2 M penalty said to be the CMA's first major fine (April 2026) and a £45,000 fine
+  against a gym franchise (October 2026).**
+- 🔴 **Germany supplies the fact that corrected this pass's own rule table.** Under the
+  **Preisangabenverordnung (PAngV)** the **Gesamtpreis** must include **VAT and all other price components**; a
+  net price with a *"zzgl. MwSt."* note is insufficient; **§ 6** covers distance-selling price information
+  including shipping; a price reduction must state the **lowest total price applied in the preceding 30 days**;
+  and goods sold by weight, volume, length or area additionally require a **Grundpreis**. PAngV applies to
+  consumer-facing offers only — **B2B is out of scope**. Enforcement runs through competitor and association
+  warnings (*Abmahnung*) and injunctions. ⇒ **This is why the UK/EU figure in this pass's executed cart is 3030
+  and the Californian figure is 2230: tax is inside the number here and outside it in the US** (`Pattern 124`).
+  ⚠️ **Not citable:** a reported 2026 amendment raising the fine framework to **EUR 100,000** (one blog; another
+  source says EUR 25,000), a claimed in-force date of **2026-06-19**, and a statistic that missing Grundpreis
+  was **23%** of 2026 online-retail warnings.
+- ⏰ **The EU would make the ban horizontal, and the proposal is 27 days old.** The **Digital Fairness Act** was
+  tabled **2026-11-11** as **COM(2026) 1100 final**. It would **replace the Unfair Commercial Practices
+  Directive with a directly applicable Regulation**, amend the **Consumer Rights Directive**, and revise the
+  **CPC Regulation to give the Commission direct enforcement powers**. A standalone **dark-patterns ban at
+  Article 10(1)** is backed by an **extendable blacklist in Annex I** covering fake scarcity and popularity
+  claims, pre-ticked paid extras and cancellation flows harder than sign-up. **It would prohibit a first
+  displayed price that omits foreseeable, unavoidable charges.** Price comparisons must use a competitor's
+  current price, or for second-hand goods the new price. **Personalised pricing is not banned generally** —
+  only profiling-based pricing aimed at consumers the trader knows with reasonable certainty to be **minors or
+  otherwise vulnerable**. For dynamic ticket pricing, the trader must disclose **how many tickets are available
+  at the advertised price and the maximum price**, and resellers must show the organiser's original total.
+  ⚠️⚠️ **A PROPOSAL, NOT LAW. Parliament and Council will move the article numbers, and the numbers above come
+  from law-firm commentary — the Commission's own PDF host does not resolve in this session.** Existing baseline
+  remains **PID 98/6/EC** and **CRD art. 6(1)(e)**.
+- ⇒ 🔵 **The structural contrast worth putting in a proposal: the EU is proposing a horizontal duty across all
+  commerce while the US federal rule confined itself to two verticals.** EMEA is the one region where a
+  retailer cannot treat this as a sector question.
+- **Supply:** the MIT `dragonincjp-droid` auditor is the only permissive artefact naming the UK instrument in
+  depth (**`DMCC` ×135, `CMA` ×46**), and `kinerette/claude-code-ecommerce-dark-patterns` (**MIT**, `DMCC` ×30)
+  is the only **agent skill** on the plane. **Nothing implements PAngV, PID 98/6/EC or the DFA. 0★ across all
+  of it.**
+
+**AI-retail regional datum for this pass (secondary).** European retailers are moving from pilots to scaled
+deployment across pricing, forecasting and customer experience, unevenly — larger retailers with better data
+infrastructure move faster. **McKinsey puts end-to-end AI transformation at EUR 240–320 B of value across
+Europe's retail sector over five years.** A TCS study finds only **24% using AI for autonomous
+decision-making** (global, not EMEA-specific). The live regulatory instrument is the **EU AI Act, with key
+provisions including Article 50 transparency applying from 2026-08-02**, reaching retailers who use virtual
+models, AI-generated advertising or customer-facing AI. Kaspi.kz (Kazakhstan) launched an AI assistant,
+**Kasper**, in July 2026.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4371,6 +4485,68 @@ governance over prescriptive rules**. Bain's NRF APAC 2026 read: agentic commerc
 operating model** matters more. ⇒ **Singapore's voluntary-governance stance is exactly why this plane matters
 in APAC: the binding rules here are consumer-protection rules, not AI rules.**
 
+
+#### Added 2026-12-08 (pass 31) — the total-price & mandatory-fee plane in APAC: the only region that has both a horizontal ban and published penalties against named retailers, and the only jurisdiction on earth where this duty leaves a generatable artefact
+
+- 🥇🥇 **India is the most advanced enforcement regime on this plane globally, and it is the only one with
+  names and numbers attached.** The CCPA's **Guidelines for Prevention and Regulation of Dark Patterns, 2023**
+  were notified **2023-11-30** under **s.18 of the Consumer Protection Act, 2019**, and list **13 prohibited
+  patterns** binding on platforms, advertisers and sellers. **Drip pricing is Annexure 1, Clause 2** — fees,
+  handling or convenience charges revealed late — and **basket sneaking is Clause 3**. A **June 2025 advisory**
+  required e-commerce platforms to **self-audit within three months** and encouraged self-declarations.
+- 🥇 **The September 2026 E-Commerce Rules amendment turns it into a reporting duty.** E-commerce entities must
+  comply with the 2023 Guidelines, **undertake an annual self-audit, and prominently display a certificate of
+  compliance.** The amendment also sets the reference *prior price* beside a discount as **the lowest price of
+  the preceding 30 days** — the same rule Germany's PAngV applies, arrived at independently. ⚠️ **Sources
+  conflict: one puts the annual self-audit from 2027-01-01, another has the 2025 advisory window closing
+  2026-12-31, and they cite different rule numbers (4(9) vs 4(15)). Verify against the Gazette before dating
+  any certificate.**
+- ⇒ ★★★ **ENFORCEMENT IS REAL, AND IT IS THE ONLY PLACE ON THIS PLANE WHERE THAT IS TRUE.** An **August 2026
+  Ministry of Consumer Affairs disclosure to the Rajya Sabha** records the CCPA having **penalised nine digital
+  platforms roughly ₹20 lakh in total** for drip pricing, basket sneaking and confirm shaming — **including
+  ₹7 lakh on Zepto Marketplace**, with **BookMyShow** and **IndiGo** also named. **Show-cause notices reportedly
+  went to eleven companies.** 🔵 **Note the amounts: ₹20 lakh across nine platforms is roughly USD 24,000 total.
+  The penalties are not the risk — the displayed certificate and the named-and-shamed disclosure are.**
+- 🟢🟢 **AND THIS IS THE ONLY JURISDICTION WHERE THE DUTY PRODUCES A DELIVERABLE.** Everywhere else on this
+  plane the obligation is discharged by printing a number and leaves nothing behind — no filing, no portal, no
+  counterparty. **India's annual self-audit and displayed compliance certificate is a generatable artefact.**
+  ⇒ **That makes India the one place this plane supports a recurring engagement rather than a one-off
+  remediation** (`Pattern 128`).
+- 🔵 **Australia invented a third transform and it has the longest runway on any live plane in this KB.** The
+  **Competition and Consumer Amendment (Unfair Trading Practices) Act 2026** — Royal Assent reported
+  **2026-07-06**, **commencing 2027-07-01** — requires a business displaying a base price to disclose
+  **mandatory transaction-based charges at the same time as, and close to, that price, legibly, prominently and
+  unambiguously.** ⇒ **That is adjacency, not aggregation: there is no requirement to sum them into one
+  figure.** Excluded: **optional charges, payment surcharges, and taxes/duties/levies imposed on the supplier**;
+  **B2B offers are out of scope.** Background: Treasury supplementary consultation November 2024, exposure
+  draft **2026-02-09**, **no specific dynamic-pricing ban** — such conduct falls to the general unfair-trading
+  prohibition. Precursor enforcement under ACL s18: **Dendy Cinemas fined A$19,800** for alleged drip pricing
+  (mid-2025) and **EconomyBookings** issued two infringement notices totalling **A$39,600** (already recorded
+  in this file). ⚠️ **Firms report the passage date inconsistently (1, 2 or 6 July 2026); the Act text was not
+  read.** ⇒ 🟢 **Nineteen months of runway — the one jurisdiction where a build can be finished and shipped
+  before the duty bites** (`Pattern 130`).
+- 🔴 **Australia's payment-surcharge carve-out is the exact inverse of Mexico's rule**, which prohibits the
+  surcharge itself. **Two jurisdictions, opposite treatments of the same line item.**
+- **Supply:** `Kaustav23/quick-commerce-drip-pricing-tracker` holds **the only typed, clause-cited encoding of
+  the 13 patterns in existence** (`CCPA` ×120, `annexure_clause` per pattern, `GST_RATE_ON_SURCHARGES = 0.18`,
+  an India-shaped fee taxonomy including `rain_surge_fee` and `small_cart_fee`) — and **has NO LICENCE FILE**.
+  `twisha3/NudgeTrace` (created **2026-12-08**, the day of this pass) is the only repo naming **India (44),
+  Australia (6) and Brazil (6)** together — **also unlicensed**. **Nothing implements the Australian adjacency
+  rule. Nothing implements the Indian certificate. All 0★.** ⚠️ **`CCPA` in this corpus means the Central
+  Consumer Protection Authority, not California's privacy act — a homonym that will mislead any keyword count.**
+- ⛔ **Not searched, and declared rather than passed over: Japan, South Korea, Singapore, China and Indonesia
+  were NOT searched on this plane in any language.** Japan is a specific omission worth fixing first, because
+  this KB already carries a Japanese final-confirmation-screen gate at `Pattern 121` from the cancellation
+  plane, and the two duties sit on the same checkout screen.
+
+**AI-retail regional datum for this pass (secondary).** Deloitte reports **~29% adopting agentic AI today,
+expected to reach 76% within two years**, and names **Alibaba, Lazada and super apps such as Grab** as agentic
+commerce leaders. KPMG finds **38% of APAC consumers already use AI to shop** and **59% open to buying through
+AI**, with **fragmented omnichannel data and a retail AI talent shortage** as the named barriers and privacy
+concern high (**53% very or extremely worried, globally**). Loss prevention and shrinkage are a major adoption
+driver. **Singapore emphasises voluntary, accountability-based AI governance over prescriptive regulation**;
+**IMDA and Enterprise Singapore** added integrated digital solution categories under the **Advanced Digital
+Solutions** initiative for retail SMEs. NRF APAC 2026 was held in Singapore in June.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -5944,6 +6120,65 @@ Mexican retail sales **+40% over five years, 15 points above the LATAM average**
 payments regionally. ⚠️ **No LATAM-specific AI-retail regulation was identified — fifth consecutive pass with
 that result.**
 
+
+#### Added 2026-12-08 (pass 31) — the total-price & mandatory-fee plane in LATAM: two countries in the same region demand opposite renderings of the identical cart, which makes this the only plane in this KB whose central contradiction is intra-regional
+
+- 🔴🔴 **THE FINDING OF THIS PASS, AND IT IS A LATAM FINDING.** Every jurisdiction on this plane mandates
+  **AGGREGATION** — one number, nothing hidden. **Brazil mandates DECOMPOSITION — show how the number splits.**
+  And **Mexico mandates aggregation.** ⇒ **An aggregate-only display is lawful in Mexico and non-compliant in
+  Brazil; a decomposed display is required in Brazil and insufficient as a headline everywhere else. The union
+  is not a stricter version of one rule — it is two different renderings of the same cart, and a LATAM
+  programme spanning both countries needs both** (`Pattern 129` with `Pattern 124`).
+- 🥇 **Mexico: aggregation, and it is not new — it is being enforced right now.** **Article 7 Bis of the Ley
+  Federal de Protección al Consumidor** requires the displayed price to be the **monto total a pagar**,
+  including **taxes, commissions, interest, insurance and any additional expense related to the purchase.**
+  PROFECO's published criterion is that a business **may not charge an additional commission for paying by
+  card**, and a sign reading *"card payments plus 3%"* does not displace the obligation to honour the total
+  price offered. ⇒ **Mexico is the one jurisdiction measured that bans the surcharge rather than merely
+  requiring it be disclosed — the exact inverse of Australia's carve-out.**
+  - **Live enforcement:** in **September 2026 PROFECO opened a verification of Ticketmaster and other ticket
+    sellers** over unannounced fee increases, holding that **service charges are not unlawful in themselves but
+    must be disclosed before payment and form part of the total price shown during purchase.** **No fine has
+    been announced** for the reported MXN 50–60 extra charges.
+  - **Penalties:** Article 127 fines for 2026 run **MXN 760.89 to 2,434,847.42**, per the DOF update.
+  - **Pending:** a reform proposal would require physical stores and digital platforms to show the **total price
+    from the start**, including taxes, commissions and any other mandatory charge — **largely restating what
+    art. 7 Bis already requires.**
+- 🥇 **Brazil: decomposition, dated, in force, and scoped.** **Senacon Portaria nº 61**, published
+  **2026-03-24**, requires digital intermediation platforms to show, **per transaction**, a *quadro-resumo*
+  splitting the amount paid into: **total price paid by the consumer**, **the platform's retained share**, **the
+  driver's or courier's share** (including tips and extras), and **the establishment's share** in delivery
+  cases. The **30-day adequação period closed 2026-04-23** and **Senacon began enforcement 2026-04-24**;
+  consumers without the breakdown may complain via **Consumidor.gov.br** or a local **Procon**. General basis is
+  **art. 52 of the Código de Defesa do Consumidor**, which requires prior disclosure of the costs of the
+  operation — interest and surcharges — and **the total sum payable**; **Nota Técnica nº 3/2026 (GAB/DPDC/
+  SENACON/MJ)** discusses it and expressly compares the US junk-fees rule in force since May 2025, reasoning
+  that **a global price alone is insufficient and the relevant components must be itemised.**
+  ⇒ 🔵 **SCOPE MATTERS AND LIMITS THE CLAIM: Portaria 61 reaches transport and delivery apps, not general
+  e-commerce.** **So the collision with Mexico bites quick-commerce and delivery marketplaces first — which is
+  exactly where LATAM retail growth is concentrated.** 🔴 **I found nothing extending a decomposition duty to
+  general Brazilian e-commerce, and searched for it in Portuguese.**
+- ⛔ **Declared gaps rather than silence: Argentina, Chile, Colombia and Peru were NOT searched on this plane.**
+  Mexico and Brazil were searched **in Spanish and Portuguese respectively** — the regional reading was not
+  done in English only — but four of the region's significant markets were not reached at all. ⚠️ **And the
+  nomenclature trap media pass 80 recorded applies directly here: `CONAR` names the Brazilian, Chilean and
+  Mexican self-regulatory bodies while Argentina's is `CONARP`** — a single search for it conflates four
+  countries.
+- **Supply:** ⛔ **No repository implements the Brazilian payee split. No repository implements Mexican
+  art. 7 Bis.** The only artefact that names Brazil at all is `twisha3/NudgeTrace` (**6 hits, created the day of
+  this pass, no licence file**). ⇒ **Supply on this plane in LATAM is zero, and the duty is already being
+  enforced in both countries.** **That is the widest demand-to-supply gap this pass measured in any region.**
+
+**AI-retail regional datum for this pass (secondary).** Adyen's Retail Report 2026 has **42% of Mexican
+consumers using AI assistants when shopping, up from 15% a year earlier**. Adoption is moving from GenAI pilots
+to deployment among mid-sized retailers, concentrated on autonomous payment agents, but **38% of Latin American
+companies have implemented GenAI and only 23% generate measurable economic value**. A **Google Cloud / R/GA
+"Retail Garage 2026"** study finds **80% of major LATAM e-commerce platforms show critical deficiencies in
+technical performance and AI adoption.** Named players: **Stripe** (agent payment credentials), **VTEX**,
+**Mercado Libre's** ecosystem, and **Walmart with OpenAI** plus **Alibaba** launching AI-first shopping modes.
+🟢 **Per pass 30's retirement I did not spend a search on a LATAM AI-retail regulatory instrument; the regional
+sweep again returned none — the only AI-adjacent reference was a vendor remark about GDPR-style privacy
+standards. Third consecutive null, and the retirement holds.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -7167,3 +7402,92 @@ agents by end-2026; Retail Insider, AI platforms driving **$20.9bn** of retail s
     result in NA and LATAM. **It is a property of the query. Stop spending a search on it** — the rules that
     bind retail AI in those regions arrive through consumer-protection and payments law, which is what this
     plane measures.
+
+## Market size — pass 31 addendum
+
+⛔ **NOT SIZED, and the honest answer is a named proxy with its spread shown.** **No market figure exists for
+all-in-pricing or junk-fee compliance software.** A targeted search returned nothing for the niche; what came
+back instead were adjacent categories, and they are quoted here only as bounds.
+
+| Proxy | Figure | Firm | Use it for |
+|---|---|---|---|
+| Healthcare price-transparency software | **USD 2.46 B (2025) → 9.42 B (2034), 16.1% CAGR**; ~**2.70 B for 2026** | Trend X Insights | the closest structural analogue — a *display* duty creating a software category |
+| Healthcare price-transparency systems | **USD 2.0 B (2025) → 2.35 B (2026), 17.4% CAGR** | The Business Research Company | cross-check: **two firms differ by ~15% on the same year** |
+| Healthcare price transparency | **USD 1.12 B (2025)** | Research and Markets | third reading of the same year — **a 2.2× spread against Trend X** |
+| Compliance software (broad) | **USD 39.3 B** · **40.82 B** · **68.93 B**, all for **2026** | Grand View · Mordor · Business Research Insights | ⚠️ **a 75% spread on one year across three firms** |
+| Dynamic pricing software | **USD 6.9 B by 2030** | (as cited) | 🔴 **do NOT use — this is price *optimisation*, the opposite side of this plane** |
+
+⇒ 🟢 **USE THE HEALTHCARE PRICE-TRANSPARENCY PROXY, NOT THE COMPLIANCE-SOFTWARE ONE, AND SAY WHY.** Healthcare
+price transparency is the one category in the market-research corpus created by **exactly this kind of
+obligation** — a rule that a price must be shown in a prescribed way — and it grew to **~USD 2.4–2.7 B at
+16–17% CAGR within about five years of its mandate.** **That is the shape of the opportunity here, and it is a
+far better analogue than "compliance software", whose 75% same-year spread is the measure of how little any of
+it should be trusted.** **Quote a range, never a point.**
+
+🔵 **The leading indicator to watch instead of a forecast.** This pass found **no vendor category and nine 0★
+repositories** against **live enforcement in India, Mexico, Brazil, the UK and five US states.** ⇒ **The
+signal that this budget is converting from legal-advisory hours into software will be the first commercial
+all-in-pricing product with customers — and the closest thing to it today is `imonroe/fee-clear`, a 94-file
+Next.js assessment funnel with Stripe checkout, no licence file, 0★, whose own `competitive_analysis/` folder
+profiles Termly, iubenda and OneTrust.** **Watch whether a consent-management vendor adds a pricing module;
+that is the move this plane is set up for, and it is the same forward-integration pattern media pass 80
+measured when a clearance body built its own AI tool.**
+
+### 📋 Gap register — pass 31
+
+1. ⛔ **NO PRIMARY NORMATIVE TEXT WAS OPENED — but this pass has the CAUSE, not another confession.** Five-plus
+   consecutive fleet passes declared this gap without diagnosing it. **It is the network policy:
+   `www.ecfr.gov`, `oag.ca.gov` and `commission.europa.eu` all fail DNS resolution here**
+   (`getaddrinfo ENOTFOUND`). So **16 CFR 464, the California AG's SB 478 guidance and COM(2026) 1100 final are
+   unreachable by any tool in this session**, not merely unvisited. 📌 **This is an environment fix:
+   allow-listing `ecfr.gov`, `oag.ca.gov`, `commission.europa.eu`, `gov.uk`, `mass.gov` and
+   `gesetze-im-internet.de` would close the fleet's longest-standing recurring gap in one configuration
+   change.** A wider probe of which hosts resolve was itself blocked by policy, so the list is three measured
+   failures, not the boundary.
+2. ⛔ **Third-party test execution was DENIED by session policy.** The plane's one test suite
+   (`Kaustav23/.../tests/test_verdict_engine.py`) was vetted clean — no `os`, `subprocess`, `socket`, network,
+   `eval`, `exec`, `pickle` or env access — and the run was still refused. **No workaround was attempted.**
+   ⇒ **The detection side of this plane remains unexecuted.**
+3. 🟢 **BUT SOMETHING WAS FINALLY EXECUTED, closing pass 30's item 15.** This pass wrote, ran, **corrected and
+   re-ran** its own nine-jurisdiction renderer and **committed it to this repo** at
+   `compose/pass31_allin_renderer.py`. **The next pass can re-run it instead of trusting it.**
+4. 🔴 **The rule table is built from SECONDARY sources** — law-firm commentary, trade press and NCSL — because
+   of gap 1. **The mechanism (four numbers, three transforms) is verified; every individual `include` set must
+   be re-derived from statute before client delivery.** The most load-bearing single-sourced claims:
+   **Massachusetts' `max()` definition**, **Australia's adjacency**, **California's shipping carve-out**, and
+   **Mexico's inclusion of tax**.
+5. ⚠️ **Explicitly NOT CITABLE (do not inherit as facts):** the CMA's reported **£4.2 M first major fine
+   (April 2026)** and a **£45,000 gym-franchise fine (October 2026)** — unverified; Germany's reported
+   **EUR 100,000** fine framework and **2026-06-19** in-force date, and the **23%** Grundpreis warning
+   statistic — all single-blog; the **February 2024** Massachusetts effective date (conflicts with three
+   sources); California's **$1,000 per violation** private damages (plaintiff-firm characterisation);
+   Australia's passage date (**1, 2 or 6 July 2026**, sources disagree); India's self-audit start
+   (**2027-01-01 vs 2026-12-31**) and rule number (**4(9) vs 4(15)**); all **EU DFA article numbers**, which
+   come from commentary on a proposal that will be amended.
+6. ⛔ **Jurisdictions not searched at all on this plane: Japan, South Korea, Singapore, China, Indonesia,
+   Canada, Argentina, Chile, Colombia, Peru.** 📌 **Japan first** — this KB already carries a Japanese
+   final-confirmation-screen gate at `Pattern 121`, and the total-price duty sits on the same checkout screen.
+   📌 **Canada second** — a G7 retail market with no reading at all, and the same gap media pass 80 declared.
+7. ⚠️ **Brazil's decomposition duty was established only for transport/delivery intermediation.** Whether any
+   Brazilian instrument extends a payee-split duty to general e-commerce **was searched in Portuguese and not
+   found** — which is an informed negative, not a confirmed absence.
+8. ⚠️ **Star counts are obtainable again this pass (contrast passes 19–25, where they were not) — except for
+   `vendure-ecommerce/vendure`, which `search/repositories` omits entirely despite 394 live refs.** Its ★ is
+   recorded as unobtainable rather than guessed.
+9. ⚠️ **Five of this plane's nine repositories have no licence file, confirmed by globbing the cloned trees for
+   `LICENSE LICENSE.md LICENSE.txt LICENCE* COPYING*` — not by requesting one filename.** ⇒ **Globant may build
+   on 1.4 MB of the 14.0 MB measured (10%), and the usable tenth is the shallow tenth.**
+10. ⚠️ **`imonroe/fee-clear` was cloned and its file tree read, but its rule logic was NOT read line by line.**
+    Its SB 478 depth is reported as **term counts in its own tree**, not as a verified implementation.
+11. ⚠️ **`plugin-exception.txt` was NOT fetched.** The scope of Vendure's GPL §7 plugin carve-out — on which
+    `Pattern 127` entirely rests — is quoted from `LICENSE.md`'s description of it. **Read it before pricing.**
+12. ⚠️ **The platform code search covered FIVE platforms, not twelve.** Odoo, Bagisto, nopCommerce, PrestaShop,
+    Sylius, Solidus and Shopware were measured for **licence, stars and README only.** `not searched` in those
+    tables means exactly that.
+13. 🔴 **A licence recalled is a licence invented: I wrote eleven platform licences from memory and FIVE were
+    wrong (45%).** Corrected in `repos/foundations.md`, with the wrong values recorded so no later pass
+    re-inherits them from a diff.
+14. ⛔ **Retention and ownership of a signed price-compliance audit trail after an engagement remains
+    untouched** — the same gap `financial`, `healthcare` and `media` have each declared. 🔵 **On this plane it
+    is sharper than it looks, because India's displayed compliance certificate is the only artefact the duty
+    produces anywhere, and somebody has to own and re-issue it annually.**
