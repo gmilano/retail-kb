@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1866,3 +1866,72 @@ properties are precisely what all nine jurisdictions' rules read. Until a charge
 jurisdiction's renderer is a bespoke query over untyped line items. **That typed taxonomy, not a UI component,
 is the reusable asset on this plane**, and `Pattern 124` ships it together with the executed nine-jurisdiction
 conformance table.
+
+## 2026-12-09 (pass 32) — platforms for the data-carrier & DPP plane: the passport is a PIM problem wearing a compliance badge, and the platform layer's own licences are the first obstacle
+
+🔵 **WHY THE PLATFORM LAYER IS THE RIGHT PLACE TO STAND ON THIS PLANE.** A digital product passport is, in
+engineering terms, **a resolvable identifier pointing at governed product attributes with per-audience access
+control**. Retail already owns all three: the identifier is the GTIN, the attributes live in a PIM or ERP, and
+the access control is the platform's role model. ⇒ **Nothing on this plane needs a new system of record. It
+needs an EXPORT with a lifecycle and a resolver — which is why `Pattern 131` is written against a PIM and not
+against a greenfield passport platform.** 🔴 **The obstacle is not capability. It is that four of the eight
+candidate platforms carry a licence that is not what the badge says.**
+
+### Platform licences, every one read from bytes on its OWN default branch
+
+🔴 **Pass 31 recorded that it wrote eleven platform licences from memory and FIVE WERE WRONG (45%). This pass
+recalled nothing.** Each file below was fetched from `raw.githubusercontent.com` on the branch the
+`search/repositories` payload reports as `default_branch`, then fingerprinted with `compose/pass32_licfp.py`.
+
+| Platform | ★ | GitHub badge | WHAT THE FILE ACTUALLY SAYS | `sha256ns` / ns_len | Fit for a DPP engagement |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | 56,404 | `NOASSERTION` | 🟢 **LGPL-3.0.** The file states it outright: *"Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3 (LGPLv3)"*, 43,529 B | `c2a9e1013938` / 35,359 | 🟢 **Best ERP base.** LGPL means a separate DPP module can stay proprietary; the badge is wrong, not the licence. Default branch **`20.0`** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | 28,507 | MIT | 🟢 **MIT, verbatim**, 1,078 B, holder *"2010-2025, Webkul Software"* | `eea2313a72ad` / 902 | 🟢 **Cleanest grant of the eight.** Laravel commerce; add the carrier + export. Default branch **`2.5`** |
+| [saleor/saleor](https://github.com/saleor/saleor) | 23,643 | BSD-3-Clause | ⚠️ badge only — not byte-read this pass (`G32-8`) | — | 🟢 Likely permissive; verify before pricing |
+| [spree/spree](https://github.com/spree/spree) | 15,883 | BSD-3-Clause | ⚠️ badge only — not byte-read this pass (`G32-8`) | — | 🟢 Likely permissive; verify before pricing |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,726 | `NOASSERTION` | 🔴 **MIT *plus an Enterprise Edition carve-out incorporated by reference*** — see below | `232daec53cf8` / 1,183 | ⚠️ **Usable, but you must enumerate which files are excluded before quoting.** Default branch **`develop`** |
+| [pimcore/pimcore](https://github.com/pimcore/pimcore) | 3,896 | `NOASSERTION` | ⛔ **NOT AN OSI LICENCE.** A bespoke **24,927-byte "PIMCORE OPEN CORE LICENSE AGREEMENT (POCL)"**, last updated June 2025, drafted as a two-party contract between Pimcore GmbH, Salzburg, and "Customer" | `10eb8388cad4` / 21,019 | 🔴 **The most natural PIM for this plane and the one Globant cannot treat as open source.** Default branch **`2026.x`** |
+| [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) | 1,054 | `NOASSERTION` | ⚠️ **UNMEASURED — 0 of 5 paths returned 200 on `main`.** Recorded as not located, **NOT as absent** (`G32-6`) | — | ⚠️ The other obvious PIM, and its licence is an open question |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | **unobtainable** | — | ⚠️ `search/repositories` returns **HTTP 422** on `repo:vendure-ecommerce/vendure` for the **second consecutive pass**, while `git ls-remote -h` returns **401 live refs** (pass 31 measured 394, so it is actively developed) | — | 🔵 GPL-3.0 with a §7 plugin exception per pass 31, **which pass 31 flagged as still unread** |
+
+### 🔴 The carve-out family gains a FOURTH structural form, and this one hides in the FILE SET
+
+Medusa's `LICENSE` is **MIT verbatim** — prefix clean, suffix clean, disclaimer and liability limitation all
+present. What precedes it is two sentences:
+
+> *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is licensed
+> under the MIT License below. The Enterprise Edition materials are not licensed under the MIT License and are
+> governed by ENTERPRISE-LICENSE.md and, where applicable, a separate commercial agreement with MedusaJS, Inc."*
+
+⇒ ***!!! **THIS IS A GENUINELY DIFFERENT SHAPE FROM THE THREE THE FLEET HAS CATALOGUED. Media pass 80's Commons
+Clause REMOVED A RIGHT (to sell). Media pass 93's Hippocratic licence IMPOSED A DUTY ON THE CONSULTANCY'S OWN
+CLIENT. Enterprise pase 46 found a restriction INCORPORATED BY REFERENCE. Medusa's carve-out restricts NO
+CONDUCT AT ALL — it draws a BOUNDARY THROUGH THE FILE SET, and the MIT text it leaves behind is pristine. So
+every licence probe this fleet has built — prefix check, suffix check, normalised hash of the MIT body, byte
+count — PASSES CLEAN on a repository where an unenumerated subset of files is not MIT at all.*** !!!
+📌 **THE DETECTION RULE THAT FOLLOWS: when a `LICENSE` names ANOTHER FILE, the licence is not the file you
+read — it is the PAIR. Fingerprinting the MIT body tells you nothing about scope. Fetch the named file and
+enumerate what it covers before quoting the engagement.** 🔵 **And it is the open-core business model leaving a
+fingerprint in the licence directory: Medusa, Pimcore and Vendure all monetise an edition or a module, and all
+three are the three platforms above whose badge misleads.**
+
+### 🟢 The recommended stack, and it is assembled rather than adopted
+
+Because no single platform on this plane is simultaneously permissive, alive and carrier-aware:
+
+1. **System of record:** [odoo/odoo](https://github.com/odoo/odoo) (LGPL-3.0, verified) or
+   [bagisto/bagisto](https://github.com/bagisto/bagisto) (MIT, verified) — **never Pimcore for a client who
+   needs an OSI licence, however well it fits.**
+2. **Identifier + carrier:** [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) to validate,
+   [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) to resolve — both
+   Apache-2.0 with grants proven byte-identical to canonical.
+3. **Vocabulary bridge:** [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready)
+   for the GS1 ↔ ESPR ↔ UNTP ↔ JTC 24 mapping — ⚠️ **with its non-canonical Apache text raised in review.**
+4. **Conformance:** [gs1/GS1DL-resolver-testsuite](https://github.com/gs1/GS1DL-resolver-testsuite) for the
+   resolver, [uncefact/tests-untp](https://github.com/uncefact/tests-untp) for credential interoperability
+   (GPL-3.0 — a test harness you RUN rather than SHIP, which is the distinction that makes copyleft tolerable
+   here).
+5. **Access tiers:** the platform's own role model, mapped onto **Art 77(2)'s three audiences** — public /
+   notified bodies and authorities / holders of a legitimate interest. 🔴 **No platform above has a
+   three-tier, per-attribute product-data ACL. This is the one genuinely missing platform FIELD on the plane,
+   and it is the same shape of gap pass 29 found for the repairability index.**

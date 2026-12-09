@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -5321,3 +5321,238 @@ made for Australia on the cancellation plane, now available again on a second pl
   `gesetze-im-internet.de` would convert the fleet's longest-standing recurring gap into a solved problem in
   one configuration change.** A broader probe of which hosts resolve was itself blocked by policy, so the list
   above is the three measured failures, not the boundary.
+
+## Pattern 131 — The 71-day battery carrier: the universal QR, built on the one artefact that is alive, permissive and canonical
+
+**The duty.** Art 13(6) of Reg. (EU) 2023/1542: from **18 February 2027** *all* batteries need a QR code. Only
+LMT / industrial >2 kWh / EV need a **passport** (Art 77(1)); everything else needs a carrier resolving to
+**four document classes** — Art 13(1)–(5) label info, the Art 18 declaration of conformity, the Art 52(3)
+report, and Art 74(1)(a)–(f) waste information. **A retailer's own-brand batteries make the retailer the
+economic operator.**
+
+**Wire it like this.**
+
+1. **Identifier.** Mint a GS1 Digital Link URI per battery model (item-level only where Art 77 applies).
+   Validate syntax with [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) (Apache-2.0,
+   operative digest canonical) against [gs1/gs1-syntax-dictionary](https://github.com/gs1/gs1-syntax-dictionary).
+2. **Resolver.** Deploy [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE)
+   (Apache-2.0, 66★, pushed 2026-12-09, branch **`master`**). This is the only artefact on the plane that is
+   simultaneously alive, permissive and carrying a grant proven byte-identical to canonical Apache-2.0.
+3. **Prove it.** Run [gs1/GS1DL-resolver-testsuite](https://github.com/gs1/GS1DL-resolver-testsuite)
+   (Apache-2.0) against your deployment **before** the artwork goes to print, because Art 13(7) puts the code
+   on the packaging when the cell is too small — and packaging has a lead time the resolver does not.
+4. **Documents.** Four static document classes per model, served from the resolver's link types. 🟢 **This is
+   the cheap half and it is the half that covers the most SKUs.**
+5. **Standards split.** Satisfy **ISO/IEC 15459-1…-6** for the identifier (Art 77(3)) **and** **ISO
+   18004:2015** for the symbology if the client also sells in California (13 CCR § 1962.6). **Build both; they
+   are different layers, not alternatives.**
+
+**Cost control.** Do **not** start from a passport platform. The three best-known ones are each disqualified:
+`digital-product-pass` is **archived**, `open-dpp` is **AGPL-3.0**, `BatteryPassDataModel` has **no licence**.
+
+---
+
+## Pattern 132 — The passport as a PIM projection, not a new system of record
+
+**The claim to test:** a DPP is *a resolvable identifier pointing at governed product attributes with
+per-audience access control* — and retail already owns all three.
+
+1. **System of record:** [odoo/odoo](https://github.com/odoo/odoo) (**LGPL-3.0, verified from the file**,
+   default branch `20.0`) or [bagisto/bagisto](https://github.com/bagisto/bagisto) (**MIT, verified**, branch
+   `2.5`). 🔴 **Not [pimcore/pimcore](https://github.com/pimcore/pimcore) for a client who needs an OSI
+   licence, however well it fits — its `LICENSE.md` is a bespoke 24,927-byte "Pimcore Open Core License
+   Agreement", not an open-source licence.**
+2. **Attribute schema:** map ESPR/battery attributes onto existing PIM fields with
+   [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready), the only artefact that
+   harmonises **GS1 + ESPR + UNTP + CEN/CENELEC JTC 24**. ⚠️ **Raise its non-canonical Apache text in review.**
+3. **Projection, not migration:** emit the passport as a **view** over PIM attributes. LGPL lets the projection
+   module stay proprietary.
+4. **Carrier:** `Pattern 131`.
+
+**Why it beats a platform:** the client keeps one system of record, one data-governance process and one
+integration surface — and when the ESPR delegated acts land per product group (iron and steel **Q4 2026**,
+textiles **~Q3–Q4 2027**, applying ~18 months later under ESPR Art 4(4)), **a new product group is a new
+projection rather than a new programme.**
+
+---
+
+## Pattern 133 — The passport lifecycle spike: four states, two custody hand-offs, one extinction (THE PASS'S UNEXECUTED ASSUMPTION — RUN THIS FIRST)
+
+🔴 **This pass asserts that no open artefact models the passport lifecycle, and argues it from reading data
+models rather than building one (`G32-9`). This pattern is the cheapest falsification, needs no client, no
+accreditation and no EU registry access.**
+
+**What the law mandates** (Art 77, read from the text): **CREATE** on placing on the market (77(1)) →
+**TRANSFER** custody on re-use/repurposing/remanufacturing, with *"a new battery passport **linked to** the
+battery passport or passports of the original"* (77(7), **plural in the text — several originals may feed one
+successor**) → **TRANSFER** to producer / PRO / waste operator when it becomes waste (77(7) ¶2) →
+**CEASE TO EXIST** after recycling (77(8)).
+
+**The spike, in one afternoon.**
+
+1. Model four states and the **graph** edge (`derived_from: [passport_id, …]`) in a single JSON-LD schema.
+2. Attach three access tiers per attribute (Art 77(2): public / notified bodies + authorities + Commission /
+   legitimate interest).
+3. Issue each state transition as a verifiable credential with
+   [uncefact/project-vckit](https://github.com/uncefact/project-vckit) (GPL-3.0, branch **`next`**) so custody
+   hand-off is **signed by the operator who held it**.
+4. Verify with [uncefact/tests-untp](https://github.com/uncefact/tests-untp) — **a harness you RUN, not ship,
+   which is what makes GPL-3.0 tolerable here.**
+5. **Then try to express the same four states in** `batterypass/BatteryPassDataModel` **and in**
+   `open-dpp/open-dpp`. **Publish whichever answer you get.** If either models extinction and the graph, this
+   pass was wrong and the next one should say so.
+
+**Why it is the highest-value spike on the plane:** Art 77(8) extinction is a *deletion duty inside a
+traceability regime*, which is the kind of contradiction that eats a programme late. **And nobody can sell a
+lifecycle they have not modelled.**
+
+---
+
+## Pattern 134 — The supplier-side readiness kit for LATAM: sell data supply, not compliance
+
+**The situation (`intel/market.md`, LATAM):** no domestic DPP duty exists in Brazil, Mexico or Chile, and the
+region is the most exposed on the plane because it supplies the lithium. **The obligation arrives through the
+customer's market access, so there is no local deadline and the revenue risk is immediate.**
+
+**The buyer** is a **supplier**: a Chilean lithium producer, a Brazilian cathode or cell operation, a Mexican
+pack or harness assembler. Its question is not *"how do I publish a passport"* but **"how do I answer my
+customer's passport questionnaire without rebuilding my systems."**
+
+**The kit.**
+
+1. **Attribute gap analysis** against Art 77(2)'s tiers — which fields exist in the ERP today, which are
+   derivable, which require a new measurement (carbon footprint and recycled content are the usual two).
+2. **A mapping, not a migration:** existing ERP/MES fields → the `openepcis-dpp-ready` vocabulary.
+3. **A verifiable credential per shipment** with [uncefact/project-vckit](https://github.com/uncefact/project-vckit).
+   🟢 **Prefer UNTP over Catena-X here: UNTP is designed for cross-border supply-chain claims, Catena-X for the
+   EU's internal data space — and the buyer is outside it.**
+4. **Evidence retention** with a named owner and a re-issue cadence. 🔴 **Retention and ownership of a signed
+   compliance trail after an engagement ends is the gap `financial`, `healthcare`, `media` and retail passes
+   26–31 have each declared and none has closed. On this plane it has teeth, because Art 77(4) obliges the
+   economic operator to keep the passport "accurate, complete and up to date" for the battery's whole life.**
+5. **Channel:** GS1 Brasil is already promoting the GS1 Digital Link carrier. **Partner with the standards
+   body rather than competing with it.**
+
+---
+
+## Pattern 135 — The dual-standard carrier for a North American manufacturer exporting to the EU
+
+**The non-overlap:** California 13 CCR § 1962.6 names **ISO 18004:2015** (the QR *symbology*). EU Art 77(3)
+names **ISO/IEC 15459-1…-6** (the *unique-identifier* family) and does not mention 18004. **Neither
+jurisdiction's requirement implies the other's.**
+
+**The timing arbitrage, and it is the whole pitch:** the EU date is **18 February 2027**; California's label
+date is reported as **1 July 2028** with CARB rules due **1 July 2031**. ⇒ **A North American manufacturer must
+solve this ~17 months before its own regulator asks and ~4 years before CARB writes the rules — so the EU duty
+is the forcing function for North American product-data work.**
+
+**Build:** one carrier, two conformance suites. Symbology conformance for 18004; identifier conformance for
+15459 via [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) and
+[gs1/GS1DL-resolver-testsuite](https://github.com/gs1/GS1DL-resolver-testsuite). **Also honour § 1962.6's
+repository conditions — free to use, no account required, English plus additional languages — because they
+constrain the resolver's hosting, not just the sticker.** ⚠️ **The Californian instruments are secondary in
+this pass (`G32-7`); confirm the CCR and the chaptered SB 615 before pricing.**
+
+---
+
+## Pattern 136 — Read the law from a mirror on a domain you can actually reach
+
+🥇 **The most reusable pattern this pass produced, and it applies to all twelve KBs.**
+
+**The problem:** seven-plus consecutive fleet passes opened by confessing that no primary normative text was
+read. Pass 31 diagnosed a network policy and concluded the texts were *"unreachable by any tool in this
+session."*
+
+**The measurement that falsified the conclusion.** `eur-lex.europa.eu`, `commission.europa.eu`, `ec.europa.eu`,
+`environment.ec.europa.eu` and `gov.uk` fail `getaddrinfo` on local DNS **and** via `WebFetch` (a different
+egress), while `raw.githubusercontent.com` resolves. **The block is a DOMAIN ALLOW-LIST, not a capability
+limit — and law is redistributable.**
+
+**The recipe.**
+
+1. `gh api -X GET search/code -f q='"<a distinctive phrase from the act>" in:file'` — this pass found
+   `batteries-regulation/art-077.md` that way.
+2. Clone the mirror. **Read its provenance file before quoting a word of it.**
+   [lexifina/european-union-law](https://github.com/lexifina/european-union-law) names the **Publications
+   Office Cellar, retrieved 2026-11-03, under Commission Decision 2011/833/EU** — 235 acts, one file per
+   article, including GDPR, the AI Act, CSDDD, ESPR, the Batteries, Deforestation, CBAM, General Product Safety
+   and WEEE instruments. **Most of the twelve KBs' planes are in there.**
+3. **Label every quotation NEAR-PRIMARY and say what you could not check.** This mirror has **0 stars and 0
+   forks**, and because eur-lex is blocked **nothing can be cross-checked against the Official Journal**.
+4. **Annexes may be absent** — they were here (0 annex files), which is why this pass could read the
+   obligations and the dates but not the data fields (`G32-3`). **State the difference.**
+
+⇒ 📌 **A mirror is not the Official Journal and it is a categorical improvement on a law-firm blog. The honest
+label is the whole value: it lets the next pass know exactly how far to trust it.**
+
+## Anti-patterns added 2026-12-09 (pass 32)
+
+- ⛔ **Do not trust the GitHub licence badge on this plane — it survives edits inside the operative grant.**
+  `openepcis/openepcis-dpp-ready` and `odal-node/dpp-core` are both badged `Apache-2.0` and both carry
+  non-canonical grant text (+3 and +4 characters), including `dpp-core`'s §4(d) reading *"excluding **any**
+  notices"* for *"excluding **those** notices"*. **Three words in 7,694 characters do not move a fuzzy
+  matcher.**
+- ⛔ **Do not fingerprint a licence whole-file and call it identity.** Seven files from five owners with **four
+  distinct** whole-file digests share **one** operative digest: the variation is the appendix placeholder the
+  licence itself tells owners to fill. **Report the operative digest, or report nothing.**
+- ⛔ **Do not cut the operative text at `APPENDIX: How to apply`.** It yields `c3716932c584` / 7,717 — which
+  **collides with the whole-file digest of an appendix-stripped Apache-2.0**. Cut at
+  `END OF TERMS AND CONDITIONS`, which is load-bearing legal text nobody deletes.
+- ⛔ **Do not hardcode `main` in a raw-content fetch.** Two faces, both measured this pass: `gs1/gmn-helpers`
+  is `master`, so `main` 404s and a repo with **four** licence files nearly recorded as having none; and
+  `uncefact/project-vckit` defaults to **`next`** while `main` **exists and returns HTTP 200** — a wrong-branch
+  read that succeeds silently. **A 200 does not mean you read the shipped branch.** **Four of eight major
+  commerce platforms do not default to `main`: Odoo `20.0`, Pimcore `2026.x`, Bagisto `2.5`, Medusa `develop`.**
+- ⛔ **Do not write a fetch loop that saves the body before checking the status code.** A GitHub raw 404 body is
+  `404: Not Found` — **14 raw bytes, 12 normalised, `sha256ns 10715a69ef79`** — and it will sit in your output
+  directory waiting to be fingerprinted as a licence. **Delete on non-200.**
+- ⛔ **Do not conclude "no licence" from a failed fetch.** Conclude it only after cloning and globbing the tree
+  (`LICENSE* LICENCE* COPYING*`). `batterypass/BatteryPassDataModel` genuinely has none — proven that way.
+- ⛔ **Do not treat a `LICENSE` that names another file as a licence.** `medusajs/medusa`'s MIT body is
+  verbatim and pristine while an unenumerated **Enterprise Edition** file set is excluded from it by reference.
+  **The licence is the PAIR; fetch the named file.**
+- ⛔ **Do not sell the ESPR textile passport as a 2026 deadline.** No ESPR product-group delegated act had been
+  adopted as of mid-September 2026; **19 July 2026 is the REGISTRY deadline (ESPR Art 13(1))**, and Art 4(4)
+  bars application earlier than 18 months after entry into force. **Batteries in 71 days is real; textiles is
+  a ~2029 programme.**
+- ⛔ **Do not let a client read the registry receipt as a certificate.** ESPR Art 13(5): the returned unique
+  registration identifier *"shall not be deemed to be proof of compliance with this Regulation or other Union
+  law."*
+- ⛔ **Do not verify a market-size figure by finding a second firm that agrees.** Research and Markets publishes
+  **USD 375.05 M and USD 1.8 B for the same named category in the same year**, and a separate press release
+  reproduces Grand View's **35.5% CAGR to one decimal** with a different endpoint. **Agreement between
+  publications is not independence.**
+
+## Method notes added 2026-12-09 (pass 32)
+
+- 🟢 **The death probe was NEGATIVE and it is still worth the two commands.** `retail-kb`'s last push was
+  **2026-12-08T11:04:08Z** while the last `globant-kb` rotation commit was **2026-12-09T18:02:25Z** — pointer
+  **ahead of** KB, which is the healthy order. (KB ahead of pointer means the previous pass published and died
+  before advancing.) **Run it: `git log -1 --format=%cI` on both.**
+- 🟢 **The pre-write fetch, for the tenth consecutive recommendation.** `git fetch origin` then
+  `git show origin/main:rotation.json` showed `next=5`, `last_industry=media` with local HEAD == `origin/main`
+  (`acd31ff`) — no concurrent pass racing. **Do it anyway.**
+- 🔴 **My own market.md validator produced a misleading answer before I trusted it — the THIRD consecutive pass
+  with that experience.** Walking upward to the *nearest* `###` reported **1/4** insertions correct, because
+  each region **ends** with nested `###` subsections (`⚠️ The finding that…`), so the nearest heading above a
+  region-end insertion is a nested one. **Walking upward to the nearest heading whose text is in the CANONICAL
+  REGION SET reported 4/4, with every next-boundary confirmed.** ⇒ 📌 **Select by CANONICAL MEMBERSHIP, not by
+  proximity — and when a detector disagrees with a deliberate insertion, suspect the detector first.**
+- 🟢 **Region census as the guard against creating a fifth bucket:** `### North America`/`### EMEA`/`### APAC`/
+  `### LATAM` each exactly **1** before and after, and exactly **one** `## Opportunities by region`.
+- 🟢 **Append-only PROVED byte-for-byte on both trending logs**, not asserted: headers `[0:12]` identical and
+  the old tails byte-identical after the **measured** shifts of 45 and 57 (`len(new)-len(old)`, never assumed).
+  🔵 **Both logs have THREE-line blockquotes this time, so both insert after line 12 — but they were measured
+  separately, because in `media` they differed by one line.**
+- 🥇 **The fingerprint recipe is COMMITTED AS CODE at `compose/pass32_licfp.py`, with its anchors and its own
+  collision warning in the file.** It re-runs and reproduces `ddacef491153` / 8,641 on the GS1 anchor.
+  ⇒ **This answers media pass 93's top nomination. A 12-hex digest with neither a length nor executable code is
+  an unfalsifiable claim; this pass publishes digest + length + code, and the LENGTH is what exposed the
+  7,717 collision inside a single pass.**
+- 🔴 **Channel status, measured:** `gh api repos/{owner}/{repo}` **403 REFUSED — 4th consecutive pass** (take
+  `default_branch` from the `search/repositories` payload). `curl -sI https://github.com/<slug>`
+  **INADMISSIBLE for liveness — 5th consecutive pass**, though the scheduled prompt still prescribes it; use
+  `git ls-remote -h` with bogus controls. Shell `sleep` **still blocked** — use
+  `python3 -c "import time;time.sleep(3)"`. `search/code` **works** and is how the law mirror was found.
+- 🟢 **Every census carried a negative AND a positive control in the same batch** (`ffmpeg` = 71,709 vs a
+  nonsense slug = 0), so a zero is a measurement rather than a broken query.

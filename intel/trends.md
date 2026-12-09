@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -4836,3 +4836,186 @@ NA or LATAM.** The regional sweep for both regions returned, once again, **no AI
 and the rules that actually bind retail AI in those regions arrived through **consumer-protection law**, which
 is precisely what this plane measures. **The retirement was correct and this pass is a third data point for
 it.**
+
+## Added 2026-12-09 (pass 32) — the product data-carrier & digital product passport plane: the first plane in this KB whose binding text names the open-source property as a requirement, and the first where this fleet read the law instead of a blog about the law
+
+### 1. The fleet's longest-standing gap was never "the law is unreachable" — it was "the law is unreachable AT ITS OWN DOMAIN"
+
+**Seven-plus consecutive fleet passes across four industries have opened with the same confession: no primary
+normative text was opened.** Pass 31 diagnosed the cause as a network policy and declared the texts
+*"unreachable by any tool in this session."* **This pass tested that claim on a second, independent egress and
+then falsified the conclusion.**
+
+| Probe | Result |
+|---|---|
+| `eur-lex.europa.eu`, `commission.europa.eu`, `ec.europa.eu`, `environment.ec.europa.eu`, `gov.uk` via local DNS | **5 of 5 `getaddrinfo` failure** |
+| `eur-lex.europa.eu` via `WebFetch` (a different egress) | **`getaddrinfo ENOTFOUND`**, with the tool itself naming the cause: the host is *"outside the session's allowed network domains"* |
+| `raw.githubusercontent.com` (positive control) | **resolves, HTTP 301** |
+| **`github.com/lexifina/european-union-law`** | 🟢 **235 EU acts, ONE FILE PER ARTICLE, 96 articles of the Batteries Regulation and 80 of ESPR** |
+
+⇒ ***!!! **THE BLOCK IS A DOMAIN ALLOW-LIST, NOT A CAPABILITY LIMIT, AND LAW IS REDISTRIBUTABLE. A MIRROR ON AN
+ALLOW-LISTED DOMAIN CLOSES A GAP FOUR INDUSTRIES HAVE BEEN DECLARING FOR TEN DAYS. Its `REPRODUCE.md` names the
+source as the Publications Office's CELLAR repository, retrieved 2026-11-03, under Commission Decision
+2011/833/EU on the reuse of Commission documents — the EU's own reuse instrument.*** !!! ⚠️ **AND THE HONEST
+CAVEAT, WHICH MUST TRAVEL WITH EVERY QUOTE: it is a MIRROR, it has 0 STARS AND 0 FORKS, and because eur-lex is
+blocked NOTHING WAS CROSS-CHECKED AGAINST THE OFFICIAL JOURNAL. This is near-primary, not primary.** 📌 **For
+the next eleven passes: the move is not "try another route to the regulator", which pass 31 proved cannot work.
+It is "find the act mirrored on a domain you can reach", and GitHub is reachable in every session of this
+fleet.**
+
+### 2. The duty is 71 days out and every vendor source understates its scope
+
+**Article 13(6), read from the text:** *"From 18 February 2027, **all batteries** shall be marked with a QR
+code as described in Part C of Annex VI."* The QR must reach: **(a)** for LMT, industrial >2 kWh and EV
+batteries, **the battery passport** under Art 77; **(b) for OTHER batteries**, the Art 13(1)–(5) label
+information, **the declaration of conformity (Art 18)**, **the Art 52(3) report**, and **waste-management
+information (Art 74(1)(a)–(f))**; **(c)** for SLI batteries, recovered cobalt / lead / lithium / nickel
+amounts.
+
+⇒ ★★★ **TWO COMPLIANCE VENDORS PUBLISHED CONTRADICTORY SCOPES AND THE TEXT SETTLES IT: THE PASSPORT IS NARROW
+AND THE CARRIER IS UNIVERSAL.** The vendor reading that batteries ≤2 kWh "do not need a passport" is **true and
+misleading** — they need a QR code and four document classes behind it. 🔵 **That is exactly what makes this a
+RETAIL plane and not an automotive one: the AA cells on a supermarket shelf are in scope, and a grocer selling
+own-brand batteries is the economic operator placing them on the market.** 🔴 **Art 13(7) removes the obvious
+escape: where the battery is too small to print on, the QR *"shall be affixed to the packaging and to the
+documents accompanying the battery"* — the duty moves onto private-label artwork rather than disappearing.**
+
+### 3. The binding text mandates the open-source property by name — a first in 32 passes
+
+**Article 77(5):** information *"shall be based on open standards and be in an interoperable format,
+transferable through an open interoperable data exchange network **without vendor lock-in**, machine-readable,
+structured and searchable."* ⇒ ***!!! **THIS KB HAS SPENT THIRTY-ONE PASSES ARGUING THE OPEN-SOURCE CASE ON
+COST, CONTROL AND SPEED. HERE THE REGULATION ARGUES IT ON LEGALITY. "No vendor lock-in" is not a procurement
+preference in this instrument; it is a characteristic the data is REQUIRED to have.*** !!! 🟢 **It is the single
+most quotable sentence this KB has found for an open-source proposal in any industry.** ⚠️ **It constrains the
+DATA and the EXCHANGE NETWORK, not the tooling — a proprietary tool emitting conformant, portable data is not
+excluded by its words. Do not overclaim it as "the EU requires open-source software".**
+
+### 4. A vendor claim corrected against the text, and the correction changes the build
+
+A widely-republished vendor page states the carrier must be *"a QR code compliant with ISO/IEC 18004"*.
+**Article 77(3) says:** *"The QR code and the unique identifier shall comply with the ISO/IEC standards
+15459-1:2014, 15459-2:2015, 15459-3:2014, 15459-4:2014, 15459-5:2014 and 15459-6:2014 or their equivalent."*
+**Six parts of the UNIQUE-IDENTIFIER family; 18004 appears nowhere in Art 77.** 🔵 **Where 18004 IS binding is
+California — 13 CCR § 1962.6 requires the digital identifier to follow ISO 18004:2015.** ⇒ 📌 **THE TWO
+JURISDICTIONS STANDARDISE DIFFERENT LAYERS OF THE SAME STICKER: CALIFORNIA THE SYMBOLOGY, THE EU THE
+IDENTIFIER. Not a conflict — a NON-OVERLAP, which is worse for a delivery team, because an implementer who
+codes to 18004 has built the barcode and not the identifier, and passes in Sacramento while failing in
+Brussels.** ⚠️ **Annex VI Part C is NOT in the mirror, so this pass can say what Art 77(3) requires and CANNOT
+say 18004 is absent from the Regulation as a whole (`G32-3`).**
+
+### 5. The passport has a LIFECYCLE with a terminal state, and no open artefact models one
+
+Four provisions, read together, describe a state machine rather than a record:
+
+- **Art 77(1)** — the passport exists from the moment the battery is *placed on the market or put into service*.
+- **Art 77(7)** — on re-use, repurposing or remanufacturing, responsibility **TRANSFERS** to the operator who
+  places it on the market, and *"such battery shall have a new battery passport **linked to** the battery
+  passport or passports of the original battery or batteries"* ⇒ **a passport GRAPH, and the plural is in the
+  text: several originals can feed one successor.**
+- **Art 77(7) second subparagraph** — when it becomes waste, responsibility transfers to the producer, the
+  producer-responsibility organisation, or the selected waste operator.
+- **Art 77(8)** — *"A battery passport **shall cease to exist** after the battery has been recycled."*
+
+⇒ ★★★ **A CREATE → TRANSFER → LINK → EXTINGUISH lifecycle, with custody moving between legal persons at each
+hop. Media pass 93 found that no open catalogue models a rating lifecycle AT ALL and called it a gap; here the
+LAW MANDATES the lifecycle, which turns the same gap into a specification.** 🔴 **Nothing measured on this plane
+models it: the archived Tractus-X flagship, the unlicensed BatteryPass data model and the AGPL `open-dpp`
+platform are all record-shaped. `Pattern 133` is written as the cheapest test of that claim.**
+
+### 6. Three access tiers in one artefact — and no platform on the plane has the ACL
+
+**Art 77(2)** splits the passport three ways: **(a)** public; **(b)** notified bodies, market surveillance
+authorities and the Commission; **(c)** anyone with a *legitimate interest*, whose identity the Commission was
+to specify by implementing act **by 18 August 2026**. The Art 77(2)(c) purposes are enumerated: dismantling and
+detailed composition for repairers, remanufacturers, second-life operators and recyclers; and, for individual
+batteries, making the battery available to **independent energy aggregators or energy market participants**.
+⇒ 🔴 **A per-attribute, three-audience ACL over product data. Odoo, Bagisto, Saleor, Spree, Medusa and Pimcore
+have role models over USERS AND OBJECTS, none has one over PRODUCT ATTRIBUTES BY AUDIENCE. That is the single
+missing platform field on this plane** — the same shape as the repairability index pass 29 could not find.
+⚠️ **Whether the 18 Aug 2026 implementing act was adopted was NOT established (`G32-4`).**
+
+### 7. The registry exists, it is dated in the text, and its receipt is explicitly not proof of compliance
+
+**ESPR Art 13(1):** *"By 19 July 2026, the Commission shall set up a digital registry … which stores in a
+secure manner at least the unique identifiers"*, and it *"shall store the unique identifiers for batteries as
+referred to in Article 77(3) of Regulation (EU) 2023/1542."* **Art 77(10)** closes the loop from the other
+side: the operator *"shall upload the unique identifier in the registry referred to in Article 13(1) of
+Regulation (EU) 2024/1781."* 🟢 **This settles a secondary-source disagreement over 19 vs 20 July 2026: the
+TEXT says 19 July 2026.** 🥇 **And ESPR Art 13(5) contains the sentence every integrator should read twice: on
+upload the registry returns a unique registration identifier, and *"that communication by the registry shall
+not be deemed to be proof of compliance with this Regulation or other Union law."*** ⇒ 📌 **THE RECEIPT IS NOT
+A CERTIFICATE. A client who believes "we are registered" means "we are compliant" has bought the wrong thing,
+and saying so is a differentiator rather than a caveat.**
+
+### 8. The regional hierarchy is EMEA > APAC > North America > LATAM — and LATAM's zero is the most exposed position on the plane
+
+| Region | Hardest instrument found | Status |
+|---|---|---|
+| **EMEA** | Reg. (EU) 2023/1542 Art 13(6) + Art 77 | 🔴 **BINDING, DATED, 71 DAYS OUT.** ESPR registry due 19 Jul 2026 |
+| **APAC** | China's Interim Measures on recycling and comprehensive utilisation of waste NEV power batteries | 🔴 **In force 1 April 2026**, mandating full lifecycle traceability and **unique digital identities** per battery |
+| **North America** | California 13 CCR § 1962.6; SB 615 | ⚠️ **One state, model-year scoped.** SB 615 reportedly approved 20 Sep 2026 with labels due **1 Jul 2028** and CARB rules by **1 Jul 2031** |
+| **LATAM** | ⛔ **NONE FOUND** | **No domestic DPP instrument located in Brazil, Mexico or Chile** |
+
+⇒ ★★★ **AND THE INVERSION, WHICH IS THE OPPOSITE OF THIS KB'S USUAL ONE. On most retail planes LATAM has the
+duty and lacks the software. HERE LATAM HAS NO DUTY AT ALL AND IS THE MOST EXPOSED REGION ON EARTH, BECAUSE IT
+SUPPLIES THE LITHIUM. The obligation reaches a Chilean or Argentine supplier through ITS CUSTOMER'S MARKET
+ACCESS, not through its own regulator — so there is no domestic deadline to organise a programme around, and
+the deadline still applies.*** 🔵 **A 2026 academic study of Chilean critical-raw-material SMEs finds exactly
+this: firms expected to supply EU passport data while lacking digital tools and standardised data systems. It
+also cites Chile's Ley 21.719 on environmental traceability and transparency.** 📌 **This is a SUPPLIER-SIDE
+readiness sale, and it is the only region where the buyer has no regulator to blame for the timing, which makes
+it the hardest sale and the least contested.** ⚠️ **Sources CONFLICT sharply on South Korea and none is
+official; Japan has no mandate but DENSO launched a battery-passport service in Aug 2026 and Japan–EU talks on
+Ouranos ↔ Catena-X interoperability began Apr 2026; India's BIS is reported to be implementing a 21-digit QR
+traceability code for batteries (`G32-5`).**
+
+### 9. The commons is neither absent nor adversarial — it is HALVED, twice, at opposite ends
+
+Pass 30 found a commons with *"nine ways to catch a violation and zero ways to comply"*; pass 31 found the same
+shape on a different duty. **This plane breaks that run and the new shape is sharper.** Both flagship
+programmes archived **exactly half of themselves**:
+[eclipse-tractusx/digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) is archived
+with its README stating the deprecation *"is only valid for the code"* and the EcoPass KIT standard remaining
+valid; [uncefact/spec-untp](https://github.com/uncefact/spec-untp) is archived while
+[project-vckit](https://github.com/uncefact/project-vckit) and
+[tests-untp](https://github.com/uncefact/tests-untp) ship on branch `next`. ⇒ **STANDARD ALIVE / CODE DEAD
+versus SPEC DEAD / CODE ALIVE. You cannot adopt "the project"; you inherit one half and must supply the
+other.** 🟢 **And the only artefact that is alive, permissive AND carrying a canonical grant belongs to the
+STANDARDS BODY — [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE), 66★,
+pushed the day of this pass.** 📌 **Predict survival from the owner's BUSINESS MODEL, not the star count: GS1
+sells membership and identifiers, so its implementation is a cost centre it has no reason to close. That signal
+beat stars, forks, funding and institutional backing on this plane.**
+
+### 10. The agentic layer is non-zero and weightless, and it invented a delivery format
+
+`"digital product passport" agent` = **12 repos** (negative control 0, positive control `ffmpeg` 71,709), **9
+on-plane, 5★ in total.** 🥇 **New artefact class: the AGENT-SKILL PACKAGE as a compliance product** —
+[ostheimer/qr3-skills](https://github.com/ostheimer/qr3-skills) and
+[veribl-inc/skills](https://github.com/veribl-inc/skills) both ship portable agent skills for DPP work rather
+than a service or a library. **First time in 32 passes this KB has seen a regulatory capability packaged that
+way, and it is the cheapest format for Globant to match — no hosting, no uptime commitment, no data-residency
+argument.** 💡 **And one repo inverts the question everyone else answers:
+[family-labs/agent-dpp-verification-study](https://github.com/family-labs/agent-dpp-verification-study) studies
+how models **READ** passports, not how they write them — which is the direction Art 77(5)'s "machine-readable,
+structured and searchable" actually points, since that is a promise made to CONSUMING software.**
+
+### 11. Sizing: the same firm published two figures 4.8× apart for the same named category and year
+
+| Firm | 2026 figure, "digital product passport market" |
+|---|---|
+| Grand View Research | **USD 357.2 M** (35.5% CAGR to 2,996.1 M by 2033) |
+| Research and Markets | **USD 375.05 M** |
+| Fortune Business Insights | **USD 398.57 M** |
+| **Research and Markets (second report)** | **USD 1.8 B** |
+
+⇒ ***!!! **ONE FIRM, ONE NAMED CATEGORY, ONE YEAR, TWO FIGURES **4.8× APART**. Media pass 93 found a firm
+publishing two "distinct" markets 0.5% apart and called that the cleanest evidence these categories are
+editorial rather than measured. THIS IS THE SAME DEFECT RUNNING THE OTHER WAY IN THE SAME CORPUS, and together
+the pair is decisive: the spread between firms is not measurement error, because a single firm cannot disagree
+with itself by 4.8× on something it measured.*** !!! 🔴 **A further source reports the battery-passport market
+at "USD 139.6 billion" against a peer consensus in the hundreds of millions — a ~1000× units error that is
+quoted in a press release.** 🟢 **Use the primary countables instead: 71 days, ALL batteries in scope for the
+carrier, 3 battery classes needing a passport, 4 document classes behind the QR for the rest, 6 parts of
+ISO/IEC 15459, 3 access tiers, registry due 19 Jul 2026, and a passport that ceases to exist on recycling.
+Every one of those is in the text and none needs a forecast.**

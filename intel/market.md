@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1425,6 +1425,46 @@ definition problem this file flagged at pass 3, pass 29 and pass 30, still unres
 **Great American Artificial Intelligence Act** bill plus state-level bills as items to watch. 🟢 **Per pass 30's
 retirement I did not spend a search on a North American AI-retail regulatory instrument; the regional sweep
 again surfaced none, and the instrument that does bind retail AI here is consumer-protection law — this plane.**
+
+#### Added 2026-12-09 (pass 32) — the product data-carrier & DPP plane in North America: the region standardises the SYMBOLOGY while the EU standardises the IDENTIFIER, and that non-overlap is the region's whole commercial story
+
+🔴 **NO FEDERAL DIGITAL PRODUCT PASSPORT INSTRUMENT WAS FOUND, AND NO STATE DPP LAW WAS FOUND EITHER.** What
+exists is battery labelling in California, and it is narrower than the EU duty in scope while being more
+specific in one respect that matters to an engineer.
+
+- **13 CCR § 1962.6 (CARB).** Applies to **2026-and-later model-year** zero-emission, plug-in hybrid, hybrid
+  and 48-volt hybrid vehicles sold in California, and requires the label's **digital identifier to follow the
+  ISO 18004:2015 QR code standard**. The associated data-repository website must be **free to use, require no
+  account, and be available in English** with additional languages.
+- **SB 615 (Allen), vehicle traction batteries.** Reported as approved by the Governor **20 September 2026**:
+  suppliers must place a permanent label on new traction batteries sold in the state **by 1 July 2028**, may
+  use a QR code linking to a data repository, and **CARB must adopt implementing regulations by 1 July 2031**.
+  ⚠️ **The chaptered text was NOT read; these dates are from bill-tracking summaries (`G32-7`).**
+- **CalRecycle battery EPR.** A secondary summary reports a 2025 amendment requiring producers to print a
+  barcode or QR code carrying their **EPR registration number** on batteries and equipment. ⚠️ **Not verified
+  against the regulation (`G32-7`).**
+
+⇒ ***!!! **THE FINDING THAT SHOULD SHAPE EVERY NORTH AMERICAN PITCH ON THIS PLANE: CALIFORNIA AND THE EU
+REGULATE DIFFERENT LAYERS OF THE SAME STICKER. California names **ISO 18004:2015**, the QR SYMBOLOGY standard.
+EU Art 77(3) names **ISO/IEC 15459-1 through -6**, the UNIQUE-IDENTIFIER family, and does not mention 18004.
+That is not a conflict a lawyer resolves — it is a NON-OVERLAP two engineers must both satisfy, and it is
+worse than a conflict, because a team that codes to 18004 has built a well-formed barcode containing an
+identifier that conforms to nothing, and will pass a Californian inspection while failing an EU one.*** !!!
+📌 **Sell the pair, not either one. The deliverable is "one carrier, two standards, one identifier scheme" and
+nobody measured on this plane implements both.**
+
+🔵 **The region's second asymmetry, and it is a timing arbitrage.** California's hard date for the label is
+**1 July 2028** and its implementing regulations are due **1 July 2031**; the EU's is **18 February 2027**.
+⇒ **A North American manufacturer exporting to the EU must solve this 17 months before its domestic regulator
+asks, and 4 years before CARB writes the rules. The EU duty is therefore the forcing function for North
+American product-data work, which inverts the usual direction of this KB's regional story.** 🟢 **That is a
+genuinely easy sale to make and it needs no speculation about US federal policy: the buyer already has the
+deadline, it is simply someone else's.**
+
+⚠️ **RETIRE NOTHING YET, BUT RECORD THE PATTERN: this is the FIFTH consecutive fleet pass in which North
+America is NOT the region leading on technical rules** (`legal` pase 31, `financial` c28, `healthcare` c28,
+`media` 93, now `retail` 32). **Media pass 93 called for the prior to be retired after four. A fifth
+independent industry has now confirmed it.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3015,6 +3055,53 @@ decision-making** (global, not EMEA-specific). The live regulatory instrument is
 provisions including Article 50 transparency applying from 2026-08-02**, reaching retailers who use virtual
 models, AI-generated advertising or customer-facing AI. Kaspi.kz (Kazakhstan) launched an AI assistant,
 **Kasper**, in July 2026.
+
+#### Added 2026-12-09 (pass 32) — the product data-carrier & DPP plane in EMEA: the hardest dated duty in this KB's history at 71 days, and the only binding text in 32 passes that requires the open-source property by name
+
+🔴 **THE CLOCK.** **Article 13(6) of Regulation (EU) 2023/1542: *"From 18 February 2027, all batteries shall be
+marked with a QR code as described in Part C of Annex VI."*** **71 days after this pass.** No prior plane in
+this KB has had an in-force, dated, horizontal obligation this close. 🔵 **Scope, settled against the text
+because two vendors contradicted each other: the PASSPORT is narrow — LMT batteries, industrial batteries
+>2 kWh, EV batteries (Art 77(1)) — and the CARRIER IS UNIVERSAL. Every other battery, including portable
+cells on a shelf, needs a QR code resolving to the Art 13(1)–(5) label information, the declaration of
+conformity (Art 18), the Art 52(3) report and waste-management information under Art 74(1)(a)–(f).**
+
+🥇🥇🥇 **AND THE SENTENCE TO PUT IN THE PROPOSAL. Art 77(5):** *"All information included in the battery
+passport shall be based on open standards and be in an interoperable format, transferable through an open
+interoperable data exchange network **without vendor lock-in**, machine-readable, structured and searchable."*
+⇒ ***!!! **THIRTY-ONE PASSES OF THIS KB HAVE ARGUED FOR OPEN SOURCE ON COST AND CONTROL. THIS ARTICLE ARGUES
+IT ON LEGALITY. "Without vendor lock-in" is a characteristic the DATA is required to have, which makes a
+closed, proprietary passport silo facially awkward under the very article that governs it.*** !!! ⚠️ **Do not
+overclaim: it binds the DATA and the EXCHANGE NETWORK, not the tooling. A proprietary tool emitting
+conformant, portable data is not excluded by its words.**
+
+**The other provisions a delivery team must design to, all read from the article text:**
+
+| Provision | What it requires | Engineering consequence |
+|---|---|---|
+| **Art 77(2)** | Three access tiers: public; notified bodies + market surveillance authorities + Commission; holders of a **legitimate interest** | **A per-attribute ACL by AUDIENCE.** No open commerce platform measured has one |
+| **Art 77(3)** | QR code and unique identifier comply with **ISO/IEC 15459-1:2014, -2:2015, -3:2014, -4:2014, -5:2014, -6:2014** *"or their equivalent"* | Identifier scheme, not symbology. **Not 18004** |
+| **Art 77(7)** | On repurposing, a **new passport "linked to the battery passport or passports of the original"**; custody transfers to the new operator, then to producer/PRO/waste operator | **A passport GRAPH with custody hand-off — the plural is in the text** |
+| **Art 77(8)** | *"A battery passport shall cease to exist after the battery has been recycled."* | **A terminal state.** Nothing open models it |
+| **Art 77(10)** + **ESPR Art 13(1)** | Upload the unique identifier to the Commission registry, due **19 July 2026** | Registry integration is a separate workstream from the passport itself |
+| **ESPR Art 13(5)** | The registry's registration identifier *"shall not be deemed to be proof of compliance"* | 🥇 **The receipt is not a certificate. Say so before a client assumes otherwise** |
+
+🔵 **The wider ESPR passport is NOT yet due and the honest timeline matters more than the hype.** As of
+mid-September 2026 **no product-group delegated act under ESPR had been adopted**; **iron and steel** is
+expected first (**Q4 2026**), with **textiles around Q3–Q4 2027**, and ESPR Art 4(4) prevents a delegated act
+applying earlier than **18 months** after entry into force except in duly justified cases — **so textile
+passports land around 2029, not 2026.** ⚠️ **One trade-compliance source claims mandatory textile DPP from
+19 July 2026; that conflicts with the adoption status and with Art 4(4) and should not be repeated (`G32-2`).**
+📌 **THE SEQUENCING SALE: batteries in 71 days is REAL and dated; textiles is a 2029 programme. A client told
+otherwise has been mis-sold, and correcting them is the cheapest credibility Globant can buy on this plane.**
+
+🟢 **And EMEA is where the usable commons lives.** [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE)
+(Apache-2.0, 66★, pushed the day of this pass) and
+[eclipse-tractusx/industry-core-hub](https://github.com/eclipse-tractusx/industry-core-hub) (Apache-2.0, 26★,
+37 forks) are both European-anchored, permissive and alive — **against the archived flagship
+[digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) and the unlicensed,
+BMWK-funded [batterypass/BatteryPassDataModel](https://github.com/batterypass/BatteryPassDataModel). The
+region that wrote the duty produced both the best and the worst-licensed artefacts on the plane.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4547,6 +4634,49 @@ concern high (**53% very or extremely worried, globally**). Loss prevention and 
 driver. **Singapore emphasises voluntary, accountability-based AI governance over prescriptive regulation**;
 **IMDA and Enterprise Singapore** added integrated digital solution categories under the **Advanced Digital
 Solutions** initiative for retail SMEs. NRF APAC 2026 was held in Singapore in June.
+
+#### Added 2026-12-09 (pass 32) — the product data-carrier & DPP plane in APAC: the region already has a binding unique-digital-identity mandate in force, and it was built for industrial supervision rather than consumer disclosure
+
+🔴 **CHINA IS THE ONLY JURISDICTION OUTSIDE THE EU WITH A BINDING, IN-FORCE BATTERY IDENTITY MANDATE ON THIS
+PLANE.** The **Interim Measures for the Management of Recycling and Comprehensive Utilization of Waste NEV
+Power Batteries** are reported **in force since 1 April 2026**, mandating **full lifecycle traceability** and
+**the assignment of unique digital identities to each battery**, with reporting contemplating **carbon
+footprint, recycled-material percentage and ESG criteria**. ⚠️ **No official Chinese text was located; this is
+secondary (`G32-5`).**
+
+⇒ ***!!! **THE STRUCTURAL DIFFERENCE, AND IT IS THE REGION'S WHOLE SALES ARGUMENT: CHINA'S INSTRUMENT IS AN
+INDUSTRIAL-SUPERVISION AND RECYCLING-CONTROL SYSTEM, NOT A CONSUMER DISCLOSURE. THE EU'S IS A MARKET-ACCESS
+GATE WITH A PUBLIC TIER. SO THE TWO REGIMES COLLECT MUCH THE SAME DATA AND POINT IT AT DIFFERENT AUDIENCES —
+which means a manufacturer selling in both does NOT need two data programmes, it needs ONE DATA MODEL WITH TWO
+PROJECTIONS. That is a cheaper deliverable than either regulator's own framing implies, and no vendor on this
+plane is selling it.*** !!!
+
+🔵 **The rest of the region, with its disagreements stated rather than smoothed over.**
+
+| Country | Status | Confidence |
+|---|---|---|
+| **China** | Binding NEV battery traceability + unique digital identity since **1 Apr 2026**; a state-administered general product-passport system reported **in development via CAICT and national platforms, target 2027**; **GB/T 24067-2024** sets product carbon-footprint quantification principles, with labelling certification pilots launched | 🔴 secondary only |
+| **Japan** | **NO mandate.** But **DENSO launched a battery-passport service in August 2026** aimed at EU Battery Regulation requirements, and **Japan–EU talks on interoperability between the Ouranos Ecosystem and Catena-X began April 2026** | ⚠️ secondary |
+| **South Korea** | 🔴 **SOURCES FLATLY CONTRADICT EACH OTHER.** One reports no confirmed DPP regulation and traceability "under development with no published timeline"; another describes a requirement that all EV batteries carry a unique identifier, be registered in a national tracking system and undergo government safety certification. **The second could not be confirmed from any official source** | ⛔ **unresolved — do not quote either** |
+| **India** | **BIS** reported to be implementing a **mandatory 21-digit QR traceability code** for domestic and imported batteries; battery traceability also tied to Battery Waste Management Rules, with a CPCB proposal starting with **fleet 2-wheeler and 3-wheeler batteries from 2026** | ⚠️ proposals/expectations, not final rules |
+| **Singapore, Indonesia, Taiwan, Australia** | ⛔ **NOT SEARCHED on this plane** | — |
+
+🥇 **THE MOST SELLABLE APAC FACT, AND IT IS AN INTEROPERABILITY STORY RATHER THAN A COMPLIANCE ONE.** Japan has
+**no mandate** and yet a tier-one supplier (DENSO) **shipped a battery-passport service in August 2026** and
+the government entered **interoperability talks with Catena-X in April 2026**. ⇒ **In Japan the buyer is not
+buying compliance — it is buying ACCESS TO THE EUROPEAN DATA SPACE, because its customers' passports will not
+validate without supplier data. That is a commercial sale with no regulator in the room, it has no deadline to
+slip, and it is the cleanest example on this plane of the duty travelling down a supply chain instead of out
+from a statute.** 🟢 **It also means the Ouranos ↔ Catena-X mapping is a concrete, nameable engagement, and the
+EU-side artefacts for it ([industry-core-hub](https://github.com/eclipse-tractusx/industry-core-hub),
+Apache-2.0) are permissive and alive.**
+
+⚠️ **Correcting a China-facing claim that is circulating in export-advisory content:** one trade-compliance
+source states that from **19 July 2026** ESPR *"will enforce mandatory digital product passports and lifecycle
+carbon footprint reporting for apparel, footwear and leather goods."* **That is inconsistent with the adoption
+status — no ESPR product-group delegated act had been adopted as of mid-September 2026 — and with ESPR Art 4(4).
+19 July 2026 is the REGISTRY deadline (ESPR Art 13(1)), not a textile obligation. Chinese exporters are being
+told to prepare for the wrong date (`G32-2`).**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -6179,6 +6309,54 @@ technical performance and AI adoption.** Named players: **Stripe** (agent paymen
 🟢 **Per pass 30's retirement I did not spend a search on a LATAM AI-retail regulatory instrument; the regional
 sweep again returned none — the only AI-adjacent reference was a vendor remark about GDPR-style privacy
 standards. Third consecutive null, and the retirement holds.**
+
+#### Added 2026-12-09 (pass 32) — the product data-carrier & DPP plane in LATAM: the region has NO domestic duty and the greatest exposure on earth, because the obligation arrives through the customer's market access rather than its own regulator
+
+⛔ **NO DOMESTIC DIGITAL PRODUCT PASSPORT INSTRUMENT WAS FOUND IN BRAZIL, MEXICO OR CHILE.** Searched in
+Spanish and Portuguese as well as English. **This is an informed negative, not silence:** what the searches
+returned instead was EU-driven advisory content aimed at LATAM exporters, GS1 Brasil promoting the DPP as
+sustainability data reachable through a **standard GS1 QR code / GS1 Digital Link**, and Mexican consultancy
+material describing the **EU** framework with no Mexican rule attached.
+
+⇒ ***!!! **AND THIS INVERTS THIS KB'S OWN LATAM PATTERN, WHICH HAS NOW BEEN INVERTED IN A SECOND DIRECTION.
+ON MOST RETAIL PLANES LATAM CARRIES THE DUTY AND LACKS THE SOFTWARE; `financial` c28, `healthcare` c28 AND
+`media` 93 EACH FOUND THE REGION HOLDING THE PLANE'S ONLY LIVE CODE. HERE LATAM HAS **NO DUTY AT ALL** AND IS
+THE **MOST EXPOSED REGION ON THE PLANE**, BECAUSE IT SUPPLIES THE LITHIUM THAT THE EU BATTERY PASSPORT
+DESCRIBES. THE OBLIGATION REACHES A CHILEAN OR ARGENTINE SUPPLIER THROUGH ITS CUSTOMER'S MARKET ACCESS, SO
+THERE IS NO DOMESTIC DEADLINE TO ORGANISE A PROGRAMME AROUND AND THE DEADLINE STILL BINDS ITS REVENUE.*** !!!
+
+🥇 **The named, citable instance — and it is academic rather than vendor material, which is rare on this
+plane.** A **2026 study in the Latin American Journal of Trade Policy (Universidad de Chile)** examines digital
+product passport implementation by **small and medium Chilean exporters to the European market**, finding that
+in **critical-raw-material sectors such as lithium** the passport poses distinctive problems for SMEs in
+resource-exporting countries, principally because they **lack digital tools and standardised data systems**. It
+also cites **Chile's Ley 21.719** on environmental traceability and transparency. ⚠️ **The paper was located
+but not read in full; the Ley 21.719 linkage to passports is not characterised here (`G32-5`).**
+
+📌 **THE OPPORTUNITY, AND IT IS A DIFFERENT SALE FROM EVERY OTHER REGION ON THIS PLANE.**
+
+1. **The buyer is a SUPPLIER, not a retailer or a brand.** A Chilean lithium producer, a Brazilian cathode or
+   cell operation, a Mexican harness or pack assembler. Its problem is not "how do I publish a passport" but
+   **"how do I answer my customer's passport questionnaire without rebuilding my systems."**
+2. **The deliverable is a DATA-SUPPLY capability, not a compliance platform** — an attribute schema, a mapping
+   from existing ERP fields, a credential the customer can verify, and evidence retention. 🟢 **Exactly the
+   shape [uncefact/project-vckit](https://github.com/uncefact/project-vckit) and
+   [uncefact/tests-untp](https://github.com/uncefact/tests-untp) address — and UNTP is the standards track
+   designed for cross-border supply-chain claims rather than for the EU's internal data space, which makes it
+   the better fit here than Catena-X.** ⚠️ **Both GPL-3.0; `tests-untp` is a harness you RUN rather than ship,
+   which is what makes that licence tolerable.**
+3. **There is no regulator to blame for the timing**, which makes this the hardest sale on the plane and **the
+   least contested** — no incumbent is selling supplier-side readiness to LATAM mid-market industrials.
+4. **GS1 Brasil is already the channel**, and it is promoting the GS1 Digital Link carrier that
+   [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) implements under
+   Apache-2.0. 🔵 **Partner with the standards body rather than competing with it: on this plane GS1 is the one
+   owner whose permissive implementation is still alive.**
+
+⛔ **UNMEASURED IN THIS REGION, stated so no later pass reads silence as coverage: Argentina, Colombia, Peru
+and Uruguay were NOT searched on this plane; Chile's Ley 21.719 was not read; no LATAM procurement notice,
+tender or price was found; and no Brazilian instrument extending any product-data-carrier duty to general
+retail was located.** 🔴 **Inherit pass 80's nomenclature trap, which is live in this region: `CONAR` names the
+Brazilian, Chilean AND Mexican bodies while Argentina's is `CONARP`.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -7491,3 +7669,134 @@ measured when a clearance body built its own AI tool.**
     untouched** — the same gap `financial`, `healthcare` and `media` have each declared. 🔵 **On this plane it
     is sharper than it looks, because India's displayed compliance certificate is the only artefact the duty
     produces anywhere, and somebody has to own and re-issue it annually.**
+
+## Market size — pass 32 addendum
+
+⛔ **NOT SIZED, AND THIS PASS HAS SOMETHING BETTER THAN A SPREAD: PROOF THAT THE SPREAD IS NOT MEASUREMENT
+ERROR.** No figure exists for product-data-carrier or passport-compliance software that this pass is willing to
+quote as a number.
+
+| Category | 2026 figure | Firm | Use it for |
+|---|---|---|---|
+| Digital product passport | **USD 357.2 M** → 2,996.1 M by 2033, **35.5% CAGR** | Grand View Research | the most transparent of the four; quote as a floor |
+| Digital product passport | **USD 375.05 M** → 663 M by 2032, **9.9% CAGR** | Research and Markets | ⚠️ note the CAGR: 9.9% against Grand View's 35.5% on the same category |
+| Digital product passport | **USD 398.57 M** → 4,545.19 M by 2034 | Fortune Business Insights | third reading of the same year, within 12% of the first two |
+| **Digital product passport (DPP)** | **USD 1.8 B** → 5.64 B by 2030, 33% CAGR | **Research and Markets (a SECOND report)** | 🔴 **the decisive datum — see below** |
+| DPP software specifically | **USD 305.2 M** → 1,635.1 M by 2033 | Coherent Market Insights | the narrowest definition, and it lands inside the first three |
+| Battery passport | **USD 0.19 B** → 1.84 B by 2034 | ReportCubes | battery-only floor |
+| Battery passport | **USD 400.0 M** → 1,675.4 M by 2036 | Fact.MR | battery-only, 2.1× the floor |
+| Battery passport data-management software | **~USD 0.28 B** → 4.10 B by 2035, 34.6% CAGR | EMR | closest to the actual deliverable |
+| Battery digital passport platform | **USD 1.54 B** | Market Intelo | 🔴 **8× the floor for the same year — do not use** |
+| Battery passport | **"USD 139.6 billion"** | (press release) | ⛔ **DISCARD: a ~1000× units error against peer consensus, and it is in circulation** |
+
+⇒ ***!!! **THE DECISIVE OBSERVATION IS NOT THE SPREAD, IT IS THE PAIR. **RESEARCH AND MARKETS PUBLISHES
+USD 375.05 M AND USD 1.8 B FOR THE SAME NAMED CATEGORY IN THE SAME YEAR — 4.8× APART.** Media pass 93 found a
+firm publishing two "distinct" markets **0.5% apart** and called it the cleanest evidence that these categories
+are editorial rather than measured. THIS IS THE SAME DEFECT RUNNING THE OTHER WAY, IN THE SAME CORPUS, AND
+TOGETHER THE PAIR IS CONCLUSIVE: a single firm cannot disagree with itself by 4.8× about something it measured,
+so the between-firm spread is NOT measurement error — it is category construction.*** !!! 🔵 **A second,
+quieter tell in the same table: Grand View's 35.5% CAGR is reproduced to one decimal place in a separate press
+release carrying a different endpoint (USD 3.34 B by 2033 against Grand View's 2,996.1 M). Two "independent"
+publications sharing a CAGR to 0.1 pp are one source.**
+
+🟢 **USE THE PRIMARY COUNTABLES. Every one of these is in the regulation, none needs a forecast, and all of
+them survive a client's lawyer:**
+
+| Countable | Value | Source |
+|---|---|---|
+| Days from this pass to the carrier duty | **71** (18 February 2027) | Art 13(6) |
+| Battery classes needing a full **passport** | **3** (LMT, industrial >2 kWh, EV) | Art 77(1) |
+| Battery classes needing a **QR code** | **ALL** | Art 13(6) |
+| Document classes behind the QR for "other batteries" | **4** (label info, declaration of conformity Art 18, Art 52(3) report, waste info Art 74(1)(a)–(f)) | Art 13(6)(b) |
+| ISO/IEC 15459 parts named | **6** (-1:2014, -2:2015, -3:2014, -4:2014, -5:2014, -6:2014) | Art 77(3) |
+| Access tiers in one passport | **3** | Art 77(2) |
+| Registry deadline | **19 July 2026** | ESPR Art 13(1) |
+| Passport terminal state | **ceases to exist after recycling** | Art 77(8) |
+| Separate-collection symbol size | **≥3%** of the largest side, max **5×5 cm**; cylindrical **≥1.5%**; below **0,47×0,47 cm** → **1×1 cm on the packaging** | Art 13(4) |
+| Heavy-metal marking thresholds | **>0,002% cadmium**, **>0,004% lead** → chemical symbol at **≥¼** the collection symbol's size | Art 13(5) |
+
+🔵 **The leading indicator to watch instead of a forecast.** On this plane the open commons is **halved twice**
+(Tractus-X archived its code, UN/CEFACT archived its spec) while the **standards body shipped on the day of
+this pass**. ⇒ **The signal that this budget is converting into software is not a vendor appearing — it is
+[gs1/ai-gateway](https://github.com/gs1/ai-gateway), created this week by the body that owns the identifier
+standard, Apache-2.0, with a two-line README. If GS1 ships an AI gateway for identifier resolution, the
+orchestration layer this KB keeps finding empty gets an incumbent, and it will be a permissively licensed
+one.** ⚠️ **No tender, procurement notice or price was found for this plane in any region — the same gap
+`financial`, `healthcare`, `media` and retail passes 26–31 have each declared. `healthcare` T99 remains the
+fleet's only instance of closing it in ~50 passes.**
+
+### 📋 Gap register — pass 32
+
+1. ⚠️ **`G32-1` — NEAR-PRIMARY, NOT PRIMARY, AND THIS IS THE MOST IMPORTANT CAVEAT IN THE PASS.** Every
+   regulatory quotation above comes from **[lexifina/european-union-law](https://github.com/lexifina/european-union-law)**,
+   whose `REPRODUCE.md` names the **Publications Office Cellar, retrieved 2026-11-03, under Commission Decision
+   2011/833/EU**. 🔴 **It is a MIRROR with 0 STARS AND 0 FORKS, it was not cross-checked against the Official
+   Journal (eur-lex is DNS-blocked on BOTH local DNS and `WebFetch`, measured, with GitHub as positive
+   control), and it carries a single branch with one version of the Batteries Regulation (consolidated
+   2026-08-13).** 🟢 **It is nonetheless a large step up from the law-firm blogs 31 prior passes relied on, and
+   the article text is internally consistent, correctly numbered and structurally complete (96 battery
+   articles, 80 ESPR articles).** 📌 **Before client delivery, re-read Art 13, Art 77 and ESPR Art 13 from
+   EUR-Lex itself. The environment fix that closes this properly is allow-listing `eur-lex.europa.eu`.**
+2. 🔴 **`G32-2` — TWO CIRCULATING DATE CLAIMS ARE CONTRADICTED BY THIS PASS AND NEITHER WAS RESOLVED AT
+   SOURCE.** (a) A trade-compliance source states ESPR enforces mandatory textile DPPs from **19 July 2026**;
+   that date is the **REGISTRY** deadline in ESPR Art 13(1), and no ESPR product-group delegated act had been
+   adopted as of mid-September 2026. (b) Secondary sources disagree on textile timing (**Q3 2027 vs Q4 2027
+   adoption**, **2028 vs 2029 application**). **ESPR Art 4(4)'s 18-month rule was read from the mirror; the
+   textile working-plan dates were NOT and come from trackers.**
+3. ⚠️ **`G32-3` — THE ANNEXES ARE NOT IN THE MIRROR: 0 annex files.** So **Annex VI Part C** (the QR code
+   description Art 13(6) points at) and **Annex XIII** (the battery-passport data points Art 77(2) points at)
+   were **NOT read**. ⇒ **This pass can state what Art 77(3) requires and CANNOT state that ISO/IEC 18004 is
+   absent from the Regulation as a whole, and it CANNOT list the passport's fields.** 🔵 **This is precisely
+   why `batterypass/BatteryPassDataModel` matters and precisely why its missing licence hurts: it is the
+   field-level artefact for the annex nobody here can read.**
+4. ⚠️ **`G32-4` — IMPLEMENTING ACTS NOT VERIFIED.** Art 77(9) required the Commission to specify "persons with
+   a legitimate interest" **by 18 August 2026**, and Art 13(10) required labelling specifications **by
+   18 August 2025**. **Whether either was adopted was NOT established.** ⇒ **The Art 77(2)(c) tier cannot be
+   implemented against a known audience list, and that is the tier an ACL design turns on.**
+5. ⚠️ **`G32-5` — ALL NON-EU REGULATORY STATEMENTS ARE SECONDARY, AND ONE IS UNRESOLVED.** China's Interim
+   Measures (1 Apr 2026), Japan's non-mandate and the DENSO/Ouranos items, India's BIS 21-digit QR, Chile's
+   Ley 21.719 and the Chilean SME study (located, **not read in full**) are all secondary. 🔴 **SOUTH KOREA IS
+   A DIRECT CONTRADICTION BETWEEN TWO SOURCES — one reports no confirmed DPP regulation, the other a national
+   EV-battery registration and certification requirement. NEITHER SHOULD BE QUOTED.**
+6. ⚠️ **`G32-6` — `akeneo/pim-community-dev`'s LICENCE WAS NOT LOCATED: 0 of 5 paths returned 200 on `main`.**
+   Recorded as **NOT LOCATED, not as absent** — because this same pass nearly made that exact mistake on
+   `gs1/gmn-helpers`, which has four licence files on a branch I had not queried. **Clone and glob the tree
+   before concluding anything.** ⚠️ **`saleor/saleor` and `spree/spree` licences are GitHub BADGE VALUES ONLY,
+   not byte-read.**
+7. ⚠️ **`G32-7` — CALIFORNIA'S INSTRUMENTS ARE SECONDARY.** 13 CCR § 1962.6's ISO 18004:2015 requirement,
+   SB 615's reported approval (20 Sep 2026), its 1 Jul 2028 label date and 1 Jul 2031 CARB deadline, and the
+   CalRecycle EPR barcode amendment **all come from bill trackers, a law-aggregator page and an industry
+   report. No chaptered text or CCR text was opened** (`oag.ca.gov` is among the DNS-blocked hosts).
+8. ⚠️ **`G32-8` — FOUR AGENTIC REPOS AND TWO PLATFORMS ARE LISTED ON BADGE METADATA ONLY.**
+   `ostheimer/qr3-skills`, `veribl-inc/skills`, `awasekhirni/SoverignTrace`,
+   `family-labs/agent-dpp-verification-study`, `saleor/saleor`, `spree/spree`. ⇒ **This pass PROVED on this
+   same plane that the GitHub badge survives three-word edits inside the operative grant, so a badge is not a
+   licence finding. Byte-read before adopting.**
+9. ⛔ **`G32-9` — NO CODE WAS EXECUTED AGAINST A REAL PASSPORT AND NOTHING WAS DEPLOYED.** The only code this
+   pass wrote and ran is the licence fingerprinter, committed at **`compose/pass32_licfp.py`** — which is a
+   measurement instrument, not a deliverable. **The lifecycle claim (`### 5`), the missing-ACL claim (`### 6`)
+   and the "no open artefact models a passport graph" claim are argued from reading data models and platform
+   documentation, NOT from building one.** 📌 **`Pattern 133` is written as the cheapest test of exactly that
+   assumption and it needs no client.**
+10. ⚠️ **`G32-10` — `vendure-ecommerce/vendure`'s STARS REMAIN UNOBTAINABLE FOR A SECOND CONSECUTIVE PASS.**
+    `search/repositories` returns **HTTP 422** on `repo:vendure-ecommerce/vendure` while `git ls-remote -h`
+    returns **401 live refs** (pass 31 measured 394). **Recorded as unobtainable rather than guessed.**
+    🔵 **`financial` c28 held that a 422 over a slug git resolves indicates an ownership transfer rather than a
+    metadata false negative; that hypothesis is NOT tested here and the ref growth shows the repo is actively
+    developed either way.** ⚠️ **Pass 31's unread `plugin-exception.txt` for Vendure's GPL §7 carve-out is
+    STILL UNREAD.**
+11. ⚠️ **`G32-11` — MEDUSA'S CARVE-OUT SCOPE IS UNENUMERATED.** `medusajs/medusa`'s `LICENSE` excludes
+    "Enterprise Edition materials identified in **ENTERPRISE-LICENSE.md**" from the MIT grant. **That file was
+    NOT fetched and the excluded file set is NOT known.** ⇒ **The MIT body is verbatim and tells you nothing
+    about scope. Fetch the named file before quoting any Medusa-based engagement.**
+12. ⛔ **`G32-12` — JURISDICTIONS NOT SEARCHED ON THIS PLANE:** Canada, Argentina, Colombia, Peru, Uruguay,
+    Singapore, Indonesia, Taiwan, Australia, and the entire Middle East. **SUB-SAHARAN AFRICA IS UNMEASURED
+    FOR A NINTH CONSECUTIVE FLEET PASS.** 📌 **Canada first — a G7 retail market with no reading at all, and
+    the same gap pass 31 and media pass 80 each declared.**
+13. 🟢 **`G32-13` — SAYABLE WITHOUT RESERVATION, so a reader knows what is load-bearing:** the licence
+    measurements (byte counts, normalised lengths, digests, and the word-level diffs of the two non-canonical
+    Apache files — all reproducible from `compose/pass32_licfp.py`); the census counts with their negative and
+    positive controls; the liveness results from `git ls-remote -h` against two bogus controls; the
+    `gh api repos/{slug}` 403 and the `default_branch` values; the archived/deprecated status of
+    `digital-product-pass` and `spec-untp` read from the API and the README; the DNS failures with their
+    positive control; and the 404-body fingerprint.

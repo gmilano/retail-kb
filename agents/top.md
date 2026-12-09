@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2516,3 +2516,129 @@ and no portal to integrate — **which is precisely why the commons built detect
 asset is the **rule table plus a renderer**, and this pass built and executed one (`Pattern 124`): nine
 jurisdictions, **four distinct lawful headline numbers for one identical cart, under three different
 transforms**. No repository above implements more than one transform.
+
+## 2026-12-09 (pass 32) — the product data-carrier & digital product passport plane: the first plane in this KB whose binding text mandates the open-source property by name, and the only one where ranking the commons by stars puts five artefacts on top that fail for five different reasons
+
+🥇🥇🥇 **THE HEADLINE, AND IT IS A SENTENCE FROM THE REGULATION ITSELF, NOT FROM AN ANALYST.** Article 77(5) of
+Regulation (EU) 2023/1542 requires that all information in a battery passport *"shall be based on open
+standards and be in an interoperable format, transferable through an open interoperable data exchange network
+**without vendor lock-in**, machine-readable, structured and searchable."* ⇒ ***!!! **IN THIRTY-ONE PRIOR
+PASSES THIS KB HAS ARGUED THE OPEN-SOURCE CASE COMMERCIALLY. HERE THE BINDING TEXT ARGUES IT: A CLOSED,
+PROPRIETARY PASSPORT PLATFORM IS NOT MERELY A WORSE CHOICE, IT IS FACIALLY AT ODDS WITH THE ARTICLE THAT
+GOVERNS THE DELIVERABLE. THIS IS THE STRONGEST SINGLE SENTENCE A GLOBANT PROPOSAL ON THIS PLANE CAN QUOTE.*** !!!
+
+⚠️ **PROVENANCE, STATED UP FRONT BECAUSE EVERY REGULATORY QUOTE IN THIS PASS DEPENDS ON IT.** The article text
+above and below was read from **[lexifina/european-union-law](https://github.com/lexifina/european-union-law)**,
+a git history of EU law whose `REPRODUCE.md` names its source as the **Publications Office of the European
+Union's Cellar repository, retrieved 2026-11-03, under Commission Decision 2011/833/EU on the reuse of
+Commission documents**. It is a **MIRROR, not the Official Journal**, it has **0 stars and 0 forks**, and
+`eur-lex.europa.eu` is unreachable from this session so **nothing was cross-checked against the OJ**. This is a
+large step up from the law-firm blogs 31 prior passes relied on and it is **still not the OJ**. Treat as
+near-primary; see `G32-1`.
+
+### 🔴 The duty lands in 71 days and it is WIDER than every vendor source says — settled against the text
+
+Two compliance vendors flatly contradicted each other on scope, so this pass read the article. **Article 13(6)
+decides it, and the answer is the broad one:**
+
+> *"From 18 February 2027, **all batteries** shall be marked with a QR code as described in Part C of Annex VI.
+> The QR code shall provide access to the following: (a) for LMT batteries, industrial batteries with a
+> capacity greater than 2kWh and electric vehicles batteries, the battery passport in accordance with Article
+> 77; (b) **for other batteries**, the applicable information referred to in paragraphs 1 to 5 of this
+> Article, the declaration of conformity referred to in Article 18, the report referred to in Article 52(3)
+> and the information regarding the prevention and management of waste batteries laid down in Article 74(1),
+> points (a) to (f); (c) for SLI batteries, the amount of cobalt, lead, lithium or nickel recovered from waste
+> and present in active materials in the battery…"*
+
+⇒ ***!!! **THE PASSPORT IS NARROW AND THE QR CODE IS UNIVERSAL, AND IT IS THE QR CODE THAT MAKES THIS A RETAIL
+PLANE RATHER THAN AN AUTOMOTIVE ONE. ONLY THREE BATTERY CLASSES NEED A PASSPORT. EVERY OTHER BATTERY — THE AA
+CELLS ON A SUPERMARKET SHELF — NEEDS A QR CODE RESOLVING TO FOUR NAMED DOCUMENT CLASSES, AND A GROCER WHO
+SELLS OWN-BRAND BATTERIES IS THE ECONOMIC OPERATOR PLACING THEM ON THE MARKET.*** !!! 📌 **The vendor reading
+that "batteries at or below 2 kWh do not need a passport" is TRUE AND MISLEADING: they need the carrier and
+four document classes behind it.** 🔵 **Art 13(7) closes the escape hatch a retailer would reach for first:
+where printing on the battery is not possible, the QR code "shall be affixed to the packaging and to the
+documents accompanying the battery" — so a small cell does not drop out of scope, it moves the duty onto
+packaging artwork, which is a retail private-label process.**
+
+### 🥇 A vendor claim corrected against the text, and the correction changes what an engineer builds
+
+A widely-republished compliance page states the data carrier must be *"a QR code compliant with ISO/IEC
+18004"*. **Article 77(3) says something else:**
+
+> *"The QR code and the unique identifier shall comply with the ISO/IEC standards 15459-1:2014, 15459-2:2015,
+> 15459-3:2014, 15459-4:2014, 15459-5:2014 and 15459-6:2014 or their equivalent."*
+
+**Six parts of ISO/IEC 15459 — the UNIQUE-IDENTIFIER family — and no mention of 18004 anywhere in Art 77.**
+🔵 **Where 18004 IS binding is California: 13 CCR § 1962.6 requires the label's digital identifier to follow
+the ISO 18004:2015 QR code standard for 2026-and-later model-year vehicles.** ⇒ 📌 **THE TWO JURISDICTIONS
+STANDARDISE DIFFERENT LAYERS OF THE SAME STICKER — CALIFORNIA THE SYMBOLOGY, THE EU THE IDENTIFIER. That is
+not a conflict, it is a NON-OVERLAP, and it is worse for a delivery team than a conflict would be: an
+implementer who codes to 18004 has built the barcode and not the identifier, and will pass a Californian
+inspection while failing an EU one.** ⚠️ **Annex VI Part C, which Art 13(6) points at for the QR description,
+is NOT in the mirror (`G32-3`) — so this pass can say what Art 77(3) requires and CANNOT say that 18004 is
+absent from the Regulation as a whole.**
+
+### The agents, ranked by stars — and the top five fail for five different reasons
+
+🔴 **EVERY LICENCE BELOW WAS BYTE-READ from `raw.githubusercontent.com` over 10 filename paths with
+`%{http_code}` as the sole guard, then fingerprinted by code committed to this repo at
+`compose/pass32_licfp.py`. None is recalled; pass 31 proved recall wrong 45% of the time.** Notation:
+`sha256ns` = whole file with all whitespace deleted; `op` = the same over text BEFORE
+`END OF TERMS AND CONDITIONS`, which is the only part that grants anything.
+
+| Repo | ★ | Licence (badge) | Licence VERIFIED by bytes | Pushed | Verdict for Globant |
+|---|---|---|---|---|---|
+| [batterypass/BatteryPassDataModel](https://github.com/batterypass/BatteryPassDataModel) | 71 | *none* | **NO LICENCE FILE** — 0 of 10 paths, confirmed by globbing the whole cloned tree | 2026-09-14 | ⛔ **UNUSABLE: no grant exists.** The plane's most-starred artefact, BMWK-funded, is the field-level data model and cannot be built on |
+| [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | 66 | Apache-2.0 | `sha256ns ddacef491153` / 8,641 · **op `7b2ba0abe66a` / 7,694 = CANONICAL** | **2026-12-09** | 🟢 **THE ONE. Alive today, permissive, grant byte-identical to canonical, owned by the standards body.** Resolves the carrier Art 13(6) mandates |
+| [eclipse-tractusx/digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) | 50 | Apache-2.0 | `sha256ns bea600a92f44` / 8,755 · op `7b2ba0abe66a` CANONICAL | 2025-09-18 | ⛔ **ARCHIVED AND DEPRECATED** under Tractus-X TRG 7.09, *"because it was unmaintained and the security of this repository dependencies could not be maintained"* |
+| [open-dpp/open-dpp](https://github.com/open-dpp/open-dpp) | 36 | AGPL-3.0 | `sha256ns a3693c3e84ec` / 28,156 · op `e809b723cb62` / 26,437 | **2026-12-09** | 🔴 **The most active full platform on the plane and AGPL-3.0** — unusable for proprietary client delivery; viable only as a hosted-for-client deployment |
+| [uncefact/spec-untp](https://github.com/uncefact/spec-untp) | 33 | GPL-3.0 | `sha256ns db4017480bce` / 28,640 — **canonical GPL-3.0, proven against two 150k★+ controls** | 2025-11-14 | ⛔ **ARCHIVED.** The UN/CEFACT protocol spec; its TOOLING is alive, the spec repo is not |
+| [eclipse-tractusx/industry-core-hub](https://github.com/eclipse-tractusx/industry-core-hub) | 26 | Apache-2.0 | `sha256ns ddacef491153` / 8,641 · op `7b2ba0abe66a` CANONICAL | 2026-12-07 | 🟢 **The named successor** to the archived flagship, and the plane's only repo with MORE FORKS (37) THAN STARS (26) — an implementation consortium, not a popularity project |
+| [uncefact/project-vckit](https://github.com/uncefact/project-vckit) | 25 | GPL-3.0 | `sha256ns db4017480bce` / 28,640 canonical — read on branch **`next`**, not `main` | 2026-11-30 | 🔴 UNTP's live verifiable-credentials toolkit. GPL-3.0 |
+| [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) | 15 | Apache-2.0 | `sha256ns 1d688920d130` / 8,182 · **op `d15857288ad5` / 7,697 — NOT CANONICAL (+3 chars INSIDE the grant)** | 2026-12-01 | ⚠️ **Semantic vocabulary harmonising GS1 / ESPR / UNTP / CEN-CENELEC JTC 24 — the most useful map on the plane, carrying a licence that is not the Apache-2.0 text.** See the metrology section |
+| [artiso-ai/dppvalidator](https://github.com/artiso-ai/dppvalidator) | 10 | MIT | `sha256ns ce774af27ff5` / 894 | 2026-05-10 | 🟢 MIT DPP validator, 0 forks, dormant 7 months — a starting point, not a dependency |
+| [uncefact/tests-untp](https://github.com/uncefact/tests-untp) | 10 | GPL-3.0 | `sha256ns db4017480bce` / 28,640 canonical, branch **`next`** | 2026-12-02 | 🔴 The UNTP conformance test suite — the thing you run to prove interoperability. GPL-3.0 |
+| [odal-node/dpp-core](https://github.com/odal-node/dpp-core) | 2 | Apache-2.0 | `sha256ns b67bde7f84ae` / 8,207 · **op `da6b9fed94f9` / 7,698 — NOT CANONICAL, and §4(d) is ALTERED** | **2026-12-09** | 🔴 **Do not adopt without counsel reading the file.** Created days ago; its §4(d) attribution clause reads *"excluding **any** notices"* where Apache-2.0 reads *"excluding **those** notices"* |
+
+🟢 **Eleven rows, every slug confirmed live by `git ls-remote -h` (1–82 refs) against two bogus controls at 0
+refs.** ⚠️ **`curl -sI https://github.com/<slug>` remains INADMISSIBLE for liveness — fifth consecutive pass —
+although the scheduled prompt still prescribes it.**
+
+### 🥇🥇 The structural finding: the only usable leader is the one owned by the STANDARDS BODY
+
+Rank this commons by stars and the top five are each unusable for a *different* reason — **no licence, archived
+code, copyleft, archived spec** — and the single artefact that is simultaneously **alive, permissively
+licensed, and carrying a grant proven byte-identical to canonical Apache-2.0** is **GS1's own resolver**. ⇒
+***!!! **ON THIS PLANE THE CONSORTIUM PROGRAMME ARCHIVED ITS CODE, THE GOVERNMENT-FUNDED PROGRAMME SHIPPED NO
+LICENCE, THE STARTUP CHOSE AGPL AND THE UN BODY ARCHIVED ITS SPEC. THE STANDARDS BODY IS THE ONLY OWNER CLASS
+THAT KEPT A PERMISSIVE IMPLEMENTATION ALIVE — and it is not a coincidence, because GS1 sells membership and
+identifiers rather than software, so its implementation is a cost centre it has no incentive to close.*** !!!
+📌 **Pick the owner's BUSINESS MODEL, not the star count. It is the only one of the five signals that predicted
+survival here.**
+
+### 🧪 The agentic layer EXISTS on this plane — and weighs five stars
+
+**Measured with controls in the same batch:** `"digital product passport" agent` = **12 repos**,
+`"battery passport" agent` = 6, `"digital product passport" LLM` = 4, `"digital product passport" MCP` = 4;
+**negative control `zzqq-negative-control-pass32-nonexistent` = 0, positive control `ffmpeg` = 71,709.** **Nine
+of the twelve are genuinely on-plane** (not the word-split homonym that gave media pass 93 a false zero) — and
+**they sum to 5 ★ between all of them**, the oldest created this year.
+
+🔵 **A NEW ARTEFACT CLASS THE FLEET HAS NOT RECORDED: Agent Skills packages as the DPP delivery vehicle.**
+[ostheimer/qr3-skills](https://github.com/ostheimer/qr3-skills) ships *"portable Agent Skills for QR codes, API
+integration and EU Digital Product Passport"*, and [veribl-inc/skills](https://github.com/veribl-inc/skills)
+(MIT) ships *"agent skills … turn product manuals into QR product pages and fill EU Digital Product
+Passports"*. ⇒ **Two independent vendors chose a SKILL PACKAGE rather than a service or a library as the unit
+of distribution for a compliance capability. That is the first time this KB has seen the agent-skill format
+used as a compliance product, and it is cheap for Globant to match.** ⚠️ **Both are 0★ and neither licence was
+byte-read (`G32-8`).** 🟢 **Also on-plane and Apache-2.0: [awasekhirni/SoverignTrace](https://github.com/awasekhirni/SoverignTrace),
+an *"Agentic AI platform that automates EU Digital Product Passport compliance"* (0★, 2026-11-11), and
+[family-labs/agent-dpp-verification-study](https://github.com/family-labs/agent-dpp-verification-study),
+pre-registered studies of *how AI models read and check* passports — the only artefact on the plane that
+treats the agent as the READER rather than the author.**
+
+⇒ 📌 **THE OPPORTUNITY SHAPE, AND IT DIFFERS FROM EVERY PRIOR RETAIL PASS.** This plane is NOT "nobody built
+it" (pass 30) and NOT "everyone built the detector" (pass 31). **The infrastructure layer is built, alive and
+permissive (GS1); the data-model layer is built and UNLICENSED (BatteryPass); the orchestration layer between
+them is twelve repositories weighing five stars.** The engineerable asset is the layer in the middle, and
+`Pattern 131` is written as its cheapest test.

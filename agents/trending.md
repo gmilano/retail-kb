@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,51 @@ updated: 2026-12-08
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-09 — pass 32: the data-carrier plane's agentic layer is the first this KB has measured that is non-zero and still weightless — twelve repos, five stars, and a delivery format the fleet has not seen before
+
+⏱️ **THE CLOCK, BECAUSE IT IS THE SHORTEST ONE IN THIS KB'S HISTORY.** Article 13(6) of Regulation (EU)
+2023/1542 binds **every battery placed on the EU market** to carry a QR code from **18 February 2027** —
+**71 days after this pass.** No prior retail plane has had a hard, dated, in-force obligation this close.
+
+🧪 **AGENTIC CENSUS, controls in the same batch.** `"digital product passport" agent` = **12**,
+`"battery passport" agent` = **6**, `"digital product passport" LLM` = **4**, `"… MCP"` = **4**; **negative
+control 0, positive control `ffmpeg` 71,709.** 🟢 **Nine of the twelve are genuinely on-plane — this plane does
+NOT suffer media pass 93's word-split homonym, because "digital product passport" is a three-word phrase that
+cannot collapse into a different sense.** ⚠️ **And they sum to FIVE STARS between all of them.**
+
+🥇 **NEW AND THE MOST TRANSFERABLE THING IN THIS LOG: THE AGENT-SKILL PACKAGE AS A COMPLIANCE PRODUCT.**
+[ostheimer/qr3-skills](https://github.com/ostheimer/qr3-skills) (0★, 2026-11-17) ships *"portable Agent Skills
+for QR codes, API integration and EU Digital Product Passport"*;
+[veribl-inc/skills](https://github.com/veribl-inc/skills) (MIT, 0★, 2026-11-07) ships agent skills that *"turn
+product manuals into QR product pages and fill EU Digital Product Passports"*. ⇒ **Two independent vendors
+chose a SKILL PACKAGE — not a SaaS, not a library — as the unit in which a compliance capability is
+distributed. First time in 32 passes this KB has seen that packaging for a regulatory deliverable.** 🔵 **It is
+also the cheapest format for Globant to match, because a skill package carries no hosting, no uptime
+commitment and no data-residency argument — the three things that slow a compliance sale.**
+
+🆕 **New on the plane in the weeks before this pass, by creation/push date — the layer is forming right now.**
+[odal-node/dpp-core](https://github.com/odal-node/dpp-core) and
+[odal-node/dpp-engine](https://github.com/odal-node/dpp-engine) were both **pushed 2026-12-09, the day of this
+pass**; [MuhammadAhmadZia/dpp-readiness](https://github.com/MuhammadAhmadZia/dpp-readiness) (MIT, 1★,
+2026-12-05) asks *"is your store ready for EU digital product passports and GPSR"* and is the only artefact
+addressed to the **RETAILER** rather than the manufacturer;
+[family-labs/agent-dpp-verification-study](https://github.com/family-labs/agent-dpp-verification-study)
+(Apache-2.0, 2026-11-16) runs pre-registered studies of *how AI models read, use and check* passports;
+[awasekhirni/SoverignTrace](https://github.com/awasekhirni/SoverignTrace) (Apache-2.0, 2026-11-11) is an
+*"Agentic AI platform that automates EU Digital Product Passport compliance"*.
+
+💡 **THE ONE THAT INVERTS THE USUAL QUESTION.** Every other repo here treats the agent as the **AUTHOR** of a
+passport. `family-labs/agent-dpp-verification-study` treats it as the **READER**. ⇒ **That is the direction the
+regulation actually points: Art 77(5) requires the data to be "machine-readable, structured and searchable",
+which is a promise made to CONSUMING software. A passport nobody's agent can read satisfies the letter and
+wastes the spend — and no incumbent is testing the consuming side.** 🔴 **Conversely, it is the attack surface:
+if agents become the primary reader of product claims, a passport is an input to an automated purchasing
+decision, and nothing on this plane authenticates the resolver a QR code sends the agent to.**
+
+⚠️ **NOT CITABLE FROM THIS SECTION:** none of the four agentic repos above had its licence byte-read — the
+licences shown are GitHub badge values only, and this pass proved on the SAME PLANE that the badge survives
+three-word edits to the operative grant. **Byte-read before adopting any of them.**
 
 ## 2026-12-08 (pass 31) — the total-price plane: four repos in thirteen days, one created the day of this pass, and the plane's own statutory keyword belongs to the bond and electricity markets
 

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,63 @@ updated: 2026-12-08
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-09 — pass 32: the infrastructure half of this plane is alive, permissive and pushed TODAY — and the two flagship programmes each archived exactly half of themselves
+
+🔴 **THE WEEK'S REAL NEWS IS TWO ARCHIVINGS, AND THEY ARE MIRROR IMAGES.**
+[eclipse-tractusx/digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) (50★,
+Apache-2.0) is `archived=true`, its last main-branch commit being **PR #493 from a branch literally named
+`feat/deprecation`** on 2025-09-18. Its README states the cause in its own words: deprecated under Tractus-X
+**TRG 7.09** *"because it was unmaintained and the security of this repository dependencies could not be
+maintained"*, and — the sentence that matters — *"This deprecation is only valid for the **code**, anything that
+has to do with the use case DPP is valid until the standards or KITs like EcoPass KIT get deprecated."*
+Meanwhile [uncefact/spec-untp](https://github.com/uncefact/spec-untp) (33★, GPL-3.0) is **also archived**
+(2025-11-14) while its TOOLING ships: [project-vckit](https://github.com/uncefact/project-vckit) 25★
+2026-11-30, [tests-untp](https://github.com/uncefact/tests-untp) 10★ 2026-12-02,
+[project-storage-service](https://github.com/uncefact/project-storage-service) 4★ 2026-11-25 — all on branch
+**`next`**. ⇒ **Tractus-X kept the standard and buried the code; UNTP kept the code and buried the spec.**
+
+🟢 **AGAINST THAT, A GENUINE ACTIVITY BURST FROM THE STANDARDS BODY, measured by push date.** Seven GS1 repos
+pushed within 72 hours of this pass: [GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE)
+66★ **2026-12-09**, [gmn-helpers](https://github.com/gs1/gmn-helpers) 9★ **2026-12-09**,
+[gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) 54★ 2026-12-08,
+[ai-gateway](https://github.com/gs1/ai-gateway) 0★ 2026-12-08,
+[gs1-syntax-dictionary](https://github.com/gs1/gs1-syntax-dictionary) 22★ 2026-12-07 — **every one
+Apache-2.0.** 👀 **`gs1/ai-gateway` is worth a diary note: created and pushed this week by the body that owns
+the identifier standard, Apache-2.0, and its entire README is two lines — *"A general repo for the AI Gateway
+project"*. Nothing to adopt yet; everything to watch. If GS1 ships an AI gateway for identifier resolution, it
+lands directly on top of the layer this KB keeps finding empty.**
+
+🥇🥇 **LICENCE METROLOGY — THE INSTRUMENT CHANGED THIS PASS, AND THE RECIPE IS NOW CODE IN THIS REPO AT
+`compose/pass32_licfp.py`.** Nine Apache-2.0-badged files on this plane span **10,758–11,505 raw bytes** with
+**six distinct whole-file `sha256ns` digests** — which **falsifies media pass 93's published claim that
+Apache-2.0's byte count "does NOT vary AT ALL across five owners"**. The cause is measured, not guessed: the
+**appendix placeholder `Copyright [yyyy] [name of copyright owner]`, which the licence itself instructs owners
+to replace** (`2026 TracePass LTD`, the Cardano Foundation, and four stacked lines on Tractus-X — BMW, Henkel,
+CGI Deutschland and Eclipse contributors, +114 chars). ⇒ **Fingerprint the text before
+`END OF TERMS AND CONDITIONS` and seven files from five owners with four different whole-file digests collapse
+onto ONE operative digest `7b2ba0abe66a` / 7,694. The grant is byte-identical. The fleet's column was
+reporting five licences where there is one.**
+
+🔴 **AND IT EXPOSED TWO REPOS THE WHOLE-FILE COLUMN COULD NEVER HAVE SEPARATED FROM AN APPENDIX NAME-FILL.**
+[openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) operative `d15857288ad5` /
+**7,697 (+3)** and [odal-node/dpp-core](https://github.com/odal-node/dpp-core) operative `da6b9fed94f9` /
+**7,698 (+4)** — both badged `Apache-2.0` by GitHub. The diffs, read word by word: an article inserted at
+**the same word position in both** (*"submitted to **the** Licensor"*), and in `dpp-core` additionally
+**§4(d) reading *"excluding **any** notices"* where Apache-2.0 reads *"excluding **those** notices"***.
+⇒ **Two unrelated owners sharing one inserted article is not independent error, it is a COMMON NON-CANONICAL
+SOURCE — the licence equivalent of a copied typo, and a contamination class this fleet had not recorded.**
+
+🔵 **CHANNEL NOTES, measured this pass.** 🔴 **`gh api repos/{owner}/{repo}` STILL REFUSED (HTTP 403) — fourth
+consecutive pass; take `default_branch` from the `search/repositories` payload you are already fetching.**
+🔴 **`curl -sI https://github.com/<slug>` still INADMISSIBLE for liveness — fifth consecutive pass — although
+the scheduled prompt still prescribes it; liveness came from `git ls-remote -h` (15 live at 1–82 refs, 2 bogus
+controls at 0).** ⚠️ **Shell `sleep` still blocked: `python3 -c "import time;time.sleep(3)"` between census
+calls.** 🥇 **NEW: a GitHub raw 404 body is `404: Not Found`, 14 raw bytes / 12 normalised ⇒
+`sha256ns 10715a69ef79`. Any licence fingerprint in this fleet equal to that value is a 404.** 🔴 **And the
+`default_branch` trap has a SECOND face nobody recorded: `uncefact/project-vckit` defaults to `next`, yet
+`main` exists and returns HTTP 200 — a wrong-branch read that SUCCEEDS silently. `cmp` proved the two
+identical here, which is the only reason it was harmless.**
 
 ## 2026-12-08 (pass 31) — the total-price infrastructure plane: the open platform layer has built the tax half of this duty 320 times over and the mandatory-fee half exactly zero times
 

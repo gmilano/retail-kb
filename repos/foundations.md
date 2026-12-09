@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3702,3 +3702,133 @@ a Vendure *plugin* can be proprietary and delivered to a client, while the GPLv3
 the twelve platforms measured, Vendure is the only one that publishes an explicit extension carve-out of this
 kind. **`Pattern 127` is built on it.** ⚠️ **I did not fetch `plugin-exception.txt` itself — the scope of the
 exception is quoted here from `LICENSE.md`'s description of it and must be read before it is relied on.**
+
+## 2026-12-09 (pass 32) — the product data-carrier & DPP plane: foundations sorted by WHICH HALF OF THE PROJECT IS STILL ALIVE, because on this plane the standard and the code die separately
+
+### 🥇🥇🥇 The mirror-image failure, and it is the single most useful thing to know before adopting anything here
+
+Two standards-adjacent programmes dominate this plane. **Both are half dead, at OPPOSITE ends.**
+
+| Programme | The STANDARD | The CODE | Evidence |
+|---|---|---|---|
+| **Eclipse Tractus-X** (the Catena-X open-source home) | 🟢 **ALIVE** | ⛔ **ARCHIVED** | [digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) `archived=true`; its README carries a `STATUS: DEPRECATED` badge and *"🚨 THIS REPOSITORY IS DEPRECATED 🚨"*, and states in terms: *"This deprecation is only valid for the **code**, anything that has to do with the use case DPP is valid until the standards or KITs like EcoPass KIT get deprecated."* |
+| **UN/CEFACT UNTP** | ⛔ **ARCHIVED** | 🟢 **ALIVE** | [spec-untp](https://github.com/uncefact/spec-untp) `archived=true`, last push 2025-11-14 — while [project-vckit](https://github.com/uncefact/project-vckit) (25★, 2026-11-30), [tests-untp](https://github.com/uncefact/tests-untp) (10★, 2026-12-02) and [project-storage-service](https://github.com/uncefact/project-storage-service) (4★, 2026-11-25) are all live on branch **`next`** |
+
+⇒ ***!!! **YOU CANNOT ADOPT "THE PROJECT" ON THIS PLANE. In each case exactly one half survived, and the half
+that survived is the one the owner's institution is actually in the business of maintaining: Tractus-X is a
+STANDARDS body that let its reference code rot, UN/CEFACT is a STANDARDS body that let its SPEC repo rot while
+its engineers kept shipping. The delivery consequence is concrete and opposite in the two cases — with
+Tractus-X you inherit a valid specification and must write the code; with UNTP you inherit working code and
+must pin a specification that is no longer being revised in public.*** !!! 🔵 **And it explains the successor
+Tractus-X names in that same README: [industry-core-hub](https://github.com/eclipse-tractusx/industry-core-hub),
+Apache-2.0, 26★ but **37 forks** — more forks than stars, the signature of a consortium implementing rather
+than a public admiring.**
+
+### The foundations, by layer, with licences read from bytes
+
+| Layer | Repo | ★ | Licence (verified) | Why it is foundational |
+|---|---|---|---|---|
+| **Data carrier / resolver** | [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE) | 66 | Apache-2.0, op `7b2ba0abe66a` canonical | The reference resolver for the GS1 Digital Link URI that a DPP QR code contains. **Pushed 2026-12-09.** Branch is `master` |
+| **Identifier syntax** | [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | 54 | Apache-2.0, whole `c3716932c584`/7,717, op canonical | Parses and validates GS1 Application Identifier syntax — the layer that decides whether a scanned identifier is even well-formed |
+| **Identifier syntax data** | [gs1/gs1-syntax-dictionary](https://github.com/gs1/gs1-syntax-dictionary) | 22 | Apache-2.0, whole `c3716932c584`/7,717 | The AI table the engine reads; separable, so it can be updated without redeploying |
+| **Resolver conformance** | [gs1/GS1DL-resolver-testsuite](https://github.com/gs1/GS1DL-resolver-testsuite) | 15 | Apache-2.0, `ddacef491153`/8,641 | Proves a resolver you built actually conforms. Branch `master` |
+| **Check-digit / GMN** | [gs1/gmn-helpers](https://github.com/gs1/gmn-helpers) | 9 | Apache-2.0, `c3716932c584`/7,717 — **read on `master`, see the branch trap below** | Global Model Number helpers in Java, C# and JS |
+| **Semantic vocabulary** | [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) | 15 | Apache-2.0 badge, **op NOT canonical** | Harmonises **GS1 + EU ESPR + UNTP + CEN/CENELEC JTC 24** in one vocabulary — the only artefact on the plane that maps the four vocabularies onto each other. Status `Preview 0.9.9` |
+| **Credentials** | [uncefact/project-vckit](https://github.com/uncefact/project-vckit) | 25 | GPL-3.0 canonical | Verifiable-credential issuance/verification, the mechanism UNTP uses to make a passport claim checkable |
+| **Conformance** | [uncefact/tests-untp](https://github.com/uncefact/tests-untp) | 10 | GPL-3.0 canonical | The UNTP test suite |
+| **Platform (copyleft)** | [open-dpp/open-dpp](https://github.com/open-dpp/open-dpp) | 36 | AGPL-3.0 `a3693c3e84ec`/28,156 | The most actively developed end-to-end DPP platform. **AGPL-3.0 governs how you may deliver it** |
+| **Successor reference** | [eclipse-tractusx/industry-core-hub](https://github.com/eclipse-tractusx/industry-core-hub) | 26 | Apache-2.0 canonical | Tractus-X's named route for DPP creation and consumption after the flagship was archived |
+| **Field-level data model** | [batterypass/BatteryPassDataModel](https://github.com/batterypass/BatteryPassDataModel) | 71 | ⛔ **NO LICENCE** | The battery-passport field model (BMWK-funded). **Most-starred artefact on the plane and legally unusable** |
+| **Near-primary law** | [lexifina/european-union-law](https://github.com/lexifina/european-union-law) | 0 | `NOASSERTION` (EU reuse decision, 2,320 B) | **235 acts, one file per article**, batteries at 96 articles and ESPR at 80. The channel that made this pass possible. **0★/0 forks — unvetted** |
+
+🟢 **Twelve rows; every slug `git ls-remote`-live against two bogus controls at 0 refs.**
+
+### 🥇🥇🥇 LICENCE METROLOGY: the fleet's Apache column was reporting FIVE licences where there is ONE — and hiding two real edits
+
+**This is this pass's answer to media pass 93's top nomination, and the recipe is committed as code at
+`compose/pass32_licfp.py` so the next pass can re-run it instead of trusting it.**
+
+**Step 1 — the inherited whole-file column, measured on nine Apache-2.0-badged files on this plane:**
+raw byte counts of **10,758 / 10,787 / 10,844 / 11,324 / 11,344 / 11,349 / 11,357 / 11,358 / 11,505** and
+**six distinct `sha256ns` digests.** ⚠️ **Media pass 93 published that "Apache-2.0's byte count does NOT vary AT
+ALL across five owners in two industries". FALSIFIED HERE: a 747-byte spread across nine owners.**
+
+**Step 2 — three raw byte counts, one digest.** `11,324`, `11,357` and `11,358` bytes
+([gs1/GS1DL-resolver-testsuite](https://github.com/gs1/GS1DL-resolver-testsuite),
+[gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE),
+[grigolatoe/gs1-digital-link-resolver](https://github.com/grigolatoe/gs1-digital-link-resolver)) **all collapse
+to `ddacef491153` at normalised length 8,641 — the fleet's inherited Apache anchor, now on its sixth, seventh
+and eighth independent owner.** 🟢 **This is the normalisation EARNING ITS KEEP: three files differing by up to
+34 raw bytes of line-endings and trailing newline are proven to carry identical content.**
+
+**Step 3 — WHY the others differ, and it is not what the fleet assumed.** The variable region is the
+**APPENDIX**, which contains a placeholder the licence ITSELF instructs the owner to replace:
+`Copyright [yyyy] [name of copyright owner]`. Measured substitutions: `2026 TracePass LTD` (−12 normalised
+chars), Cardano Foundation (−7), and **four stacked copyright lines on Tractus-X — BMW AG, Henkel AG & Co.
+KGaA, CGI Deutschland B.V. & Co. KG and Contributors to the Eclipse Foundation (+114)**. Others delete the
+appendix wholesale (GS1's syntax repos, −924). ⇒ ***!!! **MEDIA PASS 93'S ASYMMETRY SURVIVES ONLY AFTER BEING
+REWRITTEN, AND THE REWRITE IS THE USEFUL PART. BOTH LICENCES VARY. MIT VARIES BECAUSE THE HOLDER'S NAME SITS
+**INSIDE THE OPERATIVE GRANT**; APACHE-2.0 VARIES BECAUSE THE HOLDER'S NAME SITS **OUTSIDE IT, IN AN APPENDIX
+THE LICENCE TELLS YOU TO EDIT**. THAT IS THE ASYMMETRY THAT MATTERS FOR A DELIVERY TEAM: AN MIT DIGEST
+DIFFERENCE CAN BE A CHANGED GRANT, WHILE AN APACHE WHOLE-FILE DIGEST DIFFERENCE ALMOST NEVER IS.*** !!!
+🔵 **Even ONE owner is internally inconsistent: GS1 ships the appendix INTACT on the resolver and `ai-gateway`
+(8,641) and STRIPPED on `gs1-syntax-engine`, `gs1-syntax-dictionary` and `gmn-helpers` (7,717). So a whole-file
+digest does not even identify "this owner's licence".**
+
+**Step 4 — the fix, and the two repos it convicts.** Fingerprint the text BEFORE
+`END OF TERMS AND CONDITIONS` — the licence's own legal boundary, after which everything is instructional.
+**Seven files, five owners, four distinct whole-file digests ⇒ ONE operative digest `7b2ba0abe66a` at
+normalised length 7,694. The grant is byte-identical in all of them.** And **two files do NOT collapse:**
+
+| Repo | Operative digest | op length | Δ vs canonical | What actually differs, read word by word |
+|---|---|---|---|---|
+| [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) | `d15857288ad5` | 7,697 | **+3** | §1 *"intentionally submitted to **the** Licensor"* — canonical has no article |
+| [odal-node/dpp-core](https://github.com/odal-node/dpp-core) | `da6b9fed94f9` | 7,698 | **+4** | the same insertion; **plus** §1 *"received by **the** Licensor"*; **plus §4(d): *"excluding **any** notices that do not pertain"* where Apache-2.0 reads *"excluding **those** notices"*** |
+
+⇒ ***!!! **A CONTAMINATION CLASS THE FLEET HAS NOT RECORDED, AND IT IS THE LICENCE EQUIVALENT OF A COPIED TYPO.
+TWO UNRELATED OWNERS — A JAVA EPCIS TOOLING PROJECT AND A NODE PROJECT CREATED DAYS AGO — CARRY THE **SAME
+INSERTED ARTICLE AT THE SAME WORD POSITION**. That is not independent error; it is a COMMON NON-CANONICAL
+SOURCE, and the candidates are a blog, a template repo, or a language model reproducing Apache-2.0 from
+memory. GITHUB BADGES BOTH FILES `Apache-2.0`, BECAUSE ITS MATCHER IS FUZZY AND THREE WORDS IN 7,694
+CHARACTERS DO NOT MOVE IT.*** !!! ⚠️ **Legal significance, stated without pretending to be counsel: the two
+article insertions are very likely immaterial, but `those` → `any` in the §4(d) NOTICE-file attribution
+obligation is NOT self-evidently immaterial, and the only safe operational reading is that THE FILE IS NOT THE
+APACHE-2.0 TEXT, so the SPDX identifier cannot carry the review. Have counsel read the file.**
+🟢 **Healthcare c28 established that a length DEFICIT proves non-identity. This extends it: a SURPLUS inside
+the operative text is strictly worse, because a deficit removes protection the licensor gave while a surplus
+means somebody WROTE something into the grant.**
+
+### 🔴 A recipe collision I hit LIVE, which is the strongest argument yet for publishing code instead of prose
+
+My first implementation cut at the marker `APPENDIX: How to apply`. It reported the operative digest
+**`c3716932c584` at length 7,717.** ⇒ ***!!! **THAT IS SIMULTANEOUSLY THE **WHOLE-FILE** DIGEST OF GS1'S
+APPENDIX-STRIPPED LICENCES. ONE 12-HEX DIGEST, ONE LENGTH, TWO DIFFERENT RECIPES, TWO DIFFERENT FILES. Had I
+published that first version, a later pass comparing numbers would have "confirmed" identity between a stripped
+file and a full one.*** !!! **The cause is that the appendix HEADING is a line owners delete, while
+`END OF TERMS AND CONDITIONS` is load-bearing legal text nobody deletes. Anchor on the law, not on a heading.**
+📌 **And publish the LENGTH beside every digest: `7,694` vs `7,717` is what made this collision visible in one
+glance. Media pass 93 nominated this and it paid off inside a single pass.**
+
+### 🔴 The `default_branch` trap has TWO faces, the fleet recorded one, and it bit me
+
+I hardcoded `main` in my own fetch loop after reading the handoff that warned about exactly this.
+
+- **Face 1 (known).** [gs1/gmn-helpers](https://github.com/gs1/gmn-helpers) is `master`. My `main` fetch
+  returned **404 on all paths**, which my script correctly printed as `MISS`. **A repo with FOUR licence files
+  (root, `java/`, `cs/`, `js/`) was one careless step from being recorded as having none.**
+- **Face 2 (NEW, and nastier).** [uncefact/project-vckit](https://github.com/uncefact/project-vckit) and
+  [uncefact/tests-untp](https://github.com/uncefact/tests-untp) default to **`next`** — yet `main` EXISTS in
+  both and returned **HTTP 200 with a 35,149-byte file**. ⇒ 📌 **A 200 DOES NOT MEAN YOU READ THE SHIPPED
+  BRANCH. Face 1 announces itself with a 404; face 2 is silent and produces a plausible licence from a branch
+  nobody ships.** 🟢 **Here it was harmless and I PROVED it rather than assuming: `cmp` says the files are
+  byte-identical on `main` and `next`. That proof is one command and it is the only thing separating "harmless"
+  from "published a licence the project does not ship".**
+
+### 🔴 The 404 fingerprint — a free, permanent guard for all twelve KBs
+
+A GitHub raw 404 body is **`404: Not Found`, 14 raw bytes, 12 normalised ⇒ `sha256ns 10715a69ef79`.**
+⇒ 📌 **ANY LICENCE FINGERPRINT PUBLISHED ANYWHERE IN THIS FLEET EQUAL TO `10715a69ef79` / ns_len 12 IS A 404,
+NOT A LICENCE.** 🔵 **This is how the trap actually fires: a fetch loop that writes the response body to disk
+before checking the code leaves the 404 text in the file, and a later `fingerprint *` over the directory
+silently fingerprints it. Mine did exactly that and the 12-character length is what gave it away.** 🟢 **Delete
+the output file on a non-200, and the class disappears.**
