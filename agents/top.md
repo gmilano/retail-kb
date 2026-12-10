@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2642,3 +2642,101 @@ it" (pass 30) and NOT "everyone built the detector" (pass 31). **The infrastruct
 permissive (GS1); the data-model layer is built and UNLICENSED (BatteryPass); the orchestration layer between
 them is twelve repositories weighing five stars.** The engineerable asset is the layer in the middle, and
 `Pattern 131` is written as its cheapest test.
+
+## 2026-12-10 (pass 33) — the front-of-pack nutrition warning-label plane: the agent layer this KB would have scored as empty is real, it is invisible to every repository-level census, and both of its complete implementations encode the wrong law
+
+🥇🥇🥇 **This pass found a methodological defect in the previous thirty-two, and the plane that exposed it is
+the one where it is most expensive.** For 32 passes this KB has censused supply at the **repository level** —
+name, description, topics. On this plane that method returns the following, and the following is wrong:
+
+| Token (repo-level census, 2026-12-10) | `total_count` | Top-10 star ceiling | Verdict the repo census supports |
+|---|---|---|---|
+| `nutri-score` | **377** | 33★ | Europe's **voluntary** scheme has a real commons |
+| `nutriscore` | **270** | 233★ | same |
+| `"FSSAI" label` | **48** | 2★ | India, where the duty is **still in litigation**, is the busiest jurisdiction on earth |
+| `"health star rating"` | **17** | 9★ | ANZ's **voluntary** scheme has a calculator |
+| `"nova group" food` | **13** | 4★ | thin |
+| `"front-of-pack"` | **12** | 1★ | thin |
+| `"etiquetado frontal"` | **18** | **0★** | LATAM's **mandatory** scheme has nothing with a single star |
+| `"NOM-051"` | **8** | **0★** | Mexico has nothing — and **4 of the 8 are not even on-plane** |
+| `"rotulagem nutricional"` | **3** | **0★** | Brazil has nothing |
+| `"nutrition symbol" Canada` | **1** | **0★** | Canada, **mandatory since 2026-01-01**, has one repo on earth |
+| `"Ley 27642" OR "Ley 27.642"` | **1** | **0★** | Argentina has one empty repo |
+| `"sellos nutricionales"` | **0** | — | exact zero |
+| `"advertencia nutricional"` | **0** | — | exact zero |
+| `"PAHO nutrient profile" OR "OPS perfil de nutrientes"` | **0** | — | exact zero |
+| `gmilano-invented-control-p33-alpha` (negative control) | **0** | — | the query works |
+| `"zzqx nutritional octagon placeholder"` (negative control) | **0** | — | the query works |
+
+🔴 **Then I ran the same plane through `search/code` instead, and the conclusion inverted.** The arithmetic of
+LATAM's mandatory warning labels **is** implemented in open source. It is implemented inside repositories
+called **`jacaranda`** (a tree) and **`nutrickeck_llm_bot`**, neither of which names a regulation, a country or
+a nutrient anywhere a repository-level census can see it. 📌 **THE REPO CENSUS WAS NOT MEASURING SUPPLY. IT WAS
+MEASURING SELF-DESCRIPTION — and compliance code is written by people who do not describe their repositories.**
+⇒ **Every "the agent layer for this duty is empty" verdict in this KB's 32 prior passes was produced by the
+method that fails here, and should be re-run at code level before it is quoted to a client (`G33-1`).**
+
+### The agents and agent-facing tools, verified first-hand on 2026-12-10
+
+Existence by `git ls-remote -h`; stars/forks/last-push/`default_branch` from the same `search/repositories`
+payload; **licence by reading the file over `raw.githubusercontent.com`, and every absence confirmed with a
+reachability witness** (a 200 from another path in the same repository) so that a 404 cannot be published as an
+absence. Rows marked 🔎 were found **only** by `search/code` and are invisible to a name-and-description census.
+
+| Agent / tool | Repo | Licence (read, not inferred) | Stars / forks | Last push | What it is, and what is wrong with it |
+|---|---|---|---|---|---|
+| 🔎 Chilean seal MCP server | [TumoDev/nutrickeck_llm_bot](https://github.com/TumoDev/nutrickeck_llm_bot) | **NONE** — absence confirmed (witness `mcp_server_sellos/sellos.py` 200, 1 026 B; `LICENSE` and `LICENSE.md` both 404) | 0★ / 0f | 2026-06-23 | **The only MCP server on earth that computes a LATAM warning-seal set.** Two servers: `mcp_server_sellos` (Chile, Ley 20.606) and `mcp_server_jumbo` (retailer catalogue). 🔴 **Encodes the FIRST-TIER vector — 350 kcal / 22.5 g / 6 g / 800 mg per 100 g — which Chile replaced at stage 3 with 275 / 10 / 4 / 400. Sodium is EXACTLY DOUBLE the limit in force, so it omits seals the law requires.** Has no README at all |
+| 🔎 Mexican seal calculator + COFEPRIS service | [Alonsojc/jacaranda](https://github.com/Alonsojc/jacaranda) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 0f | 2026-11-30 | `app/utils/nom051_helpers.py` and `app/services/cofepris_service.py`: a complete seal calculator with trans-fat and precautionary legends. 🔴 **Encodes Mexico as ABSOLUTE per-100 g (10 g sugars, 4 g saturated fat — which are CHILE's stage-3 numbers) where NOM-051 reasons in SHARE OF ENERGY; liquid sodium is 350 mg/100 ml against a reported 45. The denominator is wrong, not just the constants** |
+| FSSAI label compliance agent | [VismayHS/FSSAI_Label_Compliance_Agent](https://github.com/VismayHS/FSSAI_Label_Compliance_Agent) | **NONE** — absence confirmed (witness `README.md` 200) | 2★ / 0f | 2026-11-28 | Multi-agent RAG that checks a label against India's FSSAI rules and **cites the exact clause behind every finding**. The clause citation is the property every other agent here lacks, and the one a regulator asks for |
+| Front-of-pack claim checker | [agneshmp07/unpackt](https://github.com/agneshmp07/unpackt) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 0f | **2026-12-09** | Checks front-of-pack claims against the pack's **own** label and FSSAI claim rules. Pushed the day before this pass — the freshest artefact on the plane |
+| FoP rating + claim validator | [asifahmad1/fop-claim-validator](https://github.com/asifahmad1/fop-claim-validator) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 0f | 2026-10-21 | Claim screening, disqualifier flags, **Nutri-Score 2023 and Health Star Rating in one tool** — the only repo found that spans two scheme families |
+| Offline on-device label auditor | [atharvac9/-Label-Scanner-](https://github.com/atharvac9/-Label-Scanner-) | **NONE** — absence confirmed (witness `README.md` 200) | 1★ / 0f | 2026-09-02 | Offline packaged-food auditor that reads ingredient lists for FSSAI compliance and claims to **detect global regulatory divergences** — the cross-jurisdiction problem named out loud. ⚠️ The repository name carries a literal leading and trailing hyphen |
+| FMCG label compliance auditor | [ssanskruti17-tech/FMCG-Label-Compliance-Auditor](https://github.com/ssanskruti17-tech/FMCG-Label-Compliance-Auditor) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 1f | 2026-10-17 | OCR + information extraction + FSSAI rules to flag label inconsistencies |
+| Nutrition-panel OCR microservice | [Medinz01/nutrition-label-ocr](https://github.com/Medinz01/nutrition-label-ocr) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 2f | 2026-03-23 (branch `master`) | PaddleOCR service extracting structured **per-100 g** nutrition from Indian label images. **This is the input stage every seal calculator on this plane needs and almost none of them has** |
+| Allergen/nutrition menu agent skill | [kod16-tr/restaurant-menu-allergen-nutrition-compliance](https://github.com/kod16-tr/restaurant-menu-allergen-nutrition-compliance) | **CC BY 4.0** — read, 18 846 B | 0★ / 0f | 2026-10-28 | Allergens, calories and nutrition on QR menus (Turkey's 2026 rule + EU 1169/2011), delivered as an **Agent Skill**. ⚠️ **A content licence on executable instructions** — permissive enough to use, but Creative Commons itself advises against CC for software, and it grants no patent peace |
+| Offline Nutri-Score/NOVA CLI | [quantumnic/nutriscan](https://github.com/quantumnic/nutriscan) | **MIT** — read, 1 071 B, `eaf9b7a559ea` | 0★ / 0f | 2026-11-21 | Rust CLI over a local Open Food Facts copy: Nutri-Score, additives, NOVA. **Best-licensed offline tool on the plane** |
+| Vernacular micro-processor co-pilot | [KYaswanthReddy/AhaarSetu](https://github.com/KYaswanthReddy/AhaarSetu) | **MIT** — read, 1 073 B, `eaf9b7a559ea` | 1★ / 0f | 2026-11-21 | Offline-first voice co-pilot for micro food processors: FSSAI label compliance, batch passports, unit costing. The only artefact here aimed at the **supplier** rather than the shopper |
+| 🔎 Brazilian front-label evaluator | [Glawther/NutriScan](https://github.com/Glawther/NutriScan) | **NONE** — absence confirmed (witness `README.md` 200) | 2★ / 0f | 2026-10-13 | Open Food Facts lookup with **ANVISA RDC 429/2020** front-label evaluation plus NOVA and Nutri-Score. The only Brazil-facing evaluator found at any level |
+| Mexican seal shopper app | [InfinityByFrank/Infinity-Sano](https://github.com/InfinityByFrank/Infinity-Sano) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 0f | 2026-10-23 | Barcode → 0–100 health score with NOM-051 warning labels, additives and alternatives; mobile app plus ops dashboard |
+| **Mexican law MCP server** | [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | **MIT** — read, 1 086 B, `eaf9b7a559ea` | 10★ / 5f | 2026-10-30 | **MCP server and CLI over Mexican federal, state and municipal legislation with reform history.** The plane's one agent-callable primary-law source, and the best-licensed artefact in this table. ⚠️ **Measured: it does NOT contain NOM-051 (0 hits) — it carries *legislación*, and a norma oficial is not legislation** |
+| 🔎 Spanish-language nutrition agent | [DanielRV11/nutri-agent](https://github.com/DanielRV11/nutri-agent) | **NONE** — absence confirmed (witness `README.md` 200) | 0★ / 0f | 2026-09-08 | A single `agente.py`; surfaced only by code search, named nothing a census would find |
+
+**Licence distribution of the 15 rows, all read from bytes: MIT 4 · CC BY 4.0 1 · no licence 10.** 🔴 **Two
+thirds of this plane's agent layer cannot be adopted by a client at all**, and the two artefacts that implement
+the mandatory LATAM arithmetic — the only two on earth — are **both** in that two thirds.
+
+### 🥇🥇 What the two complete implementations get wrong, and why it is the whole commercial case
+
+Both were read line by line, and both were checked against the parameters in force:
+
+| | `TumoDev/nutrickeck_llm_bot` (Chile) | `Alonsojc/jacaranda` (Mexico) |
+|---|---|---|
+| Claims to implement | *"sellos nutricionales Ley 20.606 (Chile)"* | *"NOM-051-SCFI/SSA1-2010 (Fase 3)"* |
+| Energy, solids | 350 kcal/100 g | 275 kcal/100 g |
+| Sugars, solids | 22.5 g/100 g | 10.0 g/100 g |
+| Saturated fat, solids | 6.0 g/100 g | 4.0 g/100 g |
+| Sodium, solids | **800 mg/100 g** | 350 mg/100 g |
+| Sodium, liquids | 100 mg/100 ml | **350 mg/100 ml** |
+| In force where it claims to apply | **275 / 10 / 4 / 400** (Chile stage 3) | **share of energy**: sugars ≥10 %E, saturated fat ≥10 %E, sodium ≥1 mg/kcal and/or ≥300 mg/100 g, liquids 45 mg/100 ml |
+| Failure mode | **Stage-1 vector running in 2026.** Sodium 2×, sugars 2.25× too lenient ⇒ **omits required seals** | **Wrong denominator.** Absolute per-100 g where the law uses %-of-energy; liquid sodium ~7.8× too lenient |
+
+🔴 **The Mexican one has implemented CHILE's stage-3 constants under MEXICO's regulation name.** `10 g` sugars
+and `4 g` saturated fat per 100 g are Chile's final-stage numbers exactly. 📌 **This is not sloppiness about
+numbers — it is the plane's central fact leaking into the code: there are two incompatible FAMILIES of
+front-of-pack arithmetic, and a developer who does not know that will copy one country's table into another
+country's function and get a plausible-looking answer that is wrong in both.** The parameter table, with its
+source grades, is published in `intel/market.md` and the recipes in `compose/patterns.md` (`P137`–`P139`).
+
+### Gaps, stated so a later pass does not read silence as coverage
+
+- `G33-1` **The 32 prior passes' "empty agent layer" verdicts were produced at repository level and are not
+  re-measured here.** This pass re-measured only its own plane. **Do not quote an earlier pass's zero without
+  re-running it at code level.**
+- `G33-2` **`search/code` was not exhausted.** I ran six code queries and read five files. The code-level
+  commons for this plane is **larger than what is tabled above** and I did not bound it.
+- `G33-3` **No agent artefact was executed.** Every claim above is from reading source, not from running it. The
+  two wrong threshold vectors are read off literals in the file, which is strong; nothing about runtime is.
+- `G33-4` **Argentina, Colombia and Peru have no agent-layer artefact in this table** — because none was found,
+  not because none was sought. `"etiquetado frontal"` (18) and `"Ley 27.642"` (1) were the tokens used.
+- `G33-5` **`misba26/fssai-label-compliance`, `saikiran1186/fssai-label-generator` and six more FSSAI repos
+  appeared in the census and were NOT verified.** They are excluded from the table for that reason alone.

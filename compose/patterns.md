@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -5556,3 +5556,212 @@ label is the whole value: it lets the next pass know exactly how far to trust it
   `python3 -c "import time;time.sleep(3)"`. `search/code` **works** and is how the law mirror was found.
 - 🟢 **Every census carried a negative AND a positive control in the same batch** (`ffmpeg` = 71,709 vs a
   nonsense slug = 0), so a zero is a measurement rather than a broken query.
+
+## Pass 33 (2026-12-10) — recipes for the front-of-pack warning-label plane (P137–P143)
+
+Every repo named below is verified in `agents/top.md`, `repos/foundations.md` or `verticals/solutions.md` as of
+**2026-12-10**, with its licence read from bytes.
+
+## Pattern 137 — The jurisdiction parameter service: the one artefact this plane actually needs
+
+🥇🥇🥇 **The pass's primary product, and the reason is empirical rather than architectural: the only two complete
+open-source implementations of LATAM's mandatory seal arithmetic BOTH encode wrong parameters, in the two
+different ways available.** One runs Chile's 2016 vector in 2026; the other applies Chile's constants under
+Mexico's regulation name. **Constants embedded in a function age silently. A parameter service with an
+instrument and a date attached to every answer cannot.**
+
+**Shape.** A service, not a platform field, exposing one call:
+
+`seals(nutrition_per_100, is_liquid, jurisdiction, as_of_date) -> {seals[], instrument, tier, source_quality}`
+
+**Wire it from:**
+
+| Layer | Use | Licence |
+|---|---|---|
+| Parameter table | **`intel/market.md` pass-33 addendum**, with the `source_quality` column | — |
+| Peru's primary text | [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) `pe/DS-012-2018-SA.md` — **CUADRO 1, both phases, first-hand** | **MIT** |
+| Chile's statute | [legalize-dev/legalize-cl](https://github.com/legalize-dev/legalize-cl) `cl/CL-1041570.md` — **for the delegation, not the numbers** | **Split notice**: MIT pipeline, public-domain corpus |
+| Mexican law, agent-callable | [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | **MIT**, 1 086 B |
+| Product nutrition input | [openfoodfacts/openfoodfacts-dart](https://github.com/openfoodfacts/openfoodfacts-dart) client against an [openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) instance | **Apache-2.0** client / **AGPL-3.0** server — keep the boundary |
+| Own-brand and fresh-prepared, where no barcode exists | [brolesi/taco](https://github.com/brolesi/taco) or [marcelosanto/tabela_taco](https://github.com/marcelosanto/tabela_taco) | **MIT** both |
+
+🔴 **The non-negotiable design rule: `as_of_date` is a required argument, not a default.** Chile has two tiers
+and Peru has two tiers on a *different clock*; a call without a date is the exact bug already shipped in
+`TumoDev/nutrickeck_llm_bot`. **Return the instrument name with every verdict so the answer is auditable.**
+
+## Pattern 138 — The two-family router: never let one country's table reach another country's function
+
+**The measured failure this prevents:** `Alonsojc/jacaranda` encodes `10 g` sugars and `4 g` saturated fat per
+100 g for **Mexico**. Those are **Chile's** stage-3 constants. They are plausible, they are in the right units,
+and they are wrong, because Mexico reasons in share of energy.
+
+**Recipe.** Type the jurisdiction by **family** before any arithmetic, and make the families structurally
+incapable of sharing code:
+
+```text
+Family A  absolute per 100 g / 100 ml   CL, PE, BR    inputs: 4 nutrients + solid|liquid
+Family B  share of total energy (PAHO)  MX, CO, AR    inputs: 4 nutrients + TOTAL ENERGY
+                                                              + free-vs-total sugars split
+                                                              + sodium as mg/kcal with an absolute fallback
+Family C  other denominators entirely   CA  % Daily Value vs a reference amount
+                                        EU  Nutri-Score points -> letter
+                                        SG  Nutri-Grade band
+                                        AU/NZ  Health Star Rating 0.5-5
+```
+
+📌 **A Family A record cannot be converted to a Family B verdict in either direction — %-of-energy needs an
+input Family A never collects. Enforce that in the type system, not in a comment.** 🟢 **Free win: Chile and
+Peru share one parameter vector EXACTLY on sugars, saturated fat and sodium, at both tiers. One table serves
+both; only the clocks and Chile's extra energy seal differ.**
+
+## Pattern 139 — Harvest the two wrong implementations rather than starting from zero
+
+Both are unlicensed, so **neither may be copied into a client deliverable** — but both are readable, and
+together they are the only prior art on earth for this arithmetic.
+
+| Repo | Take | Do **not** take |
+|---|---|---|
+| [TumoDev/nutrickeck_llm_bot](https://github.com/TumoDev/nutrickeck_llm_bot) | The **MCP tool shape** — `calcular_sellos(nutricion, es_liquido) -> list[str]` is the right signature, and an MCP server is the right delivery for an agent runtime. Also the idea of a **paired retailer-catalogue server** | **Every constant.** 350/22.5/6/800 is the first-tier vector; Chile is on 275/10/4/400 |
+| [Alonsojc/jacaranda](https://github.com/Alonsojc/jacaranda) | The **completeness of scope** — trans fats, precautionary legends, and a separate `cofepris_service` for the regulator-facing side, which no other repo has | **The denominator.** Absolute per-100 g is the wrong family for Mexico |
+
+⚠️ **Read-for-prior-art is a licence-safe activity; vendoring is not.** Write the implementation fresh against
+the parameter table and cite the instrument, not the repo.
+
+## Pattern 140 — Add the parameter table to any existing catalogue engagement as a standalone sellable
+
+**Why it sells without a new budget line:** the retailer already has nutrition per 100 g for most of the
+catalogue — it is printed on every pack and already in the PIM. **What it does not have is the verdict, and the
+verdict is what the regulator fines it for.**
+
+1. Pull nutrition per 100 g from the PIM; fall back to Open Food Facts by barcode.
+2. Run `P137` for each destination market the SKU is listed in.
+3. Diff **computed seals** against **seals actually on the artwork**. The diff is the deliverable.
+4. Report two numbers the client has never seen: **SKUs under-labelled** (legal exposure) and **SKUs
+   over-labelled** (needless lost sales).
+
+🟢 **Step 4 is the commercial hook. Over-labelling is invisible to compliance teams and expensive — a seal that
+the law does not require suppresses demand for free.** No open-source tool found computes either direction.
+
+## Pattern 141 — Sell the data gap honestly: added sugars cannot be inferred
+
+🔴 **Brazil's RDC 429 triggers on ADDED sugars. Chile and Peru trigger on TOTAL sugars. The EU's 1169/2011
+nutrition declaration does not collect added sugars at all.** Added sugars is a property of the **recipe**, not
+of the finished product, and **no transformation of total sugars yields it.**
+
+⇒ **A European product record is structurally incapable of producing a Brazilian front label.** The engagement
+is therefore:
+
+1. **A supplier data-collection programme** — a field request, a format, and a chase workflow — not a model.
+2. `KYaswanthReddy/AhaarSetu` (**MIT**) is the only artefact found aimed at the **supplier** side; use it as the
+   reference for what a small supplier can realistically return.
+3. For own-brand, the recipe is in-house: **compute added sugars from the bill of materials** and be done. 🥇
+   **Own-brand is where this is solvable, and own-brand is where the retailer carries the manufacturer's
+   liability. Lead with it.**
+
+⛔ **Refuse the inference framing.** Anyone proposing to predict added sugars from the nutrition panel is
+proposing something that cannot work.
+
+## Pattern 142 — Mirror the subordinate-instrument tier: the fleet-wide product this pass identified
+
+🥇🥇 **The gap, measured.** The git-law commons now covers a dozen countries, is permissive or public-domain, is
+reachable where every government host is blocked — and holds **STATUTES**. On this plane **1 of 4** jurisdictions
+has the instrument that contains the numbers:
+
+| Jurisdiction | Instrument with the thresholds | Tier | Mirrored |
+|---|---|---|---|
+| Peru | DS 012-2018-SA | supreme decree | ✅ `crafter-research/legalize-pe` |
+| Chile | Decreto 13/2015 | reglamento | ❌ (the statute is there and has no numbers) |
+| Mexico | NOM-051-SCFI/SSA1-2010 | norma oficial | ❌ measured 0 |
+| Brazil | RDC 429/2020 + IN 75/2020 Anexo XV | agency resolution | ❌ measured 0 |
+
+**Recipe, and Peru is the existence proof that it works:**
+
+1. Fork the shape of `crafter-research/legalize-pe` — **MIT**, one instrument per Markdown file, YAML front
+   matter carrying `title`, `official_number`, `rank`, `publication_date`, `status` and `source`.
+2. Target the **subordinate tier only**: reglamentos, normas oficiales, agency resolutions, ministerial manuals,
+   technical annexes. **The statutory tier is already covered by `lexifina` and `legalize-dev`; duplicating it
+   adds nothing.**
+3. Keep the **split-notice** licence shape (`legalize-cl`, `legalize-mx`): **MIT for the pipeline, public
+   domain for the corpus, cited to the local statute** — Mexico's cites **Ley Federal del Derecho de Autor
+   art. 14 fr. VIII**, Brazil's **Lei 9.610/1998 art. 8º IV**.
+4. Ship an **MCP server** over it, following `elimorals/legalize-mx-mcp` (**MIT**), so an agent can read it.
+5. **Carry the non-authoritative disclaimer verbatim.** Every mirror in the family has one; it is what makes the
+   artefact honest and therefore usable.
+
+⇒ 📌 **This is reusable by all twelve KBs, because every industry in this fleet has repeatedly found its
+operative numbers one tier below the statute.**
+
+## Pattern 143 — Census a compliance plane at CODE level, with controls at both ends
+
+🥇🥇🥇 **The method correction this pass earned, and it costs nothing.**
+
+**The failure.** A repository-level census of this plane returns `"sellos nutricionales"` 0,
+`"advertencia nutricional"` 0, `"etiquetado frontal"` 18 at zero stars — and supports the conclusion that LATAM's
+mandatory regime has no implementation. **It has two, and they live in repositories called `jacaranda` and
+`nutrickeck_llm_bot`.**
+
+**The recipe.**
+
+1. **Census at repository level first** — it is cheap and it maps the self-describing commons.
+2. **Then census at code level** with `gh api -X GET search/code`, using the *statutory phrase that would appear
+   in a source file*: a threshold, a seal string (`"ALTO EN"`), an instrument number, a regulator's name.
+3. 🔴 **CARRY CONTROLS AT BOTH ENDS OF EVERY BATCH.** A **negative** control (an invented token) proves the
+   query runs. A **positive** control proves the corpus is indexed. **This pass's positive control caught three
+   false zeros: `repo:OCA/l10n-chile sello` → 0, and `repo:OCA/l10n-chile impuesto` → 0 as well, which is
+   impossible for a Chilean tax localisation. The repository is not indexed. Without the control, three
+   confident false zeros about the three repositories a LATAM engagement checks first.**
+4. **READ THE FILE, NEVER THE PATH.** `repo:legalize-dev/legalize-cl 20606` returns `cl/CL-1220606.md`, which is
+   a 2026 decree about a regional agriculture secretary — `20606` ⊂ `1220606`, the mirror's internal BCN
+   `idNorma`. **The real instrument came from intersecting `"20.606"` ∩ `"ALTO EN"` and then reading the YAML
+   front matter.**
+5. **In a corpus keyed by a registry ID, always intersect two independent tokens**: the instrument's number and
+   a distinctive phrase from its operative text.
+
+## Anti-patterns added 2026-12-10 (pass 33)
+
+- ⛔ **Do not embed front-of-pack thresholds as constants.** Two of two implementations on earth did, and two of
+  two are wrong. Chile has two tiers, Peru has two on a different clock, Mexico's Phase 3 date is disputed
+  across sources by **three years**.
+- ⛔ **Do not reuse one country's threshold table for a neighbour.** Mexico, Colombia and Argentina look like
+  Chile, Peru and Brazil and compute from a different denominator. `jacaranda` made exactly this mistake.
+- ⛔ **Do not offer to infer added sugars.** It is not derivable (`P141`).
+- ⛔ **Do not put the verdict in the commerce platform as a field.** Five platforms were measured and none has
+  one; the reason is that the verdict depends on a jurisdiction and a date, which a field cannot carry.
+  Build the service (`P137`).
+- ⛔ **Do not trust a GitHub licence badge on a regulatory-corpus plane — measured wrong on 4 of 8**, including
+  a **2 491★** repository badged `NOASSERTION` that is **CC0 1.0**.
+- ⛔ **Do not call an R package unlicensed because `LICENSE` is tiny.** `Reyanda/uknpm` is **MIT** by
+  `DESCRIPTION: License: MIT + file LICENSE`, with a 64-byte `LICENSE` and the grant text nowhere in the repo.
+- ⛔ **Do not publish a `repo:`-scoped `search/code` zero without a presence control.** An unindexed repository
+  is indistinguishable from an empty one.
+- ⛔ **Do not use `HFSS` as a search token.** 963 hits, top ten entirely electromagnetic simulation, 444★ at
+  the top, zero on-plane.
+- ⛔ **Do not write a `search/repositories` query as `"a" OR "b" term`.** GitHub's `OR` binds only the quoted
+  terms; `"octogono" OR "octógono" nutricional` returns **2 400** hits with zero octagon implementations in the
+  top ten. **A malformed `OR` does not fail — it returns a large, confident, useless number.**
+
+## Method notes added 2026-12-10 (pass 33)
+
+- **`curl -sI https://github.com/<slug>` is INADMISSIBLE for liveness — sixth consecutive fleet pass, and the
+  scheduled prompt still prescribes it.** Measured again: an invented repo **and** a real repo both return
+  `HTTP/1.1 200 Connection Established`, the proxy's `CONNECT` acknowledgement. **Use `git ls-remote -h`**,
+  which returned **0 refs** for the invented control and non-zero for all 26 real repos.
+- **`gh api repos/{owner}/{repo}` is still 403 for third-party repos.** Per-repo metadata via
+  `gh api -X GET search/repositories -f q='repo:owner/name'`; licences via `raw.githubusercontent.com`.
+- **Shell `sleep` is still blocked** — `python3 -I -c "import time;time.sleep(2.4)"` between census calls.
+- **MIT invariant v14 (from `media` pass 94) copied, not re-derived, and it reproduces: 10 distinct owners, raw
+  bytes 1 071–1 086, one normalised value `eaf9b7a559ea` at 859 CHARACTERS.** The recipe: decode UTF-8, fold
+  U+201C/201D/2018/2019, delete all whitespace, take everything from `Permissionisherebygranted` onward, then
+  `sha256[:12]` and report the length in characters. **New fleet anchor: CC0 1.0 is 7 048 raw bytes, on two
+  independent owners.**
+- **The reachability witness (also `media` pass 94) was applied to 26 repos and changed two verdicts**, both
+  from a false "unlicensed" to **UNMEASURED**, which further probing resolved to confirmed absences.
+  📌 **The witness FAILS SAFE — an incomplete witness list yields UNMEASURED, never a false absence — so it need
+  not be perfect to be sound. Add `index.html` and any path already fetched successfully to the witness set.**
+- **`default_branch` trap number five: `vogloblinsky/nutrition-web-components` defaults to `develop`.** Take
+  `default_branch` from the `search/repositories` payload you already hold.
+- **The `gitnexus_*` tools that `globant-kb`'s `CLAUDE.md` mandates do not exist in this session** — no GitNexus
+  MCP server is attached, so `gitnexus_impact` and `gitnexus_detect_changes` could not be run. Stated rather
+  than faked.
+- 🟢 **Every census batch carried a negative control (an invented token → 0) and, for `repo:`-scoped queries, a
+  positive control (a token that must be present).** The positive control is the one that paid.

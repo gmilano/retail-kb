@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -1935,3 +1935,74 @@ Because no single platform on this plane is simultaneously permissive, alive and
    notified bodies and authorities / holders of a legitimate interest. 🔴 **No platform above has a
    three-tier, per-attribute product-data ACL. This is the one genuinely missing platform FIELD on the plane,
    and it is the same shape of gap pass 29 found for the repairability index.**
+
+## 2026-12-10 (pass 33) — platforms for the front-of-pack warning-label plane: the platform layer stores what the law says you must PRINT and computes nothing the law says you must DECIDE
+
+**Measured 2026-12-10 via `gh api -X GET search/code`, every repository carrying its own indexing control.**
+
+### 🥇🥇 The platform layer stops exactly at the boundary between a stored field and a computed verdict
+
+| Platform | Indexing control (`product`) | Allergen notion | Nutrient-profile / front-of-pack notion |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **12 032** ✅ indexed | **`allergen` 65** | **`nutriscore` 0 · `nutritional` 0** |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | **3 528** ✅ indexed | **`allergen` 15** | **`nutriscore` 0** |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | **2 560** ✅ indexed | **`allergen` 0** | — |
+| [saleor/saleor](https://github.com/saleor/saleor) | **1 466** ✅ indexed | — | **`nutrition` 0** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **4 120** ✅ indexed | — | **`nutrition` 0** |
+
+📌 **Five platforms, every one demonstrably indexed, and the nutrient-profile field count is ZERO in all five.**
+Two of them — the two with the deepest European installed base — **do** carry an allergen notion, which is the
+part of **Regulation (EU) 1169/2011** that is discharged by *storing and printing a list*. 🥇 **The boundary is
+exact and it is the pass's platform-layer finding: an allergen is a FIELD YOU STORE; a warning seal is a VERDICT
+YOU COMPUTE from four numbers, a denominator and a jurisdiction — and not one commerce platform on earth
+computes it.** ⇒ **This is the cleanest "the platform owns the inputs and not the arithmetic" result in this
+KB**, and it is the same shape pass 31 found on total-price and pass 29 on repairability: **the platform layer
+reliably has the data and reliably lacks the duty.**
+
+### ⛔ UNMEASURED, and stated so no later pass reads it as a zero
+
+| Probe | Result | Why it is NOT a measurement |
+|---|---|---|
+| `repo:OCA/l10n-chile sello` | 0 | 🔴 **The indexing control fails: `repo:OCA/l10n-chile impuesto` also returns 0.** A Chilean Odoo localisation cannot fail to mention *impuesto*. **The repository is not indexed by `search/code`** |
+| `repo:OCA/l10n-mexico NOM-051` | 0 | Same family, same reason — **UNMEASURED** |
+| `repo:OCA/l10n-brazil rotulagem` | 0 | Same family, same reason — **UNMEASURED** |
+
+🥇 **This control earned its keep immediately: without it this file would carry three confident false zeros
+about the exact three repositories a LATAM engagement would check first.** 📌 **EVERY `repo:`-SCOPED
+`search/code` ZERO NEEDS A PRESENCE CONTROL IN THE SAME BATCH — a token that MUST be there. An unindexed
+repository is indistinguishable from an empty one, and `search/code` gives no signal which it is.** This is the
+`repo:`-scoped sibling of pass 32's reachability lesson, and it belongs in all twelve KBs (`G33-11`).
+
+### The platforms and systems that can actually carry this plane
+
+| Platform / system | Repo | Licence | What it contributes here |
+|---|---|---|---|
+| **Open Food Facts** | [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | **AGPL-3.0** (34 523 B, `0d96a4ff68ad`) — in this file since pass 8 | The only running system that holds **nutrition per 100 g, ingredients, allergens, Nutri-Score and NOVA** across millions of packs. **It is the product-data substrate for every seal calculation.** ⚠️ **AGPL-3.0: network use triggers the obligation — run it as a service, never embed it in the client's product** |
+| **Open Food Facts, permissive client** | [openfoodfacts/openfoodfacts-dart](https://github.com/openfoodfacts/openfoodfacts-dart) | **Apache-2.0** — in this file since pass 8 | The embeddable half. **The licence boundary is the architecture: AGPL server, Apache client** |
+| **TACO (Brazilian national composition table)** | [brolesi/taco](https://github.com/brolesi/taco) | **MIT** — read, 1 081 B, `eaf9b7a559ea`, pushed **2026-12-02** | Brazil's reference food-composition data, MIT and maintained. **The input side of an ANVISA front-label decision for own-brand and fresh-prepared lines, where no barcode exists to look up** |
+| **TACO as JSON** | [marcelosanto/tabela_taco](https://github.com/marcelosanto/tabela_taco) | **MIT** — read, 1 071 B, `eaf9b7a559ea` | The same table in a form a service can load directly. **Two independent MIT copies of a national composition table is unusual and worth knowing** |
+| **ANVISA label generator** | [leonardomit/rotulo-facil-publico](https://github.com/leonardomit/rotulo-facil-publico) | **MIT** — read, 1 072 B, `eaf9b7a559ea` | Django, runs locally, generates labels and nutrition tables for **ANVISA IN 28/2018 and RDC 429/2020**. 🥇 **The only MIT-licensed artefact found anywhere that targets a LATAM mandatory labelling instrument by name.** 0★ — unvetted, but adoptable, which nothing else on the mandatory side is |
+| **Mexican law, agent-callable** | [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | **MIT** — read, 1 086 B, `eaf9b7a559ea` | **MCP server + CLI over Mexican legislation with reform history.** Drops into an agent runtime unchanged. ⚠️ **Does not contain NOM-051 — measured 0** |
+| **Peruvian law incl. supreme decrees** | [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) | **MIT** — read, 1 073 B, `eaf9b7a559ea` | **The only mirror on this plane that holds a threshold table** — `pe/DS-012-2018-SA.md`, CUADRO 1 complete. The template for `P142` |
+| **Health Star Rating engine** | [muhashi/health-star-rating](https://github.com/muhashi/health-star-rating) | **CC0 1.0** — read, 7 048 B | The ANZ algorithm under a public-domain dedication. **The one scheme on earth whose arithmetic a client can take with no licence conversation at all** |
+
+### What this means for an engagement, concretely
+
+🟢 **The buildable shape is a SERVICE, not a platform module.** The platform has the nutrition fields and no
+verdict; the verdict needs a jurisdiction, a date, a denominator and a parameter table that changes by decree.
+**Putting that in Odoo or PrestaShop as a field is the wrong architecture — it ages badly and silently, which is
+exactly how `TumoDev/nutrickeck_llm_bot` ended up running Chile's 2016 numbers in 2026.** Build it as a
+versioned parameter service with the instrument and its date attached to every answer (`P137`, `P140`).
+
+🔴 **The field that does not exist anywhere and cannot be derived: ADDED sugars.** Brazil's RDC 429 triggers on
+**added** sugars (≥15 g/100 g solids, ≥7.5 g/100 ml liquids); Chile and Peru trigger on **total** sugars; the
+EU's 1169/2011 nutrition declaration **does not collect added sugars at all**. 📌 **Added sugars is not
+computable from total sugars by any transformation. A European product record is STRUCTURALLY INCAPABLE of
+producing a Brazilian front label, and no amount of AI closes that gap — it is a missing measurement, not a
+missing inference.** That is the single most concrete data-supply finding of the pass (`P141`).
+
+⛔ **Gaps in this file.** `G33-11` the three OCA LATAM localisations are **UNMEASURED**, not zero. `G33-12`
+**no platform was installed or run** — every platform claim here is a code-index count with a control, not an
+inspection of a running schema, and a field can exist in a module outside the core repository. `G33-13`
+**`Odoo`'s 65 allergen hits were not read** — I did not check whether they are a product field, a POS feature
+or test fixtures.

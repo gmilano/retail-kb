@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1465,6 +1465,51 @@ deadline, it is simply someone else's.**
 America is NOT the region leading on technical rules** (`legal` pase 31, `financial` c28, `healthcare` c28,
 `media` 93, now `retail` 32). **Media pass 93 called for the prior to be retired after four. A fifth
 independent industry has now confirmed it.**
+
+#### Added 2026-12-10 (pass 33) — the front-of-pack warning-label plane in North America: the only non-LATAM jurisdiction on earth with a mandatory symbol actually in force, eleven months into it, with exactly one repository and no implementation
+
+**Canada's front-of-package nutrition symbol became mandatory on 2026-01-01.** The transition period closed
+2025-12-31; stock manufactured, imported or packaged at retail before 2026-01-01 may be sold through until it
+runs out; the **CFIA** has been inspecting against the rules since the start of the year. The symbol is
+triggered by **saturated fat, sugars or sodium** measured as a **% of Daily Value against a reference amount** —
+reported thresholds of **15 %DV** for most prepackaged foods and **30 %DV** for main dishes, with a lower trigger
+for small reference amounts. A product that carries the symbol **loses the right to make certain nutrient-content
+and health claims about that nutrient**, which turns a labelling rule into a marketing-claims rule.
+
+🔴 **The entire open-source response, measured 2026-12-10: `"nutrition symbol" Canada` returns ONE repository
+on earth** — [simsaran/Canadian-Food-Regulatory-Compliance-Audit](https://github.com/simsaran/Canadian-Food-Regulatory-Compliance-Audit),
+**0★, no licence, and it is a compliance *audit* of ten products, not an implementation of anything.**
+`"front of package" nutrition` returns **3**, of which two are academic reproducibility bundles
+([scofre01/FOPNL_and_Mortality_Risk](https://github.com/scofre01/FOPNL_and_Mortality_Risk),
+[annagrummon/NutritionInfoFOPLs_JNO2025](https://github.com/annagrummon/NutritionInfoFOPLs_JNO2025)) and the
+third is an Israeli meal planner. A Canadian intake analysis exists at
+[labbe-lab/fopl_intakes](https://github.com/labbe-lab/fopl_intakes) (1★, no licence) — **research, not tooling.**
+
+📌 **A mandatory, enforced, nationwide labelling duty with a hard date has produced, in eleven months, zero
+adoptable open source.** That is the measurement that refutes pass 8's "deadlines coordinate volunteers" claim
+(see `intel/trends.md` §3), and it is the cleanest greenfield in this plane: **the duty is unambiguous, the
+regulator is active, and there is nothing to compete with.**
+
+**The United States is still at proposal stage.** The FDA's front-of-pack "Nutrition Info box" is a **proposed
+rule**, not a final one, and the agency's separate redefinition of the **"healthy"** claim is final with a
+compliance date years out. ⚠️ **The asymmetry is the sales story: a North American retailer or CPG with a
+Canadian footprint is ALREADY non-compliant or already paying for manual artwork review, while its US-only
+competitor has nothing to do yet.** 🥇 **Sell Canada now and position the US rule as the second phase of the
+same parameter service (`P137`) — the denominator differs but the architecture does not.**
+
+##### Opportunities — the enforced-duty greenfield · North America
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **Canadian FOP symbol decisioning for a retailer's own-brand range** | Mandatory since 2026-01-01, CFIA inspecting, **one repository on earth and it implements nothing** | `P137` parameter service with Canada as a **Family C** jurisdiction (% Daily Value against a reference amount — not convertible to any LATAM table) |
+| **Claim-conflict detection** | A symbol **extinguishes** certain nutrient-content and health claims on the same pack. **No open-source tool found checks a claim against a symbol** | `asifahmad1/fop-claim-validator` has the claim-disqualifier *shape* (unlicensed — read for prior art only); build fresh per `P139` |
+| **Dual-market artwork reconciliation, Canada + US** | US rule is proposed, Canada's is in force; a single pack often serves both | `P138` family router; the US becomes a second Family C member when the rule finalises |
+| **Reference-amount data supply** | Canada's trigger is **%DV against a reference amount**, so the reference amount is a required input most PIMs do not carry | Flagged as a data-supply gap in the same shape as `P141` — **unmeasured in this KB whether any open dataset carries Canadian reference amounts (`G33-17`)** |
+
+⛔ **UNMEASURED in this region, stated so no later pass reads silence as coverage: no Health Canada or CFIA page
+was read** (hosts unreachable, as in every pass); **the 15 %DV / 30 %DV figures are from compliance-vendor
+blogs, not the regulation** (`G33-18`); **the FDA proposed rule's own thresholds were not retrieved**; and **no
+Canadian or US procurement notice, tender or price was found for this plane.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3102,6 +3147,71 @@ otherwise has been mis-sold, and correcting them is the cheapest credibility Glo
 [digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) and the unlicensed,
 BMWK-funded [batterypass/BatteryPassDataModel](https://github.com/batterypass/BatteryPassDataModel). The
 region that wrote the duty produced both the best and the worst-licensed artefacts on the plane.**
+
+#### Added 2026-12-10 (pass 33) — the front-of-pack warning-label plane in EMEA: the region with the largest commons on earth, no mandatory rule anywhere in it, and its own scheme now before the Court of Justice
+
+**EMEA is the softest region on this plane and the loudest.** There is **no mandatory front-of-pack scheme in
+the EU**. Nutri-Score is **voluntary**, adopted by **seven to eleven countries depending on the source** (France,
+Belgium, Germany, Luxembourg, the Netherlands, Spain and Switzerland in the narrower list; Portugal, Slovenia,
+Austria and Romania in the wider one — **Switzerland is not an EU member**). The Commission **did not** propose
+Nutri-Score as the harmonised EU label, and sources disagree about its position and about whether a harmonised
+scheme remains in the legislative pipeline at all.
+
+🔴 **And the scheme's legal basis is now in question. On 2026-06-26 the French *Conseil d'État* referred
+questions on Nutri-Score's legal basis to the CJEU** — the answer will determine how far a Member State may
+recommend or maintain a simplified label at all. A foodwatch-commissioned legal memo argues Member States **may**
+make it mandatory nationally; **no country has.** Italy runs its own **NutrInform Battery**; the **UK and
+Ireland** use voluntary **traffic lights**, with the **UK Nutrient Profile Model** doing the binding work in
+advertising and placement restrictions rather than on the pack.
+
+### 🥇🥇 The region's commons is the largest on earth and it exists under exactly one token
+
+| Census token (2026-12-10) | Hits | Reading |
+|---|---|---|
+| `nutri-score` + `nutriscore` (English, the coined name) | **377 + 270** | The whole European commons |
+| `"Nährwertkennzeichnung"` (German) | **1** — GPL-3.0, last touched 2019 | — |
+| `"étiquetage nutritionnel"` (French) | **0** | **Nutri-Score's home country, exact zero** |
+| `"NutrInform"` (Italian, Italy's own scheme) | **1** — 0★, no description | — |
+| `"high in fat, sugar and salt"` (the UK's statutory phrase) | **0** | **exact zero** |
+| `HFSS` (its acronym) | **963** | **entirely electromagnetic simulation — zero on-plane** |
+| `"traffic light" labelling food` | **3** — one MIT UK calculator from 2019 | — |
+
+📌 **The European commons is reachable ONLY under the scheme's coined English name. Census it in the local
+language and the region looks empty; census the coined name and it looks abundant. It is the same corpus.** 🔵
+**This INVERTS `media` pass 94's regional-vocabulary finding** — there, an English census *overstated* EMEA and
+a local-language census *understated* it to zero. **Here neither language works and only the brand name does.
+The general rule that survives both: prefer the coined proper noun to the legal term, and run both anyway.**
+
+**The adoptable artefacts are thin for a region with 647 hits.** [thereforejs/foodlabel](https://github.com/thereforejs/foodlabel)
+(**MIT**, 1★, 2026-10-24) is a library for **Regulation (EU) 1169/2011**, the mandatory nutrition declaration
+the schemes all read from — ⚠️ `Flo0806/lmiv` carries a **byte-identical description** and no licence.
+[MalteIwanicki/NutriScoreCalculator](https://github.com/MalteIwanicki/NutriScoreCalculator) (**MIT**) implements
+the **2024 revised formula**, which most of the 377 predate. [Reyanda/uknpm](https://github.com/Reyanda/uknpm)
+is the **UK Nutrient Profile Model in R** and is **MIT by its `DESCRIPTION` field** despite a `NOASSERTION`
+badge. [food-nutrients/nutri-score](https://github.com/food-nutrients/nutri-score) is the **most-starred
+dedicated calculator on GitHub (33★) and has no licence file and no commit in ~3 years** — it is what a star
+sort recommends first and it is unadoptable.
+
+🔵 **Africa, measured: [NPM-N/NPM-N-Calculator](https://github.com/NPM-N/NPM-N-Calculator) implements the
+Nutrient Profile Model for Nigeria** and is the only African nutrient-profile artefact found — a single
+unlicensed HTML page with no README. **Turkey has a 2026 rule on allergen and nutrition display for QR menus**,
+and the only artefact targeting it, [kod16-tr/restaurant-menu-allergen-nutrition-compliance](https://github.com/kod16-tr/restaurant-menu-allergen-nutrition-compliance),
+is delivered as an **Agent Skill under CC BY 4.0** — a content licence on executable instructions.
+
+##### Opportunities — the voluntary-scheme and reputational plane · EMEA
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **Nutri-Score 2024-formula migration** | The algorithm was revised; **most of the 377 repos implement the superseded version**, and a retailer displaying the old grade is displaying a wrong grade | `MalteIwanicki/NutriScoreCalculator` (**MIT**) as the reference; `vogloblinsky/nutrition-web-components` (**MIT**) for the badge render — ⚠️ `default_branch` is `develop` |
+| **CJEU-contingency design** | A referral is pending; a client hard-wiring Nutri-Score into a storefront is taking legal risk on a 2027 judgment | `P137` with the scheme as a **swappable Family C member** — the point of the parameter service is that a scheme can be withdrawn without a rebuild |
+| **UK HFSS placement and advertising compliance** | The binding UK duty is **off-pack** (placement, advertising) and runs on the **UK NPM**; the statutory phrase returns **0** repositories and the acronym is unusable | `Reyanda/uknpm` (**MIT via `DESCRIPTION`**) is the only implementation found. **Verify the R package runs before quoting it (`G33-9`)** |
+| **1169/2011 as the common substrate** | Every EMEA scheme computes from the mandatory declaration, and that declaration is the same everywhere in the EU | `thereforejs/foodlabel` (**MIT**); treat the panel as the stable layer and the scheme as the volatile one |
+
+⛔ **UNMEASURED in this region: no EUR-Lex, gov.uk, or national ministry page was read** (hosts unreachable);
+**the CJEU referral, the 7-vs-11 country count and the Commission's position all rest on trade press and one
+advocacy-commissioned memo that disagree with each other** (`G33-16`); **Italy's NutrInform parameters were not
+retrieved**; **the UK NPM's own scoring table was not read**; and **no EMEA procurement notice or tender was
+found for this plane.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4677,6 +4787,58 @@ carbon footprint reporting for apparel, footwear and leather goods."* **That is 
 status — no ESPR product-group delegated act had been adopted as of mid-September 2026 — and with ESPR Art 4(4).
 19 July 2026 is the REGISTRY deadline (ESPR Art 13(1)), not a textile obligation. Chinese exporters are being
 told to prepare for the wrong date (`G32-2`).**
+
+#### Added 2026-12-10 (pass 33) — the front-of-pack warning-label plane in APAC: the region with the only published effectiveness evidence on earth, the only advertising ban tied to a grade, and the largest commons of any jurisdiction whose rule is NOT YET IN FORCE
+
+**Singapore is the only jurisdiction on this plane with published before-and-after outcome evidence.** Its
+**Nutri-Grade** scheme grades beverages **A to D**; products graded **C or D must display the mark on the front
+of the pack and in online listings**, and **grade D products may not be advertised at all** — the only
+advertising prohibition on this plane that is triggered by a computed grade rather than by a product category.
+A 2026 study reports **household sugar purchases down 18%** and **average sugar content of packaged foods down
+21%**; ⚠️ **the causal attribution is not established by the sources seen.** The planned extension to **sauces,
+seasonings, instant noodles and cooking oil** was first set for mid-2027 and the Ministry of Health's page now
+gives **2028** (page updated **2026-10-03**).
+
+**India is the largest open-source cluster on this plane and its rule is not in force.** FSSAI's proposal would
+put a **red hexagon** on products high in fat, sugar or salt. The **Supreme Court reserved its order on
+2026-09-28** after questioning FSSAI's phased timeline; a 23 September affidavit is reported to propose a
+single-phase rollout, other sources describe a 365-day voluntary period, and the separate March 2026 labelling
+amendment comes into force **2027-07-01**. ⚠️ **Sources disagree on the dates and on whether the Court has since
+ruled.** 🥇 **Measured against that: `"FSSAI" label` returns 48 repositories — more than every mandatory
+front-of-pack regime on earth combined.** They are hackathon-grade (top star count **2**), almost entirely
+unlicensed, and they are the clearest evidence in this KB that **the commons tracks public salience rather than
+binding force** (`intel/trends.md` §3).
+
+**Australia and New Zealand run the voluntary Health Star Rating**, and it is the only scheme on earth whose
+arithmetic is available under a **public-domain dedication**: [muhashi/health-star-rating](https://github.com/muhashi/health-star-rating)
+(**CC0 1.0**, 5★, 2026-09-03) computes the ANZ rating, and
+[muhashi/health-star-rating-web](https://github.com/muhashi/health-star-rating-web) (**CC0 1.0**) explains each
+input's contribution. 🥇 **A client can adopt these with no licence conversation whatsoever — nothing else on
+this plane is that clean.** Retail price and allergen data for the Australian grocery duopoly is scrapeable via
+[2scraper/woolworths-scraper](https://github.com/2scraper/woolworths-scraper) (**MIT**, 9★, 2026-11-27), which
+exports **health star ratings and allergens** alongside unit prices.
+
+🔵 **Regional context for the commercial case, from consultancy sources: APAC is projected to drive about
+two-thirds of the world's new retail sales over the next five years, with ~29% of firms adopting agentic AI now
+and a projected 76% within two years** (Deloitte, March 2026) — the fastest-moving region on agentic commerce,
+against the thinnest regulatory tooling for the labelling duty it is adding. ⚠️ **Japan returned nothing usable
+on this plane** (`G33-19`), and no Chinese or Korean front-of-pack instrument was located.
+
+##### Opportunities — the graded-scheme and pre-commencement plane · APAC
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **Nutri-Grade decisioning incl. the advertising gate** | The **grade D advertising prohibition** means the computation feeds a **media-buying** decision, not just artwork. **No open-source tool found connects a grade to an advertising eligibility flag** | `P137` with Singapore as a **Family C** jurisdiction; join the grade to the retail-media eligibility surface this KB already covers from pass 3 |
+| **FSSAI readiness before commencement** | 48 repositories, zero adoptable, and a rule whose shape is known even though its date is not | [VismayHS/FSSAI_Label_Compliance_Agent](https://github.com/VismayHS/FSSAI_Label_Compliance_Agent) is the best-structured agent found — **it cites the exact clause behind each finding**, the one property a regulator asks for. **Unlicensed: read for prior art (`P139`), build fresh** |
+| **Health Star Rating as the zero-friction entry product** | **CC0 1.0** — the only scheme arithmetic on earth with no licence question at all | `muhashi/health-star-rating` directly; pair with `2scraper/woolworths-scraper` (**MIT**) for a competitive-shelf baseline |
+| **Label OCR as the shared input stage** | Every APAC scheme needs per-100 g nutrition off a pack image, and most catalogues do not have it | [Medinz01/nutrition-label-ocr](https://github.com/Medinz01/nutrition-label-ocr) (PaddleOCR, unlicensed, `master` branch) is the only dedicated implementation found — prior art for the input stage of `P137` |
+| **The one artefact aimed at the obligated party** | Every other tool here faces the shopper; the duty falls on the manufacturer | [KYaswanthReddy/AhaarSetu](https://github.com/KYaswanthReddy/AhaarSetu) (**MIT**, offline, vernacular voice) — the reference for what a small supplier can actually return (`P141`) |
+
+⛔ **UNMEASURED in this region: no MOH, HPB or FSSAI page was read** (hosts unreachable); **Singapore's
+Nutri-Grade threshold values were not retrieved at all** — only the grade structure and the advertising ban
+(`G33-20`); **India's hexagon thresholds were not retrieved**; **the 18% / 21% Singapore outcome figures are
+second-hand and their causal claim is not established**; **Japan, China and Korea are unmeasured, not absent**;
+and **no APAC procurement notice or tender was found for this plane.**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -6357,6 +6519,87 @@ and Uruguay were NOT searched on this plane; Chile's Ley 21.719 was not read; no
 tender or price was found; and no Brazilian instrument extending any product-data-carrier duty to general
 retail was located.** 🔴 **Inherit pass 80's nomenclature trap, which is live in this region: `CONAR` names the
 Brazilian, Chilean AND Mexican bodies while Argentina's is `CONARP`.**
+
+#### Added 2026-12-10 (pass 33) — the front-of-pack warning-label plane in LATAM: for the first time in this KB the region is not ahead of its narrative but ahead of the entire world, and the two only implementations of its own law are both wrong
+
+🥇🥇🥇 **This is the first plane in 33 passes where LATAM wrote the binding technical rule FIRST and the rest of
+the world is still arguing about whether to have one.** Chile legislated in **2012** and had final thresholds in
+force in **2019**. The United States is at proposal stage. The EU abandoned harmonisation and has its own
+voluntary scheme **before the CJEU**. India's is in litigation. **Canada — the only non-LATAM jurisdiction with a
+mandatory symbol actually in force — arrived in 2026, seven years after Chile's final stage.**
+
+### The region's instruments, and the two families they split into
+
+| Country | Instrument | Family | Thresholds | Source grade |
+|---|---|---|---|---|
+| **Chile** | Ley 20.606 (2012) + **Decreto 13/2015**, stage 3 in force | **A — absolute** | Solids **275 kcal / 10 g sugars / 4 g sat fat / 400 mg sodium** per 100 g; liquids **70 / 5 / 3 / 100** per 100 ml | 🟡 two agreeing secondary sources; the government's own notice states sodium went **from 800 to 400 mg/100 g** |
+| **Peru** | Ley 30021 + DS 017-2017-SA + **DS 012-2018-SA** | **A — absolute** | Phase 1: **22.5 g / 6 g / 800 mg**; Phase 2: **10 g / 4 g / 400 mg** per 100 g. Beverages **6→5 g / 3 g / 100 mg** per 100 ml. No energy seal | 🟢 **PRIMARY — CUADRO 1 read first-hand** |
+| **Brazil** | **RDC 429/2020 + IN 75/2020 Anexo XV**, in force **2022-10-09** | **A — absolute**, different constants | **ADDED** sugars **15 g**/100 g, sat fat **6 g**/100 g, sodium **600 mg**/100 g; liquids **7.5 g / 3 g / 300 mg** per 100 ml. Black **"ALTO EM"** magnifying glass; **other FOP models forbidden** | 🟡 secondary, consistent |
+| **Mexico** | **NOM-051-SCFI/SSA1-2010** | **B — share of energy** | Sugars **≥10 %E** (beverages reported lower), sat fat **≥10 %E**, trans **≥1 %E**, sodium **≥1 mg/kcal and/or ≥300 mg/100 g**, liquids **45 mg/100 ml**; energy **275 kcal/100 g**, **70 kcal/100 ml** | 🟡 denominator agreed; 🔴 **sodium figure and Phase 3 date CONFLICT across sources by up to three years** |
+| **Colombia** | Res. 810/2021 as amended by **Res. 2492/2022** | **B — share of energy** | Free sugars **≥10 %E**, sat fat **≥10 %E**, trans **≥1 %E**, sodium **≥1 mg/kcal and/or ≥300 mg/100 g**; energy-free beverages **40 mg/100 ml** | 🟡 secondary + an advocacy fact sheet |
+| **Argentina** | **Ley 27.642 + Decreto 151/2022** | **B — share of energy** | Sodium as Colombia; **sugar and fat percentages NOT verified** | 🔴 `G33-15` |
+| **Ecuador / Bolivia** | **semáforo nutricional** (traffic light) | **a THIRD family** | **Not retrieved** | 🔴 **UNMEASURED (`G33-21`)** |
+
+🔴 **Mexico, Colombia and Argentina look like Chile, Peru and Brazil and compute from a different denominator.
+Chile and Peru share one parameter vector EXACTLY at both tiers but phase in on different clocks, so the same
+pack is lawfully labelled differently in Santiago and Lima depending on the date.** 🔵 **And Ecuador runs a
+traffic light, not an octagon — LATAM is three families, not one.**
+
+### 🔴🔴 The region's own code, and the measured state of it
+
+Run at **repository** level the region looks dead: `"sellos nutricionales"` **0**, `"advertencia nutricional"` **0**,
+`"etiquetado frontal"` **18 at zero stars**, `"NOM-051"` **8 of which 4 are prefix noise**,
+`"rotulagem nutricional"` **3 at zero stars**, `"Ley 27.642"` **1 empty repo**.
+
+Run at **code** level, the arithmetic is there — **and both complete implementations encode the wrong law:**
+
+- [TumoDev/nutrickeck_llm_bot](https://github.com/TumoDev/nutrickeck_llm_bot) — **unlicensed** (absence confirmed
+  by witness), an **MCP server** computing Chilean seals. 🔴 **Encodes 350 kcal / 22.5 g / 6 g / 800 mg per 100 g
+  — the FIRST-TIER vector. Chile's sodium limit in force is 400. Exactly double ⇒ it omits required seals.**
+- [Alonsojc/jacaranda](https://github.com/Alonsojc/jacaranda) — **unlicensed**, a complete Mexican seal
+  calculator with trans fats, precautionary legends and a **COFEPRIS service**. 🔴 **Encodes absolute per-100 g
+  thresholds of 10 g sugars and 4 g sat fat — Chile's stage-3 constants — under Mexico's regulation name, where
+  the law uses share of energy. Liquid sodium 350 mg/100 ml against a reported 45.**
+- [Glawther/NutriScan](https://github.com/Glawther/NutriScan) — **unlicensed**, Brazil, **RDC 429/2020**
+  evaluation plus NOVA and Nutri-Score. The only Brazil-facing evaluator found at any level.
+- [leonardomit/rotulo-facil-publico](https://github.com/leonardomit/rotulo-facil-publico) — **MIT** (1 072 B,
+  `eaf9b7a559ea`). 🥇 **The only MIT-licensed artefact on earth found that targets a LATAM mandatory labelling
+  instrument by name** (ANVISA IN 28/2018 + RDC 429/2020). 0★, unvetted — and adoptable, which nothing else on
+  the mandatory side is.
+- [brolesi/taco](https://github.com/brolesi/taco) and [marcelosanto/tabela_taco](https://github.com/marcelosanto/tabela_taco)
+  — **MIT both**, Brazil's **national food-composition table**, one of them pushed **2026-12-02**. The input side
+  for own-brand and fresh-prepared lines where there is no barcode to look up.
+- [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) — **MIT**, 20★. **Peru's
+  supreme decrees as Markdown, and the only mirror on this plane holding a threshold table.** The template for
+  `P142`.
+
+🔵 **Regional adoption context, from trade and consultancy sources: 42% of Mexican consumers now use AI
+assistants when shopping, up from 15% a year earlier** (Adyen Retail Report 2026); **38% of LATAM companies have
+implemented generative AI and only 23% report measurable economic value**; **80% of major LATAM e-commerce
+platforms show critical deficiencies in technical performance and AI readiness** (Google Cloud / R-GA Retail
+Garage 2026); **Euromonitor projects Mexican retail sales +40% and e-commerce +58% over five years.** ⚠️ All
+vendor or consultancy figures — directional only.
+
+##### Opportunities — the strictest regime on earth, and its own code is wrong · LATAM
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **🥇 The parameter service, sold as remediation** | **Both implementations of this region's law are wrong, and I can show the client the exact lines.** That is a demonstration, not a pitch | `P137` + `P138`; parameter table above with its source grades; `P139` to harvest the two wrong repos for shape without vendoring them |
+| **🥇 Over-labelling recovery** | A seal the law does not require suppresses demand for free, and **no tool computes the over-labelled direction**. Chile's two tiers and Peru's two make stale-vector over-labelling likely at scale | `P140` step 4 — report **under-labelled** (exposure) and **over-labelled** (lost sales) as two numbers the client has never seen |
+| **🥇 Chile + Peru as one engagement** | **Identical parameter vectors at both tiers, different clocks.** One table, two markets, and the date logic is the entire difference | `P137` with `as_of_date` mandatory; Peru's primary text is first-hand in `crafter-research/legalize-pe` |
+| **Brazil own-brand added-sugars programme** | RDC 429 triggers on **ADDED** sugars, which **cannot be derived** from a nutrition panel. For own-brand the recipe is in-house, so it is solvable — and own-brand is where the retailer carries the manufacturer's liability | `P141`; `brolesi/taco` or `marcelosanto/tabela_taco` (**MIT**) for composition; `leonardomit/rotulo-facil-publico` (**MIT**) for the label artefact |
+| **Mirror the subordinate-instrument tier for CL, MX and BR** | Measured: the statutory tier is mirrored and **holds none of the numbers**; Peru's decree tier is mirrored and holds all of them | `P142`, forking the shape of `crafter-research/legalize-pe` and the **split-notice** licence of `legalize-cl` / `legalize-mx` |
+| **Export-facing seal service for LATAM manufacturers** | A Mexican or Chilean exporter selling into the other's market needs the **other family's** arithmetic and does not have the inputs for it | `P138` router; the gap is the **total energy** and **free-vs-total sugars** fields Family B needs and Family A never collects |
+
+⛔ **UNMEASURED IN THIS REGION, stated so no later pass reads silence as coverage: no government host was
+reachable** — `camara.cl`, `bcn.cl`, `minsal.cl`, `gov.br/anvisa`, `minsalud.gov.co`, `dof.gob.mx` and
+`argentina.gob.ar` were **not** fetched, so **every number above except Peru's and Chile's statute is
+SECONDARY**. **Argentina's sugar and fat percentages are unverified (`G33-15`); Mexico's Phase 3 date is
+disputed across sources by three years (`G33-14`); Ecuador's and Bolivia's semáforo parameters were not
+retrieved at all (`G33-21`); Uruguay and Paraguay were not searched; no enforcement action, fine or penalty
+figure was found for ANY LATAM jurisdiction on this plane (`G33-22`)** — which is a notable absence given that
+`media` pass 94 found Spain's CNMC had collected EUR 209,250 on its own plane. **And no LATAM procurement
+notice, tender or price was found.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -7800,3 +8043,134 @@ fleet's only instance of closing it in ~50 passes.**
     `gh api repos/{slug}` 403 and the `default_branch` values; the archived/deprecated status of
     `digital-product-pass` and `spec-untp` read from the API and the README; the DNS failures with their
     positive control; and the 404-body fingerprint.
+
+## Front-of-pack jurisdiction parameter table — pass 33 (2026-12-10)
+
+🥇🥇 **`retail`'s brief nominated this shape (`(c)`), and six planes across five industries now converge on it:
+publish the jurisdiction parameters with a `source_quality` column.** This is retail's version for the
+front-of-pack plane. **The `Family` column is the one that matters — it says whether two rows can share a
+table at all.**
+
+| Jurisdiction | Instrument | Family | Energy | Sugars | Saturated fat | Trans fat | Sodium | In force | `source_quality` |
+|---|---|---|---|---|---|---|---|---|---|
+| **Chile**, stage 3 | Ley 20.606 + **Decreto 13/2015** | **A** absolute /100 g · /100 ml | **275 kcal** · 70 kcal | **10 g** · 5 g (total) | **4 g** · 3 g | per general rules | **400 mg** · 100 mg | since 2019 | 🟡 two agreeing secondary sources; govt notice confirms **800 → 400 mg** |
+| **Chile**, stage 1 *(superseded — this is the vector the one open-source implementation still runs)* | same | **A** | 350 kcal · 70 kcal | 22.5 g · 6 g | 6 g · 3 g | — | **800 mg** · 100 mg | 2016–2019 | 🟡 secondary |
+| **Peru**, phase 1 | Ley 30021 + DS 017-2017-SA, via **DS 012-2018-SA** | **A** | *no energy seal* | 22.5 g · 6 g (total) | 6 g · 3 g | per rules in force | 800 mg · 100 mg | +6 months from the Manual | 🟢 **PRIMARY, CUADRO 1 read first-hand** |
+| **Peru**, phase 2 | same | **A** | *no energy seal* | **10 g** · 5 g (total) | **4 g** · 3 g | per rules in force | **400 mg** · 100 mg | +39 months from the Manual | 🟢 **PRIMARY** |
+| **Brazil** | **RDC 429/2020 + IN 75/2020 Anexo XV** | **A**, different constants | *no energy seal* | **15 g** · 7.5 g — 🔴 **ADDED sugars** | 6 g · 3 g | not covered | 600 mg · 300 mg | **2022-10-09** | 🟡 secondary, consistent; one academic source mistypes the liquid sodium unit |
+| **Mexico** | **NOM-051-SCFI/SSA1-2010** | **B** share of energy | 275 kcal/100 g · 70 kcal/100 ml | **≥10 %E** free sugars (beverages reported lower) | **≥10 %E** | **≥1 %E** | **≥1 mg/kcal and/or ≥300 mg/100 g**; liquids 45 mg/100 ml | Phase 2 now | 🔴 **denominator agreed; sodium figure and Phase 3 date CONFLICT by up to three years (`G33-14`)** |
+| **Colombia** | Res. 810/2021 as amended by **Res. 2492/2022** | **B** | — | **≥10 %E** free sugars | **≥10 %E** | **≥1 %E** | **≥1 mg/kcal and/or ≥300 mg/100 g**; energy-free beverages 40 mg/100 ml | in force | 🟡 secondary + advocacy fact sheet |
+| **Argentina** | **Ley 27.642 + Decreto 151/2022** | **B** | — | 🔴 **not verified** | 🔴 **not verified** | 🔴 **not verified** | as Colombia | in force | 🔴 **`G33-15` — only the family is sourced** |
+| **Ecuador / Bolivia** | **semáforo nutricional** | **a third family** | — | — | — | — | — | in force | 🔴 **UNMEASURED (`G33-21`)** |
+| **Canada** | FOP nutrition symbol | **C** % Daily Value vs a reference amount | not a trigger | **15 %DV** general · **30 %DV** main dishes | same structure | not a trigger | same structure | **2026-01-01** | 🟡 compliance-vendor blogs; **no CFIA or Health Canada page read (`G33-18`)** |
+| **United States** | FDA front-of-pack "Nutrition Info box" | **C** (proposed) | — | — | — | — | — | **proposal only** | 🟡 secondary; thresholds not retrieved |
+| **EU** | Nutri-Score | **C** points → letter A–E | algorithmic | algorithmic | algorithmic | n/a | algorithmic | **voluntary**, 7–11 countries, **CJEU referral 2026-06-26** | 🟡 trade press + one advocacy memo, which disagree (`G33-16`) |
+| **Italy** | NutrInform Battery | **C** | — | — | — | — | — | voluntary | 🔴 parameters not retrieved |
+| **UK / Ireland** | traffic lights on-pack; **UK NPM** for ad & placement duties | **C** | — | — | — | — | — | labels voluntary; **NPM duties binding** | 🟡 secondary; **NPM scoring table not read** |
+| **Singapore** | **Nutri-Grade** | **C** band A–D | — | grade-driven | grade-driven | — | — | beverages in force; **extension now 2028** (MOH page updated 2026-10-03) | 🔴 **threshold values NOT retrieved (`G33-20`)** |
+| **Australia / NZ** | **Health Star Rating** | **C** 0.5–5 stars | algorithmic | algorithmic | algorithmic | — | algorithmic | **voluntary** | 🟢 **algorithm available as code under CC0 1.0** |
+| **India** | FSSAI red hexagon | **C** | — | — | — | — | — | **not in force** — SC order reserved **2026-09-28**; labelling amendment **2027-07-01** | 🔴 sources disagree on dates and current status |
+| **Nigeria** | **NPM-N** | **C** | — | — | — | — | — | — | 🔴 **implementation found, parameters not retrieved** |
+
+📌 **Read the `Family` column before the numbers. A Family A record cannot produce a Family B verdict in either
+direction, because %-of-energy requires total energy and the free-vs-total sugars split, which Family A never
+collects. Chile and Peru share one vector exactly at both tiers — one table, two markets, different clocks.**
+
+## Market size — pass 33 addendum
+
+⚠️ **No market-size figure specific to front-of-pack labelling compliance was found, and none is invented here.**
+What follows is the regional AI-retail framing the brief's searches returned, with the conflicts preserved.
+
+| Figure | Source type | Note |
+|---|---|---|
+| **North America AI-retail market USD 6.43 bn (2026)** | market-research firm | 🔴 **A second firm gives North America a 39.4% share valued at USD 5.90 bn in 2026 — the two are inconsistent.** Range, not a number |
+| **Data-privacy and AI-audit regulation trims growth forecasts by ~1.3% in Europe and North America** | market-research firm | Directional; the mechanism is unstated |
+| **Europe: €240–320 bn of economic value in retail over five years from end-to-end AI** | consultancy | A five-year value pool, not a software market |
+| **Only 24% of retailers use AI for autonomous decision-making** | consultancy survey | **Global, not EMEA-specific**, despite appearing in EMEA coverage |
+| **APAC to drive ~two-thirds of new global retail sales over five years; agentic AI adoption 29% now → 76% in two years** | consultancy | The most-quoted APAC claim this pass; a projection |
+| **42% of Mexican consumers use AI assistants when shopping, up from 15% a year earlier** | payments vendor report | The sharpest single adoption delta found in LATAM |
+| **38% of LATAM companies have implemented GenAI; 23% report measurable economic value** | consultancy | **The gap between the two is the sellable number** |
+| **80% of major LATAM e-commerce platforms show critical technical/AI-readiness deficiencies** | cloud vendor + agency study | Directional; methodology not seen |
+| **Mexican retail sales +40% and e-commerce +58% over five years** | market-research firm | Projection |
+| **Retail media: Amazon Ads + Walmart Connect capture 89.5% of incremental spend in 2026** | analyst | Carried forward for pass 3's plane, not this one |
+
+🔴 **Every figure in this table is vendor, consultancy or market-research output. None was verified against a
+filing, a regulator or a primary statistical source. Treat the whole table as directional and quote the range
+rather than the point.**
+
+## Regional-insert pointer — pass 33
+
+**Line numbers in this file AFTER pass 33's insertions**, for the next pass to use. The canonical four region
+headings are the **first four** matches of `^### (North America|EMEA|APAC|LATAM)\s*$`; later per-pass blocks can
+also match that pattern, so take the first four.
+
+| Marker | Line after pass 33 | Insert-after line for pass 34 |
+|---|---|---|
+| `## Opportunities by region` (the single bare one) | **106** | — |
+| `### North America` | **108** | — |
+| `### EMEA` | **1513** | **1512** (end of North America) |
+| `### APAC` | **3215** | **3214** (end of EMEA) |
+| `### LATAM` | **4842** | **4841** (end of APAC) |
+| `## Globant positioning` | **6603** | **6602** (end of LATAM) |
+| EOF | **8176** | append |
+
+⇒ **PASS 34 INSERTS AFTER LINES 1512 / 3214 / 4841 / 6602**, bottom-up, asserting the expected heading at every
+point before writing. **All six numbers above were MEASURED after this pass's insertions, not predicted.** 📌 **This heading is deliberately named `## Regional-insert pointer — pass 33` so it can
+never be mistaken for a second `## Opportunities by region`. There is exactly one of those, at line 106 —
+verified before and after this pass.**
+
+## Citability & gaps — pass 33 addendum
+
+**🟢 What can be said to a client without reservation, because it was measured first-hand on 2026-12-10:**
+
+- **Peru's complete statutory threshold table, both phases**, read from `pe/DS-012-2018-SA.md` CUADRO 1 in
+  [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) (**MIT**, 20★). **The only
+  primary front-of-pack text this KB has ever read.**
+- **Chile's Ley 20.606 contains no numeric threshold**, read from `legalize-cl` `cl/CL-1041570.md` (11 587 B,
+  `official_number: "20606"`), grepped two independent ways — the numbers are in Decreto 13/2015, which is not
+  mirrored.
+- **The full census**, every count, every exact zero, **with two invented negative controls returning 0** and,
+  for `repo:`-scoped queries, **positive indexing controls**.
+- **Both LATAM implementations' threshold constants**, read line by line off the source files, and the
+  arithmetic of why each is wrong.
+- **Every licence in this pass's tables read from bytes**, with each absence carrying a **reachability
+  witness**; the **MIT invariant `eaf9b7a559ea` at 859 characters across 10 distinct owners** spanning raw byte
+  counts 1 071–1 086; **CC0 1.0 at 7 048 bytes on two owners**.
+- **The badge is wrong on 4 of 8 tier-0 repositories**, including a **2 491★** repo badged `NOASSERTION` that is
+  **CC0 1.0**.
+- **Five commerce platforms measured with indexing controls: zero nutrient-profile fields; `odoo` 65 and
+  `PrestaShop` 15 allergen hits.**
+- **`HFSS` returns 963 hits with the top ten entirely electromagnetic simulation** and the UK's spelled-out
+  statutory phrase returning **0**.
+- **`curl -sI` returns `200 Connection Established` for an invented repository** — the brief's prescribed check
+  is inadmissible for liveness, sixth consecutive fleet pass.
+
+**🔴 NOT citable to a client, explicitly:**
+
+- `G33-14` **Mexico's Phase 3 date is disputed across sources by three years** (2025-10-01 / 2026-01-01 /
+  2028-01-01) **and its sodium threshold is given three different ways.** Only the **denominator family** is
+  safe to assert.
+- `G33-15` **Argentina's sugar and saturated-fat percentages are unverified.** Only the family and the sodium
+  rule are sourced.
+- `G33-16` **Nutri-Score's EU status rests on trade press and one advocacy-commissioned legal memo that
+  disagree with each other**, including on the adopting-country count (**7 vs 11**) and on the Commission's own
+  position.
+- `G33-17` **No open dataset was identified as carrying Canadian reference amounts**, which Canada's %DV trigger
+  requires. Unmeasured, not absent.
+- `G33-18` **Canada's 15 %DV / 30 %DV figures come from compliance-vendor blogs.** No CFIA or Health Canada page
+  was read.
+- `G33-19` **Japan returned nothing usable**; China and Korea were not searched for a front-of-pack instrument.
+- `G33-20` **Singapore's Nutri-Grade threshold values were never retrieved** — only the band structure and the
+  grade-D advertising ban.
+- `G33-21` **Ecuador's and Bolivia's semáforo parameters were not retrieved at all**, and the scheme is a third
+  family this pass did not characterise.
+- `G33-22` 🔴 **No enforcement action, fine or penalty figure was found for ANY jurisdiction on this plane, in
+  any region.** That is a notable absence rather than evidence of non-enforcement — `media` pass 94 found a
+  collected fine on its plane, and this pass found none on any of eighteen jurisdictions.
+- `G33-23` **No government host was reachable.** `camara.cl`, `bcn.cl`, `minsal.cl`, `gov.br`,
+  `minsalud.gov.co`, `dof.gob.mx`, `argentina.gob.ar`, `hpb.gov.sg`, `moh.gov.sg`, `fssai.gov.in`,
+  `canada.ca`, `inspection.canada.ca` and `paho.org` were **not** fetched. **Every regulatory sentence in this
+  pass except Peru's table and Chile's statute is SECONDARY, and those two exceptions come from mirrors that
+  each carry an explicit "this is not the official text" disclaimer.**
+- `G33-24` **No procurement notice, tender or price was found in any region** for this plane, so no deal size
+  in this pass is evidenced.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -3832,3 +3832,205 @@ NOT A LICENCE.** 🔵 **This is how the trap actually fires: a fetch loop that w
 before checking the code leaves the 404 text in the file, and a later `fingerprint *` over the directory
 silently fingerprints it. Mine did exactly that and the 12-character length is what gave it away.** 🟢 **Delete
 the output file on a non-200, and the class disappears.**
+
+## 2026-12-10 (pass 33) — the front-of-pack warning-label plane: foundations sorted by WHICH TIER OF THE LAW THEY SIT IN, because the mirrored tier and the tier holding the numbers are not the same tier
+
+🥇🥇🥇 **This pass upgrades pass 32's single most reusable pattern and then finds the limitation that bounds
+it.** Pattern 136 found one law mirror — `lexifina/european-union-law`, which pass 32 recorded as **"0★/0 forks
+— unvetted."** That verdict was about one repository in a family whose hub has **2,491 stars**, and it should be
+retired.
+
+### 🥇🥇🥇 `T33-1` — the git-law commons is far larger and better vetted than pass 32 could see
+
+All verified today by `git ls-remote -h`, with stars and last-push from the same `search/repositories` payload:
+
+| Repo | Licence (read from bytes) | Stars / forks | Last push | What it holds |
+|---|---|---|---|---|
+| [lexifina/global-law](https://github.com/lexifina/global-law) | **CC0 1.0** — read, `LICENSE.md` 935 B. ⚠️ **Badge says `NOASSERTION`** | **2 491★ / 233f** | **2026-12-09** | The hub: a jurisdiction tree and manifest, with each country's law as a **git submodule**. The CC0 waiver covers the tree, tools and tests and **explicitly not the law itself** — each submodule carries its own `LICENSE` and `SOURCES.md` |
+| [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) | **CC0 1.0** — read, 7 048 B (badge correct) | 298★ / 26f | **2026-12-10** | US federal and state law in force, **formalised in Lean 4**. Pushed the day of this pass |
+| [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | **Bespoke provenance notice**, 22 813 B. ⚠️ **Badge says `NOASSERTION`** | 40★ / 4f | 2026-11-27 | Brazilian law, one Markdown file per article, one commit per amendment. Cites **Lei 9.610/1998 art. 8º IV** (official acts not copyrightable) and sources Planalto **through Internet Archive captures**, retrieved 2026-10-28 |
+| [legalize-dev/legalize-cl](https://github.com/legalize-dev/legalize-cl) | **Split notice**, 646 B: pipeline **MIT** (by reference to another repo), content **dominio público**. ⚠️ **Badge says `NOASSERTION`** | 25★ / 1f | 2026-06-23 | Chilean legislation as Markdown, one law per file, one reform per commit, `source` recorded in each file's YAML front matter |
+| [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) | **MIT** — read, 1 073 B, `eaf9b7a559ea` | 20★ / 3f | 2026-06-12 | Peruvian law **including supreme decrees** — the only project on this plane that mirrors the subordinate tier, and therefore the only one that holds a threshold table |
+| [crafter-research/legalize-pe-engine](https://github.com/crafter-research/legalize-pe-engine) | **MIT** — read, 1 073 B, `eaf9b7a559ea` | 7★ / 2f | 2026-08-22 | The recon CLI, web app and scraper behind it. Pre-1.0, breaking changes expected |
+| [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | **MIT** — read, 1 086 B, `eaf9b7a559ea` | 10★ / 5f | 2026-10-30 | **MCP server + CLI** over Mexican federal, state and municipal legislation with reform history — primary law made agent-callable |
+| [elimorals/legalize-mx](https://github.com/elimorals/legalize-mx) | **Split notice**, 671 B: pipeline **MIT**, content **dominio público** cited to **Ley Federal del Derecho de Autor art. 14 fr. VIII**. ⚠️ **Badge says `NOASSERTION`** | 0★ / 0f | 2026-10-18 | The Mexican corpus the MCP server reads |
+
+🔵 **Also in the family, measured in the same call and not individually verified: `romania-law` 354★,
+`germany-law` 202★, `serbia-law` 150★, `czechia-law` 119★, `france-law` 85★, `italy-law` 81★, `portugal-law`
+68★.** ⇒ 📌 **Pattern 136's channel is not a lucky find; it is an organised movement with two independent
+families (`lexifina` and `legalize-dev`), permissive or public-domain terms throughout, and activity on the day
+of this pass. RETIRE PASS 32's "unvetted" LABEL — but keep its honesty label, because every one of these files
+carries an explicit non-authoritative disclaimer (`T33-2`).**
+
+### 🔴🔴 `T33-2` — THE LIMITATION THAT BOUNDS PATTERN 136, AND IT IS NOT THE ONE PASS 32 PREDICTED
+
+Pass 32 warned that **annexes** may be missing (`G32-3`). The real boundary is one level higher and much
+sharper: **these mirrors hold the STATUTORY tier, and on this plane 100% of the numbers live one tier below it.**
+
+| Jurisdiction | Instrument holding the thresholds | Its tier | In a mirror? | Measured how |
+|---|---|---|---|---|
+| Chile | **Decreto 13/2015** (reglamento of Ley 20.606) | subordinate | ❌ **No** | Ley 20.606 **is** there — `legalize-cl` `cl/CL-1041570.md`, 11 587 B, `official_number: "20606"`, `rank: "ley"` — and I grepped it: **ZERO per-100 g or per-100 ml thresholds**, by two independent patterns |
+| Mexico | **NOM-051-SCFI/SSA1-2010** | norma oficial | ❌ **No** | `repo:elimorals/legalize-mx NOM-051` → **0**; `… etiquetado` → **0** |
+| Brazil | **RDC 429/2020 + IN 75/2020 Anexo XV** | agency resolution | ❌ **No** | `repo:lexifina/brazil-law rotulagem` → **0** |
+| Peru | **DS 012-2018-SA** (Manual de Advertencias Publicitarias) | supreme decree | ✅ **Yes** | Read first-hand: `pe/DS-012-2018-SA.md`, **CUADRO 1 in full** |
+
+⇒ 🥇 **1 of 4. And the one that is present is present only because a different project chose a different
+scope.** `crafter-research/legalize-pe` mirrors *supreme decrees*; `legalize-cl` and `legalize-mx` mirror
+*legislación*; `lexifina/brazil-law` mirrors *laws*. 📌 **THE GAP IS NOT "THE LAW IS UNREACHABLE" — pass 31
+said that and pass 32 falsified it. THE GAP IS THAT THE SUBORDINATE-INSTRUMENT TIER IS UNMIRRORED, AND THAT
+TIER IS WHERE EVERY OPERATIVE NUMBER IN RETAIL REGULATION ACTUALLY LIVES.** Reglamentos, normas oficiales,
+agency resolutions, ministerial manuals, technical annexes. **Peru is the existence proof that mirroring it
+works and costs nothing new.** That is a nameable, buildable product and it is `P142`.
+
+### 🔴🔴 `T33-3` — THE IDENTIFIER-SUBSTRING COLLISION: I ALMOST PUBLISHED THE WRONG FILE AS CHILE'S LABELLING LAW
+
+`repo:legalize-dev/legalize-cl 20606` returns **2 hits**, and the first is `cl/CL-1220606.md`. I fetched it.
+It is **"ESTABLECE ORDEN DE SUBROGACIÓN DEL SECRETARIO REGIONAL MINISTERIAL DE AGRICULTURA DE LA REGIÓN DE
+ATACAMA"**, a decree of 2026-01-22 about who deputises for a regional agriculture secretary. It matched because
+the mirror keys files as `CL-` + **BCN's internal `idNorma`**, and **`20606` ⊂ `1220606`**. There is no
+semantic relation whatsoever.
+
+The real instrument was found by **intersecting two independent token searches** — `"20.606"` (4 hits) ∩
+`"ALTO EN"` (9 hits) → `cl/CL-1041570.md` — and then **reading the YAML front matter**, which says
+`official_number: "20606"`, `rank: "ley"`, `publication_date: "2012-07-06"`, `source: bcn.cl … idNorma=1041570`.
+
+📌 **TWO RULES FOR EVERY KB, AND THEY ARE CHEAP.** **(a) READ THE FILE, NEVER THE PATH** — a corpus keyed by a
+registry ID will hand you a digit-substring match with total confidence and no signal that it is wrong.
+**(b) WHEN A CORPUS IS KEYED BY AN INTERNAL ID, INTERSECT TWO INDEPENDENT TOKENS** — one for the instrument's
+number, one for a distinctive phrase from its operative text. 🔴 **This is the complement of `media` pass 94's
+"READ THE LIST, NEVER THE COUNT": there the count hid the content, here the filename did.**
+
+### 🥇🥇 `T33-4` — THE MIT INVARIANT REPRODUCES IN A SECOND INDUSTRY: TEN OWNERS, ONE VALUE, `eaf9b7a559ea` AT 859 CHARACTERS
+
+`media` pass 94 retired the fleet's old `244c9ed9d8b2` constant (which hashed the publisher's title line) and
+published **v14: fold typographic quotes → delete all whitespace → take everything from
+`Permissionisherebygranted` onward → `sha256[:12]`, and report the length in CHARACTERS, not bytes.** Its
+nomination (b) said *"copy it, do not re-derive it."* I copied it. **It holds, and this is an independent
+confirmation on a different plane in a different industry:**
+
+| Repo | Raw `LICENSE` bytes | Normalised characters | `sha256[:12]` |
+|---|---|---|---|
+| [vogloblinsky/nutrition-web-components](https://github.com/vogloblinsky/nutrition-web-components) | 1 076 | 859 | `eaf9b7a559ea` |
+| [MalteIwanicki/NutriScoreCalculator](https://github.com/MalteIwanicki/NutriScoreCalculator) | 1 071 | 859 | `eaf9b7a559ea` |
+| [thereforejs/foodlabel](https://github.com/thereforejs/foodlabel) | 1 074 | 859 | `eaf9b7a559ea` |
+| [leonardomit/rotulo-facil-publico](https://github.com/leonardomit/rotulo-facil-publico) | 1 072 | 859 | `eaf9b7a559ea` |
+| [brolesi/taco](https://github.com/brolesi/taco) | 1 081 | 859 | `eaf9b7a559ea` |
+| [quantumnic/nutriscan](https://github.com/quantumnic/nutriscan) | 1 071 | 859 | `eaf9b7a559ea` |
+| [KYaswanthReddy/AhaarSetu](https://github.com/KYaswanthReddy/AhaarSetu) | 1 073 | 859 | `eaf9b7a559ea` |
+| [marcelosanto/tabela_taco](https://github.com/marcelosanto/tabela_taco) | 1 071 | 859 | `eaf9b7a559ea` |
+| [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) | 1 073 | 859 | `eaf9b7a559ea` |
+| [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | 1 086 | 859 | `eaf9b7a559ea` |
+
+**10 distinct owners · 10 byte counts spanning 1 071–1 086 · ONE normalised value.** 📌 **That the byte counts
+differ by 15 while the character count is identical is exactly what makes it an invariant and not a checksum.**
+**Negative controls in the same batch, all correctly returning no MIT fingerprint: CC0 1.0 ×3 (7 048 B twice,
+935 B once), ODbL-1.0 (25 278 B), CC BY 4.0 (18 846 B), the 64-byte CRAN stub (`T33-6`), and two bespoke split
+notices (646 B, 671 B).** 🔵 **New anchor for the fleet: CC0 1.0's canonical text is 7 048 raw bytes, measured
+on two independent owners (`muhashi/health-star-rating`, `lexifina/lean-us-law`).**
+
+### 🥇🥇 `T33-5` — THE REACHABILITY WITNESS PAID OFF ON ITS FIRST RUN, AND ITS FAILURE MODE IS SAFE
+
+`media` pass 94's top nomination (a): never publish a licence absence on a 404 alone, because
+`raw.githubusercontent.com` returns an identical `404` + 14-byte body for *a missing file* and for *a repository
+it will not serve*. I adopted it on 26 repositories. **It changed two verdicts and it never once produced a
+false absence:**
+
+| Repo | Naive verdict (404 on every licence path) | With the witness | Resolution |
+|---|---|---|---|
+| [NPM-N/NPM-N-Calculator](https://github.com/NPM-N/NPM-N-Calculator) | "unlicensed" | **UNMEASURED** — no `README.md`, no manifest, no licence path returned 200 | Probed further: **`index.html` returns 200.** It is a single-page calculator with no README. **With that witness the absence is confirmed: genuinely unlicensed** |
+| [TumoDev/nutrickeck_llm_bot](https://github.com/TumoDev/nutrickeck_llm_bot) | "unlicensed" | **UNMEASURED** — no README of any case | Probed the path I had already read: **`mcp_server_sellos/sellos.py` returns 200, 1 026 B**, while `LICENSE` and `LICENSE.md` are both 404. **Absence confirmed** |
+
+📌 **THE PROPERTY WORTH PUBLISHING: THE WITNESS FAILS SAFE.** An incomplete witness list produces
+**UNMEASURED** — a verdict that blocks publication — and never a false absence. So the list need not be
+perfect to be sound. **Mine was incomplete in exactly the predictable way: it assumed a README.** 🟢 **Add
+`index.html` and any file you have already fetched successfully to the witness set; a 200 you already hold is
+a free witness.** ⇒ **`media` pass 94's nomination (a) PAID IN FULL, and the sweep it asked for is the one
+thing in this plane I could do mechanically and did.**
+
+### 🥇 `T33-6` — SIXTH FAILURE MODE OF LICENCE DETECTION, AND IT IS THE ONE THAT WILL BITE PUBLIC-HEALTH CODE: THE CRAN DECLARATION
+
+[Reyanda/uknpm](https://github.com/Reyanda/uknpm) (UK Nutrient Profile Model in R) carries a `NOASSERTION`
+badge. Its `LICENSE` is **64 bytes** and reads, in full, `YEAR: 2026` / `COPYRIGHT HOLDER: Geoffrey Manda,
+Nutrition Research`. `LICENSE.md` is a **genuine 404** (witness: `README.md` 9 752 B, `DESCRIPTION` 1 359 B,
+`NAMESPACE` 441 B all 200). **The grant text is nowhere in the repository.** And `DESCRIPTION` says:
+
+`License: MIT + file LICENSE`
+
+That is **CRAN's convention**: the licence is declared in a *metadata field*, the file named `LICENSE` is a
+two-line parameter block, and the grant itself is incorporated **by reference to a template that lives outside
+the repository**. ⇒ 📌 **The repo IS MIT. The badge is right to refuse. The MIT invariant correctly returns
+nothing. And a scraper that reads `LICENSE` and stops will record a 64-byte mystery.** 🔴 **THIS MATTERS FOR
+RETAIL SPECIFICALLY: R is the working language of nutrition and public-health analysis, so every nutrient-profile
+model implementation is a candidate. READ `DESCRIPTION` BEFORE CALLING AN R PACKAGE UNLICENSED.**
+
+🔵 **Running catalogue of badge-defeating licence shapes, now six: (1)** Apache short-form notice *(media 94)*;
+**(2)** licence stated only in `package.json` *(media 94)*; **(3)** bespoke text that is a known licence in
+substance *(media 94, and `lexifina/brazil-law` here)*; **(4)** public-domain dedication plus a CC0 waiver
+*(media 94, and `lexifina/global-law` here — 2 491★ badged `NOASSERTION` while being CC0)*; **(5)** the British
+spelling `LICENCE` *(media 94)*; **(6) the CRAN `MIT + file LICENSE` metadata declaration** *(new here)*. 🔵
+**And a seventh shape that is not a detection failure but a licensing structure: the SPLIT NOTICE** —
+`legalize-cl` (646 B) and `legalize-mx` (671 B) each carry **two grants in one file**, MIT for the pipeline and
+public domain for the corpus, the Mexican one cited to statute. **That is the legally correct shape for any
+regulatory corpus, and it is the shape every badge will mis-read.**
+
+### 🔴 `T33-7` — `HFSS` IS THE WORST ACRONYM COLLISION THIS FLEET HAS MEASURED
+
+`retail`'s brief nominated controlling every ≤4-character token. **`HFSS` — "High in Fat, Sugar and Salt", the
+operative term of UK advertising and placement restrictions — returns 963 repositories and the ENTIRE TOP TEN is
+Ansys HFSS, "High Frequency Structure Simulator", an electromagnetic-simulation package.** Top hit
+`qiskit-community/qiskit-metal` at **444★** designs superconducting quantum chips. **Zero on-plane in the top
+ten, and the contamination is not partial — it is total.** 📌 **No qualifier rescues it; use the statutory
+phrase (`"high in fat, sugar and salt"`) or the instrument (`"nutrient profile model"`, 4 hits).**
+
+🔵 **Two more decoys measured on this plane. (a) `"octogono" OR "octógono" nutricional` returns 2 400 — because
+GitHub's `OR` binds only the quoted terms and the union swallows every repository mentioning `nutricional`.
+The top ten contains Brazilian food-composition tables and gym apps and NOT ONE octagon implementation. A
+malformed `OR` does not fail; it returns a large, confident, useless number.** **(b) `"NOM-051"` returns 8, of
+which `Nomzamo0516/Nomzamo0516` (a profile-config repo), `topleader70-create/nomade0511`,
+`topleader70-create/nomade0514` and one more are pure prefix noise — the hyphen in a statutory code is a token
+break, so `NOM-051` matches `nomade0511`. **4 of 8 hits on a 7-character statutory code are grammatical
+accidents.**
+
+### The foundations, by tier, with every licence read from bytes
+
+**Tier 0 — the law itself (see `T33-1`).** Reachable, permissive, and missing the parameter tier (`T33-2`).
+
+**Tier 1 — the arithmetic: scheme calculators.**
+
+| Repo | Licence (read) | Stars / forks | Last push | Scheme, and its regulatory status |
+|---|---|---|---|---|
+| [muhashi/health-star-rating](https://github.com/muhashi/health-star-rating) | **CC0 1.0** — read, `license` 7 048 B (lowercase path) | 5★ / 0f | 2026-09-03 | **Australia/NZ Health Star Rating.** 🥇 **The cleanest licence on the entire plane — a public-domain dedication over a national scheme's algorithm.** Voluntary scheme |
+| [muhashi/health-star-rating-web](https://github.com/muhashi/health-star-rating-web) | **CC0 1.0** — read, 7 048 B | 2★ / 0f | 2026-10-01 | The same, with an explanation of each input's contribution — the shape a client-facing tool needs |
+| [food-nutrients/nutri-score](https://github.com/food-nutrients/nutri-score) | **NONE** — absence confirmed (witness `README.md` 200) | **33★ / 7f** | 2023-01-04 (branch `master`) | 🔴 **The most-starred dedicated Nutri-Score calculator on GitHub has no licence file and has not been touched in ~3 years.** Unadoptable, and it is what a star sort recommends first |
+| [vogloblinsky/nutrition-web-components](https://github.com/vogloblinsky/nutrition-web-components) | **MIT** — read, 1 076 B, `eaf9b7a559ea` | 11★ / 2f | 2023-01-03 (branch `develop`) | NOVA and Nutri-Score **badges** as web components — the render half, not the compute half. ⚠️ **`default_branch` is `develop`: fifth `default_branch` trap the fleet has recorded** |
+| [MalteIwanicki/NutriScoreCalculator](https://github.com/MalteIwanicki/NutriScoreCalculator) | **MIT** — read, 1 071 B, `eaf9b7a559ea` | 3★ / 0f | 2024-02-21 | Python package implementing the **2024 Nutri-Score formula** — the algorithm's revised version, which most repos predate |
+| [Reyanda/uknpm](https://github.com/Reyanda/uknpm) | **MIT**, declared in `DESCRIPTION` as `MIT + file LICENSE` — see `T33-6`. Badge `NOASSERTION` | 0★ / 0f | 2026-10-14 | **UK Nutrient Profile Model** and healthiness frameworks in R — the model behind UK HFSS restrictions |
+| [NPM-N/NPM-N-Calculator](https://github.com/NPM-N/NPM-N-Calculator) | **NONE** — absence confirmed via an `index.html` witness (`T33-5`) | 0★ / 0f | 2026-09-30 | **Nutrient Profile Model for Nigeria.** The only African nutrient-profile implementation found, and it is a single unlicensed HTML page |
+| [thereforejs/foodlabel](https://github.com/thereforejs/foodlabel) | **MIT** — read, 1 074 B, `eaf9b7a559ea` | 1★ / 0f | 2026-10-24 | A library for **Regulation (EU) 1169/2011** — the EU's mandatory food-information rules, i.e. the panel the schemes read from. ⚠️ `Flo0806/lmiv` carries a **byte-identical description** and no licence; treat one as a copy of the other |
+
+**Tier 2 — the inputs the arithmetic cannot run without.**
+
+| Repo | Licence (read) | Stars / forks | Last push | Why it is load-bearing |
+|---|---|---|---|---|
+| [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | **AGPL-3.0** — already in this file since pass 8 | — | — | Ingredients, allergens, nutrition, Nutri-Score, NOVA. **Run as a service; do not embed** |
+| [openfoodfacts/openfoodfacts-dart](https://github.com/openfoodfacts/openfoodfacts-dart) | **Apache-2.0** — already in this file | 233★ / 93f | 2026-12-05 | The permissive way in. The licence boundary is the useful fact |
+| [brolesi/taco](https://github.com/brolesi/taco) | **MIT** — read, 1 081 B, `eaf9b7a559ea` | 32★ / 2f | **2026-12-02** | **Tabela Brasileira de Composição de Alimentos (TACO).** Brazilian reference composition data, MIT, maintained — the input side of a Brazilian front-label calculation |
+| [marcelosanto/tabela_taco](https://github.com/marcelosanto/tabela_taco) | **MIT** — read, 1 071 B, `eaf9b7a559ea` | 20★ / 2f | 2025-07-15 | The same table as JSON. Two independent MIT copies of Brazil's national composition table |
+| [Rocky-22/is-this-upf-data](https://github.com/Rocky-22/is-this-upf-data) | **ODbL-1.0** — read, 25 278 B | 0★ / 0f | 2026-10-06 | UK packaged foods with NOVA groups **and a reason per classification**. ⚠️ **ODbL is a share-alike DATABASE licence — the trap retail passes keep re-finding; a derived database inherits the obligation** |
+| [menicgiulia/FoodProX-FPro-Score-Generation](https://github.com/menicgiulia/FoodProX-FPro-Score-Generation) | **AGPL-3.0** (badge; not read first-hand) | 1★ / 0f | 2026-05-03 | Random-forest models over USDA nutrient profiles producing a continuous processing score. **AGPL — service boundary only** |
+| [leonardomit/rotulo-facil-publico](https://github.com/leonardomit/rotulo-facil-publico) | **MIT** — read, 1 072 B, `eaf9b7a559ea` | 0★ / 0f | 2026-10-15 | Label and nutrition-table generator for **ANVISA IN 28/2018 and RDC 429/2020**, Django, runs locally. 🥇 **The only MIT-licensed artefact on earth found that targets a LATAM mandatory labelling instrument by name** |
+
+### Gaps in this file, stated explicitly
+
+- `G33-6` **Tier-0 corpus scale is unmeasured.** `path:*.md` as a `search/code` qualifier returned 0 for all
+  four mirrors, which is a broken query, not an empty corpus. **I did not clone any mirror**, so I cannot say
+  how many instruments each holds — only, for four named instruments, whether each is present.
+- `G33-7` **Seven `lexifina` country repos are reported from a search payload and were not individually
+  verified** (`romania-law`, `germany-law`, `serbia-law`, `czechia-law`, `france-law`, `italy-law`,
+  `portugal-law`). Stars and names only; no licence read, no liveness check.
+- `G33-8` **`menicgiulia/FoodProX`'s AGPL-3.0 is a badge, not a read.** It is the one licence in these tables
+  taken on trust, and this pass has just shown the badge is wrong 4 times in 8 on tier 0.
+- `G33-9` **No calculator in Tier 1 was executed against a real pack.** The Nutri-Score 2024 formula, the HSR
+  algorithm and the UK NPM are described from their READMEs and licences, not from output I checked.
+- `G33-10` **`legalize-dev/legalize-pipeline`, the MIT pipeline that both split notices point at, was never
+  fetched.** Its licence is asserted *by* those notices and not verified by me.

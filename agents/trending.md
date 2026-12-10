@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -10,6 +10,91 @@ updated: 2026-12-09
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+
+## 2026-12-10 — pass 33: the agent layer for LATAM's mandatory warning labels exists, is invisible to every census this KB has ever run, and both of its complete implementations are wrong about the law they name
+
+**Measured 2026-12-10.** The plane: front-of-pack nutrition warning labels and the nutrient-profile arithmetic
+behind them. **The duty is live and punitive in seven countries and this KB had never looked at it** — pass 8
+touched NOM-051 once, in passing, as a traceability aside.
+
+🥇🥇🥇 **The finding that matters more than the plane: the repository-level census this KB has used for 32 passes
+does not measure supply on a compliance plane.** Run at repo level, LATAM's mandatory octagon/seal regime looks
+dead — `"etiquetado frontal"` **18 hits, top star count 0**; `"NOM-051"` **8, of which 4 are prefix noise**;
+`"sellos nutricionales"` **0**; `"advertencia nutricional"` **0**. Run at **code** level, the same plane yields
+a working **MCP server for the Chilean seals** and a **complete Mexican seal calculator with a COFEPRIS
+service**. They live in repositories called **`nutrickeck_llm_bot`** and **`jacaranda`**. 📌 **Neither names a
+country, a nutrient or a regulation anywhere a name-and-description search can reach. The census was measuring
+self-description, and compliance engineers do not describe their repositories.**
+
+🔴🔴 **And both are wrong, in the two different ways this plane makes available.**
+[TumoDev/nutrickeck_llm_bot](https://github.com/TumoDev/nutrickeck_llm_bot) says *"Ley 20.606 (Chile)"* and
+encodes **350 kcal / 22.5 g sugar / 6 g saturated fat / 800 mg sodium per 100 g** — the **first-tier** vector.
+Chile's stage 3 has been **275 / 10 / 4 / 400** for years; the Chilean government's own announcement of the
+change describes sodium going **from 800 mg to 400 mg per 100 g**. **Its sodium threshold is exactly double the
+limit in force, so it omits seals the law requires.**
+[Alonsojc/jacaranda](https://github.com/Alonsojc/jacaranda) says *"NOM-051 Fase 3"* and encodes **absolute
+per-100 g** thresholds of **10 g sugars and 4 g saturated fat** — **which are Chile's stage-3 constants** —
+where Mexico's rule reasons in **share of total energy** (≥10 %E), with sodium at ≥1 mg/kcal and/or ≥300 mg/100 g
+and liquids at a reported 45 mg/100 ml against the repo's **350**. **The denominator is wrong, not merely the
+constants.**
+
+⇒ 🥇 **That is the plane's whole commercial case, demonstrated rather than argued: front-of-pack is not one rule
+with local variants. It is two non-convertible FAMILIES of arithmetic** — absolute-per-100 g (Chile, Peru,
+Brazil) and share-of-energy (Mexico, Colombia, Argentina) — **plus Canada on %-Daily-Value and the EU on a
+points algorithm. A developer who does not know that copies one country's table into another country's function
+and gets a plausible, wrong answer in both.** The parameter table with source grades is in `intel/market.md`;
+the recipes are `P137`–`P143`.
+
+### 🔴 The inversion that should change how this KB reads its own zeros
+
+| Jurisdiction | Status of the duty | Repo-level hits | Top stars |
+|---|---|---|---|
+| **EU / Nutri-Score** | **Voluntary**, 7–11 countries, and **referred to the CJEU on 2026-06-26** | **377** | 33★ |
+| **India / FSSAI** | **Not in force** — Supreme Court reserved its order 2026-09-28 | **48** | 2★ |
+| **Australia–NZ / HSR** | **Voluntary** | **17** | 9★ |
+| **LATAM / octagons & seals** | **Mandatory and enforced**, up to a decade old | **~18, and 11 on-plane** | **0★** |
+| **Canada / FOP symbol** | **Mandatory since 2026-01-01**, CFIA enforcing | **1** | **0★** |
+
+📌 **The commons tracks public salience, not binding force.** The two regimes that can actually fine a retailer
+have the least code; the voluntary European scheme has twenty times more than all of them combined. 🔴 **THIS
+CONTRADICTS PASS 8's STANDING CLAIM** that *"a near legal deadline produces open-source tooling faster than a
+profit opportunity does"* and that *"deadlines coordinate volunteers."* **Canada had a hard date — 2026-01-01 —
+and eleven months after it the entire open-source response is one repository with zero stars that implements
+nothing.** 🟢 **The refinement that survives both passes: a deadline coordinates volunteers only when the
+artefact is a PUBLIC GOOD THE VOLUNTEER CONSUMES. EUDR plot geolocation and a Nutri-Score badge are things a
+person wants. A warning seal is a thing a MANUFACTURER OWES, and nobody volunteers to discharge somebody else's
+obligation.** That is testable: if it holds, India's 48 repos should thin out *after* FSSAI's rule takes
+effect, not thicken.
+
+### Freshest on the plane this week
+
+- [agneshmp07/unpackt](https://github.com/agneshmp07/unpackt) — **pushed 2026-12-09, the day before this pass.**
+  Checks front-of-pack claims against the pack's own label and FSSAI claim rules. No licence (absence confirmed
+  with a reachability witness).
+- [Alonsojc/jacaranda](https://github.com/Alonsojc/jacaranda) — 2026-11-30, no licence; the Mexican calculator
+  above.
+- [VismayHS/FSSAI_Label_Compliance_Agent](https://github.com/VismayHS/FSSAI_Label_Compliance_Agent) — 2026-11-28,
+  2★, no licence. **The only agent on the plane that cites the exact clause behind each finding** — the property
+  a regulator asks for and the rest do not have.
+- [quantumnic/nutriscan](https://github.com/quantumnic/nutriscan) — 2026-11-21, **MIT** (1 071 B,
+  `eaf9b7a559ea`). Rust CLI over a local Open Food Facts copy. **Best-licensed offline tool here.**
+- [KYaswanthReddy/AhaarSetu](https://github.com/KYaswanthReddy/AhaarSetu) — 2026-11-21, **MIT**, 1★. Offline
+  vernacular voice co-pilot for **micro food processors** — the only artefact aimed at the obligated party
+  rather than the shopper.
+- [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) — 2026-10-30, **MIT**, 10★/5f. An
+  **MCP server over Mexican legislation with reform history**: primary law made agent-callable. ⚠️ **Measured:
+  it does not contain NOM-051 — a norma oficial is not legislación.**
+
+### What a client can be told without reservation, because it was measured today
+
+**15 agent-layer artefacts verified by `git ls-remote -h`, with licences read from bytes: MIT 4 · CC BY 4.0 1 ·
+no licence 10.** **Two thirds of this plane's agent layer cannot be adopted**, and the only two implementations
+of the mandatory LATAM arithmetic are both in that two thirds. **Two invented negative controls returned 0 in
+the same batch**, so the zeros above are measurements and not broken queries.
+
+⛔ **Not citable: no agent here was executed** (`G33-3`); **eight further FSSAI repos were seen and not
+verified** (`G33-5`); **`search/code` was not exhausted, so the code-level commons is larger than what is
+tabled** (`G33-2`).
 ## 2026-12-09 — pass 32: the data-carrier plane's agentic layer is the first this KB has measured that is non-zero and still weightless — twelve repos, five stars, and a delivery format the fleet has not seen before
 
 ⏱️ **THE CLOCK, BECAUSE IT IS THE SHORTEST ONE IN THIS KB'S HISTORY.** Article 13(6) of Regulation (EU)

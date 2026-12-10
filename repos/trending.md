@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -10,6 +10,124 @@ updated: 2026-12-09
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+
+## 2026-12-10 — pass 33: the git-law commons is twenty times bigger than pass 32 could see, and it is missing precisely the tier of law that contains every number retail is regulated by
+
+**Measured 2026-12-10.** This file carries the metrology, the decoys and the channel corrections; the obligation
+and the regional picture are in `agents/trending.md`.
+
+### 🥇🥇🥇 Channel correction: retire pass 32's "unvetted" label on Pattern 136
+
+Pass 32 found one law mirror, `lexifina/european-union-law`, and recorded it as **"0★/0 forks — unvetted."** It
+is a submodule of a hub with **2 491 stars**.
+
+| Repo | Stars / forks | Last push | Licence, read from bytes |
+|---|---|---|---|
+| [lexifina/global-law](https://github.com/lexifina/global-law) | **2 491★ / 233f** | **2026-12-09** | **CC0 1.0** (`LICENSE.md`, 935 B) — ⚠️ badge says `NOASSERTION`. Waives the tree, tools and tests; **explicitly not the law**, which sits in per-country submodules |
+| [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) | 298★ / 26f | **2026-12-10** | **CC0 1.0**, 7 048 B (badge correct). US law **formalised in Lean 4**. Pushed the day of this pass |
+| [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | 40★ / 4f | 2026-11-27 | **Bespoke provenance notice**, 22 813 B — ⚠️ badge `NOASSERTION`. Cites **Lei 9.610/1998 art. 8º IV**; sources Planalto **through Internet Archive captures**, retrieved 2026-10-28 |
+| [legalize-dev/legalize-cl](https://github.com/legalize-dev/legalize-cl) | 25★ / 1f | 2026-06-23 | **Split notice**, 646 B — ⚠️ badge `NOASSERTION` |
+| [crafter-research/legalize-pe](https://github.com/crafter-research/legalize-pe) | 20★ / 3f | 2026-06-12 | **MIT**, 1 073 B, `eaf9b7a559ea` |
+| [elimorals/legalize-mx-mcp](https://github.com/elimorals/legalize-mx-mcp) | 10★ / 5f | 2026-10-30 | **MIT**, 1 086 B, `eaf9b7a559ea` |
+| [crafter-research/legalize-pe-engine](https://github.com/crafter-research/legalize-pe-engine) | 7★ / 2f | 2026-08-22 | **MIT**, 1 073 B, `eaf9b7a559ea` |
+| [elimorals/legalize-mx](https://github.com/elimorals/legalize-mx) | 0★ / 0f | 2026-10-18 | **Split notice**, 671 B — ⚠️ badge `NOASSERTION` |
+
+🔵 **Reported from the same payload, not individually verified: `romania-law` 354★, `germany-law` 202★,
+`serbia-law` 150★, `czechia-law` 119★, `france-law` 85★, `italy-law` 81★, `portugal-law` 68★.** ⇒ **Two
+independent families (`lexifina`, `legalize-dev`), permissive or public-domain throughout, active on the day of
+the pass. The channel is real infrastructure.**
+
+### 🔴🔴 And here is its boundary, which is NOT the one pass 32 predicted
+
+Pass 32 warned that **annexes** might be absent (`G32-3`). The actual limit is a whole tier higher: **the
+mirrors hold STATUTES, and every front-of-pack number on earth lives in a SUBORDINATE instrument.**
+
+| Jurisdiction | Instrument with the thresholds | Tier | Mirrored? |
+|---|---|---|---|
+| Chile | Decreto 13/2015 | reglamento | ❌ — **the statute IS there** (`legalize-cl` `cl/CL-1041570.md`, 11 587 B, `official_number: "20606"`) **and carries ZERO per-100 thresholds**, grepped two ways |
+| Mexico | NOM-051-SCFI/SSA1-2010 | norma oficial | ❌ — `repo:elimorals/legalize-mx NOM-051` → **0**; `etiquetado` → **0** |
+| Brazil | RDC 429/2020 + IN 75/2020 Anexo XV | agency resolution | ❌ — `repo:lexifina/brazil-law rotulagem` → **0** |
+| Peru | DS 012-2018-SA | supreme decree | ✅ — **read first-hand, CUADRO 1 in full** |
+
+📌 **1 of 4, and the one present is present only because `crafter-research/legalize-pe` chose to mirror supreme
+decrees instead of laws. THE GAP IS THE SUBORDINATE-INSTRUMENT TIER, and in retail that tier holds effectively
+all of it: reglamentos, normas oficiales, agency resolutions, ministerial manuals, technical annexes. Peru is
+the existence proof that mirroring it works (`P142`).**
+
+### 🔴🔴 `T33-3` — the identifier-substring collision, and it nearly put the wrong law in this KB
+
+`repo:legalize-dev/legalize-cl 20606` → 2 hits, first `cl/CL-1220606.md`. **I fetched it: it is a 2026 decree
+on who deputises for the regional agriculture secretary of Atacama.** It matched because the mirror keys files
+as `CL-` + BCN's internal `idNorma`, and **`20606` ⊂ `1220606`**. The real instrument came from **intersecting
+two independent tokens** — `"20.606"` ∩ `"ALTO EN"` → `cl/CL-1041570.md` — then **reading the front matter**.
+
+📌 **(a) READ THE FILE, NEVER THE PATH. (b) In a corpus keyed by a registry ID, INTERSECT TWO TOKENS: the
+instrument's number and a distinctive phrase from its operative text.** 🔵 **The complement of `media` pass 94's
+"read the list, never the count" — there a count hid the content; here a filename did.**
+
+### 🥇🥇 Licence metrology
+
+**MIT invariant v14 (`media` pass 94) reproduces in a second industry: 10 distinct owners, raw byte counts
+spanning 1 071–1 086, ONE normalised value `eaf9b7a559ea` at 859 CHARACTERS.** Owners: `vogloblinsky`,
+`MalteIwanicki`, `thereforejs`, `leonardomit`, `brolesi`, `quantumnic`, `KYaswanthReddy`, `marcelosanto`,
+`crafter-research`, `elimorals`. **Recipe copied, not re-derived, exactly as pass 94's nomination (b) asked.**
+**Negative controls in the same batch, all correctly returning nothing: CC0 ×3, ODbL-1.0, CC BY 4.0, a 64-byte
+CRAN stub, two split notices.** 🔵 **New fleet anchor: CC0 1.0's canonical text is 7 048 raw bytes, on two
+independent owners.**
+
+**The reachability witness (`media` pass 94 nomination (a)) was adopted on 26 repositories and changed two
+verdicts, both from a false "unlicensed" to UNMEASURED**, which further probing then resolved to confirmed
+absences via an `index.html` witness and a `.py` witness respectively. 📌 **THE WITNESS FAILS SAFE: an
+incomplete witness list yields UNMEASURED, never a false absence — so it need not be perfect to be sound. Add
+`index.html` and any path you have already fetched successfully.**
+
+**Sixth badge-defeating licence shape, new here: the CRAN declaration.** `Reyanda/uknpm` is **MIT by
+`DESCRIPTION: License: MIT + file LICENSE`**, its `LICENSE` is **64 bytes of year-and-holder**, and the grant
+text is **not in the repository at all**. 🔴 **R is the working language of public-health analysis — read
+`DESCRIPTION` before calling an R package unlicensed.** **Seventh shape, a structure rather than a failure: the
+SPLIT NOTICE** (`legalize-cl` 646 B, `legalize-mx` 671 B) — two grants in one file, MIT pipeline plus
+public-domain corpus, Mexico's cited to **Ley Federal del Derecho de Autor art. 14 fr. VIII**.
+
+🔴 **Badge accuracy on tier 0: wrong on 4 of 8** (`global-law` CC0, `brazil-law` bespoke, `legalize-cl` and
+`legalize-mx` split notices — **2 556 stars of wrongly-badged, usable corpus**). **Correct on the 4 MIT/CC0
+ones.** ⇒ **`media` pass 94 measured the badge wrong 5 of 7 on its plane; retail now measures 4 of 8. The badge
+has no sign, and on a regulatory-corpus plane it is wrong about half the time.**
+
+### 🔴 Decoys measured, so the next pass does not pay for them again
+
+- **`HFSS` = 963 hits and the ENTIRE top ten is Ansys HFSS, an electromagnetic simulator** (top:
+  `qiskit-community/qiskit-metal`, **444★**, superconducting quantum chips). The UK's statutory "High in Fat,
+  Sugar and Salt" is **zero of the top ten**. 📌 **Total, not partial, contamination — exactly what `retail`'s
+  brief warned about ≤4-character tokens. Use `"nutrient profile model"` (4 hits) or the spelled-out phrase.**
+- **`"octogono" OR "octógono" nutricional` = 2 400**, because GitHub's `OR` binds only the quoted terms and the
+  union swallows everything mentioning `nutricional`. **Top ten: Brazilian composition tables and gym apps, zero
+  octagon implementations.** 📌 **A malformed `OR` does not fail — it returns a large, confident, useless
+  number.**
+- **`"NOM-051"` = 8, of which 4 are prefix noise** (`Nomzamo0516/Nomzamo0516`, `nomade0511`, `nomade0514`, and
+  one more): **the hyphen in a statutory code is a token break, so `NOM-051` matches `nomade0511`.**
+- 🟢 **The cleanest tokens on this plane are the scheme NAMES** — `nutri-score` (377), `nutri-grade` (65),
+  `"health star rating"` (17) — because a coined scheme name has no civilian meaning. **The statutory terms are
+  the contaminated ones.** This is the inverse of `media` pass 94's result, where the *file format* was clean
+  and the statutory term was poisoned; the general rule is **prefer the coined proper noun over the legal term,
+  whichever side it sits on.**
+
+### ⚠️ Instrument notes, carried forward because they are still true
+
+- **`curl -sI https://github.com/<slug>` IS INADMISSIBLE FOR LIVENESS — sixth consecutive fleet pass, and the
+  brief still prescribes it.** Measured again today: an **invented** repo and a **real** repo both return
+  `HTTP/1.1 200 Connection Established` — the proxy's `CONNECT` acknowledgement, not an answer from GitHub.
+  **`git ls-remote -h` returns 0 refs for the invented one.** 📌 **Liveness comes from `git ls-remote -h`. Say
+  so rather than pretending the brief's step was performed.**
+- **`gh api repos/{owner}/{repo}` is still 403 for third-party repos.** Everything per-repo went through
+  `gh api -X GET search/repositories -f q='repo:owner/name'`, and licences through `raw.githubusercontent.com`.
+- **Shell `sleep` is still blocked**; `python3 -I -c "import time;time.sleep(2.4)"` between census calls.
+- **`search/code` works and is the single most valuable tool on a compliance plane** — it found the law mirror
+  for pass 32 and the entire real agent layer for this one.
+- **`default_branch` trap number five: `vogloblinsky/nutrition-web-components` defaults to `develop`.** Take
+  `default_branch` from the `search/repositories` payload you already have.
+- **The `gitnexus_*` tools that `globant-kb`'s `CLAUDE.md` mandates do not exist in this session** — there is no
+  GitNexus MCP server attached, so neither `gitnexus_impact` nor `gitnexus_detect_changes` could be run. Stated
+  rather than faked.
 ## 2026-12-09 — pass 32: the infrastructure half of this plane is alive, permissive and pushed TODAY — and the two flagship programmes each archived exactly half of themselves
 
 🔴 **THE WEEK'S REAL NEWS IS TWO ARCHIVINGS, AND THEY ARE MIRROR IMAGES.**

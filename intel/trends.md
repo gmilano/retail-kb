@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -5019,3 +5019,172 @@ quoted in a press release.** 🟢 **Use the primary countables instead: 71 days,
 carrier, 3 battery classes needing a passport, 4 document classes behind the QR for the rest, 6 parts of
 ISO/IEC 15459, 3 access tiers, registry due 19 Jul 2026, and a passport that ceases to exist on recycling.
 Every one of those is in the text and none needs a forecast.**
+
+## Added 2026-12-10 (pass 33) — the front-of-pack nutrition warning-label plane: the first plane in this KB where LATAM wrote the rule first and the rest of the world is still arguing, and the first where a repository-level census gave the wrong answer
+
+### 1. The duty is one shape and three mutually non-convertible arithmetics [sourced, graded]
+
+Every front-of-pack regime on earth asks the same question — *does this pack exceed a limit on energy, sugars,
+saturated fat or sodium?* — and **no two families answer it from the same inputs.**
+
+**Family A — absolute, per 100 g / 100 ml.** Chile, Peru, Brazil. Needs four numbers per 100 g and a
+solid/liquid flag. Nothing else.
+
+**Family B — share of total energy (the PAHO nutrient-profile model).** Mexico, Colombia, Argentina. Needs the
+same four numbers **plus total energy**, **plus** the free-vs-total sugars distinction, and expresses sodium as
+**mg per kcal** with an absolute fallback.
+
+**Family C — neither.** Canada uses **% of Daily Value against a reference amount**; the EU's Nutri-Score is a
+**points algorithm** producing a letter; Singapore's Nutri-Grade is a **graded band**; Australia–NZ's Health
+Star Rating is a **0.5–5 star score**.
+
+📌 **A Family A verdict cannot be converted into a Family B verdict, in either direction, because %-of-energy
+requires an input Family A never collects. This is not a localisation problem. It is three different
+computations wearing one name**, and `agents/top.md` shows both of the plane's only complete implementations
+getting it wrong in exactly this way.
+
+### 2. 🥇🥇🥇 The repository-level census — this KB's method for 32 passes — returns the wrong answer here [measured]
+
+| Token (`search/repositories`, 2026-12-10) | Hits | Top stars |
+|---|---|---|
+| `nutri-score` | **377** | 33★ |
+| `nutriscore` | **270** | 233★ |
+| `"FSSAI" label` | **48** | 2★ |
+| `nutri-grade` | **65** | 3★ |
+| `"health star rating"` | **17** | 9★ |
+| `"nova group" food` | **13** | 4★ |
+| `"front-of-pack"` | **12** | 1★ |
+| `"etiquetado frontal"` | **18** | **0★** |
+| `"NOM-051"` | **8** (4 of them prefix noise) | **0★** |
+| `"rotulagem nutricional"` | **3** | **0★** |
+| `"RDC 429"` | **2** | 2★ |
+| `"nutrition symbol" Canada` | **1** | **0★** |
+| `"Ley 27642" OR "Ley 27.642"` | **1** | **0★** |
+| `"sellos nutricionales"` | **0** | — |
+| `"advertencia nutricional"` | **0** | — |
+| `"PAHO nutrient profile" OR "OPS perfil de nutrientes"` | **0** | — |
+| `"nutrient profile model"` | **4** | 1★ |
+| two invented negative controls | **0**, **0** | — |
+
+**That table supports the conclusion "LATAM's mandatory regime has no open-source implementation." The
+conclusion is false.** Run at **code** level, the same plane yields a working **MCP server computing the Chilean
+seals** (`TumoDev/nutrickeck_llm_bot`, `mcp_server_sellos/sellos.py`) and a **complete Mexican seal calculator
+with a COFEPRIS service** (`Alonsojc/jacaranda`, `app/utils/nom051_helpers.py`), plus a Brazilian
+computer-vision warning reader, a Peruvian purple-octagon project, and **Peru's supreme decrees as Markdown**.
+
+📌 **A repository-level census measures SELF-DESCRIPTION, not supply.** On consumer-facing planes the two
+coincide, because the author wants to be found. **On compliance planes they diverge sharply, because the code is
+a by-product of somebody's day job and the repository is named after the project, not the regulation.** 🔴
+**Every "the agent layer for this duty is empty" verdict in this KB's 32 prior passes was produced by the method
+that fails here (`G33-1`). Re-run before quoting one.**
+
+### 3. 🔴 This refutes pass 8's standing claim, and the refinement that survives is sharper [measured]
+
+Pass 8 claimed that *"a near legal deadline produces open-source tooling faster than a profit opportunity
+does"* and that **"deadlines coordinate volunteers; margin does not."** It offered a falsifiable prediction and
+invited the next retail pass to check it. **Checked, and on this plane it fails.**
+
+| Regime | Binding? | Date | Open-source response |
+|---|---|---|---|
+| **Canada FOP nutrition symbol** | **Mandatory** | **in force 2026-01-01**, CFIA enforcing | **1 repository on earth, 0★, implements nothing** |
+| **LATAM octagons / seals** | **Mandatory, up to a decade old** | Chile 2016→2019, Peru 2018, Mexico 2020, Brazil 2022, Argentina/Colombia 2022 | **~11 on-plane repos, every one at 0★** |
+| **EU Nutri-Score** | **Voluntary**, and referred to the **CJEU on 2026-06-26** | none | **377 + 270 repos** |
+| **India FSSAI warnings** | **Not in force** — Supreme Court reserved its order **2026-09-28** | labelling amendment in force **2027-07-01** | **48 repos** |
+| **Australia–NZ HSR** | **Voluntary** | none | **17 repos, one of them CC0** |
+
+**The two regimes that can fine a retailer have the least code. The voluntary European scheme has twenty times
+more than all the mandatory ones combined. Canada's deadline passed eleven months ago and produced nothing.**
+
+🟢 **The refinement that explains both passes: a deadline coordinates volunteers only when the artefact is a
+PUBLIC GOOD THE VOLUNTEER CONSUMES.** Pass 8's EUDR plot-geolocation tools and this plane's Nutri-Score
+calculators are things a person *wants to have*. A warning seal is a thing a **manufacturer owes**, and nobody
+volunteers to discharge somebody else's obligation. 📌 **The variable is not "is there a deadline" but "who
+receives the artefact" — which is exactly what pass 26 found on consumer credit and pass 30 on cancellation.
+Three independent planes now agree, and that makes it the better rule.** **Falsifiable in turn: if this holds,
+India's 48 repos should THIN after FSSAI's rule commences rather than thicken.**
+
+### 4. 🥇🥇 The git-law commons is real infrastructure, and it is missing exactly the tier retail needs [measured]
+
+Pass 32 found one mirror and called it *"0★/0 forks — unvetted."* It is a submodule of
+[lexifina/global-law](https://github.com/lexifina/global-law), **2 491★ / 233 forks, CC0 1.0, pushed the day
+before this pass**, with sibling corpora for Brazil, Germany, France, Italy, Portugal, Romania, Serbia,
+Czechia and a **Lean 4 formalisation of US law pushed the day of this pass**. A second, independent family
+(`legalize-dev`, `crafter-research`, `elimorals`) covers Chile, Peru, Mexico and Spain, including an **MIT MCP
+server over Mexican legislation**. **Retire pass 32's "unvetted."**
+
+🔴 **Then the boundary, which is not the one pass 32 predicted.** It warned that *annexes* might be missing. The
+real limit is a tier higher: **these mirrors hold STATUTES, and 100% of front-of-pack numbers live in a
+SUBORDINATE instrument.** Chile's Ley 20.606 **is** mirrored — and I grepped it, **zero per-100 thresholds**,
+because they are in Decreto 13/2015. Mexico's NOM-051: **absent (0)**. Brazil's RDC 429: **absent (0)**. Peru's
+DS 012-2018-SA: **present, and the only one**, because `crafter-research/legalize-pe` chose to mirror *supreme
+decrees* rather than *laws*. 📌 **1 of 4. THE GAP IS NOT REACHABILITY — PASS 32 SETTLED THAT. THE GAP IS THAT
+THE SUBORDINATE-INSTRUMENT TIER IS UNMIRRORED, AND IN RETAIL THAT TIER HOLDS EFFECTIVELY EVERY OPERATIVE
+NUMBER: reglamentos, normas oficiales, agency resolutions, ministerial manuals, technical annexes.**
+
+### 5. The regional hierarchy inverts, and LATAM is first in the world rather than behind it [sourced]
+
+**Hardness: LATAM > APAC > North America > EMEA**, and this is the **eighth consecutive retail pass** in which
+LATAM is ahead of its narrative — but the **first in this KB in which LATAM is ahead of the ENTIRE WORLD on a
+technical rule rather than merely ahead of expectations.** Chile legislated in 2012 and had final thresholds in
+force in 2019. **The United States has a front-of-pack rule still at proposal stage, the EU abandoned
+harmonisation and has Nutri-Score before the CJEU, and India's is in litigation.** Canada is the only
+non-LATAM jurisdiction with a mandatory symbol actually in force, and it arrived in **2026**, seven years after
+Chile's final stage.
+
+🥇 **This is the most directly sellable regional fact this KB has recorded. A Globant studio rooted in LATAM has
+in-market experience of the strictest front-of-pack regime on earth, measured in years rather than in
+anticipation — and the regimes now arriving in Canada, India and (eventually) the US and EU are the same
+problem with different denominators.** The expertise travels in the direction the market is moving.
+
+### 6. 🔴 `HFSS` is the worst acronym collision this fleet has measured [measured]
+
+**963 hits, and the entire top ten is Ansys HFSS — "High Frequency Structure Simulator", an electromagnetic
+simulation package.** The top hit, `qiskit-community/qiskit-metal` at **444★**, designs superconducting quantum
+chips. The UK's statutory **"High in Fat, Sugar and Salt"** is **zero of the top ten**. **Contamination is total,
+not partial, and no qualifier rescues it.** 📌 `retail`'s brief warned that `EAN`, `GTIN`, `SKU`, `EPC`, `POS`,
+`PLU`, `DRS` and `DPP` are all ≤4 characters. **`HFSS` is the proof the warning was right, and the lesson
+generalises: on this plane the CLEAN tokens are the coined scheme names (`nutri-score`, `nutri-grade`, `health
+star rating`) and the DIRTY ones are the statutory terms — the inverse of `media` pass 94, where the file format
+was clean and the statutory term was poisoned. The general rule is: prefer the coined proper noun.**
+
+### 7. The platform layer owns the inputs and not the arithmetic — for the third plane running [measured]
+
+Five commerce platforms, each with its own indexing control proving it is searchable: **`odoo/odoo` carries 65
+`allergen` hits and ZERO `nutriscore`/`nutritional`; `PrestaShop` 15 and ZERO; `Sylius`, `saleor` and `medusa`
+zero of both.** 🥇 **The boundary is exact: an allergen is a FIELD YOU STORE — the part of EU 1169/2011
+discharged by printing a list — and a warning seal is a VERDICT YOU COMPUTE. No commerce platform computes it.**
+Same shape as pass 31 (total price) and pass 29 (repairability): **the platform reliably has the data and
+reliably lacks the duty.**
+
+### 8. 🔴 The field that cannot be derived, and therefore cannot be AI'd [sourced, high confidence]
+
+Brazil's RDC 429 triggers on **added** sugars. Chile and Peru trigger on **total** sugars. **The EU's 1169/2011
+nutrition declaration does not collect added sugars at all.** 📌 **Added sugars is not obtainable from total
+sugars by any transformation — it is a property of the recipe, not of the product. A European product data
+record is STRUCTURALLY INCAPABLE of producing a Brazilian front label.** ⇒ **The engagement is data supply from
+the manufacturer, not inference over the catalogue, and anyone selling the latter is selling something that
+cannot work.**
+
+### 9. Source grades for this pass — read before quoting any number above
+
+| Claim | Grade | Basis |
+|---|---|---|
+| **Peru's full threshold table, both phases** | 🟢 **PRIMARY, read first-hand** | `crafter-research/legalize-pe` `pe/DS-012-2018-SA.md`, CUADRO 1, mirroring DS 017-2017-SA art. 4. **The only primary front-of-pack text this KB has ever read** |
+| **Chile's Ley 20.606 contains no thresholds** | 🟢 **PRIMARY-ish, read first-hand** | `legalize-cl` `cl/CL-1041570.md`, 11 587 B, grepped two independent ways. A mirror, not the Diario Oficial |
+| **Every census count, zero and control** | 🟢 **MEASURED today**, reproducible | `search/repositories` and `search/code`, with negative and positive controls in the same batches |
+| **Every licence in this pass's tables** | 🟢 **MEASURED** — read from bytes, absences carrying a reachability witness | except `menicgiulia/FoodProX` (badge only, `G33-8`) |
+| **Chile's stage-3 values (275/10/4/400; 70/5/3/100)** | 🟡 **SECONDARY, two independent sources agreeing** | A Chilean law firm's table and the Chilean government's own announcement, which states sodium went **from 800 to 400 mg/100 g** |
+| **Brazil's RDC 429 values (15/6/600; 7.5/3/300)** | 🟡 **SECONDARY, consistent across sources** | Compliance guides quoting IN 75/2020 Anexo XV; **one academic source mistypes the liquid sodium unit** |
+| **Canada mandatory 2026-01-01; 15/30 %DV** | 🟡 **SECONDARY, consistent** | Multiple compliance vendors; **no Health Canada or CFIA page was read** |
+| **Mexico's %-of-energy denominator** | 🟡 **SECONDARY, multiple sources agreeing on the DENOMINATOR** | 🔴 **and CONFLICTING on the sodium figure** (≥1 mg/kcal vs ≥300 mg/100 g vs both) and **on the Phase 3 date** (2025-10-01 vs 2026-01-01 vs **2028-01-01**) — `G33-14` |
+| **Argentina's sugar percentage** | 🔴 **UNVERIFIED** | Only the denominator family is sourced; `G33-15` |
+| **Singapore's extension now 2028; India's SC order reserved 2026-09-28** | 🟡 **SECONDARY** | An MOH page update of 2026-10-03 reported second-hand; press coverage for India |
+| **Nutri-Score referred to the CJEU 2026-06-26** | 🟡 **SECONDARY, single-source family** | Trade press and a foodwatch legal memo; **sources disagree on the Commission's own position and on how many countries use it (7 vs 11)** — `G33-16` |
+
+⛔ **No government host was reachable this pass, as in every pass before it.** `camara.cl`, `minsal.cl`,
+`gov.br/anvisa`, `minsalud.gov.co`, `hpb.gov.sg` and `canada.ca` were **not** fetched. 📌 **Every regulatory
+sentence above except Peru's and Chile's statute is SECONDARY, and the two exceptions come from GitHub mirrors
+that each carry an explicit "this is not the official text" disclaimer.** **Cumulative environment request,
+added to the fleet's standing list: `camara.cl`, `bcn.cl`, `minsal.cl`, `gov.br`, `minsalud.gov.co`,
+`alcaldiabogota.gov.co`, `hpb.gov.sg`, `moh.gov.sg`, `fssai.gov.in`, `canada.ca`, `inspection.canada.ca`,
+`dof.gob.mx`, `argentina.gob.ar`, `paho.org`.**
