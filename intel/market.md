@@ -1510,6 +1510,50 @@ same parameter service (`P137`) — the denominator differs but the architecture
 was read** (hosts unreachable, as in every pass); **the 15 %DV / 30 %DV figures are from compliance-vendor
 blogs, not the regulation** (`G33-18`); **the FDA proposed rule's own thresholds were not retrieved**; and **no
 Canadian or US procurement notice, tender or price was found for this plane.**
+
+#### Added 2026-12-10 (pass 34) — the fiscal-interchange plane in North America: the only region on earth where this duty is VOLUNTARY, which inverts the sales motion from compliance to efficiency
+
+🔴 **The region's defining fact on this plane: there is no federal B2B e-invoicing mandate in the United
+States, and none at any level in Canada.** The US model is a **voluntary exchange network run by the
+DBNAlliance**, explicitly modelled on Peppol's four-corner design. The only binding requirements are
+**procurement**: OMB Memorandum **M-15-19** moved federal agencies to electronic invoicing (largely via the
+Treasury **Invoice Processing Platform**), and Canadian **federal suppliers** invoice electronically through
+**CanadaBuys**. Sources conflict on how much Peppol is actually used in the US — one describes pilots and
+private-sector initiatives, another marks the US as "No" for Peppol — and one source states Canada has **no
+Peppol Authority and no national identifier scheme**. 🔴 All secondary (`G34-1`); no OMB, Treasury, CRA or
+CanadaBuys page was read.
+
+📌 **THE COMMERCIAL CONSEQUENCE, AND IT IS THE OPPOSITE OF EVERY OTHER REGION ON THIS PLANE.** In LATAM and
+EMEA the buyer of this work is a compliance owner with a statutory date. **In North America there is no date, so
+there is no compliance buyer** — the work has to be sold to a finance or operations owner on **cost per invoice,
+cycle time and exception rate.** ⚠️ **A studio that pitches a US retailer on "e-invoicing compliance" is
+pitching a deadline that does not exist, and will lose the room.**
+
+🔵 **Where the region leads instead: the agentic-commerce protocol layer is North-American in origin and is the
+most-starred artefact on this whole plane** — `agentic-commerce-protocol` **1,615★ Apache-2.0**,
+`visa/trusted-agent-protocol` **228★** (⛔ **no OSI grant**), `forter/trusted-agentic-commerce-protocol`
+**180★ MIT**. **So the region that does not regulate the document is the region writing the protocol for who
+may create one.**
+
+**Adoption and players** (consultancy/trade sources, directional): most North American retailers use AI in
+marketing (**70 %** in one survey), with agentic AI still early; one trade claim of **92 %** of retail marketers
+adopting AI carries no methodology and should not be quoted. Amazon, Walmart and Target concentrate US AI
+spending; in retail media **Amazon Ads and Walmart Connect capture 89.5 % of incremental spending in 2026**.
+Regulatory watch items named but not verified: the **Great American Artificial Intelligence Act**, the
+**America's AI Action Plan** executive action, and state-level AI bills.
+
+##### Opportunities — the voluntary-adoption plane · North America
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **AP/AR automation sold on unit economics, not compliance** | No mandate means no deadline, but also **no standard imposed** — the client picks. DBNAlliance is Peppol-shaped, so EU tooling transfers | [phax/ph-ubl](https://github.com/phax/ph-ubl) Apache-2.0 + [easybill/e-invoicing](https://github.com/easybill/e-invoicing) MIT. Both permissive, both verified this pass |
+| **Agentic checkout pilot on a clean licence footing** | The top-three-by-stars ranking **puts a proprietary Visa notice second**; most teams will not check | `Pattern 146`: ACP (Apache-2.0) + Forter TACP (MIT); read Visa TAP as a spec, never vendor it |
+| **Cross-border readiness for US retailers with LATAM or EU operations** | A US parent with a Mexican or Brazilian subsidiary **does** have a hard mandate — in the subsidiary | `Pattern 144` behind a permissive platform; the US entity gets efficiency, the subsidiary gets compliance |
+| **GS1/EPCIS event capture for traceability** | `EPCIS` returns **270 repositories** and `EPC GS1 barcode` returns **3** — a thin commons against real FDA/FSMA traceability pressure | [openepcis/openepcis-document-converter](https://github.com/openepcis/openepcis-document-converter) Apache-2.0, grant verified `c3716932c584`/7,717 |
+
+⛔ **UNMEASURED in this region, stated so no later pass reads silence as coverage: no US or Canadian government
+host was read** (`G34-1`); **the status of every named US AI bill is unverified**; **no DBNAlliance adoption
+figure was retrieved**; and **no North American procurement notice, tender or price was found for this plane.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3212,6 +3256,58 @@ is delivered as an **Agent Skill under CC BY 4.0** — a content licence on exec
 advocacy-commissioned memo that disagree with each other** (`G33-16`); **Italy's NutrInform parameters were not
 retrieved**; **the UK NPM's own scoring table was not read**; and **no EMEA procurement notice or tender was
 found for this plane.**
+
+#### Added 2026-12-10 (pass 34) — the fiscal-interchange plane in EMEA: four national mandates land inside fourteen months, and the region's chosen substrate is permissively licensed all the way down
+
+⏰ **This is the densest cluster of hard dates on this plane anywhere in the world.** Poland's **KSeF** became
+mandatory for large taxpayers **2026-02-01** and for other taxpayers **2026-04-01**, with the residual
+small-business exemption (monthly turnover documented outside KSeF under **PLN 10,000**) ending **2027-01-01**;
+one source adds that penalties are deferred to **2027-12-31**. France's mandate began **2026-09-01** for large
+and intermediate enterprises, with **SMEs and micro-enterprises from 2027-09-01**. Germany has required
+*receipt* since 2025 and requires *issuance* from **2027-01-01** above **€800,000** turnover (a universal phase
+is given as 2028 by one source and left open by another — `G34-3`). Slovakia introduces domestic B2B
+e-invoicing over a **Peppol-based five-corner model from 2027-01-01**. 🔴 **All of these come from vendor and
+aggregator trackers (`G34-1`) and must be confirmed against the tax authority before a client plan cites them.**
+
+🥇🥇 **THE STRUCTURAL FINDING FOR THIS REGION, AND IT IS THE ONE THAT MAKES THE WORK CHEAP: EMEA converged on
+EN 16931 + Peppol, and the entire open toolchain for it is PERMISSIVE.** Measured from bytes this pass:
+[phax/ph-ubl](https://github.com/phax/ph-ubl) **Apache-2.0** (the UBL/CII binding substrate under most Java
+e-invoicing), [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) **Apache-2.0** (library *and*
+validator), [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) **Apache-2.0**,
+[easybill/e-invoicing](https://github.com/easybill/e-invoicing) **MIT**, [phax/peppol](https://github.com/phax/peppol)
+**MIT**. **One standard, four languages, no copyleft.** 📌 **This is the strongest confirmation of pass 34's P1
+prediction: a format that RIVALS and a TAX AUTHORITY must all parse forces a permissive grant.**
+
+⚠️ **Two licence traps specific to this region, both read from bytes.**
+[phax/phoss-smp](https://github.com/phax/phoss-smp) — the Peppol **SMP server**, the piece you actually deploy —
+is **split**: `phoss-smp-backend` is **MPL-2.0** and *"all other projects"* are Apache-2.0. **Weak copyleft on
+the component you are most likely to modify.** And [gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu)
+(394★, the most complete EN 16931 toolchain by feature count) is **WTFPL v2** — permissive in effect, **but
+rejected by name in many corporate legal reviews.** 🔴 **Flag it before an architect builds on it, not after.**
+🔵 Also stale-but-top-ranked: [italia/fatturapa-php-sdk](https://github.com/italia/fatturapa-php-sdk) **last
+pushed 2018-10-27**.
+
+**Adoption and the other regulatory clock.** McKinsey estimates end-to-end AI transformation could unlock
+**€240–320 bn** across European retail over five years; adoption is uneven, with larger retailers moving faster
+on better data infrastructure. The **EU AI Act** begins enforcing key transparency and governance provisions
+**2026-08-02**, which lands on customer-facing AI, AI-generated advertising and virtual models — **a separate
+duty from e-invoicing, on a separate clock, and both hit the same retail IT budget in the same year.**
+
+##### Opportunities — the deadline-dense plane · EMEA
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **Poland KSeF remediation for retailers already inside the mandate** | Live since 2026-02-01/04-01 with the exemption closing **2027-01-01**; penalties reportedly deferred to 2027-12-31, so **non-compliant retailers exist right now and know it** | `Pattern 145` to verify licences, then `ph-ubl` (Apache-2.0) for UBL binding behind the client's ERP |
+| **France SME wave ahead of 2027-09-01** | Large enterprises went first, so **the SME tier is the next 12 months of work** and the integrators are already busy with large accounts | [easybill/e-invoicing](https://github.com/easybill/e-invoicing) MIT for EN 16931/Peppol BIS; permissive, so client code stays clean |
+| **Germany issuance readiness above €800k by 2027-01-01** | Receipt has been required since 2025, so clients have half a stack and a false sense of readiness | [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) Apache-2.0 — **it validates as well as generates**, which is the half clients lack |
+| **Peppol SMP hosting with the MPL boundary drawn properly** | `phoss-smp`'s backend is **MPL-2.0** while the rest is Apache-2.0; most teams will not notice until review | Deploy `phoss-smp`, keep modifications to the MPL-2.0 backend in separate files and publish them — that is all MPL-2.0 asks |
+| **Deposit-return scheme tooling — a true greenfield** | `"deposit return scheme"` returns **3 repositories on all of GitHub**, against a live EMEA regulatory wave | **No incumbent to compose with.** Cheapest "we wrote the reference implementation" position on this plane |
+
+⛔ **UNMEASURED in this region: no EU, Polish, French, German or Slovak government host was read** (`G34-1`);
+**ViDA's own texts were not retrieved**; **Germany's universal phase is disputed between sources** (`G34-3`);
+**no EMEA procurement notice, tender or price was found**; and **Africa and the Middle East were not reached at
+all — tenth consecutive pass — which on this specific plane omits Saudi Arabia's FATOORA and Egypt's mandate,
+two mature regimes that belong in this table** (`G34-6`).
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4839,6 +4935,60 @@ Nutri-Grade threshold values were not retrieved at all** — only the grade stru
 (`G33-20`); **India's hexagon thresholds were not retrieved**; **the 18% / 21% Singapore outcome figures are
 second-hand and their causal claim is not established**; **Japan, China and Korea are unmeasured, not absent**;
 and **no APAC procurement notice or tender was found for this plane.**
+
+#### Added 2026-12-10 (pass 34) — the fiscal-interchange plane in APAC: the only region where a mandate explicitly covers B2C, which is the one scope that actually means RETAIL — and it is also the region's least certain fact
+
+🥇 **The regional insight that matters, and it turns on a single word in the scope.** Most e-invoicing mandates
+worldwide are **B2B** and therefore touch a retailer only as a *buyer*. **Malaysia's LHDN regime covers B2B,
+B2C *and* B2G** — the only mandate on this plane whose scope reaches the consumer sale itself. 📌 **For a
+retail studio, Malaysia is consequently the highest-value APAC jurisdiction on this plane, ahead of larger
+markets, because it is the one where the duty attaches to the till rather than to procurement.**
+
+🔴 **And it is the fact this pass is least able to stand behind. Three sources give three thresholds**
+(`G34-2`): Phase 4 covering turnover up to **RM 5 m from 2026-01-01** with the smallest businesses from
+**2026-07-01**; an exemption for businesses under **RM 3 m from 2026-09-01**; and a third reporting the
+threshold **raised to RM 1 m in late 2025**, effectively exempting micro and small enterprises. The
+**2027-12-31** date marks the end of the Phase 4 interim relaxation. ⚠️ **NOT CITABLE TO A CLIENT. The
+most retail-relevant regime in the region is the one whose numbers disagree across every source consulted.**
+
+**The rest of the region, graded.** **India** — mandatory B2B above **₹5 crore** turnover since **2023-08-01**,
+registered through an Invoice Registration Portal, with a 30-day reporting limit for **₹10 crore+** since
+**2025-04-01**; **no 2026/2027 change was found** (`G34-11`, an absence of evidence). **Singapore** —
+**InvoiceNow** phasing: new voluntary registrants from **2025-11-01**, all new voluntary registrants from
+**2026-04-01**, new compulsory registrants and existing registrants up to **S$200,000** from **2028-04-01**,
+full GST-registered coverage expected by **2031**. **Japan** — **no general B2B mandate**; **JP PINT** is the
+national Peppol-based standard. **Australia** — **no general B2B mandate**; Peppol is the national framework,
+with non-corporate Commonwealth entities targeted to send and auto-process Peppol e-invoices by **December
+2026**. 🔵 **So two of APAC's largest economies regulate this plane less than Poland does, while running Peppol
+voluntarily — which makes APAC the region where the EMEA toolchain transfers most cheaply and the compliance
+urgency is lowest.**
+
+**Adoption and players.** Deloitte expects APAC to drive about **two-thirds of new global retail sales** over
+five years, with agentic AI adoption at **~29 % today rising to a projected 76 % within two years** — while
+**two-thirds of surveyed retail leaders do not expect customers to let agents purchase on their behalf before
+2028.** KPMG reports **59 % of APAC consumers open to purchasing with AI**, against **53 % of consumers
+globally very or extremely concerned about privacy**. Bain's NRF APAC 2026 summary: *the technology is ready,
+but organizations are not.* Named players: Alibaba, Lazada, Grab, FairPrice Group, Fainders.AI (Korea,
+cashier-less); **IMDA with Enterprise Singapore** funds retail-SME AI adoption through Advanced Digital
+Solutions. On AI regulation, **Singapore is the only APAC model the searches surfaced** — voluntary,
+accountability-based governance rather than prescriptive rules; **China, Japan, Korea and Australia returned no
+retail-specific AI regulatory analysis** (`G34-6` for the wider gap).
+
+##### Opportunities — the B2C-scope plane · APAC
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **Malaysia B2C till-level e-invoicing for retail chains** | 🥇 **The only mandate on this plane whose scope includes B2C**, so it reaches POS rather than procurement. Phase 4 interim relaxation ends **2027-12-31** | Permissive EN 16931/UBL core — [phax/ph-ubl](https://github.com/phax/ph-ubl) Apache-2.0 — behind the POS; **verify the threshold with LHDN first (`G34-2`)** |
+| **India GST e-invoice inside an open ERP** | [frappe/erpnext](https://github.com/frappe/erpnext) already carries GST e-invoicing and IRP registration **in-tree** — the only platform on this plane with a first-party APAC fiscal localisation | ERPNext, accepting **GPL-3.0** (read from `license.txt`, 35,149 B). **Say the licence out loud: it is the platform AND the fiscal layer** |
+| **Peppol-voluntary efficiency work in Japan and Australia** | No mandate, so no deadline — but **JP PINT and Australian Peppol are real substrates**, and the EMEA toolchain transfers unchanged | [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) Apache-2.0 and `ph-ubl`; sell on cost per invoice, as in North America |
+| **Singapore InvoiceNow onboarding ahead of 2028-04-01** | Long runway and IMDA/Enterprise Singapore **funding** for retail SMEs — a rare case of subsidised demand | Permissive Peppol stack; pair with the IMDA Advanced Digital Solutions route |
+| **Agentic-commerce readiness where consumer appetite leads the region** | 59 % of APAC consumers open to AI purchasing, 29 %→76 % projected agentic adoption, **but leaders expect no agent-initiated buying before 2028** — a build-now, launch-later window | `Pattern 146` (ACP Apache-2.0 + Forter MIT), chained to `Pattern 144` wherever a fiscal duty applies |
+
+⛔ **UNMEASURED in this region: no LHDN, IRAS, ATO, Indian or Japanese government host was read** (`G34-1`);
+**Malaysia's thresholds are mutually contradictory across three sources** (`G34-2`); **no 2026/2027 Indian
+threshold change was found, which is not the same as none existing** (`G34-11`); **China and Korea were not
+searched for a fiscal-interchange instrument at all**; and **no APAC procurement notice, tender or price was
+found for this plane.**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -6600,6 +6750,67 @@ retrieved at all (`G33-21`); Uruguay and Paraguay were not searched; no enforcem
 figure was found for ANY LATAM jurisdiction on this plane (`G33-22`)** — which is a notable absence given that
 `media` pass 94 found Spain's CNMC had collected EUR 209,250 on its own plane. **And no LATAM procurement
 notice, tender or price was found.**
+
+#### Added 2026-12-10 (pass 34) — the fiscal-interchange plane in LATAM: the region wrote this rule first, a decade before anyone else, and it therefore owns the richest open-source fiscal commons on earth — whose two most important repositories have licence defects
+
+🥇🥇🥇 **LATAM is not catching up on this plane. It is a decade ahead, and the commons proves it.** Mexico has
+required **CFDI** clearance through SAT **since 2014**; **Chile since 2018**. Brazil and Colombia are mandatory
+and mid-reform. 📌 **The consequence that no other region shows: because the duty is old, LATAM has the only
+MATURE open-source fiscal commons in the world** — measured this pass at
+[nfephp-org/sped-nfe](https://github.com/nfephp-org/sped-nfe) **1,662★**,
+[akretion/nfelib](https://github.com/akretion/nfelib) **229★**,
+[eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils) **148★**,
+[phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) **201★**,
+[phpcfdi/cfdi-sat-scraper](https://github.com/phpcfdi/cfdi-sat-scraper) **99★**,
+[OCA/l10n-brazil](https://github.com/OCA/l10n-brazil) **384★**,
+[Engenere/BrazilFiscalReport](https://github.com/Engenere/BrazilFiscalReport) **156★**. 🔵 **This also explains
+why LATAM's AGENT layer is nearly empty (3★ / 1★ / 0★): the obligation is already discharged by libraries that
+have had ten years to consolidate. Thin agent coverage here is maturity, not neglect.**
+
+🔴🔴 **AND THE TWO REPOSITORIES A LATAM ENGAGEMENT REACHES FOR FIRST BOTH CARRY LICENCE DEFECTS, READ FROM
+BYTES THIS PASS.** `sped-nfe` — **the reference NF-e/NFC-e implementation** — ships a `LICENSE.md` of 8,851 B
+that **opens with the complete LGPL-3.0 text, then a `====` separator, then the complete MIT text, with no
+sentence stating which governs** (`T34-4`). The MIT invariant returns the canonical `eaf9b7a559ea`/859 from it,
+**so an automated check reports a clean MIT project.** And `OCA/l10n-brazil` — the only first-party fiscal
+localisation for any open commerce platform — is **AGPL-3.0 (34,523 B, `a3693c3e84ec`/28,156), stricter than
+Odoo's own LGPL-3.0**, on a deployment reached over a network. ⚠️ **These are the two most consequential
+licence facts in this KB's LATAM coverage, and neither is visible from a badge.**
+
+**The live regulatory clock.** **Brazil** — the dual VAT reform took effect **2026-01-01**; from
+**2026-08-03** general-regime taxpayers must report IBS/CBS groups in **NF-e and NFC-e** or face document
+rejection in production, with further waves on **2026-10-01**, **2026-11-01** (national-standard NFS-e for
+Simples Nacional micro and small firms) and **2026-12-01**. One source additionally states **NFC-e is no longer
+for B2B** — single-sourced, consequential, and flagged by the search itself (`G34-4`, **NOT CITABLE**).
+**Chile** — SII **Resolution 52** defers Exempt Resolution 154 obligations to **2026-11-01**. **Colombia** —
+mandatory via DIAN since 2019 or 2020 depending on source (`G34-5`), now consolidated in **DIAN Resolution
+000227 of 2025**, which compiles roughly seventy scattered resolutions into one text. 🔴 All secondary; no SAT,
+SII, DIAN or gov.br page was read (`G34-1`).
+
+**Adoption and players.** Adyen's Retail Report 2026 puts **Mexican AI-assistant shopping at 42 %, up from
+15 % a year earlier**. Mid-sized LATAM retailers are moving from GenAI pilots to deployment, including
+autonomous payment agents. But returns lag: **38 % of LATAM companies have implemented GenAI while only 23 %
+generate measurable economic value**, and a Google Cloud / R/GA study found **80 % of major LATAM e-commerce
+platforms show critical deficiencies in technical performance and AI adoption.** Named: VTEX, Stripe, Adyen,
+NielsenIQ, Google Cloud, R/GA; Walmart (with OpenAI) and Alibaba have launched AI-first shopping modes. 🔴 **No
+LATAM AI regulation was located in any search this pass** — the closest references were generic GDPR-style
+privacy commentary. **UNMEASURED, NOT ABSENT.**
+
+##### Opportunities — the mature-commons plane · LATAM
+
+| Opportunity | Why it is open | What to use |
+|---|---|---|
+| **Brazil IBS/CBS reporting remediation inside the 2026 waves** | 🥇 **A hard production chokepoint: from 2026-08-03 a malformed NF-e/NFC-e is REJECTED, not warned.** Further waves through 2026-12-01. Every Brazilian retailer is inside this now | `Pattern 144`: [akretion/nfelib](https://github.com/akretion/nfelib) **MIT** (verified at `MIT-LICENSE`) behind a permissive platform. **Keep reform groups in config, never constants** |
+| **Licence remediation as a billable first deliverable** | The reference library's licence is **genuinely ambiguous** (LGPL-3.0 + MIT concatenated) and the Odoo fiscal module is **AGPL-3.0**. **Most incumbents have never read either file** | `Pattern 145` — four numbers per licence. **A two-day audit that changes a client's architecture decision is the cheapest credibility this plane offers** |
+| **Escape the AGPL on an Odoo-shaped problem** | Clients are told Odoo + `l10n-brazil` is the only compliant option. **It is not** | `Pattern 144` steps 1–5: permissive platform + `nfelib`. **The AGPL arrives through Odoo's module system, not through the fiscal task** |
+| **Mexico CFDI retrieval and reconciliation at scale** | Two mature MIT libraries, one for the web service and one for the portal the WS will not serve — **and 42 % of Mexican consumers now shop with an AI assistant**, so the transaction volume is moving | [phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) + [phpcfdi/cfdi-sat-scraper](https://github.com/phpcfdi/cfdi-sat-scraper) + [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils), all **MIT**, all verified `eaf9b7a559ea`/859 |
+| **Agent-callable fiscal rules — the region's genuine gap** | The whole LATAM agent layer is **3★ / 1★ / 0★**. [marlon-agents/reforma-tributaria-mcp](https://github.com/marlon-agents/reforma-tributaria-mcp) (MIT, 3★) is the only MCP server over Brazil's reform rules | Build on it, or build beside it. ⚠️ **[BrasilNFe/brasilnfe-mcp](https://github.com/BrasilNFe/brasilnfe-mcp)'s MIT covers the REPO only — its hosted endpoint is a commercial service** |
+| **Platform-quality remediation** | **80 % of major LATAM e-commerce platforms show critical technical deficiencies**, and only 23 % of GenAI adopters see measurable value | Any permissive platform from `Pattern 144` step 4; the fiscal service stays decoupled |
+
+⛔ **UNMEASURED in this region: no SAT, SII, DIAN, gov.br or Argentine host was read** (`G34-1`); **Brazil's
+NFC-e B2B withdrawal is single-sourced** (`G34-4`); **Colombia's start year is disputed and Resolution 000227
+of 2025 was never read** (`G34-5`); **no LATAM AI regulation was located at all**; **Argentina, Peru, Ecuador
+and Bolivia were not searched for a fiscal-interchange instrument**; and **no LATAM procurement notice, tender
+or price was found for this plane.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -8174,3 +8385,94 @@ verified before and after this pass.**
   each carry an explicit "this is not the official text" disclaimer.**
 - `G33-24` **No procurement notice, tender or price was found in any region** for this plane, so no deal size
   in this pass is evidenced.
+
+## Market size — pass 34 addendum
+
+🔴 **I DECLINE TO PUBLISH A MARKET SIZE FOR THIS PLANE, AND THE REASON IS A METHOD POINT WORTH MORE THAN A
+NUMBER.** The only quantities the searches returned were **vendor-tracker counts of mandating jurisdictions** —
+"52 of 151 countries mandate B2B e-invoicing, 33 are phasing it in, 30 have one planned", and a separate
+tracker's "133 countries" survey. **A count of countries is not a market size.** No addressable-spend figure
+for e-invoicing or fiscal-interchange software surfaced from any source of acceptable authority.
+
+📌 **The standing rule this KB applies, restated because it keeps earning its place: a number with no second
+source cannot be checked for dispersion at all, which makes it a categorically different object from a number
+with four.** `media` pass 96 declined on the same grounds. **Two adjacent regional figures ARE available and
+are reported in their own sections rather than aggregated here** — McKinsey's **€240–320 bn** five-year AI value
+pool for European retail, and the **America AI Retail Market at USD 6.43 bn (2026)** against a rival report's
+**USD 5.90 bn / 39.4 % share** for North America. ⚠️ **Those two NA figures disagree by 9 % on a quantity they
+both claim to measure, which is exactly the dispersion check a single-sourced number cannot be given.**
+
+## Regional-insert pointer — pass 34
+
+**Line numbers in this file AFTER pass 34's insertions**, for the next pass to use. The canonical four region
+headings are the **first four** matches of `^### (North America|EMEA|APAC|LATAM)\s*$`; per-pass blocks nest
+BELOW them as `####`/`#####` and do not match that pattern in this KB (there are exactly **4** matches in the
+whole file — unlike `media`, whose file has 32 and needs the first-four rule to disambiguate).
+
+| Marker | Line after pass 34 | Insert-after line for pass 35 |
+|---|---|---|
+| `## Opportunities by region` (the single bare one) | **106** | — |
+| `### North America` | **108** | — |
+| `### EMEA` | **1557** | **1556** (end of North America) |
+| `### APAC` | **3311** | **3310** (end of EMEA) |
+| `### LATAM` | **4992** | **4991** (end of APAC) |
+| `## Globant positioning` | **6814** | **6813** (end of LATAM) |
+| EOF | **8478** | append |
+
+⇒ **PASS 35 INSERTS AFTER LINES 1556 / 3310 / 4991 / 6813**, bottom-up, asserting the expected heading at every
+point before writing. **All seven numbers above were MEASURED after this pass's insertions, not predicted** —
+the EOF value was taken after this very section was appended.
+
+⚠️ **THE OFF-BY-ONE, RE-FLAGGED BECAUSE IT BIT `media` PASS 96 AND I CHECKED FOR IT EXPLICITLY: every number
+here is a `wc -l` count.** `read().split('\n')` returns **one more** element than `wc -l` on a
+newline-terminated file (measured here: 8,176 vs 8,177 before insertion). **At the EOF anchor an off-by-one is
+harmless; at a REGIONAL anchor it puts your block in the wrong region.** 📌 **This heading is deliberately
+named `## Regional-insert pointer — pass 34` so it can never be mistaken for a second
+`## Opportunities by region`. There is exactly one of those, at line 106 — verified before and after this pass.**
+
+🟢 **Verification actually performed, not merely claimed:** the expected next heading was asserted at all four
+insert points *before* any byte was written; after writing, each new `#### Added 2026-12-10 (pass 34)` header
+was resolved to its owning region by walking **upward** to the nearest `###` region heading, giving a census of
+**1 / 1 / 1 / 1**; the count of bare `## Opportunities by region` headings was asserted to remain exactly **1**;
+and all **8,177** pre-existing lines were proven to survive **in order** as a subsequence.
+
+## Citability & gaps — pass 34 addendum
+
+**🟢 What can be said to a client without reservation, because it was measured first-hand on 2026-12-10:**
+
+- **The Apache-2.0 grant invariant `c3716932c584` at 7,717 characters on SEVEN owners** spanning raw sizes
+  10,173 → 18,096 B, **and the finding that the full-grant digest takes six values on six owners** and matches
+  `media`'s published constant exactly once. **Cut at `APPENDIX`.**
+- **`agentcentral-to/agent-central-mcp` is badged MIT, returns the canonical 859-character length, and its
+  grant covers "Metadata" rather than "Software"** — 9 substitutions in three cases, `len("Software") ==
+  len("Metadata") == 8` asserted, and the `Metadata→Software` fold reconstructing `eaf9b7a559ea`/859 **exactly**.
+- **`nfephp-org/sped-nfe` (1,662★) ships LGPL-3.0 and MIT concatenated in one `LICENSE.md`**, read byte by byte,
+  with no governing statement — **and the MIT invariant returns the canonical value from it.**
+- **`OCA/l10n-brazil` is AGPL-3.0, stricter than Odoo's own LGPL-3.0**, and it reproduces **both** of `media`
+  pass 96's AGPL vintages exactly (`a3693c3e84ec`/28,156 as-is; `510e20da7765`/28,153 folded).
+- **The anchor-offset separation: 3.6–8.4 % for ten honest files, 27.4 % for Medusa's Enterprise preamble,
+  87.9 % for sped-nfe's concatenation — no overlap**, and the same metric independently caught a bundled Adobe
+  notice in `mustangproject` at 85.8 %.
+- **`visa/trusted-agent-protocol` (228★) carries no OSI grant** — read from its 398 B notice.
+- **The Vendure owner rename**, asserted by identical HEAD sha `9664c5b3…` on both git addresses while the
+  search index 422s the old one.
+- **27 live addresses and 6 correctly dead at rc=128**, measured **unpiped**, with two invented negative
+  controls failing correctly.
+- **The full census with three exact zeros on invented controls**, including `POS` **933,119** and `PLU`
+  **872,774** — the two largest this fleet has recorded — and `GTIN` at **822** as the only clean 4-character
+  retail token.
+- **The prediction verdict**: P1 held 15/19, **P2 FAILED at exactly 6/6**, P3 held with 4 instances. The
+  prediction was written to a timestamped file before the first licence fetch.
+
+**🔴 NOT citable to a client, explicitly:** every regulatory date, threshold and scope statement in this pass,
+as **SECONDARY** (`G34-1`, tenth consecutive pass with no primary legal text read); **Malaysia's thresholds**,
+which three sources give three ways and which matter most because Malaysia is the only B2C-scope regime
+(`G34-2`); **Germany's universal issuance phase** (`G34-3`); **Brazil's reported NFC-e B2B withdrawal**
+(`G34-4`, single-sourced and consequential); **Colombia's start year** (`G34-5`); **all market sizing**
+(`G34-10`); **India's threshold currency** (`G34-11`); and every adoption percentage quoted from Deloitte,
+KPMG, Bain, McKinsey, Adyen, Salesforce or Snowflake, which are consultancy and vendor surveys and are
+**directional only**. 🔴 **Also not citable as absences, because they are UNMEASURED rather than absent: Africa
+and the Middle East** (not reached at all, tenth consecutive pass — on this plane that omits Saudi FATOORA and
+Egypt, two mature regimes); **China and Korea** (never searched for a fiscal instrument); **Argentina, Peru,
+Ecuador and Bolivia**; **any LATAM AI regulation** (none located in any search); and **any enforcement action,
+fine or penalty on this plane in any region** (`G34-7`).

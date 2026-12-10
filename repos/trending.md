@@ -11,6 +11,112 @@ updated: 2026-12-10
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-10 — pass 34: an HTTP 422 means three different things and one of them is "alive and renamed", the Apache grant invariant holds on seven owners while the digest the fleet published does not, and a canonical licence LENGTH turns out to prove nothing at all
+
+**Measured 2026-12-10.** This file carries the metrology, the decoys and the channel corrections. 33 slugs swept
+for liveness, 31 platform/interchange plus 10 agent-layer repositories licence-read from bytes.
+
+### 🔴🔴 `T34-1` — `search/repositories?q=repo:OWNER/NAME` RETURNS 422 FOR AN INVENTED REPO, A WRONG SLUG, **AND A LIVE REPOSITORY WHOSE OWNER WAS RENAMED**
+
+`media` pass 96 prescribed this call as the one unrefused way to get licence, stars, language, `default_branch`
+and `pushed_at` together. **It is still that, and I used it throughout — but it is an INDEX, not the
+repository, and it cannot distinguish absence from non-indexing.** Seven of my 33 slugs returned the identical
+body `gh: Validation Failed (HTTP 422)`. **Two were my invented negative controls. Four were wrong slugs. One
+was `vendure-ecommerce/vendure` — a live, 8,647-star repository.**
+
+🟢 **ASSERTED, and this is the mechanism rather than a guess:**
+`git ls-remote https://github.com/vendure-ecommerce/vendure HEAD` and
+`git ls-remote https://github.com/vendurehq/vendure HEAD` **both return
+`9664c5b39af9d7b8fffec1c1b2def1c10a8a0f25` — the same sha, tested `a == b` → `True`.** The owner was renamed
+`vendure-ecommerce` → `vendurehq`; **git honours the redirect, the search index does not.**
+
+📌 **THE RULE: 422 IS NOT AN ABSENCE VERDICT.** Resolve it three ways before publishing — `ls-remote` unpiped for
+liveness, a keyword query for the current slug, and identical HEAD shas to prove a rename. 🔵 **The
+discriminator that made this visible was the negative control: my controls 422'd *and so did Vendure*, which is
+exactly the signal that the status code is overloaded. Fourth consecutive pass in which a negative control saved
+a publication.** ⚠️ **Any fleet KB citing `vendure-ecommerce/vendure` is citing a redirect; the indexed slug is
+`vendurehq/vendure`.**
+
+**Liveness sweep, unpiped, `rc != 0`:** **27 LIVE / 6 DEAD (all rc=128, `fatal: repository not found`)** —
+the 4 wrong slugs plus both invented controls. **Confirms pass 96's observation that the code is 128 and not the
+documented 2**, so a test written `rc == 2` passes an absent repo as live.
+
+### 🥇🥇🥇 `T34-2` — SEVEN APACHE OWNERS, SEVEN BYTE COUNTS, ONE GRANT INVARIANT — AND THE FULL-GRANT DIGEST TAKES SIX VALUES ON SIX OWNERS
+
+Anchored at `ApacheLicense` per pass 96's `T96-2` and cut at `APPENDIX` per `T96-3`:
+**`c3716932c584` / 7,717 characters on all seven**, across raw sizes **10,173 · 10,947 · 11,346 · 11,356 ·
+11,357 · 11,906 · 18,096** — a 78 % spread. **The full-grant digest, by contrast, returns `c3716932c584`,
+`6e3c0c72a813`, `a049d520f910`, `ddacef491153`, `749cbefb7b5d` and `0f53ac8945b5` — six values, agreeing with
+`media`'s published `ddacef491153`/8,641 exactly once.**
+
+📌 **MECHANISM, AND IT IS LAWFUL: the region after `APPENDIX` is where Apache's own text invites the licensor to
+attach its notice.** `mustangproject` attaches 6,374 characters of bundled third-party notices;
+`apache/ofbiz-framework` attaches ASF boilerplate; `awafinance/fiscal` fills the placeholder 11 characters
+shorter than canonical. 🥇 **`phax/ph-ubl` is the clean proof: its file carries NO appendix at all, so its full
+grant collapses onto exactly the 7,717-character invariant.** ⚠️ **RETIRE THE FULL-GRANT APACHE DIGEST
+FLEET-WIDE. It measures the licensor's notice file, not the licence.**
+
+### 🥇🥇🥇 `T34-3` — A LENGTH WITHOUT A DIGEST IS AS UNFALSIFIABLE AS A DIGEST WITHOUT A LENGTH, AND HERE IS THE PROOF IN TWO LICENCE FAMILIES
+
+`media` pass 93 established that a bare digest with no length is unfalsifiable. **This pass closes the
+converse, and it cost a one-line assertion.**
+
+- **MIT:** `agentcentral-to/agent-central-mcp`, badged `MIT`, returns **859 characters — the canonical
+  length — at digest `2f46eda6c3f4`, not `eaf9b7a559ea`.** Cause localised with `SequenceMatcher`: the defined
+  term "Software" is replaced by **"Metadata"** throughout, 9 occurrences in three cases. 🟢 **`len("Software")
+  == len("Metadata") == 8`, so the substitution is length-neutral BY CONSTRUCTION; folding it back reconstructs
+  canonical MIT exactly (`folded == canon` → `True`).**
+- **Apache:** `stephanstapel/ZUGFeRD-csharp` and `openepcis/openepcis-document-converter` both return full-grant
+  length **8,641** at **different digests** (`a049d520f910` vs `ddacef491153`).
+
+⇒ **Two families, two independent demonstrations: identical length, different text. PUBLISH BOTH NUMBERS.**
+
+### 🥇🥇 `T34-4` — THE ANCHOR OFFSET IS THE CHEAPEST NEW INSTRUMENT THIS KB HAS ADDED, AND IT CAUGHT A DEFECT IN A FAMILY IT WAS NOT DESIGNED FOR
+
+Recipe v14 takes *anchor → EOF*, so when canonical text sits at the **end** of a concatenation it reports a
+flawless reading of a file that is mostly something else. **`nfephp-org/sped-nfe` (1,662★, the reference
+Brazilian NF-e library) returns canonical `eaf9b7a559ea`/859 from a `LICENSE.md` that OPENS with the complete
+LGPL-3.0 text** and appends the MIT text after a `====` separator, with no statement of which governs.
+
+**Publishing the anchor offset as a fraction of the normalised file separates the classes with no overlap:**
+
+| Class | Anchor offset | Repos |
+|---|---|---|
+| Plain licence file | **3.6 – 8.4 %** | ten repos, this pass |
+| Preamble carve-out | **27.4 %** | `medusajs/medusa` |
+| Trailing concatenation | **87.9 %** | `nfephp-org/sped-nfe` |
+
+🟢 **And it generalised without retuning: the same metric flagged `ZUGFeRD/mustangproject`, where a "MIT" hit at
+85.8 % offset proved to be a bundled **Adobe Glyphlist** notice and not the project licence at all.**
+
+### 🔵 Channel corrections and decoys measured this pass
+
+- **Filename case is this KB's rival to `default_branch`.** `frappe/erpnext` and `woocommerce/woocommerce` both
+  serve **lowercase `license.txt`**; an uppercase-only probe reports two of the largest retail platforms on
+  earth as unlicensed. **Probe case-insensitively.**
+- 🥇 **The package manifest names the licence file by path, and beats guessing.** `akretion/nfelib` declares
+  `license-files = ["MIT-LICENSE"]` in `pyproject.toml` — a filename outside this fleet's probe list. **Read
+  the manifest before declaring an absence.**
+- **`default_branch` traps six more:** `odoo/odoo` → `20.0`, `OCA/l10n-brazil` → `19.0`, `bagisto` → `2.5`,
+  `Sylius` → `2.3`, `ofbiz`/`woocommerce` → `trunk`, `erpnext`/`medusa`/`PrestaShop` → `develop`. **Not one of
+  these is `main` or `master`.**
+- **Abbreviation census — pass 96 predicted retail would be worse than `media`'s six-figure abbreviations, and
+  it is.** `POS` **933,119** · `PLU` **872,774** · `SKU` **25,211** · `DRS` **9,055** · `DPP` **6,380** ·
+  `EAN` **5,667** · `EPC` **5,593** · **`GTIN` 822 — the only clean 4-character retail token**, because it is
+  not also an English word. **Two censuses near a million; `media`'s worst was `BARB` at 129,958.** Qualifiers
+  rescue them by three orders of magnitude (`POS point of sale retail` → **1,125**; `SKU retail inventory` →
+  **192**) 🔴 **but `PLU` was never qualifier-controlled and is published as an uncontrolled upper bound only
+  (`G34-9`).**
+- **Near-empty commons, measured:** `"deposit return scheme"` **3** · `EPC GS1 barcode` **3** · `EPCIS` **270** ·
+  `"fiscal receipt"` **42** · `NFCe` **687** · `Peppol` **798** · `KSeF` **828** · `CFDI` **1,560**.
+- 🟢 **Negative controls: `"zzqxretailpass34"` 0, `"frobnicated deposit schema pass34"` 0, `"GTINQX9"` 0.
+  Three exact zeros, so every count above carries information.**
+- ⛔ **Decoy not cited as a finding:** `alsk1992/CloddsBot` (3,172★, canonical MIT) surfaced on the query
+  `agentic commerce protocol` and is **not a retail artefact**. Recorded here so the next pass does not
+  re-promote it off a star count.
+- 🔵 **Stale-but-cited warning:** `italia/fatturapa-php-sdk` (77★, BSD-3-Clause) **last pushed 2018-10-27 —
+  eight years stale.** It is the top hit for Italian FatturaPA tooling and must not be a starting point.
+
 ## 2026-12-10 — pass 33: the git-law commons is twenty times bigger than pass 32 could see, and it is missing precisely the tier of law that contains every number retail is regulated by
 
 **Measured 2026-12-10.** This file carries the metrology, the decoys and the channel corrections; the obligation

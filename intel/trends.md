@@ -5188,3 +5188,106 @@ that each carry an explicit "this is not the official text" disclaimer.** **Cumu
 added to the fleet's standing list: `camara.cl`, `bcn.cl`, `minsal.cl`, `gov.br`, `minsalud.gov.co`,
 `alcaldiabogota.gov.co`, `hpb.gov.sg`, `moh.gov.sg`, `fssai.gov.in`, `canada.ca`, `inspection.canada.ca`,
 `dof.gob.mx`, `argentina.gob.ar`, `paho.org`.**
+
+## Added 2026-12-10 (pass 34) — the fiscal-interchange plane: the first plane in this KB that is regulated almost everywhere EXCEPT North America, and the first where a prediction this KB wrote down in advance failed on half its claim
+
+**Measured 2026-12-10.** This plane is how a retail sale becomes a document the state accepts: NF-e/NFC-e,
+CFDI, FatturaPA, KSeF, Peppol/UBL, ZUGFeRD/Factur-X, plus the GS1/EPCIS event layer and the agentic-commerce
+protocols now arriving on top of checkout.
+
+### 1. The regulatory gradient runs opposite to the usual one: LATAM and EMEA are mandatory, North America is voluntary [sourced, secondary]
+
+Nearly every plane this KB has profiled has North America regulating first or hardest. **This one inverts
+completely.** Mexico has required CFDI clearance **since 2014**; Chile since 2018; Brazil and Colombia are
+mandatory and mid-reform. The EU is phasing in country by country. **The United States has no federal B2B
+mandate at all** — only a voluntary exchange network (DBNAlliance) and a procurement rule for federal
+contractors; **Canada likewise has none at any level.**
+
+📌 **The engagement consequence is concrete and it is the most commercially useful sentence in this pass: a
+LATAM or EMEA retail client has a COMPLIANCE DEADLINE, and a North American one has an EFFICIENCY ARGUMENT.
+The same technical work is sold twice over, with different buyers, different urgency and different budget
+lines.** A studio that pitches NA on compliance will lose, and one that pitches Brazil on efficiency will lose.
+
+### 2. 🥇🥇🥇 The agent layer on this plane is two populations three orders of magnitude apart [measured]
+
+Agentic commerce, where there is **no statutory duty**: `agentic-commerce-protocol` **1,615★** (Apache-2.0),
+`visa/trusted-agent-protocol` **228★** (not open source), `forter/trusted-agentic-commerce-protocol` **180★**
+(MIT). Fiscal interchange, where the duty is **hard law in ~52 countries**: `reforma-tributaria-mcp` **3★**,
+`linikers/nfe-brasil` **1★**, `brasilnfe-mcp` **0★**.
+
+🔵 **The explanation is the AGE of the obligation, not neglect.** LATAM's duty is a decade old and already
+discharged by mature non-agent libraries (`sped-nfe` 1,662★, `nfelib` 229★, `CfdiUtils` 148★). **`media` pass 96
+found its regulated artefact at 51★ against unregulated analytics at 41,478★ and concluded star count measures
+developer adoption, not fitness. This plane confirms that and supplies the missing variable: ask how OLD the
+duty is. A new duty has a young artefact; an old duty has a mature library and a missing agent layer.**
+
+### 3. 🔴 Agentic commerce is arriving as rival protocols with incompatible licence modes, and one of the three is not open source [measured]
+
+Three serious protocol efforts landed within about a year: **ACP** (Apache-2.0, 1,615★), **Visa's Trusted Agent
+Protocol** (**bespoke notice, no OSI grant**, 228★), **Forter's Trusted Agentic Commerce Protocol** (MIT, 180★).
+⚠️ **A studio composing "agentic checkout" from the top three search hits will put a proprietary Visa notice
+into a client's build.** Its `NOASSERTION` badge was right; the star ranking was what misled.
+
+### 4. The EU's phase-in dates are now close enough to be project deadlines [sourced, secondary — see G34-1]
+
+Poland's **KSeF** went live for large taxpayers **2026-02-01** and others **2026-04-01**, with the remaining
+exemption ending **2027-01-01**. France began **2026-09-01** for large and mid-size, **2027-09-01** for SMEs.
+Germany requires issuance from **2027-01-01** above €800,000 turnover. Slovakia introduces a **Peppol-based
+five-corner model 2027-01-01**. 🔴 **All of these are from vendor and aggregator trackers (`G34-1`); the dates
+are directional and must be confirmed against the tax authority before a client plan cites them.**
+
+### 5. 🥇 The open-source commons for deposit-return schemes is essentially empty, and that is a measurement, not an impression [measured]
+
+`"deposit return scheme"` returns **3 repositories** across all of GitHub. `EPC GS1 barcode` returns **3**.
+`EPCIS` returns **270**. Against `POS` at **933,119** and `PLU` at **872,774**. 🟢 **Both invented negative
+controls returned exactly 0, so the instrument had information.** 📌 **DRS is a live regulatory wave in EMEA
+with no commons at all — a genuine greenfield, and the cheapest "we built the reference implementation"
+position available on this plane.**
+
+### 6. Declared gaps of this pass
+
+- `G34-1` 🔴 **NO PRIMARY LEGAL TEXT WAS READ — TENTH CONSECUTIVE PASS.** Every regulatory sentence here is
+  **SECONDARY**, from vendor trackers and aggregators. Unread and visible in results: the EU ViDA texts,
+  Poland's KSeF statute, France's Article 289 bis, Brazil's NFC-e joint acts, Mexico's CFDI 4.0 Anexo 20,
+  Malaysia's LHDN guidance. Escalate cumulatively, **adding**: `gov.pl`, `impots.gouv.fr`, `gov.br`,
+  `sat.gob.mx`, `sii.cl`, `dian.gov.co`, `hasil.gov.my`, `iras.gov.sg`, `ato.gov.au`, `dbnalliance.org`.
+- `G34-2` **Sources disagree on Malaysia's threshold**: one gives Phase 4 at RM 5 m from 2026-01-01 with the
+  smallest from 2026-07-01; another an exemption under RM 3 m from 2026-09-01; a third says the threshold was
+  raised to RM 1 m in late 2025. **Malaysia is the only APAC regime whose scope explicitly includes B2C, so it
+  is the most retail-relevant and the least certain. NOT CITABLE.**
+- `G34-3` **Germany's universal issuance phase is given as 2028 by one source and left open by another.**
+- `G34-4` **Brazil: one source states "NFC-e no longer for B2B" from 2026-08-03.** Single-sourced, consequential,
+  and flagged by the search itself as needing official confirmation. **NOT CITABLE.**
+- `G34-5` **Colombia's start year is given as both 2019 and 2020**; DIAN Resolution 000227 of 2025 was never read.
+- `G34-6` 🔴 **AFRICA AND THE MIDDLE EAST WERE NOT REACHED AT ALL — tenth consecutive pass.** This is a real
+  omission on this specific plane, because Saudi Arabia's FATOORA and Egypt's mandate are mature regimes that
+  would have belonged in the table. **UNMEASURED, NOT ABSENT.**
+- `G34-7` **No enforcement action, fine or penalty figure was found for any jurisdiction**, in any region.
+- `G34-8` 🔴 **I EXECUTED NO CODE AGAINST A FISCAL DOCUMENT — ELEVENTH CONSECUTIVE FLEET PASS SHIPPING RECIPES
+  UNRUN.** `Pattern 144` needs only `nfelib` (MIT), the XSDs the repo already vendors, and its own test
+  fixtures. No credential, no SEFAZ connection, no client data. **Still the cheapest high-value item the fleet
+  keeps leaving on the table.**
+- `G34-9` **`PLU` (872,774) was never qualifier-controlled**, unlike `POS` and `SKU`. Its census is published as
+  an uncontrolled upper bound only.
+- `G34-10` **No market sizing is published for this plane.** The only figures surfaced were vendor-tracker
+  counts of mandating countries (52 of 151, 33 phasing in), which are not a market size. **A number with no
+  second source cannot be checked for dispersion, so I declined to publish one.**
+- `G34-11` **India's GST threshold (₹5 crore, since 2023-08-01) is secondary**, and no 2026/2027 change was found
+  — an absence of evidence, not evidence of absence.
+- `G34-12` **The fleet's gap-ID space still collides.** I use `G34-N`; `media` uses `G96-N`; `healthcare`
+  `G30-N`; `financial` `3030-GN`. **Unfixed at fleet level, and I kept this KB's in-file convention
+  deliberately, because changing a series mid-file breaks the append-only history.**
+
+### 7. Source grades for this pass — read before quoting any number above
+
+Every regulatory date and threshold in this pass, as secondary (`G34-1`); Malaysia's thresholds (`G34-2`);
+Germany's 2028 phase (`G34-3`); Brazil's NFC-e B2B withdrawal (`G34-4`); Colombia's start year (`G34-5`); all
+market sizing (`G34-10`); India's threshold currency (`G34-11`). 🔵 **Defensible without reservation, because I
+measured it first-hand today: the Apache grant invariant `c3716932c584`/7,717 on 7 owners across 10,173–18,096
+bytes; the full-grant digest taking 6 values on 6 owners; the MIT invariant `eaf9b7a559ea`/859 on 10 new owners
+with published anchor offsets; the `agent-central-mcp` substitution, with `len("Software")==len("Metadata")==8`
+asserted and the `Metadata→Software` fold reconstructing canonical MIT exactly; `sped-nfe`'s LGPL-3.0+MIT
+concatenation read byte by byte; both AGPL vintages reproduced on `OCA/l10n-brazil`; the anchor-offset
+separation (3.6–8.4 % vs 27.4 % and 87.9 %, no overlap); 27 live addresses and 6 correctly dead at rc=128,
+measured unpiped; the Vendure rename asserted by identical HEAD sha on both addresses; and the full census with
+two invented negative controls at exactly 0.**

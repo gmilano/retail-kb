@@ -2740,3 +2740,57 @@ source grades, is published in `intel/market.md` and the recipes in `compose/pat
   not because none was sought. `"etiquetado frontal"` (18) and `"Ley 27.642"` (1) were the tokens used.
 - `G33-5` **`misba26/fssai-label-compliance`, `saikiran1186/fssai-label-generator` and six more FSSAI repos
   appeared in the census and were NOT verified.** They are excluded from the table for that reason alone.
+
+## 2026-12-10 (pass 34) — the fiscal-interchange & agentic-commerce plane: the agent layer splits in two by five orders of magnitude, and the one repo whose licence a studio would trust on sight is the one whose licence grants nothing about code
+
+**Measured 2026-12-10.** The plane: how a retail sale is reported to the state (NF-e/NFC-e, CFDI, FatturaPA,
+KSeF, Peppol/UBL, ZUGFeRD/Factur-X), the GS1/EPCIS event layer, and the new agentic-commerce protocols that sit
+on top of checkout. Every row below was fetched from bytes on the repository's **actual `default_branch`**, with
+liveness settled by **unpiped `git ls-remote`** and licences read as files, never inferred from a badge.
+
+### The agent layer, measured
+
+| Agent / protocol repo | Licence — READ FROM BYTES | Stars | Branch | Last push | What it does |
+|---|---|---|---|---|---|
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | **Apache-2.0** — 10,947 B, grant digest `c3716932c584`/7,717 | 1,615★ | `main` | 2026-07-18 | The ACP spec + JSON schemas for an agent completing a purchase at a merchant |
+| [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) | 🔴 **NOT OPEN SOURCE** — bespoke 398 B notice opening *"By using, downloading, or installing this…"*; no OSI grant | 228★ | `main` | 2025-10-28 | Visa's scheme for a merchant to recognise a trusted shopping agent |
+| [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | **MIT** — 1,062 B, `eaf9b7a559ea`/859, anchor at 3.6 % | 180★ | `main` | 2026-12-02 | Agent-identity + intent signalling for fraud decisioning at checkout |
+| [stateset/stateset-icommerce](https://github.com/stateset/stateset-icommerce) | **Apache-2.0 SHORT-FORM NOTICE** — 240 B, grant text absent (digest `3b1c5993f918`/181, *not* the 7,717 invariant) | 9★ | `master` | 2026-12-08 | Agent-driven commerce ops (orders, returns, RMAs) |
+| [agentcentral-to/agent-central-mcp](https://github.com/agentcentral-to/agent-central-mcp) | 🔴🔴 **MODIFIED MIT** — 1,069 B, **859 characters (canonical length) but digest `2f46eda6c3f4`, not `eaf9b7a559ea`**. The defined term is **"Metadata", not "Software"** — see `T34-3` | 7★ | `main` | 2026-12-05 | MCP server exposing an agent/merchant directory |
+| [marlon-agents/reforma-tributaria-mcp](https://github.com/marlon-agents/reforma-tributaria-mcp) | **MIT** — 1,072 B, `eaf9b7a559ea`/859, anchor at 4.3 % | 3★ | `main` | 2026-12-04 | MCP server over Brazil's 2026 IBS/CBS tax-reform rules |
+| [linikers/nfe-brasil](https://github.com/linikers/nfe-brasil) | **MIT** — 1,118 B, `eaf9b7a559ea`/859, anchor at 8.4 % | 1★ | `main` | 2026-10-30 | NF-e issuance helper for Brazilian invoicing |
+| [BrasilNFe/brasilnfe-mcp](https://github.com/BrasilNFe/brasilnfe-mcp) | **MIT + COMMERCIAL SUFFIX** — 1,405 B, `6f7bc666f9b4`/**1,147** (859 + 288). The suffix, quoted: *"This MIT license covers the contents of this repository only (configuration examples, documentation, schemas). The hosted MCP server at `https://api.brasilnfe.com.br/services/Mcp` is a commercial service operated by BrasilNFe LTDA"* | 0★ | `main` | 2026-06-12 | MCP server fronting a hosted NF-e service |
+
+**Eight rows, eight real repositories, every licence read from bytes.** No header row and no example row has been
+left in this table as data.
+
+### 🥇🥇🥇 The finding: this plane's agent layer is two populations, and star count tells you which obligation you are looking at
+
+**Agentic commerce (commercial opportunity, no statutory duty): 1,615 / 228 / 180 stars.**
+**Fiscal interchange (a hard statutory duty in ~52 countries): 3 / 1 / 0 stars.**
+
+That is a gap of **three orders of magnitude between the layer a retailer may adopt and the layer a retailer
+must adopt**, and it runs the opposite way to intuition. 📌 **The mechanism, and it is not neglect:** the
+statutory layer in LATAM is already discharged by mature *non-agent* libraries — `sped-nfe` (1,662★),
+`nfelib` (229★), `CfdiUtils` (148★) — which have had a decade to consolidate. The agent layer there is thin
+because the obligation is already met, not because it is unmet. 🔵 **Contrast with `media` pass 96, which found
+its regulated artefact at 51★ against unregulated analytics at 41,478★ and concluded that star count measures
+developer adoption rather than fitness. This plane confirms that and adds the missing half: on a plane where
+the duty is OLD, the regulated commons is mature and the AGENT layer is what is missing. Pass 96's plane had a
+NEW duty, so the artefact itself was young. Ask the age of the obligation before you read a star count.**
+
+### 🔴 The studio trap on this plane, stated plainly
+
+The three most-starred agentic-commerce artefacts have **three different licence modes**, and only one of them
+is safe to build on without a lawyer:
+
+- `agentic-commerce-protocol` — **Apache-2.0**, grant verified against the 7,717-character invariant. Build on it.
+- `forter/trusted-agentic-commerce-protocol` — **MIT**, verified canonical. Build on it.
+- `visa/trusted-agent-protocol` — **228 stars and no open-source grant at all.** A census that ranks this plane
+  by stars puts a proprietary notice third and a studio ships against it. **Its badge, `NOASSERTION`, was
+  RIGHT; the star count was the thing that misled.**
+
+⚠️ **And `agent-central-mcp` is worse than any of those, because it is the one that looks fine**: GitHub badges
+it `MIT`, the normalised text is **exactly 859 characters — the canonical MIT length** — and the grant covers
+"Metadata". A studio that checks the badge, or checks the length, ships code under a licence that says nothing
+about code. **Only the digest catches it.** Full arithmetic in `repos/foundations.md` `T34-3`.

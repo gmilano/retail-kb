@@ -11,6 +11,62 @@ updated: 2026-12-10
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-10 — pass 34: the agent layer for retail's oldest statutory duty exists at 0–3 stars while the agent layer for its newest commercial opportunity sits at 1,615, and the one that looks safest grants nothing about code
+
+**Measured 2026-12-10.** The plane: fiscal interchange (how a retail sale becomes a document the state accepts)
+and the agentic-commerce protocols now arriving on top of checkout. Ten agent-layer repositories measured, every
+licence read from bytes on the real `default_branch`.
+
+**The split, which is the whole finding.** Agentic commerce, where there is **no statutory duty at all**:
+`agentic-commerce-protocol` **1,615★** Apache-2.0 · `visa/trusted-agent-protocol` **228★** *not open source* ·
+`forter/trusted-agentic-commerce-protocol` **180★** MIT. Fiscal interchange, a **hard duty in ~52 countries**:
+`marlon-agents/reforma-tributaria-mcp` **3★** · `linikers/nfe-brasil` **1★** · `BrasilNFe/brasilnfe-mcp` **0★**.
+**Three orders of magnitude, running the opposite way to the obligation.**
+
+🔵 **And the explanation is the AGE of the duty, not neglect — which is the piece `media` pass 96 could not see
+from its own plane.** Pass 96 found its regulated meter at 51★ against unregulated analytics at 41,478★ and
+concluded, correctly, that stars measure developer adoption rather than fitness for a duty. **Its plane had a
+NEW obligation, so the artefact itself was immature. Mine has a TEN-YEAR-OLD obligation, and the result is the
+opposite shape: the non-agent commons is mature and consolidated (`sped-nfe` 1,662★, `nfelib` 229★,
+`CfdiUtils` 148★) and the AGENT layer is what is thin.** 📌 **So the question to ask before reading a star count
+on a regulated plane is: how old is the duty? A new duty yields a young artefact; an old duty yields a mature
+library and a missing agent layer. Same instrument fact, two populations.**
+
+### The regional asymmetry, and it is the most sellable sentence in this pass
+
+This plane is **mandatory in LATAM and phasing in across EMEA, and voluntary in North America.** Mexico has
+required CFDI clearance since 2014, Chile since 2018; Brazil and Colombia are mandatory and mid-reform; Poland's
+KSeF, France and Germany are all inside their phase-in windows. **The United States has no federal B2B mandate —
+only the voluntary DBNAlliance network and a federal-contractor procurement rule — and Canada has none at any
+level.** 📌 **A LATAM or EMEA retail client has a DEADLINE. A North American one has an EFFICIENCY ARGUMENT. The
+same engineering is sold twice, to different buyers, with different urgency.** 🔴 All dates secondary (`G34-1`).
+
+### 🔴 The product census, and the trap inside it
+
+| Repo | Stars | Licence READ FROM BYTES | Verdict for a studio |
+|---|---|---|---|
+| [agentic-commerce-protocol/…](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | 1,615★ | **Apache-2.0**, grant `c3716932c584`/7,717 | ✅ Build on it |
+| [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) | 228★ | 🔴 **NO OSI GRANT** — bespoke 398 B notice | ⛔ Read as a spec; never vendor |
+| [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | 180★ | **MIT** `eaf9b7a559ea`/859, offset 3.6 % | ✅ Build on it |
+| [stateset/stateset-icommerce](https://github.com/stateset/stateset-icommerce) | 9★ | **Apache SHORT-FORM NOTICE**, 240 B — grant text absent | ⚠️ Licence named, not reproduced |
+| [agentcentral-to/agent-central-mcp](https://github.com/agentcentral-to/agent-central-mcp) | 7★ | 🔴🔴 **MODIFIED MIT** — 859 chars, digest `2f46eda6c3f4` | ⛔ Grant covers "Metadata", not software |
+| [marlon-agents/reforma-tributaria-mcp](https://github.com/marlon-agents/reforma-tributaria-mcp) | 3★ | **MIT** `eaf9b7a559ea`/859, offset 4.3 % | ✅ Brazil's 2026 IBS/CBS rules, agent-callable |
+| [linikers/nfe-brasil](https://github.com/linikers/nfe-brasil) | 1★ | **MIT** `eaf9b7a559ea`/859, offset 8.4 % | ⚠️ Real but very early |
+| [BrasilNFe/brasilnfe-mcp](https://github.com/BrasilNFe/brasilnfe-mcp) | 0★ | **MIT + commercial suffix** `6f7bc666f9b4`/1,147 | ⚠️ Repo is MIT; **the hosted server is a paid service** |
+| [MentionNetwork/awesome-agentic-commerce](https://github.com/MentionNetwork/awesome-agentic-commerce) | 53★ | **BADGE-ONLY CC0-1.0** — no licence file; witness `README.md` 200 | ℹ️ A list, not an implementation |
+
+⚠️ **The trap is `agent-central-mcp`, and it is the most instructive artefact on this plane.** GitHub badges it
+`MIT`; its normalised text is **exactly 859 characters, the canonical MIT length**; and every occurrence of the
+defined term **"Software" has been replaced by "Metadata"** — 9 occurrences, three cases, **8 characters for 8**,
+so the length cannot move. 🟢 **Asserted: folding `Metadata→Software` reconstructs canonical MIT
+`eaf9b7a559ea`/859 exactly.** **The badge check passes it. The length check passes it. Only the digest catches
+it, and the MCP server it ships is software.** Full arithmetic: `repos/foundations.md` `T34-3`.
+
+🔵 **`BrasilNFe/brasilnfe-mcp` is the gentler cousin and worth reading for the pattern**: canonical MIT plus a
+288-character suffix stating the licence *"covers the contents of this repository only (configuration examples,
+documentation, schemas)"* while the hosted MCP endpoint *"is a commercial service operated by BrasilNFe LTDA"*.
+**An honest carve-out, and a boolean probe still reports "MIT" and loses it.**
+
 ## 2026-12-10 — pass 33: the agent layer for LATAM's mandatory warning labels exists, is invisible to every census this KB has ever run, and both of its complete implementations are wrong about the law they name
 
 **Measured 2026-12-10.** The plane: front-of-pack nutrition warning labels and the nutrient-profile arithmetic

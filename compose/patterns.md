@@ -5765,3 +5765,118 @@ mandatory regime has no implementation. **It has two, and they live in repositor
   than faked.
 - 🟢 **Every census batch carried a negative control (an invented token → 0) and, for `repo:`-scoped queries, a
   positive control (a token that must be present).** The positive control is the one that paid.
+
+## Pattern 144 — Emit a legally valid Brazilian NFC-e from a permissive stack, without taking Odoo's AGPL fiscal module
+
+🥇🥇🥇 **The highest-value recipe on this plane, and the one a LATAM retail engagement needs in week one.**
+
+**The problem.** The only open platform with a working Brazilian fiscal localisation is Odoo, and its fiscal
+module [OCA/l10n-brazil](https://github.com/OCA/l10n-brazil) is **AGPL-3.0 — stricter than Odoo's own
+LGPL-3.0** (both read from bytes, pass 34). A retail commerce deployment is reached over a network, which is
+precisely AGPL-3.0's trigger. Clients who will not accept that have been told, wrongly, that there is no
+alternative.
+
+**The recipe — all permissive, all measured this pass.**
+
+1. **Document model + XSD binding:** [akretion/nfelib](https://github.com/akretion/nfelib) — **MIT**, verified
+   at `MIT-LICENSE`, 1,074 B, `eaf9b7a559ea`/859. Generates typed Python bindings for NF-e, NFC-e, NFS-e, CT-e
+   and MDF-e from the official SEFAZ schemas, and carries SEFAZ transmission clients.
+2. **If the stack is Go rather than Python:** [awafinance/fiscal](https://github.com/awafinance/fiscal) —
+   **Apache-2.0**, grant `c3716932c584`/7,717. Structs generated from the same official schemas.
+3. **Human-readable DANFE:** ⚠️ [Engenere/BrazilFiscalReport](https://github.com/Engenere/BrazilFiscalReport) is
+   **LGPL-3.0**, not permissive. Weak copyleft and dynamically linked, so usually acceptable where AGPL is not
+   — **but say so explicitly to the client rather than letting it in as "open source".**
+4. **Platform:** any of the permissive six — [saleor](https://github.com/saleor/saleor) BSD-3,
+   [Sylius](https://github.com/Sylius/Sylius) MIT, [bagisto](https://github.com/bagisto/bagisto) MIT,
+   [spree](https://github.com/spree/spree)/[solidus](https://github.com/solidusio/solidus) BSD-3,
+   [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) Apache-2.0.
+5. **Wiring:** bind the platform's order-completion hook to a small service that builds the NFC-e with `nfelib`,
+   signs it with the client's A1/A3 certificate, transmits to the state SEFAZ endpoint, and persists the
+   returned authorisation key against the order. The platform never learns the fiscal model; the fiscal service
+   never learns the cart.
+6. 🔴 **Do not hard-code the 2026 IBS/CBS reform groups.** Brazil's dual VAT took effect 2026-01-01 and the
+   reporting obligation phases through 2026 (`G34-1`, `G34-4`). Put them in the config the way `Pattern 142`
+   says to treat any statutory tier.
+
+**Why it composes:** `nfelib` is a document library with no platform opinion, which is exactly why it can sit
+behind a BSD platform without infecting it. **The coupling that creates the AGPL problem is Odoo's module
+system, not the fiscal task.**
+
+## Pattern 145 — Verify a licence the way this pass had to: four numbers, not a badge and not a boolean
+
+🥇🥇🥇 **Adopt this verbatim. It caught three defects in one pass that every cheaper check missed.**
+
+**Publish, for every licence you cite: `(digest, normalised length, anchor offset %, raw bytes)`.**
+
+1. **Resolve `default_branch` from the `search/repositories` payload you are already fetching** — never assume
+   `main`/`master`. This pass met `20.0`, `19.0`, `2.5`, `2.3`, `trunk`, `develop`.
+2. **Probe licence paths CASE-INSENSITIVELY**, then **read the package manifest**: `pyproject.toml`,
+   `composer.json`, `package.json` and `*.gemspec` declare the licence file *by path*.
+   `akretion/nfelib` says `license-files = ["MIT-LICENSE"]` — a filename no probe list guesses (`T34-8`).
+3. **Normalise with recipe v14** (fold typographic quotes → delete all whitespace), then anchor:
+   MIT at `Permissionisherebygranted`; **Apache at `ApacheLicense` and CUT AT `APPENDIX`** — the invariant is
+   `c3716932c584`/**7,717**, and the full-grant digest is contaminated by the licensor's own attached notice
+   (`T34-2`). AGPL at `GNUAFFEROGENERALPUBLICLICENSE`, folding `https://→http://` (`T34-6`).
+4. 🔴 **REPORT THE DIGEST, NOT JUST THE LENGTH.** `agent-central-mcp` returns the canonical MIT length of
+   **859** with digest `2f46eda6c3f4`: the defined term is "Metadata", not "Software", an 8-for-8 substitution
+   that is length-neutral by construction (`T34-3`). **A length check passes it. The badge passes it.**
+5. 🔴 **REPORT THE ANCHOR OFFSET.** Honest files sat at **3.6–8.4 %**; `medusa`'s Enterprise preamble at
+   **27.4 %**; `sped-nfe`'s LGPL-3.0+MIT concatenation at **87.9 %** (`T34-4`). No overlap.
+6. **Carry a negative control in every batch**, unpiped. `rc != 0`, never `rc == 2`.
+
+**Scoring rule from `T96-1`, which this pass confirmed 8 times out of 15:** the badge answers *"what licence is
+the REPO under?"* and the invariant certifies *"is this FILE canonical text?"* **`NOASSERTION` over a split,
+dual or concatenated file is the CORRECT answer. Do not "fix" it.**
+
+## Pattern 146 — Compose an agentic-checkout pilot without putting a proprietary notice in the build
+
+**The trap, measured:** the three leading agentic-commerce protocols rank by stars as ACP (1,615★) → Visa TAP
+(228★) → Forter TACP (180★), and **the second is not open source** — a bespoke 398 B notice beginning *"By
+using, downloading, or installing this…"*, with no OSI grant.
+
+**The recipe.**
+
+1. **Substrate:** [agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol)
+   — **Apache-2.0**, grant verified at `c3716932c584`/7,717. Its JSON schemas define the agent→merchant
+   purchase exchange; generate server stubs from them.
+2. **Agent-identity / fraud signalling:** [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol)
+   — **MIT**, `eaf9b7a559ea`/859 at 3.6 % offset. Permissive, so it can be vendored.
+3. ⛔ **Treat [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) as a SPEC TO READ,
+   never a dependency to vendor.** Implement against Visa's documented behaviour under a commercial agreement if
+   the client is on Visa rails; do not copy the repo into the build.
+4. **Checkout substrate:** a permissive platform from `Pattern 144` step 4, so the pilot's own code stays clean.
+5. **Where fiscal duty applies, chain `Pattern 144` behind step 4** — an agent completing a purchase in Brazil
+   or Mexico creates exactly the same statutory document a human checkout creates. **The agent layer does not
+   suspend the fiscal layer, and nothing in ACP addresses it.**
+
+## Anti-patterns added 2026-12-10 (pass 34)
+
+- ⛔ **Do not conclude "repository absent" from an HTTP 422 on `search/repositories?q=repo:OWNER/NAME`.** That
+  status is returned identically for an invented repo, a wrong slug, **and a live repo whose owner was renamed**
+  — `vendure-ecommerce/vendure` 422s while being byte-identical to `vendurehq/vendure` (`T34-1`).
+- ⛔ **Do not rank a protocol plane by stars and take the top three.** On this plane that ships a proprietary
+  Visa notice into a client build.
+- ⛔ **Do not tell a client "Odoo is open source, so there is no licence issue" on a Brazilian engagement.**
+  Odoo is LGPL-3.0; the fiscal module that makes it compliant is **AGPL-3.0**, and the deployment is
+  network-reachable.
+- ⛔ **Do not accept an Apache digest taken from byte 0, or from the full grant.** Anchor at `ApacheLicense`,
+  cut at `APPENDIX`.
+- ⛔ **Do not treat a canonical licence LENGTH as identity.** Two owners at 8,641 with different digests
+  (Apache), one owner at 859 with a substituted defined term (MIT). Both measured this pass.
+- ⛔ **Do not pitch North American retail on e-invoicing compliance.** There is no federal mandate in the US or
+  Canada; the argument there is efficiency, and the compliance pitch destroys credibility.
+
+## Method notes added 2026-12-10 (pass 34)
+
+- 🟢 **The prediction-first protocol works and should become standing practice.** Writing P1/P2/P3 with explicit
+  falsification conditions into a timestamped file *before* the first licence fetch is what made "P2 failed 6/6"
+  a result instead of an omission. **A pass that measures first always discovers that it predicted correctly.**
+- 🟢 **`git ls-remote --exit-code`, UNPIPED, `rc != 0`, with a negative control.** 27 live / 6 dead at rc=128
+  this pass. `media` pass 96's `T96-7` warned the pipe destroys `$?`; I ran it unpiped from the start and both
+  invented controls failed correctly.
+- 🔵 **`search/repositories?q=repo:OWNER/NAME` remains the only unrefused way to get licence, stars, language,
+  `default_branch` and `pushed_at` in one call** (`repos/{slug}` is refused here) — **but it is an INDEX, not
+  the repository.** Cross-check liveness with `ls-remote` and resolve renames with a keyword query.
+- 🔵 **Asserting a hypothesis in code beats asserting it in prose.** `len("Software")==len("Metadata")`,
+  `folded==canon`, and identical HEAD shas on two Vendure addresses each took one line and each converted a
+  story into a fact.

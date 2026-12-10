@@ -4034,3 +4034,224 @@ accidents.**
   algorithm and the UK NPM are described from their READMEs and licences, not from output I checked.
 - `G33-10` **`legalize-dev/legalize-pipeline`, the MIT pipeline that both split notices point at, was never
   fetched.** Its licence is asserted *by* those notices and not verified by me.
+
+## 2026-12-10 (pass 34) — the fiscal-interchange plane: foundations sorted by WHICH LAYER THE REPO SERVES, because the licence mode follows the layer and not the industry — and one new failure mode defeats every check this fleet has published except the digest
+
+**Measured 2026-12-10.** 31 platform/interchange repositories plus 10 agent-layer repositories, all fetched on
+their real `default_branch`. **I locked a prediction in writing before reading a single licence file** (media
+pass 96 nomination (c)); the verdict, including the half that failed, is `T34-7`.
+
+### Tier 1 — the interchange layer: code that two rivals and a tax authority must all agree on
+
+| Repo | Licence — READ FROM BYTES | Stars | Branch | Last push | Role |
+|---|---|---|---|---|---|
+| [nfephp-org/sped-nfe](https://github.com/nfephp-org/sped-nfe) | 🔴 **AMBIGUOUS — LGPL-3.0 *and* MIT, concatenated** (8,851 B; see `T34-4`) | 1,662★ | `master` | 2026-12-09 | Brazil NF-e/NFC-e models 55 & 65: build, sign, transmit to SEFAZ. The reference implementation |
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | **Apache-2.0** — 18,096 B, grant `c3716932c584`/7,717 (+ bundled third-party notices from 85.8 %) | 512★ | `master` | 2026-12-10 | Java Factur-X / ZUGFeRD / XRechnung library **and validator** |
+| [gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu) | ⚠️ **WTFPL v2** — 654 B. Permissive in effect, but **many corporate legal reviews reject it by name** | 394★ | `main` | 2026-12-06 | EN 16931 toolchain: Factur-X, UBL, CII, XRechnung + REST API |
+| [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) | **Apache-2.0** — 11,356 B, grant `c3716932c584`/7,717 | 394★ | `master` | 2026-12-04 | .NET ZUGFeRD/Factur-X reader+writer. **Maintenance-only per its own README** |
+| [OCA/l10n-brazil](https://github.com/OCA/l10n-brazil) | **AGPL-3.0** — 34,523 B, `a3693c3e84ec`/28,156 as-is (see `T34-6`) | 384★ | `19.0` | 2026-12-10 | Odoo Brazilian localisation: fiscal documents inside the ERP |
+| [akretion/factur-x](https://github.com/akretion/factur-x) | **BSD** (3-clause form) — 1,508 B. Badge says `NOASSERTION`; **badge WRONG** | 318★ | `master` | 2026-11-19 | The Python Factur-X / Order-X reference library |
+| [akretion/nfelib](https://github.com/akretion/nfelib) | **MIT** — at **`MIT-LICENSE`**, 1,074 B, `eaf9b7a559ea`/859, anchor 4.6 % (see `T34-8`) | 229★ | `master` | 2026-12-10 | Python NF-e/NFS-e/CT-e/MDF-e bindings + SEFAZ transmission |
+| [phax/phoss-smp](https://github.com/phax/phoss-smp) | ⚠️ **SPLIT: MPL-2.0 + Apache-2.0** — 347 B pointer notice; `phoss-smp-backend` is MPL-2.0, *"all other projects"* Apache-2.0 | 220★ | `master` | 2026-12-09 | Peppol SMP server — the service-metadata endpoint of the four-corner model |
+| [phpcfdi/sat-ws-descarga-masiva](https://github.com/phpcfdi/sat-ws-descarga-masiva) | **MIT** — 1,106 B, `eaf9b7a559ea`/859, anchor 7.5 % | 201★ | `main` | 2026-09-20 | Mexico: bulk CFDI download from the SAT web service |
+| [Engenere/BrazilFiscalReport](https://github.com/Engenere/BrazilFiscalReport) | **LGPL-3.0** — 7,635 B | 156★ | `main` | 2026-12-10 | Renders DANFE / DACTE PDFs from fiscal XML |
+| [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils) | **MIT** — 1,111 B, `eaf9b7a559ea`/859, anchor 7.8 % | 148★ | `master` | 2026-11-15 | Mexico: build, validate and stamp CFDI 3.3/4.0 |
+| [phax/ph-ubl](https://github.com/phax/ph-ubl) | **Apache-2.0** — 10,173 B. **No APPENDIX section at all**, so its full-grant digest *equals* everyone else's appendix cut: `c3716932c584`/7,717 | 142★ | `master` | 2026-12-07 | UBL 2.x + CII JAXB bindings, the substrate under most EU e-invoicing in Java |
+| [phpcfdi/cfdi-sat-scraper](https://github.com/phpcfdi/cfdi-sat-scraper) | **MIT** — 1,106 B, `eaf9b7a559ea`/859, anchor 7.5 % | 99★ | `main` | 2026-09-29 | Mexico: retrieve CFDI from the SAT portal where the WS will not serve |
+| [italia/fatturapa-php-sdk](https://github.com/italia/fatturapa-php-sdk) | **BSD-3-Clause** — 1,517 B | 77★ | `master` | 2018-10-27 | Italy FatturaPA SDK. 🔴 **Last push 2018 — eight years stale, do not start here** |
+| [phax/peppol](https://github.com/phax/peppol) | **MIT** — 1,070 B, `eaf9b7a559ea`/859, anchor 4.2 % | 63★ | `main` | 2026-11-09 | Peppol tooling suite incl. the UBL/CII visualiser |
+| [easybill/e-invoicing](https://github.com/easybill/e-invoicing) | **MIT** — 1,070 B, `eaf9b7a559ea`/859, anchor 4.2 % | 17★ | `main` | 2026-09-14 | PHP EN 16931: XRechnung, Peppol BIS, ZUGFeRD/Factur-X |
+| [openepcis/openepcis-document-converter](https://github.com/openepcis/openepcis-document-converter) | **Apache-2.0** — 11,357 B, grant `c3716932c584`/7,717, full `ddacef491153`/8,641 | 6★ | `main` | 2026-12-02 | GS1 EPCIS 2.0 XML ⇄ JSON/JSON-LD conversion |
+| [awafinance/fiscal](https://github.com/awafinance/fiscal) | **Apache-2.0** — 11,346 B, grant `c3716932c584`/7,717 | 3★ | `main` | 2026-09-28 | Go structs generated from the official Brazilian fiscal schemas |
+| [louisaxel-ambroise/epcis](https://github.com/louisaxel-ambroise/epcis) | **Apache-2.0 SHORT-FORM NOTICE** — 560 B, grant text absent | 36★ | `main` | 2026-11-23 | .NET EPCIS 1.2 + 2.0 repository implementation |
+
+**19 interchange repositories, 19 real addresses, every licence read as a file.**
+
+### Tier 2 — the platform layer: code a single merchant adopts and never redistributes
+
+| Repo | Licence — READ FROM BYTES | Stars | Branch | Role on this plane |
+|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** — 43,529 B (re-confirms this KB's own earlier constant) | 56,427★ | `20.0` | The only platform here with a first-party fiscal localisation for LATAM |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** — at **`license.txt`** (lowercase), 35,149 B, `db4017480bce`/28,640 | 42,045★ | `develop` | India GST e-invoice + IRP integration |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ **MIT + ENTERPRISE CARVE-OUT** — 1,402 B, `eaf9b7a559ea`/859 at anchor **27.4 %** | 37,737★ | `develop` | Headless commerce; fiscal work sits in plugins |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT** — 1,078 B, `eaf9b7a559ea`/859, anchor 4.8 % | 28,520★ | `2.5` | Laravel commerce, strong India/MENA install base |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** — 1,562 B | 23,650★ | `main` | GraphQL-native commerce |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** — 1,628 B | 15,884★ | `main` | Rails commerce |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-2.0** — at **`license.txt`** (lowercase), 19,288 B, `5717bbedaa75`/15,617 | 10,628★ | `trunk` | The largest SMB retail footprint in EMEA/LATAM by site count |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | ⚠️ **SPLIT: OSL-3.0 core + AFL-3.0 modules** — 383 B pointer to `/docs/licenses/` | 9,281★ | `develop` | Dominant in France/Spain/LATAM SMB retail |
+| [vendurehq/vendure](https://github.com/vendurehq/vendure) | ⚠️ **GPL-3.0 *or* Vendure Commercial Licence** — 1,861 B, dual by election | 8,647★ | `master` | TypeScript commerce. **Note the owner rename: see `T34-1`** |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | **MIT** — 1,069 B, `eaf9b7a559ea`/859, anchor 4.2 % | 8,579★ | `2.3` | Symfony commerce, heavily agency-delivered in EMEA |
+| [solidusio/solidus](https://github.com/solidusio/solidus) | **BSD-3-Clause** — 1,579 B | 5,349★ | `main` | Rails commerce, Spree fork |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** — 11,906 B, grant `c3716932c584`/7,717 | 1,179★ | `trunk` | ERP+CRM+commerce+MRP in one; the only ASF-governed option |
+
+**12 platform repositories.** Together with Tier 1 that is **31 foundations, all live, all licence-read.**
+
+### 🥇🥇🥇 `T34-3` — THE EIGHTH FAILURE MODE OF LICENCE DETECTION: THE LENGTH-PRESERVING TERM SUBSTITUTION. IT DEFEATS THE BADGE *AND* THE LENGTH, AND ONLY THE DIGEST SURVIVES IT
+
+`agentcentral-to/agent-central-mcp` is badged **`MIT`**. Its `LICENSE` is 1,069 B — squarely inside the
+1,063–1,563 B band this fleet has measured across 25 owners. Normalised and anchored with the fleet's own v14
+recipe it returns **exactly 859 characters, the canonical MIT length** — and the digest **`2f46eda6c3f4`**,
+which is *not* `eaf9b7a559ea`.
+
+**The cause, localised with `SequenceMatcher` and then asserted in code:** every occurrence of the defined term
+**"Software" has been replaced by "Metadata"** — 9 occurrences in three cases (5 × `Metadata`, 3 × `METADATA`,
+1 × `metadata`). 🟢 **ASSERTED: `len("Software") == len("Metadata") == 8`, so the substitution is
+length-neutral *by construction*; and folding `Metadata→Software` in all three cases reconstructs canonical MIT
+`eaf9b7a559ea`/859 EXACTLY (tested as `folded == canon` → `True`).**
+
+The operative sentence therefore reads *"Permission is hereby granted … to any person obtaining a copy of this
+**metadata** … to deal in the **Metadata** without restriction"*, and the warranty disclaimer disclaims the
+**METADATA**. 🔴 **A studio reading this repo's badge gets "MIT". A studio checking the length gets 859, the
+canonical value. Neither check reveals that the grant never mentions software, and the MCP server's Python is
+software.**
+
+📌 **THE INSTRUMENT LESSON, AND IT CLOSES A LOOP THIS FLEET OPENED THREE PASSES AGO.** `media` pass 93
+established that **a digest without a length is unfalsifiable**. This is the exact converse and it is now
+measured: **a length without a digest is equally unfalsifiable.** Publish **both, always** — and note the
+independent corroboration from the Apache side of this very pass, where `ZUGFeRD-csharp` and `openepcis` both
+return full-grant length **8,641** at **different digests** (`a049d520f910` vs `ddacef491153`). ⚠️ **Two
+owners, identical length, different text, in a second licence family. Length is not identity.**
+
+### 🥇🥇🥇 `T34-2` — THE APACHE GRANT INVARIANT IS `c3716932c584`/7,717 ON SEVEN OWNERS AND SEVEN BYTE COUNTS; THE FULL-GRANT DIGEST IS CONTAMINATED AND MUST BE RETIRED
+
+`media` pass 96 published two rival Apache constants and reconciled them as one text with two cut points
+(`T96-3`), nominating a re-anchor at the string `ApacheLicense` (`T96-2`). **I adopted the anchor and measured
+both cut points on seven owners. The result is decisive and it retires one of the two.**
+
+| Repo | Raw bytes | Full-grant digest / len | **APPENDIX-cut digest / len** |
+|---|---|---|---|
+| [phax/ph-ubl](https://github.com/phax/ph-ubl) | 10,173 | `c3716932c584` / 7,717 | **no APPENDIX in file** |
+| [awafinance/fiscal](https://github.com/awafinance/fiscal) | 11,346 | `6e3c0c72a813` / 8,630 | **`c3716932c584` / 7,717** |
+| [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) | 11,356 | `a049d520f910` / 8,641 | **`c3716932c584` / 7,717** |
+| [openepcis/openepcis-document-converter](https://github.com/openepcis/openepcis-document-converter) | 11,357 | `ddacef491153` / 8,641 | **`c3716932c584` / 7,717** |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 11,906 | `749cbefb7b5d` / 9,147 | **`c3716932c584` / 7,717** |
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | 18,096 | `0f53ac8945b5` / 14,091 | **`c3716932c584` / 7,717** |
+| [agentic-commerce-protocol/…](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | 10,947 | — | **`c3716932c584` / 7,717** |
+
+🟢 **SEVEN owners. SEVEN distinct byte counts, 10,173 → 18,096 — an 78 % spread. ONE appendix-cut value, to the
+character.** Against that, the **full-grant digest takes six different values on six owners and agrees with
+`media`'s published `ddacef491153` exactly once.**
+
+📌 **MECHANISM, AND IT IS LAWFUL RATHER THAN SLOPPY: everything after `APPENDIX` is where Apache's own text
+invites the licensor to attach its notice.** `mustangproject` attaches 14,091 − 7,717 = 6,374 characters of
+bundled third-party notices (Adobe Glyphlist among them); `ofbiz` attaches ASF boilerplate; `awafinance` fills
+the placeholder 11 characters shorter than the canonical stub. **So the region that varies is the region the
+licence TELLS you to vary.** ⚠️ **Any fleet KB still publishing an Apache digest taken from the full grant is
+publishing the licensor's notice file, not the licence. CUT AT `APPENDIX`. `ph-ubl` is the clean proof: it
+carries no appendix at all, and its whole file collapses onto exactly the 7,717-character invariant.**
+
+### 🥇🥇 `T34-4` — THE SEVENTH FAILURE MODE: TWO COMPLETE LICENCES CONCATENATED IN ONE FILE — AND THE ANCHOR OFFSET SEPARATES IT CLEANLY FROM EVERY HONEST FILE
+
+`nfephp-org/sped-nfe` is **the reference Brazilian NF-e/NFC-e library, 1,662★**, the single repo most likely to
+enter a LATAM retail engagement. Its `LICENSE.md` is 8,851 B / 188 lines, and the MIT invariant returns
+**`eaf9b7a559ea`/859 — the canonical value.** 🔴 **It is not an MIT project.**
+
+**Read from bytes:** the file opens at offset 19 with `GNU LESSER GENERAL PUBLIC LICENSE / Version 3`, runs the
+complete LGPL-3.0 text to byte 7,786, then a literal separator line of `=` characters, then
+`MIT LICENCE` and `Copyright (c) 2016 NFePHP`, then the complete MIT text to EOF. **Two entire licences,
+`====`-separated, with no sentence anywhere stating which governs, or whether the user may elect.**
+
+📌 **WHY THE INVARIANT WAS FOOLED, AND THE ONE-LINE REPAIR.** Recipe v14 takes *anchor → EOF*. When the
+canonical text sits at the **end** of a concatenation, "anchor → EOF" captures it perfectly and reports a
+flawless canonical reading of a file that is 88 % something else. 🟢 **REPAIR: publish the ANCHOR OFFSET as a
+fraction of the normalised file. Measured across the ten MIT-returning repos of this pass, it separates the
+classes with no overlap whatsoever:**
+
+| Class | Repos | Anchor offset |
+|---|---|---|
+| Plain MIT file | `peppol`, `easybill`, `sat-ws`, `CfdiUtils`, `cfdi-sat-scraper`, `bagisto`, `Sylius`, `nfelib`, `forter/…`, `reforma-tributaria-mcp` | **3.6 – 8.4 %** |
+| Preamble carve-out | `medusajs/medusa` | **27.4 %** |
+| Trailing concatenation | `nfephp-org/sped-nfe` | **87.9 %** |
+
+**Ten honest files inside a 4.8-point band; two anomalies far outside it; nothing in between.** 🔵 **The same
+metric independently flagged `mustangproject`, where a "MIT" hit at 85.8 % offset turned out to be a bundled
+**Adobe Glyphlist** notice and not the project's licence at all. The offset found a defect in a SECOND licence
+family without being retuned.** 📌 **Add the offset to the fleet recipe: `(digest, length, offset%, raw bytes)`.
+Three numbers and a percentage, and every failure mode this fleet has catalogued becomes visible except the
+substitution in `T34-3` — which the digest catches.**
+
+### 🥇🥇 `T34-7` — THE LICENCE-MODE LAW: I WROTE THE PREDICTION DOWN FIRST, AND IT HELD ON ONE LAYER AND FAILED ON THE OTHER IN THE SAME PASS
+
+`media` pass 96 published *"licence mode is a function of who has to adopt the thing"* and nominated `retail`
+as a direct test, predicting **copyleft/carve-out for the merchant-adopted platform layer** and **permissive for
+the rival-adopted interchange layer**. 🟢 **I locked all three predictions, with falsification conditions, in a
+file timestamped before the first licence fetch.** Verdict:
+
+| Prediction | Outcome | Score |
+|---|---|---|
+| **P1** interchange ⇒ permissive | ✅ **HELD** | **15 of 19** permissive (12 MIT/BSD, 6 Apache, 1 WTFPL) |
+| **P2** platform ⇒ copyleft/carve-out | 🔴 **FAILED** | **exactly 6 / 6.** A tie, not a majority |
+| **P3** scope carve-outs exist and a boolean probe loses them | ✅ **HELD** | **4 instances** + 1 in the agent layer |
+
+**P2's two columns, in full.** Copyleft or carve-out: `odoo` LGPL-3.0, `erpnext` GPL-3.0, `woocommerce` GPL-2.0,
+`vendure` GPL-3.0-or-commercial, `medusa` MIT+EE, `PrestaShop` OSL-3.0+AFL-3.0. Permissive with no carve-out
+found: `apache/ofbiz` Apache-2.0, `saleor` BSD-3, `spree` BSD-3, `solidus` BSD-3, `bagisto` MIT, `Sylius` MIT.
+
+🔴 **SO THE LAW IS NOT GENERAL, AND I REPORT THAT RATHER THAN THE HALF THAT FLATTERS IT.** The adopter
+hypothesis predicted a second industry's interchange layer correctly and its platform layer not at all.
+
+📌 **A REFINEMENT, OFFERED AS A HYPOTHESIS AND NOT A LAW, BECAUSE I HAVE ALREADY FOUND ITS COUNTER-EXAMPLE:**
+licence mode may track **whether the publisher sells a competing edition** rather than who adopts. It fits 10 of
+12 — Odoo (Enterprise), Vendure (VCL), Medusa (EE), PrestaShop (module market), Frappe (Cloud) all protect a
+paid edition and all restrict; OFBiz (ASF, no vendor), Spree, Solidus, Sylius, Bagisto have no competing edition
+and are permissive. 🔴 **`saleor` falsifies it: it sells Saleor Cloud and is nonetheless BSD-3-Clause.** **Next
+pass: state it first, then measure it. Do not inherit it as settled.**
+
+🔵 **AND A REFINEMENT TO P1 THAT I DID NOT PREDICT AND THAT IS WORTH MORE THAN THE PREDICTION:** all four
+non-permissive interchange repos are **platform-coupled**. `OCA/l10n-brazil` is an **Odoo module** and carries
+AGPL-3.0 because Odoo's ecosystem does; `BrazilFiscalReport` is LGPL-3.0; `sped-nfe` ships the LGPL-3.0 text of
+its parent PHP framework stack. **Copyleft enters the interchange layer by coupling to a platform, not by the
+interchange role itself. So the layer boundary that predicts licence mode is not "interchange vs platform" —
+it is "does this artefact live inside a platform's tree?"**
+
+### 🥇 `T34-6` — AGPL'S TWO VINTAGES REPRODUCE ON A THIRD-PARTY REPO IN A DIFFERENT INDUSTRY, EXACTLY
+
+`media` pass 96 `T96-4` found AGPL-3.0 in two lawful vintages differing by three `https://` characters.
+`OCA/l10n-brazil`'s `LICENSE` is **34,523 B / 662 lines** and reproduces **both published constants to the
+character**: as-is **`a3693c3e84ec`/28,156**; folded `https://→http://` **`510e20da7765`/28,153`**. 🟢 **Both
+assertions returned `True` against pass 96's values on a repo from another industry, another owner and another
+language ecosystem. `T96-4` is confirmed, not merely re-cited** — and its rule holds: **fold formatting, never
+fold wording.**
+
+### 🥇 `T34-5` — THE MIT INVARIANT TAKES TEN MORE OWNERS, AND ITS BYTE RANGE NOW SPANS 1,062 – 8,851
+
+All ten returned **`eaf9b7a559ea`/859**: `phax/peppol` (1,070 B), `easybill/e-invoicing` (1,070),
+`forter/trusted-agentic-commerce-protocol` (1,062), `akretion/nfelib` (1,074), `bagisto` (1,078),
+`Sylius` (1,069), `marlon-agents/reforma-tributaria-mcp` (1,072), `phpcfdi/sat-ws-descarga-masiva` (1,106),
+`phpcfdi/cfdi-sat-scraper` (1,106), `eclipxe13/CfdiUtils` (1,111) — **plus `medusa` (1,402, preamble) and
+`sped-nfe` (8,851, concatenation), which return the canonical value for the reasons given in `T34-3`/`T34-4`.**
+🔵 **Cumulative across the fleet this constant now stands on 35 distinct owners in three industries.**
+
+### 🔴 `T34-8` — THE REACHABILITY WITNESS PAID OFF THREE TIMES, TWICE ON LETTER CASE ALONE — AND THE PACKAGE MANIFEST NAMES THE PATH YOU ARE GUESSING AT
+
+My first sweep failed to find a licence file for `akretion/nfelib`, `frappe/erpnext` and
+`woocommerce/woocommerce` — three repositories that unmistakably have one.
+
+| Repo | Naive verdict | Witness | Resolution |
+|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | "no licence" | `README.md` 200 / 7,442 B | **`license.txt` — lowercase.** GPL-3.0, 35,149 B |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | "no licence" | `README.md` 200 / 5,389 B | **`license.txt` — lowercase.** GPL-2.0, 19,288 B |
+| [akretion/nfelib](https://github.com/akretion/nfelib) | "no licence" | `README.md` 200 / 17,537 B · `pyproject.toml` 200 / 3,483 B | **`pyproject.toml` contains `license-files = ["MIT-LICENSE"]`.** Fetched that exact path: MIT, 1,074 B, canonical |
+
+📌 **THE NEW RULE, AND IT BEATS ENUMERATING FILENAMES: READ THE PACKAGE MANIFEST. IT DECLARES THE LICENCE FILE
+BY PATH.** `pyproject.toml`, `composer.json`, `package.json` and `*.gemspec` all carry such a field.
+`nfelib`'s licence sits at `MIT-LICENSE` — a name absent from this fleet's seven-path probe list and from the
+next seven anyone would guess — **and the manifest stated it outright.** ⚠️ **Two of the three were lowercase
+`license.txt`: `media` pass 96 called `default_branch` the most repeated defect in its KB's history; in mine the
+rival is FILENAME CASE. Probe case-insensitively, then read the manifest, and only then declare an absence.**
+
+### 🔵 `T34-9` — THE BADGE AUDIT, SCORED THE WAY `T96-1` SAYS TO SCORE IT
+
+Adopting pass 96's distinction — the badge answers *"under what licence is this REPOSITORY released?"*, the
+invariant certifies *"is this FILE canonical licence text?"* — and scoring 15 repositories where the two could
+disagree: **8 RIGHT, 4 WRONG, 1 UNINFORMATIVE, 1 BADGE-ONLY, 1 WRONG-AND-DANGEROUS.**
+
+🟢 **Every `NOASSERTION` on a split, dual or concatenated file was RIGHT**: `medusa`, `PrestaShop`, `vendure`,
+`sped-nfe`, `phoss-smp`, `visa/trusted-agent-protocol`, `brasilnfe-mcp`. **GitHub declines to name a licence
+precisely when no single licence governs, and that is the correct answer.** The four WRONG are the opposite
+error — a clean, single, well-known licence that went unrecognised: `akretion/factur-x` (BSD),
+`gflohr/e-invoice-eu` (WTFPL), and the two Apache **short-form notices** (`louisaxel-ambroise/epcis` 560 B,
+`stateset/stateset-icommerce` 240 B), which name Apache-2.0 without reproducing it. 🔴 **The
+WRONG-AND-DANGEROUS case is the only one that can cost a client money: `agent-central-mcp` badged `MIT` over a
+modified grant (`T34-3`). A badge that says "I don't know" is safe. A badge that says "MIT" when the text says
+"Metadata" is not.**

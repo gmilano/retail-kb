@@ -2006,3 +2006,48 @@ missing inference.** That is the single most concrete data-supply finding of the
 inspection of a running schema, and a field can exist in a module outside the core repository. `G33-13`
 **`Odoo`'s 65 allergen hits were not read** — I did not check whether they are a product field, a POS feature
 or test fixtures.
+
+## 2026-12-10 (pass 34) — platforms for the fiscal-interchange plane: the platform records the sale, but the document the state actually requires is produced by a module whose licence is STRICTER than the platform it plugs into
+
+**Measured 2026-12-10.** The question a studio has to answer on this plane is not "which commerce platform?"
+but **"which platform can already emit a legally valid fiscal document in my client's country, and under what
+licence does THAT part ship?"** Those are different questions with different answers, and the second one is
+where the engagement is won or lost.
+
+| Platform | Platform licence (read from bytes) | Fiscal capability on this plane | Licence of the FISCAL part |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) 56,427★ | **LGPL-3.0**, 43,529 B | ✅ The deepest LATAM coverage of any open platform. Brazilian NF-e/NFC-e, service invoices, the 2026 IBS/CBS reform | 🔴 **AGPL-3.0** — [OCA/l10n-brazil](https://github.com/OCA/l10n-brazil) is **stricter than Odoo's own LGPL-3.0.** A hosted client deployment built on it is a network-copyleft question, not a shrink-wrap one |
+| [frappe/erpnext](https://github.com/frappe/erpnext) 42,045★ | **GPL-3.0**, `license.txt`, 35,149 B | ✅ India GST e-invoicing and IRP registration in-tree | **GPL-3.0** — same licence as the platform; no separate module to audit |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) 1,179★ | **Apache-2.0**, grant `c3716932c584`/7,717 | ⚠️ Accounting and invoicing primitives, **no country fiscal localisation** | **Apache-2.0 throughout.** 🥇 **The only platform on this plane that is permissive end-to-end — and it is permissive precisely where it is also incomplete** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) 37,737★ | ⚠️ **MIT + Enterprise carve-out** | ❌ No first-party fiscal document; plugin territory | MIT for the core; `ENTERPRISE-LICENSE.md` governs the EE materials |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) 9,281★ | ⚠️ **OSL-3.0 core / AFL-3.0 modules** | ⚠️ Strong FR/ES/LATAM module market for invoicing, mostly third-party | **AFL-3.0 for modules** — the carve-out is the *reason* the module market exists |
+| [vendurehq/vendure](https://github.com/vendurehq/vendure) 8,647★ | ⚠️ **GPL-3.0 or Vendure Commercial Licence** | ❌ No fiscal localisation | Dual by election — **a client who will not take GPL-3.0 must buy the VCL** |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) 10,628★ | **GPL-2.0**, `license.txt`, 19,288 B | ⚠️ Largest SMB footprint in EMEA/LATAM; fiscal via paid third-party plugins | GPL-2.0 inherited from WordPress |
+| [saleor/saleor](https://github.com/saleor/saleor) 23,650★ | **BSD-3-Clause**, 1,562 B | ❌ No fiscal localisation | BSD-3 throughout |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) 8,579★ | **MIT**, `eaf9b7a559ea`/859 | ❌ Agency-built per project | MIT throughout |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) 28,520★ | **MIT**, `eaf9b7a559ea`/859 | ⚠️ India/MENA install base, GST extensions third-party | MIT core |
+| [spree/spree](https://github.com/spree/spree) 15,884★ · [solidusio/solidus](https://github.com/solidusio/solidus) 5,349★ | **BSD-3-Clause** (1,628 B / 1,579 B) | ❌ No fiscal localisation | BSD-3 throughout |
+
+### 🥇🥇 The finding: on this plane the permissive platforms are the ones that cannot do the job
+
+**Rank the platform layer by fiscal capability and the licence mode inverts.** The two platforms that can
+actually emit a statutory document for a real jurisdiction — **Odoo (LATAM) and ERPNext (India)** — are
+**LGPL-3.0 and GPL-3.0**, and Odoo's fiscal module is **AGPL-3.0, stricter than Odoo itself**. The six
+permissive platforms (OFBiz, Saleor, Spree, Solidus, Sylius, Bagisto) have **no country fiscal localisation
+between them**.
+
+📌 **So "pick a permissive platform" and "pick a platform that is already compliant" are, on this plane,
+mutually exclusive instructions.** A studio that resolves this by reflex will resolve it wrongly. The honest
+options are three, and they should be put to the client in these terms:
+
+1. **Take the copyleft and keep the compliance.** Odoo + `l10n-brazil`, accepting AGPL-3.0 on the fiscal module.
+   Cheapest path to a working Brazilian NFC-e today.
+2. **Take a permissive platform and buy or build the fiscal layer**, wiring in a permissive interchange library
+   (`nfelib` MIT, `CfdiUtils` MIT, `ZUGFeRD-csharp` Apache-2.0) behind the platform's invoice hook. More work;
+   leaves the client's own code unencumbered.
+3. **Take OFBiz** if the client wants ASF governance and a single Apache-2.0 licence across the whole stack, and
+   budget the fiscal localisation as new build.
+
+⚠️ **Do not present option 1 as "open source, no licence issues". `OCA/l10n-brazil` is AGPL-3.0 and a retail
+client's commerce deployment is reached over a network.** That is exactly the clause AGPL-3.0 exists to trigger,
+and it is the single most expensive thing on this page to discover late.
