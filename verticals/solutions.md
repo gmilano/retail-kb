@@ -2087,3 +2087,41 @@ likely to be reused across clients. A gate implemented as an **OPA policy bundle
 portable across Saleor (BSD-3), Medusa (MIT core) and OFBiz (Apache-2.0) and does not inherit any of their
 terms. A gate implemented as an Odoo module or an ERPNext app does inherit them. **That single architectural
 choice is worth more than the platform comparison above.**
+
+## Pass 36 (2026-12-11) — the platform layer for product identification, and the two PIM platforms a studio would have picked by reputation are the two it must not pick by licence
+
+**The question this section answers:** a client needs product master data — GTINs, GPC classification, GDSN
+publication, Digital Link resolution. Which real, customisable platform do you start from, and what does its
+licence let you do?
+
+| Platform | What it does on this plane | License — established how | Stars | Can a studio build a client deliverable on it? |
+|---|---|---|---|---|
+| **Akeneo PIM** ([akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev)) | The reference open-source **Product Information Management** system. Holds the attributes, families, and classification that GDSN publication is built from. | 🥇 **OSL-3.0**, found **only** in `composer.json`. **No LICENSE file at 8 probed paths**; GitHub API reports `NOASSERTION` | 1,054 | ⚠️ **Not without legal review.** OSL-3.0 is OSI-approved but is a **strong copyleft with an external-deployment trigger** and is **GPL-incompatible**. Reputation says "the open PIM"; the licence says "get advice". |
+| **Pimcore** ([pimcore/pimcore](https://github.com/pimcore/pimcore)) | PIM/MDM plus DAM and CMS. The other platform every RFP names. | **Pimcore Open Core License (POCL)** — bespoke, 24,927 B, "Last Update: June 2025"; `composer.json` declares `proprietary` | 3,896 | 🔴 **No, not as open source.** This is a bespoke open-core agreement, **not an OSI licence**. Treat as commercial software with source available. |
+| **Odoo** ([odoo/odoo](https://github.com/odoo/odoo)) | ERP with product, inventory and barcode modules; the usual ERP answer in this KB. | **LGPL-3.0** — first declarative sentence of a 43,529 B file that also *names* AGPL, GPL, commercial and proprietary | 56,444 | 🟡 **Yes, at arm's length.** LGPL means your *modules* can stay separate; **do not statically bind or fork the core** into proprietary code. Default branch is **`20.0`**. |
+| **Saleor** ([saleor/saleor](https://github.com/saleor/saleor)) | API-first commerce platform; holds the product catalogue and variants. | **BSD-3-Clause**, read from bytes (1,562 B) | 23,654 | 🟢 **Yes.** The most permissive serious platform on this plane and the cleanest procurement answer. |
+| **Medusa** ([medusajs/medusa](https://github.com/medusajs/medusa)) | Modular commerce backend; good fit for a custom till/ordering layer. | **MIT with an Enterprise Edition carve-out** (`ENTERPRISE-LICENSE.md`) | 37,749 | 🟢 **Yes for the MIT core** — but *enumerate* what you use. The carve-out is real and the API reports `NOASSERTION`. Confirms pass 35's finding independently. |
+| **Fuyuko** ([tmjeee/fuyuko](https://github.com/tmjeee/fuyuko)) | A genuine open-source **MDM/PIM**, the only small one that exists. | **LGPL-3.0** — 7,652 B / `e3a994d82e64` | 55 | 🟡 Copyleft, and **no push since 2023-03-06**. Read it for the data model; do not deploy it. |
+
+### 🔧 A correction to how this file has recommended PIM
+
+🔴 **Both of this plane's reputationally obvious choices — Akeneo and Pimcore — fail a naive procurement
+check, and they fail it *invisibly*.** Neither has a LICENSE file the GitHub API can classify. A studio that
+screens dependencies by `license.spdx_id` sees `NOASSERTION` on both and will either reject them (losing a
+legitimate OSI-approved option in Akeneo) or wave them through as "probably MIT" (shipping OSL-3.0 or a bespoke
+commercial agreement into a client's stack). **Neither outcome is acceptable, and the screen cannot tell them
+apart.** The manifest channel — `composer.json`'s `license` field — settled both in one request each.
+
+🟢 **The defensible recommendation for this plane:** catalogue and commerce on **Saleor (BSD-3)** or the
+**Medusa MIT core**; ERP integration with **Odoo (LGPL) at arm's length via its module boundary**; and for PIM
+specifically, **either license Akeneo commercially or build the attribute model yourself on Saleor** — because
+the thing a PIM actually stores on this plane, the GPC classification and the GDSN attribute set, **is GS1's
+licensed vocabulary and is not yours to redistribute regardless of which platform holds it** (`T36-1`).
+
+### Gaps at the platform layer — searched, not there
+
+- **No open-source GDSN data pool exists.** Publishing to GDSN means a commercial data pool or GS1 itself;
+  three genuine GDSN repos exist, all libraries, two unlicensed and last pushed 2017.
+- **No platform ships GPC classification data.** They ship the *field*; the *values* are licensed from GS1.
+- **No open-source Digital Link resolver is bundled in any of the six platforms.** It is always a separate
+  service — which is why `Pattern 155` wires one in rather than configuring one.

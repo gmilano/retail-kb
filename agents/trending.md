@@ -11,6 +11,51 @@ updated: 2026-12-11
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-11 — pass 36: the agent layer on the product-identification plane is abundant and MIT, and the thing it cannot ship is the vocabulary — plus a canonical MIT grant that names no licensor
+
+**The plane:** GS1's **identifier and vocabulary** layer (GTIN, company prefix, GPC, GDSN, GLN, SSCC), chosen
+because `GDSN`, `GPC`, `GLN`, `SSCC` and `Global Product Classification` each returned **0 occurrences in this
+KB** before this pass. Full write-up: `intel/trends.md` §1–13, findings `T36-1`…`T36-9`.
+
+🥇 **The inversion worth carrying: on this plane the CODE is free and the VOCABULARY is closed.** Twelve real
+agent-facing repositories, eleven licences read as bytes, nine of them MIT. What none of them supplies is a
+GTIN, a prefix or a GPC brick — the GS1 IP Policy grant is **royalty-free, perpetual, irrevocable AND
+non-sublicensable, non-transferable**. ⇒ **Usable, not shippable.** `Pattern 154` is the architecture that
+survives that: vocabulary as a runtime-loaded, client-licensed asset, never vendored.
+
+| Status | Agent / repo | License (read from bytes) | Stars | Push | Note |
+|---|---|---|---|---|---|
+| New to this KB | [mcgarrah/gs1_gpc_python](https://github.com/mcgarrah/gs1_gpc_python) | MIT — 1,073 B, body `fe2a9817987f` | 2★ | 2026-04-26 | 🥇 **The only licensed GPC repository on GitHub.** The other two are unlicensed at 8 probed paths. |
+| New to this KB | [louisaxel-ambroise/gs1-digitallink-resolver](https://github.com/louisaxel-ambroise/gs1-digitallink-resolver) | MIT — 1,076 B, body `fe2a9817987f` | 2★ | **2026-12-11** | A Digital Link resolver pushed the day this pass ran. |
+| New to this KB | [gs1/2d-barcode-generator](https://github.com/gs1/2d-barcode-generator) | Apache-2.0 — 11,357 B, folded **byte-equal to canonical** | 8★ | 2026-05-29 | The standards body's own Sunrise-2027 generator. |
+| New to this KB | [Evebury/Evebury.Gs1.Message](https://github.com/Evebury/Evebury.Gs1.Message) | MIT — 1,069 B, body `fe2a9817987f` | 4★ | 2026-08-17 | ⚠️ **Grant is canonical; the copyright line is literally `Copyright (c) [year] [fullname]`.** See below. |
+| New to this KB | [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) | MIT — 1,087 B, body `fe2a9817987f` | 2★ | 2026-11-13 | Dependency-free Go AI parser + CLI. |
+| Re-verified | [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 | 54★ | 2026-12-08 | Alive; default branch `main`. Still the keystone parser. |
+
+🟢 **The MIT invariant held 9/9 — and that CORRECTS pass 35 of this very file.** Pass 35's entry was titled
+"the MIT grant-body invariant earns its keep by FAILING". Measured under the published rule (strip the title
+line and the one `^Copyright (c)` line, collapse whitespace), **nine MIT files from nine unrelated owners all
+fold to 1,020 B / `fe2a9817987f`, across EIGHT distinct raw sizes (1,063–1,087 B)**. 📌 **Pass 35's
+`gorules/zen` was a non-canonical grant: the instrument was right and the repo was wrong. An invariant that
+flags a bad file is working, not broken.**
+
+🔴 **`T36-4`, the finding that should change every studio's licence check: the body digest is STRUCTURALLY
+BLIND to a missing licensor.** `Evebury.Gs1.Message` has a byte-perfect canonical MIT grant and an unfilled
+copyright template. The digest rule *deletes* the attribution line, so it cannot see the defect — and a licence
+naming no licensor has no identifiable grantor. ⇒ **Two checks: hash the body, and separately assert the
+attribution line holds a year and a name.** One line of code, and nobody in this fleet was running it.
+
+✅ **`Pattern 153` was EXECUTED, closing `G35-8` — a 12-pass-old accusation that this fleet ships recipes
+unrun.** No third-party install (the environment denied `pip install`), just `python3 -I`. 🥇 **Running it
+caught a defect on the first attempt: my own fixture `40700719` was wrong — the correct GTIN-8 check digit for
+payload `4070071` is 7.** The engine was right, the test data was wrong, and nothing but execution finds that.
+Final 8/8, plus 8/10 agreement against `enorganic/gtin`'s published vectors (both disagreements correct).
+
+⚠️ **Discovery warning for anyone working this plane: every acronym of the vocabulary layer is contaminated.**
+`GPC` = 4,875 and collides with **W3C's "Global Privacy Control"** — two standards bodies, three letters;
+`GLN` = 933 with **0 of the top 4 on-plane**; `SSCC` = 772, matched **inside `SSCCE`**. Clean: `GTIN` (826,
+≈1.1×) and `EPCIS` (273). Noise series **#94–#100**; `POS` = **933,915**, a new fleet record.
+
 ## 2026-12-11 — pass 35: the only open-source code on retail's hardest real-time duty was written by the regulator, and the licence file the fleet's own method told me to read gave the OPPOSITE of the right answer
 
 **Measured 2026-12-11.** The plane: the restricted-substance retail gate — explosives precursors, drug

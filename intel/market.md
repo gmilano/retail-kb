@@ -1587,6 +1587,34 @@ priority (KPMG); one aggregator puts active deployment at **58 % in 2026**, up 1
 estimates for North American retail AI **disagree materially** (≈$5.90 bn regional vs $12.66 bn-by-2031) — quote
 the range or neither.
 
+#### Pass 36 (2026-12-11) — the product-identification plane: the most machine-readable identifier estate on earth, governed by a deadline that is not a law
+
+**The opportunity, stated precisely:** North America has near-universal GTIN coverage and the deepest POS
+estate, and the date everyone is selling against — **Sunrise 2027** — 🔴 **is not a legal mandate.** It is a
+retailer-driven readiness milestone: the goal is that retail POS systems can scan GS1 2D barcodes by **end of
+2027**, and GS1 US itself frames it as readiness rather than a requirement to retire linear barcodes. **No US
+law requires a particular barcode symbology on a grocery pack.** Vendor material using the word "mandate" is
+marketing, and a studio that repeats it will be corrected by the client's own regulatory team.
+
+**Why that makes the engagement better, not worse.** A voluntary milestone with a hard date and no enforcement
+produces exactly one reliable artefact: **a claim**. One credible analysis argues the 2027 test is
+**self-attested scanner capability**, not installed base of 2D codes on packs. ⇒ **Sell the reconciliation
+between the attestation and the live lane** — the client's POS fleet inventory against real scan results, lane
+by lane, symbology by symbology — using `gs1/gs1-syntax-engine` (Apache-2.0) as the parser and `Pattern 153`'s
+validator. **That is a measurable deliverable with a defensible number at the end of it, and it does not depend
+on any regulator acting.**
+
+**The structural constraint to price in:** the identifiers themselves are **licensed, not owned**. A GS1 US
+company prefix was listed at **$250 + $50/yr (up to 10 products)** and **$750 + $150/yr (up to 100)** as of
+October 2026, and 🔴 **a lapsed prefix can be deactivated and eventually reassigned to another company** ⇒ **a
+GTIN is not a stable primary key** (`Pattern 154`). In a region with decades of accumulated product history,
+that is a data-migration line item, not a footnote.
+
+⚠️ **Do not name retailers on current evidence (`G36-5`).** The claim that Kroger is the first major US
+retailer scanning 2D at checkout is **single-source** from one trade article and could not be corroborated; a
+readiness tracker lists Walmart with **no publicly documented production lane**, and Target with **no located
+public commitment**. Sell the method, not a logo slide.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3383,6 +3411,40 @@ software**. Digitising it is a small, concrete, demonstrable engagement — and 
 provisions apply from **2 August 2026** and reach customer-facing retail AI, including UK retailers serving EU
 customers.
 
+#### Pass 36 (2026-12-11) — the product-identification plane: the only region where the identifier duty is statutory, and the only one where public law may compel a private vocabulary
+
+**EMEA is the one region on this plane with a real legal instrument, and it is ESPR** (Regulation (EU)
+2024/1781). Measured state, all **secondary** (`G36-1` — `eur-lex.europa.eu` is blocked to this session):
+
+- The Commission was required to stand up the **central Digital Product Passport registry by 2026-07-19** — an
+  infrastructure deadline on the Commission, not on business. One secondary source reports it **opened
+  2026-07-20**, with **Implementing Regulation (EU) 2026/1778 effective 2026-08-06**.
+- 🟢 **The battery passport, 2027-02-18, is the first product-specific obligation with a fixed date.** It is
+  the only date on this plane a studio can safely scope a deadline-driven engagement to.
+- **Harmonised standards were cited in the Official Journal on 2026-07-15** (Implementing Decision (EU)
+  2026/1736), reportedly covering six of eight standards, with **EN 18219 / EN 18220** named for Digital Link
+  resolution.
+- Other categories carry **indicative** adoption years only; as of June 2026 **no product-specific delegated
+  act had been adopted**, with iron and steel reported first and textiles, aluminium, tyres, furniture and
+  mattresses following 2027–2029, each typically with an 18-month transition after adoption. ⇒ **Everything
+  except batteries is unpriceable today.**
+
+🔴 **The finding that makes EMEA strategically distinct, and it is a question rather than a fact (`G36-3`):
+vendor guides assert that every in-scope product must carry a *GS1* Digital Link QR code and that other formats
+fail Article 10. That is interpretation; the regulation text was not reachable.** But if it is correct, then
+**EU public law compels the use of a vocabulary that GS1 licenses on a royalty-free, NON-SUBLICENSABLE,
+non-transferable basis to its own beneficiaries** (`T36-1`). **That is a genuinely novel regulatory shape — a
+statutory duty dischargeable only through a private membership licence — and it is worth a dedicated pass.**
+
+**The engagement:** a **DPP data-readiness audit** scoped to the battery deadline, built on
+`openepcis/openepcis-dpp-ready` (Apache-2.0, already in this KB) and `odal-node/dpp-core` (Apache-2.0, pass 8),
+with the Digital Link layer from `Pattern 155`. 📌 **Put the `G36-3` licensing risk in the proposal, not in the
+retrospective** — a client who discovers mid-build that compliance requires a GS1 membership they do not hold
+will blame the integrator.
+
+⚠️ **Non-EU EMEA was not reached**, and **Africa and the Middle East remain unmeasured for a twelfth
+consecutive pass** (`G36-7`). This section is EU intelligence labelled EMEA, and the label overstates it.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5097,6 +5159,38 @@ posture (KPMG) is consistent with that: a client buys a capability, not a compli
 
 📌 **Do not lead with regulation in APAC on this plane.** Lead with the till and the catalogue, and attach the
 restricted-substance gate as one policy bundle among several (`Pattern 147`).
+
+#### Pass 36 (2026-12-11) — the product-identification plane: the most fragmented region, and the one place GS1's own numbers hand you the pitch
+
+🥇 **The best number of this pass comes from GS1's own FY25/26 General Assembly report, and it is a gap
+measurement rather than an adoption claim: 26 of the top 30 global retailers are engaged or implementing 2D in
+at least one country — and NO global retailer yet scans all three GS1 2D barcode types.**
+
+📌 **Read those two clauses together, because the engagement lives between them.** "Engaged in at least one
+country" and "capable across all symbologies" are different measurements, and the distance separating them is a
+**per-country, per-symbology capability matrix** that nobody has published. ⇒ **That matrix is the deliverable
+in APAC** — it is exactly the artefact a regional retailer needs before committing to a rollout sequence, and
+it is constructible from the client's own estate plus `gs1/gs1-syntax-engine` (Apache-2.0).
+
+**Country state, all secondary and uneven:**
+- **No national retail barcode mandate was found in China, India or Japan.** Adoption here is
+  **industry-driven**, so sell to the brand owner or retailer and never against a regulator.
+- **China:** Lawson is named as a 2D implementer. A market report cites a 2027 full-chain traceability goal and
+  January-2026 GMP appendices enforcing electronic batch records for API shipments — ⚠️ **pharma-specific,
+  from a market-research source, and not confirmed against regulator text.**
+- **India:** GS1 India endorsed 2D as part of its sunrise strategy in **April 2025**; Mother Dairy is named as
+  an implementer. Barcoding is a **commercial** requirement rather than a general legal one, with export
+  pharmaceutical packaging separately mandated. ⚠️ A claimed "top-300-brand QR rule" has **no primary source**
+  and should not be quoted.
+- **Japan:** GS1 Japan planned a product-information platform for **March 2026** promoting 2D adoption for
+  traceability and sustainability. Pharma adoption is described as voluntary.
+- **Context:** e-commerce is reported at **24% of retail** across the region (China 28%, Japan 8%, India 1%),
+  above the world average — ⚠️ these figures are from a market-research PDF, not official statistics.
+
+⚠️ **The regional gap to be honest about:** APAC on this plane rests on **GS1's own programme reporting plus
+market-research summaries**. There is no instrument to sell compliance against, which means **every APAC
+engagement here is a commercial-efficiency case, not a regulatory one** — a weaker but more honest pitch, and
+one that should be priced as discretionary spend.
 
 ### LATAM
 
@@ -6964,6 +7058,39 @@ show critical technical and AI-adoption deficiencies, and one report has **38 %*
 with only **23 %** seeing measurable value. **The consumer-vs-platform gap is the widest of any region** — the
 same asymmetry as `intel/trends.md` #2, at its regional extreme.
 
+#### Pass 36 (2026-12-11) — the product-identification plane: LATAM is AUTHORING this standard, and it has the highest measured penetration anywhere
+
+🥇 **Lead with the inversion, because it is measured and it is the opposite of the region's usual framing in
+this KB's competitors: 98% of products sold in stores across Mexico carry a GS1 barcode** — the highest
+identifier penetration recorded anywhere in this pass — **and the global Retail POS 2D Implementation Guideline
+(Release 1.1, December 2025) was CO-AUTHORED by GS1 Brasil and GS1 México staff.**
+
+📌 **LATAM is writing this standard, not receiving it.** That is the same shape pass 33 found on the
+front-of-pack warning-label plane, where LATAM legislated first and the rest of the world was still arguing.
+**Two independent planes, same finding: on retail product rules, LATAM is upstream.** A studio that opens a
+LATAM engagement by explaining international best practice has the direction of travel backwards.
+
+**The commercial consequence of 98% penetration is counter-intuitive and it is the actual engagement:** a
+saturated linear-barcode base is simultaneously the asset and the obstacle. Every pack already carries an
+identifier, so there is no identification problem to solve — the problem is **migration** to 2D at scale across
+a base that works today and has no legal reason to change. ⇒ **Sell 2D migration execution**, sequenced by
+category and lane, to grocery and pharmacy chains. **Sell it as shelf-life, batch control and recall
+precision**, which are the benefits LATAM operators have already demonstrated:
+- **Parla Deli (Brazil)** reported a **50% reduction in food waste** after implementing QR codes with GS1
+  Digital Link.
+- **Jaú Serve (Brazil)** uses 2D codes to control bakery batches and expiry dates.
+- Named FY26/27 programme implementers include **Courmayeur Domaine (Nestlé, Brazil)** and **Cerveza Charro
+  (Mexico)**.
+
+These are operator-side outcomes with named firms, which is a stronger reference story than any region above.
+
+⚠️ **The gap most worth closing next pass (`G36-4`): Brazil's NF-e and Mexico's CFDI product-identification
+rules were not reached.** Given that LATAM leads on penetration and that this KB's pass 34 already mapped the
+fiscal-interchange plane, **the intersection — whether the fiscal document constrains the product identifier —
+is the obvious next question and may be where the statutory duty in LATAM actually lives.** Scope it in
+discovery; do not price it. ⚠️ **No LATAM identifier *mandate* was found**, so as in APAC the case here is
+commercial, not regulatory — but unlike APAC it comes with named operators and a number.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -8629,3 +8756,106 @@ and the Middle East** (not reached at all, tenth consecutive pass — on this pl
 Egypt, two mature regimes); **China and Korea** (never searched for a fiscal instrument); **Argentina, Peru,
 Ecuador and Bolivia**; **any LATAM AI regulation** (none located in any search); and **any enforcement action,
 fine or penalty on this plane in any region** (`G34-7`).
+
+## Market size — pass 36 addendum
+
+🔴 **No market size exists for the product-identification plane, and this addendum exists to say so rather
+than to supply one** (`G36-9`). Searched and found only adjacent measurements:
+
+- **Barcode scanner / mobile computer market** reports and **track-and-trace solutions** market reports exist
+  and run to 2031–2035. ⚠️ **They measure hardware and enterprise software spend, not the identifier or
+  vocabulary layer.** Quoting one as "the GS1 market" would be a category error.
+- **GS1's own programme reporting** gives engagement counts, not money: **26 of the top 30 global retailers
+  engaged or implementing 2D in at least one country, and no global retailer yet scanning all three 2D barcode
+  types** (FY25/26 General Assembly report).
+- The only *prices* established this pass are **GS1 US prefix licence fees** — **$250 + $50/yr** (up to 10
+  products) and **$750 + $150/yr** (up to 100), listed October 2026 — and ⚠️ **the single-GTIN price is
+  contradicted across sources** ($30 one-time vs $50/yr), so it must not be quoted (`G36-2`).
+
+📌 **The defensible framing for a deck: size this plane by the CLIENT's own estate, not by an industry figure.**
+Number of GTINs under management × prefix renewal exposure × POS lanes to be made 2D-capable. Those are three
+numbers the client already has, and they are real.
+
+## Regional-insert pointer — pass 37
+
+Measured **after** writing this pass, by re-reading the file — not predicted. All values are `wc -l`,
+**1-indexed**; note that `read().split(chr(10))` yields one more element than `wc -l` (a phantom trailing
+empty string), and that `wc -l` counts **newlines**, so an unterminated final line is not counted at all.
+**This file ends with a newline** (verified).
+
+| Marker | Line before pass 36 | Line after pass 36 (MEASURED) |
+|---|---|---|
+| `### North America` | 108 | 108 |
+| `### EMEA` | 1,590 | **1,618** |
+| `### APAC` | 3,386 | **3,448** |
+| `### LATAM` | 5,101 | **5,195** |
+| `## Globant positioning` | 6,967 | **7,094** |
+| EOF | 8,631 | **8,861** |
+
+⚠️ **These six numbers were re-read from the file AFTER writing. My own pre-write predictions were 1,620 /
+3,447 / 5,193 / 7,091 / 8,810 — wrong by 2, 1, 2, 3 and 46 lines respectively.** 📌 **That is the entire
+argument for measuring instead of predicting: the EOF estimate alone was off by 46 lines, and a pass trusting
+it would insert into the middle of this addendum.**
+
+⇒ **PASS 37 INSERTS AFTER LINES 1617 / 3447 / 5194 / 7093**, applied **bottom-up** (EOF → LATAM → APAC → EMEA
+→ NA) so that earlier insertions do not move later targets. Each regional insert point is `(next header) − 1`.
+🔴 **Assert the expected heading at every point before writing, and verify afterwards by walking each new block
+UP to its region header in code.** I verified 4/4 that way this pass.
+
+📌 **Before trusting any of the above, re-run the cheap percentage test** — `grep` the previous pass id and
+print each hit's offset as a percentage of file length. For pass 36 it gave **96–98% in the five EOF-appending
+files** (`agents/top.md`, `repos/foundations.md`, `verticals/solutions.md`, `intel/trends.md`,
+`compose/patterns.md`), **0.2–0.3% in the two PREPENDING trending logs**, and **four interior hits
+(17/37/58/79%) in this file**. Two lines of Python, and the only thing standing between a pass and writing
+itself into the wrong end of eight files.
+
+## Citability & gaps — pass 36 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every repository, licence, star count, default branch and push date in `agents/top.md` and
+  `repos/foundations.md` for pass 36.** 25/25 addresses resolved with `git ls-remote --exit-code` (one invented
+  slug correctly dead); 11 of 12 agent-table licences read as **bytes** from `raw.githubusercontent.com` on the
+  repo's actual default branch.
+- **The MIT grant-body invariant: 1,020 B / `fe2a9817987f`, 9/9 across 8 distinct raw sizes**, under the rule
+  published beside it in `intel/trends.md` §3.
+- **The GPL-3.0 byte-delta diagnosis** (`T36-6`) and **the Apache APPENDIX-completion finding** (`T36-2`) — both
+  derived in code from files read as bytes, both reproducible from the published method.
+- **All census counts and contamination ratios** (noise series #94–#100), taken with two invented negative
+  controls at exactly 0.
+- **`Pattern 153` was executed**, and its 8/8 result plus the fixture defect it caught are reproducible.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- **Every legal date, licence term and price in this pass is SECONDARY.** `ref.gs1.org`, `www.gs1.org`,
+  `www.gs1us.org` and `eur-lex.europa.eu` were refused on **both** channels (`curl` HTTP 000 /
+  `connect_rejected`, `WebFetch` `ENOTFOUND`). **Twelfth consecutive fleet pass with no primary source.**
+- **The single-GTIN price** — sources contradict (`G36-2`).
+- **Whether ESPR legally requires a GS1 carrier specifically** — vendor interpretation only (`G36-3`). **This
+  is the most commercially consequential open question on the plane.**
+- **Retailer names on Sunrise 2027** — Kroger single-source, Walmart undocumented, Target not located
+  (`G36-5`).
+- **The claimed Indian "top-300-brand QR rule"** and the **China 2027 traceability / Jan-2026 GMP** items —
+  market-research sources, no regulator text.
+- **APAC e-commerce share figures** (24% regional; China 28%, Japan 8%, India 1%) — market-research PDF.
+- **`media`'s BSD-3 constant 1,423 B / `70435d703f5e`** — not reproducible under six plausible rules
+  (`T36-7`); and **my own 1,420 B / `a11806f5afda` is n=1 and is NOT offered as an invariant.**
+
+### 🪦 Declared gaps of this pass
+
+`G36-1` no primary legal/standards text (allowlist, 12th pass) · `G36-2` single-GTIN price contradicted ·
+`G36-3` ESPR↔GS1 carrier requirement unresolved · `G36-4` Brazil NF-e / Mexico CFDI not reached ·
+`G36-5` US retailer claims uncorroborated · `G36-6` healthcare's 35,129 B GPL file not re-read ·
+`G36-7` Africa and Middle East unmeasured, 12th consecutive pass · ✅ **`G36-8` CLOSED in-pass** (recipe
+executed) · `G36-9` no market size for this plane.
+
+### 🔧 Hygiene of this pass
+
+Four regional blocks appended at the end of their own region as `#### Pass 36 (2026-12-11) — …`, prose with
+bold labels, **no `#####` sub-blocks**; three `##` addenda appended at EOF. **Drift audit run and reported
+either way: before writing, all four regions read pass 35 — none lagged, none was misfiled — and all four now
+read pass 36.** ⚠️ **One real defect inherited and now repaired: pass 35 wrote its four regional blocks but
+left NO `## Market size — pass 35 addendum`, `## Regional-insert pointer — pass 35` or `## Citability & gaps
+— pass 35 addendum` at EOF**, so this file's EOF addenda jumped 34 → 36. **Pass 35's regional content is
+intact; only its EOF trio is missing, and it is not reconstructed here** — recorded so nobody reads the gap as
+corruption.

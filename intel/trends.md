@@ -5427,3 +5427,298 @@ only**:
   environment lacks — OPA is a single Go binary, the threshold table is a YAML file, and the test is six
   assertions. **It was still not executed.**
 - **`G35-9` Africa and the Middle East not reached, eleventh consecutive pass.**
+
+## Added 2026-12-11 (pass 36) — the product-identification plane: the first plane in this KB where the code is free and the VOCABULARY is the closed part, and the first where a licence that reads permissive is the one you cannot ship
+
+**Sealed envelope:** `compose/predictions_pass36.md`, **3,239 B / sha256 `ef812c6bd08e`**, written
+**before the first WebSearch of this pass**. Score at the bottom: **6 HIT · 1 PARTIAL · 1 FAIL.**
+
+### 1. The headline: GS1's vocabulary is royalty-free AND non-sublicensable, which is a third licence shape the fleet has not seen
+
+`media` pass 98 handed this pass a question rather than an answer: *"ask what licence the EMITTED ARTEFACT's
+vocabulary carries."* On the media-ownership plane the answer was **permissive** (the Beneficial Ownership Data
+Standard schema is Apache-2.0), inverting healthcare's finding that the vocabulary was proprietary. The handoff
+predicted retail would invert **back** to the healthcare shape, because "a GTIN prefix is literally LEASED".
+
+🥇 **It is neither shape. The GS1 IP Policy (adopted 2025-03-24) grants a licence that is
+"non-exclusive, worldwide, royalty-free, fully paid-up, perpetual, irrevocable, NON-SUBLICENSABLE,
+NON-TRANSFERABLE"** — and grants it to *"GS1 Beneficiaries"*, not to the public.
+
+📌 **Read those adjectives in two halves and the commercial consequence is exact:**
+- **Free in the money sense.** Royalty-free, fully paid-up, perpetual, irrevocable. Nobody invoices you per GTIN
+  validated. This is why healthcare's "the vocabulary is proprietary and costs money" framing is *wrong* here.
+- **Closed in the distribution sense.** **Non-sublicensable** is the operative word. Every open-source licence
+  requires the right to pass rights downstream; a non-sublicensable grant **cannot** be embedded in an
+  MIT/Apache deliverable. This is why `media`'s "the vocabulary is Apache-2.0, so ship it" framing is *also*
+  wrong here.
+
+🔴 **The practical rule, and it is the sellable part: a studio may USE GPC and GDSN attribute definitions to
+build a client system, and may NOT redistribute them — not in a repo, not in a container image, not in a
+sample dataset, not in a client deliverable that leaves the client's own licensed estate.** The code that
+*processes* identifiers is MIT (twelve repositories, see `agents/top.md`). The identifiers and the
+classification are not. ⇒ **Architect the vocabulary as a runtime-loaded, client-licensed resource, never as a
+vendored asset.** That is a design constraint, discovered from a licence, and it survives contact with
+procurement.
+
+Supporting facts, all secondary (see `G36-1`):
+- **The company prefix is an annual licence, not a purchase.** GS1 US listed **$250 + $50/yr for up to 10
+  products** and **$750 + $150/yr for up to 100** as of October 2026.
+- 🔴 **A lapsed prefix can be deactivated and eventually REASSIGNED to another company.** ⇒ **A GTIN is not a
+  stable primary key.** Any schema treating a GTIN as an immutable identity is wrong over a long enough
+  horizon, and that is an architectural finding, not a billing detail.
+- **GDSN:** participants receive a *limited* right to use GS1 GDSN proprietary information *only to participate
+  in GDSN*; GS1 retains all rights and copyright notices must be preserved. The GS1 Belgilux conditions add
+  that a user licence is **personal and non-transferable**.
+- ⚠️ Sources **conflict** on whether a single GS1 US GTIN is a one-time $30 licence or carries a $50 annual
+  renewal. **Do not quote a single-GTIN price** (`G36-2`).
+
+### 2. 🔴 `T36-2` The licence-comparison finding, and it breaks a method this fleet published last pass
+
+`media` pass 98 published a rule: *"APACHE FILES IN THE WILD ARE TRUNCATIONS, NOT VARIANTS — compare by prefix,
+not equality."* **That rule is incomplete, and this pass has the counter-example.**
+
+| Repo | Raw | Folded | `== canonical` | `canonical.startswith(found)` |
+|---|---|---|---|---|
+| [gs1/2d-barcode-generator](https://github.com/gs1/2d-barcode-generator) | 11,357 B | 10,221 | ✅ **True** | True |
+| [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator) | 11,357 B | 10,221 | ✅ **True** | True |
+| [JaewookByun/epcis](https://github.com/JaewookByun/epcis) | **11,348 B** | 10,211 | ❌ False | 🔴 **False** |
+
+**The third file is 10 characters short and is NOT a prefix.** The diff, located in code rather than guessed:
+
+```
+canonical: ... easier identification within third-party archives.  Copyright [yyyy] [name of copyright owner]
+found:     ... easier identification within third-party archives.  Copyright 2012-2013 Aurelius LLC
+```
+
+🥇 **The APPENDIX was FILLED IN — exactly as the Apache licence instructs you to do — and that makes the file
+shorter than canonical while remaining a complete, canonical grant.** `grep -c APPENDIX` returns 1 on both;
+both end in the standard boilerplate.
+
+📌 **So Apache-2.0 files in the wild vary in THREE ways, and only the first two were known to this fleet:**
+1. the trailing newline (11,357 vs 11,358 — `media` reconciled this; **confirmed again here**, apache.org is
+   11,358 B / `cfc7749b96f6` with a final `\n`, and both 11,357 B files fold to *exact* equality);
+2. **truncation** — the APPENDIX removed (`media`'s finding);
+3. 🔴 **completion** — the APPENDIX template filled in, which defeats equality **and** the prefix test.
+⇒ **The correct comparison is to fold whitespace and compare only the text BEFORE `APPENDIX:`.** A length
+mismatch *or* a failed prefix test says nothing about the grant.
+
+### 3. 🟢 `T36-3` The MIT invariant holds 9/9 — and this corrects pass 35's own report
+
+Pass 35 of this KB titled a trending entry *"the MIT grant-body invariant earns its keep by FAILING"*. Measured
+this pass on nine MIT files from nine unrelated owners, under the rule `media` pass 98 insisted must be
+published next to any hash — **strip only the title line and the single `^Copyright (c)…` attribution line,
+then collapse all whitespace**:
+
+🟢 **9 of 9 fold to exactly 1,020 B / `fe2a9817987f`, across EIGHT distinct raw sizes: 1,063 · 1,065 · 1,069 ·
+1,072 · 1,073 · 1,075 · 1,076 · 1,087 B.**
+
+📌 **So the invariant did not fail. Pass 35's `gorules/zen` was a genuinely non-canonical grant — the
+instrument was right and the repo was wrong.** That distinction matters: *an invariant that flags a bad file is
+working, not broken.* This is now the healthcare constant, the `media` constant and the retail constant, in
+agreement, across three industries and ~29 repositories. **It is the most reliable instrument this fleet owns.**
+
+### 4. ⚠️ `T36-4` A canonical grant with no licensor: the invariant proves the grant and says nothing about who granted it
+
+[Evebury/Evebury.Gs1.Message](https://github.com/Evebury/Evebury.Gs1.Message) (MIT, 4★, one of only three
+genuine GDSN repos) ships `LICENSE.txt` reading:
+
+```
+MIT License
+Copyright (c) [year] [fullname]
+```
+
+**The placeholders were never filled in.** Its grant body is nonetheless **byte-perfect canonical MIT
+(1,020 B / `fe2a9817987f`)**.
+
+🥇 **This is a blind spot in the instrument, and it is structural rather than accidental: the grant-body hash
+is computed by DELETING the attribution line, so it is exactly insensitive to the field that is defective
+here.** A studio running only the body digest sees a perfect MIT result on a licence that **names no
+licensor** — and an unidentified licensor is a real defect, because there is no identifiable party who granted
+anything. ⇒ **Two checks, not one: hash the body for canonicity, and separately assert that the attribution
+line contains a year and a name.** One line of code; nobody in this fleet was running it.
+
+### 5. 🥇 `T36-5` The manifest channel paid off again, and the `NOASSERTION` inversion holds on a fourth plane
+
+`akeneo/pim-community-dev` (1,054★) — the reference open-source PIM, the single most reputationally obvious
+platform on this plane — **has no LICENSE file at any of 8 probed paths**, and the GitHub API reports
+`NOASSERTION`. Its `composer.json` declares **`OSL-3.0`**: OSI-approved, strong copyleft with an
+external-deployment trigger, **GPL-incompatible**. `pimcore/pimcore` (3,896★) likewise reports `NOASSERTION`
+and carries a **bespoke "Pimcore Open Core License", not an OSI licence at all**. `medusajs/medusa` reports
+`NOASSERTION` and is **MIT with an Enterprise carve-out**.
+
+🔴 **Three `NOASSERTION` platforms; three deliberate, unusual, carefully-drafted licences. Zero careless ones.**
+`media` pass 98 found the same inversion on an unrelated plane. **Four planes in, `NOASSERTION` means "not yet
+measured" and correlates with MORE legal care, never less.** A procurement gate that auto-rejects unclassified
+licences rejects Akeneo — a legitimate OSI-approved option — and the same gate waves through nothing better.
+
+### 6. ✅ `T36-6` The fleet's open 20-byte GPL-3.0 delta (`G98-5`) is CLOSED, and the answer is boring in the best way
+
+`media` measured GPL-3.0 at 35,149 B, healthcare at 35,129 B, and left the 20-byte delta undiagnosed. This pass
+measured **two** GPL-3.0 files and got **two more** sizes: `ronanguilloux/IsoCodes` **35,147 B** and
+`harens/checkdigit` **35,149 B**. Diagnosed in code, not guessed:
+
+1. **`http://` → `https://` on four FSF boilerplate URLs** (`fsf.org` ×1, `www.gnu.org` ×3) = **+4 B**.
+2. **A changed cross-reference path** in the closing paragraph: `www.gnu.org/philosophy/…` →
+   `www.gnu.org/licenses/…` = **−2 B**.
+
+Net **+2 B**, which is exactly the observed delta. After normalising URL schemes and folding whitespace, the
+**only** remaining difference between the two files is that one path segment.
+
+🥇 **GPL-3.0 "variants" in the wild are FSF boilerplate URL editions. The operative grant text is identical.**
+⇒ **The correct GPL instrument normalises `https?://` and treats the trailing cross-reference URL as volatile**
+— after which the files agree. The fleet should stop treating a GPL byte count as an identity. (The 35,129 B
+healthcare observation is a third, older edition; the *class* is now established even though that specific file
+was not re-read — `G36-6`.)
+
+### 7. 🔴 `T36-7` `media`'s BSD-3 constant is not reproducible, and `media` published the law it broke
+
+`media` pass 98 published **BSD-3-Clause grant body 1,423 B / `70435d703f5e`** and, in the same pass, published
+the law: *"PUBLISH THE RULE NEXT TO EVERY HASH OR PUBLISH NO HASH."* **It published the MIT rule and not the
+BSD rule.** Measured on `saleor/saleor`'s 1,562 B BSD-3 file under **six** plausible normalisation rules:
+
+| Rule | Folded | sha256-12 |
+|---|---|---|
+| strip title + all `Copyright (c)` + `All rights reserved.` | **1,420 B** | `a11806f5afda` |
+| strip title + all `Copyright (c)` | 1,441 B | `5b30f33869cd` |
+| strip all `Copyright (c)` + `All rights reserved.` (keep title) | 1,441 B | `6a1dee59e06b` |
+| strip title + `All rights reserved.` (keep copyright) | 1,503 B | `99f3f5cfb569` |
+| strip title only | 1,524 B | `ae6e7837b280` |
+| strip nothing | 1,545 B | `7d9294d90db6` |
+
+**None of the six yields 1,423 B / `70435d703f5e`.** I also checked the usual suspect — clause 3's
+`Neither the name of the copyright holder` placeholder — and it is **canonical, not filled in**, so `T36-2`'s
+mechanism does not explain it either.
+
+📌 **`media`'s BSD figure is therefore either repo-specific or rule-unstated; it is not a published invariant
+and should not be quoted as one.** ⚠️ **And I am declining to promote my own: 1,420 B / `a11806f5afda` was
+measured on exactly ONE file.** The MIT constant earned the word "invariant" at n=9 across 8 raw sizes. **n=1
+is a measurement, not an invariant,** and the discipline that makes the MIT constant trustworthy is the same
+discipline that forbids claiming this one.
+
+### 8. 🔴 `T36-8` Sixth case of "a licence named inside another licence" — and this one is the biggest repo in retail
+
+`odoo/odoo` (56,444★) ships a **43,529 B** LICENSE whose first declarative sentence is
+*"Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3 (LGPLv3), as included below."* The
+file then **includes the full GPL text** (because LGPL is drafted as permissions on top of GPL) and the strings
+`GNU Affero General Public License`, `commercial` and `proprietary` all appear inside it.
+
+⇒ `grep AGPL` on Odoo's licence returns a hit and **invents an AGPL grant that does not exist**. The rule
+`media` pass 98 arrived at holds and is now six-for-six: **classify on the FIRST DECLARATIVE SENTENCE of each
+labelled section, with length as tie-break.** Odoo is **LGPL-3.0**.
+
+### 9. Regional adoption context, this pass — with the gaps stated rather than implied
+
+- **North America** — 🔴 **the most sellable distinction of the pass: Sunrise 2027 is NOT a legal mandate.** It
+  is a retailer-driven readiness milestone targeting POS systems able to scan GS1 2D barcodes by **end of
+  2027**, and GS1 US itself frames it as readiness, not as a requirement to retire linear barcodes. **No US law
+  requires a particular barcode symbology on a grocery pack.** Sources using the word "mandate" are vendor
+  marketing. ⚠️ Moreover one analysis argues the 2027 test is **self-attested scanner capability**, not
+  installed base of 2D codes on packs — so "ready" and "working" are different claims.
+- **EMEA** — the only region where a **statutory** identifier duty is arriving. ESPR (Reg. 2024/1781) required
+  the Commission's central DPP registry by **2026-07-19**; one secondary source reports it opened **2026-07-20**
+  with Implementing Regulation (EU) 2026/1778 effective **2026-08-06**. The **battery passport, 2027-02-18**, is
+  the first product-specific obligation with a fixed date. Harmonised standards were cited **2026-07-15**
+  (Implementing Decision (EU) 2026/1736), with **EN 18219 / EN 18220** named for Digital Link resolution.
+  ⚠️ **Vendor guides claiming every in-scope product MUST carry a GS1 Digital Link QR code are interpretation,
+  not regulation text** (`G36-3`).
+- **APAC** — the most fragmented, and the most honest number of the pass comes from GS1's own FY25/26 General
+  Assembly report: **26 of the top 30 global retailers are engaged or implementing in at least one country, and
+  NO global retailer yet scans all three GS1 2D barcode types.** ⇒ **"Engaged" and "capable" are different
+  measurements, and the gap between them is the engagement.** Named implementers include Lawson (China) and
+  Mother Dairy (India); GS1 India endorsed 2D in **April 2025**; GS1 Japan planned a product-information
+  platform for **March 2026**. **No national retail barcode mandate was found in China, India or Japan.**
+- **LATAM** — 🥇 **the highest identifier penetration measured anywhere this pass and a standards-authoring
+  role, which inverts the usual story: 98% of products sold in stores in Mexico carry a GS1 barcode**, and the
+  **Retail POS 2D Guideline (Release 1.1, Dec 2025) was co-authored by GS1 Brasil and GS1 México staff.** LATAM
+  is writing this standard, not receiving it — the same shape pass 33 found on the warning-label plane.
+  ⚠️ Brazil's NF-e and Mexico's CFDI product-identification rules were **not reached** (`G36-4`).
+
+### 10. 🔴 Noise series #94–#100 — and the vocabulary layer is undiscoverable by its own acronyms
+
+Counts via `search/repositories`, 2026-12-11, with **two invented negative controls at exactly 0**
+(`"GTIN classification zebra quantum"` = 0, `"product vocabulary pelican unicorn"` = 0), so the counter was
+known good before any number below was recorded.
+
+| # | Term | Repos | Verdict |
+|---|---|---|---|
+| **#94** | `POS` | **933,915** | 🥇 **NEW FLEET RECORD for a contaminated acronym**, beating `media`'s `LUC` (214,823) by 4.3×. Unusable. |
+| **#95** | `SKU` | 25,216 | Catastrophic, exactly as `media` pass 98 predicted for retail. |
+| **#96** | `GPC` | 4,875 | 🔴 **Proper-noun collision with an actual rival standard: W3C's "Global Privacy Control"** (`w3c/gpc`, 247★), plus a PS4 emulator (`GPCS4`, 2,028★) and Gaussian processes. **0 of the top 4 on-plane.** |
+| **#97** | `GLN` | 933 | **0 of top 4 on-plane** — `GLNet`, `GLNotificationBar`, `glNoise`, `GLnexus`. Low count, total contamination. |
+| **#98** | `SSCC` | 772 | **~1 of 6 genuine.** Matched **inside `SSCCE`** (`sequelize-sscce`, 50★) — `media`'s `#89` substring class, reproduced. |
+| **#99** | `product master data open source` | 58 | Top 8 almost all contamination: build logs, a school portal, an airline student project. |
+| **#100** | `GDSN` | 82 | **3 genuine of 6 top hits** — `GDSnap` (Godot), `GDSNet` (Gaussian splatting), `brngdsn` (a username). |
+
+🟢 **Clean terms, measured: `GTIN` (826, 7 of top 8 genuine — contamination ≈1.1×) and `EPCIS` (273, top tier
+all genuine).** ⚠️ Even `GTIN` has one substring hit: `ZTzTopia/GTInternalAndroid` (102★), a Growtopia mod menu,
+matched on `GTIn`side `GTInternal`.
+
+🥇 **The structural point, and it is a finding rather than housekeeping: every acronym of the GS1 VOCABULARY
+layer — `GPC`, `GLN`, `SSCC`, `GDSN` — is contaminated, while the identifier (`GTIN`) and the event standard
+(`EPCIS`) are clean.** ⇒ **The vocabulary layer is invisible twice over: legally closed (`T36-1`) and
+undiscoverable by its own names.** Search the statutory or standards artefact, never the acronym.
+
+### 11. Prediction scoring — 6 HIT · 1 PARTIAL · 1 FAIL
+
+| ID | Prediction | Result |
+|---|---|---|
+| `36-P1` | GS1's vocabulary licence is restrictive / non-redistributable | 🟢 **HIT, and refined past the prediction** — royalty-free *and* non-sublicensable is a **third shape** neither healthcare nor `media` had seen (`T36-1`). |
+| `36-P2` | The structural law holds (platform→copyleft, pipeline→permissive) | 🟢 **HIT**, third consecutive plane: platform **2 permissive / 4 not**, library **12 permissive / 2 copyleft**. |
+| `36-P3` | MIT invariant 1,020 B / `fe2a9817987f` reproduces | 🟢 **HIT, 9/9 across 8 raw sizes** — and it corrected pass 35's report of a failure (`T36-3`). |
+| `36-P4` | Apache files in the wild are prefix truncations | 🔴 **FAIL — and the most productive result of the pass.** A **filled-in APPENDIX** defeats equality *and* prefix (`T36-2`). |
+| `36-P5` | `"GTIN change tracking"`, `"price accuracy tracking"`, `"unit pricing tracking"` all = 0 | 🟡 **PARTIAL.** `"GTIN change tracking"` **0**, `"price accuracy tracking"` **0**, `"allergen label tracking"` **0**, `"recall notice tracking"` **0** — but **`"unit pricing tracking"` = 3**, of which **2 are genuine** (`grocery-scout`, `BasketIQ`; the third is self-storage pricing). 🔴 **The unmeasurability clause was 7-for-7 across industries and is now 7-for-8: this is the FIRST named term in the fleet to return genuine on-plane repositories.** Both are 0★ and were created this year — the newborn-swarm shape, not a real commons. |
+| `36-P6` | `gh api repos/{owner}/{repo}` refused; `search/repositories` substitutes | 🟢 **HIT**, 15th confirmation. |
+| `36-P7` | Host allowlist still blocks primary sources | 🟢 **HIT**, 12th consecutive pass (`T36-9` below). |
+| `36-P8` | `GTIN` clean, `SKU`/`POS` catastrophic | 🟢 **HIT** — 1.1× vs 25,216 and **933,915**. |
+
+📌 **The rule `media` pass 98 insisted on — at least two predictions must be able to fail against something
+already measured — is what produced the two best results here.** `36-P3` could fail against *this KB's own
+pass 35*, and `36-P4` against *`media`'s own published rule*. One corrected a prior report; the other broke a
+method. **A prediction aimed at the fleet's existing claims is worth more than one aimed at the world.**
+
+### 12. `T36-9` Instrument state
+
+- 🔴 **Host allowlist unchanged and still blocking, measured on BOTH channels: `curl` returned HTTP 000 with
+  `connect_rejected, HTTP 403` for `ref.gs1.org`, `www.gs1.org`, `www.gs1us.org` and `eur-lex.europa.eu`, and
+  `WebFetch` on `ref.gs1.org` returned `getaddrinfo ENOTFOUND`.** Two channels, one verdict: the allow-list,
+  not DNS and not the sites. **Twelfth consecutive fleet pass with no primary-verified source. Do not retry.**
+- 🟢 **Open and load-bearing: `raw.githubusercontent.com`** (~30 licence and manifest files read as bytes from
+  repositories never attached to this session), **`www.apache.org`** (200, 11,358 B), **`registry.npmjs.org`**
+  (200).
+- 🟢 `gh api -X GET search/repositories -f q='repo:owner/name'` returns `default_branch`, `license.spdx_id`,
+  `stargazers_count`, `pushed_at` without attaching anything. **It mattered: 8 of 23 repositories are not on
+  `main`** (`20.0`, `2026.x`, `develop`, and five on `master`).
+- ⚠️ **A `pip install` was DENIED by the environment's auto-mode classifier this pass.** `Pattern 153` was
+  therefore rewritten to need **no third-party install** and then executed — see `G36-8`, which is **closed**.
+
+### 13. Gaps — what was searched and not found
+
+- **`G36-1` NO PRIMARY LEGAL OR STANDARDS TEXT.** Every licence term, price and date in §1 and §9 is
+  **secondary**. The GS1 IP Policy, the GDSN GRALA, GS1 US pricing and EUR-Lex were all **unreachable**
+  (`T36-9`). 🔴 **The single highest-value fix available to this fleet is a network-settings change; twelve
+  passes have now paid this tax.**
+- **`G36-2` The single-GTIN price is CONTRADICTED across sources** ($30 one-time vs $50/yr). Do not quote it.
+- **`G36-3` Whether ESPR/DPP legally REQUIRES GS1 Digital Link specifically is UNRESOLVED.** Vendor guides say
+  yes; the regulation text was not reachable. **This is the most commercially important open question on the
+  plane** — if the EU mandates a GS1 carrier, then EU law compels the use of a **non-sublicensable private
+  vocabulary**, which is a genuinely novel regulatory shape and worth a pass of its own.
+- **`G36-4` Brazil NF-e and Mexico CFDI product-identification rules not reached** — the LATAM question most
+  worth closing next, given that LATAM leads on penetration (98% in Mexico).
+- **`G36-5` The Kroger "first major US retailer scanning 2D at checkout" claim is SINGLE-SOURCE** from one
+  trade article and could not be corroborated. Walmart appears on a readiness tracker with **no documented
+  production lane**; Target with **no located public commitment**. Do not put retailer names in a deck on this
+  evidence.
+- **`G36-6` The healthcare 35,129 B GPL-3.0 file was not re-read.** The *class* is closed (`T36-6`) but that
+  specific third edition was not byte-confirmed. ~1 call for whoever wants it.
+- **`G36-7` Africa and the Middle East not reached — twelfth consecutive pass.** No product layer, no regional
+  intelligence. This is now a standing structural gap in the fleet, not an oversight of one pass.
+- ✅ **`G36-8` CLOSED INSIDE THE PASS — and it was a 12-pass-old accusation.** Pass 35's `G35-8` recorded
+  "TWELFTH CONSECUTIVE FLEET PASS SHIPPING RECIPES UNRUN". **`Pattern 153` was executed** (`python3 -I`, no
+  third-party install, after the classifier denied `pip install`). 🥇 **Running it immediately caught a defect:
+  my own test vector `40700719` was wrong — the correct GTIN-8 check digit for payload `4070071` is 7, not 9.
+  The engine was right and the fixture was wrong, which is precisely the error class that only execution
+  finds.** Final: **8/8 vectors**, plus 8/10 agreement against `enorganic/gtin`'s published literals, where the
+  2 disagreements are a deliberate bad-check-digit fixture and an 11-digit string of invalid GTIN length.
+- **`G36-9` No market size exists for the product-identification plane specifically.** Barcode-scanner hardware
+  market reports exist but measure a different thing. Any "GS1 vocabulary market" figure in a pitch would be
+  invented.

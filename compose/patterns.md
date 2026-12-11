@@ -6014,3 +6014,152 @@ Run before publishing any restricted-substance deliverable. Every check caught s
 5. **Bytes measured as bytes.** `zen` is 1,057 B and 1,049 chars; mixing the two drifts the arithmetic by 8.
 6. **Abbreviation contamination check on every discovery term.** `NPLEx` was **13/13 false**; the plane is only
    discoverable through its statutory artefact.
+
+## Pattern 153 — Validate GTINs and build Digital Link URIs, with the engine proven before it ships 🟢 EXECUTED
+
+**Status: RUN on 2026-12-11**, closing `G35-8` ("twelfth consecutive fleet pass shipping recipes unrun").
+Executed with `python3 -I` (3.13.18), **no third-party install** — the environment's classifier denied
+`pip install`, so the recipe was rewritten to need nothing but the standard library plus
+`raw.githubusercontent.com`.
+
+**Problem it solves:** every engagement on this plane starts by deciding whether an identifier is valid and
+turning it into the Sunrise-2027 artefact (a Digital Link URI). Teams reach for a library; the library is
+either GPL-3.0 ([ronanguilloux/IsoCodes](https://github.com/ronanguilloux/IsoCodes), 802★) or MIT-but-stale
+([PeterBrockfeld/BarcodeParser](https://github.com/PeterBrockfeld/BarcodeParser), 77★, no push since 2022).
+
+**The wiring:**
+1. **Check digit, 12 lines, no dependency.** GS1 mod-10: weights `3,1,3,1…` applied **right-to-left across the
+   payload** (the number *without* its check digit), then `(10 - sum % 10) % 10`.
+2. **Length gate before arithmetic.** Accept only `\d{8}|\d{12}|\d{13}|\d{14}`. This alone rejected
+   `01234567890` (11 digits) in the cross-check below.
+3. **Cross-check against a second, independent implementation's published vectors** — fetch
+   `tests/test_gtin.py` from [enorganic/gtin](https://github.com/enorganic/gtin) (MIT, 17★) and run your engine
+   over every numeric literal in it. **It is the only published vector set on this plane.**
+4. **Digital Link** — zero-pad the GTIN to 14, emit `https://id.gs1.org/01/{gtin14}`, append AI query params
+   (`10=` lot, `17=` expiry) only when present.
+
+**What execution actually produced:**
+- **8/8** vectors correct, **after** the run exposed a bad fixture: I had asserted `40700719` was a valid
+  GTIN-8. 🔴 **It is not — the correct check digit for payload `4070071` is 7, so the valid value is
+  `40700717`. The engine was right; my test data was wrong.** This is the error class that *only* execution
+  finds, and it is the whole argument for running recipes.
+- **8/10** agreement against `enorganic/gtin`'s literals. Both disagreements are correct behaviour: one is a
+  deliberate wrong-check-digit fixture (`02345678901281`, computed check 9), one is 11 digits long.
+- Emitted: `https://id.gs1.org/01/00075678164125?10=LOT42&17=271231`.
+
+⚠️ **What this pattern deliberately does NOT do: classify the product.** That needs GPC, which is licensed
+(`Pattern 154`).
+
+## Pattern 154 — Treat the GS1 vocabulary as a runtime-loaded client asset, never a vendored one
+
+**Problem it solves:** the single licensing trap on this plane, and it is invisible until a client's lawyer
+finds it in your repo. GS1's IP Policy grants a licence that is **royalty-free, perpetual, irrevocable — and
+NON-SUBLICENSABLE and NON-TRANSFERABLE**, to *"GS1 Beneficiaries"*. Every open-source licence requires passing
+rights downstream. **A non-sublicensable grant therefore cannot be embedded in an MIT or Apache deliverable.**
+
+**The architecture, which is the deliverable:**
+1. **Code tier — yours, permissive, shippable.** The twelve MIT/Apache libraries in `agents/top.md`. Vendor
+   freely.
+2. **Vocabulary tier — the client's, licensed, NEVER in your repo.** GPC bricks, GDSN attribute definitions,
+   the company prefix. Load at **runtime** from a path or service the **client** owns under the client's own GS1
+   membership.
+3. **The boundary is a config value, not a build step.** `GPC_DATASET_PATH` / `GDSN_POOL_URL`. If the
+   vocabulary can be removed by changing an env var, you have not redistributed it.
+4. **Use [mcgarrah/gs1_gpc_python](https://github.com/mcgarrah/gs1_gpc_python) (MIT, the only licensed GPC repo
+   on GitHub) as the IMPORTER, and ship the importer — not its output.**
+
+🔴 **The design consequence nobody expects, and it belongs in the data model review:** a lapsed GS1 prefix can
+be **deactivated and eventually reassigned to a different company**. ⇒ **A GTIN is not a stable primary key.**
+Key on an internal surrogate; store GTIN as a **time-bounded attribute** with `valid_from` / `valid_to`, not as
+identity. Any schema with `PRIMARY KEY (gtin)` is wrong on a long enough horizon.
+
+**The checks that prove compliance at review time:**
+- `git ls-files | grep -iE 'gpc|brick|gdsn'` → must return **only** code, never data.
+- No GPC CSV/JSON in the image: `docker history` and a `find` over the build context.
+- Sample/test fixtures use **synthetic** identifiers with valid check digits (`Pattern 153` generates them).
+
+## Pattern 155 — Resolve an identifier to authoritative product data, permissively, end to end
+
+**Problem it solves:** "scan the pack, show the customer the truth" — the actual Sunrise-2027 and DPP use case.
+None of the six platforms in `verticals/solutions.md` ships a resolver, so this is always composed.
+
+**The wiring, all permissive, all verified alive 2026-12-11:**
+1. **Parse the scan** → [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) (Apache-2.0, 54★,
+   the standards body's own; C with Java/C#/Python/JS bindings). Gives `(01)` GTIN, `(10)` lot, `(17)` expiry.
+2. **Validate** → `Pattern 153`'s engine, or [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) (MIT,
+   dependency-free Go) if the till is a Go binary.
+3. **Translate serialised ↔ web form** →
+   [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator)
+   (Apache-2.0, folded **byte-equal to canonical**).
+4. **Resolve** → [gs1/GS1_DigitalLink_Resolver_CE](https://github.com/gs1/GS1_DigitalLink_Resolver_CE)
+   (Apache-2.0, the standards body's own, in this KB since pass 8), or the lighter
+   [louisaxel-ambroise/gs1-digitallink-resolver](https://github.com/louisaxel-ambroise/gs1-digitallink-resolver)
+   (MIT, pushed 2026-12-11).
+5. **Catalogue behind it** → **Saleor** (BSD-3) or the **Medusa** MIT core. **Not Akeneo (OSL-3.0) or Pimcore
+   (bespoke POCL)** unless the client has licensed them — see `Pattern 157`.
+6. **Traceability events, if the engagement needs them** →
+   [JaewookByun/epcis](https://github.com/JaewookByun/epcis) (Apache-2.0, 51★) +
+   [RalphTro/epcis-event-hash-generator](https://github.com/RalphTro/epcis-event-hash-generator) (MIT) for the
+   canonical event hash.
+
+🟢 **Every component permissive; zero copyleft in the path.** The GPL-3.0 libraries on this plane
+(`IsoCodes`, `checkdigit`) are **avoidable** — which matters, because `IsoCodes` is the plane's star leader and
+the first thing a star-sorted search offers.
+
+## Pattern 156 — The licence probe this plane requires, in five facts
+
+**Problem it solves:** on this plane a studio reading `LICENSE` at HEAD on `main` reaches the wrong commercial
+conclusion in **four** distinct ways, all demonstrated in one afternoon (pass 36).
+
+**The five facts, in this order:**
+1. **The real default branch**, from `gh api -X GET search/repositories -f q='repo:owner/name'`. **8 of 23
+   repos this pass were not on `main`** (`20.0`, `2026.x`, `develop`, five `master`). Assume `main` and you get
+   404 and report "no licence" eight times.
+2. **The LICENSE file at ~8 candidate paths** (`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `license`, `COPYING`,
+   `LICENSE-MIT`, `LICENCE`, `LICENSE.rst`).
+3. **The manifest, when step 2 finds nothing** — `composer.json` / `package.json` / `setup.py`. 🥇 **This is the
+   ONLY channel that found Akeneo's `OSL-3.0`** and the only one that exposed Pimcore's `proprietary`
+   declaration.
+4. **The first declarative sentence of each labelled section** — never `grep`. Odoo's LICENSE contains the
+   strings `AGPL`, `GPL`, `commercial` and `proprietary`; it is **LGPL-3.0** (`T36-8`, sixth case in the fleet).
+5. **The folded grant-body digest** — strip the title and the single `^Copyright (c)` line, collapse
+   whitespace. **MIT ⇒ 1,020 B / `fe2a9817987f`, confirmed 9/9 this pass across 8 raw sizes.**
+
+**Plus two comparison rules this pass had to fix:**
+- **Apache-2.0: compare only the text BEFORE `APPENDIX:`.** Equality fails and the prefix test *also* fails
+  when a repo **fills the APPENDIX in**, as `JaewookByun/epcis` does — while its grant is canonical (`T36-2`).
+- **GPL-3.0: normalise `https?://` and treat the closing cross-reference URL as volatile.** The fleet's
+  "variants" are FSF boilerplate URL editions with identical operative text (`T36-6`).
+- ⚠️ **And run one check nobody in this fleet was running: assert the attribution line contains a year and a
+  name.** `Evebury/Evebury.Gs1.Message` ships a **byte-perfect canonical MIT grant** whose copyright line is
+  literally `Copyright (c) [year] [fullname]` — and the body digest is *structurally blind* to it, because the
+  rule deletes that very line (`T36-4`).
+
+## Pattern 157 — Sell the reconciliation, not the dashboard, and sell it against self-attestation
+
+**Problem it solves:** what to actually bill for on this plane, per region, given that the code is free.
+
+**North America.** 🔴 **Sunrise 2027 is not a legal mandate** — it is a retailer-readiness milestone for
+end-2027, and one credible analysis argues the test is **self-attested scanner capability**, not 2D codes on
+packs. ⇒ **Do not sell "compliance". Sell the reconciliation between what was attested and what scans in a
+live lane:** take the client's POS fleet inventory, the GS1 syntax engine (`Pattern 155` step 1), and a sample
+of real pack images, and produce a per-lane capability report. ⚠️ **Do not name Kroger, Walmart or Target in a
+deck** — all three claims are single-source or undocumented (`G36-5`).
+
+**EMEA.** The only region with a statutory duty arriving: ESPR's registry (reported live 2026-07-20) and the
+**battery passport on 2027-02-18**, with **EN 18219 / EN 18220** named for Digital Link resolution. ⇒ Sell the
+**DPP data-readiness audit** scoped to the battery deadline, because it is the only fixed date. 🔴 **But flag
+`G36-3` in the proposal: whether the law compels a *GS1* carrier specifically is unresolved, and if it does,
+the client is being compelled by public law into a non-sublicensable private vocabulary** — which is a
+procurement risk worth naming before they discover it.
+
+**APAC.** Use GS1's own General Assembly number as the opening slide: **26 of the top 30 global retailers
+engaged, and none yet scanning all three 2D barcode types.** ⇒ **The engagement is the gap between "engaged"
+and "capable"**, and it is a per-country, per-symbology matrix — exactly the deliverable nobody has. No national
+mandate exists in China, India or Japan, so sell to the **brand owner or retailer**, never against a regulator.
+
+**LATAM.** 🥇 **Lead with the inversion, because it is true and it flatters the client correctly: Mexico is at
+98% barcode penetration and GS1 Brasil + GS1 México staff CO-AUTHORED the global Retail POS 2D Guideline
+(Release 1.1, Dec 2025).** LATAM is writing this standard. ⇒ Sell **2D migration execution** — the saturated
+linear base is the asset and the obstacle — and sell it to grocery and pharmacy chains. ⚠️ Brazil NF-e and
+Mexico CFDI identifier rules are **unmapped** (`G36-4`); scope them in discovery, do not price them.

@@ -4307,3 +4307,68 @@ a precursor is.
 - **Do not let the gate depend on the network.** Wisconsin and Pennsylvania both allow a **written log fallback**
   when the tracking system is unreachable, which tells you the regulator already expects the connection to fail.
   Any design that refuses to sell when the API is down will be switched off by store managers in a week.
+
+## Pass 36 (2026-12-11) — the product-identification plane: foundations sorted by TIER, because the licence mode follows the tier again and the vocabulary tier has no licence to follow
+
+This pass tested the fleet's **structural law** — *platform tier skews copyleft, pipeline/library tier skews
+permissive* — on a third, unrelated plane (`media` pass 97 found 7/7 and 9/9; pass 98 found 2-vs-4 and 12-vs-1).
+**It holds, and the margin is wider here than on either previous plane.** Prediction `36-P2`, sealed before the
+first search in `compose/predictions_pass36.md`, scored a HIT.
+
+### Tier 1 — the pipeline/library tier: 12 permissive, 2 copyleft
+
+| Repo | License (read from bytes) | Stars | Last push | What it is |
+|---|---|---|---|---|
+| [JaewookByun/epcis](https://github.com/JaewookByun/epcis) | Apache-2.0 — 11,348 B ⚠️ **neither equal to nor a prefix of canonical: the APPENDIX is FILLED IN** (`T36-2`) | 51 | 2026-01-15 | Oliot EPCIS for GS1 EPCIS/CBV 2.0.0. The most-starred EPCIS repository, and the single most instructive licence file of this pass. |
+| [openepcis/openepcis-models](https://github.com/openepcis/openepcis-models) | Apache-2.0 — API-reported | 9 | 2026-12-09 | Java models for GS1 EPCIS 2.0 and CBV 2.0. The typed substrate under the whole openepcis family. |
+| [openepcis/openepcis-event-hash-generator](https://github.com/openepcis/openepcis-event-hash-generator) | Apache-2.0 — API-reported | 13 | 2026-12-02 | Generates the EPCIS 2.0 event hash ID. The Java counterpart to `RalphTro`'s Python one. |
+| [openepcis/epcis-testdata-generator](https://github.com/openepcis/epcis-testdata-generator) | Apache-2.0 — API-reported | 8 | 2026-12-03 | Generates valid EPCIS 2.0 / CBV 2.0 test events. **The piece most teams skip and then need.** |
+| [gs1/gs1-syntax-engine](https://github.com/gs1/gs1-syntax-engine) | Apache-2.0 — already measured in this KB (pass 8) | 54 | 2026-12-08 | The standards body's own AI element-string parser. Re-verified alive this pass; default branch `main`. |
+| [enorganic/gtin](https://github.com/enorganic/gtin) | MIT — 1,075 B / body `fe2a9817987f` | 17 | 2023-02-08 | GTIN parsing and validation, with the only published test-vector set on the plane. |
+| [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) | MIT — 1,087 B / body `fe2a9817987f` | 2 | 2026-11-13 | Dependency-free Go AI parser and CLI. |
+| [PeterBrockfeld/BarcodeParser](https://github.com/PeterBrockfeld/BarcodeParser) | MIT — 1,087 B / body `fe2a9817987f` | 77 | 2022-04-21 | GS1 barcode content handling. Most-starred MIT on the plane; **stale since 2022**. |
+| [lamoda/gs1-barcode-parser](https://github.com/lamoda/gs1-barcode-parser) | MIT — 1,072 B / body `fe2a9817987f` | 21 | 2026-10-27 | PHP GS1 DataMatrix parser, built to the official GS1 docs. |
+| [RalphTro/epcis-event-hash-generator](https://github.com/RalphTro/epcis-event-hash-generator) | MIT — 1,065 B / body `fe2a9817987f` | 10 | 2026-09-25 | The EPCIS canonical-form hash algorithm and prototype. |
+| [Evebury/Evebury.Gs1.Message](https://github.com/Evebury/Evebury.Gs1.Message) | MIT — 1,069 B / body `fe2a9817987f`, ⚠️ unfilled copyright template | 4 | 2026-08-17 | GDSN message validation for .NET. |
+| [mcgarrah/gs1_gpc_python](https://github.com/mcgarrah/gs1_gpc_python) | MIT — 1,073 B / body `fe2a9817987f` | 2 | 2026-04-26 | GPC → SQL importer. The only licensed GPC repo in existence. |
+| [ronanguilloux/IsoCodes](https://github.com/ronanguilloux/IsoCodes) | **GPL-3.0** — 35,147 B / `8ceb4b9ee5ad` | **802** | 2026-03-20 | 🔴 **The most-starred repository on this whole plane is COPYLEFT.** PHP validators for ISO/finance standards including GTIN. **Do not link this into a client's proprietary till.** |
+| [harens/checkdigit](https://github.com/harens/checkdigit) | **GPL-3.0** — 35,149 B / `3972dc9744f6` | 33 | 2024-01-11 | Check-digit library. Copyleft, and the second half of this pass's GPL byte-delta diagnosis (`T36-6`). |
+
+**12 permissive / 2 copyleft in the library tier — but the two copyleft ones include the plane's star leader
+(802★).** ⚠️ **The lesson a star-sorted search teaches you wrong:** rank this plane by stars and the first
+result is GPL-3.0. Rank it by licence and the top permissive library has 77★ and has not been pushed since
+2022. **There is no repository on this plane that is simultaneously popular, permissive and maintained** — pick
+two, and budget for the third.
+
+### Tier 2 — the platform tier: 2 permissive, 3 copyleft, 1 proprietary
+
+| Repo | License — and how it was actually established | Stars | Default branch | Last push |
+|---|---|---|---|---|
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** — 1,562 B read; grant body **1,420 B / `a11806f5afda`** under the rule stated in `T36-7` | 23,654 | `main` | 2026-12-11 |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT with a proprietary carve-out** — 1,402 B, first declarative sentence: *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md…"*. API says `NOASSERTION` | 37,749 | `develop` | 2026-12-11 |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** — 43,529 B. ⚠️ The file *names* AGPL, GPL, LGPL, "commercial" and "proprietary"; only the **first declarative sentence** settles it (`T36-8`). API says `NOASSERTION` | 56,444 | **`20.0`** | 2026-12-11 |
+| [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) | 🥇 **OSL-3.0 — found ONLY in `composer.json`.** No LICENSE file exists at **8 probed paths**, and the API says `NOASSERTION` (`T36-5`) | 1,054 | `main` | 2026-11-29 |
+| [pimcore/pimcore](https://github.com/pimcore/pimcore) | **Pimcore Open Core License (POCL)** — bespoke, 24,927 B `LICENSE.md`, "Last Update: June 2025"; `composer.json` declares `proprietary`. **Not an OSI licence** | 3,896 | **`2026.x`** | 2026-12-11 |
+| [tmjeee/fuyuko](https://github.com/tmjeee/fuyuko) | **LGPL-3.0** — 7,652 B / `e3a994d82e64` | 55 | `master` | 2023-03-06 |
+
+🔴 **Four of the six platforms are not freely embeddable, and the two leading product-information-management
+platforms specifically — Akeneo (OSL-3.0) and Pimcore (bespoke POCL) — are the two whose licences the GitHub
+API refuses to classify.** This is `media` pass 98's `NOASSERTION` inversion holding on a fourth plane: the
+repos the API cannot classify are the ones licensed most deliberately, not most carelessly.
+
+⚠️ **Default branches, measured not assumed: `20.0` (odoo), `2026.x` (pimcore), `develop` (medusa), `master`
+(fuyuko + six libraries), `main` (the rest).** A licence probe hard-coding `main` returns 404 on eight of the
+twenty-three repositories in this pass and reports "no licence" eight times.
+
+### Measured gaps — searched for, genuinely not there
+
+- **There is no open-source GDSN data pool.** `GDSN` returns **82** repos and the top tier is contamination
+  (`GDSnap`, a Godot screenshot library; `GDSNet`, a Gaussian-splatting paper; `brngdsn`, a username).
+  **Three are genuine** and two of those are unlicensed and last pushed in 2017.
+- **There is no open-source GPC classification dataset with a licence.** Three repos exist
+  (`mcgarrah/gs1_gpc_python` MIT, `mgh128/gpctool` and `grandSpecial/vec-gpc` both **unlicensed, probed at 8
+  paths each**). The data itself is GS1's and is not redistributable (`T36-1`).
+- **No open-source master-data/PIM repo exists outside the four platforms above.** The query
+  `product master data open source` returns **58** results of which the top eight are almost entirely
+  contamination — build-log repos, a school-management portal, an airline-booking student project. Recorded as
+  noise series **#99**, not as an absence of PIM software.

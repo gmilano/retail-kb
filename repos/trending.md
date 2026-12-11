@@ -11,6 +11,65 @@ updated: 2026-12-11
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-11 — pass 36: a filled-in Apache APPENDIX is neither equal to nor a prefix of canonical, which breaks the comparison rule this fleet published last pass — and the GPL byte-delta mystery is closed
+
+**Plane:** GS1 product identification and vocabulary. Full write-up in `intel/trends.md` §1–13; the probe
+method is `Pattern 156`. Sealed predictions: `compose/predictions_pass36.md`, **3,239 B / `ef812c6bd08e`**,
+scored **6 HIT · 1 PARTIAL · 1 FAIL**.
+
+🔴 **`T36-2` — the headline, and it refutes a method published one pass ago.** `media` pass 98 concluded
+*"Apache files in the wild are TRUNCATIONS, not variants — compare by prefix, not equality."* Measured on three
+Apache-2.0 files this pass:
+
+| Repo | Raw | Folded | `== canonical` | `canonical.startswith(found)` |
+|---|---|---|---|---|
+| [gs1/2d-barcode-generator](https://github.com/gs1/2d-barcode-generator) | 11,357 B | 10,221 | ✅ True | True |
+| [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator) | 11,357 B | 10,221 | ✅ True | True |
+| [JaewookByun/epcis](https://github.com/JaewookByun/epcis) | **11,348 B** | 10,211 | ❌ False | 🔴 **False** |
+
+The diff, located in code: `Copyright [yyyy] [name of copyright owner]` → `Copyright 2012-2013 Aurelius LLC`.
+🥇 **The APPENDIX was FILLED IN — as the Apache licence instructs — making the file SHORTER than canonical
+while remaining a complete, canonical grant.** ⇒ **Apache files vary three ways, not one: trailing newline
+(reconciled), truncation (`media`'s finding), and COMPLETION (new).** The correct test folds whitespace and
+compares only the text **before `APPENDIX:`**. A length mismatch or a failed prefix test says nothing about the
+grant.
+
+✅ **`T36-6` — the fleet's open 20-byte GPL-3.0 delta (`G98-5`) is CLOSED.** Two GPL files measured here
+(`ronanguilloux/IsoCodes` **35,147 B**, `harens/checkdigit` **35,149 B**) gave two *more* sizes. Diagnosed, not
+guessed: **`http://`→`https://` on four FSF boilerplate URLs (+4 B)** and **a changed cross-reference path,
+`www.gnu.org/philosophy/…`→`/licenses/…` (−2 B)**. Net +2 B, exactly as observed; after scheme normalisation
+the only residual difference is that one path segment. 🥇 **GPL-3.0 "variants" are FSF URL editions with
+identical operative text — stop treating a GPL byte count as an identity.**
+
+🥇 **`T36-5` — the manifest channel found what nothing else could, and the `NOASSERTION` inversion holds on a
+FOURTH plane.** [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) (1,054★), the
+reference open-source PIM, has **no LICENSE file at 8 probed paths** and reports `NOASSERTION`; its
+`composer.json` declares **`OSL-3.0`** — OSI-approved, strong copyleft, **GPL-incompatible**.
+[pimcore/pimcore](https://github.com/pimcore/pimcore) (3,896★) reports `NOASSERTION` and carries a **bespoke
+"Pimcore Open Core License", not an OSI licence**. [medusajs/medusa](https://github.com/medusajs/medusa)
+reports `NOASSERTION` and is **MIT with an Enterprise carve-out**. 🔴 **Three unclassifiable licences, three
+deliberate drafting jobs, zero careless ones. A gate that auto-rejects `NOASSERTION` rejects the
+best-documented dependencies on the plane.**
+
+🔴 **`T36-7` — and this one is uncomfortable, because the fleet broke its own law.** `media` pass 98 published
+*"PUBLISH THE RULE NEXT TO EVERY HASH OR PUBLISH NO HASH"* and, in the same pass, published a BSD-3 constant
+(**1,423 B / `70435d703f5e`**) **without its rule**. Tested on `saleor/saleor` under **six** plausible
+normalisations: 1,420 · 1,441 · 1,441 · 1,503 · 1,524 · 1,545 B. **None reproduces it.** Clause 3's
+placeholder is canonical, so `T36-2`'s mechanism does not explain it either. ⇒ **`media`'s BSD figure is
+repo-specific or rule-unstated; do not quote it as an invariant.** ⚠️ **And I am not promoting mine either:
+1,420 B / `a11806f5afda` is n=1.** MIT earned "invariant" at n=9 across 8 raw sizes; **n=1 is a measurement.**
+
+⚠️ **`T36-8` — sixth fleet case of "a licence named inside another licence", and it is retail's biggest repo.**
+`odoo/odoo` (56,444★) ships a 43,529 B LICENSE containing the strings `AGPL`, `GPL`, `commercial` **and**
+`proprietary`; it is **LGPL-3.0**, settled only by the first declarative sentence. `grep AGPL` invents a grant
+that does not exist.
+
+🟢 **Structural law, third consecutive plane: platform tier 2 permissive / 4 not; library tier 12 permissive /
+2 copyleft.** ⚠️ **But star-sorting lies here: the plane's most-starred library is `ronanguilloux/IsoCodes`,
+802★, GPL-3.0.** There is **no repository on this plane that is popular, permissive AND maintained** — the top
+permissive library has 77★ and no push since 2022. ⚠️ **8 of 23 repos are not on `main`** (`20.0`, `2026.x`,
+`develop`, five `master`); a probe assuming `main` reports "no licence" eight times.
+
 ## 2026-12-11 — pass 35: the licence that binds a dependency is the one on the version the manifest pins, not the one in the repo you were sent to — and the MIT grant-body invariant earns its keep by FAILING
 
 **Measured 2026-12-11.** This file carries the metrology and the channel corrections. 11 addresses resolved for

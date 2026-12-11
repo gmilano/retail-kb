@@ -2834,3 +2834,47 @@ and needs a lawyer.
 ⚠️ **The honest framing for a client:** on this plane a studio is not integrating an existing agent, it is
 building the first one. That is a larger engagement and a weaker reference story — say so before the pitch,
 not after.
+
+## Pass 36 (2026-12-11) — the product-identification plane: the agent layer is real and permissive, and the thing it cannot ship is the vocabulary
+
+**The plane:** the GS1 **identifier and vocabulary** layer — GTIN, company prefix, GPC classification, GDSN,
+GLN, SSCC — as distinct from GS1's *code*, which this KB has measured at length since pass 8. Chosen by
+measurement, not by search: `GDSN`, `GPC`, `GLN`, `SSCC` and `Global Product Classification` each returned
+**0 occurrences in this KB** on 2026-12-11.
+
+🥇 **The headline inverts this KB's usual shape. On most planes the code is missing and the law is clear; here
+the code is abundant and permissive, and the *vocabulary* is the closed part.** The agent layer below is
+twelve real repositories, overwhelmingly MIT, several pushed the day this pass ran. What none of them can give
+you is a GTIN, a company prefix or a GPC brick — those come from GS1 under a licence that is **royalty-free and
+non-sublicensable** (see `T36-1`).
+
+| Agent / Engine | Repo | License (read from bytes unless noted) | Stars | Last push | Role on this plane |
+|---|---|---|---|---|---|
+| GS1 GPC → SQL | [mcgarrah/gs1_gpc_python](https://github.com/mcgarrah/gs1_gpc_python) | MIT — 1,073 B raw, grant body **1,020 B / `fe2a9817987f`** | 2 | 2026-04-26 | Imports GS1 **Global Product Classification** data into SQL. 🥇 **The only licensed GPC repository on GitHub** — the other two are unlicensed (`T36-5`). |
+| GS1 2D Barcode Generator | [gs1/2d-barcode-generator](https://github.com/gs1/2d-barcode-generator) | Apache-2.0 — 11,357 B, folded **byte-equal to apache.org canonical** | 8 | 2026-05-29 | The standards body's own generator for 2D barcodes with AI syntax and Digital Link URIs. The Sunrise-2027 artefact, from the authority. |
+| EPC ↔ Digital Link translator | [openepcis/openepcis-epc-digitallink-translator](https://github.com/openepcis/openepcis-epc-digitallink-translator) | Apache-2.0 — 11,357 B, folded **byte-equal to canonical** | 7 | 2026-12-09 | Converts EPC URNs to GS1 Digital Link URIs and back. The adapter between the serialised world and the web-resolvable one. |
+| GS1 Digital Link resolver (GOTO) | [louisaxel-ambroise/gs1-digitallink-resolver](https://github.com/louisaxel-ambroise/gs1-digitallink-resolver) | MIT — 1,076 B, body `fe2a9817987f` | 2 | **2026-12-11** | A Digital Link–compliant resolver, **pushed the day this pass ran**. The lightweight alternative to GS1's own `Resolver_CE` (already in this KB since pass 8). |
+| gs1-digital-link (TS) | [QRSalt/gs1-digital-link](https://github.com/QRSalt/gs1-digital-link) | MIT — 1,063 B, body `fe2a9817987f` | 0 | 2026-09-30 | TypeScript parser/encoder for Digital Link URIs, written against the spec. 0★ — read it, don't depend on it. |
+| gs1-go | [galenzo17/gs1-go](https://github.com/galenzo17/gs1-go) | MIT — 1,087 B, body `fe2a9817987f` | 2 | 2026-11-13 | Dependency-free Go library **and CLI** for parsing and validating GS1 Application Identifiers. The dependency-free part is why it is here. |
+| gtin (Python) | [enorganic/gtin](https://github.com/enorganic/gtin) | MIT — 1,075 B, body `fe2a9817987f` | 17 | 2023-02-08 | Parses and validates GTINs. **Its test file is the only published cross-check vector set I found** — this pass used it to verify an engine (`Pattern 153`). Stale since 2023. |
+| BarcodeParser | [PeterBrockfeld/BarcodeParser](https://github.com/PeterBrockfeld/BarcodeParser) | MIT — 1,087 B (`LICENSE.md`), body `fe2a9817987f` | 77 | 2022-04-21 | Handles GS1 barcode contents. **The most-starred MIT library on this plane and the stalest — no push in ~4.6 years.** Vendor it or port it. |
+| gs1-barcode-parser (PHP) | [lamoda/gs1-barcode-parser](https://github.com/lamoda/gs1-barcode-parser) | MIT — 1,072 B, body `fe2a9817987f` | 21 | 2026-10-27 | GS1 DataMatrix parser for PHP, written against the official GS1 documentation. Alive, and the right choice in a PHP till stack. |
+| GS1 GDSN message validator | [Evebury/Evebury.Gs1.Message](https://github.com/Evebury/Evebury.Gs1.Message) | MIT — 1,069 B, body `fe2a9817987f` ⚠️ **copyright line is an UNFILLED TEMPLATE** | 4 | 2026-08-17 | .NET validator for **GDSN** GS1 messages — one of only three genuine GDSN repos on GitHub. **See `T36-4`: the grant is canonical, the licensor is literally `[year] [fullname]`.** |
+| EPCIS event hash generator | [RalphTro/epcis-event-hash-generator](https://github.com/RalphTro/epcis-event-hash-generator) | MIT — 1,065 B, body `fe2a9817987f` | 10 | 2026-09-25 | Computes the EPCIS 2.0 event hash. The canonical-form algorithm, which is what makes two traceability events comparable. |
+| SwiftGS1Barcode | [xremix/SwiftGS1Barcode](https://github.com/xremix/SwiftGS1Barcode) | MIT — **API-reported, not read from bytes this pass** | 30 | 2026-11-08 | GS1 barcode library and parser in Swift. The iOS-till option; alive. |
+
+**Twelve rows, twelve real repositories, every address resolved with `git ls-remote --exit-code` on 2026-12-11
+(25/25 live, with one invented slug correctly dead).** Eleven of the twelve licences were read as bytes from
+`raw.githubusercontent.com` on the repo's **actual default branch** — which was `master` for six of them and
+`main` for five, so a probe assuming `main` would have returned 404 six times.
+
+🟢 **Nine of these licences are MIT and all nine fold to the same grant body: 1,020 B / `fe2a9817987f`, across
+EIGHT distinct raw file sizes (1,063–1,087 B).** That is the healthcare/`media` constant reproduced
+independently on retail's own repositories — see `T36-3`, which also reconciles pass 35's report that this
+invariant had "failed".
+
+⚠️ **The honest framing for a client:** the hard part of this engagement is not the code. Twelve permissive
+libraries already parse, validate and resolve every identifier on this plane. The hard part is that the
+**identifiers and the classification are licensed, not owned** — your client rents them annually, cannot
+sublicense them, and can have a lapsed prefix **reassigned to someone else**. Design the data model around
+that, and say it before the pitch.
