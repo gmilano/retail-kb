@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -5291,3 +5291,139 @@ concatenation read byte by byte; both AGPL vintages reproduced on `OCA/l10n-braz
 separation (3.6–8.4 % vs 27.4 % and 87.9 %, no overlap); 27 live addresses and 6 correctly dead at rc=128,
 measured unpiped; the Vendure rename asserted by identical HEAD sha on both addresses; and the full census with
 two invented negative controls at exactly 0.**
+
+## Added 2026-12-11 (pass 35) — the restricted-substance retail gate plane: the first plane in this KB where the regulator is the only open-source author, and the first where the fleet's own licence method produced the wrong answer
+
+**The duty.** Certain substances may be sold to the general public only below a stated concentration or
+quantity, to a verified person, and a retailer that forms a suspicion must **refuse the sale** and **report it
+to the state within hours**. Explosives precursors, drug precursors (pseudoephedrine) and poisons. Unlike every
+other plane in this KB, the regulated artefact is **a decision taken at the till in real time**, not a document
+filed afterwards.
+
+**Virginity verified in code over the 8 KB files before researching:** `explosives precursor` 0, `2019/1148` 0,
+`suspicious transaction report` 0, `poisons act` 0, `siproquim` 0, `restricted substance` 0, `logbook` 0,
+`ammonium nitrate` 0, `hydrogen peroxide` 0, `chemical of security concern` 0, `3.6 g` 0 — **18 of 18 specific
+terms at zero**, with two invented negative controls also at 0 so the counter was known good. (`cofepris` 6 and
+`precursor` 1 are incidental mentions from the fiscal and landed-cost planes.)
+
+### 1. The headline: the only open-source code on this plane was written by the regulator
+
+`explosives precursor` returns **exactly one repository on GitHub** —
+`UKHomeOffice/explosives-precursors-poisons`, **MIT, 0★, pushed 2026-12-11**, the UK Home Office's own
+EPP-licence application form. **[measured]** Retailer-side tooling is a five-fold zero: `poisons licence` 0,
+`EPP licence` 0, `restricted substance point of sale` 0, `precursor quantity limit` 0, `meth precursor log` 0.
+**[measured]**
+
+🔵 **Why, and this is the transferable part.** Pass 34 explained a sparse commons by the *age* of the duty. That
+cannot explain this one: the US pseudoephedrine regime dates from **2005** and its commons is empty. **What
+differs is who the artefact is for.** An invoice is exchanged between two businesses, so a shared
+implementation pays both. A refusal is exchanged between a cashier and a police hotline — **your counterparty
+gains nothing from your code, so no commons forms.** *Prediction for the next plane, written down in advance:
+a duty whose artefact is consumed only by the state will show a near-zero commons regardless of the duty's age.*
+
+### 2. The arithmetic, which is the sellable part — and it is three incompatible shapes
+
+| Regime | Quantity shape | Deadline | Retention |
+|---|---|---|---|
+| **US (CMEA, pseudoephedrine)** | **3.6 g/day**, **9 g/30 days**, mass-based | **real-time stop-sale** at the till | state-dependent |
+| **EU (Reg. 2019/1148)** | **concentration limits** per Annex I | **24 hours** from forming the suspicion | **18 months** |
+| **UK (Poisons Act 1972 + 2023 Regs)** | **regulated vs reportable**, licence-conditioned | report; licence checked at sale | recorded on the licence itself |
+| **Canada (Precursor Control Regs)** | dealer-licence conditioned | **72 hours**, written | per regulation |
+| **Brazil (SIPROQUIM2)** | from **1 g / 1 mL, any concentration**; 141 products | **monthly** *Mapa de Controle* | per Portaria |
+| **Mexico (COFEPRIS)** | activity-based (`enajenación`) | **annual**, within 60 natural days of year end | per ley |
+
+⚠️ **Not citable:** every figure in that table is from secondary sources (see the source-grade note in
+`intel/market.md`) — trade guidance, law-firm summaries, state statute aggregators and government PDFs reached
+through search result text rather than the primary register. **The primary legal texts were not reachable from
+this environment** (`G35-1`).
+
+📌 **The commercial consequence of the table is the whole pitch:** mass-per-rolling-window (US),
+concentration-per-substance (EU), licence-conditioned (UK), and periodic-report (LATAM) cannot share a schema.
+A single "compliance engine" is the wrong sale. **A versioned, per-jurisdiction parameter table with an
+effective date is the right one** — `Pattern 148`.
+
+### 3. LATAM has the only operator-side code on earth for this plane, and the reason inverts the usual story
+
+`siproquim` returns **4 repositories, all genuine, all Brazilian**, one pushed **2026-12-10** — the day before
+this pass. **[measured]** Nothing comparable exists for NPLEx, for the EU contact points, or for the UK EPP
+regime. **Eighth consecutive pass in which LATAM is not last.**
+
+🥇 **And the cause is the duty's shape, not the region's maturity.** Brazil's obligation is a **monthly file**.
+The EU's is a **24-hour report** and the US's is a **real-time refusal**. **A monthly file is something one
+developer can finish; a real-time refusal is a system nobody builds speculatively.** The region with the least
+urgent duty has all the code. ⇒ *The commons forms around the deliverable it can actually complete* — which
+also retro-explains pass 33's finding that LATAM's warning-label commons existed while the EU's did not.
+
+🔴 **But it is not reusable:** three of the four carry **no licence at all**, the fourth is **GPL-3.0**. The
+LATAM lead is evidence of demand, not supply.
+
+### 4. The structural law holds again, and this time the copyleft is in the *abandoned* tier
+
+Permissive substrate, all measured this pass: OPA **Apache-2.0** 12,579★, Temporal **MIT** 25,013★, PaddleOCR
+**Apache-2.0** 94,188★, Tesseract **Apache-2.0** 77,878★, docTR **Apache-2.0** 6,457★, Camunda **Apache-2.0**
+4,256★, json-rules-engine **ISC** 3,154★. **7/7 permissive.** The plane's copyleft sits exclusively on
+**platforms** (ERPNext GPL-3.0, Odoo LGPL-3.0 core with AGPL modules, nopCommerce AGPL-plus-attribution) and on
+the **one abandoned repository** (`UKHomeOffice/hof`, GPL-2.0-or-later, stale at v10) **whose live successor is
+MIT**. **[measured]**
+
+### 5. 🔴 The licence finding that matters most, because it reverses a conclusion
+
+The MIT Home Office form depends on `hof ~24.7.1`. The repository that appears to hold `hof` publishes
+**GPLv2** (`LICENSE.md` 15,175 B, "any later version" ×2, `package.json` v10.0.1, `"license": "GPL-2.0"`). Read
+that way the answer is "commercially unusable". **It is wrong.** npm shows `hof` at **795 versions**, latest
+**24.7.2**, **relicensed to MIT at v12.0.0**, with `repository.url` pointing at a **different owner**
+(`UKHomeOfficeForms/hof`, MIT, 17★). The two addresses return **different HEAD shas**, so this is not pass 34's
+rename case — it is an abandoned pre-relicensing repository. **[measured]**
+
+📌 **Rule, amending this fleet's method:** for a package-managed dependency, the binding licence is the one on
+the **published version the manifest pins**, read from the **registry**. Full arithmetic in `repos/trending.md`
+`T35-1`; the grant-body invariant that caught a second problem is `T35-3`; the byte-vs-character correction is
+`T35-4`.
+
+### 6. Regional adoption context, this pass
+
+Placed by region, from this pass's four regional searches. All vendor/consultancy sourced and **directional
+only**:
+
+- **North America** — 74 % of consumer & retail CEOs call AI a top investment priority (KPMG survey); one
+  aggregator puts active deployment at 58 % in 2026, up 16 points YoY. Market-size estimates **disagree
+  materially** (≈$5.90 bn for the region vs a $12.66 bn-by-2031 projection) and should not be quoted as fact.
+- **EMEA** — McKinsey/EuroCommerce (June 2026) size the European retail AI opportunity at **€240–320 bn** and
+  find *scaling*, not starting, is the constraint. EU AI Act transparency provisions apply from **2 August
+  2026**, which reaches customer-facing retail AI.
+- **APAC** — Deloitte: APAC drives ~two-thirds of new global retail sales over five years; agentic-AI adoption
+  **29 % now → 76 % expected within two years**. Singapore favours voluntary, accountability-based AI governance.
+- **LATAM** — Adyen: **42 % of Mexican consumers** now use AI assistants when shopping, up from **15 %** a year
+  earlier. A Google Cloud/R/GA study reports **80 %** of major LATAM e-commerce platforms show critical
+  technical/AI deficiencies. **The gap between consumer uptake and platform readiness is the widest of any
+  region**, which is the same asymmetry trend #2 records — now at its regional extreme.
+
+### 7. Gaps — what was searched and not found
+
+- **`G35-1` NO PRIMARY LEGAL TEXT, and the cause is the network allowlist, not DNS.** `media` pass 97 diagnosed
+  this for six legal hosts; it holds here. Every figure on this plane is secondary. **This is the eleventh
+  consecutive fleet pass without a primary source and it will not be fixed by retrying — it needs a
+  network-settings change.**
+- **`G35-2` India entirely unmeasured.** Searched explicitly alongside Singapore; **zero India results
+  returned**. The Explosives Act 1884 / Explosives Rules 2008 and the Narcotics precursor regime were not
+  reached. APAC rests on Singapore and Australia only.
+- **`G35-3` Australia's regime is VOLUNTARY and partial** — the National Code of Practice for Chemicals of
+  Security Concern (2013) covers **11 of 96** chemicals, with ammonium nitrate regulated separately by states as
+  SSAN. **An informed gap, not an absence:** there is less duty here to sell against than in the EU or US.
+- **`G35-4` Mexico has no real-time retail duty that I could find** — only `enajenación` as a regulated activity
+  and an **annual** report (COFEPRIS-03-010, 60 natural days after year end), sourced from a **2024 circular**
+  that may be stale. The one LATAM question most worth closing next pass.
+- **`G35-5` The UK's 2026 consultation outcome is UNKNOWN.** It opened **2026-10-01** and closed
+  **2026-11-11** — a month before this pass — proposing ricin/abrin as regulated poisons and sodium nitrite,
+  potassium nitrate and sodium nitrate as regulated above **10 % w/w**. **Whether any of it is now law was not
+  established.** Do not price a UK engagement on the proposals.
+- **`G35-6` Canada's two regimes were not reconciled.** Health Canada's Precursor Control Regulations (72-hour
+  written report, reportedly made mandatory by SOR/2025-260, Canada Gazette II, 2025-12-17) and NRCan's
+  explosives-precursor guidance G20-04 (voluntary, RCMP hotline) are **separate duties on possibly overlapping
+  substances**; the overlap was not mapped, and the amendment's effective date was not confirmed.
+- **`G35-7` No market size exists for this plane.** None was found and I do not believe one is published. Any
+  figure in a pitch would be invented.
+- **`G35-8` TWELFTH CONSECUTIVE FLEET PASS SHIPPING RECIPES UNRUN.** `Pattern 147` needs nothing this
+  environment lacks — OPA is a single Go binary, the threshold table is a YAML file, and the test is six
+  assertions. **It was still not executed.**
+- **`G35-9` Africa and the Middle East not reached, eleventh consecutive pass.**

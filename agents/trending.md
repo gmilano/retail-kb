@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -10,6 +10,91 @@ updated: 2026-12-10
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+
+## 2026-12-11 — pass 35: the only open-source code on retail's hardest real-time duty was written by the regulator, and the licence file the fleet's own method told me to read gave the OPPOSITE of the right answer
+
+**Measured 2026-12-11.** The plane: the restricted-substance retail gate — explosives precursors, drug
+precursors and poisons, where the retailer must **refuse a sale in real time** and **report it to the state
+within hours**. Census via `search/repositories`, every licence read from bytes, every address resolved with
+`git ls-remote`, two invented negative controls at exactly 0.
+
+### 🥇🥇🥇 The headline: this is the first plane in this KB where the regulator is the ONLY open-source author
+
+`explosives precursor` returns **exactly one repository on all of GitHub**:
+`UKHomeOffice/explosives-precursors-poisons` — **MIT, 0★, pushed 2026-12-11**, the UK Home Office's own
+EPP-licence application form. Retailer-side gating is **0**: `poisons licence` 0, `EPP licence` 0,
+`restricted substance point of sale` 0, `precursor quantity limit` 0, `meth precursor log` 0.
+
+🔵 **Compare pass 34, and the contrast is the finding.** Pass 34's fiscal-interchange plane had a ten-year-old
+duty and a *mature* non-agent commons (`sped-nfe` 1,662★). This plane's duty is older still — the US
+pseudoephedrine regime dates to 2005 — and its commons is **empty except for the state's intake form**. So age
+does not explain commons maturity on its own. **What differs is who the artefact is FOR.** An invoice is
+exchanged between businesses, so a shared format pays off for everyone who implements it. A refusal is
+exchanged between a cashier and a police hotline. **Nobody's counterparty benefits from your implementation,
+so nobody publishes one.** That is a better predictor than age, and it is testable on the next plane.
+
+### 🥇🥇 LATAM is the only region on earth with operator-side code for this plane — and it is the only region whose duty is NOT real-time
+
+`siproquim` returns **4 repositories, all genuine, all Brazilian**: `andersonls/siproquim2-mapas` (GPL-3.0,
+PHP, pushed 2025-11-26), `gmedeirosnet/SIPROQUIM` (no licence, PHP, 2026-06-18),
+`valentelucass/siproquim-v2-releases` (no licence, 2026-12-10 — **pushed the day before this pass**), and
+`aquinocom/pf.manuais.siproquim2` (1★, no licence, 2018). **Eighth consecutive pass in which LATAM is not
+last.**
+
+📌 **And the reason is structural, not cultural.** Brazil's duty under SIPROQUIM2 is a **monthly** *Mapa de
+Controle* — a periodic file, which is exactly the shape a weekend project can serve. The EU's duty is a report
+**within 24 hours** of forming a suspicion and the US duty is a **stop-sale at the till in real time**. The
+region with the *least* urgent duty has all the code, because a monthly report is a file and a real-time
+refusal is a system. **The commons forms around the deliverable it can actually produce.**
+
+🔴 **Three of the four Brazilian repos carry no licence at all, and the fourth is GPL-3.0.** There is nothing
+here a studio can take into a client deployment. The LATAM lead is in *evidence that the duty is being coded
+against*, not in reusable code.
+
+### 🔴🔴 `NPLEx` is 13/13 contamination — a new worst-case for this KB's abbreviation rule
+
+Searching the name of the United States' mandatory real-time pseudoephedrine stop-sale system returns **13
+repositories, none of which is it**: a Montreal architecture-project platform (`CUPUM/nplex`, 3★), a
+real-time-change-stream key-value database (`torrentg/nplex`, 2★), an IOTA Move contract, an `express`
+derivative for NPL, and **four naturopathic-licensing exam-prep repos** (`NPLEX` is also the Naturopathic
+Physicians Licensing Examinations). `pseudoephedrine` returns 2, and both are false — one is
+"an experiment in creating a mocking language".
+
+⇒ **The discovery key on this plane is neither the system name nor the substance name.** Both are claimed by
+something else. What worked was the *statutory artefact*: `siproquim` (4/4 true) and `explosives precursor`
+(1/1 true). This is the same lesson `media` pass 97 reached with `OPIF` over `LUC`, now confirmed in a second
+industry on a second pair of terms.
+
+### 🥇🥇 The licence inversion — and I was one command away from publishing the opposite
+
+The Home Office form is **MIT (1,069 B)** and its `package.json` depends on `hof ~24.7.1`. The repository that
+`hof` appears to live in, `UKHomeOffice/hof`, carries **`LICENSE.md` = GPLv2, 15,175 B, "any later version" ×2,
+and `package.json` version 10.0.1 declaring `"license": "GPL-2.0"`**. Read that way — which is exactly what
+this fleet's published method prescribes — the conclusion is "an MIT form trapped on a GPLv2 framework, unusable
+commercially".
+
+🟢 **That conclusion is wrong, and the npm registry proves it in one call.** `hof` has **795 published
+versions**, latest **24.7.2**, and it **relicensed to MIT at v12.0.0** (flips: `0.0.1` GPLv2 → `2.0.0` GPL-2.0 →
+`12.0.0` MIT, across 360 semver versions). The app pins `~24.7.1`, so **what it installs is MIT.** npm's own
+`repository` field points at a **different owner**: `UKHomeOfficeForms/hof` (17★, MIT, LICENSE 1,056 B,
+HEAD `54a6fea4c965`), while `UKHomeOffice/hof` sits at HEAD `d1f985c6385d` — **different shas, so this is not a
+rename**, unlike pass 34's Vendure case where both addresses returned the identical sha. It is an abandoned
+pre-relicensing repository that still answers to `git ls-remote`.
+
+📌 **The rule, and it is a correction to this fleet's own method:** for a package-managed dependency the licence
+that binds is the one on the **published version the manifest pins**, resolved from the **registry** — not the
+`LICENSE` file at the HEAD of whatever repository the README points to. Full arithmetic in `repos/trending.md`
+`T35-1`.
+
+### 🔴 And this KB's own flagship pattern now needs a footnote: Medusa is no longer simply "MIT"
+
+`medusajs/medusa` (37,746★) reports **`NOASSERTION`**, and its `LICENSE` (1,402 B) reads: *"Except for the
+Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is licensed under the MIT
+License below."* `ENTERPRISE-LICENSE.md` (3,520 B) is proprietary — *"Possession of or access to the source
+code does not grant a license."* The notice is **prospective only**: earlier versions stay MIT.
+
+⚠️ **`compose/patterns.md` Pattern 1 calls Medusa a "permissive commerce core (MIT)". That is now imprecise in
+a way that matters to a client build.** Corrected in place this pass; see `T35-6`.
 
 ## 2026-12-10 — pass 34: the agent layer for retail's oldest statutory duty exists at 0–3 stars while the agent layer for its newest commercial opportunity sits at 1,615, and the one that looks safest grants nothing about code
 

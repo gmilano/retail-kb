@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1554,6 +1554,39 @@ Regulatory watch items named but not verified: the **Great American Artificial I
 ⛔ **UNMEASURED in this region, stated so no later pass reads silence as coverage: no US or Canadian government
 host was read** (`G34-1`); **the status of every named US AI bill is unverified**; **no DBNAlliance adoption
 figure was retrieved**; and **no North American procurement notice, tender or price was found for this plane.**
+#### Pass 35 (2026-12-11) — the restricted-substance retail gate
+
+**The duty, North American shape: a refusal computed at the till in real time.** The US pseudoephedrine regime
+(CMEA, 2005) caps sales at **3.6 g/day** and **9 g/30 days**, enforced through **NPLEx**, which issues a
+**stop-sale alert** that the seller may not override (Tennessee Code §39-17-431 as reported). A **logbook** —
+written or electronic — records product, quantity, purchaser name, address, date, time and signature (Texas
+Board of Pharmacy guidance); single packages of **≤ 60 mg** are exempt from the logbook (FDA). Wisconsin and
+Pennsylvania statutes both permit a **written-log fallback** when the system is unreachable, and Wisconsin
+defines NPLEx as provided **at no charge to the seller or the state**.
+
+**Canada runs two separate regimes and they were not reconciled this pass (`G35-6`).** Health Canada's
+**Precursor Control Regulations** (SOR/2002-359) require a dealer with reasonable grounds to suspect diversion
+to report **in writing within 72 hours**; a Canada Gazette Part II amendment (SOR/2025-260, 2025-12-17) reports
+that such reporting to Health Canada had previously been **voluntary**. Separately, **NRCan**'s Explosives
+Regulatory Division publishes guidance **G20-04** on recognising and reporting suspicious precursor
+transactions, with reports going to the **RCMP National Security Line** — **guidance, not a binding duty**.
+
+**Opportunity.** 🥇 **The US is the only jurisdiction on earth where this duty is already a real-time
+integration, which makes it the only one with a budget line attached.** NPLEx is free to the retailer, so the
+sale is **not** the tracking connection — it is everything around it: the **offline fallback** that statute
+explicitly contemplates, the **audit trail** proving a stop-sale was honoured, and **multi-state threshold
+divergence** for a chain operating across state lines. Measured open-source support: **zero** (`NPLEx` returns
+13 repositories and **13 are false**; `meth precursor log` returns 0).
+
+⚠️ **Canada is the weaker half of the region**: a 72-hour written report that was voluntary until recently has
+no installed tooling to displace and no urgency to sell against. **Lead with the US; treat Canada as an
+extension, and confirm the amendment's effective date before pricing it.**
+
+**Regional AI context (directional, vendor-sourced):** 74 % of consumer & retail CEOs rank AI a top investment
+priority (KPMG); one aggregator puts active deployment at **58 % in 2026**, up 16 points YoY. Market-size
+estimates for North American retail AI **disagree materially** (≈$5.90 bn regional vs $12.66 bn-by-2031) — quote
+the range or neither.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3308,6 +3341,48 @@ duty from e-invoicing, on a separate clock, and both hit the same retail IT budg
 **no EMEA procurement notice, tender or price was found**; and **Africa and the Middle East were not reached at
 all — tenth consecutive pass — which on this specific plane omits Saudi Arabia's FATOORA and Egypt's mandate,
 two mature regimes that belong in this table** (`G34-6`).
+#### Pass 35 (2026-12-11) — the restricted-substance retail gate
+
+**The duty, EU shape: detect, refuse, report in 24 hours, retain 18 months.** Regulation **(EU) 2019/1148**
+requires economic operators **and online marketplaces** to maintain *"appropriate, reasonable and proportionate
+procedures to detect suspicious transactions, adapted to the specific environment in which the regulated
+explosives precursors are made available"*. A suspicious or **attempted** transaction must be reported **within
+24 hours** of the operator considering it suspicious; the operator **may refuse** the sale; records are retained
+**18 months**; Member States run **24/7 national contact points**. The Commission's review was due
+**2 February 2026**, and a staff working document (**SWD(2026) 241**, 17 July 2026) evaluates the regime and
+notes it applies to **a limited number of substances**.
+
+**National implementation is live and recent.** Ireland gave the Regulation full effect by **S.I. No. 66 of
+2026**, designating **An Garda Síochána** as national contact point, and issued guidance **GD 4/2026** for
+economic operators.
+
+**The UK diverges, and is mid-change.** The **Poisons Act 1972** with the **Control of Poisons and Explosives
+Precursors Regulations 2023** splits substances into **regulated** and **reportable**: regulated explosives
+precursors may be sold only to a holder of an **EPP licence**, with the retailer checking photo ID against the
+licence, confirming quantity and concentration fall within its conditions, and **recording the transaction on
+the back of the licence itself**. Supplying professional users requires additional verification of the business.
+A Home Office consultation ran **2026-10-01 → 2026-11-11** proposing **ricin** (castor beans) and **abrin**
+(rosary peas) as regulated poisons, and moving **sodium nitrite**, **potassium nitrate** and **sodium nitrate**
+to regulated above **10 % w/w**, with **calcium nitrate tetrahydrate** added as reportable. The licence fee has
+been **£39.50 since 2015** and an increase was proposed. 🔴 **The outcome is unknown (`G35-5`) — do not price on
+the proposals.**
+
+**Opportunity.** 🥇🥇 **EMEA has the strongest duty on this plane and the clearest deliverable: a 24-hour
+reporting obligation with a 27-way-divergent national contact point layer and an 18-month retention rule.**
+The Regulation names **online marketplaces** explicitly, which pulls the duty into e-commerce — where this KB
+already has agentic-commerce engagements. Measured open-source support: **one repository, the UK regulator's own
+licence-application form** (`explosives precursor` = 1). `EPP licence` = 0, `poisons licence` = 0.
+
+🥇 **The sharpest single sale in the region:** the UK's *"record the transaction on the back of the licence"*
+is a **paper artefact in 2026**, performed at a counter, with an auditable statutory obligation and **no
+software**. Digitising it is a small, concrete, demonstrable engagement — and the regulator's own MIT form
+(`Pattern 149`) supplies the field list.
+
+**Regional AI context:** McKinsey/EuroCommerce (June 2026) size the European retail AI opportunity at
+**€240–320 bn**, finding that **scaling** rather than starting is the constraint. EU AI Act transparency
+provisions apply from **2 August 2026** and reach customer-facing retail AI, including UK retailers serving EU
+customers.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -4989,6 +5064,40 @@ retail-specific AI regulatory analysis** (`G34-6` for the wider gap).
 threshold change was found, which is not the same as none existing** (`G34-11`); **China and Korea were not
 searched for a fiscal-interchange instrument at all**; and **no APAC procurement notice, tender or price was
 found for this plane.**
+#### Pass 35 (2026-12-11) — the restricted-substance retail gate
+
+**Singapore is the region's only hard, well-documented regime.** The **Guns, Explosives and Weapons Control Act
+2021** (GEWCA) regulates **15 listed explosive precursor substances**; possessing, storing or handling them
+without a licence is an offence. Licensed activities cover manufacture, supply, possession/use, disposal, trade
+and class-licensed transport, with tenure **up to 3 years**. Licensees must keep transaction records in which
+each entry identifies the **licence number, the quantity, the counterparty and the purpose** of the transaction
+(SPF licensing conditions; Arms and Explosives (Explosive Precursors) Rules 2007).
+
+**Australia's regime is voluntary and deliberately partial (`G35-3`).** The **National Code of Practice for
+Chemicals of Security Concern** (2013) aims to deter diversion and to train staff to recognise and report
+warning signs; a seller **may refuse** a suspicious sale, and reports go to the **National Security Hotline
+(1800 123 400)**. It covers **11 of the 96** chemicals of security concern; **Security Sensitive Ammonium
+Nitrate is regulated separately by states and territories.**
+
+🔴 **India is entirely unmeasured and that is a stated gap, not coverage (`G35-2`).** It was searched explicitly
+in the same query as Singapore and returned **zero relevant results**; the Explosives Act 1884 / Explosives
+Rules 2008 and the narcotics-precursor regime were not reached. **Any claim about India on this plane would be
+invented.**
+
+**Opportunity.** ⚠️ **Honest assessment: APAC is the weakest region on this plane, and the reason is that the
+duty is mostly voluntary or licence-administrative rather than transactional.** Singapore's obligation is a
+**record-keeping** duty on a licensee — real, but small, and discharged by a spreadsheet for most holders.
+Australia's is a **code of practice**, so there is no penalty to price against and no deadline to miss.
+
+🥇 **Where the region is genuinely attractive is scale on the adjacent duty, not this one.** Deloitte puts APAC
+at **~two-thirds of new global retail sales** over five years with agentic-AI adoption moving **29 % → 76 %
+within two years** — so the sellable framing here is the **gate as a component of a larger agentic-commerce
+build**, not a standalone compliance engagement. Singapore's **accountability-based, voluntary** AI governance
+posture (KPMG) is consistent with that: a client buys a capability, not a compliance certificate.
+
+📌 **Do not lead with regulation in APAC on this plane.** Lead with the till and the catalogue, and attach the
+restricted-substance gate as one policy bundle among several (`Pattern 147`).
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -6811,6 +6920,50 @@ NFC-e B2B withdrawal is single-sourced** (`G34-4`); **Colombia's start year is d
 of 2025 was never read** (`G34-5`); **no LATAM AI regulation was located at all**; **Argentina, Peru, Ecuador
 and Bolivia were not searched for a fiscal-interchange instrument**; and **no LATAM procurement notice, tender
 or price was found for this plane.**
+#### Pass 35 (2026-12-11) — the restricted-substance retail gate
+
+**Brazil administers this duty through a named electronic system, and it is the only place on earth with
+operator-side open-source code for it.** Under **Portaria MJSP nº 240/2019**, the **Polícia Federal** controls
+**141 chemical products** via **SIPROQUIM2**, through which obligated parties file **monthly** *Mapas de
+Controle de Produtos Químicos* recording every input, output and manipulation of the previous month. Control
+reportedly begins at **1 g or 1 mL in any concentration**. Retail carve-outs exist and are specific — ether
+solutions for medical-hospital use at **≤ 60 % concentration in packages of ≤ 500 mL** are exempt.
+
+🥇🥇 **And the code exists: `siproquim` returns 4 repositories, all genuine, all Brazilian** —
+`andersonls/siproquim2-mapas` (**GPL-3.0**, PHP, 2025-11-26), `gmedeirosnet/SIPROQUIM` (no licence, PHP,
+2026-06-18), `valentelucass/siproquim-v2-releases` (no licence, **pushed 2026-12-10**, the day before this
+pass), `aquinocom/pf.manuais.siproquim2` (1★, no licence, 2018). **Eighth consecutive pass in which LATAM is
+not last.**
+
+**Mexico is activity-based and periodic (`G35-4`).** COFEPRIS regulates **`enajenación`** — sale to a
+determinate party — under the **Ley Federal para el Control de Precursores Químicos**, with an **Informe Anual**
+(COFEPRIS-03-010) due within **60 natural days** of year end, plus avisos for import (03-008), export (03-011)
+and irregular activity (03-009). **No real-time retail reporting duty was found**, and the 60-day figure comes
+from a **2024 circular** that may be stale.
+
+**Opportunity.** 🥇🥇 **The region's advantage is the one thing a studio can actually finish: a monthly
+reconciliation.** Brazil's *Mapa de Controle* is a reconciliation between stock movements and a filed return —
+structurally identical to the occupancy certification of pass 24 and the fiscal reconciliation of pass 34, both
+of which this KB already has machinery for. **The novelty is only the 141-product taxonomy and the 1 g/1 mL
+floor** (`Pattern 150`).
+
+🔵 **And the measured reason LATAM leads here is worth putting in the pitch, because it inverts the usual
+story.** Brazil's duty is **monthly**; the EU's is **24 hours** and the US's is a **real-time refusal**. A
+monthly file is something one developer finishes in a weekend — which is exactly why four of them exist — while
+a real-time refusal is a system nobody builds speculatively. **The region with the least urgent duty has all the
+code.**
+
+🔴 **But none of it is reusable: three of four carry no licence at all and the fourth is GPL-3.0.** Read them
+for the taxonomy and the form layout — facts about the regulation, not protected expression — and then write
+the code. **Sell to the pharmacy chain or the distributor; the Polícia Federal receives maps, it does not buy
+tools.**
+
+**Regional AI context:** Adyen reports **42 % of Mexican consumers** now use AI assistants when shopping, up
+from **15 %** a year earlier; a Google Cloud / R/GA study finds **80 %** of major LATAM e-commerce platforms
+show critical technical and AI-adoption deficiencies, and one report has **38 %** of LATAM companies using GenAI
+with only **23 %** seeing measurable value. **The consumer-vs-platform gap is the widest of any region** — the
+same asymmetry as `intel/trends.md` #2, at its regional extreme.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and

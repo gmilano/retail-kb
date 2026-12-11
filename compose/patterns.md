@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -19,7 +19,7 @@ agents, but the merchant cannot be transacted with. In LATAM this was measured a
 browse, but cannot buy.
 
 ```
-[Medusa (MIT) | Saleor (BSD-3)]          ← permissive commerce core
+[Medusa (MIT core + proprietary EE carve-out, T35-6) | Saleor (BSD-3)]  ← permissive commerce core
           ↓ expose domain as typed tools
 [MCP server: catalogue / inventory / cart / order]
           ↓ speak both standards
@@ -5880,3 +5880,137 @@ using, downloading, or installing this…"*, with no OSI grant.
 - 🔵 **Asserting a hypothesis in code beats asserting it in prose.** `len("Software")==len("Metadata")`,
   `folded==canon`, and identical HEAD shas on two Vendure addresses each took one line and each converted a
   story into a fact.
+
+## Pattern 147 — The refusal gate as a policy bundle, not a platform module (THE FLAGSHIP OF THIS PLANE)
+
+**Problem it solves:** a retailer must refuse a sale at the till when a substance, its concentration, or the
+cumulative quantity for that purchaser crosses a statutory line — and the line differs by country, changes by
+statutory instrument, and must keep working when the network is down. The measured starting point is **zero**:
+`restricted substance point of sale` = 0 repositories, `precursor quantity limit` = 0.
+
+```
+[threshold table: YAML, versioned, effective_date per jurisdiction]   ← THE ASSET
+          ↓ compiled to a policy bundle
+[open-policy-agent/opa (Apache-2.0, 12,579★)]  ← runs as a sidecar AND embedded in the till
+          ↓ decision: ALLOW | REFUSE | ALLOW_WITH_RECORD
+[commerce core: saleor (BSD-3) | medusa (MIT core, see T35-6) | ofbiz (Apache-2.0)]
+          ↓ if REFUSE or suspicion flagged
+[temporalio/temporal (MIT, 25,013★)]  ← the 24h (EU) / 72h (CA) deadline as a durable timer
+          ↓ report workflow, retried until acknowledged
+[national contact point / hotline / SIPROQUIM2 monthly map]
+```
+
+**Why OPA and not a module.** The gate is the part a studio reuses across clients; the platform is the part the
+client already owns. Implemented as a policy bundle it inherits **no** platform licence — which matters because
+ERPNext is GPL-3.0, Odoo's retail modules are AGPL, and nopCommerce is AGPL-plus-attribution. Implemented as an
+Odoo module it inherits Odoo's terms. **This one choice is worth more than any platform comparison.**
+
+**Why Temporal and not cron.** The EU duty is a report **within 24 hours of forming the suspicion**; Canada's is
+**72 hours in writing**. A till reboot between the refusal and the report is a breach. A durable timer turns
+that into an alert.
+
+**Acceptance criteria, which the regulators have effectively already written:**
+1. A sale above the per-day or per-30-day mass limit (US shape) is refused **without a network call**.
+2. A sale of a substance above its Annex I concentration (EU shape) to an unlicensed purchaser is refused.
+3. A purchaser presenting a licence (UK shape) is allowed, and the transaction is **recorded against the
+   licence**.
+4. Flagging a transaction suspicious emits a report that is **retried until acknowledged** and is provably
+   emitted inside the jurisdiction's deadline.
+5. With the tracking system unreachable, the till **still sells** and writes a fallback log — because
+   Wisconsin and Pennsylvania statutes both contemplate exactly that, so a design that hard-fails will be
+   switched off in store.
+6. Changing a threshold is a **data commit with an effective date**, not a release.
+
+⚠️ **`G35-8`: this was not executed.** It needs one Go binary, a YAML file and six assertions — nothing this
+environment lacks.
+
+## Pattern 148 — The per-jurisdiction threshold table, because the three regimes cannot share a schema
+
+**Problem it solves:** the temptation to build one "compliance engine". The measured shapes are incompatible:
+
+| Jurisdiction | Discriminator | Shape |
+|---|---|---|
+| US | mass per rolling window | `3.6 g/day`, `9 g/30 days` |
+| EU | concentration per substance | Annex I `% w/w` limits |
+| UK | purchaser licence class | `regulated` vs `reportable` |
+| Brazil | any quantity above a floor | `≥ 1 g / 1 mL`, 141 products |
+| Mexico | activity, not quantity | `enajenación` → annual report |
+
+**The artefact:** one YAML document per jurisdiction, each with `effective_date`, `source_citation`,
+`substances[]`, and a `predicate` naming **which of the five shapes applies**. The engine selects the predicate;
+it never hard-codes a number. Sell the table as a maintained subscription, not a one-off build — it changes by
+statutory instrument, and the UK consultation that closed **2026-11-11** is a live example of a pending change
+(`G35-5`).
+
+🔴 **Never let one jurisdiction's table reach another's predicate** — the same rule Pattern 138 states for
+nutrition labels. A `% w/w` limit silently evaluated as grams is a sale that should have been refused.
+
+## Pattern 149 — Take the regulator's form as the field list, at the right address
+
+**Problem it solves:** nobody knows which fields a licence record needs, and inventing them guarantees a
+mismatch with the authority's own intake.
+
+`UKHomeOffice/explosives-precursors-poisons` (**MIT, 1,069 B licence**) is the Home Office's EPP-licence
+application, built on HOF. **Read its form definitions as the authoritative UK field list** rather than
+designing one.
+
+🔴 **But resolve the dependency correctly, which is this pass's trap (`T35-1`):** the app pins `hof ~24.7.1`.
+- ✅ `UKHomeOfficeForms/hof` — **MIT**, v24.7.2, 17★, HEAD `54a6fea4c965`. **This is the canonical address.**
+- ❌ `UKHomeOffice/hof` — **GPL-2.0-or-later**, stale at v10.0.1, HEAD `d1f985c6385d`. Live, wrong, and the first
+  address a search engine offers.
+
+**The relicensing boundary is `hof` v12.0.0.** Pin `>= 12` and the framework is MIT; pin below it and you have
+taken GPLv2 into a client's stack. **Check `registry.npmjs.org/hof` and the `license` field of the exact pinned
+version — not the repo's LICENSE file.**
+
+## Pattern 150 — Sell Brazil the instrument it is already hand-rolling
+
+**Problem it solves:** Brazil's SIPROQUIM2 duty is a **monthly** *Mapa de Controle de Produtos Químicos* across
+**141 controlled products**, with control starting at **1 g / 1 mL in any concentration**. Four repositories
+exist and all four are individuals' work: `andersonls/siproquim2-mapas` (GPL-3.0), `gmedeirosnet/SIPROQUIM`
+(no licence), `valentelucass/siproquim-v2-releases` (no licence, pushed 2026-12-10),
+`aquinocom/pf.manuais.siproquim2` (no licence).
+
+**The engagement:** the monthly map is a **reconciliation** between stock movements and a filed return — exactly
+the shape of pass 24's occupancy-certification work and pass 34's fiscal reconciliation. Reuse that machinery;
+the novelty is only the 141-product taxonomy and the 1 g/1 mL floor.
+
+⚠️ **Do not fork the GPL-3.0 one into a client deployment, and do not assume the unlicensed three are usable —
+no licence means no grant.** Read them for the *taxonomy and the form layout*, which are facts about the
+regulation, then write the code.
+
+📌 **Sell to the pharmacy chain or the distributor, not to the Polícia Federal.** The PF receives maps; the
+obligated party buys the tool. (The same targeting lesson as `media` `P320`.)
+
+## Pattern 151 — Verify a dependency's licence the way this pass had to: registry first, four facts
+
+**Problem it solves:** a studio reading a `LICENSE` file at a repo HEAD can reach the **opposite** of the correct
+commercial conclusion, in either direction. This pass demonstrated both failure modes in one afternoon.
+
+**The four facts, in this order:**
+1. **The pinned range** from the consumer's manifest — `hof ~24.7.1`, not "hof".
+2. **The registry's licence for the resolved version** — `registry.npmjs.org/<pkg>` → `versions["24.7.1"].license`.
+   *This is the binding fact.*
+3. **The registry's `repository.url`** — which may name a **different owner** than the one you were reading.
+4. **The folded grant body's sha256**, not the badge and not the byte count (`T35-3`, `T35-4`).
+
+**Worked results from this pass:** `hof` HEAD said GPL-2.0 and the pinned version was **MIT** (opposite
+conclusion); `gorules/zen` was badged **MIT** and its grant body was **101 folded characters short** of
+canonical MIT, missing the notice-scope clause; `medusajs/medusa` reported `NOASSERTION` and is **MIT with a
+proprietary carve-out**; `CacheControl/json-rules-engine` is **ISC**, not MIT.
+
+🟢 **Four repositories, four different wrong answers available from the badge alone.** The registry call and the
+body digest each cost one request.
+
+## Pattern 152 — The six-check guard for this plane
+
+Run before publishing any restricted-substance deliverable. Every check caught something real this pass:
+
+1. **Census with two invented negative controls.** Both returned 0, so the counter was known good.
+2. **`git ls-remote` unpiped, with a deliberately dead slug.** 9 live / 2 dead at rc=128 — and one of the dead
+   was a slug recalled from memory (`tazama-lf/Tazama`), which is why it is not in any table.
+3. **Registry before repo** for every package dependency (`Pattern 151`) — reversed one conclusion.
+4. **Folded grant body sha256**, not the badge, not the length — caught `gorules/zen`.
+5. **Bytes measured as bytes.** `zen` is 1,057 B and 1,049 chars; mixing the two drifts the arithmetic by 8.
+6. **Abbreviation contamination check on every discovery term.** `NPLEx` was **13/13 false**; the plane is only
+   discoverable through its statutory artefact.

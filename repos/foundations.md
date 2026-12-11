@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -4255,3 +4255,55 @@ error — a clean, single, well-known licence that went unrecognised: `akretion/
 WRONG-AND-DANGEROUS case is the only one that can cost a client money: `agent-central-mcp` badged `MIT` over a
 modified grant (`T34-3`). A badge that says "I don't know" is safe. A badge that says "MIT" when the text says
 "Metadata" is not.**
+
+## Pass 35 (2026-12-11) — the restricted-substance gate: the foundations tier, and the one that looks safest
+
+**The plane:** a retailer must check a limit, **refuse at the till**, and **report to the state within hours**.
+Three capabilities, none of which retail open source provides as a unit. What follows is the tier a studio
+composes instead. All verified 2026-12-11: `git ls-remote` for existence, one batched `search/repositories` call
+for stars / licence / `default_branch` / `pushed_at`, licence bytes read from `raw.githubusercontent.com`.
+
+### The decision tier — where the threshold table belongs
+
+| Repo | License | Stars | Last push | Why it sits here |
+|---|---|---|---|---|
+| [open-policy-agent/opa](https://github.com/open-policy-agent/opa) | Apache-2.0 (LICENSE 11,358 B) | 12,579 | 2026-12-11 | The refusal is a **policy decision**, and this plane's thresholds change by statutory instrument, not by release. Rego keeps `10% w/w` out of your build artefact. CNCF-graduated; the safest bet in the file. |
+| [CacheControl/json-rules-engine](https://github.com/CacheControl/json-rules-engine) | **ISC** (LICENSE 741 B) | 3,154 | 2026-02-16 | In-process, no sidecar, right for an offline till. **ISC — permissive, but it is not MIT and should not be written as MIT.** |
+| [gorules/zen](https://github.com/gorules/zen) | **`MIT` badge, non-canonical text — `T35-3`** (LICENSE 1,057 B / 1,049 chars) | 2,192 | 2026-12-11 | Decision *tables* are the natural shape for "substance × concentration × jurisdiction". **The licence text is 101 folded characters short of canonical MIT and omits the notice-scope clause. Counsel reads it, not the badge.** |
+
+### The deadline tier — because the duty is a clock
+
+| Repo | License | Stars | Last push | Why it sits here |
+|---|---|---|---|---|
+| [temporalio/temporal](https://github.com/temporalio/temporal) | MIT | 25,013 | 2026-12-11 | **The EU's 24 hours and Canada's 72 hours are the obligation.** A durable-timer engine makes a missed report an alert rather than a silent breach. The single most defensible component on this plane. |
+| [camunda/camunda-bpm-platform](https://github.com/camunda/camunda-bpm-platform) | Apache-2.0 | 4,256 | 2025-11-04 | When the report needs a named human reviewer and an audit trail of who decided "suspicious". **No push in ~13 months** — vendor it, or prefer Temporal. |
+
+### The capture tier — reading a licence card at a counter
+
+| Repo | License | Stars | Last push | Why it sits here |
+|---|---|---|---|---|
+| [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Apache-2.0 | 94,188 | 2026-12-03 | Most capable, permissive, heavy. For a back-office verification desk rather than a lane till. |
+| [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | Apache-2.0 | 77,878 | 2026-12-10 | Runs anywhere, including offline. The conservative choice for a printed EPP licence card. |
+| [mindee/doctr](https://github.com/mindee/doctr) | Apache-2.0 | 6,457 | 2026-12-11 | Structured-document OCR; the middle option when PaddleOCR is too heavy and Tesseract too blunt. |
+
+### The regulator's own code — the only domain-specific repository that exists
+
+| Repo | License | Stars | Last push | Why it sits here |
+|---|---|---|---|---|
+| [UKHomeOffice/explosives-precursors-poisons](https://github.com/UKHomeOffice/explosives-precursors-poisons) | MIT (LICENSE 1,069 B) | 0 | 2026-12-11 | The Home Office's EPP-licence application form on the HOF framework. **Take it as the authoritative field list for a UK licence record.** Its dependency is the subject of `T35-1` — and the answer is that `hof ~24.7.1` resolves **MIT**, not the GPLv2 the repo HEAD advertises. |
+| [UKHomeOfficeForms/hof](https://github.com/UKHomeOfficeForms/hof) | **MIT** (LICENSE 1,056 B, v24.7.2) | 17 | 2026-11-13 | **The canonical HOF.** Use this address. `UKHomeOffice/hof` is stale at v10.0.1 under GPL-2.0-or-later with a different HEAD sha — see `T35-1` before quoting either. |
+
+**Eleven rows, eleven real repositories, every licence read from bytes.** 🔴 **And the gap this tier does not
+close: there is no open-source implementation of the gate itself.** `restricted substance point of sale` = 0,
+`precursor quantity limit` = 0, `EPP licence` = 0. The composition is the deliverable; nothing above knows what
+a precursor is.
+
+### Read before choosing
+
+- **The threshold table is the asset, not the engine.** The UK's 2026 consultation proposed moving sodium
+  nitrite and the nitrates to *regulated* above **10 % w/w**; the EU's Annex I limits are concentration-based;
+  the US limits are **mass per day and per 30 days**. Three incompatible shapes. **Build the table as versioned
+  data with an effective date, and keep the engine replaceable** — `Pattern 148`.
+- **Do not let the gate depend on the network.** Wisconsin and Pennsylvania both allow a **written log fallback**
+  when the tracking system is unreachable, which tells you the regulator already expects the connection to fail.
+  Any design that refuses to sell when the API is down will be switched off by store managers in a week.

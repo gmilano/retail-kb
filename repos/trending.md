@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -10,6 +10,155 @@ updated: 2026-12-10
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+
+## 2026-12-11 — pass 35: the licence that binds a dependency is the one on the version the manifest pins, not the one in the repo you were sent to — and the MIT grant-body invariant earns its keep by FAILING
+
+**Measured 2026-12-11.** This file carries the metrology and the channel corrections. 11 addresses resolved for
+liveness, 9 licences read from bytes, 1 npm registry document (795 versions) parsed, 14 census terms counted
+with 2 invented negative controls.
+
+### 🥇🥇🥇 `T35-1` — THE LICENCE OF A PACKAGE-MANAGED DEPENDENCY LIVES IN THE REGISTRY, NOT AT THE REPO HEAD. I ALMOST PUBLISHED THE EXACT OPPOSITE OF THE TRUTH.
+
+The subject: `UKHomeOffice/explosives-precursors-poisons`, **MIT, 1,069 B**, whose `package.json`
+(`explosives-precursors-and-poisons` v1.0.0, `"license": "MIT"`, 16 deps) depends on **`hof ~24.7.1`** and
+`eslint-config-hof ^1.3.4`.
+
+Following this fleet's published method — resolve the dependency's repo, read its `LICENSE` from bytes — gives:
+
+| Evidence at `UKHomeOffice/hof` HEAD | Value |
+|---|---|
+| `LICENSE.md` | **200, 15,175 B**, "The GNU General Public License, Version 2, June 1991 (GPLv2)" |
+| `"any later version"` occurrences | **2** → GPL-2.0-**or-later**, not GPL-2.0-only |
+| `package.json` version | **10.0.1** |
+| `package.json` license field | **`"GPL-2.0"`** |
+| `git ls-remote HEAD` | **LIVE**, `d1f985c6385d…` |
+
+**Conclusion that evidence supports: "MIT form, GPLv2 framework, commercially unusable." It is WRONG.**
+
+🟢 **ASSERTED from the npm registry document (4,902,046 B, parsed in code):**
+
+| Measurement | Value |
+|---|---|
+| Published versions of `hof` | **795** |
+| `dist-tags.latest` | **24.7.2** |
+| Licence of `24.7.0` / `24.7.1` / `24.7.2` | **MIT / MIT / MIT** |
+| Licence of `10.0.1` | **GPL-2.0** |
+| Licence flips across 360 semver versions | `0.0.1`→**GPLv2**, `2.0.0`→**GPL-2.0**, `12.0.0`→**MIT** |
+| `repository.url` | **`github.com/UKHomeOfficeForms/hof`** — a DIFFERENT owner |
+
+**The app pins `~24.7.1`. What it installs is MIT.** The relicensing boundary is **v12.0.0**: anything pinning
+`hof < 12` is GPLv2-or-later, anything `>= 12` is MIT.
+
+🔵 **And the two addresses are NOT the same repository, which is what distinguishes this from pass 34's rename:**
+`UKHomeOffice/hof` HEAD = **`d1f985c6385d1158c1100855fd65f867e2078092`**;
+`UKHomeOfficeForms/hof` HEAD = **`54a6fea4c965…`**. **Different shas.** In `T34-1` both Vendure addresses
+returned the identical sha, which *proved* a rename. Here they differ, which proves the opposite: an abandoned
+pre-relicensing fork-point that still resolves. The canonical repo is MIT (`LICENSE` **1,056 B**,
+`package.json` v**24.7.2**, `"license": "MIT"`, 17★, pushed 2026-11-13).
+
+📌 **THE RULE, AND IT AMENDS THE FLEET'S METHOD:** when the artefact is a package, read the licence of the
+**pinned published version from the registry**. The repo HEAD can be stale by **14 major versions** and can sit
+under an owner the package no longer names. One `registry.npmjs.org/<pkg>` call settles it, and it is the only
+call that does.
+
+### 🔴🔴 `T35-2` — `search/repositories?q=repo:OWNER/NAME` RETURNED 422 FOR A LIVE REPOSITORY AGAIN, ON A THIRD CAUSE
+
+A 9-slug batch returned **`total_count: 8`**. The missing one was `UKHomeOffice/hof`, and queried alone it gives
+the familiar body: `"The listed users and repositories cannot be searched either because the resources do not
+exist or you do not have permission to view them"` — **HTTP 422 — while `git ls-remote` on it succeeds.**
+
+`T34-1` established that this 422 means three things: invented repo, wrong slug, or **live-but-renamed**. **This
+is a fourth: live, correctly spelled, not renamed — merely stale and unindexed.** A 6-slug platform batch
+likewise returned 5, the absentee being `vendure-ecommerce/vendure` — **the very repo `T34-1` was written
+about**, still unindexed a pass later.
+
+⇒ **The index's silence carries no information whatsoever about a repository's existence.** `ls-remote` is the
+existence test; `search/repositories` is a metadata convenience that is *usually* populated. Never let a 422
+become "no such repo" in a client deliverable.
+
+### 🥇🥇 `T35-3` — THE MIT GRANT-BODY INVARIANT IS WORTH HAVING BECAUSE IT FAILED. A REPO THE API BADGES `MIT` IS 101 FOLDED CHARACTERS SHORT OF CANONICAL MIT.
+
+Three MIT-badged licences, copyright and title lines stripped, whitespace folded, compared by sha256:
+
+| Repo | Raw bytes | Folded grant body | Body sha256 |
+|---|---|---|---|
+| `UKHomeOfficeForms/hof` | 1,056 | **870 chars** | **`3d87852cf34a`** |
+| `UKHomeOffice/explosives-precursors-poisons` | 1,069 | **870 chars** | **`3d87852cf34a`** |
+| `gorules/zen` | 1,057 | **769 chars** | `1f6a82da4099` |
+
+**The first two are byte-identical in the grant and differ only in the holder line. `gorules/zen` is NOT
+canonical MIT**, and the diff names exactly what is missing:
+
+- **a 48-character deletion**: canonical MIT's `copies or substantial portions of the Software.` — i.e. the
+  clause that **defines the scope of the notice-retention obligation** — is **absent**;
+- the liability enumeration `WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE` (~149 chars in that region) is
+  **absent**;
+- four ASCII quotes replaced by typographic ones: `“Software”`, `“AS IS”`.
+
+⚠️ **The grant verbs are all present** (use, copy, modify, merge, publish, distribute, sublicense, sell), so
+this is not the `agent-central-mcp` substitution of pass 34 — it is a **shortened** MIT. I am not a lawyer and
+I am not asserting it grants less; I am asserting **it is not the text the badge names**, and that a client's
+counsel must read it rather than the badge.
+
+🟢 **This is the invariant's whole value: it is a TEST, and a test that never fails is not a test.** Two repos
+passed with an identical body sha; one failed and the failure localised to a named clause.
+
+### 🔴🔴 `T35-4` — BYTES ARE NOT CHARACTERS, AND THIS FLEET HAS BEEN PUBLISHING BYTE RANGES COMPARED AGAINST CHARACTER COUNTS
+
+`gorules/zen`'s `LICENSE` is **1,057 bytes** and **1,049 characters**. The 8-byte excess is exactly the four
+typographic quotation marks at decoded offsets 161, 170, 614 and 620 — **two UTF-8 bytes each**.
+
+⇒ My first run compared `len(text.decode())` against a `wc -c` figure and the arithmetic silently drifted by 8.
+**Measure bytes against bytes** (`len(response.read())`), or state which you are quoting. A licence file with
+one accented holder name breaks any byte range the fleet publishes.
+
+### 🥇🥇 `T35-5` — THE MIT BYTE FLOOR IS NOW EXPLAINED RATHER THAN OBSERVED, AND IT IS 1,056 B
+
+`media` pass 97 reported 1,061 B as a new floor beneath the published 1,063. **The floor is 1,056 B, and here is
+why it cannot go lower:** `UKHomeOfficeForms/hof`'s holder line is `Copyright (c) 2016` — **a year with no
+holder name at all.**
+
+🟢 **ASSERTED:** `len("Copyright (c) 2024 UKHomeOffice") - len("Copyright (c) 2016") = 31 - 18 = 13`, and the
+raw byte delta between the two files is **1,069 − 1,056 = 13**. **Exact.** The grant bodies fold to the same
+sha, so the *entire* byte difference between two canonical-MIT files is the holder string.
+
+⇒ **The MIT byte range is not a property of MIT. It is the length of whatever someone typed after
+`Copyright (c)`.** 1,056 B is the structural minimum for canonical MIT with a 4-digit year, and a range-based
+check is therefore a weak proxy for a test that costs one `sha256` of the folded body.
+
+### 🔴 `T35-6` — `medusajs/medusa` IS NO LONGER SIMPLY "MIT", AND THIS KB HAS BEEN SAYING IT IS
+
+API: **`NOASSERTION`**, 37,746★, pushed 2026-12-11. `LICENSE` is **1,402 B** and opens:
+
+> *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is licensed
+> under the MIT License below. The Enterprise Edition materials are not licensed under the MIT License…"*
+
+`ENTERPRISE-LICENSE.md` (**3,520 B**) is proprietary: *"Possession of or access to the source code does not grant
+a license."* Two mitigations, both real: the MIT body that follows **is** canonical, and the notice is
+**expressly prospective** — *"does not withdraw rights already granted for earlier versions… Those earlier
+versions remain available under their original license terms."*
+
+⚠️ **Consequence for this KB:** `compose/patterns.md` Pattern 1 — its flagship — describes Medusa as the
+"permissive commerce core (MIT)". For a client build the accurate statement is **"MIT core with a proprietary
+Enterprise Edition carve-out; pin and diff the enterprise manifest"**. Corrected in Pattern 1 this pass.
+
+🔵 **Note the shape, because it is becoming this KB's most repeated finding:** the dangerous licences in retail
+are never the ones badged `GPL`. They are `NOASSERTION` over mostly-MIT (`medusa`), `MIT` over a shortened grant
+(`zen`, `T35-3`), `MIT` over a modified grant (`agent-central-mcp`, `T34-3`), and `GPL-2.0` on a repo whose
+package has been MIT for 12 major versions (`hof`, `T35-1`). **Every one of the four needs the bytes.**
+
+### `T35-7` — CENSUS HYGIENE AND THE ABBREVIATION COLLISION
+
+14 terms counted; both invented controls (`ZZQX-no-such-thing-xyzzy`, `flurbogastic compliance engine`) at
+**exactly 0**, so the counter was working. Liveness: **9 LIVE / 2 correctly dead at rc=128**, measured unpiped
+per `T96-7` — the dead pair being the invented `NEGCTL-no-such-owner-xyzzy/nope` **and `tazama-lf/Tazama`, a
+slug I guessed from memory and which does not exist.** A keyword search for it returned nothing; it is not in
+this pass's tables because **I could not verify it, not because I verified it absent.**
+
+🔴 **`NPLEx` → 13 hits, 13 false** (Montreal architecture platform; a change-stream KV database; an IOTA Move
+contract; an NPL `express` port; **four naturopathic-licensing exam repos**). `pseudoephedrine` → 2, both false.
+`chemical of security concern` → 1, false (freight-forwarding SEO). ⇒ **Discovery on this plane works through
+the statutory artefact (`siproquim` 4/4, `explosives precursor` 1/1), never the system name or the substance.**
 
 ## 2026-12-10 — pass 34: an HTTP 422 means three different things and one of them is "alive and renamed", the Apache grant invariant holds on seven owners while the digest the fleet published does not, and a canonical licence LENGTH turns out to prove nothing at all
 

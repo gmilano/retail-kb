@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2794,3 +2794,43 @@ is safe to build on without a lawyer:
 it `MIT`, the normalised text is **exactly 859 characters — the canonical MIT length** — and the grant covers
 "Metadata". A studio that checks the badge, or checks the length, ships code under a licence that says nothing
 about code. **Only the digest catches it.** Full arithmetic in `repos/foundations.md` `T34-3`.
+
+## Pass 35 (2026-12-11) — the restricted-substance gate: the agent layer, measured at zero, and the substrate that would have to stand in for it
+
+**The plane:** substances a retailer may sell to the general public only under a quantified concentration or
+quantity limit, with identity verification, a **real-time refusal**, and a mandatory report to the state within
+hours. Explosives precursors, drug precursors (pseudoephedrine), and poisons.
+
+🔴 **There is no retail agent layer for this plane, and that is a measurement, not an impression.** Census run
+2026-12-11 via `search/repositories`, with two invented negative controls at exactly 0:
+`poisons licence` **0**, `EPP licence` **0**, `restricted substance point of sale` **0**,
+`precursor quantity limit` **0**, `meth precursor log` **0**, `explosives precursor` **1**,
+`chemical of security concern` **1** (contamination — a freight-forwarding SEO repo),
+`pseudoephedrine` **2** (both contamination), `NPLEx` **13** (**13/13 contamination**),
+`siproquim` **4** (all four genuine, all Brazilian).
+
+📌 **The single repository on GitHub that matches `explosives precursor` is the REGULATOR'S OWN, it is MIT, and
+it was pushed the day this pass ran.** `UKHomeOffice/explosives-precursors-poisons` is the Home Office's
+EPP-licence *application form*. The duty it serves is the retailer's; the only code anyone published is the
+state's intake. **Nothing in the table below was written for retail.** Everything is substrate a studio would
+have to compose, and the rows are here because they are the honest answer to "what do we start from".
+
+| Agent / Engine | Repo | License | Stars | Last push | Role on this plane |
+|---|---|---|---|---|---|
+| PaddleOCR | [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) | Apache-2.0 | 94,188 | 2026-12-03 | Reads the ID or the EPP licence card at the counter. The heaviest, most capable option, and permissive. |
+| Tesseract | [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | Apache-2.0 | 77,878 | 2026-12-10 | The conservative OCR choice when the till is offline and the document is a printed licence. |
+| Temporal | [temporalio/temporal](https://github.com/temporalio/temporal) | MIT | 25,013 | 2026-12-11 | **The deadline as a durable timer.** The EU's 24 hours and Canada's 72 hours are the duty; a workflow engine is how you survive a till reboot without missing one. |
+| Open Policy Agent | [open-policy-agent/opa](https://github.com/open-policy-agent/opa) | Apache-2.0 | 12,579 | 2026-12-11 | The refusal decision itself, as policy-as-data rather than code. Concentration and quantity thresholds belong in Rego, not in a release. |
+| docTR | [mindee/doctr](https://github.com/mindee/doctr) | Apache-2.0 | 6,457 | 2026-12-11 | Document-text recognition tuned for structured documents; the lighter alternative to PaddleOCR for licence cards. |
+| Camunda BPM | [camunda/camunda-bpm-platform](https://github.com/camunda/camunda-bpm-platform) | Apache-2.0 | 4,256 | 2025-11-04 | The suspicious-transaction report as a reviewable human workflow. **No push in ~13 months — vendor it or use Temporal instead.** |
+| json-rules-engine | [CacheControl/json-rules-engine](https://github.com/CacheControl/json-rules-engine) | **ISC** | 3,154 | 2026-02-16 | In-process rule evaluation at the till. **ISC, not MIT** — permissive and MIT-equivalent in effect, but do not label it MIT in a client deck. |
+| GoRules Zen | [gorules/zen](https://github.com/gorules/zen) | **MIT badge over a non-canonical grant — see `T35-3`** | 2,192 | 2026-12-11 | Embeddable decision tables, which is the right shape for a per-jurisdiction threshold table. **Read the licence before shipping it: the API badges it MIT and the text is not canonical MIT.** |
+| EPP licence form (Home Office) | [UKHomeOffice/explosives-precursors-poisons](https://github.com/UKHomeOffice/explosives-precursors-poisons) | MIT | 0 | 2026-12-11 | The regulator's own application form. Useful as the authoritative field list for a UK licence record — **and the subject of this pass's biggest licence trap, `T35-1`.** |
+
+**Nine rows, nine real repositories, every licence read from bytes and every address resolved with
+`git ls-remote` on 2026-12-11.** Eight of the nine are permissive; the ninth is the one that looks permissive
+and needs a lawyer.
+
+⚠️ **The honest framing for a client:** on this plane a studio is not integrating an existing agent, it is
+building the first one. That is a larger engagement and a weaker reference story — say so before the pitch,
+not after.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -2051,3 +2051,39 @@ options are three, and they should be put to the client in these terms:
 ⚠️ **Do not present option 1 as "open source, no licence issues". `OCA/l10n-brazil` is AGPL-3.0 and a retail
 client's commerce deployment is reached over a network.** That is exactly the clause AGPL-3.0 exists to trigger,
 and it is the single most expensive thing on this page to discover late.
+
+## Pass 35 (2026-12-11) — the platform layer under a restricted-substance gate, and a correction to this file's most-quoted row
+
+The gate has to live **inside a till or a commerce core**, which makes the platform licence decisive. Measured
+2026-12-11 (batched `search/repositories`, licence bytes from `raw.githubusercontent.com`, `git ls-remote` for
+existence).
+
+| Platform | Repo | License (as measured) | Stars | Last push | Fit for a restricted-substance gate |
+|---|---|---|---|---|---|
+| Medusa | [medusajs/medusa](https://github.com/medusajs/medusa) | **`NOASSERTION`: MIT core + proprietary Enterprise Edition carve-out** (LICENSE 1,402 B; `ENTERPRISE-LICENSE.md` 3,520 B) | 37,746 | 2026-12-11 | Still the best-shaped commerce core for custom checkout logic — **but it is no longer accurate to call it simply "MIT"**. See `T35-6`; pin versions and diff the enterprise manifest at upgrade. |
+| Odoo (Community) | [odoo/odoo](https://github.com/odoo/odoo) | `NOASSERTION`; LICENSE **43,529 B**, points to `COPYRIGHT` — **LGPL-3.0 community core, and many official retail/fiscal modules are AGPL/proprietary** | 56,441 | 2026-12-11 | Has a real POS. **The licence trap this file already documents applies doubly here**: the gate would sit next to modules whose licences differ from the core's. Read the specific module, never the repo. |
+| ERPNext | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (per API; no LICENSE at the 4 canonical paths — reachability witness satisfied, so treat the SPDX label as the claim and read `license.txt` before relying on it) | 42,072 | 2026-12-11 | Full ERP with POS. GPL-3.0 means a deployed, network-reached retail stack inherits the obligation — the same trap as `OCA/l10n-brazil` documented above. |
+| Saleor | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | 23,652 | 2026-12-11 | **The cleanest licence in the tier** and the one to reach for when the client is white-label or resells. No carve-out, no copyleft. |
+| Apache OFBiz | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Apache-2.0 (LICENSE **11,906 B** — ASF's longer variant, not the 11,358 B canonical) | 1,180 | 2026-12-11 | Single permissive licence across ERP + commerce + order management, ASF governance. Dated stack, smallest community in the tier; budget the UI. |
+| grocy | [grocy/grocy](https://github.com/grocy/grocy) | MIT | 9,743 | 2026-12-09 | Not a retail platform — household stock management. Listed because it is **the only MIT system in the tier with a working stock-and-batch model**, useful as a prototype substrate, not a client deployment. |
+| nopCommerce | [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | `NOASSERTION` — **nopCommerce Public License v4.0 (AGPL + mandatory on-screen attribution)** | 10,194 | 2026-12-11 | **Still the sharpest trap in this file.** Unchanged from the assessment above; re-measured this pass and still `NOASSERTION`. Do not shortlist for white-label. |
+
+**Seven rows, seven real platforms.**
+
+### 🔴 The correction, stated plainly because this file is quoted in pitches
+
+**Medusa's row previously read "MIT".** As measured on 2026-12-11 the repository is MIT **except** for
+Enterprise Edition materials governed by a separate proprietary licence that states *"Possession of or access to
+the source code does not grant a license."* The carve-out is **prospective only** — versions published before
+the notice remain MIT under their original terms — so an existing pinned build is unaffected. **A new build is
+not.** The practical instruction: pin the version, record the licence as of that version, and diff
+`ENTERPRISE-LICENSE.md` on every upgrade.
+
+### What this means for the gate specifically
+
+**Put the refusal decision outside the platform.** On every platform in this tier the licence risk is
+concentrated in *platform-resident* code, and the threshold table plus the refusal policy are the parts most
+likely to be reused across clients. A gate implemented as an **OPA policy bundle plus a small service** is
+portable across Saleor (BSD-3), Medusa (MIT core) and OFBiz (Apache-2.0) and does not inherit any of their
+terms. A gate implemented as an Odoo module or an ERPNext app does inherit them. **That single architectural
+choice is worth more than the platform comparison above.**
