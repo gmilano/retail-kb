@@ -2164,3 +2164,37 @@ standing order is now confirmed from a third direction: **gate on the bytes, nev
   Moderation queues and spam filters, yes. Authenticity scoring, provenance of the reviewer, or an audit trail
   that would evidence "reasonable and proportionate steps" to a regulator: **none, in any of the ten.**
 - ⚠️ **ISO 20488 (online consumer reviews) tooling: none located** (`G37-7`).
+
+---
+
+## Pass 38 (2026-12-12) — platforms that can carry a net-quantity / unit-price layer
+
+The question this plane asks of a platform is narrow and answerable: **does it model a unit of measure well
+enough to compute a lawful price-per-unit, and can it put that number where a shopper sees it?**
+
+| Platform | Licence | ★ | Branch | UoM / net-quantity capability | Verdict for this plane |
+|---|---|---|---|---|---|
+| [Odoo](https://github.com/odoo/odoo) | 🔴 `NOASSERTION` — **LGPL-3.0 Community / OEEL Enterprise** | 56,460 | `20.0` | Mature `uom.uom` + `uom.category` with reference-unit conversion; `point_of_sale` and `product` carry it to the till | **Best UoM model of any open ERP.** ⚠️ Community is LGPL-3.0 — fine to extend via addons, and pass 17 already measured its scale driver. The Enterprise edition is **not** open source; be explicit with the client which edition is in scope. |
+| [ERPNext](https://github.com/frappe/erpnext) | GPL-3.0 | 42,115 | `develop` | `UOM` + `UOM Conversion Factor` doctypes, per-item stock UoM vs purchase UoM | Strong and widely deployed in APAC/LATAM mid-market. **GPL-3.0: the client's modifications are copyleft.** |
+| [Grocy](https://github.com/grocy/grocy) | **MIT** ✅ | 9,749 | `master` | `quantity_units`, `quantity_unit_conversions` per product | **The permissive reference implementation of unit conversion.** Too small to run a chain, ideal to *lift the data model from*. |
+| [Apache OFBiz](https://github.com/apache/ofbiz-framework) | **Apache-2.0** ✅ | 1,182 | `trunk` | `Uom`, `UomType`, `UomConversion`, `UomConversionDated` | **The permissive ERP answer** when a client cannot accept copyleft. Dated conversions are a genuine advantage for audit trails. |
+| [Open Food Facts](https://github.com/openfoodfacts/openfoodfacts-server) | AGPL-3.0 (code) / **ODbL (data)** | 1,228 | `main` | `quantity`, `product_quantity`, `product_quantity_unit` across millions of GTINs | **The data layer, not the application layer.** 🔴 ODbL share-alike — build and validate against it, never merge it into a client master. |
+| [OpenEPaperLink](https://github.com/OpenEPaperLink/OpenEPaperLink) | 🔴 **CC-BY-NC-SA-4.0** | 1,905 | `master` | ESL firmware + AP, ~thousands of tags per access point | 🔴 **DO NOT USE IN CLIENT WORK. NonCommercial.** Badge says `NOASSERTION`; the file says CC NC. |
+| [OpenEPaperLink HA Integration](https://github.com/OpenEPaperLink/Home_Assistant_Integration) | **Apache-2.0** ✅ | 335 | `main` | Draw-custom label rendering, tag addressing | **The usable shelf-edge transport.** Same org, opposite licence. |
+
+### 🔴 The platform finding of this pass
+
+**Every platform above models units of measure competently, and not one of them computes a lawful unit
+price.** The gap is not the data model — Odoo, ERPNext, OFBiz and Grocy all have the conversion tables. The
+gap is the **legal arithmetic**: which reference unit the law requires for this product category, which
+exemptions apply, how net vs drained weight is handled, and how the result must be displayed next to the
+selling price.
+
+⇒ 📌 **This is a thin, high-value layer that sits ON TOP of four mature permissive-or-LGPL platforms. That
+is the most favourable shape a studio can be handed: no platform to build, no data model to invent, and a
+missing piece small enough to deliver in an engagement.**
+
+⚠️ **Licence geometry to put in front of the client before anything is designed:** on this plane the two
+most capable projects (Odoo 56k★, OpenEPaperLink 1.9k★) are the two with the **most restrictive** terms,
+and in both cases the GitHub API badge (`NOASSERTION`) tells you nothing. The permissive options (OFBiz,
+Grocy, the HA integration) are 10–50× smaller by stars and entirely adequate here.

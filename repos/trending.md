@@ -11,6 +11,57 @@ updated: 2026-12-12
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-12 — pass 38: the fork identity replicates on three more tokens, and a stale slug returned 0 ROWS instead of 422 — the more dangerous form
+
+**Plane:** net quantity & unit-price disclosure. Full write-up in `intel/trends.md` §1–13; licence guard in
+`compose/patterns.md` → Pattern 169.
+
+### 🔴🔴 Trending repos — and the flagship of the biggest tier is NON-COMMERCIAL
+
+The `"electronic shelf label"` tier (83 repos) is the only genuinely healthy, genuinely active tier on this
+plane. **It is also unusable.**
+
+| Repo | Licence (read from file) | ★ | Branch | Note |
+|---|---|---|---|---|
+| [OpenEPaperLink/OpenEPaperLink](https://github.com/OpenEPaperLink/OpenEPaperLink) | 🔴 **CC-BY-NC-SA-4.0** | 1,905 | `master` | API badge says `NOASSERTION`. **The file is Creative Commons NonCommercial — Globant cannot build client work on it.** |
+| [OpenEPaperLink/Home_Assistant_Integration](https://github.com/OpenEPaperLink/Home_Assistant_Integration) | Apache-2.0 ✅ | 335 | `main` | The **usable** half of the same org. Pushed today. |
+| [schlomo/odl-drawcustom-designer](https://github.com/schlomo/odl-drawcustom-designer) | Apache-2.0 ✅ | 9 | `main` | Label layout designer for OEPL; pushed 2026-12-10 |
+| [tuanpmt/esp_epaper](https://github.com/tuanpmt/esp_epaper) | MIT ✅ | 24 | `master` | e-paper driver component for ESP-IDF; pushed 2026-12-10 |
+| [Northstrix/Electronic-Shelf-Label-Management-System](https://github.com/Northstrix/Electronic-Shelf-Label-Management-System) | MIT ✅ | 9 | `main` | DIY ESL management system |
+| [L480/rewe-price-data](https://github.com/L480/rewe-price-data) | Apache-2.0 ✅ | 22 | `main` | Daily prices for the whole REWE (DE) assortment — the plane's best price substrate |
+
+🔴 **A 1,905★ project with a `NOASSERTION` badge turned out to be the single licence family that defeats
+commercial reuse. `NOASSERTION` is not "no licence" (pass 37's finding, replicated) — but it is also not
+"probably fine". READ THE FILE.**
+
+### 🥇 `T38-5` The stale-slug symptom has TWO forms, and the quieter one is worse
+
+`media` pass 100 documented the stale slug as an **HTTP 422**. This pass found the same defect presenting
+as **`total_count: 0`**:
+
+```
+repo:jjwbruijn/OpenEPaperLink      -> 0 ROWS      git ls-remote -> ALIVE (rename redirect)
+OpenEPaperLink                     -> 1,905★, CC-BY-NC-SA-4.0, br=master   (recovered in ONE call)
+```
+
+📌 **A 422 announces itself as an error. `0` looks like a legitimate, publishable answer: "no such repo,
+nothing here."** A census that maps *0 rows ⇒ absent* silently deletes a 1,905-star project. **The recovery
+is identical either way — re-query the bare NAME as free text and read `full_name` — so apply it to BOTH
+symptoms.**
+
+### 🔎 `T38-4` Fork mode: the identity replicates exactly on three more tokens
+
+| Token | bare | `fork:only` | `fork:true` | identity | fork share |
+|---|---|---|---|---|---|
+| `"unit pricing"` | 862 | 94 | 956 | 862+94 = **956** ✅ | 9.8% |
+| `OIML` | 101 | 4 | 105 | 101+4 = **105** ✅ | 3.8% |
+| `prepackage` | 202 | 435 | 637 | 202+435 = **637** ✅ | 🔴 **68.3%** |
+
+⇒ **`media` Headline 3a confirmed on three independent tokens. And the fork share is wildly
+token-dependent: 3.8% to 68.3% in one pass.** 📌 **There is no safe default correction factor. A bare query
+on `prepackage` omits TWO-THIRDS of matching repositories. STATE THE FORK MODE OR THE NUMBER MEANS NOTHING.**
+
+
 ## 2026-12-12 — pass 37: the quoted-vs-unquoted contamination ratio is a NO-OP for single-word terms, and three `NOASSERTION` badges concealed three different arrangements
 
 **Plane:** consumer-review integrity. Full write-up in `intel/trends.md` §1–14; the licence guard is

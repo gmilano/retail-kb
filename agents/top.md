@@ -2965,3 +2965,46 @@ instrument `media` p99 built.
 - ⚠️ **`stardothosting/nullfake` DOES NOT EXIST.** A web source called it the most substantial open-source
   option on this plane and printed that repo URL as its codebase. **All four spellings are dead under
   `ls-remote`** (`G37-5`). A 404 is not a finding.
+
+---
+
+## Pass 38 (2026-12-12) — the net-quantity & unit-price disclosure plane
+
+**What was searched:** `"OIML R87"`, `OIML`, `prepackage`, `"average quantity"`, `"net content" quantity`,
+`"unit pricing"`, `"price per unit"`, `"unit price" retail`, `"electronic shelf label"`, `shrinkflation`,
+`"price accuracy"`, `"estimated sign"`, `"average quantity sampling"`, `"tolerable negative error"`,
+`"e-mark compliance"`. **Fork mode: BARE (forks excluded) unless a row says otherwise** — declared, because
+on `prepackage` forks are 68.3% of all matches.
+
+**Every row: licence read from the repo's own `LICENSE` file (not the API badge), existence proven with
+`git ls-remote --exit-code`, branch and dates from the search payload. 18/18 ALIVE, 2/2 invented controls
+DEAD.** There are **six** genuine permissive agents on this plane and this table has **six rows**. No filler.
+
+| Agent | Repo | Licence | ★ | Branch | Created | What it does |
+|---|---|---|---|---|---|---|
+| shrinkwatch-eu | https://github.com/emirmrkaljevic/shrinkwatch-eu | MIT | 1 | `main` | 2026-10-13 | Browser extension that computes and displays price per kg/l on EU and Balkan retail sites — **the closest thing on earth to an implementation of the unit-price duty** |
+| pricewitness | https://github.com/KanadeK/pricewitness | MIT | 1 | `main` | 2026-08-09 | Turns grocery receipt text into an auditable unit-price history; receipt OCR → normalised unit price |
+| shrinkflation-detective | https://github.com/aansensei/shrinkflation-detective | MIT | 2 | `main` | 2026-04-18 | Retail price-integrity engine tracking shrinkflation through pack-size/price pairs; **pushed 2026-12-12** |
+| Shrinkflation | https://github.com/bilbywilby/Shrinkflation | MIT | 1 | `main` | 2024-04-27 | Web scraper tracking pack-size reduction over time |
+| price-per-unit | https://github.com/brentvollebregt/price-per-unit | Apache-2.0 | 28 | `master` | 2018-06-20 | Android app comparing unit prices of similar products; **the only pre-2024 project on the arm** |
+| alcoholometry-core | https://github.com/alpacahaircut/alcoholometry-core | MIT | 2 | `master` | 2023-01-06 | Implements **OIML** alcoholometric tables (alcohol % by mass/volume, density, temperature correction) — the only repo in the census that implements an OIML recommendation as code |
+
+### 🔴 What is NOT here, and why that is the finding
+
+- **No agent implements OIML R 87.** `"OIML R87"` returns **0 repositories**, bare or with forks. The
+  sampling plan, the T1/T2 tiers and the tolerable-negative-error table have **no** open implementation.
+- **No agent implements the unit-price duty retailer-side.** All six rows above are **consumer-side**.
+- **`"average quantity sampling"`, `"tolerable negative error"`, `"e-mark compliance"` = 0 / 0 / 0.**
+- ⚠️ **One candidate was REJECTED from this table on licence grounds:**
+  `mr-vishal-singh01/OIML-NAWI-METROLOGY-TESTER-R-76` (3★, Apache-2.0 badge, `main`, alive). Its `LICENSE`
+  is **10,369 bytes against canonical Apache-2.0's 11,357**, has **no `APPENDIX`** and **no "How to apply"**
+  section, and its last line is a **Ministry of Consumer Affairs, Food & Public Distribution — Legal
+  Metrology** attribution. **The API badge still reports a clean `Apache-2.0`.** It is a *modified* Apache
+  file; until the modification is reviewed it is not safe to describe to a client as Apache-2.0. Tracked as
+  `G38-1`.
+- ⚠️ **`OpenEPaperLink/OpenEPaperLink` (1,905★) was REJECTED**: badge `NOASSERTION`, file
+  **CC-BY-NC-SA-4.0**. **NonCommercial — unusable for client work.** Its sibling
+  `OpenEPaperLink/Home_Assistant_Integration` (335★) **is** Apache-2.0 and is usable.
+
+📌 **The rejections are worth more than the rows.** Two of the three highest-starred candidates on this
+plane failed a licence read that the API badge had passed.

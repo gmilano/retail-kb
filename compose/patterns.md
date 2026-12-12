@@ -6298,3 +6298,165 @@ Run this before adopting ANY repo from a swarm plane. **Checks 4–6 were each e
 6. 🆕 **On a swarm plane, check the GRANT RATE before the skew.** **20 of the top 30 repos here carry no
    licence at all.** "Permissive or copyleft" is the wrong question when the modal answer is **neither**
    (`T37-3`).
+
+---
+
+## Pass 38 (2026-12-12) — recipes for the net-quantity & unit-price disclosure plane (P164–P169)
+
+## Pattern 164 — Build the unit-price engine as a thin legal layer over a UoM model you do not own
+
+**The finding this rests on:** four mature platforms (Odoo, ERPNext, OFBiz, Grocy) all model units of
+measure competently, and **not one computes a lawful unit price**. The missing piece is the legal
+arithmetic, not the data model.
+
+**Wire it:**
+
+1. **Take the UoM model, do not build one.** `apache/ofbiz-framework` (Apache-2.0, br `trunk`) —
+   `Uom`, `UomType`, `UomConversion`, `UomConversionDated`. Use `UomConversionDated` specifically: it gives
+   you an audit trail of *which* conversion was in force on the day a price was displayed, which is what an
+   inspector asks for. If the client is already on Odoo, extend `uom.uom` via an addon instead (LGPL-3.0
+   Community — addons are fine; be explicit that Enterprise is not open source).
+2. **Lift the conversion schema from `grocy/grocy` (MIT, br `master`)** — `quantity_units` +
+   `quantity_unit_conversions`. It is the cleanest *permissive* expression of per-product unit conversion in
+   open source and it is small enough to read in an afternoon.
+3. **Add the layer nobody has built**, and it is four rules, not a platform:
+   - the **reference unit** the law requires per product category (kg, L, m, m², piece);
+   - the **exemptions** (small packs, variable-weight, mixed assortments);
+   - **net vs drained weight** selection;
+   - the **display pairing** — unit price adjacent to selling price, legible, same field of view.
+4. **Validate against `L480/rewe-price-data` (Apache-2.0, br `main`)** — daily snapshots of a whole national
+   assortment. Real prices, real pack sizes, permissively licensed.
+5. **Render through `OpenEPaperLink/Home_Assistant_Integration` (Apache-2.0, br `main`)** if shelf edges are
+   in scope.
+
+🔴 **DO NOT take the ESL core.** `OpenEPaperLink/OpenEPaperLink` is 1,905★ and **CC-BY-NC-SA-4.0** —
+NonCommercial. Its API badge reads `NOASSERTION`. The Apache-2.0 integration in the same org is the usable
+half.
+
+## Pattern 165 — Know that the open commons on this plane is a WATCHDOG, and decide deliberately whose side the deliverable is on
+
+**The measurement:** all six genuine permissive projects on the unit-price arm are **consumer-side**
+surveillance of the retailer — `shrinkwatch-eu` (MIT), `pricewitness` (MIT), `shrinkflation-detective`
+(MIT), `Shrinkflation` (MIT), `price-per-unit` (Apache-2.0). Five of six created in 2026. **Zero
+retailer-side tools exist in any licence.**
+
+**What to do with that, concretely:**
+
+- **Read them as a threat model, not a dependency.** `shrinkwatch-eu` computes price per kg/l on EU retail
+  sites *from the outside*. Whatever it can compute about your client, a journalist or regulator can
+  compute. **Run it against the client's own estate in discovery and bring the output to the first
+  meeting.** That is the single highest-impact cheap deliverable on this plane.
+- **Do not vendor them into client code.** They are MIT/Apache so you legally may; the reputational shape of
+  shipping a shrinkflation detective *as* a retailer's compliance tool is wrong, and their provenance is
+  traceable.
+- **Price the engagement as pre-emption.** The client's exposure is that the arithmetic is already public
+  and already automated. The deliverable is *being right before someone else checks*.
+
+⚠️ **Say this out loud internally:** the KB nominated this as a retailer opportunity and the commons turned
+out adversarial. That does not kill the opportunity — **it means there is nothing to reuse and everything to
+build.**
+
+## Pattern 166 — Sell the average-quantity (℮) system as a STATISTICS deliverable, and price it against a spreadsheet
+
+**Why this is sellable despite a zero:** `"OIML R87"` = **0 repositories on earth**, yet the duty is
+completely specified. **A fully-specified duty with no implementation is the best possible brief**: there is
+no ambiguity to litigate and no incumbent to displace.
+
+**Implement OIML R 87 (2016) directly — it is arithmetic:**
+
+1. **Lot definition and random sampling** — the plan applies to lots of equal nominal content.
+2. **The average criterion** — the mean actual quantity of the lot must be ≥ the nominal quantity Qn.
+3. **The individual criteria, two tiers:**
+   - **T1**: packages between (Qn − 2T) and (Qn − T) are tolerated up to a limit (typically 2.5%);
+   - **T2**: **no** package below (Qn − 2T) is permitted at all.
+4. **The T table** — tolerable negative error scales with nominal quantity: **≈9% at ≤50 g/mL falling to
+   ≈1.5% at ≥1 kg/L**. For count-labelled packs, **Qn ≤ 50 items allows no deficiency**.
+5. **The multistep plan** (2016 edition) — target **≤0.5% producer's risk** of wrongly rejecting a
+   conforming lot, and **≥90% consumer's risk** detection for a lot at the 2.5% defect level.
+
+**Deliverable:** a sampling calculator plus a signed, reproducible lot certificate. **Competitor: an Excel
+sheet maintained by one person in QA.** That is the honest competitive frame and it is a strong one.
+
+🔴 **Read the T table out of the standard itself** (`oiml.org/en/files/pdf_r/r087-e16.pdf`) **before
+shipping a figure.** The percentages above are from secondary sources and are indicative only. In the GCC,
+cite **GSO OIML R87:2021**, which is the regional adoption and is what an inspector there will hold.
+
+## Pattern 167 — The region-specific pitch, because the same duty is four different sales conversations
+
+| Region | What is actually in force | The pitch |
+|---|---|---|
+| **North America** | **No federal unit-price duty.** State/city patchwork; **NIST SP 1181 (2025)** is a *guide*; packages checked under **NIST HB 133** | 🔴 **Do not pitch unit-price compliance.** The region's live anxiety is **algorithmic/personalized pricing** — 40+ bills in 24+ states in 2026, Maryland enacted, Connecticut 2027-07-01, a California AG probe. Pitch **pricing explainability**, and keep unit pricing as a multistate-consistency footnote: a national chain must satisfy the **strictest** state it trades in, shelf tags included. |
+| **EMEA** | Unit price EU-wide since **Dir 98/6/EC Art. 4**; average quantity under **76/211/EEC + 2007/45/EC**, method **OIML R 87:2016**, working guide **WELMEC 6.3 (2024)**. The **℮ mark is OPTIONAL** | Pitch the **℮ passport**: a packer on the average-quantity system sells across the EU on one control regime. It is an **enabler**, not a penalty — which is why it has no deadline and no code. |
+| **APAC** | 🥇 **Australia's Unit Pricing Code is MANDATORY** under the *Competition and Consumer Act 2010*, in-store **and online**, ACCC-enforced | **The only region where the no-format duty is hard law — pitch it first.** Government has committed to consult on strengthening it, **explicitly naming shrinkflation**. ⚠️ Outcome unconfirmed (`G38-4`) — sell the **existing** Code, which is binding today, and the strengthening as a reason to move now, not as settled law. |
+| **LATAM** | Zero on-plane code confirmed; **instruments unverified this pass** (`G38-3`) | **Lead with discovery, not a compliance claim.** The zero-code finding is solid and sellable. ⚠️ **Do NOT cite INMETRO RTM or NOM-002-SCFI numbers until read directly** — predicted, not confirmed. |
+| **MEA** | **GSO OIML R87:2021**, **GSO OIML R79:2021**, **GSO 9:2022** (net contents in SI units) | 🥇 **The only region that adopted the full spec as a numbered regional standard** — and the open tier is just as empty. Cite the GSO numbers; an inspector recognises them. ⚠️ National implementing rules not located (`G38-5`). |
+
+## Pattern 168 — The query guard for a plane whose vocabulary collides with developer tooling
+
+**Three of seven tokens this pass were unusable.** Run this guard before publishing any count.
+
+1. **Never query a hyphenated legal mark.** `e-mark` = **73,791** and matches **Markdown** (`mark` is the
+   commonest token in dev tooling). It is nearly 4× `e-marketing`. **Zero on-plane.**
+2. **Never query the regulated object's English noun.** `prepackage` = 202 and is 100% "prepackaged software
+   bundle".
+3. **Query the STANDARD'S NUMBER** — `"OIML R87"`. It is the only discriminating token on the spec arm, and
+   its answer (0) is publishable precisely because the token is unambiguous.
+4. **Declare the fork mode.** `bare + fork:only = fork:true` holds exactly, but the fork share ran
+   **3.8%–68.3%** in one pass. Publish which mode you used.
+5. **Treat `total_count: 0` as suspect, not as absence.** Re-query the bare name as free text and read
+   `full_name`. A `0` cost a 1,905★ project in this pass's first sweep.
+6. **Prove existence with `git ls-remote --exit-code`**, never `curl -sI` (the proxy returns
+   `200 Connection Established` for invented repos). Validate the instrument with 2 real + 2 invented
+   controls **before** believing any verdict.
+7. **Take `default_branch` from the search payload.** 1 of 7 repos here was on `main`.
+
+## Pattern 169 — Verify a licence by reading the file, with the executable identity function and BOTH its constants
+
+**Two of this pass's three highest-starred candidates failed a licence read that the API badge passed.**
+Badge → `NOASSERTION` concealed **CC-BY-NC-SA-4.0** (commercially fatal); badge → clean `Apache-2.0`
+concealed a **trimmed 10,369-byte Apache** with the appendix removed.
+
+**The four-fact probe:**
+
+1. **Fetch the file and CHECK THE BYTE COUNT FIRST.** A 404 body is **14 bytes** and will otherwise "pass".
+2. **Compare against canonical length.** Apache-2.0 = **11,357 B**. MIT raw = 1,064–1,249 B (varies by
+   copyright line and wrapping — raw size is *not* an identity).
+3. **Grep for structure.** A real Apache-2.0 contains `APPENDIX` and "How to apply". Missing ⇒ modified.
+4. **Normalise and hash the MIT body** with the function below.
+
+```python
+import hashlib, re
+
+def mit_identity(raw: str, fold: str = '"'):
+    """Normalised identity of an MIT licence body.
+    fold='"'  -> apostrophes folded to double quotes  -> eaf9b7a559ea @ 859
+    fold="'"  -> double quotes folded to apostrophes  -> f4e88c4d9dc5 @ 859
+    Returns (sha256_12, length) or None if no MIT body is present."""
+    s = re.sub(r"\s+", "", raw)
+    for a, b in [("‘", "'"), ("’", "'"), ("“", '"'), ("”", '"')]:
+        s = s.replace(a, b)                      # curly -> straight
+    s = s.replace("'", '"') if fold == '"' else s.replace('"', "'")
+    i = s.find("Permissionishereby")
+    if i < 0:
+        return None                              # not MIT, or an addendum-bearing file
+    body = s[i:]
+    return hashlib.sha256(body.encode()).hexdigest()[:12], len(body)
+```
+
+**Measured, 5 MIT files from 5 independent owners** (`shrinkwatch-eu`, `pricewitness`,
+`shrinkflation-detective`, `alcoholometry-core`, `expressjs/express`; raw 1,064–1,249 B):
+
+| fold | result |
+|---|---|
+| `'` → `"` | **converges** `eaf9b7a559ea` @ **859** |
+| `"` → `'` | **converges** `f4e88c4d9dc5` @ **859** |
+| no fold | **diverges** into exactly those two |
+
+🔴 **PUBLISH THE FUNCTION, THE FOLD DIRECTION AND THE CONSTANT TOGETHER.** `media` pass 100 published
+`ff77843f5056 @ 859` with a prose rule; **neither fold direction reproduces that figure**, and because
+**length 859 is invariant under the fold**, a reimplementer who checks only the length will believe they
+matched and hold a different hash. The real divergence is at **byte offset 113** —
+`files(the'Software')` vs `files(the"Software")` — exactly where `media` located it.
+
+⚠️ **Apache-2.0 returns `None` from this function** (no `Permissionishereby`), and a file with a genuine
+addendum (e.g. `lodash`'s CC0 note) **must** be refused rather than normalised into a false match.

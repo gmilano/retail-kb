@@ -11,6 +11,65 @@ updated: 2026-12-12
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-12 — pass 38: the duty with the complete algorithm has ZERO repositories, and the duty with no format has six — the tier inverts
+
+**The plane:** the **net-quantity (average quantity / "℮" mark) & unit-price disclosure** plane, run as a
+controlled pair to **decompose** `media` pass 100's Trend 148 rather than replicate it.
+
+🥇🥇🥇 **THE RESULT. `"OIML R87"` = 0 repositories on Earth.** OIML R 87 is the most completely specified
+duty this fleet has ever measured — a statutory **multistep sampling plan**, T1/T2 error tiers, a tolerable
+negative error table, a 0.5% producer's risk and a 90% consumer's-risk target. It is pure arithmetic, fully
+written down, and **in force since 1976**. Its open-source tier is **empty**. Meanwhile the **unit-price
+display duty — which has NO FORMAT WHATSOEVER** — has **six genuine, live, permissively-licensed
+repositories**. ⇒ 📌 **Trend 148 is now DECOMPOSED: the operative conjunct is the NEAR DATE, not the spec.
+A complete machine-readable algorithm with no deadline moves nothing. `media` could not see this because
+both of its arms varied spec and date together.**
+
+### Prediction scoring — 6 HIT · 3 PARTIAL · 3 FAIL
+
+Envelope `compose/predictions_pass38.md`, **6,916 B / `sha256₁₂ 6e478c41a51f`**, sealed
+**2026-12-12T23:35:00Z before the first WebSearch**, re-verified byte-identical against a pre-search copy.
+
+| id | verdict | outcome |
+|---|---|---|
+| `38-P1` | 🟡 **PARTIAL** | Predicted **3** genuine on-plane permissive repos, band 0–7. Actual **6** strictly on-plane (7 with the price substrate). Inside the band, **point estimate failed HIGH: signed error +3**. 🔴 **FOURTH consecutive pass whose point estimate failed high, and I aimed LOW on purpose because of it.** The correction is not working; the bias is in the *counting rule*, not the guess. |
+| `38-P2` | ✅ **HIT (the headline)** | Spec arm `"OIML R87"` = **0**. Spec without a near date does **not** move the tier. Transferred law confirmed in its weak form and **decomposed**. |
+| `38-P3` | 🟡 **PARTIAL** | The declared sacrificial arm. `"electronic shelf label"` = **83**, a real tier — but **100% display hardware/firmware** (e-paper drivers, ESP32, BLE reverse-engineering). It renders whatever it is sent and **implements none of the duty**. Populated, wrong layer. |
+| `38-P4` | 🔴 **FAIL** | `"price accuracy"` = 93 and is **noise** (LLM cost monitors, real-estate ML, a stablecoin). No master-data validation tier exists. |
+| `38-P5` | ✅ **HIT** | Unmeasurability clause, **tenth consecutive industry**: `"average quantity sampling"` **0**, `"tolerable negative error"` **0**, `"e-mark compliance"` **0**; 2 invented controls **0**; positive control **7,470,541**. |
+| `38-P6` | 🟡 **PARTIAL** | NA ✅ (no federal duty, state patchwork, NIST SP 1181e2025). EMEA ✅. APAC ✅ (Australia's Unit Pricing Code **is** mandatory under the CCA 2010). **LATAM ⚠️ UNVERIFIED — declared as `G38-3` rather than asserted.** |
+| `38-P7` | 🔴 **FAIL — and it falsifies `media` Headline 8a** | Predicted the no-format duty has **no** adversarial tier. Actual: `shrinkflation` = **78**, with ~6 genuine MIT watchdogs. See `T38-3`. |
+| `38-P8` | 🔴 **FAIL** | Predicted `e-mark` swamped by e-marketing. Actual: `e-mark` **73,791** vs `e-marketing` **18,560** — it is swamped by **MARKDOWN**. New mechanism, see `T38-6`. |
+| `38-P9` | ✅ **HIT** | Fork arithmetic exact on 3 tokens; `prepackage` forks are **68.3%** of all matches. |
+| `38-P10` | ✅ **HIT** | Stale slug found, **0 published rows lost**. And a **new, worse symptom form** — see `T38-5`. |
+| `38-P11` | ✅ **HIT** | MEA did not re-blank: **GSO OIML R87:2021**, **GSO OIML R79:2021**, **GSO 9:2022**. |
+| `38-P12` | ✅ **HIT, strongest form yet** | **1 of 7** platform repos is on `main`. Branches seen: `20.0`, `develop`, `master`, `trunk`, `main`. |
+
+📌 **The exclusive pair (`38-P3`/`38-P4`) worked again and, for the THIRD industry running, the answer was a
+THIRD SHAPE neither arm named** — see `T38-2`. **And for the second pass running my most confident
+prediction produced the headline, exactly as `media` warned.**
+
+### The six real repositories on the no-format arm
+
+Every row below: licence read from the repository's own `LICENSE` file, existence by
+`git ls-remote --exit-code`, branch from the search payload. **18/18 published handles ALIVE; 2/2 invented
+controls DEAD.**
+
+| Repo | Licence | ★ | Branch | What it actually is |
+|---|---|---|---|---|
+| [emirmrkaljevic/shrinkwatch-eu](https://github.com/emirmrkaljevic/shrinkwatch-eu) | MIT | 1 | `main` | Browser extension computing price per kg/l on EU & Balkan retail sites |
+| [KanadeK/pricewitness](https://github.com/KanadeK/pricewitness) | MIT | 1 | `main` | Grocery receipt text → auditable unit-price history |
+| [aansensei/shrinkflation-detective](https://github.com/aansensei/shrinkflation-detective) | MIT | 2 | `main` | Price-integrity engine tracking shrinkflation; pushed **today** |
+| [bilbywilby/Shrinkflation](https://github.com/bilbywilby/Shrinkflation) | MIT | 1 | `main` | Scraper tracking pack-size reduction |
+| [brentvollebregt/price-per-unit](https://github.com/brentvollebregt/price-per-unit) | Apache-2.0 | 28 | `master` | Android unit-price comparison app; the oldest on the arm (2018) |
+| [alpacahaircut/alcoholometry-core](https://github.com/alpacahaircut/alcoholometry-core) | MIT | 2 | `master` | Implements **OIML** alcoholometry functions (mass %, density, temperature) |
+
+🔴 **ALL SIX ARE CONSUMER-SIDE. Not one is a retailer compliance tool.** Five of the six were created in
+**2026**. ⇒ 📌 **`repos/foundations.md:2303` nominated unit pricing as a retailer opportunity; the actual
+open tier is built AGAINST the retailer. The opportunity is real but the commons is adversarial, and a
+studio that reuses it is reusing a watchdog.**
+
+
 ## 2026-12-12 — pass 37: 212 new agents on the review plane in 41 days, the best of them 12 stars — the first SWARM this KB has measured
 
 **The plane:** consumer-review integrity and fake testimonials, chosen because `fake review`, `review

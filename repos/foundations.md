@@ -4426,3 +4426,49 @@ has a grant at all". Here: one third.** (`T37-3`)
   English name retrieves an empty shelf (`G37-6`).
 - ⚠️ **No open-source implementation of any review-platform trust standard was found** — no ISO 20488 tooling,
   and India's BIS `IS 19000:2022` review standard has no located implementation (`G37-4`).
+
+---
+
+## Pass 38 (2026-12-12) — foundations for the net-quantity & unit-price plane
+
+**Fork mode: BARE (forks excluded).** Licences read from each repository's own `LICENSE`; existence by
+`git ls-remote --exit-code`; branch from the search payload — **1 of 7 is on `main`.**
+
+### The substrate that actually exists
+
+| Repo | Licence | ★ | Branch | Why it is foundational here |
+|---|---|---|---|---|
+| https://github.com/openfoodfacts/openfoodfacts-server | AGPL-3.0 | 1,228 | `main` | Holds `quantity` / `product_quantity` / `product_quantity_unit` for millions of GTINs — **the only open net-quantity corpus at retail scale**. 🔴 Server is AGPL-3.0 and the **data is ODbL (share-alike)**: see the licence warning below. |
+| https://github.com/openfoodfacts/smooth-app | Apache-2.0 | 1,474 | `develop` | The **permissive** half of Open Food Facts: the consumer app. Shows how the quantity field is parsed and displayed in production. |
+| https://github.com/grocy/grocy | MIT | 9,749 | `master` | MIT, actively pushed, models **quantity units and unit conversions** (`quantity_unit_conversions`) — the cleanest permissive data model for net content this KB has found. |
+| https://github.com/L480/rewe-price-data | Apache-2.0 | 22 | `main` | Daily price snapshots of an entire national grocery assortment (REWE, DE). The price half of a unit-price computation, permissively licensed. |
+| https://github.com/apache/ofbiz-framework | Apache-2.0 | 1,182 | `trunk` | Apache-2.0 ERP with a real UoM subsystem (`UomType`, `UomConversion`) — the permissive fallback when Odoo's licence is the blocker. |
+| https://github.com/OpenEPaperLink/Home_Assistant_Integration | Apache-2.0 | 335 | `main` | The display-transport layer, permissively licensed, for putting a computed unit price on a shelf edge. |
+| https://github.com/alpacahaircut/alcoholometry-core | MIT | 2 | `master` | The single existing example of an **OIML recommendation implemented as code**. Proof the pattern is possible, and proof of how rare it is. |
+
+### 🔴🔴 The licence trap on this plane, stated plainly
+
+**Open Food Facts data is ODbL + Database Contents License, not a permissive licence.** ODbL carries
+**attribution AND share-alike on the database**: a client's derived net-quantity dataset, or any dataset
+*mixed* with OFF data, can attract an obligation to share it back. ⇒ 📌 **The richest net-quantity corpus
+on earth is the one a studio must be most careful about. Use it to BUILD AND VALIDATE an engine; do not
+let it contaminate a client's proprietary product master.** The engine is yours; the corpus is not.
+
+⚠️ Also: the OFF `quantity` field is **free-text** (`"250 g"`, `"1,5 L"`, `"6 x 33cl"`), not a parsed
+number. **Parsing it IS the engineering problem** — which is precisely why a unit-price engine is a real
+deliverable and not a SELECT.
+
+### What was searched and NOT found — an informed gap is information
+
+- **`"OIML R87"` = 0 repositories.** No implementation of the prepackage sampling plan exists, in any
+  licence, forks included.
+- **`prepackage` = 202 bare / 637 with forks, and 100% of the inspected top tier is "prepackaged software
+  bundle"** — Anytype bundles, Webpack demos, CodeQL containers. **Zero on-plane.** The English word for the
+  regulated object is unusable as a query.
+- **No retailer-side unit-price compliance checker, in any licence.** Replicates and strengthens this
+  file's own pass-17-era note at line 2303: still true, now measured with fork mode declared.
+- **No net-content (average quantity) sampling tool.** Still true.
+- `"average quantity sampling"` **0**, `"tolerable negative error"` **0**, `"e-mark compliance"` **0**.
+- ⚠️ `world.openfoodfacts.org` could **not** be reached from this session (DNS refused — the host is outside
+  the session's allowed network domains), so the OFF field names above come from the project's schema
+  documentation and repository, **not** from a live API call this pass. Tracked as `G38-2`.

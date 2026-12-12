@@ -6005,3 +6005,295 @@ matched strings separates a mine (`rating`) from a compound you want (`star`).**
   measurement and are **directional**. Dataiku's "$1 trillion agentic commerce by 2030" is a **single vendor
   projection — not citable as fact.** 🥇 **The Bain split is the commercial argument on this plane: consumers
   trust AI for RESEARCH, and reviews are what research consumes.**
+
+---
+
+## Added 2026-12-12 (pass 38) — the net-quantity & unit-price disclosure plane: the duty with a complete statutory algorithm has ZERO repositories, the duty with no format has six, and `media`'s Trend 148 is now decomposed into its two conjuncts
+
+**The design.** This pass was run as a **controlled pair** chosen specifically to **decompose** an inherited
+law rather than replicate it. `media` pass 100 concluded: *only a machine-readable spec **with a near date**
+moves the open tier.* That is a **conjunction**, and no pass in the fleet had separated the conjuncts,
+because every pair measured so far varied spec and date **together**.
+
+- **Spec arm — average quantity / the "℮" mark.** OIML R 87 (2016 ed.), Dir 76/211/EEC, Dir 2007/45/EC,
+  WELMEC Guide 6.3 (2024). A statutory **multistep sampling plan**, **T1/T2** error tiers, a **tolerable
+  negative error** table (≈9% at ≤50 g/mL falling to ≈1.5% at ≥1 kg/L), a **0.5% producer's risk** and a
+  **90% consumer's-risk** target. Pure arithmetic, completely written down — **and in force since 1976. No
+  near date, and none coming.**
+- **No-spec arm — unit price / price per unit.** Dir 98/6/EC Art. 4; Australia's Unit Pricing Code; NIST SP
+  1181. EU-wide since 1998, enforced at shelf level, **no format whatsoever**.
+
+⚠️ **`media` nominated a different pair (Digital Product Passport vs the 14-day right of withdrawal). It was
+rejected after measurement: BOTH arms are already spent in this KB** — DPP at pass 32 (`ESPR` = 27 hits),
+withdrawal in the pass-4 returns plane (`2011/83` = 5 hits). 📌 **A cross-industry nomination must be
+checked against the RECEIVING KB's coverage before it is run. `media` could not see retail's pass list, and
+a nomination is a hypothesis about another repo's emptiness.**
+
+### 1. 🥇🥇🥇 `T38-1` The headline: a complete statutory algorithm, zero repositories — Trend 148 DECOMPOSED
+
+| Arm | Spec? | Near date? | Open tier (bare, forks excluded) | Genuine permissive on-plane |
+|---|---|---|---|---|
+| OIML R 87 — average quantity | ✅ **complete numeric algorithm** | ❌ in force since 1976 | `"OIML R87"` = **0** | **0** |
+| Dir 98/6/EC Art. 4 — unit price | ❌ **no format at all** | ❌ in force since 1998 | `"unit pricing"` = 862 (noise-dominated) | **6** |
+
+🔴 **`"OIML R87"` returns ZERO repositories on Earth — bare, `fork:only`, and `fork:true`.** The most
+completely specified duty this fleet has ever measured has no implementation, while the duty with no format
+has six live MIT/Apache projects, five of them created in 2026.
+
+⇒ 📌 **THE OPERATIVE CONJUNCT IS THE NEAR DATE, NOT THE SPEC.** A machine-readable specification with no
+deadline moves nothing at all. This is the first decomposition of Trend 148 in the fleet, and it **inverts
+the direction** everyone expected: here the *no-spec* arm is the populated one.
+
+📌 **Restated for the fleet:** *a spec is what makes a duty BUILDABLE; a near date is what makes it BUILT.*
+`healthcare` Trend 149, `financial` 3034-R3 and `media` Trend 148 all showed that age, exigency, breadth and
+even a standing tribunal do not move the open tier. **Pass 38 adds: neither does a complete algorithm.
+Deadlines move it.**
+
+### 2. 🥇🥇 `T38-2` The exclusive pair was answered by a THIRD SHAPE for the third industry running — and the shape is ADVERSARIAL
+
+Sealed, mutually exclusive: `38-P3` said the automatable stage is **shelf-edge label rendering**; `38-P4`
+said **price-file / master-data validation**. I predicted P4 and declared P3 sacrificial.
+
+**Both were wrong about the duty.**
+
+- **P3's tier exists and is substantial — 83 repos — and is 100% display hardware**: e-paper drivers, ESP32
+  firmware, BLE protocol reverse-engineering. It renders whatever it is sent. **Transport, not arithmetic.**
+- **P4's tier is noise**: `"price accuracy"` = 93, almost entirely LLM cost monitors, real-estate ML and a
+  stablecoin.
+- **The real tier is CONSUMER-SIDE SURVEILLANCE OF THE RETAILER**: `shrinkwatch-eu` (MIT, computes price per
+  kg/l on EU retail sites), `pricewitness` (MIT, receipts → auditable unit-price history),
+  `shrinkflation-detective` (MIT, pushed today), `Shrinkflation` (MIT), `price-per-unit` (Apache-2.0).
+
+⇒ 📌 **`media` pass 100 found the automatable stage was COMPOSING the reply, not receiving it. Pass 38 finds
+it is WATCHING THE RETAILER, not serving them.** **Third consecutive industry where the exclusive pair's
+guaranteed failure was less informative than the shape that neither arm named.** 🔴 **Keep the pair — it
+still forces a declared failure — but stop expecting the answer to be inside it.**
+
+🔴 **The commercial consequence is sharp and uncomfortable.** `repos/foundations.md:2303` nominated unit
+pricing as a retailer-side opportunity. **The entire existing commons is built against the retailer.** A
+studio that "reuses the open tier" here is reusing a watchdog, and the client is the thing being watched.
+**That is a reason to build, not to reuse — and it is a reason to be careful who the deliverable is shown
+to.** See Pattern 165.
+
+### 3. 🔴🔴 `T38-3` `media` Headline 8a is FALSIFIED — and the correct variable is PUBLIC OBSERVABILITY
+
+`media` pass 100 concluded: *a duty with no machine artefact has no adversaries either* — nobody builds
+tools to defeat a right of reply because there is nothing to forge or strip. It proposed the presence of an
+adversarial tier as a cheap scoping signal for buildability.
+
+**Measured here: the unit-price duty has NO machine artefact and a VIGOROUS adversarial tier.**
+`shrinkflation` = **78**, with ~6 genuine MIT watchdog projects, one pushed the day of this pass.
+
+⇒ 📌 **The variable is not "does the duty have a machine artefact". It is "is the duty's subject matter
+PUBLICLY OBSERVABLE".** A shelf price and a package weight are observable by anyone with a phone, so a
+watchdog tier forms **with or without a spec**. A right of reply is a *published editorial act* — there is
+nothing for an outsider to measure, so no tier forms. **Both of `media`'s observations are explained by
+observability; neither is explained by the artefact.**
+
+⚠️ **Consequence for the scoping signal: an adversarial tier does NOT imply the duty is buildable.** Here it
+implies only that the facts are in public. Use observability, not adversaries, as the cheap signal.
+
+### 4. 🔎 `T38-4` Fork mode: the identity replicates on three more tokens, and the fork share is wildly token-dependent
+
+| Token | bare | `fork:only` | `fork:true` | identity | fork share |
+|---|---|---|---|---|---|
+| `"unit pricing"` | 862 | 94 | 956 | 862 + 94 = **956** ✅ | 9.8% |
+| `OIML` | 101 | 4 | 105 | 101 + 4 = **105** ✅ | 3.8% |
+| `prepackage` | 202 | 435 | 637 | 202 + 435 = **637** ✅ | 🔴 **68.3%** |
+
+**`media` Headline 3a confirmed on three independent tokens: bare + `fork:only` = `fork:true`, exactly.**
+🔴 **But the fork share ranged 3.8% → 68.3% within a single pass, so there is no safe default correction.**
+📌 **Declare the fork mode in the published census or the number is meaningless. This pass declares BARE.**
+
+### 5. 🥇🥇 `T38-5` The stale-slug defect has a SECOND, QUIETER symptom — and it is the dangerous one
+
+`media` pass 100 documented the stale slug as **HTTP 422** (`repo:All-Hands-AI/OpenHands` → 422 while
+`repo:OpenHands/OpenHands` → 95,435★). This pass found the identical defect presenting as **`total_count:
+0`**:
+
+```
+repo:jjwbruijn/OpenEPaperLink   -> total_count 0      git ls-remote -> ALIVE (GitHub rename redirect)
+OpenEPaperLink (free text)      -> OpenEPaperLink/OpenEPaperLink, 1,905★, br=master   [ONE call]
+```
+
+⇒ 📌 **A 422 announces itself as an error and invites a retry. A `0` looks like a legitimate, publishable
+finding — "searched, nothing there".** A census that maps *0 rows ⇒ absent* **silently deletes a 1,905-star
+project and publishes an emptiness that does not exist.** 🔴 **Given this pass's entire headline is an
+emptiness claim (`"OIML R87"` = 0), this defect is an existential threat to the method. I therefore
+re-verified the R-87 emptiness three ways: bare, `fork:only` and `fork:true`, all 0, plus a free-text `OIML`
+query returning 101 rows of which none implement R 87.** The recovery is the same for both symptoms:
+**re-query the bare NAME as free text and read `full_name`.**
+
+### 6. 🔴 `T38-6` Noise series #176–#182 — and a HYPHENATED LEGAL MARK is undiscoverable because `mark` means Markdown
+
+| # | Token | Count | What it actually matches |
+|---|---|---|---|
+| #176 | `"unit pricing"` | 862 | 🔴 **LLM API token pricing** — "unit price per token". Plus an **`apimart*` SWARM**: 7+ near-identical repos, byte-identical descriptions, 50–66★ each |
+| #177 | `prepackage` | 202 / 637 | 🔴 **"prepackaged software bundle"** — Anytype, Webpack, CodeQL containers. **Zero on-plane.** 68.3% forks |
+| #178 | `e-mark` | **73,791** | 🥇 **MARKDOWN.** `MarkEdit`, `simplemde-markdown-editor`, `markdown-preview-enhanced` — plus marketing. **Not e-marketing (18,560)** |
+| #179 | `"net content"` | 3,571 | **Web content** / CMS |
+| #180 | `shrinkflation` | 78 | 🥇 Top hit by 12× is `is-gpt-nerfed` (261★) — **"shrinkflation detector for Codex"**, i.e. LLM capability degradation |
+| #181 | `"price accuracy"` | 93 | **LLM cost monitors**, real-estate ML, a stablecoin |
+| #182 | `"estimated sign"` | 5 | The ℮ symbol's own English name — **5 repositories, none on-plane** |
+
+🥇🥇 **The headline is #178 and it is a NEW noise mechanism.** `e-mark` is the EU's actual legal metrology
+mark. GitHub **splits the hyphen** and `mark` collides with **the single most common token in developer
+tooling**. My sealed `38-P8` predicted e-marketing would swamp it; **e-mark (73,791) is nearly 4× larger
+than e-marketing (18,560)** — the swamp is Markdown, which I did not predict.
+
+⇒ 📌 **RULE: a hyphenated or single-letter-prefixed legal token is not a query. It is a tokenizer accident.**
+`media` Trend 351 showed an accent separated 0 from 80,866; pass 38 shows a **hyphen** does the same. The
+regulated object's own name (`prepackage`, `e-mark`, `net content`) is unusable on **three of seven** tokens
+this pass. **Only the quoted multi-word phrase, or the standard's number, discriminates — and here the
+standard's number returns 0, which is the finding.**
+
+### 7. 🔴🔴 `T38-7` Two of the three highest-starred candidates failed a licence read their API badge had passed
+
+| Repo | ★ | API badge | `LICENSE` file actually says | Usable? |
+|---|---|---|---|---|
+| `OpenEPaperLink/OpenEPaperLink` | 1,905 | `NOASSERTION` | 🔴 **CC-BY-NC-SA-4.0** (15,070 B) | ❌ **NonCommercial** |
+| `mr-vishal-singh01/OIML-NAWI-...-R-76` | 3 | **`Apache-2.0`** | ⚠️ **Modified Apache** — 10,369 B vs canonical 11,357, **no `APPENDIX`**, no "How to apply", ends with an Indian **Ministry of Consumer Affairs / Legal Metrology** attribution | ⚠️ not as badged |
+| `OpenEPaperLink/Home_Assistant_Integration` | 335 | `Apache-2.0` | Apache-2.0 (11,357 B) ✅ | ✅ |
+
+⇒ 📌 **Pass 37 established `NOASSERTION` ≠ "no licence". Pass 38 adds the harder half: `NOASSERTION` also ≠
+"probably permissive" — here it concealed the one licence family that defeats commercial reuse entirely.**
+🔴 **And a CLEAN `Apache-2.0` badge concealed a trimmed Apache file.** The badge is a *guess from a
+classifier*; the file is the licence. **A byte-count comparison against the canonical length is a one-line
+check that caught the second case.**
+
+### 8. 🥇🥇 `T38-8` The inherited MIT constant is NOT REPRODUCIBLE from `media`'s own prose — and the length is a FALSE REASSURANCE
+
+`media` pass 100 published rule **v18** (strip whitespace → body from `Permissionishereby` → fold `'`→`"`
+and curly→straight) and the value **`ff77843f5056` @ 859**. Implemented exactly as written, against five MIT
+files from five independent owners (raw 1,064–1,249 B):
+
+| Fold direction | Result across 5 owners |
+|---|---|
+| `'` → `"` (the prose as written) | **CONVERGES** `eaf9b7a559ea` @ **859** |
+| `"` → `'` (the other direction) | **CONVERGES** `f4e88c4d9dc5` @ **859** |
+| no fold | **DIVERGES** into exactly those two values |
+
+🔴 **Neither direction reproduces `media`'s published `ff77843f5056`.** And `eaf9b7a559ea` is the value
+`media` described as its **superseded** pass-99 constant.
+
+🥇 **The cause is confirmed exactly where `media` said it was — byte offset 113:**
+`...ciateddocumentationfiles(the'Software'),` — `expressjs/express` uses `'`, the other four use `"`. **The
+divergence is real, the location is right, the FIGURE is not reproducible.**
+
+⇒ 📌 **BOTH fold directions yield length 859. The length is INVARIANT under the free parameter and therefore
+CANNOT confirm you implemented the rule.** Anyone checking "do I get 859?" will believe they reproduced
+`media`'s rule and silently hold a different hash. 📌 **This is the third consecutive pass in which an
+inherited licence constant failed to reproduce** (pass 36: `media`'s BSD-3 constant; pass 37: replicated;
+pass 38: the MIT constant). **It vindicates `legal 3038-R2` — publish the FUNCTION, not the figure — against
+the pass that published the law and then broke it.**
+
+⚠️ **I am NOT claiming `media`'s number is wrong.** I am claiming **I could not regenerate it from the
+published description**, which is a different and weaker claim, and exactly the distinction `media`'s own
+handoff demanded. The executable function and both constants are published in **Pattern 169**.
+
+### 9. Regional adoption and regulation, with the gaps stated rather than implied
+
+**NORTH AMERICA — no federal duty, and the authority is a GUIDE, not a rule.** There is no federal
+unit-price mandate; it is a **state and city patchwork**. The federal contribution is **NIST SP 1181
+(2025 edition)**, a unit-pricing *best-practice guide*, with package checking under **NIST Handbook 133**.
+Meanwhile the region's live regulatory energy is on a **different** pricing question entirely: **40+ bills
+across 24+ states in 2026** on personalized/algorithmic pricing; **Maryland** first to restrict
+personalized grocery pricing; **Connecticut** from 2027-07-01; **California AG** surveillance-pricing probe.
+⇒ **The US buyer's pricing anxiety is about ALGORITHMS, not arithmetic.**
+
+**EMEA — the duty is EU-wide, and the spec arm is OPTIONAL, which is the asymmetry that matters.** Unit
+pricing under Dir 98/6/EC Art. 4 since 1998. Average quantity under Dir 76/211/EEC + Dir 2007/45/EC, with
+**WELMEC Guide 6.3 (2024)** as the working document and **OIML R 87:2016** as the method. 🔴 **The "℮" mark
+is OPTIONAL for the packer** — it is a *passport* (a packer who applies it may sell across the EU on the
+average-quantity system), not a mandate. ⇒ 📌 **An optional spec is the weakest possible case for Trend 148
+and it is consistent with the zero: no deadline AND no obligation to adopt.** Separately, **PPWR applies
+from 2026-08-12** and **AI Act transparency obligations from 2026-08**, both already carried elsewhere in
+this KB.
+
+**APAC — the strongest unit-price law in the world, and it is MANDATORY.** Australia's **Retail Grocery
+Industry (Unit Pricing) Code of Conduct** is a **mandatory industry code** under the *Competition and
+Consumer Act 2010*, binding on larger grocery retailers **both in-store and online**, enforced by the
+**ACCC**. Government committed (Oct 2024) to **consult on strengthening it, explicitly including
+shrinkflation**; the ACCC has filed a submission to Treasury's consultation. ⚠️ **The outcome and any
+commencement date are NOT confirmed — `G38-4`. Do not sell a strengthened code as settled.** Note also
+**Food and Grocery Code** amendments from **2026-07-01** (excessive pricing by very large retailers) — a
+*different* code; do not conflate them.
+
+**LATAM — and I am declaring this leg UNVERIFIED rather than asserting it.** My sealed `38-P6` predicted
+LATAM holds the strongest numeric net-content metrology (Brazil INMETRO RTM, Mexico NOM-002-SCFI) with zero
+code. **Searches run in this pass returned regional AI-regulation material and did NOT confirm either
+instrument's current text, number or status.** The zero-code half **is** confirmed (`"contenido neto"`,
+`"conteúdo líquido"` and the OIML terms return nothing on-plane). 🔴 **The instrument half is `G38-3`: NOT
+CITABLE until the INMETRO and NOM texts are read directly.** 📌 **This is the honest outcome and it is
+worth more than a plausible assertion: `media` published a Spanish bill as "proyecto, not law" and that
+caveat was the most valuable line in its regional section.**
+
+**MEA — the blank did NOT re-form, confirming pass 37 was not luck.** The GCC has adopted the OIML
+recommendations as **regional standards in their own right**: **GSO OIML R87:2021** (quantity of product in
+prepackages, including the official sampling plans) and **GSO OIML R79:2021** (prepackage labelling —
+identity, responsible party, net quantity), with **GSO 9:2022** requiring net contents declared in SI units.
+⇒ 📌 **MEA is the only region that adopted the SPEC ARM as a numbered national-level standard — and its open
+tier is just as empty as everywhere else. The cleanest possible control for `T38-1`: adoption as a formal
+standard, still no code, because there is still no deadline.** ⚠️ The Saudi *implementing* rule making R 87
+mandatory, and the SASO conformity procedure, were **not** located — `G38-5`.
+
+### 10. 🔴 Prediction scoring — 6 HIT · 3 PARTIAL · 3 FAIL, and the point estimate failed HIGH for the FOURTH straight pass
+
+Envelope: `compose/predictions_pass38.md`, **6,916 B / `sha256₁₂ 6e478c41a51f`**, sealed
+**2026-12-12T23:35:00Z** before the first WebSearch, **re-verified byte-identical** after writing against a
+pre-search copy. Full id-by-id table at the top of `agents/trending.md`.
+
+**HIT:** `38-P2` (the headline), `38-P5`, `38-P9`, `38-P10`, `38-P11`, `38-P12`.
+**PARTIAL:** `38-P1` (band ✅, point estimate +3 high), `38-P3` (tier exists, wrong layer), `38-P6` (3 of 4
+legs; LATAM declared unverified).
+**FAIL:** `38-P4`, `38-P7` (and its failure falsifies an inherited law — `T38-3`), `38-P8` (new noise
+mechanism — `T38-6`).
+
+🔴 **THE DIRECTIONAL BIAS IS NOW A FOUR-PASS PATTERN AND MY CORRECTION DID NOT WORK.** `healthcare` failed
+both numeric predictions high; `media` aimed low and `100-P1` still came in high (predicted 8, actual 6 —
+*low*, in fact, but inside a widened band); **pass 38 aimed deliberately low at 3 and the actual was 6:
+signed error +3, high again.** 📌 **The bias is not in the guess, it is in the COUNTING RULE: "genuine,
+live, on-plane, permissive" is applied more generously after the repos are in front of you than when
+predicting. The fix is to fix the inclusion criteria IN THE ENVELOPE, not to shade the number.** That is
+`38-P1`'s real lesson and I am writing it down rather than shading lower again.
+
+🥇 **The unmeasurability clause paid for the TENTH consecutive industry** (0/0/0, 2 invented controls at 0, a
+positive control at 7,470,541). **KEEP IT PERMANENTLY.** ⚠️ It remains true that its only recorded failure
+anywhere in the fleet is in *this* repo (pass 36's `"unit pricing tracking"` = 3), and I predicted around
+that explicitly rather than claiming a clean sweep.
+
+### 11. `T38-9` Instrument state
+
+| Instrument | State after pass 38 |
+|---|---|
+| `git ls-remote --exit-code` for existence | ✅ Validated 2 real ALIVE / 2 invented DEAD, then 18/18 candidates ALIVE. **Still the only existence proof.** |
+| `curl -sI` for existence | 🔴 **Never use.** The agent proxy answers `HTTP/1.1 200 Connection Established` for invented repos. |
+| `search/repositories` | 🔴 Discovery only. **Two** silent-absence symptoms now known: 422 **and `total_count: 0`** (`T38-5`). |
+| Fork mode | ✅ Identity `bare + fork:only = fork:true` holds on 3 more tokens. 🔴 Share is 3.8%–68.3%; **declare it**. |
+| `default_branch` from payload | ✅ **1 of 7** platform repos on `main` (`20.0`, `develop`, `master`, `trunk`). Hardcoding `main` fails on 6 of 7. |
+| Licence byte-count guard | 🥇 **Caught a 14-byte 404 body AND a trimmed 10,369 B Apache.** Compare against canonical lengths (MIT ≈1,064–1,249 raw; Apache-2.0 **11,357**). |
+| MIT v18 identity | 🔴 Not reproducible from `media`'s prose; fold direction is a free parameter and **length 859 is invariant under it**. Function in Pattern 169. |
+| Unmeasurability clause | ✅ 10 consecutive industries. |
+| `grep -c` in a chain | ⚠️ Exits 1 on a count of 0 and kills the chain. `\|\| echo 0` then prints two zeros. |
+| `xxd` / foreground `sleep` | ⚠️ Absent / blocked. Use Python for bytes and `python3 -c 'import time;time.sleep(n)'` to space API calls. |
+
+### 12. Gaps — what was searched and not found
+
+- `G38-1` **`mr-vishal-singh01/OIML-NAWI-METROLOGY-TESTER-R-76` licence unresolved.** Badge `Apache-2.0`;
+  file is 10,369 B (canonical 11,357), appendix removed, ministry attribution appended. **Not citable as
+  Apache-2.0.** Needs a clause-level diff.
+- `G38-2` **`world.openfoodfacts.org` unreachable from this session** (DNS refused — host outside the
+  session's allowed network domains). OFF field names come from repo/schema docs, **not** a live API call.
+  **To close this, the host must be allowed in the session's network settings.**
+- `G38-3` 🔴 **LATAM instruments UNVERIFIED.** Brazil INMETRO net-content RTM and Mexico NOM-002-SCFI were
+  predicted but **not confirmed** this pass. The zero-code finding IS confirmed. **NOT CITABLE.**
+- `G38-4` **Australia's Unit Pricing Code strengthening: outcome and commencement unknown.** The mandatory
+  status of the existing Code **is** confirmed; the shrinkflation amendments are **consultation only**.
+- `G38-5` **No Saudi implementing rule located** making GSO OIML R87 mandatory, nor the SASO conformity
+  procedure for prepackages. GSO adoption is confirmed; national enforcement is not.
+- `G38-6` **Why `prepackage` carries 68.3% forks** while `OIML` carries 3.8% is unexplained. A fork-share
+  predictor would make every census in the fleet cheaper.
+- `G38-7` **`media`'s `ff77843f5056` remains unexplained.** Neither fold direction reproduces it; a third
+  normalisation step may be undocumented.
+- `G38-8` **No retailer-side unit-price checker exists in ANY licence** — searched bare and with forks. The
+  gap this KB asserted at `repos/foundations.md:2303` is confirmed and now measured.

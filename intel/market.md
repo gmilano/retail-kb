@@ -1652,6 +1652,40 @@ marketplaces and multi-brand retailers. **Audit the client's own incentive schem
 insider reviews and suppression are self-inflicted and are where enforcement actually landed.** 🔴 **Supply
 side: there is nothing to integrate — the plane's most-starred repository has 109★ and no licence (`T37-1`).**
 
+
+#### Added 2026-12-12 (pass 38) — the net-quantity & unit-price plane in North America: the region has no duty to sell, and its pricing anxiety is about ALGORITHMS, not arithmetic
+
+🔴 **There is no federal unit-price mandate in the United States.** The duty exists as a **state and city
+patchwork**, and the federal contribution is a **guide, not a rule**: **NIST SP 1181 (2025 edition)**, a
+unit-pricing best-practice guide, with package quantity checked under **NIST Handbook 133**. ⇒ **A compliance
+pitch has no federal hook to hang on.**
+
+**Meanwhile the region's live regulatory energy is on a completely different pricing question**, and this is
+the commercially important fact:
+
+| Development | State |
+|---|---|
+| Bills on personalized / algorithmic pricing in 2026 | **40+ bills across 24+ states** — already more than all of 2025 |
+| **Maryland** | First state to restrict personalized, data-driven pricing **in groceries** |
+| **Connecticut** | Restrictions commence **2027-07-01** |
+| **New York** | Reported as the only personalized-pricing law **in effect** (source dated March 2026) |
+| Also enacted | **California, Connecticut, Maryland, New Jersey** |
+| Enforcement | **California AG** surveillance-pricing probe (retail, grocery, hotel) under the CCPA; **House Oversight** inquiry opened March 2026 |
+| Industry | **NRF** actively opposing |
+
+⇒ 📌 **THE PITCH IS PRICING EXPLAINABILITY, NOT UNIT PRICING.** The US buyer is worried about *how* the
+price was set, not whether the price-per-litre is displayed correctly. Lead with algorithmic
+explainability, and keep unit pricing as a **multistate consistency** footnote — a national chain must
+satisfy the **strictest** state in which it trades, and that includes shelf tags.
+
+⚠️ **The federal backdrop is unsettled:** the White House's March 2026 AI framework pushes to preempt state
+AI laws seen as unduly burdensome. **Do not model a client's roadmap on preemption** — its effect is
+untested.
+
+📌 **This region is the mirror image of `media`'s North America finding.** There, the plane's duty was
+*constitutionally forbidden* (`Tornillo`) and the deliverable was evidence. Here the duty simply **does not
+exist federally** and the deliverable is **explainability for a different duty entirely**. In both cases the
+error would be to sell the EU's compliance product into a US account.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3527,6 +3561,34 @@ deadline. **Substrate: `saleor` (BSD-3-Clause) for a single auditable GraphQL ch
 (MIT).** 🔴 **Do not propose `nopCommerce` for white-label EMEA retail: its licence requires "powered by
 nopCommerce" on every UI screen (`T37-5`).**
 
+
+#### Added 2026-12-12 (pass 38) — the net-quantity & unit-price plane in EMEA: the spec arm is OPTIONAL, and that single word explains why it has zero repositories
+
+**Both duties are EU-wide and long-standing:**
+
+| Instrument | In force | What it requires |
+|---|---|---|
+| **Dir 98/6/EC Art. 4** — price indication | Since **1998** | Unit price (price per kg/L/m/m²/piece) indicated for products sold by quantity. **No format specified.** |
+| **Dir 76/211/EEC** + **Dir 2007/45/EC** | 1976 / 2007 | The **average quantity** system for prepackages; nominal quantity ranges |
+| **OIML R 87:2016** | — | The method: multistep sampling plan, T1/T2 tiers, tolerable negative error table |
+| **WELMEC Guide 6.3 (2024)** | current | The working document EU market-surveillance actually uses |
+
+🥇🥇 **THE FINDING, AND IT IS THE CLEANEST EXPLANATION OF A ZERO THE FLEET HAS: THE "℮" MARK IS OPTIONAL FOR
+THE PACKER.** It is a **passport, not a mandate** — a packer who applies it may sell across the EU on the
+average-quantity control system. ⇒ 📌 **An optional specification is the weakest possible case for Trend
+148: no deadline AND no obligation to adopt. `"OIML R87"` = 0 repositories is exactly what that predicts.**
+This is the pitch: the ℮ system is an **enabler of cross-border trade**, which is a far better conversation
+than a compliance threat.
+
+**Also live in EMEA retail in 2026** (carried elsewhere in this KB, noted here for engagement scoping):
+**PPWR applies from 2026-08-12** (incl. PFAS limits in food-contact packaging, recyclability and reporting);
+**AI Act transparency obligations for AI-generated content from August 2026**, with EuroCommerce lobbying to
+exclude some AI-generated advertising. One June-2026 report: **95% of European retailers using or testing AI
+in marketing/e-commerce, but only 5% reporting scalable ROI.**
+
+⇒ 📌 **Sell into the 90-point gap between 95% testing and 5% returns.** On this plane the gap has a precise
+shape: four platforms already model units of measure, none computes a lawful unit price, and the ℮ system
+is an opt-in trade advantage nobody has automated.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5316,6 +5378,40 @@ supply is as thin as everywhere else: the only APAC-language artefact on the pla
 a Chinese fake-review generator with no licence
 ([1YCxZ/Fake-review-generation](https://github.com/1YCxZ/Fake-review-generation), 83★).**
 
+
+#### Added 2026-12-12 (pass 38) — the net-quantity & unit-price plane in APAC: the only MANDATORY unit-pricing law on earth, and the only region where the no-format duty is hard law
+
+🥇🥇🥇 **AUSTRALIA HAS THE STRONGEST UNIT-PRICE LAW IN THE WORLD AND IT IS MANDATORY.** The **Retail Grocery
+Industry (Unit Pricing) Code of Conduct** is a **mandatory industry code** under the **Competition and
+Consumer Act 2010**, binding on larger grocery retailers **both bricks-and-mortar and online**, enforced by
+the **ACCC**.
+
+⇒ 📌 **This is the one region on this plane where the no-format duty carries real enforcement, so it is the
+one region to pitch unit pricing FIRST.** Everywhere else the duty is either absent federally (NA),
+optional in its spec arm (EMEA) or unverified (LATAM).
+
+**And the reform explicitly names this plane's adversary:** in **October 2024** the Australian Government
+committed to **consult on options to strengthen the Unit Pricing Code, including to tackle
+shrinkflation**. The **ACCC has filed a submission to Treasury's consultation**.
+
+⚠️ **NOT CITABLE AS SETTLED: the consultation outcome and any commencement date were not confirmed this
+pass (`G38-4`).** Sell the **existing** Code — binding today — and treat the strengthening as a reason to
+move now, **not** as law.
+
+⚠️ **DO NOT CONFLATE TWO DIFFERENT CODES.** The **Food and Grocery Code** (amended regulations effective
+**2026-07-01**, making excessive pricing by very large retailers unlawful, with a statutory review to
+commence before **2027-04-01**) is a **separate instrument** from the Unit Pricing Code. A pitch that merges
+them will be corrected by the client's legal team.
+
+**Regional AI context:** Deloitte places APAC at the front of **agentic commerce**; KPMG reports APAC
+retailers deploying AI for loss prevention; **Singapore** favours voluntary, accountability-based AI
+governance over prescriptive rules. Australian adoption barriers are reported as **privacy, regulation,
+skills and data quality rather than the technology**.
+
+⇒ 📌 **The APAC engagement writes itself: a mandatory duty, a named regulator, an explicitly targeted
+adversary (shrinkflation), zero open-source implementations, and buyers whose stated blocker is data
+quality — which is exactly what a unit-price engine fixes.** This is the strongest commercial position on
+the plane in any region.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -7255,6 +7351,42 @@ LATAM-origin repositories on this plane: repo origin by region was not measured 
 blank — `media` p99 measured zero on its plane, and reading this section as if the same were established here
 would be inventing data.**
 
+
+#### Added 2026-12-12 (pass 38) — the net-quantity & unit-price plane in LATAM: the zero-code finding is confirmed, the instruments are NOT, and I am declaring that rather than asserting them
+
+🔴 **I am splitting this region into what was measured and what was only predicted, because the sealed
+envelope predicted the instruments and the searches did not confirm them.**
+
+**✅ CONFIRMED — the zero.** There is **no open-source unit-price or net-quantity implementation serving
+this region**. `"OIML R87"` = 0 globally; the Spanish and Portuguese plane vocabulary returns nothing
+on-plane. The six genuine projects on the unit-price arm are EU/Balkan, North American and Australian in
+origin; **not one targets a LATAM market**.
+
+**⚠️ NOT CONFIRMED — the instruments (`G38-3`).** My sealed `38-P6` predicted LATAM holds the strongest
+numeric net-content metrology — **Brazil INMETRO's net-content RTM** and **Mexico's NOM-002-SCFI** — with
+zero code. The searches run this pass returned regional **AI-regulation** material and **did not confirm
+either instrument's current text, number or status**. 🔴 **DO NOT CITE EITHER TO A CLIENT UNTIL THE TEXTS
+ARE READ DIRECTLY.**
+
+📌 **Why this is written as a gap and not quietly dropped:** `media` pass 100's most valuable regional line
+was a caveat — it published a Spanish rectification bill while flagging it was a *proyecto, not law*. **An
+informed gap is information; silence looks exactly like coverage.** The next pass can close `G38-3` in two
+reads.
+
+**✅ CONFIRMED — the regional AI and retail context:**
+
+| Fact | Detail |
+|---|---|
+| **No harmonized AI regime** | No LATAM country has a fully mature, harmonized AI regime across sectors; requirements differ by country |
+| **Brazil** | Main AI bill **No. 2,338/2023** passed the Senate, awaiting a rapporteur's opinion in the Chamber as of July 2026; government bill **No. 6,237/2025** proposes a national AI governance system |
+| **Mexico** | **"Chapultepec Principles"** (SECIHTI/ATDT, January 2026) — **non-binding** ethics declaration |
+| **Adoption** | **42% of Mexican consumers** use AI assistants when shopping, **up from 15%** a year earlier (Adyen Retail Report 2026) |
+| **Pricing scrutiny** | Brazil's **CADE** algorithmic-pricing probe and consultations |
+
+⇒ 📌 **The LATAM pitch is DISCOVERY, not compliance.** The zero-code finding is solid and sellable; the
+consumer-adoption curve (15% → 42% in a year) is the strongest demand signal in any region on this plane.
+**Lead with "nobody has built this for your market, and here is what your shelf prices look like to an
+outside observer today" — not with a statute number this pass could not verify.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -9109,3 +9241,143 @@ files** (`agents/top.md`, `repos/foundations.md`, `verticals/solutions.md`, `int
 cluster in this file**. 🔴 **`^## Opportunities by region$` matches ONCE as a full line and SEVEN times as a
 loose substring: anchor with a full-line regex and assert the hit count, or a substring search will corrupt
 1.9 MB.**
+
+---
+
+## Market size — pass 38 addendum, and why this plane is sized in ENGAGEMENTS, not in a TAM
+
+🔴 **This plane has no addressable software market to quote, and pretending otherwise would be the error.**
+The measurement is unambiguous: **`"OIML R87"` = 0 repositories on earth**, **no retailer-side unit-price
+checker exists in any licence**, and the only commercial products found are **small e-commerce plugins** —
+Shopify unit-price apps priced around **$1/month**, plus Magento/Adobe Commerce extensions from Amasty and
+Magefan, and a Packagist module (`zerofront/module-zero-unit-price`) whose licence is **not stated**.
+
+⇒ 📌 **A $1/month plugin market is not a TAM, it is a signal that the problem is considered trivial and is
+therefore unserved at enterprise scale.** The arithmetic is easy; **the legal arithmetic across
+jurisdictions, product categories and exemptions is not**, and that is the part nobody has built.
+
+**Size the engagement from the obligation, not the software:**
+
+| Driver | Why it carries budget |
+|---|---|
+| **Australia** | A **mandatory** code, a named enforcer (ACCC), in-store **and** online, and a live reform naming shrinkflation. The only hard-law anchor on the plane. |
+| **EU** | Unit pricing mandatory since 1998 across 27 member states; the **℮** system an opt-in **trade passport** worth having |
+| **North America** | No federal unit-price duty — but **40+ algorithmic-pricing bills in 24+ states**, the **strictest-state** rule for national chains, and an active **California AG** probe |
+| **GCC** | **GSO OIML R87:2021 / R79:2021 / GSO 9:2022** adopted as regional standards; zero implementations |
+| **Scope multiplier** | SKU count × jurisdictions × product categories × exemption rules. This is where the hours are. |
+
+⚠️ **Do not quote the Shopify/Magento plugin prices to an enterprise buyer as a comparable.** They solve
+display on one storefront in one jurisdiction. The deliverable in Pattern 164 is a jurisdiction-aware engine
+over a UoM model, validated against a national assortment.
+
+---
+
+## Citability & gaps — pass 38 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **`"OIML R87"` = 0 repositories**, verified three ways (bare, `fork:only`, `fork:true`) plus a free-text
+  `OIML` query returning 101 rows none of which implement R 87.
+- **Australia's Retail Grocery Industry (Unit Pricing) Code of Conduct is a MANDATORY industry code** under
+  the Competition and Consumer Act 2010, in-store and online, ACCC-enforced.
+- **Dir 98/6/EC Art. 4** (unit price, EU, since 1998) and **Dir 76/211/EEC + Dir 2007/45/EC** (average
+  quantity); **OIML R 87:2016** as method; **WELMEC Guide 6.3 (2024)** as the working guide.
+- **The "℮" mark is OPTIONAL for the packer** — a passport to the EU average-quantity system, not a mandate.
+- **GSO OIML R87:2021**, **GSO OIML R79:2021**, **GSO 9:2022** (net contents in SI units) as GCC regional
+  standards.
+- **NIST SP 1181 (2025 ed.)** is a unit-pricing **guide**; package checking under **NIST Handbook 133**;
+  **no federal US unit-price mandate**.
+- **NA algorithmic-pricing wave:** 40+ bills / 24+ states in 2026; Maryland enacted for groceries;
+  Connecticut from 2027-07-01; California AG probe; House Oversight inquiry (March 2026).
+- **The six genuine permissive repos** in `agents/top.md`, each licence read from file and existence proven
+  by `git ls-remote --exit-code` (18/18 alive, 2/2 invented controls dead).
+- **`OpenEPaperLink/OpenEPaperLink` (1,905★) is CC-BY-NC-SA-4.0 — NonCommercial, unusable for client work**,
+  while `OpenEPaperLink/Home_Assistant_Integration` (335★) is Apache-2.0 and usable.
+- **Open Food Facts data is ODbL + Database Contents License** — attribution **and share-alike on the
+  database**.
+- **Fork identity** `bare + fork:only = fork:true` on three tokens; fork share **3.8%–68.3%**.
+- **1 of 7 platform repos is on `main`** (`20.0`, `develop`, `master`, `trunk`, `main`).
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **Brazil INMETRO net-content RTM and Mexico NOM-002-SCFI** — predicted in the sealed envelope,
+  **NOT confirmed** this pass (`G38-3`). The LATAM **zero-code** finding *is* confirmed; the instruments are
+  not. **Do not cite numbers or dates.**
+- 🔴 **The strengthened Australian Unit Pricing Code** — **consultation only**; outcome and commencement
+  unconfirmed (`G38-4`). The existing Code's mandatory status *is* citable.
+- 🔴 **Saudi national implementing rules** for GSO OIML R87 and the SASO conformity procedure — **not
+  located** (`G38-5`). GSO adoption is citable; national enforcement is not.
+- ⚠️ **The OIML R 87 tolerable-negative-error percentages** (≈9% at ≤50 g/mL → ≈1.5% at ≥1 kg/L) come from
+  **secondary sources**. Read the table in `oiml.org/en/files/pdf_r/r087-e16.pdf` before shipping a figure.
+- ⚠️ **`mr-vishal-singh01/OIML-NAWI-METROLOGY-TESTER-R-76` must not be described as Apache-2.0** — the file
+  is modified (`G38-1`).
+- ⚠️ **Open Food Facts field names** come from repo/schema documentation, not a live API call: the host is
+  outside this session's allowed network domains (`G38-2`).
+- ⚠️ **`media`'s MIT constant `ff77843f5056`** — I could **not reproduce** it. That is **not** a claim that
+  it is wrong (`G38-7`).
+
+### 🪦 Declared gaps of this pass
+
+`G38-1` modified Apache file unresolved · `G38-2` `world.openfoodfacts.org` unreachable (needs network
+allow-listing) · `G38-3` 🔴 LATAM instruments unverified · `G38-4` Australian reform outcome unknown ·
+`G38-5` Saudi implementing rule not located · `G38-6` fork-share variation (3.8% vs 68.3%) unexplained ·
+`G38-7` `media`'s `ff77843f5056` unexplained · `G38-8` no retailer-side unit-price checker in any licence
+(confirmed, measured).
+
+### 🔧 Hygiene of this pass
+
+- **Frontmatter:** 8/8 files `industry: retail` + `region: Global` (closed vocabulary). **Zero deletions** —
+  `updated:` was already `2026-12-12` because pass 37 ran the same day.
+- **`^## Opportunities by region$` matches EXACTLY ONCE as a full line** (and **9 times** as a loose
+  substring — a substring anchor would have corrupted 1.9 MB). Full-line uniqueness asserted in code before
+  inserting.
+- **Regional census: 1/1/1/1.** Four `####` blocks, one per region, inserted **bottom-up** at the pass-37
+  pointer's predicted lines (**1654 / 3529 / 5318 / 7257**), **all four anchors matched the expected heading
+  on the first try**. **No LATAM-only section.**
+- **Existence:** 18/18 published GitHub handles ALIVE by `git ls-remote --exit-code`; **2/2 invented controls
+  DEAD** (instrument validated before use).
+- **Licences:** every published licence read from the repository's own `LICENSE` file with a **byte-count
+  guard**; the guard caught a **14-byte 404 body** and a **trimmed 10,369 B Apache**.
+- **No filler:** six real agents found, six rows written, and the two rejected candidates documented with
+  reasons. **0 TBD/placeholder tokens. No header row published as data.**
+
+---
+
+## Regional-insert pointer — pass 39
+
+Measured **after** writing this pass, by re-reading the file — not predicted. All values are `wc -l`,
+**1-indexed**. **This file ends with a newline** (verified in code).
+
+| Marker | Line before pass 38 | Line after pass 38 (MEASURED) |
+|---|---|---|
+| `### North America` | 108 | 108 |
+| `### EMEA` | 1,655 | **1,689** |
+| `### APAC` | 3,530 | **3,592** |
+| `### LATAM` | 5,319 | **5,415** |
+| `## Globant positioning` | 7,258 | **7,390** |
+| EOF | 9,079 | **9,342** (before this pointer block) |
+
+⇒ **PASS 39 INSERTS AFTER LINES 1688 / 3591 / 5414 / 7389**, applied **bottom-up** (EOF → LATAM → APAC →
+EMEA → NA) so earlier insertions do not move later targets. Each regional insert point is
+`(next header) − 1`.
+🔴 **Assert the expected heading at every point before writing, and verify afterwards by walking each new
+block UP to its region header in code.**
+
+📌 **PASS 38 CONFIRMED THE POINTER MECHANISM FOR THE THIRD CONSECUTIVE PASS: pass 37's predicted insert
+lines (1654 / 3529 / 5318 / 7257) were EXACT, all four anchors matched the expected heading on the first
+try, and nothing had to be re-measured.** ⇒ **Keep writing a measured pointer, and keep measuring it AFTER
+the write.**
+
+⚠️ **Walk-up census caveat inherited from `media` pass 100 and re-confirmed here: this region's `###`
+sub-headings sit at the SAME level as the bare region headings** (e.g. `### The finding that inverts this
+plane's regional hierarchy`). **A walk-up that stops at any `###` reports false mismatches.** Walk up only
+to a heading whose text is **EXACTLY** one of the five region names — with that rule the census came back
+**1/1/1/1**.
+
+📌 **Re-run the cheap percentage test before trusting any of the above** — `grep` the previous pass id and
+print each hit's offset as a percentage of file length. For pass 38 it gave **94–99% in the five
+EOF-appending files** (`agents/top.md`, `repos/foundations.md`, `verticals/solutions.md`, `intel/trends.md`,
+`compose/patterns.md`), **~0.2–0.3% in the two PREPENDING trending logs**, and **four interior hits plus an
+EOF cluster in this file**. 🔴 **`^## Opportunities by region$` matches ONCE as a full line and TWELVE times
+as a loose substring (measured after this pass's own additions; it was 9 before): anchor with a full-line regex and assert the hit count, or a substring search will
+corrupt 1.9 MB.**
