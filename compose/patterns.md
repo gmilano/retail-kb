@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -6163,3 +6163,138 @@ mandate exists in China, India or Japan, so sell to the **brand owner or retaile
 (Release 1.1, Dec 2025).** LATAM is writing this standard. ⇒ Sell **2D migration execution** — the saturated
 linear base is the asset and the obstacle — and sell it to grocery and pharmacy chains. ⚠️ Brazil NF-e and
 Mexico CFDI identifier rules are **unmapped** (`G36-4`); scope them in discovery, do not price them.
+
+## Pass 37 (2026-12-12) — recipes for the consumer-review integrity plane (P158–P163)
+
+> Every repo named below is verified in `agents/top.md`, `repos/foundations.md` or `verticals/solutions.md`
+> **this pass**, by `git ls-remote` and a byte-read licence. 🔴 **Standing caveat for this whole plane: there is
+> no library to install. The most-starred detector on earth here has 109★ and no licence. These recipes are
+> therefore BUILD recipes with a named substrate, not integration recipes — and that is the honest sales
+> position, not a weakness to hide.**
+
+## Pattern 158 — Score review authenticity on a licence you can actually ship, starting from the one MIT dataset
+
+**Problem.** A client under 16 CFR Part 465 or the UK DMCC needs an authenticity signal, and the four
+most-starred detectors on GitHub carry **no licence file** — no grant, no right to copy, regardless of stars.
+
+**Recipe.**
+1. **Training data:** [bretthollenbeck/fake-reviews-data](https://github.com/bretthollenbeck/fake-reviews-data)
+   — **MIT (byte-read: 1,073 B → `fe2a9817987f`)**, a large labelled Amazon fake/real review set. 🥇 **The
+   single most reusable artefact on this plane, and it is data, not code.**
+2. **Baseline model:** [AmirhosseinHonardoust/Fake-Review-Detector](https://github.com/AmirhosseinHonardoust/Fake-Review-Detector)
+   — **MIT (1,061 B → `fe2a9817987f`)**, 31★, Python + scikit-learn + Streamlit. **The most-starred SHIPPABLE
+   detector measured.** Take it as a baseline to beat, not as a product.
+3. **Second signal, reviewer-level not text-level:** [koyasi777/amazon-review-trust-badge](https://github.com/koyasi777/amazon-review-trust-badge)
+   — **MIT (1,066 B)** — scores reviewer *profiles*. ⇒ **Combine: text plausibility ∧ reviewer history. A
+   generative model defeats the first cheaply and the second expensively.**
+4. **Store:** [umputun/remark42](https://github.com/umputun/remark42) — **MIT (1,064 B)** — the only
+   permissive component whose whole job is holding user-submitted opinion.
+5. 🔴 **Do NOT vendor** `SayamAlt/Fake-Reviews-Detection` (109★), `ashishsalunkhe/DeepSpamReview…` (68★),
+   `darshandagly/Fake-Review-Detection` (64★) or `anubhavs11/Fake-Product-Review-Monitoring` (33★). **All four
+   have no licence file. They are readable as prior art and unshippable as code.**
+
+**Open step (`G37-10`):** load the MIT dataset and report its class balance. **One command converts step 1 of
+this recipe from inference to measurement, and pass 36 proved that running a recipe finds defects reading it
+never does.**
+
+## Pattern 159 — Sell "reasonable and proportionate steps" as a SYSTEM, because the UK duty cannot be satisfied by a policy (EMEA)
+
+**Why this is the strongest motion on the plane.** Every other region prohibits an act. **The DMCC Act 2024
+imposes a positive duty to take "reasonable and proportionate steps" to prevent fake reviews appearing — and
+the CMA is not required to prove consumer harm.** A prohibition is satisfied by a policy document. **A duty of
+steps is satisfied only by evidence that a system ran.**
+
+**Recipe.** Interpose scoring **before publication**, at a boundary that can be evidenced:
+1. [saleor/saleor](https://github.com/saleor/saleor) (**BSD-3-Clause**) — the GraphQL mutation that creates a
+   review is the chokepoint. **One boundary, fully auditable.** Or [bagisto/bagisto](https://github.com/bagisto/bagisto)
+   (**MIT**) / [Sylius/Sylius](https://github.com/Sylius/Sylius) (**MIT**) for a built-in review entity.
+2. Score with `Pattern 158`. **Three outcomes, never two: publish / hold for human review / reject** — a
+   binary classifier gives the client no defensible middle.
+3. **Emit an immutable decision record per review**: input hash, model version, score, threshold, outcome,
+   reviewer identity if held, timestamp. 🥇 **THIS RECORD IS THE DELIVERABLE.** The score is a guess; the
+   record is the evidence of steps taken, and it is what the CMA asks for.
+4. Borrow the shape from [vnmoorthy/glassbox](https://github.com/vnmoorthy/glassbox) (**MIT**) — a shopping
+   agent that keeps a receipt for every decision. **Same primitive, applied to the publisher instead of the buyer.**
+
+**Exposure to quote:** **up to 10% of global turnover**, and the CMA's **first formal cases opened 2026-03-27**
+concerned *suppressing one-star reviews* and *staff writing positive reviews* — ⇒ **two failure modes that are
+internal process, not external attack. Audit the client's own incentive schemes first; that is where the
+measured enforcement actually landed.**
+
+## Pattern 160 — Price the North American engagement per violation, not per incident
+
+**The arithmetic is the entire pitch.** **16 CFR Part 465** has been in force since **2024-10-21**; the FTC
+civil penalty is **$53,088 per violation (2026)** — *the same figure this KB already carries for ROSCA at pass
+30, independently confirmed on this plane* (`T37-8`).
+
+**Recipe.**
+1. Enumerate exposure across **all six** prohibited practices, not just fabrication: fake/AI-generated reviews,
+   paid sentiment, **undisclosed insider reviews**, company-controlled "independent" review sites, **review
+   suppression**, fake social indicators. ⇒ **Insider reviews and suppression are the two a client is most
+   likely to be committing without knowing, because both look like normal marketing operations.**
+2. Count **per review**, not per campaign. A 2,000-review campaign is a **$106 m** notional ceiling. **That
+   number closes the business case before any technology is discussed.**
+3. Audit with the only repo on the plane that names the statute:
+   [dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor](https://github.com/dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor)
+   (**MIT**, 0★) — pass 31 weighed its text at `465` ×66 vs `464` ×6. ⚠️ **It is an HTTP page auditor, 0★, by a
+   single author assembling a family of consumer-protection auditors. Read it, borrow the statute mapping, ship
+   none of it.**
+4. ⚠️ **Do not cite the 2026-05-11 Premium Home Service action** — single-source (`G37-2`).
+
+## Pattern 161 — Build the Saudi programme NOW, because it is the only duty on this plane with a runway (MEA)
+
+🥇 **Every other fake-review duty in this KB is already live, so every buyer is already late. Saudi Arabia's
+is not yet operative — and that is the only condition under which compliance sells as preparation.**
+
+**The facts.** First comprehensive **Consumer Protection Law**: Cabinet **2026-11-10**, Official Gazette
+**2026-11-27**, **explicitly bans fake reviews and manipulated ratings**, effective **180 days after
+publication (≈ 2027-05-26 — about 165 days from this pass)**, fines **up to SAR 8 m (~US$2.13 m)**, **prison
+up to two years reported**, replaces the Anti-Commercial Fraud / E-Commerce / Commercial Data laws, and
+**reaches sellers shipping into the Kingdom from abroad**.
+
+**Recipe.** Sell a **dated readiness programme**, not a platform: (1) inventory every surface carrying ratings,
+including marketplace listings operated from outside KSA; (2) stand up `Pattern 159`'s decision record, since
+"manipulated ratings" requires evidencing the rating pipeline, not just review text; (3) close before the
+operative date. ⚠️ **Secondary sources only, disagreeing on the gazette date (`G37-1`): quote the 180-day
+mechanism and the prohibition, and let the client's own counsel fix the exact day.** 🔴 **Do not extend this to
+the UAE** — that position is vendor-blog sourced — **or to South Africa, which returned nothing.**
+
+## Pattern 162 — In LATAM sell the ENFORCEMENT SEASON, not the compliance platform
+
+🔴 **Do not sell a Part-465-style programme in LATAM. There is no review-specific duty, and selling one is
+selling a compliance the law does not require — the fifth time this fleet has caught that exact error.**
+
+**What is actually in force.** **Brazil:** **CDC Art. 37** (misleading advertising, including by omission) and
+**Decree 7,962/2013**. **Mexico:** **LFPC Art. 32** — commercial information must be **truthful, clear and
+verifiable** — and **Art. 76 Bis** for e-commerce.
+
+**Recipe, and it is a calendar product.** **PROFECO publicly warned in 2026 about fake reviews on Amazon,
+Mercado Libre and Google Maps**, runs a *Monitoreo de Tiendas Virtuales* during **Hot Sale** and **Buen Fin**,
+and fines false promotions **up to ~MXN 6 m**. ⇒ **Build a seasonal verifiability pack: evidence that each
+rating and promotional claim on the client's storefront is `comprobable` under Art. 32, produced before the
+monitoring window opens, retained for the complaint that follows.** 🥇 **The sellable framing is Art. 32
+VERIFIABILITY — a documentation duty the client already fails — not review authenticity, which no LATAM statute
+yet names.** ⚠️ Secondary press sourcing throughout; `G37-11` means this pass makes **no claim** about
+LATAM-origin repositories on the plane.
+
+## Pattern 163 — The six-check licence guard this plane requires, and why three of them are new
+
+Run this before adopting ANY repo from a swarm plane. **Checks 4–6 were each earned by a measured failure.**
+
+1. **`git ls-remote`, never `curl -sI`.** `curl -sI` does not discriminate (`financial` `T256`). **34/34 live
+   and 2/2 invented controls dead this pass** — and it caught `stardothosting/nullfake`, a repo a web source
+   published as this plane's leading project, **dead in all four spellings** (`G37-5`).
+2. **Byte-read the licence; probe BOTH filename cases.** A false "no licence file" fails in the **permissive**
+   direction (`media` p99).
+3. **Never trust the badge.** 🔴 **Three `NOASSERTION` badges this pass concealed three DIFFERENT
+   arrangements** — MIT-with-enterprise-carve-out (`medusa`, 37,690★), a 383-byte pointer splitting core
+   OSL-3.0 from modules AFL-3.0 (`PrestaShop`), and **AGPL-3.0 plus a mandatory per-screen "powered by"
+   (`nopCommerce`)**. **None meant "unlicensed."**
+4. 🆕 **Ask which licence covers the half the client KEEPS.** For PrestaShop a review add-on is a **module** ⇒
+   **AFL-3.0**, not the OSL-3.0 the platform is known by. Four industries deep on this law now.
+5. 🆕 **Strip setext underlines before fingerprinting.** `^=+$` / `^-+$`; without it every `.md`-formatted MIT
+   licence reads as a variant — exactly the **22-byte** delta that took this pass from 11/11 to **12/12**
+   (`T37-4`). **MIT = 1,020 B / `fe2a9817987f` under the v2 rule. Publish the rule next to the hash.**
+6. 🆕 **On a swarm plane, check the GRANT RATE before the skew.** **20 of the top 30 repos here carry no
+   licence at all.** "Permissive or copyleft" is the wrong question when the modal answer is **neither**
+   (`T37-3`).

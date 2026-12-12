@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -2878,3 +2878,90 @@ libraries already parse, validate and resolve every identifier on this plane. Th
 **identifiers and the classification are licensed, not owned** — your client rents them annually, cannot
 sublicense them, and can have a lapsed prefix **reassigned to someone else**. Design the data model around
 that, and say it before the pitch.
+
+## Pass 37 (2026-12-12) — the consumer-review integrity plane: 3,984 repositories, a 109-star ceiling, and two thirds of the top of the plane carrying no licence at all
+
+> **Plane chosen by measurement, not by search.** `fake review`, `review integrity`, `consumer review`,
+> `review authenticity`, `testimonial` and `astroturf` each returned **0 occurrences** in this KB's 2.9 MB on
+> 2026-12-12, across 36 prior passes. Predictions sealed **before** the first search:
+> `compose/predictions_pass37.md`, **4,793 B / `sha256 7f2d44f1b868`**, sealed `2026-12-12T11:36:38Z`.
+> **Every row below: existence by `git ls-remote` (34/34 live, 2/2 invented controls correctly dead), licence
+> by BYTE-READING the file, stars and default branch from one `search/repositories` call.**
+
+### 🥇🥇🥇 The finding: this is the fleet's first measured SWARM — a census that is large, healthy and worthless
+
+`media` pass 99 handed this KB a directive: *after counting, classify the top rows by whose side they are on,
+and publish the star-weighted ratio.* On the C2PA plane that ratio was **17:1 for the side that DEFEATS**
+provenance. **This pass ran the same instrument on the review plane and the ratio inverts — but the headline is
+not the direction, it is the SCALE.**
+
+| Measure | `media` p99 (C2PA / provenance) | **retail p37 (consumer reviews)** |
+|---|---|---|
+| Repositories matching the plane's term | 1,511 | **3,984** |
+| Most-starred repo on the plane | **30,275★** (a removal tool) | **109★** (a 2022 student project) |
+| Star-weighted ratio, top 30 by stars | **17:1 toward DEFEAT** | **4.95:1 toward INTEGRITY** |
+| Top-30 repos carrying NO licence | not the finding | **20 of 30 (67%)** |
+
+⇒ **The adversarial ratio has no fleet-wide direction. It is a property of the plane, and it must be measured
+per plane, never inherited.** On the provenance plane the attackers had the stars; here the defenders do, by
+5:1 — **and it does not matter, because the whole population is three orders of magnitude too small to matter.**
+
+🔴 **The number that decides the engagement: the single most-starred repository on a 3,984-repo plane has 109
+stars, carries NO LICENCE FILE AT ALL, and has not been pushed since April 2022.** There is no `axe-core` for
+review integrity. There is no reference implementation. **A duty that carries $53,088 per violation in the US
+and 10% of global turnover in the UK has no commons behind it whatsoever.**
+
+### The DETECT tier — classified by primary purpose, top 30 by stars (26 repos, 614★ combined)
+
+Licences below are **byte-read**, not badge-read. ⚠️ **The four most-starred detectors in the world cannot be
+shipped by a consultancy: they have no licence, which means no grant, which means no right to copy.**
+
+| Repo | Licence (byte-read) | ★ | Created / pushed | What it is |
+|---|---|---|---|---|
+| [SayamAlt/Fake-Reviews-Detection](https://github.com/SayamAlt/Fake-Reviews-Detection) | 🔴 **NO LICENCE FILE** | 109 | 2022-04 / 2022-04 | The plane's most-starred repo. ML model predicting whether a review is computer-generated. **Unusable: no grant.** |
+| [ashishsalunkhe/DeepSpamReview-Detection-of-Fake-Reviews-on-Online-Review-Platforms-using-DeepLearning-Architectures](https://github.com/ashishsalunkhe/DeepSpamReview-Detection-of-Fake-Reviews-on-Online-Review-Platforms-using-DeepLearning-Architectures) | 🔴 **NO LICENCE FILE** | 68 | 2019-06 / 2022-04 | Deep-learning spam-review detection. **Unusable: no grant.** |
+| [darshandagly/Fake-Review-Detection](https://github.com/darshandagly/Fake-Review-Detection) | 🔴 **NO LICENCE FILE** | 64 | 2019-04 / 2022-07 | Semi-supervised detection on the Yelp restaurant dataset. **Unusable: no grant.** |
+| [anubhavs11/Fake-Product-Review-Monitoring](https://github.com/anubhavs11/Fake-Product-Review-Monitoring) | 🔴 **NO LICENCE FILE** | 33 | 2018-09 / 2022-04 | Monitors fake reviews over an e-commerce dataset. **Unusable: no grant.** |
+| [AmirhosseinHonardoust/Fake-Review-Detector](https://github.com/AmirhosseinHonardoust/Fake-Review-Detector) | **MIT** (1,061 B → `fe2a9817987f`) | 31 | 2025-10 / 2025-10 | Python + Streamlit + scikit-learn detector. **The most-starred SHIPPABLE detector on the plane.** |
+| [TrueStarHQ/browser-extension](https://github.com/TrueStarHQ/browser-extension) | **MIT** (1,064 B → `fe2a9817987f`) | 22 | 2025-06 / 2025-09 | Browser extension giving shoppers transparent AI-powered fake-review detection. |
+| [koyasi777/amazon-review-trust-badge](https://github.com/koyasi777/amazon-review-trust-badge) | **MIT** (1,066 B → `fe2a9817987f`) | 15 | 2026-01 / 2026-06 | UserScript scoring Amazon *reviewer profiles* to compute a trust score — profile-level, not text-level. |
+| [phuyalgaurav/gama](https://github.com/phuyalgaurav/gama) | **MIT** (1,070 B → `fe2a9817987f`) | 14 | 2023-12 / 2024-08 | Extension bundling fraud, fake-news and fake-review detection. |
+| [Umair-Syed/TheSystem_SpamDetection](https://github.com/Umair-Syed/TheSystem_SpamDetection) | **MIT** (1,075 B → `fe2a9817987f`) | 13 | 2020-12 / 2023-04 | Android app for spam and fake-review detection. |
+| [bretthollenbeck/fake-reviews-data](https://github.com/bretthollenbeck/fake-reviews-data) | **MIT** (1,073 B → `fe2a9817987f`) | 12 | 2025-07 / 2026-03 | 🥇 **A large labelled Amazon fake/real review DATASET under MIT — the single most reusable artefact on the plane.** |
+| [akshatvg/Spam-Slayer](https://github.com/akshatvg/Spam-Slayer) | **MIT** (1,069 B → `fe2a9817987f`) | 12 | 2021-03 / 2021-04 | Web app scoring deception in Amazon product reviews. |
+| [Aaron-P/FakespotReviewChecker](https://github.com/Aaron-P/FakespotReviewChecker) | **MIT** (1,104 B `.md` → `fe2a9817987f`) | 8 | 2018-10 / 2020-02 | Adds a URL-bar button to analyse reviews. **The file that refined the fleet's MIT rule — see `T37-4`.** |
+| [dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor](https://github.com/dragonincjp-droid/fake-reviews-dmcc-drip-pricing-auditor) | **MIT** | 0 | 2026-11 / 2026-11-25 | 🔗 **Already in this KB**: pass 31 filed it on the pricing plane and weighed its text at `465` ×66 vs `464` ×6. **Re-verified here: it is a 16 CFR Part 465 + UK DMCC auditor, and it belongs to THIS plane.** |
+| [shariful-haque-phd/fake-review-detector](https://github.com/shariful-haque-phd/fake-review-detector) | **MIT** | 1 | 2026-12-04 | Review anomaly classification with uncertainty. **8 days old at this pass.** |
+| [roksana-akter/fake-review-detector](https://github.com/roksana-akter/fake-review-detector) | **MIT** | 2 | 2026-11-18 | Detector, created three weeks before this pass. |
+| [vnmoorthy/glassbox](https://github.com/vnmoorthy/glassbox) | **MIT** | 1 | 2026-11-21 | Personal shopping agent that records a receipt for every decision — **the audit-trail shape, applied to the buyer side.** |
+| [Gprkhr/Review-integrity-system](https://github.com/Gprkhr/Review-integrity-system) | **MIT** | 0 | 2026-04 | Analyses and detects fake or manipulated reviews. |
+
+**Ten further DETECT repos in the top 30 (9★ and below, all but one with NO licence file) are counted in the
+614★ total but not tabled individually: padding a table is not the same as finding something.**
+
+### 🔴 The FABRICATE tier, counted because `media` pass 99 ordered it counted (4 repos, 124★)
+
+| Repo | Licence | ★ | Created | What it is |
+|---|---|---|---|---|
+| [1YCxZ/Fake-review-generation](https://github.com/1YCxZ/Fake-review-generation) | 🔴 **NO LICENCE FILE** | 83 | 2019-07 | Unsupervised automatic generation of Chinese fake reviews. **The most-starred FABRICATE repo on the plane.** |
+| [jungwhank/fake-review-generator](https://github.com/jungwhank/fake-review-generator) | **Apache-2.0** (11,358 B, byte-verified) | 21 | 2020-02 | Generates fake restaurant reviews with GPT-2 on the Yelp dataset. |
+| [amitabhnag/FakeReviewGenerator](https://github.com/amitabhnag/FakeReviewGenerator) | **MIT** (1,127 B → `fe2a9817987f`) | 10 | 2018-04 | Generates fake reviews with a word-RNN. |
+| [wang1128/generate_fake_reviews](https://github.com/wang1128/generate_fake_reviews) | 🔴 **NO LICENCE FILE** | 10 | 2017-03 | Generates fake reviews with an RNN on Yelp data. |
+
+⚠️ **Read what this tier actually is before quoting the 5:1 ratio as comfort: all four pre-date the generative-AI
+era (2017–2020), and the whole tier is 124★. Fabricating reviews is a PAID OFF-PLATFORM SERVICE, not published
+code — which is exactly why GitHub shows `"fake review generator"` = 9 repositories while the FTC is suing over
+campaigns of thousands. The open-source census cannot see the attacker on this plane, and a ratio computed from
+it must never be presented as a measure of the threat.** That is `T37-2`, and it is the honest limit of the
+instrument `media` p99 built.
+
+### Gaps at the agent layer, stated so a later pass does not read silence as coverage
+
+- 🔴 **No agent on this plane implements any named statutory duty.** Not one of the 30 reads 16 CFR Part 465's
+  six prohibited practices, the DMCC's "reasonable and proportionate steps", or China's platform-monitoring
+  duty. The one repo that names a statute (`...dmcc-drip-pricing-auditor`, MIT, 0★) is an HTTP page auditor.
+- 🔴 **`"review velocity tracking"`, `"endorsement disclosure tracking"`, `"testimonial compliance tracking"` =
+  0 / 0 / 0 repositories** (`37-P7` HIT; the unmeasurability clause is now **8-for-9** across industries).
+- ⚠️ **`stardothosting/nullfake` DOES NOT EXIST.** A web source called it the most substantial open-source
+  option on this plane and printed that repo URL as its codebase. **All four spellings are dead under
+  `ls-remote`** (`G37-5`). A 404 is not a finding.

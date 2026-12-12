@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -5722,3 +5722,286 @@ method. **A prediction aimed at the fleet's existing claims is worth more than o
 - **`G36-9` No market size exists for the product-identification plane specifically.** Barcode-scanner hardware
   market reports exist but measure a different thing. Any "GS1 vocabulary market" figure in a pitch would be
   invented.
+
+## Added 2026-12-12 (pass 37) — the consumer-review integrity plane: the first plane in this KB whose open-source population is large, healthy by every hygiene test the fleet owns, and still worthless — and the first pass whose own three point estimates all failed in the same direction
+
+> **Predictions sealed BEFORE the first search:** `compose/predictions_pass37.md`, **4,793 B /
+> `sha256 7f2d44f1b868`**, sealed `2026-12-12T11:36:38Z`; seal re-verified intact after writing.
+> **Plane chosen by measurement:** `fake review`, `review integrity`, `consumer review`, `review authenticity`,
+> `testimonial`, `astroturf` = **0 occurrences** in this KB before this pass.
+
+### 1. The headline: `T37-1` the SWARM — a seventh form of misleading census, and the first where the query, the hygiene and the classification are ALL correct
+
+`media` pass 99 catalogued six ways a census misleads and showed the sixth was not a measurement error at all
+but a hostile population. **This pass found a seventh, and it is neither an error nor hostility. It is a
+population that is real, on-plane, correctly counted — and three orders of magnitude too weak to use.**
+
+- `"fake review"` = **3,984** repositories. Invented controls `"fake review pangolin quantum"` and
+  `"testimonial zebra unicorn"` = **0 / 0**. No substring collision, no acronym collision, no vocabulary split.
+  **By every instrument built in 99 passes, this census is HEALTHY.**
+- **The most-starred repository on the entire plane has 109 stars, carries NO LICENCE FILE, and has not been
+  pushed since 2022-04.**
+- **212 repositories were created on this plane between 2026-11-01 and this pass** — 41 days. The best of
+  them has **12★**; most have 0 or 1.
+- **20 of the top 30 by stars (67%) carry no licence file at all.** Of the 10 that declare one, 9 are MIT.
+
+⇒ 📌 **FLEET INSTRUMENT, ADD TO THE REGISTER: a census total is not evidence of a commons. Publish, next to
+every total, the STAR OF THE TOP ROW and the SHARE OF THE TOP ROWS CARRYING A LICENCE. A plane with 3,984
+repositories, a 109★ ceiling and a 33% licence rate is not a supply — it is a university assignment with a
+long tail, and it is the shape to expect wherever a topic is both easy to demo and hard to finish.**
+
+### 2. `T37-2` The adversarial ratio INVERTS, and its direction turns out not to be a law at all
+
+| | `media` p99 (C2PA) | **retail p37 (reviews)** |
+|---|---|---|
+| Star-weighted ratio, top 30 | **17:1 toward DEFEAT** | **4.95:1 toward INTEGRITY** |
+| Classified rows | 26 of 30 | **30 of 30** (26 DETECT / 614★, 4 FABRICATE / 124★) |
+
+**`37-P1` HIT.** But the honest reading defeats the comfort: **all four FABRICATE repos pre-date the
+generative-AI era (2017–2020) and the tier totals 124★, while `"fake review generator"` returns 9 repositories
+and the FTC is litigating campaigns of thousands of fabricated reviews.** ⇒ 🔴 **The open-source census CANNOT
+SEE THE ATTACKER on this plane, because fabrication is sold as a service off-platform. The 5:1 ratio measures
+what is published, not what is happening, and it must never be quoted as a threat measure.** ⇒ 📌 **The
+instrument `media` p99 built is sound and its OUTPUT is plane-specific: measure the ratio every time, inherit
+its direction never, and state whether the attacker is even capable of appearing in the sample.**
+
+### 3. `T37-3` The structural law broke at BOTH ends, because the world has a third category the law does not
+
+Three consecutive planes confirmed *platform → copyleft, library → permissive*. **`37-P6` FAILS.** Platform
+tier measured **5 permissive / 4 encumbered** (`saleor` BSD-3, `spree` BSD-3, `Sylius` MIT, `bagisto` MIT,
+`medusa` MIT-at-core vs `magento` OSL-3.0, `woocommerce` GPL-2.0, `PrestaShop` OSL/AFL, `nopCommerce`
+AGPL+attribution). The library tier is not majority copyleft either — **it is majority UNLICENSED (20/30)**.
+⇒ 📌 **A binary law cannot describe a ternary world. Replace "which way does the tier skew" with "what share of
+this tier has a grant at all" — on a swarm plane the answer is one third, and that is the number that decides
+whether an engagement can reuse anything.**
+
+### 4. `T37-4` The fleet's MIT rule had a latent defect, and it is a MARKDOWN defect — found by diffing, not by trusting convergence
+
+**`37-P5` HIT: 11/11 MIT files converge on `1,020 B / fe2a9817987f` across NINE distinct raw sizes** (1,061 /
+1,064 / 1,066 / 1,069 / 1,070 / 1,073 / 1,075 / 1,078 / 1,127 B), on a repo set **disjoint** from pass 36's.
+**Fifth consecutive confirmation that raw length is not a licence test.**
+
+🥇 **The twelfth MIT-sized file disagreed by exactly 22 bytes — and the cause is new to the fleet.**
+`Aaron-P/FakespotReviewChecker` ships `LICENSE.md` whose title is a **markdown SETEXT heading**:
+
+```
+The MIT License (MIT)
+=====================
+```
+
+The inherited rule strips the title *text* line but not its **`=====` underline** — 21 characters plus one
+collapse space = **the entire 22-byte delta** (`1,042` vs `1,020`). Adding `^(=+|-+)$` to the strip set takes
+the pass from **11/11 to 12/12**.
+
+⇒ 📌 **PUBLISHED RULE, v2 — use this one, and state it next to every hash:** drop `^Copyright (c) <year>`,
+drop the title line, **drop setext underlines (`^=+$`, `^-+$`)**, collapse whitespace. **MIT = 1,020 B /
+`fe2a9817987f`.** 🔴 **Without the setext clause, every `.md`-formatted MIT licence in the fleet reports as a
+variant. This is the second format-level cause after `media` p99's split `LICENSE-MIT`/`LICENSE-APACHE` — and
+it was found only because I diffed the outlier instead of accepting 11/11 as success.**
+
+### 5. `T37-5` Three `NOASSERTION` badges, three DIFFERENT arrangements, and not one of them is "no licence"
+
+**The badge has no direction — now proven from a third side.** All three byte-read:
+
+| Repo | ★ | What the bytes actually say |
+|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,690 | **MIT, *except* the Enterprise Edition materials** governed by `ENTERPRISE-LICENSE.md` + a commercial agreement. **The carve-out is declared in the LICENSE file's own preamble** — a MATERIALS-scoped carve-out, the fourth industry to hit `media`'s law. |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | 9,283 | 🔴 **A 383-byte POINTER CONTAINING NO GRANT**: "Core is licensed under OSL-3.0 and Modules under AFL-3.0", referring out to `/docs/licenses/LICENSE.txt`. **Split by COMPONENT TYPE.** |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | 10,194 | 🔴 **"nopCommerce Public License 4.0" = AGPL-3.0 plus a mandatory "powered by nopCommerce" on EVERY user interface screen**, same position, visible to all users. A bespoke attribution-encumbered licence. |
+
+⇒ 🔴 **A procurement gate that auto-rejects `NOASSERTION` rejects a 37,690★ MIT core. One that auto-accepts it
+ships a client a per-screen attribution they will have to remove at their own cost.** The carve-out law is now
+**four industries deep: ALWAYS ASK WHICH LICENCE COVERS THE HALF THE CLIENT KEEPS.** For PrestaShop that answer
+is **AFL-3.0**, because a review-integrity add-on is a *module*, not core — and AFL-3.0 is not the licence
+PrestaShop is known by.
+
+### 6. `T37-6` BSD-3-Clause still does not converge — replicated, and consistent with pass 36's own finding
+
+`saleor` (1,562 B raw → 1,314 B whitespace-deleted) and `spree` (1,628 → 1,364) are both badged BSD-3-Clause
+and **differ by 50 bytes**. Pass 36 recorded (`T36-7`) that `media`'s BSD-3 constant is not reproducible.
+**Replicated here on two independent owners. There is no BSD-3 constant** — the clause-3 non-endorsement
+sentence carries the owner's name inside the operative text, so equality is structurally the wrong test.
+⚠️ **Not reconciled against `media`'s figure, because that used a different collapse rule** (`G37-8`).
+
+### 7. `T37-7` The inherited Apache-2.0 anchors reproduced EXACTLY, from this KB's own instrument, unmodified
+
+`compose/pass32_licfp.py` was **executed, not reimplemented** (`media` p99's standing order after it paid that
+cost twice). On `jungwhank/fake-review-generator` (11,358 B raw):
+
+- whole-file `ddacef491153` / 8,641 B — **pass 32's published anchor, exactly**
+- operative `7b2ba0abe66a` / 7,694 B — **pass 32's published anchor, exactly**
+
+⇒ **A 4-pass-old instrument reproduced to the byte on a repo from a different plane, in one command. This is
+what reading the log instead of re-deriving it buys.**
+
+### 8. `T37-8` The NA penalty figure this KB already published is the SAME figure that governs this plane
+
+**$53,088 per violation** appears 5 times in this KB, attached to ROSCA and auto-renewal (pass 30). Secondary
+sources confirm it is the **2026 inflation-adjusted FTC civil penalty, and it governs 16 CFR Part 465 too**
+(the rule took effect 2024-10-21 when the figure was $51,744). ⇒ 📌 **Pass 36's new sealing rule earned its
+keep immediately: I grepped the KB before sealing, found the number already published, and therefore did NOT
+predict it — I verified and LINKED it instead. A cross-plane link is worth more than a prediction of a number
+the KB already knows.** 🥇 **Commercially this is the strongest fact on the plane: the exposure is priced
+PER VIOLATION, and a fake-review campaign is thousands of violations, not one.**
+
+### 9. Regional adoption and regulation, with the gaps stated rather than implied
+
+**`37-P8` PARTIAL — and the failing leg is the one the fleet keeps getting wrong.** Three of four regions have
+a **review-specific** in-force prohibition. **LATAM has none**; it has only general misleading-advertising law.
+
+- **🌍 NORTH AMERICA — in force, enforcement moved from letters to litigation.** **16 CFR Part 465** in force
+  since **2024-10-21**; six prohibited practices (fake/AI-generated reviews, paid sentiment, undisclosed
+  insider reviews, company-controlled "independent" review sites, review suppression, fake social indicators).
+  **$53,088 per violation (2026).** FTC staff sent warning letters to ~10 companies **2025-12-22**; one
+  secondary source reports an **FTC + Illinois AG suit against Premium Home Service on 2026-05-11** —
+  **single-source, do not put in a deck** (`G37-2`). State law is thin on reviews specifically; New York's
+  **AI "synthetic performer" ad-disclosure duty took effect 2026-06-09**.
+- **🌍 EMEA — the only region whose duty is phrased as ENGINEERING, and the region with the newest statute on earth.**
+  **UK DMCC Act 2024: banned practices since April 2025**, including a **positive duty to take "reasonable and
+  proportionate steps"** to prevent fake reviews appearing — *and the CMA need not prove consumer harm.*
+  **CMA opened its first formal fake-review cases 2026-03-27** (one on suppression of one-star reviews, one on
+  staff writing positive reviews), with penalties **up to 10% of global turnover**. EU: fake reviews have been
+  a **banned practice since May 2022** (Omnibus/UCPD Annex I); the **Digital Fairness Act was announced June
+  2026** with incentivised reviews in scope. 🥇 **And see `T37-9`: the MEA blank broke.**
+- **🌍 APAC — the strongest PLATFORM duty on the plane, and a voluntary standard where a mandatory one was expected.**
+  China's revised **Anti-Unfair Competition Law took effect 2025-10-15**: **Art. 9** lists fake reviews as
+  false commercial promotion, **Art. 13(4)** bars abusing platform rules to commit or instruct fraudulent
+  transactions, fake reviews or malicious returns, and **platforms are expected to deploy monitoring systems
+  against brushing and fake reviews**. The law reaches conduct **abroad**. Precedent exists under SAMR's
+  Interim Provisions Art. 16 (RMB 200,000 fine). India: **Consumer Protection (E-Commerce) (Amendment) Rules
+  2026 notified 2026-09-09**, and BIS's review standard **`IS 19000:2022` remains VOLUNTARY**. 🔴 **A widely
+  repeated claim that Indian platforms must run AI detection from 2026-10-02 is UNSUPPORTED by the official
+  documents and is NOT CITABLE** (`G37-3`). Australia: fake testimonials fall under general ACL
+  misleading-conduct provisions. Japan/Korea: **not established this pass** (`G37-9`).
+- **🌍 LATAM — no review-specific duty, and selling one would be selling a compliance the law does not require.**
+  **Brazil:** no dedicated federal fake-review law; the framework is **CDC Art. 37** (misleading advertising,
+  including by omission) plus **Decree 7,962/2013** on e-commerce. **Mexico:** **LFPC Art. 32** (information
+  must be truthful, clear and verifiable) and **Art. 76 Bis** (e-commerce); **PROFECO publicly warned in 2026
+  about fake reviews on Amazon, Mercado Libre and Google Maps**, operates a *Monitoreo de Tiendas Virtuales*
+  during Hot Sale/Buen Fin, and can fine false promotions **up to ~MXN 6 million**. 🔴 **This is the FIFTH time
+  the fleet has caught this error** (financial p33 → Brazil reserves; legal p37 → Annex III; healthcare p33 →
+  SIUD; media p99 → general AI labelling; **here → a general fake-review duty**). ⇒ **The LATAM product is an
+  ENFORCEMENT-SEASON product — Hot Sale and Buen Fin monitoring against Art. 32 verifiability — not a
+  Part-465-style compliance platform.**
+
+### 10. `T37-9` 🥇🥇 The MEA blank BROKE after twelve passes — and it concealed the newest fake-review statute in the world
+
+`G36-7` recorded "Africa and the Middle East not reached — twelfth consecutive pass… a standing structural gap
+in the fleet." **One search closed it, and what was behind it is the most sellable item on this plane.**
+
+**Saudi Arabia's first comprehensive Consumer Protection Law: approved by the Cabinet 2026-11-10, published in
+the Official Gazette 2026-11-27, EXPLICITLY BANS FAKE REVIEWS AND MANIPULATED RATINGS.** It takes effect
+**180 days after publication (≈ 2027-05-26)**, carries fines **up to SAR 8 million (~US$2.13 m)** with
+**prison terms of up to two years reported**, replaces the Anti-Commercial Fraud, E-Commerce and Commercial
+Data laws, and **reaches businesses selling into the Kingdom from abroad**.
+
+⇒ 🥇 **This is the only fake-review duty in the KB that is IN FORCE-DATED BUT NOT YET OPERATIVE: a ~165-day
+runway from this pass. Every other region's duty is already live, which means the buyer is already late. Here
+the buyer is early, which is the only condition under which a compliance programme can be sold as preparation
+rather than remediation.** 🔴 **Secondary sources only (news and compliance sites), and they disagree on the
+gazette date; the UAE position (fake review campaigns reportedly reachable under the Cybercrimes Law) is
+vendor-blog sourced and NOT CITABLE; South Africa returned nothing** (`G37-1`). ⇒ 📌 **The lesson for the fleet
+is procedural, not regional: a gap recorded twelve times in a row was never re-probed because it had been
+recorded. ONE search retired it. Re-probe standing gaps — the cost of the probe is one call, and the cost of
+the assumption was a statute nobody saw.**
+
+### 11. 🔴 Prediction scoring — 4 HIT · 1 PARTIAL · 5 FAIL, and all three point estimates failed in the SAME direction
+
+| ID | Prediction | Result |
+|---|---|---|
+| `37-P1` | Star-weighted ratio inverts: DETECT > FABRICATE | 🟢 **HIT.** 4.95:1 toward DETECT (614★ / 124★), against `media`'s 17:1 toward defeat (`T37-2`). |
+| `37-P2` | `"fake review"` = **135 ± 30** | 🔴 **FAIL by 29.5×** — measured **3,984**. |
+| `37-P3` | `"fake review detection"` = **44 ± 10** | 🔴 **FAIL by 47×** — measured **2,081** (52% of the whole plane). |
+| `37-P10` | `"fake review" language:Python` = **55 ± 12** | 🔴 **FAIL by 25×** — measured **1,394**. ✅ **But the internal consistency test HELD: 1,394 < 3,984, as the pair required.** |
+| `37-P4` | Top DETECT repo ≤ **1,500★** | 🟢 **HIT — and uninformative.** Measured **109★**: 13.8× of slack. **A ceiling that loose is not a prediction, it is a formality.** |
+| `37-P9` | FABRICATE repos in top 30 ≤ **3** | 🔴 **FAIL by one** — measured **4**. |
+| `37-P5` | MIT invariant 1,020 B / `fe2a9817987f` reproduces | 🟢 **HIT, 11/11 across 9 raw sizes** — and the 12th file refined the rule itself (`T37-4`). |
+| `37-P6` | Structural law holds | 🔴 **FAIL at both ends**, and the most productive failure of the pass (`T37-3`). |
+| `37-P7` | Three statutory-artefact terms = 0 | 🟢 **HIT, 0/0/0. Unmeasurability clause now 8-for-9.** Keep it mandatory. |
+| `37-P8` | All four regions have an in-force prohibition | 🟡 **PARTIAL.** NA/EMEA/APAC yes and review-specific; **LATAM has only general misleading-advertising law.** |
+
+🔴🔴 **THE LESSON IS THE CORRELATION, NOT THE SCORE. My three point estimates were wrong by 25×, 29× and 47× —
+all UNDERESTIMATES — because I modelled this plane on the last one I had read about. C2PA was a boutique
+commons of 1,511 repos with a 30,275★ peak; I assumed a smaller, similar shape. The review plane is a
+different KIND of object: a teaching-exercise swarm.** ⇒ 📌 **NEW SEALING RULE, and it cost me three of ten
+slots: BEFORE predicting a population size, ask WHAT KIND OF POPULATION it is — a vendor/standards commons, a
+regulator-authored commons, or a student swarm. The three differ by orders of magnitude, and "is this an easy
+undergraduate project?" predicts the count better than any analogy to the previous plane.** ✅ **The two
+predictions aimed at the fleet's OWN prior claims (`37-P1` vs `media`'s ratio, `37-P5` vs pass 36's 9/9) both
+produced findings — third consecutive pass confirming `media` p98's rule that a prediction aimed at a measured
+claim beats one aimed at the world.**
+
+### 12. 🔎 `T37-11` Noise series #169–#175 — and the headline is an INSTRUMENT DEFECT in a probe the fleet has run for passes
+
+🔴🔴 **`#169` THE QUOTED-VS-UNQUOTED CONTAMINATION RATIO IS STRUCTURALLY MEANINGLESS FOR A SINGLE-WORD TERM.**
+Measured on GitHub `search/repositories`: `"review"` vs `review` = **787,570 vs 787,570**. `"rating"` =
+**168,511 vs 168,511**. `"star"` = **1,400,983 vs 1,400,983**. `"trust"`, `"testimonial"`, `"endorsement"`:
+**identical both ways. Six terms, ratio exactly 1.0×.** Quoting a single token is a **no-op** in that API.
+**It discriminates only for MULTI-WORD phrases** — `"review integrity"` = **24** against unquoted **595**,
+a genuine **24.8×**. ⇒ 📌 **Any single-token "contamination ratio ≈ 1.0, term is clean" conclusion in this
+fleet's history measured NOTHING. For single tokens the valid instruments are the in-KB word-boundary ratio and
+READING THE ROWS. State which instrument produced any cleanliness claim.**
+
+In-KB substring vs word-boundary (the valid test for single tokens), with the matched strings **read**:
+
+| # | Term | Substring | Word-boundary | Ratio | What the strings actually are |
+|---|---|---|---|---|---|
+| #170 | `mark` | 931 | 16 | **58.2×** | 🔴 **Worst in the KB, and worse than `media`'s 36.9×: `market`/`marketing` — and the mine is this KB's OWN FILENAME, `intel/market.md`.** `media` armed this one for retail and was right. |
+| #171 | `pos` | 2,672 | 158 | **16.9×** | 🔴 Catastrophic as armed: `position`, `positive`, `post`, `purpose`. **Never query `POS` bare.** |
+| #172 | `star` | 1,100 | 214 | **5.1×** | 🥇 **Looks like a mine, IS SIGNAL: the inflation is `stars`, this KB's own star-count column. `media`'s `seal`/`videoseal` lesson, replicated on a different term.** |
+| #173 | `rating` | 99 | 33 | **3.0×** | 🔴 **A genuine mine: `operating`, `generating`. The plane's own metric word is unusable bare.** |
+| #174 | `trust` | 143 | 52 | **2.8×** | Benign morphology — `trusted`, `trusting`. **Not a mine.** |
+| #175 | `review` | 132 | 82 | **1.6×** | ✅ **The cleanest term on the plane**: inflation is `reviews`/`reviewer`/`reviewed`. |
+
+**Invented controls `"review pangolin quantum"`, `"testimonial zebra unicorn"`, `"starrating narwhal obsidian"`
+= 0 / 0 / 0.** ⇒ 📌 **Confirms `media` p99 twice over: a high ratio flags a CANDIDATE, and only reading the
+matched strings separates a mine (`rating`) from a compound you want (`star`).**
+
+### 13. `T37-10` Instrument state
+
+- 🟢 **`compose/pass32_licfp.py` EXECUTED unmodified; both Apache-2.0 anchors reproduced to the byte** (`T37-7`).
+- 🟢 **Open and load-bearing: `raw.githubusercontent.com`** (19 licence files read as bytes from repositories
+  never attached to this session; **both filename cases probed**, per `media` p99 — no lowercase-only file
+  appeared in this set, but the probe cost nothing and a false "no licence file" fails in the permissive
+  direction). **`git ls-remote`: 34/34 live, 2/2 invented controls dead.** ⚠️ **`curl -sI` still does not
+  discriminate (`financial` `T256`); `ls-remote` does.**
+- 🟢 `gh api -X GET search/repositories -f q='repo:owner/name'` again the working substitute for
+  `gh api repos/{owner}/{repo}` — **16th confirmation**. It mattered: **11 of 21 repos are not on `main`.**
+- 🔴 **NO PRIMARY LEGAL SOURCE, thirteenth consecutive fleet pass.** Every regulatory claim in §9 and §10 is
+  **secondary**. Per `media` p99's budget rule I did not re-probe the blocked hosts blindly.
+- ⚠️ **`column` is NOT installed** in this environment (`awk` formatting used instead) — a new entry for the
+  fleet's tool-availability register, alongside `xxd`.
+
+### 14. Gaps — what was searched and not found
+
+- **`G37-1` MEA is OPEN, not closed.** Saudi Arabia is now measured (`T37-9`) but from **secondary sources that
+  disagree on the gazette date**; the **UAE** position is vendor-blog sourced and **NOT CITABLE**; **South
+  Africa returned nothing**; the rest of Africa unprobed.
+- **`G37-2` The FTC v. Premium Home Service action (2026-05-11) is SINGLE-SOURCE.** Do not name it in a deck.
+- **`G37-3` The claim that India mandates AI review-detection from 2026-10-02 is UNSUPPORTED** by official
+  documents, per the source that checked them. **Explicitly NOT CITABLE.**
+- **`G37-4` No implementation of `IS 19000:2022` or ISO 20488 located.** A review-trust standard with no code
+  is a specification waiting for a vendor — the same shape as `media` p99's `GB 45438`.
+- **`G37-5` `stardothosting/nullfake` does not exist.** A web source called it the plane's most substantial
+  open-source project and published that URL as its codebase; **all four spellings are dead under `ls-remote`**
+  (two unrelated `nullfake` repos exist under other owners, 1★ and 0★). **A 404 is not a finding.**
+- **`G37-6` `"review integrity"` = 24 repositories on all of GitHub, best 2★.** The plane's own name is empty.
+- **`G37-7` No review-authenticity control in ANY of the ten platforms measured.** Moderation yes; authenticity,
+  reviewer provenance, or an auditable "reasonable steps" trail: none.
+- **`G37-8` BSD-3 non-convergence not reconciled against `media`'s figure** — different collapse rule, the
+  comparison would be meaningless (same reasoning as `media` p99's AGPL abstention).
+- **`G37-9` Japan and Korea not established.** One older source names Korea's KFTC on review manipulation and a
+  study puts fake-review influence on Japanese e-commerce at $6.4 bn — **both single-source, neither citable.**
+- **`G37-10` NO REPOSITORY EXECUTED THIS PASS — eleventh consecutive fleet pass.** Pass 36 broke the streak by
+  executing `Pattern 153` and immediately found a defect in its own fixture. **I did not repeat that.** The
+  cheapest fix available: `bretthollenbeck/fake-reviews-data` is MIT and is DATA — loading it and reporting its
+  class balance would convert `Pattern 158` from inference to measurement for roughly one command.
+- **`G37-11` Repo origin by region NOT measured.** I did not determine how many of the 3,984 are LATAM-origin
+  or MEA-origin, so this pass makes **no claim** about regional authorship — unlike `media` p99, which measured
+  zero. **A declared blank, not coverage.**
+- **`G37-12` No market size exists for review integrity specifically.** Bain's late-2026 figures (24% of US
+  consumers using AI for shopping, up from 19% six months earlier; **20–25% trust AI to complete a purchase vs
+  50–55% for research and comparison**; AI referral traffic <1% of retailer traffic) are the closest adjacent
+  measurement and are **directional**. Dataiku's "$1 trillion agentic commerce by 2030" is a **single vendor
+  projection — not citable as fact.** 🥇 **The Bain split is the commercial argument on this plane: consumers
+  trust AI for RESEARCH, and reviews are what research consumes.**

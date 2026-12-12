@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -10,6 +10,41 @@ updated: 2026-12-11
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+
+## 2026-12-12 — pass 37: 212 new agents on the review plane in 41 days, the best of them 12 stars — the first SWARM this KB has measured
+
+**The plane:** consumer-review integrity and fake testimonials, chosen because `fake review`, `review
+integrity`, `consumer review`, `review authenticity`, `testimonial` and `astroturf` each returned **0
+occurrences in this KB** before this pass. Full write-up: `intel/trends.md` §1–14, findings `T37-1`…`T37-10`.
+Sealed predictions: `compose/predictions_pass37.md`, **4,793 B / `7f2d44f1b868`**, scored **4 HIT · 1 PARTIAL ·
+5 FAIL**.
+
+🔴🔴 **NEW ON THE PLANE, AND THE NUMBER IS THE FINDING: `"fake review" created:>=2026-11-01` returns 212
+repositories.** Two hundred and twelve agents in the 41 days before this pass. **The most-starred of them has
+12★. Most have 0 or 1. Not one carries a licence worth adopting except by accident.**
+
+| New repo | Created | Licence | ★ | What it is |
+|---|---|---|---|---|
+| [amritraj7237/FakeReview-Radar](https://github.com/amritraj7237/FakeReview-Radar) | **2026-11-23** | 🔴 none | 12 | The most-starred newborn on the plane. No description, no licence. |
+| [n7olkachev/shopify-fake-reviews](https://github.com/n7olkachev/shopify-fake-reviews) | **2026-12-10** | `NOASSERTION` | 1 | 🥇 **Two days old at this pass, and the only genuinely NOVEL artefact among the 212: a published investigation into two coordinated review networks on the Shopify App Store.** An *investigation*, not a classifier. |
+| [shariful-haque-phd/fake-review-detector](https://github.com/shariful-haque-phd/fake-review-detector) | **2026-12-04** | **MIT** | 1 | Review anomaly classification with uncertainty — the only newborn naming calibration. |
+| [roksana-akter/fake-review-detector](https://github.com/roksana-akter/fake-review-detector) | **2026-11-18** | **MIT** | 2 | Detector. |
+| [vnmoorthy/glassbox](https://github.com/vnmoorthy/glassbox) | **2026-11-21** | **MIT** | 1 | Shopping agent that keeps a receipt for every decision. **The audit-trail primitive, on the buyer side — reused in `Pattern 159`.** |
+| [dzakiyullah/jogjakita-fake-review-lda-svm](https://github.com/dzakiyullah/jogjakita-fake-review-lda-svm) | **2026-12-01** | `NOASSERTION` | 1 | Reproducibility package for an Indonesian-language fake-review paper. **The only APAC-language artefact seen.** |
+
+⚠️ **Six of 212 are tabled. The other 206 are `FakeReviewDetector`-class repositories with 0★, no description
+and no licence — and listing them would be padding, not finding.** The honest summary of the trend is a
+distribution, not a list: **212 created, modal star count 0, modal licence none.**
+
+🥇 **What the swarm means commercially, stated plainly because this file gets quoted:** on a plane where the US
+exposure is **$53,088 per violation** and the UK exposure is **10% of global turnover**, **the entire
+open-source agent layer — 3,984 repositories all-time, 212 of them six weeks old — peaks at 109★ and is
+two-thirds unlicensed.** ⇒ **There is nothing to integrate. The engagement is a build, and the competitive
+field is empty.**
+
+🔴 **And the attacker is invisible here: `"fake review generator"` = 9 repositories, all four FABRICATE repos
+in the top 30 pre-date generative AI (2017–2020), total 124★. Fabrication is a paid off-platform service. Do
+not read the 4.95:1 integrity-to-fabrication star ratio as a threat measure** (`T37-2`).
 
 ## 2026-12-11 — pass 36: the agent layer on the product-identification plane is abundant and MIT, and the thing it cannot ship is the vocabulary — plus a canonical MIT grant that names no licensor
 

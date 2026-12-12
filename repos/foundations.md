@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -4372,3 +4372,57 @@ twenty-three repositories in this pass and reports "no licence" eight times.
   `product master data open source` returns **58** results of which the top eight are almost entirely
   contamination — build-log repos, a school-management portal, an airline-booking student project. Recorded as
   noise series **#99**, not as an absence of PIM software.
+
+## Pass 37 (2026-12-12) — foundations for the review-integrity plane: the plane has no library tier worth the name, so the substrate IS the platform that stores the review
+
+> **Every licence below was byte-read from `raw.githubusercontent.com`, both filename cases probed.** Three
+> repos badged `NOASSERTION` by GitHub turned out to carry **three different** arrangements, none of them
+> "no licence" — see `T37-5`. Branches: **11 of 21 repos read this pass are NOT on `main`** (`master` ×6,
+> `develop` ×3, plus `2.3`, `2.5`, `2.4-develop`), the 16th confirmation of pass 36's instrument note.
+
+### 🔴 Read this before choosing: the structural law BROKE on this plane, and it broke in a new way
+
+Three consecutive planes confirmed the law *platform tier skews copyleft, pipeline/library tier skews
+permissive*. **Here it fails at both ends, and the reason is a third category the law does not contain.**
+
+- **Platform tier is majority PERMISSIVE: 5 permissive / 4 not.** `saleor` BSD-3, `spree` BSD-3, `Sylius` MIT,
+  `bagisto` MIT and `medusa` MIT-at-core against `magento` OSL-3.0, `woocommerce` GPL-2.0, `PrestaShop`
+  OSL-3.0/AFL-3.0 and `nopCommerce` AGPL-plus-attribution.
+- **Library tier is not copyleft either — it is UNLICENSED. 20 of the top 30 repos on the plane carry no
+  licence file at all.** Of the 10 that declare one, **9 are MIT and 1 is Apache-2.0**.
+
+⇒ **`37-P6` FAILS, and the finding is bigger than the prediction: a two-way law (permissive vs copyleft)
+cannot describe a three-way world (permissive, copyleft, ABSENT). On a swarm plane the modal licence is no
+licence, and "which way does the tier skew" is the wrong question — the right one is "how much of this tier
+has a grant at all". Here: one third.** (`T37-3`)
+
+### Tier 1 — the review STORE: the substrate a studio actually builds on (6 permissive, 3 encumbered)
+
+| Repo | Licence (byte-read) | ★ | Branch | Why it is foundational here |
+|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ **MIT *except* the Enterprise Edition materials** (1,402 B; badge `NOASSERTION`) | 37,690 | `develop` | Largest commerce substrate in the set. 🔴 **Its LICENSE file's own preamble carves out the EE materials, governed by `ENTERPRISE-LICENSE.md` plus a commercial agreement. MIT covers the rest.** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT** (1,078 B → `fe2a9817987f`) | 28,530 | `2.5` | Laravel commerce platform, clean MIT, product reviews built in. |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** (1,562 B) | 23,657 | `main` | GraphQL-first commerce core; the API-first place to attach a review-integrity service. |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** (1,628 B) | 15,886 | `main` | Rails commerce platform. ⚠️ **Its BSD-3 text does NOT byte-match `saleor`'s** (1,364 vs 1,314 B whitespace-deleted) — see `T37-6`. |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | **MIT** (1,069 B → `fe2a9817987f`) | 8,580 | `2.3` | Symfony commerce platform, clean MIT. |
+| [umputun/remark42](https://github.com/umputun/remark42) | **MIT** (1,064 B → `fe2a9817987f`) | 5,662 | `master` | 🥇 **The one repo here that is a REVIEW/COMMENT ENGINE rather than a shop: self-hosted, MIT, with its own moderation and anonymity model. The permissive place to put the review data you must later audit.** |
+| [magento/magento2](https://github.com/magento/magento2) | **OSL-3.0** (10,364 B) | 12,250 | `2.4-develop` | Enterprise-grade, but OSL-3.0 is a network-reciprocal copyleft, not permissive. |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-2.0** (byte-read) | 10,631 | `trunk` | The largest install base in retail; GPL-2.0 governs anything you ship with it. |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | 🔴 **Pointer file, 383 B — Core OSL-3.0, Modules AFL-3.0** (badge `NOASSERTION`) | 9,283 | `develop` | 🔴 **Its `LICENSE.md` contains NO GRANT — it is four lines pointing at `/docs/licenses/LICENSE.txt` and splitting core from modules. A gate that reads the root licence file gets nothing.** |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | 🔴 **"nopCommerce Public License 4.0" = AGPL-3.0 + mandatory "powered by nopCommerce" on EVERY UI screen** (2,285 B; badge `NOASSERTION`) | 10,194 | `develop` | 🔴 **Disqualifying for white-label retail work. The badge said `NOASSERTION`; the bytes say AGPL plus a per-screen attribution requirement that a client's brand team will refuse.** |
+
+### Tier 2 — the discussion substrate, for completeness
+
+| Repo | Licence | ★ | Note |
+|---|---|---|---|
+| [discourse/discourse](https://github.com/discourse/discourse) | **GPL-2.0** (byte-read) | 48,186 | The most-starred repo touched this pass. Moderation at scale, but GPL-2.0 and not a product-review store. |
+
+### Measured gaps — searched for, genuinely not there
+
+- 🔴 **There is no foundational LIBRARY on this plane.** No permissively licensed, maintained, installable
+  package for review-authenticity scoring exists. The nearest thing to a reusable artefact is a **dataset**
+  ([bretthollenbeck/fake-reviews-data](https://github.com/bretthollenbeck/fake-reviews-data), MIT) — data, not code.
+- 🔴 **`"review integrity"` = 24 repositories on all of GitHub, and the most-starred has 2★.** The plane's own
+  English name retrieves an empty shelf (`G37-6`).
+- ⚠️ **No open-source implementation of any review-platform trust standard was found** — no ISO 20488 tooling,
+  and India's BIS `IS 19000:2022` review standard has no located implementation (`G37-4`).

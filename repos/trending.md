@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -10,6 +10,45 @@ updated: 2026-12-11
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+
+## 2026-12-12 — pass 37: the quoted-vs-unquoted contamination ratio is a NO-OP for single-word terms, and three `NOASSERTION` badges concealed three different arrangements
+
+**Plane:** consumer-review integrity. Full write-up in `intel/trends.md` §1–14; the licence guard is
+`Pattern 163`. Sealed predictions: `compose/predictions_pass37.md`, **4,793 B / `7f2d44f1b868`**, scored
+**4 HIT · 1 PARTIAL · 5 FAIL** — including **three point estimates that failed by 25×, 29× and 47×, all in the
+same direction.**
+
+🔴🔴 **`T37-11`/#169 — THE INSTRUMENT DEFECT, and it invalidates a class of past conclusions.** GitHub's
+`search/repositories` returns **identical totals for `"term"` and `term` when the term is a SINGLE WORD**:
+`review` **787,570 = 787,570**; `rating` **168,511 = 168,511**; `star` **1,400,983 = 1,400,983**; same for
+`trust`, `testimonial`, `endorsement`. **Six terms, ratio exactly 1.0×, because quoting one token is a no-op.**
+It discriminates only across **multi-word phrases**: `"review integrity"` = **24** vs unquoted **595** = a real
+**24.8×**. ⇒ 📌 **Every "ratio ≈ 1.0, the term is clean" claim ever made in this fleet on a SINGLE token
+measured nothing. For single tokens use the in-KB word-boundary ratio and READ THE ROWS; always state which
+instrument produced a cleanliness claim.**
+
+🔴 **`T37-5` — infrastructure licences, byte-read, and the badge was wrong three different ways:**
+
+| Platform | ★ | Badge | What the bytes say |
+|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,690 | `NOASSERTION` | **MIT except the Enterprise Edition materials**, carve-out declared in the LICENSE preamble itself. |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | 9,283 | `NOASSERTION` | **A 383-byte pointer with NO GRANT**: core **OSL-3.0**, modules **AFL-3.0**. |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | 10,194 | `NOASSERTION` | **AGPL-3.0 + mandatory "powered by nopCommerce" on EVERY UI screen** ("NPL 4.0"). **Disqualifying for white-label work.** |
+
+✅ **`T37-7` — the inherited instrument reproduced to the byte.** `compose/pass32_licfp.py` was **executed
+unmodified** on `jungwhank/fake-review-generator` (Apache-2.0, 11,358 B): whole **`ddacef491153` / 8,641 B**
+and operative **`7b2ba0abe66a` / 7,694 B** — **both exactly pass 32's published anchors, four passes later, on
+a repo from a different plane.**
+
+🆕 **`T37-4` — and the MIT rule itself gained a clause.** 11/11 MIT files hit **1,020 B / `fe2a9817987f`**
+across **nine distinct raw sizes**; the twelfth missed by **22 bytes**, and the cause was the **`=====` setext
+underline** of a markdown title. **Strip `^=+$`/`^-+$` and it is 12/12.** ⇒ **Rule v2: drop
+`^Copyright (c) <year>`, drop the title line, drop setext underlines, collapse whitespace.**
+
+⚠️ **`T37-6`** `saleor` (1,314 B) and `spree` (1,364 B) are both badged BSD-3-Clause and **differ by 50 bytes**
+— replicating pass 36's `T36-7`. **There is no BSD-3 constant;** the non-endorsement clause carries the owner's
+name inside the operative text. ⚠️ **11 of 21 repos read this pass are NOT on `main`** (16th confirmation).
+⚠️ **`column` is not installed in this environment** — new entry for the tool register, beside `xxd`.
 
 ## 2026-12-11 — pass 36: a filled-in Apache APPENDIX is neither equal to nor a prefix of canonical, which breaks the comparison rule this fleet published last pass — and the GPL byte-delta mystery is closed
 

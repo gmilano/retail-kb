@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1614,6 +1614,43 @@ that is a data-migration line item, not a footnote.
 retailer scanning 2D at checkout is **single-source** from one trade article and could not be corroborated; a
 readiness tracker lists Walmart with **no publicly documented production lane**, and Target with **no located
 public commitment**. Sell the method, not a logo slide.
+
+#### Added 2026-12-12 (pass 37) — the consumer-review integrity plane in North America: the only region that prices the duty PER VIOLATION, and the figure is one this KB already carries from another plane
+
+**In force since 2024-10-21: 16 CFR Part 465**, the FTC's Consumer Reviews and Testimonials Rule. It reaches
+**six** practices, and the two that catch ordinary retailers unawares are not fabrication:
+
+1. fake or **AI-generated** reviews; 2. paying for sentiment-based reviews; 3. 🔴 **undisclosed insider
+reviews** (employees, relatives, officers); 4. company-controlled "independent" review sites; 5. 🔴 **review
+suppression**; 6. fake social-media indicators.
+
+**Exposure: $53,088 per violation (2026 adjusted; $51,744 when the rule took effect).** 🥇 **This is the same
+figure this KB already published five times for ROSCA at pass 30 — independently confirmed here as the FTC's
+general civil-penalty maximum, now tied to this plane as well.** ⇒ **Counted per review, a 2,000-review campaign
+is a ~$106 m notional ceiling. The arithmetic closes the business case before technology is discussed
+(`Pattern 160`).**
+
+**Enforcement trajectory:** FTC staff sent **warning letters to ~10 companies on 2025-12-22** requiring written
+confirmation of corrective steps within days; one secondary source reports an **FTC + Illinois attorney general
+suit on 2026-05-11** over fabricated five-star listings — ⚠️ **single-source, not for a deck** (`G37-2`).
+Private enforcement is also live: **Amazon has sued US companies plus firms in Spain and Italy** to reach
+fake-review brokers.
+
+**State layer, measured and thin:** few states legislate reviews specifically; the 2026 state wave is **AI
+disclosure**, mostly aimed at one-to-one chatbots. **New York's AI "synthetic performer" advertising-disclosure
+duty took effect 2026-06-09.** ⇒ **For retail reviews the operative text is federal, which is unusual in this
+KB — most planes here are the reverse.**
+
+**Market context (directional, `G37-12`):** Bain's late-2026 figures put **24% of US consumers using AI for
+shopping, up from 19% six months earlier**, but **only 20–25% trust AI to complete a purchase against 50–55%
+for research and comparison**, with AI referral traffic **below 1% of retailer traffic**. 🥇 **Reviews are the
+substrate of exactly the function consumers DO trust AI for. That is the commercial argument on this plane, and
+it does not depend on any agentic-commerce projection.**
+
+**Opportunity.** A **per-violation exposure model** plus the decision-record system of `Pattern 159`, sold to
+marketplaces and multi-brand retailers. **Audit the client's own incentive schemes and moderation rules first:
+insider reviews and suppression are self-inflicted and are where enforcement actually landed.** 🔴 **Supply
+side: there is nothing to integrate — the plane's most-starred repository has 109★ and no licence (`T37-1`).**
 
 ### EMEA
 
@@ -3445,6 +3482,51 @@ will blame the integrator.
 ⚠️ **Non-EU EMEA was not reached**, and **Africa and the Middle East remain unmeasured for a twelfth
 consecutive pass** (`G36-7`). This section is EU intelligence labelled EMEA, and the label overstates it.
 
+#### Added 2026-12-12 (pass 37) — the consumer-review integrity plane in EMEA: the only duty in this KB phrased as ENGINEERING rather than prohibition — and the pass that finally put the "MEA" in EMEA
+
+🔧 **A correction to this section's own standing caveat.** The note above records that "this section is EU
+intelligence labelled EMEA, and the label overstates it" (`G36-7`, twelve consecutive passes). **This pass
+probed MEA and the blank broke — see the Saudi Arabia block below. The label no longer overstates it.**
+
+**UK — the strongest engineering duty measured on any plane in this KB.** Under the **DMCC Act 2024**, banned
+practices have applied **since April 2025**: fake reviews, **undisclosed incentivised reviews**, concealing
+negative reviews, misleading star ratings. 🥇 **And beyond the prohibitions there is a POSITIVE duty: a
+business must not publish consumer reviews without taking "reasonable and proportionate steps" to prevent fake
+and misleading ones appearing.** 🔴 **The CMA is not required to prove actual consumer harm.** Penalties reach
+**10% of global turnover**.
+
+**Enforcement is live and its shape is instructive. The CMA opened its first formal fake-review cases on
+2026-03-27**: one into **whether one-star reviews were withheld from publication** on a car-sales platform, one
+into **whether staff were asked to write positive reviews** about a funeral operator. ⇒ 🥇 **Both measured cases
+are INTERNAL PROCESS failures, not external attack. The first deliverable is an audit of the client's own
+moderation rules and incentive schemes.** ⚠️ Sources disagree on whether the CMA's promised update landed in
+September 2026 or is due winter 2026/27 — **unresolved**.
+
+**EU — the oldest prohibition, and a live legislative overlay.** Fake reviews have been a **banned practice
+since May 2022** under the Omnibus/UCPD Annex I regime, and traders must state whether and how they ensure
+published reviews come from actual purchasers. The **Digital Fairness Act was announced in June 2026** with
+fake and **incentivised** reviews among its topics ⇒ **expect the incentivised-review disclosure line to move;
+do not design a client's programme as if the May 2022 baseline is the end state.**
+
+**🌍 MEA — Saudi Arabia, and this is the newest fake-review statute on earth as of this pass.** The Kingdom's
+**first comprehensive Consumer Protection Law** was approved by the **Cabinet on 2026-11-10** and published in
+the **Official Gazette on 2026-11-27**; it **explicitly bans fake reviews and manipulated ratings**, takes
+effect **180 days after publication (≈ 2027-05-26)**, carries fines **up to SAR 8 million (~US$2.13 m)** with
+**prison terms up to two years reported**, **replaces** the Anti-Commercial Fraud, E-Commerce and Commercial
+Data laws, and **reaches businesses selling into the Kingdom from abroad**. 🥇 **It is the ONLY duty on this
+plane that is enacted but not yet operative — roughly a 165-day runway from this pass — which makes it the
+only one sellable as preparation instead of remediation (`Pattern 161`).** 🔴 **Secondary sources only, and
+they disagree on the gazette date; the UAE position (fake-review campaigns reportedly reachable under the
+Cybercrimes Law) is vendor-blog sourced and NOT CITABLE; South Africa returned nothing; the rest of Africa
+unprobed (`G37-1`).**
+
+**Opportunity.** 🥇 **Sell "reasonable and proportionate steps" as a SYSTEM in the UK, because a prohibition
+can be satisfied by a policy and a duty of steps cannot** — the deliverable is the **immutable per-review
+decision record**, not the classifier (`Pattern 159`). Then re-sell the same system into KSA against a dated
+deadline. **Substrate: `saleor` (BSD-3-Clause) for a single auditable GraphQL chokepoint, or `bagisto`/`Sylius`
+(MIT).** 🔴 **Do not propose `nopCommerce` for white-label EMEA retail: its licence requires "powered by
+nopCommerce" on every UI screen (`T37-5`).**
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5191,6 +5273,48 @@ it is constructible from the client's own estate plus `gs1/gs1-syntax-engine` (A
 market-research summaries**. There is no instrument to sell compliance against, which means **every APAC
 engagement here is a commercial-efficiency case, not a regulatory one** — a weaker but more honest pitch, and
 one that should be priced as discretionary spend.
+
+#### Added 2026-12-12 (pass 37) — the consumer-review integrity plane in APAC: the only region that puts the duty on the PLATFORM's monitoring systems, and the only one whose flagship standard stayed voluntary
+
+**China — in force 2025-10-15, and the duty is architectural.** The revised **Anti-Unfair Competition Law**
+reaches fake reviews twice: **Art. 9** now lists them as a form of **false commercial promotion**, and
+**Art. 13(4)** bars operators from **abusing platform rules to commit, or instruct others to commit, fraudulent
+transactions, fake reviews or malicious returns**. 🥇 **And the operative part for a studio: platforms are
+expected to deploy MONITORING SYSTEMS to prevent brushing orders and fake reviews.** ⇒ **This is the only
+region whose text implies a running system rather than an abstention — the same engineering shape as the UK's
+"reasonable steps", arrived at from the opposite direction.** The law also reaches **conduct abroad** that
+disrupts China's market order. Upper fine limits for online unfair competition were raised and the **minimum**
+fine for false advertising removed; precedent exists under SAMR's **Interim Provisions Art. 16** (in force
+September 2024, **RMB 200,000** fine). ⚠️ **A claim that fake-review conduct now carries CRIMINAL liability
+appears only in a distributor blog while law-firm analyses describe administrative and civil consequences —
+NOT CITABLE.**
+
+**India — a notified amendment and a standard that is still voluntary.** The **Consumer Protection
+(E-Commerce) (Amendment) Rules, 2026 were notified on 2026-09-09**; whether they address reviews specifically
+is **not established here**. BIS published **E-Commerce — Principles and Guidelines for Self-Governance** in
+2026 (voluntary), and the review standard **`IS 19000:2022` remains VOLUNTARY** — a draft order to make it
+mandatory went to consultation in 2024 and a July 2025 government statement still described it as voluntary.
+🔴 **The widely repeated claim that Indian platforms must run AI detection from 2026-10-02 is UNSUPPORTED by
+the official documents and is explicitly NOT CITABLE (`G37-3`).** ⇒ 🥇 **India is therefore the region where
+the duty is a STANDARD rather than a statute, which inverts the sales motion: sell conformance-to-IS-19000 as
+a trust differentiator to the platform, not compliance to a regulator.**
+
+**Australia.** Fake and misleading testimonials fall under the general **Australian Consumer Law**
+misleading-and-deceptive-conduct provisions; the ACCC has previously acted on customer-review conduct. **No
+review-specific instrument located.**
+
+**Japan and Korea — NOT ESTABLISHED (`G37-9`).** One older source names **Korea's Fair Trade Commission** on
+review manipulation, and a study puts fake-review influence on **Japanese** e-commerce at **$6.4 bn** — **both
+single-source; neither is citable.** **An informed blank, not coverage.**
+
+**Opportunity.** 🥇 **China is the only place on this plane where the buyer must demonstrate a MONITORING
+SYSTEM, which is a platform-engineering engagement rather than a compliance one** — and the extraterritorial
+reach means a non-Chinese retailer selling in is also in scope. **India: sell IS 19000 conformance.** 🔴 **Local
+supply is as thin as everywhere else: the only APAC-language artefact on the plane is
+[dzakiyullah/jogjakita-fake-review-lda-svm](https://github.com/dzakiyullah/jogjakita-fake-review-lda-svm)
+(Indonesian, 1★, badge `NOASSERTION`, created 2026-12-01), and the most-starred FABRICATE repo in the world is
+a Chinese fake-review generator with no licence
+([1YCxZ/Fake-review-generation](https://github.com/1YCxZ/Fake-review-generation), 83★).**
 
 ### LATAM
 
@@ -7091,6 +7215,46 @@ is the obvious next question and may be where the statutory duty in LATAM actual
 discovery; do not price it. ⚠️ **No LATAM identifier *mandate* was found**, so as in APAC the case here is
 commercial, not regulatory — but unlike APAC it comes with named operators and a number.
 
+#### Added 2026-12-12 (pass 37) — the consumer-review integrity plane in LATAM: no review-specific duty anywhere, and this is the FIFTH time the fleet has caught itself about to sell one
+
+🔴 **Stated first because it is the whole finding: there is NO dedicated fake-review law in Brazil or Mexico,
+and selling a Part-465-style compliance programme here would be selling a compliance the law does not
+require.** The fleet has now made this exact error four times before — `financial` p33 (Brazil reserves),
+`legal` p37 (Annex III at a private firm), `healthcare` p33 (SIUD pipeline), `media` p99 (general AI labelling)
+— **and this is the fifth catch.** `37-P8` predicted all four regions had an in-force prohibition; **this is
+the leg that made it a PARTIAL.**
+
+**What IS in force, and it is not nothing.**
+
+- **Brazil.** No federal statute written for reviews. The framework is the **Código de Defesa do Consumidor
+  Art. 37**, which bans **misleading advertising including by omission**, plus the **E-Commerce Decree
+  7,962/2013**. ⚠️ A secondary summary claims the decree bars platforms from influencing consumer reviews or
+  misrepresenting product popularity — **unverified against the decree text; do not quote it as the rule.**
+  Marketplace liability is live policy: a public call issued **2026-09-04** with a hearing on **2026-09-14**
+  covered platform liability and product-regularity verification — **counterfeits, not reviews, but the same
+  liability question.**
+- **Mexico.** **LFPC Art. 32** — commercial information must be **truthful, clear and VERIFIABLE
+  (`comprobable`)** and free of messages that mislead — plus **Art. 76 Bis** for electronic transactions.
+  🥇 **PROFECO publicly warned during 2026 about fake reviews, comments and ratings on Amazon, Mercado Libre
+  and Google Maps**, listing the detection signals it cares about: **abnormally concentrated perfect ratings,
+  repeated comments, and incentives offered in exchange for opinions.** It runs a **"Monitoreo de Tiendas
+  Virtuales"** during **Hot Sale** (May) and **Buen Fin** (November) and can fine deceptive promotions **up to
+  ~MXN 6 million**. Consumers are pointed at the **Buró Comercial** to check a provider's complaint history.
+
+⇒ 🥇 **So the LATAM product is a CALENDAR product, not a platform: a seasonal verifiability pack proving every
+rating and promotional claim on the storefront is `comprobable` under Art. 32, produced before the monitoring
+window opens and retained for the complaint that follows (`Pattern 162`). The sellable noun is
+VERIFIABILITY — a documentation duty the client already fails — not review authenticity, which no LATAM statute
+yet names.** ⚠️ **PROFECO's own published detection signals are the de-facto specification, and they are
+closer to an engineering brief than anything in the Brazilian framework.**
+
+⚠️ **Sourcing and limits.** Everything above is **secondary** (trade press, practitioner notes, Mexican news
+coverage of PROFECO statements); **no DOF text, no CDC primary text, no PROFECO primary page was reachable
+(`G37-1` family, thirteenth consecutive pass without a primary source).** 🔴 **This pass makes NO claim about
+LATAM-origin repositories on this plane: repo origin by region was not measured (`G37-11`). That is a declared
+blank — `media` p99 measured zero on its plane, and reading this section as if the same were established here
+would be inventing data.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -8859,3 +9023,89 @@ left NO `## Market size — pass 35 addendum`, `## Regional-insert pointer — p
 — pass 35 addendum` at EOF**, so this file's EOF addenda jumped 34 → 36. **Pass 35's regional content is
 intact; only its EOF trio is missing, and it is not reconstructed here** — recorded so nobody reads the gap as
 corruption.
+
+## Citability & gaps — pass 37 addendum
+
+Plane: consumer-review integrity. Sealed predictions `compose/predictions_pass37.md`, **4,793 B /
+`7f2d44f1b868`**. Full findings `intel/trends.md` §1–14.
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **16 CFR Part 465 in force 2024-10-21; six prohibited practices; $53,088 per violation (2026).** The penalty
+  figure is **independently corroborated by this KB's own pass 30**, which published it five times for ROSCA.
+- **UK DMCC Act 2024: banned review practices since April 2025, plus a positive duty of "reasonable and
+  proportionate steps"; CMA need not prove consumer harm; penalties up to 10% of global turnover; first formal
+  cases opened 2026-03-27** (one on withheld one-star reviews, one on staff-written positive reviews).
+- **EU: fake reviews a banned practice since May 2022** (Omnibus/UCPD Annex I).
+- **China: revised Anti-Unfair Competition Law in force 2025-10-15**, Art. 9 (fake reviews as false commercial
+  promotion) and Art. 13(4) (abuse of platform rules), **platform monitoring expectation**, extraterritorial
+  reach.
+- **India: Consumer Protection (E-Commerce) (Amendment) Rules 2026 notified 2026-09-09; `IS 19000:2022`
+  remains VOLUNTARY.**
+- **All repository facts**: 3,984 repos matching `"fake review"`; **212 created since 2026-11-01**; top-30
+  classification **26 DETECT / 614★ vs 4 FABRICATE / 124★**; **20 of 30 carry no licence file**; plane star
+  ceiling **109★**. Every URL `ls-remote`-verified (**34/34 live, 2/2 invented controls dead**), every licence
+  **byte-read**.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **India's "mandatory AI review-detection from 2026-10-02"** — unsupported by the official documents
+  (`G37-3`).
+- 🔴 **FTC v. Premium Home Service (2026-05-11)** — single-source (`G37-2`).
+- 🔴 **Criminal liability for fake reviews in China** — distributor blog only; law-firm analyses describe
+  administrative and civil consequences.
+- 🔴 **UAE review rules** — vendor blog only. **South Africa** — nothing found.
+- 🔴 **Saudi gazette date** — sources disagree; quote the **180-day mechanism**, not a single day.
+- 🔴 **`stardothosting/nullfake`** — published by a web source as this plane's leading open-source project.
+  **All four spellings dead under `ls-remote`** (`G37-5`).
+- 🔴 **Dataiku's "$1 trillion agentic commerce by 2030"** — single vendor projection.
+- ⚠️ **Brazil's Decree 7,962/2013 "platforms cannot influence reviews"** — secondary summary, unverified
+  against the decree text.
+- ⚠️ **Japan's "$6.4 bn fake-review influence"; Korea's KFTC role** — single-source each (`G37-9`).
+
+### 🪦 Declared gaps of this pass
+
+`G37-1` MEA still only Saudi, secondary · `G37-4` no `IS 19000`/ISO 20488 implementation located · `G37-6`
+`"review integrity"` = 24 repos, best 2★ · `G37-7` no review-authenticity control in any of 10 platforms ·
+`G37-9` Japan/Korea not established · `G37-10` **no repository executed, eleventh consecutive pass** ·
+`G37-11` **repo origin by region NOT measured — no regional-authorship claim is made** · `G37-12` no market
+size for review integrity exists.
+
+### 🔧 Hygiene of this pass
+
+Four regional blocks appended at the **end of their own region**, inserted **bottom-up** (descending offset) so
+earlier offsets stayed valid, each anchored by a **full-line regex asserted unique** and then **verified in
+code** by walking each new heading up to its region header. **`^## Opportunities by region$` matches exactly
+once as a full line but 7 times as a loose substring — `str.index()` would have corrupted this file.**
+
+## Regional-insert pointer — pass 38
+
+Measured **after** writing this pass, by re-reading the file — not predicted. All values are `wc -l`,
+**1-indexed**. **This file ends with a newline** (verified in code).
+
+| Marker | Line before pass 37 | Line after pass 37 (MEASURED) |
+|---|---|---|
+| `### North America` | 108 | 108 |
+| `### EMEA` | 1,618 | **1,655** |
+| `### APAC` | 3,448 | **3,530** |
+| `### LATAM` | 5,195 | **5,319** |
+| `## Globant positioning` | 7,094 | **7,258** |
+| EOF | 8,861 | **9,079** (before this pointer block) |
+
+⇒ **PASS 38 INSERTS AFTER LINES 1654 / 3529 / 5318 / 7257**, applied **bottom-up** (EOF → LATAM → APAC → EMEA
+→ NA) so earlier insertions do not move later targets. Each regional insert point is `(next header) − 1`.
+🔴 **Assert the expected heading at every point before writing, and verify afterwards by walking each new block
+UP to its region header in code. I verified 4/4 that way this pass, and the region census came back 1/1/1/1.**
+
+📌 **Pass 37 confirmed the pointer mechanism end to end: pass 36's predicted insert lines
+(1617 / 3447 / 5194 / 7093) were EXACT, all four anchors matched the expected heading on the first try, and
+nothing had to be re-measured.** ⇒ **A measured pointer is worth more than any heuristic for finding the end of
+a region — keep writing one, and keep measuring it AFTER the write.**
+
+📌 **Also re-run the cheap percentage test before trusting any of the above** — `grep` the previous pass id and
+print each hit's offset as a percentage of file length. For pass 37 it gave **94–99% in the five EOF-appending
+files** (`agents/top.md`, `repos/foundations.md`, `verticals/solutions.md`, `intel/trends.md`,
+`compose/patterns.md`), **0.2–0.3% in the two PREPENDING trending logs**, and **four interior hits plus an EOF
+cluster in this file**. 🔴 **`^## Opportunities by region$` matches ONCE as a full line and SEVEN times as a
+loose substring: anchor with a full-line regex and assert the hit count, or a substring search will corrupt
+1.9 MB.**

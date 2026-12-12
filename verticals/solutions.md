@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -2125,3 +2125,42 @@ licensed vocabulary and is not yours to redistribute regardless of which platfor
 - **No platform ships GPC classification data.** They ship the *field*; the *values* are licensed from GS1.
 - **No open-source Digital Link resolver is bundled in any of the six platforms.** It is always a separate
   service — which is why `Pattern 155` wires one in rather than configuring one.
+
+## Pass 37 (2026-12-12) — the platform layer under a review-integrity duty: the duty lands on whoever PUBLISHES the review, and the two most attractive platforms by licence are the two that store the least
+
+> Licences byte-read this pass; see `repos/foundations.md` for the fingerprints.
+
+The UK duty is the one that decides platform choice, because it is the only one phrased as an engineering
+obligation rather than a prohibition: under the **DMCC Act 2024, in force since April 2025**, a business must
+take **"reasonable and proportionate steps"** to prevent fake and misleading reviews appearing, and must not
+publish consumer reviews without doing so. 🔴 **A prohibition can be satisfied by a policy. A duty of
+reasonable steps can only be satisfied by a SYSTEM — and the system has to live inside the platform that
+publishes.** That single difference is what makes this plane sellable rather than advisory.
+
+| Platform | Licence (byte-read) | Review storage | Can a studio ship a review-integrity layer on it? |
+|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT at core, Enterprise Edition carved out** | Modular; reviews via module | ✅ **Yes, at the core.** ⚠️ **Confirm in writing which modules the client keeps are EE: the carve-out is declared in the LICENSE file itself.** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT**, clean | Built-in product reviews | ✅ **Yes — the cleanest licence-to-capability ratio in the set.** |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | API-first; no opinionated review UI | ✅ Yes, and the GraphQL boundary is the natural place to interpose scoring **before** publication — which is what "reasonable steps" means. |
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | **MIT** | Review entity in core | ✅ Yes. |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** | Reviews via extension | ✅ Yes. |
+| [umputun/remark42](https://github.com/umputun/remark42) | **MIT** | 🥇 **This IS the review store** | ✅ **Yes — and it is the only component here whose entire job is holding user-submitted opinion under a permissive licence.** |
+| [magento/magento2](https://github.com/magento/magento2) | **OSL-3.0** | Built-in product reviews | ⚠️ Yes, but OSL-3.0 reciprocity reaches anything you distribute with it. |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-2.0** | Built-in (WordPress comments) | ⚠️ Yes, under GPL-2.0. Largest install base, so the commercial pull is real. |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | **Core OSL-3.0 / Modules AFL-3.0** | Reviews via module | 🔴 **Ask which half.** A review-integrity add-on is a MODULE, so the licence that governs your deliverable is **AFL-3.0**, not the OSL-3.0 the platform is known for. |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | **NPL 4.0 = AGPL-3.0 + per-screen "powered by nopCommerce"** | Built-in | 🔴 **NO for white-label delivery.** The attribution must appear on every user interface screen, in the same position, visible to all users. |
+
+### 🔧 The correction this file owes its readers
+
+This file has recommended platforms on badge licences. **Three of the ten platforms measured this pass are
+badged `NOASSERTION` by GitHub, and all three turned out to carry a real, readable, materially different
+arrangement** — MIT-with-carve-out, a pointer splitting core from modules, and AGPL-plus-attribution.
+🔴 **Not one of them is "unlicensed", which is how a procurement gate reads that badge.** `media` pass 99's
+standing order is now confirmed from a third direction: **gate on the bytes, never on the badge** (`T37-5`).
+
+### Gaps at the platform layer — searched, not there
+
+- 🔴 **No open-source platform in this set ships anything that could be called a review-authenticity control.**
+  Moderation queues and spam filters, yes. Authenticity scoring, provenance of the reviewer, or an audit trail
+  that would evidence "reasonable and proportionate steps" to a regulator: **none, in any of the ten.**
+- ⚠️ **ISO 20488 (online consumer reviews) tooling: none located** (`G37-7`).
