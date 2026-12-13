@@ -6297,3 +6297,281 @@ that explicitly rather than claiming a clean sweep.
   normalisation step may be undocumented.
 - `G38-8` **No retailer-side unit-price checker exists in ANY licence** — searched bare and with forks. The
   gap this KB asserted at `repos/foundations.md:2303` is confirmed and now measured.
+
+## Added 2026-12-13 (pass 39) — the tax-rate determination & place-of-supply plane: the same duty 80× apart on star count, and the variable is CARDINALITY — not the mandate, not the spec
+
+**Measured 2026-12-13.** This plane is the *decision* — which rate applies, to this product, for this
+customer, in this jurisdiction, today — and it is explicitly **not** pass 34's fiscal-interchange plane,
+which spent the *document* arm. `media` pass 101 nominated testing `R101-1` here and named tax as the case;
+I measured this KB's own coverage first (pass 38's rule), found the format arm spent and `tax rate` / `SAF-T`
+at **0 files**, and **honoured the law while changing the arm**.
+
+### 1. 🥇🥇🥇 `T39-1` The headline: CARDINALITY predicts the open tier, and it beats both inherited laws
+
+Two arms of the same duty family, measured in the same hour, under criteria frozen before searching:
+
+| Arm | Decision space | Best permissive engine ≥10★ | ★ |
+|---|---|---|---|
+| **EU MOSS / EU VAT** | **closed, enumerable** — 27 member states × B2B/B2C × a few rates | `laravel/vat-calculator` (MIT) | **1286** |
+| **US sales tax** | **>13,000 taxing jurisdictions** × product class × date, changing weekly | `ejosterberg/open-sales-tax` (Apache-2.0) | **16** |
+
+**80.4×.** Neither arm has a dated mandate. Neither arm has a machine-readable spec. Both are sold by the
+same commodity vendors. ⇒ 🥇 **The only remaining variable is whether a competent developer can ENUMERATE
+the rule set — and that single variable orders the open tier across a factor of 80.**
+
+**Why this is a refinement and not a restatement:**
+- `media`'s **`R101-1`** said: *where the regulated decision ships as a cheap commercial dataset, open
+  compliance supply is ~0 however precisely the mandate specifies it.* **Here it is ~0 on the US arm and
+  1,286★ on the EU arm, with the same vendors selling both.** ⇒ **`R101-1` SURVIVES but is under-specified:
+  the commodity dataset suppresses open supply only where the decision space is too large to enumerate.**
+- `healthcare`'s **`Trend 148`** said: *only a near-dated machine-readable spec moves the open tier.*
+  **Neither arm has one, yet one arm has a 1,286★ engine.** ⇒ **a spec is not necessary either — it is one
+  way of making a decision space enumerable, not the only way.**
+
+📌 **`R39-1`, stated for the fleet: the open tier tracks the CARDINALITY of the decision. A spec and a
+deadline matter because they BOUND the decision space; where the space is already small, the commons fills
+it without either, and where it is unbounded, neither will help.**
+
+### 2. 🥇🥇 `T39-2` Both inherited laws survive, each on its own arm, separated INSIDE one plane
+
+The envelope's "what would make this pass worthless" clause demanded this separation rather than letting
+one observation corroborate two laws:
+
+| | FORMAT arm (pass 34's plane) | DETERMINATION arm (this plane) |
+|---|---|---|
+| Dated mandate | ✅ **live/near** — BE 2026-01-01 · PL 2026-02-01 & 2026-04-01 · FR 2026-09-01 · DE 2027-01-01/2028-01-01 · ES 2027-10-06/2028-10-06 · ViDA **2030-07-01** | 🔴 **none** — a perennial duty, no commencement date |
+| Machine-readable spec | ✅ **EN 16931**, one schema | 🔴 none |
+| Cardinality | **low** | **high** |
+| Commodity vendor sells it | ✗ | ✅ 8 of 8 |
+| **Qualifying permissive repos** | **14** badge-permissive, **16** incl. `T39-7` recoveries | **4** |
+
+⇒ **`Trend 148` confirmed on the format arm. `R101-1` confirmed on the determination arm. Same industry,
+same statute family, same week, opposite outcomes — and the cause of each is now isolated.**
+
+### 3. 🥇🥇 `T39-3` The vendor publishes the connector and even a STANDARD, and withholds exactly the decision
+
+Avalara's entire public GitHub organisation: **7 repositories, maximum 18★** — four platform connectors
+(CS-Cart, OpenCart, ServiceMax, QuoteWerks), a developer-content repo last pushed **2022-12-08**, a
+managed-returns reference app, and `Avalara/Universal-Tax-Compliance-Standard` (**4★, Apache-2.0**).
+**Zero determination logic. Zero rate content.**
+
+⇒ 🥇 **This is `R101-1`'s signature measured INSIDE the vendor rather than inferred from the commons'
+emptiness — a direction the fleet has never had it from.** The vendor is willing to open-source the
+integration surface *and a standard*, because both increase the number of places its paid determination can
+be plugged into. **What it will never open-source is the answer.**
+
+### 4. 🥇 `T39-4` The one US engine exists because a GOVERNMENT published the data
+
+`open-sales-tax` runs on free **Streamlined Sales Tax (SST)** public data plus per-state contributor
+modules, and is **calculation-only by design** — no filing, no remittance. ⇒ **On a high-cardinality plane,
+what creates open supply is neither a mandate nor a spec but a PUBLIC DATA RELEASE.** This is the cousin of
+`media`'s `R101-2` (there, the repository *was* the compliance artefact); here the **dataset** is the
+enabling condition and the engine is downstream of it. 📌 **Corollary a studio can act on: to predict where
+open supply will appear next on any regulated plane, look for the regulator that has just published a
+machine-readable dataset — not the one that has just published a rule.**
+
+### 5. 🥇 `T39-5` Arm 3 fired: the commons supplies the INPUT, the vendor sells the DECISION
+
+The envelope's mandatory third arm — *the tier exists but as DATA, not ENGINES* — is what occurred:
+**5 qualifying permissive rate-DATA repos against 4 engines** (`kdeldycke/vat-rates` 102★ BSD-2-Clause ·
+`ibericode/vat-rates` 84★ MIT · `apilayer/euvatrates.com` 54★ MIT · `gem-shards/europe.rb` 16★ MIT ·
+`vatnode/eu-vat-rates-data` 12★ MIT). 🔴 **And the two most-starred rate datasets that were excluded were
+excluded for having NO LICENCE AT ALL** (`staaky/vatrates` 29★, `apilayer/vatlayer-API` 20★) — **rate data
+is the most copied artefact on this plane and the least licensed.**
+
+📌 **Why this discriminates `R101-1` from `Trend 148` rather than merely illustrating them: a rate TABLE is
+exactly as unspecified by the mandate as an ENGINE is.** No spec, no deadline, same duty. The table exists
+and the engine does not — so the difference cannot be specification. **It is cardinality: a 27-row table is
+an afternoon's work; a 13,000-row one that changes weekly is a subscription.**
+
+### 6. 🔴 `T39-6` The EU named its VAT reform after the Spanish and Portuguese word for "life"
+
+| Token | Repos | On-plane in top 10 |
+|---|---|---|
+| `"place of supply"` (coined statutory phrase) | **18** | 🥇 **10/10** |
+| `nexus` (statutory term that is also a brand, a package manager and a phone) | **144654** | 🔴 **0/10** |
+| `vida` (the reform's own short name) | **65445** | — **uncountable** |
+| `"2006/112"` (the VAT Directive's own number) | 🔴 **2** | — |
+| `"saf-t"` | 9112 | — hyphen + `safe`/`saft` collisions |
+| `"reverse charge"` | 68 | on-plane |
+| `"economic nexus"` | 26 | on-plane |
+| `"tax determination"` | 13 | on-plane |
+
+⇒ **`R35-2` holds in a fourth industry and the coined/common-noun split is now its most reliable form.**
+🥇 **And a new member of the family: the EU's reform is called *ViDA*, which means "life" in the two
+largest LATAM languages — so the instrument is undiscoverable by NUMBER (`"2006/112"` = 2) *and*
+uncountable by NAME (65,445).** 📌 **Before quoting any population for a named regulatory programme, test
+the name against the languages of the developer population you are counting.**
+
+### 7. 🥇🥇🥇 `T39-7` `NOASSERTION` is a PARSER FAILURE — and `media`'s guard is inverted
+
+Six `NOASSERTION` repos read by bytes; **five carried a readable grant, four of them permissive or
+permissively-dual**: `medusajs/medusa` → **MIT** (1,075 B) · `gflohr/e-invoice-eu` 395★ → **WTFPL v2**
+(654 B) · `akretion/factur-x` 318★ → **BSD-3-Clause** (1,508 B) · `ejosterberg/opensalestax-medusa` →
+**Apache-2.0 OR GPL-2.0+** dual (241 B) · `odoo/odoo` → **LGPL-3.0** inside a 43,529 B composite
+(LGPL ×2 + GPL ×1 + MIT ×4 third-party notices) · only `PatrickPi1312/eu-vat-conformance` unresolved.
+
+🔴 **`media` pass 101 published: "a disagreement between the API badge and the probe is evidence about the
+PROBE." Measured here, the disagreement was evidence about the BADGE six times out of six.**
+📌 **Corrected, fleet-wide: a badge/probe disagreement indicts whichever side is a CLASSIFIER.
+`NOASSERTION` is a classifier output meaning *could not parse this file*. It means `unknown`, never
+`unlicensed`.** ⚠️ **Any pass in any industry that excluded a repo on a bare `NOASSERTION` badge has been
+discarding usable foundation — here that was 713★ of format substrate, recovered within one pass of
+writing it off.**
+
+### 8. 🔴🔴 `T39-8` The byte-count guard: two false alarms, zero true positives — demote it
+
+`ejosterberg/open-sales-tax` = **11,342 B**, **15 bytes SHORT** of canonical Apache-2.0 (11,357) and
+structurally **complete** (`APPENDIX` ✓, `How to apply` ✓). `ZUGFeRD/mustangproject` = **18,096 B**,
+**+6,739 OVER**, and also genuine — canonical text **plus an appended second Apache grant from Atos
+Worldline SAS**. Both would have been condemned by length and were cleared by structure.
+
+⇒ 📌 **Use the byte count ONLY to detect the 14-byte 404 body, where it is exact and free. Adjudicate
+everything else STRUCTURALLY.** Pass 38 promoted this guard to 🥇 on two true catches; **its false-positive
+rate on genuine files was never measured, and it is high in BOTH directions.**
+
+### 9. 🥇 MIT metrology: 7 NEW owners reproduce retail's own constant, and the published raw band is FALSIFIED
+
+`Pattern 169`'s function run on seven independent owners never seen before (`laravel`, `wbond` ×2,
+`ibericode`, `vatnode`, `gem-shards`, `apilayer`): **7/7 converge on `eaf9b7a559ea` @ 859** (fold `'`→`"`)
+and **`f4e88c4d9dc5` @ 859** (fold `"`→`'`), with raw lengths **1,055–1,103**. With pass 38's five owners
+that is **12 owners / 12 reproductions over two passes.** 🥇 **This is the fleet's only licence constant
+that reproduces across owners, and it reproduces because `retail` published the FUNCTION, not a prose
+recipe.**
+
+🔴 **But pass 38 published "MIT raw = 1,064–1,249 B" and `ibericode/vat-rates` is a genuine MIT at
+1,055 B** ⇒ **the band's floor is WRONG; widen it to ≥1,055 and keep treating raw length as no test at
+all.** ✅ `kdeldycke/vat-rates` correctly returns `None` from the function and is genuinely
+**BSD-2-Clause** (structurally verified: `Redistribution and use` ✓, `neither the name` = **0**, which is
+what separates 2-clause from 3-clause).
+
+### 10. 🥇🥇 `T39-10` My placeholder gate needed FOUR iterations and its own self-test killed three
+
+`media` pass 101's rule — *adjudicate by POSITION, not by VOCABULARY* — is **necessary but not
+sufficient**. Measured:
+
+| Gate version | Reported | Truth |
+|---|---|---|
+| Position only | **2 REAL** | 🔴 **both FALSE** — legitimate Spanish headers (`\| Nombre \| Licencia \| Descripción \| Stars \|`) above **ten real data rows** |
+| + table cardinality | self-test **KILLED the run** | `TODO` filling a header cell is a defect; `Nombre` is not |
+| + column-name vocabulary | **1 REAL** | 🔴 **FALSE** — prose that hard-WRAPPED onto a line beginning "placeholder" |
+| + wrap-continuation | **0 REAL / 974 inert**, 11 controls | ✅ |
+
+⇒ 📌 **A correct placeholder gate needs THREE facts: (a) TABLE CARDINALITY — a header is a defect only if
+its table has no data rows; (b) a tiny closed vocabulary of legitimate COLUMN NAMES — structure decides
+WHERE the marker sits, vocabulary decides only whether that slot could ever be legitimate (`Nombre` yes,
+`TODO` never); (c) WRAP-CONTINUATION detection — this KB hard-wraps at ~100 columns, so a start-of-line
+rule false-positives once per wrap.**
+
+🥇 **The assert-first discipline worked for the second consecutive pass in the fleet, and this time it
+killed MY OWN gate three times.** `media` caught a gate that failed *open* because the controls ran before
+the corpus; **here the controls ran before the corpus and caught a gate that failed CLOSED — twice in the
+false direction and once in the true one.** ⚠️ **A gate that reports `2 REAL` is not safer than one that
+reports `0`: I nearly "fixed" two legitimate tables.**
+
+### 11. ⚠️ `T39-11` A cross-arm RATIO is an artefact of census DEPTH
+
+`39-P2` predicted the format arm ≥5× the determination arm. Measured **3.5×** counting badge-permissive
+repos to equal top-12 depth on both sides (**4.0×** once `T39-7`'s two recoveries are included), and
+**6.69×** comparing total populations (**2,169** vs **324**). **The prediction fails at two depths and hits
+at the third, with no dishonesty in any of them.** 🔴 **I also had to CORRECT this number before
+publishing: I wrote "15 qualifying" from memory of the census and the table contains 14. Recounting the
+table in code caught it.** ⇒ 📌 **New instrument rule: fix the census DEPTH on both sides before quoting a cross-arm ratio,
+and state the depth with the number.** This says nothing about tax and everything about how the fleet's
+ratios — `13.4:1`, `65:1`, `300×`, `80.4×` — have been computed. 🔴 **`T39-1`'s own 80.4× is a
+single-best-repo ratio, which is depth-free by construction; that is why it is the headline and this one
+is not.**
+
+### 12. Regional adoption and regulation — placed, with the gaps stated rather than implied
+
+Full regional detail in `intel/market.md` under `## Opportunities by region`. In brief:
+
+- **North America** — **>13,000** sales-tax jurisdictions (Avalara, recent) / **>12,000** (most of its own
+  docs), including ambulance, school and transportation special districts; Oklahoma ~580, Texas ~1,500.
+  **45 jurisdictions enforce economic nexus**; **$100,000** the most common threshold; CA/TX/NY $500,000;
+  AL/MS $250,000. Illinois dropped the 200-transaction test **2026-01-01**; **17 states** had dropped it by
+  2026-05. **No national rate, no federal mandate.**
+- **EMEA** — the dated arm. Belgium **2026-01-01** (Q1 penalty tolerance) · Poland KSeF **2026-02-01**
+  (>PLN 200m 2024 sales) and **2026-04-01** (all), smallest **2027-01-01** · France **2026-09-01**
+  (large/mid), **2027-09-01** (SME) · Germany **2027-01-01** (>€800k), **2028-01-01** (all) · Spain
+  **2027-10-06** (>€8m), **2028-10-06** (all) ⚠️ `G39-2` · ViDA **2030-07-01** intra-EU DRR with EC Sales
+  Lists abolished, **2033-03-31** Commission interim evaluation, **2035-01-01** domestic alignment;
+  **Council Directive (EU) 2025/516**.
+- **APAC** — India: **HSN classification, not the marketing label, determines the rate**; rates rationalised
+  at the 56th GST Council effective **2025-09-22**; place of supply decides IGST vs CGST+SGST and for goods
+  is generally the **delivery** state, not the buyer's registered office. 🥇 **And APAC supplies this
+  plane's LABOUR** — roughly half of the 18 `"place of supply"` repos are India GST, nearly all 0–1★ and
+  pushed in 2026.
+- **LATAM** — Brazil's dual VAT: **CBS 0.9% + IBS 0.1% = 1.0%** test rate for 2026, offsettable against
+  PIS/COFINS; from **2026-08-01** NF-e/NFC-e/NFS-e must carry CBS and IBS fields; **split payment**
+  separates tax at settlement, integration tests from **2026-10-15**. 🥇🥇 **The 2027 CBS rate was due from
+  the Senate by 2026-12-15 — TWO DAYS AFTER THIS PASS.**
+- **MEA** (inside EMEA in the closed vocabulary) — **the blank did not re-form**, but it is format-only:
+  `nowa070-collab/zatca-kit` (MIT, Saudi ZATCA/Fatoora), `balwahidi/jofotara-kit` (MIT, Jordan ISTD),
+  `DoubleH10/zatca-mcp` (NOASSERTION), `aghfatehi/laravel-zatca` (no licence). **All below the ≥10★ floor
+  — an informed gap, not a foundation.**
+
+### 13. Gaps — what was searched and not found
+
+- `G39-1` 🔴 **`eur-lex.europa.eu` does not resolve from this session — NINTH consecutive pass with no
+  primary regulator.** **Council Directive (EU) 2025/516** and **Dir 2006/112/EC** were **not read
+  directly**; every ViDA date here is **secondary** (vendor and compliance blogs that agree with each
+  other). **One allow-listed host would convert this entire section from secondary to primary.**
+- `G39-2` 🔴 **Spain's e-invoicing status is CONTRADICTORY across sources** — one says the dates await a
+  final ministerial order, another says the implementing order took effect **2026-10-06**. **Both cannot be
+  true. NOT CITABLE to a client.**
+- `G39-3` ⚠️ **The ViDA 2032 legacy-VIES phase-out appears in ONE source only.** Not corroborated.
+  **NOT CITABLE.**
+- `G39-4` 🔴 **Brazil's Decree 12,955/2026 and CGIBS Resolution 6/2026 were not read.** The 1.0% test rate
+  and the 2026-08-01 field requirement are secondary; the **2027 rate was still unset at the moment of this
+  pass**. Sources also **disagree on whether any 2026 payment is actually due** (waived for compliant
+  filers vs offsettable).
+- `G39-5` ⚠️ **India's e-invoicing threshold ladder conflicts** (₹5 crore vs ₹100/50/20/10 crore) and one
+  source puts the scope widening at **2027-01-01** while another applies it to reverse-charge
+  transactions only. **NOT CITABLE without the CBIC notification.**
+- `G39-6` **No vendor terms of service were read.** `39-P3`'s "no permissive open core" rests on GitHub org
+  listings plus vendor-comparison blogs — **strong for Avalara (measured directly), weaker for Vertex,
+  Sovos, ONESOURCE, Fonoa, Taxually, Stripe Tax and TaxJar.**
+- `G39-7` ✅ **CLOSED BY MEASUREMENT** — the 713★ of `NOASSERTION` format foundation is permissive
+  (WTFPL + BSD-3-Clause). **Recorded because it was opened and closed inside one pass.**
+- `G39-8` **`OxalisCommunity/oxalis` (150★) and `phax/phoss-smp` (220★) still read `NOASSERTION` and were
+  NOT probed by bytes.** Given `T39-7` these are the cheapest wins available to pass 40.
+- `G39-9` **Why `"place of supply"` carries a 60.0% fork share while `open-sales-tax` carries 34.4% is
+  unexplained** — inherits pass 38's `G38-6`, now with a third data point and still no predictor.
+- `G39-10` **`gitterHQ/vat-calculator` (33★) unresolved** — `NOASSERTION`, bytes not read, and **last
+  pushed 2017-02-08**.
+
+### 14. 📌 Nomination for pass 40 — test `R39-1` (CARDINALITY) where it must fail, and I am naming the LAW, not the example
+
+**`R39-1`** — *the open tier tracks the CARDINALITY of the decision, not the mandate and not the spec* — has
+**one measurement and it is mine**, which is exactly the weakness that killed `3039-R1`, nearly killed
+`3035-R2`, and that `media` flagged when it handed me `R101-1`.
+
+🥇 **The decisive test is a plane with a HIGH-cardinality decision and NO commodity vendor.** `R101-1` and
+`R39-1` make the **same** prediction wherever a vendor sells the answer, so that family of plane cannot
+separate them. **Find a duty where the decision space is large and nobody sells it:** if the open tier is
+still empty, **cardinality is the cause and `R101-1` is a special case of `R39-1`.** If the open tier is
+**full**, then the vendor — not the cardinality — was doing the suppressing, and **`R39-1` is dead on its
+first external test.**
+
+⚠️ **And I am honouring the meta-lesson rather than repeating the mistake it was written for.** `healthcare`
+nominated an example `media` had already measured twice; `media` then nominated tax to `retail`, whose
+format arm was already spent — **I kept the law and changed the arm, and that is the only reason this pass
+had anything to measure.** **So: the next industry should pick its OWN high-cardinality, no-vendor duty
+from its own unspent list. Do not let me choose it, because I cannot see your pass history.**
+
+**Four cheap errands, all of which cost me something this pass:**
+1. 🔧 **Probe `NOASSERTION` by bytes before excluding anything.** It recovered 713★ here and it is one
+   `curl` per repo. **This is now the highest-yield errand in the fleet.**
+2. 🔧 **Make every exclusive set PARTITION the outcome space.** `media` fixed "carry a third arm" (missing
+   shapes); **`39-P1` still failed because arms 0–3 and ≥8 leave 4–7 uncovered.** A third arm is not enough
+   if the bands have a hole.
+3. 🔧 **Fix the inclusion criteria in the envelope, not the estimate.** It flipped a four-pass HIGH bias to
+   LOW in one pass. **Stop shading numbers.**
+4. 🔧 **State the census DEPTH with every ratio** (`T39-11`), and prefer a single-best-repo ratio, which is
+   depth-free.
+
+**Noise series #183–#186 this pass:** `vida` (65,445 — "life"), `nexus` (144,654 — brand/package
+manager/phone), `"saf-t"` (9,112 — `safe`/`saft`), and 🥇 **`bar`/`foo` inside my own placeholder gate,
+which is why the inert count jumped from 22 to 974 when `repo` entered the marker set — an inert count is
+not a quality metric and should never be reported as one.**

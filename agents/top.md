@@ -3008,3 +3008,88 @@ DEAD.** There are **six** genuine permissive agents on this plane and this table
 
 📌 **The rejections are worth more than the rows.** Two of the three highest-starred candidates on this
 plane failed a licence read that the API badge had passed.
+
+## Pass 39 (2026-12-13) — the tax-rate determination & place-of-supply plane: the DECISION, not the document
+
+**Measured 2026-12-13.** This plane is the question *which rate applies, to this product, for this
+customer, in this jurisdiction, today* — and it is deliberately **not** pass 34's fiscal-interchange plane,
+which spent the FORMAT arm (NF-e/CFDI/Peppol/UBL/ZUGFeRD). Checked before searching: `ViDA` 2 files,
+`Peppol` 6, `e-invoic*` 7, `UBL` 11 — but `tax rate` **0** and `SAF-T` **0**. The determination arm was
+virgin.
+
+**Inclusion rule, frozen in `compose/predictions_pass39.md` BEFORE the first search** (pass 38's lesson:
+the directional bias lives in the counting rule, not the guess). A row below is an **engine** only if it is
+live by `git ls-remote`, permissively licensed, **≥10★**, maps *(product, supplier, customer, place, date)*
+→ *(rate, place of supply, liability side)*, is **not** a thin client forwarding the question to a vendor,
+and is **not** a rate table with no logic.
+
+### The determination arm — 4 engines, and they are the whole of it
+
+| Agent / engine | Repo | Licence | ★ | What it actually decides |
+|---|---|---|---|---|
+| laravel/vat-calculator | [laravel/vat-calculator](https://github.com/laravel/vat-calculator) | MIT | 1286 | EU MOSS/VAT: rate by member state, B2B reverse-charge shift, VAT-number validation. **The most-starred open determination engine on earth** |
+| vat_moss-python | [wbond/vat_moss-python](https://github.com/wbond/vat_moss-python) | MIT | 65 | Place of supply for digital services across the EU + Norway, from address/phone/declared country |
+| vat-moss.js | [wbond/vat-moss.js](https://github.com/wbond/vat-moss.js) | MIT | 51 | Same determination, JavaScript; the pair are the reference implementation of EU MOSS place-of-supply |
+| open-sales-tax | [ejosterberg/open-sales-tax](https://github.com/ejosterberg/open-sales-tax) | Apache-2.0 | 16 | US sales tax by destination, on free **Streamlined Sales Tax (SST)** data + per-state contributor modules. **The only qualifying permissive US engine** |
+
+🥇🥇🥇 **`T39-1` THE HEADLINE — CARDINALITY, NOT MANDATE AND NOT SPEC, PREDICTS THE OPEN TIER.** Two arms of
+the *same duty family*, measured in the same hour:
+
+| Arm | Decision space | Best permissive engine | ★ |
+|---|---|---|---|
+| **EU MOSS** | **closed and enumerable** — 27 member states × B2B/B2C × a handful of rates | `laravel/vat-calculator` | **1286** |
+| **US sales tax** | **>13,000 taxing jurisdictions** × product class × date | `ejosterberg/open-sales-tax` | **16** |
+
+⇒ **80.4×, same duty, opposite cardinality.** The discriminator is not whether a mandate exists (neither
+arm has a dated one) nor whether a spec exists (neither arm has one): it is **whether a competent developer
+can ENUMERATE the rule set.** 📌 This refines both inherited laws at once — `media`'s `R101-1` ("where the
+decision ships as a cheap commercial dataset, open supply is ~0") and `healthcare`'s `Trend 148` ("only a
+near-dated machine-readable spec moves the open tier").
+
+### 🔴 What is NOT here, and why that is the finding
+
+- **No engine determines US rates at jurisdiction granularity except one 16★ repo.** Against **>13,000**
+  jurisdictions. The gap is not a gap in effort — it is the shape of the market.
+- **Below the ≥10★ floor there is real work that the floor correctly excludes, and it should be read, not
+  imported:** [`cboxdk/laravel-tax`](https://github.com/cboxdk/laravel-tax) (2★, MIT, a genuine
+  self-hostable consumption-tax engine), [`kabawat/Tax-Engine`](https://github.com/kabawat/Tax-Engine)
+  (0★, MIT, multi-country India GST + UAE VAT + US with the vendor's own `limitedSupport` flag on two of
+  three), [`azaharizaman/nexus-tax`](https://github.com/azaharizaman/nexus-tax) (0★, MIT, framework-agnostic
+  multi-jurisdiction). **These are the plane's seedlings; none is a foundation.**
+- ⚠️ **`gitterHQ/vat-calculator` (33★) is HELD OUT, not condemned** — the badge reads `NOASSERTION` and I
+  did **not** probe its bytes this pass. Given `T39-7` (`NOASSERTION` is a parser failure, not a licensing
+  fact: 5 of 6 such repos here carried a real grant, 4 permissive) **the honest status is UNRESOLVED, and
+  it is the cheapest win available to pass 40.** It would otherwise be the plane's 4th-ranked engine.
+  🔴 **Its last push was 2017-02-08 — nine years stale — so resolve the licence AND the maintenance before
+  proposing it.**
+- 🔴 **`gem-shards/europe.rb` (16★, MIT) was NOT counted as an engine** although it was a candidate: it
+  retrieves rates and validates VAT numbers but does not determine place of supply. **Under the frozen
+  criteria it is a DATA repo, and it is counted there — stating this because the generous reading is
+  exactly how four prior passes drifted high.**
+
+### 🥇 `T39-3` The vendor open-sources the CONNECTOR and even the STANDARD, and withholds exactly the DECISION
+
+Avalara's **entire public GitHub organisation** is 7 repositories, maximum **18★**:
+
+| Repo | Licence | ★ | What it is |
+|---|---|---|---|
+| [Avalara/Communications-Developer-Content](https://github.com/Avalara/Communications-Developer-Content) | NONE | 18 | Developer content, last pushed 2022-12-08 |
+| [Avalara/Universal-Tax-Compliance-Standard](https://github.com/Avalara/Universal-Tax-Compliance-Standard) | Apache-2.0 | 4 | A **standard**, not an engine |
+| [Avalara/managed-returns-reference-app](https://github.com/Avalara/managed-returns-reference-app) | NONE | 3 | Reference app for returns filing |
+| [Avalara/Avalara-AvaTax-for-QuoteWerks](https://github.com/Avalara/Avalara-AvaTax-for-QuoteWerks) | NOASSERTION | 1 | Connector |
+| [Avalara/Avalara-AvaTax-for-CS-Cart](https://github.com/Avalara/Avalara-AvaTax-for-CS-Cart) | NOASSERTION | 0 | Connector |
+| [Avalara/Avalara-AvaTax-for-OpenCart](https://github.com/Avalara/Avalara-AvaTax-for-OpenCart) | NOASSERTION | 0 | Connector |
+| [Avalara/Avalara-AvaTax-for-ServiceMax](https://github.com/Avalara/Avalara-AvaTax-for-ServiceMax) | NOASSERTION | 0 | Connector |
+
+⇒ 🥇 **Zero determination logic, zero rate content.** The vendor publishes the **integration surface** and
+is willing to publish a **standard**, and withholds precisely the thing you would pay for. **This is
+`R101-1`'s signature measured INSIDE the vendor, not inferred from the emptiness of the commons** — and it
+is the first time the fleet has had it from that direction.
+
+### 🥇 `T39-4` The one US engine exists only because a GOVERNMENT published the data
+
+`open-sales-tax` runs on free **Streamlined Sales Tax (SST)** public data plus per-state contributor
+modules, and is calculation-only by design (no filing, no remittance). ⇒ **On a high-cardinality plane the
+thing that creates open supply is neither a mandate nor a spec but a PUBLIC DATA RELEASE.** Cousin of
+`media`'s `R101-2` (where the repository *is* the compliance artefact); here the **dataset** is the
+enabling condition, and the engine is downstream of it.

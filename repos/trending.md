@@ -11,6 +11,69 @@ updated: 2026-12-12
 > the two files were byte-identical and this distinction did not exist.
 
 
+
+## 2026-12-13 — pass 39: `NOASSERTION` is a parser failure, the byte-count guard threw two false alarms, and the statutory phrase is forked more than it is written
+
+**Plane:** tax-rate determination & place-of-supply (the decision, not the document).
+
+### 🥇🥇🥇 `T39-7` Trending repos — and the licence badge is the least reliable field on the API
+
+**Read by bytes, not by badge.** Six `NOASSERTION` repos probed; **five carried a readable grant and four
+of those are permissive or permissively-dual**:
+
+| Repo | ★ | Badge | File says | Bytes |
+|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37702 | `NOASSERTION` | **MIT** | 1075 |
+| [gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu) | 395 | `NOASSERTION` | 🥇 **WTFPL v2** | 654 |
+| [akretion/factur-x](https://github.com/akretion/factur-x) | 318 | `NOASSERTION` | **BSD-3-Clause** | 1508 |
+| [odoo/odoo](https://github.com/odoo/odoo) | 56471 | `NOASSERTION` | **LGPL-3.0** in a composite (LGPL×2 + GPL×1 + MIT×4) | 43529 |
+| [ejosterberg/opensalestax-medusa](https://github.com/ejosterberg/opensalestax-medusa) | 2 | `NOASSERTION` | **Apache-2.0 OR GPL-2.0+** (dual) | 241 |
+| [PatrickPi1312/eu-vat-conformance](https://github.com/PatrickPi1312/eu-vat-conformance) | 0 | `NOASSERTION` | unresolved | — |
+
+🔴 **This INVERTS `media` pass 101's guard** ("a badge/probe disagreement is evidence about the PROBE").
+Here it was evidence about the **badge, 6 times out of 6.** **Corrected rule: the disagreement indicts
+whichever side is a CLASSIFIER, and `NOASSERTION` is a classifier output meaning *could not parse* —
+it is `unknown`, never `unlicensed`.**
+
+### 🔴🔴 `T39-8` The licence BYTE-COUNT guard produced TWO FALSE ALARMS and ZERO true positives
+
+| Repo | Bytes | vs canonical Apache-2.0 (11,357) | Structure test | Verdict |
+|---|---|---|---|---|
+| [ejosterberg/open-sales-tax](https://github.com/ejosterberg/open-sales-tax) | **11342** | **−15** | `APPENDIX` ✓ · `How to apply` ✓ · `TERMS AND CONDITIONS` ×2 | ✅ **genuine Apache-2.0** |
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | **18096** | **+6739** | `APPENDIX` ×2 · canonical text **plus an appended second Apache grant from Atos Worldline SAS** | ✅ **genuine Apache-2.0** |
+
+⇒ 📌 **Demote the guard.** Pass 38 promoted the byte count to 🥇 after it caught a 14-byte 404 body and a
+trimmed 10,369 B Apache. **Use it ONLY for the 404 body, where it is exact and free (14 bytes, 8/8 in
+`media`); adjudicate everything else STRUCTURALLY.** Same shape as this pass's placeholder lesson:
+**structure beats magnitude.**
+
+### 🔎 `T39-9` Fork mode: the identity replicates 3/3 and the share refutes every attempt to carry it
+
+| Token | bare | `fork:only` | `fork:true` | Identity | Fork share |
+|---|---|---|---|---|---|
+| `"vat rate"` | 199 | 132 | 331 | ✅ exact | **39.9%** |
+| `"place of supply"` | 18 | 27 | 45 | ✅ exact | 🔴 **60.0%** |
+| `open-sales-tax` | 42 | 22 | 64 | ✅ exact | **34.4%** |
+
+🔴 **`"place of supply"` has MORE forks (27) than originals (18): the statutory phrase is forked more than
+it is written.** Span **25.6pp**, and all three sit far below `media`'s 71.5% ⇒ **the share is an
+INSTANCE. Declare the fork mode, measure the share per token, never carry it.**
+
+🥇 **And this retires errand (4) with a better test.** Four owners publish `open-sales-tax` with a
+**byte-identical description** — the exact signature `media` pass 101 called a manufactured farm. **It is
+a FORK SET:** the bare search returns only `ejosterberg/open-sales-tax`, and `fork:only` = 22. ⇒
+📌 **The farm test is the bare/`fork:only` SPLIT, not description similarity. Identical descriptions are
+what forks DO.**
+
+### Trending, placed: APAC supplies the labour on this plane
+
+Of the **18** repos matching `"place of supply"`, **roughly half are India GST** — `sushant-ipte/gst-kit`,
+`SaravananRamaiah/frappe_precision_checklist`, `hemalatha-0307/InvoiceFlow-GST`,
+`Someone-anon-coder/india-gst`, `sajwan05/hisaab`, `anjan-talukdar/laravel-gst-invoice`,
+`dasarimihir583-creator/GST_Tools` and more — nearly all **0–1★ and pushed during 2026**. The EU-facing
+rows are the old ones (`wbond/vat-moss.js` last pushed 2022-12-06). ⇒ 📌 **The statutory phrase "place of
+supply" is, on GitHub, an INDIAN term of art. A studio staffing this plane should expect APAC talent to
+know it cold and EMEA talent to know the directive instead.**
 ## 2026-12-12 — pass 38: the fork identity replicates on three more tokens, and a stale slug returned 0 ROWS instead of 422 — the more dangerous form
 
 **Plane:** net quantity & unit-price disclosure. Full write-up in `intel/trends.md` §1–13; licence guard in

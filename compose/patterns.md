@@ -6460,3 +6460,173 @@ matched and hold a different hash. The real divergence is at **byte offset 113**
 
 ⚠️ **Apache-2.0 returns `None` from this function** (no `Permissionishereby`), and a file with a genuine
 addendum (e.g. `lodash`'s CC0 note) **must** be refused rather than normalised into a false match.
+
+## Pass 39 (2026-12-13) — recipes for the tax-rate determination & place-of-supply plane (P170–P175)
+
+## Pattern 170 — Own the platform's tax-provider slot, against an open rate table, and never write the table
+
+**The seam already exists and the vendor already occupies it.** Medusa ships a documented tax-provider
+interface, Odoo has fiscal positions, Solidus has replaceable calculator classes, Sylius has tax
+strategies. Every one of them was built so that **Avalara can be plugged in** — which means the slot is the
+deliverable, not the engine.
+
+**Wire it:**
+
+1. **Rate data — take, don't build.** [`vatnode/eu-vat-rates-data`](https://github.com/vatnode/eu-vat-rates-data)
+   (12★, MIT, official-source JSON for 45 European jurisdictions, daily-checked) as primary;
+   [`ibericode/vat-rates`](https://github.com/ibericode/vat-rates) (84★, MIT) as a cross-check;
+   [`kdeldycke/vat-rates`](https://github.com/kdeldycke/vat-rates) (102★, BSD-2-Clause) for
+   digital/cloud/electronic services specifically. **Two sources, diffed nightly — a silent rate change is
+   the failure mode that reaches the customer's invoice.**
+2. **Determination — take the engine that matches your cardinality.** EU/MOSS:
+   [`laravel/vat-calculator`](https://github.com/laravel/vat-calculator) (1,286★, MIT) or
+   [`wbond/vat_moss-python`](https://github.com/wbond/vat_moss-python) (65★, MIT) for place of supply. US:
+   [`ejosterberg/open-sales-tax`](https://github.com/ejosterberg/open-sales-tax) (16★, Apache-2.0) — and
+   read `Pattern 172` first, because 16★ against 13,000 jurisdictions is a statement about the problem, not
+   the project.
+3. **The slot.** Medusa v2: implement the tax-provider interface — a working reference already exists at
+   [`ejosterberg/opensalestax-medusa`](https://github.com/ejosterberg/opensalestax-medusa) (**dual
+   Apache-2.0 / GPL-2.0+ — take the Apache arm**). Solidus: subclass the tax calculator, with
+   [`solidusio-contrib/solidus_tax_cloud`](https://github.com/solidusio-contrib/solidus_tax_cloud) (9★,
+   BSD-3-Clause) as the shape. Sylius: a tax strategy, with
+   [`gewebe/SyliusVATPlugin`](https://github.com/gewebe/SyliusVATPlugin) (9★, MIT) for the VIES half.
+4. **Out of process, always.** Rate content changes weekly; the platform's release train does not. On
+   ERPNext (**GPL-3.0**) this is a licence requirement rather than a preference — an in-app Frappe module
+   inherits copyleft.
+
+🔴 **What this pattern does NOT do: filing and remittance.** `open-sales-tax` is calculation-only *by
+design*. **Say so in the SOW.** Determination and remittance are different products with different
+liability, and conflating them is how a studio inherits a tax-agent role it is not licensed to hold.
+
+## Pattern 171 — Price the engagement by the CARDINALITY of the decision, not by the regulation's name
+
+**`T39-1`'s direct commercial consequence.** The same words — "help us get VAT/sales tax right" — describe
+two engagements that differ by **80×** in available open substrate.
+
+| Ask | Cardinality | Open substrate | What you are actually selling |
+|---|---|---|---|
+| "EU VAT on digital services" | 27 states × B2B/B2C | **1,286★ MIT engine** | **Integration and assurance.** The engine exists; the work is fiscal positions, VIES, evidence and edge cases |
+| "US sales tax across our footprint" | **>13,000** jurisdictions × product × date | **one 16★ repo** | **A managed determination service, or an honest recommendation to buy** |
+| "Brazil CBS/IBS readiness" | rates **not yet set** (see `Pattern 174`) | **none** | **Change-readiness**: field plumbing + split-payment settlement, explicitly not rate logic |
+| "India GST" | HSN classification tree | ~9 repos, 0–1★ | **Classification**, which is the real decision; the arithmetic after it is solved |
+
+📌 **The qualifying question on the first call: "how many distinct rate outcomes must this system produce?"**
+Under ~100, propose a build on open substrate. Over ~1,000 and changing, propose integration with a
+commodity provider and **charge for the determination boundary, the caching and the audit trail** — the
+three things the vendor does not sell you.
+
+⚠️ **Do not quote the 80× to a client as a reason their US project is expensive.** It is a measurement about
+GitHub, not about their business. Use it internally to size the team.
+
+## Pattern 172 — Read the LICENCE, not the badge, before you exclude anything
+
+**`T39-7`: this pass wrote off 713★ of foundation and recovered all of it within the same pass.** Of six
+`NOASSERTION` repos probed by bytes, five carried a readable grant and four were permissive.
+
+```bash
+# NOASSERTION means "GitHub's classifier could not parse this file".
+# It means unknown. It NEVER means unlicensed.
+for p in LICENSE LICENSE.md LICENSE.txt LICENCE LICENCE.md COPYING \
+         LICENSE-MIT license LICENSE.rst LICENSE.TXT LICENSE.MD LICENSE.Txt; do
+  n=$(curl -s "https://raw.githubusercontent.com/$SLUG/$BRANCH/$p" | wc -c)
+  [ "$n" -gt 100 ] && echo "$p: $n bytes"      # <=100 is the 404 body (exactly 14 in media)
+done
+```
+
+**Then adjudicate STRUCTURALLY, never by length** (`T39-8` — the byte guard threw two false alarms and zero
+true positives this pass):
+
+| Claim | Structural test that decides it |
+|---|---|
+| Apache-2.0 | contains `APPENDIX` **and** `How to apply`. **11,342 B passed; 18,096 B passed** — ±6,700 B of genuine variation |
+| BSD-3 vs BSD-2 | `neither the name` / `may not be used to endorse` **present** ⇒ 3-clause; **absent** ⇒ 2-clause |
+| MIT | `Pattern 169`'s function returns `eaf9b7a559ea` @ 859 (fold `'`→`"`). **12 owners / 12 reproductions.** 🔴 Raw band widened to **≥1,055 B** — pass 38's 1,064 floor is falsified by `ibericode/vat-rates` |
+| WTFPL | `DO WHAT THE FUCK YOU WANT TO` — maximally permissive, and **GitHub will not label it** |
+| Composite / dual | count the grants: `odoo/odoo` = LGPL ×2 + GPL ×1 + MIT ×4 in 43,529 B; `opensalestax-medusa` = Apache **OR** GPL-2.0+ in 241 B ⇒ **pick your arm and record which** |
+
+🥇 **The errand, for every industry: probe `NOASSERTION` before excluding. One `curl` per repo, and it is
+now the highest-yield instrument in the fleet.**
+
+## Pattern 173 — When nobody will open-source the engine, open-source the ORACLE
+
+On a plane where the determination is a commodity, the engine will not be contributed — but **the test
+suite will be, and it is the artefact with the longest life.**
+[`PatrickPi1312/eu-vat-conformance`](https://github.com/PatrickPi1312/eu-vat-conformance) is exactly this
+shape: *vendor-neutral conformance fixtures for EU VAT treatment* (licence **unresolved** — do not import
+until probed).
+
+**The recipe:** publish `(product, supplier, customer, place, date) → expected (rate, place of supply,
+liability side)` cases as data, with the statutory citation per case.
+
+**Why it is the right deliverable here:**
+- It is **vendor-neutral by construction**, so it survives the client switching from Avalara to Vertex —
+  and it makes that switch *auditable*, which is the moment a client will pay for it.
+- It is the only artefact on this plane a studio can publish without giving away the determination it
+  charges for.
+- 🥇 **It converts `R101-1` from a problem into a product.** `media` pass 101 ended on *"the only thing no
+  vendor sells is the EVIDENCE you asked correctly."* **A conformance suite IS that evidence, in
+  executable form.**
+
+⚠️ **Fixtures carry a date and a citation or they are worthless.** A case that encodes a 2025 Indian rate
+without recording the **2025-09-22** rationalisation is a future false failure.
+
+## Pattern 174 — The Brazil recipe: build the plumbing, refuse to build the rate logic, and say why
+
+**Brazil is the fleet's sharpest `R101-1` datum because the rate did not exist when this pass ran.** The
+2027 CBS rate was due from the Senate **by 2026-12-15**, two days after measurement.
+
+**Build now (all stable):**
+1. **Invoice fields** — from **2026-08-01**, NF-e / NFC-e / NFS-e must carry **CBS and IBS** fields. This is
+   schema work on pass 34's format arm, where open code exists.
+2. **Split payment** — the payment provider separates CBS and IBS **at settlement** and remits directly.
+   Integration tests ran from **2026-10-15**. This is a **settlement and reconciliation** problem, not a
+   tax problem, and it is the largest engineering item.
+3. **The 2026 test rates** — **CBS 0.9% + IBS 0.1% = 1.0%**, offsettable against PIS/COFINS. ⚠️ Sources
+   disagree on whether any payment is actually due (waived for compliant filers vs offsettable) — `G39-4`.
+
+**Refuse now:** any fixed rate for 2027+. Estimates circulate at **~26–28%**; they are estimates.
+
+📌 **Make the refusal the sales point.** *"We are building the rate as a parameter with an audit trail,
+because the number is set by a Senate vote and then by the CGIBS. Anyone quoting you a 2027 rate today is
+quoting an estimate."* ⇒ **This is `R39-1` at its limit: a decision space whose cardinality is not merely
+large but NOT YET DEFINED. No one can open-source it, and no vendor can sell it either — they can only sell
+the promise to update it.**
+
+⚠️ **Verify against Decree 12,955/2026 and CGIBS Resolution 6/2026 before any client-facing use.** Neither
+was read this pass (`G39-4`), and the IBS Steering Committee is still regulating split payment.
+
+## Pattern 175 — The placeholder gate that actually works, with its controls asserted first
+
+**`T39-10`: this gate took four iterations and its own self-test killed three of them.** Position alone is
+not sufficient; a correct gate needs three facts.
+
+```python
+# 1. ASSERT THE CONTROLS BEFORE SCANNING THE CORPUS, and let the assertion kill the run.
+#    media p101's gate failed OPEN because r"\b(to ?do:)\b" can never match -- ':' is a
+#    non-word char, so the trailing \b demands a boundary that does not exist.
+CONTROLS = [
+    (["| Nombre | Repo | Licencia |", "|---|---|---|"],            0, True),   # header, EMPTY table
+    (["| Nombre | Licencia |", "|---|---|", "| [x](u) | MIT |"],   0, False),  # header, POPULATED
+    (["| agent | TODO | MIT |", "|---|---|---|", "| a | b | c |"], 0, True),   # never-legit token
+    (["Some finished sentence.", "TODO: actually fill this in"],    1, True),   # genuine note
+    (["...the BSD figure shows that the",
+      "placeholder is canonical, so the mechanism fails."],         1, False),  # WRAPPED continuation
+]
+```
+
+**The three facts:**
+
+1. **TABLE CARDINALITY.** A header row is a defect **only if its table has no data rows.** 🔴 The
+   position-only gate flagged two legitimate Spanish headers sitting above **ten real data rows each** —
+   and "fixing" them would have destroyed working tables.
+2. **A TINY CLOSED VOCABULARY OF LEGITIMATE COLUMN NAMES.** Structure decides **where** the marker sits;
+   vocabulary decides only **whether that slot could ever be legitimate**. `Nombre`, `Licencia`,
+   `Descripción`, `Repo` are real column names. `TODO`, `TBD`, `FIXME`, `lorem`, `placeholder` never are.
+   📌 **This is not a return to media's inert-class list, which grew by one class per pass and converged on
+   a regex matching nothing. It is a 6-token closed set used for ONE binary question.**
+3. **WRAP-CONTINUATION.** This KB hard-wraps prose at ~100 columns, so a start-of-line rule
+   false-positives **once per wrap**. A marker-bearing line whose predecessor is non-empty prose not ending
+   in `.`, `:` or `**` is a continuation, not a slot.
+
+**Result on 1.9 MB: `0 REAL / 974 inert`, 11 controls exercised.** ⚠️ **Never report the inert count as a
+quality metric** — it moved from 22 to 974 purely because `repo` entered the marker set.

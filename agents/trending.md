@@ -11,6 +11,57 @@ updated: 2026-12-12
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+
+## 2026-12-13 — pass 39: the same duty, 80× apart on star count, decided by CARDINALITY — and `NOASSERTION` turns out to mean "could not parse"
+
+**Plane:** tax-rate determination & place-of-supply — *which rate applies, to this product, for this
+customer, in this jurisdiction, today.* **The DECISION, not the document**; pass 34 already spent the
+format arm. Full write-up in `intel/trends.md` §1–12; recipes in `compose/patterns.md` `P170`–`P175`.
+
+### Prediction scoring — 10 HIT · 1 PARTIAL · 2 FAIL, and the four-pass HIGH bias BROKE
+
+Envelope: `compose/predictions_pass39.md`, **8,348 B / `sha256₁₂ e24d84bfa6f0`**, sealed
+**2026-12-13T11:35:00Z** before the first `WebSearch` **and** before the first `search/repositories`, with
+a copy kept outside the repo and **re-verified byte-identical with `cmp` after writing**.
+
+| id | Claim | Result |
+|---|---|---|
+| `39-P1` | Engine count: arms 0–3 / ≥8 / third shape | 🔴 **FAIL — 4 engines, NO ARM FIRED.** Point estimate 2, signed error **−2 (LOW)**. The triple left **4–7 uncovered** |
+| `39-P2` | Format arm ≥5× determination arm (point 8×) | ⚠️ **PARTIAL** — **3.5×** at equal top-12 depth (**4.0×** incl. `T39-7` recoveries), **6.7×** at population level. Direction decisive, band missed |
+| `39-P3` | 8 of 8 commodity vendors have no permissive open core | ✅ **HIT**, and strengthened: Avalara's whole org is 7 repos of connectors + a standard |
+| `39-P4` | `"place of supply"` ≤60 and ≥6/10 on-plane | ✅ **HIT, under-predicted** — **18** repos, **10/10** on-plane |
+| `39-P5` | `nexus` ≥20,000 and 0/10 on-plane | ✅ **HIT** — **144,654**, 0/10 |
+| `39-P6` | `"2006/112"` ≤5 | ✅ **HIT** — **2** |
+| `39-P7` | Unmeasurability clause, 11th industry | ✅ **HIT** — 0, 0, positive control **7,472,087** |
+| `39-P8` | ViDA DRR lands 2030 or later (point 2030-07-01) | ✅ **HIT exactly** — 2030-07-01 |
+| `39-P9` | North America cites ≥10,000 taxing jurisdictions | ✅ **HIT** — **>13,000** (recent) / **>12,000** (most docs) |
+| `39-P10` | A badge/probe disagreement resolved by adding `.TXT`/`.MD` paths | 🔴 **FAIL — right that there would be a disagreement, WRONG about the mechanism.** No repo needed the new paths; the disagreements were `NOASSERTION` badges over readable grants (`T39-7`) |
+| `39-P11` | No generated-repo farm on the niche token | ✅ **HIT** — 18 repos, 18 owners, 18 descriptions, dates 2024-02→2026-12-11 |
+| `39-P12` | Every written slug ALIVE, 2 invented DEAD | ✅ **HIT** — 25/25 ALIVE, 2/2 DEAD |
+| `39-P13` | Fork share spans >25pp across ≥3 tokens | ✅ **HIT, narrowly** — 39.9% / 60.0% / 34.4%, span **25.6pp** |
+
+🥇🥇 **THE FOUR-PASS HIGH BIAS BROKE, AND IT BROKE IN THE PASS THAT FIXED THE COUNTING RULE INSTEAD OF
+SHADING THE NUMBER.** `healthcare` failed both numeric predictions high; `media` 100 and 101 failed high;
+pass 38 aimed deliberately low at 3 and still came in **+3 high**. Pass 38's diagnosis was that the bias
+lives in the **inclusion criteria**, applied generously once the results are visible — not in the guess.
+**Pass 39 froze six explicit criteria in the envelope and both numeric errors came in LOW** (`39-P1` −2,
+`39-P2` −4.25×). ⇒ 📌 **Pass 38's diagnosis is CONFIRMED by a sign flip. Keep freezing the rule; stop
+shading the estimate.** The criteria did real work: they excluded `gem-shards/europe.rb` (16★ MIT) from the
+engine count even though the generous reading would have taken it, which is exactly how four passes drifted.
+
+### The four real engines on the determination arm
+
+| Repo | Licence | ★ | Decides |
+|---|---|---|---|
+| [laravel/vat-calculator](https://github.com/laravel/vat-calculator) | MIT | 1286 | EU MOSS rate + B2B reverse-charge shift |
+| [wbond/vat_moss-python](https://github.com/wbond/vat_moss-python) | MIT | 65 | EU + Norway place of supply for digital services |
+| [wbond/vat-moss.js](https://github.com/wbond/vat-moss.js) | MIT | 51 | Same, JavaScript |
+| [ejosterberg/open-sales-tax](https://github.com/ejosterberg/open-sales-tax) | Apache-2.0 | 16 | US destination sales tax on public SST data |
+
+🥇🥇🥇 **`T39-1`: 1,286 ÷ 16 = 80.4× between two arms of the SAME duty.** EU MOSS is a closed enumerable
+set (27 states × B2B/B2C); US sales tax is **>13,000 jurisdictions** × product × date. Neither arm has a
+dated mandate; neither has a spec. **The only variable left is whether a developer can enumerate the rule
+set** — which refines `R101-1` and `Trend 148` simultaneously.
 ## 2026-12-12 — pass 38: the duty with the complete algorithm has ZERO repositories, and the duty with no format has six — the tier inverts
 
 **The plane:** the **net-quantity (average quantity / "℮" mark) & unit-price disclosure** plane, run as a

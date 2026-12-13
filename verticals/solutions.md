@@ -2198,3 +2198,37 @@ missing piece small enough to deliver in an engagement.**
 most capable projects (Odoo 56k★, OpenEPaperLink 1.9k★) are the two with the **most restrictive** terms,
 and in both cases the GitHub API badge (`NOASSERTION`) tells you nothing. The permissive options (OFBiz,
 Grocy, the HA integration) are 10–50× smaller by stars and entirely adequate here.
+
+## Pass 39 (2026-12-13) — platforms that can carry a tax-determination layer
+
+**The question for this plane is not "which platform computes tax" — all of them do — but "which platform
+lets you REPLACE the determination without forking it".** That is the integration seam a studio sells.
+
+| Platform | Licence | Tax seam that exists | What a studio can actually do |
+|---|---|---|---|
+| [Apache OFBiz](https://github.com/apache/ofbiz-framework) | Apache-2.0 | Built-in catalog, promotion & pricing, order management with its own tax authority model | **The only permissively licensed full ERP/commerce suite on this plane.** Tax authority / rate / category entities are first-class, so determination can be swapped at the entity layer rather than patched |
+| [Odoo (Community)](https://github.com/odoo/odoo) | LGPL-3.0 (badge `NOASSERTION`; read from a 43,529 B composite file) | `account.tax` objects with Python-computed amounts; fiscal positions remap taxes per customer/country | Fiscal positions are **exactly a place-of-supply mechanism** and are configuration, not code. **LGPL — link, do not statically bundle** |
+| [ERPNext](https://github.com/frappe/erpnext) | GPL-3.0 | Tax templates + Item Tax Templates; the India GST stack rides on it | 🔴 **GPL-3.0 — a determination engine wired in as a Frappe app inherits copyleft.** Build the engine as an external service with an HTTP seam |
+| [Medusa](https://github.com/medusajs/medusa) | MIT (badge `NOASSERTION`; file reads "The MIT License (MIT)", 1,075 B) | **A documented tax-provider interface** — pluggable by design | 🥇 **The cleanest seam of the five.** `ejosterberg/opensalestax-medusa` already exists as a provider (**dual Apache-2.0 / GPL-2.0+** — take the Apache arm), which proves the seam works with an open engine |
+| [Solidus](https://github.com/solidusio/solidus) | BSD-3-Clause | Tax calculator classes, replaceable per zone | Permissive and Ruby-idiomatic; `solidusio-contrib/solidus_tax_cloud` (9★, BSD-3) is the reference for a third-party calculator |
+| [Sylius](https://github.com/Sylius/Sylius) | MIT | Tax calculation strategies + zones; `gewebe/SyliusVATPlugin` (9★, MIT) does VIES validation | MIT end-to-end, and the EU-VAT plugin shows the extension point |
+
+### 🔴 The platform finding of this pass
+
+🥇 **Every one of these platforms ships a tax SEAM and none ships a tax ENGINE worth the name.** The seam
+is the platform's answer to the problem: *we will let you plug in Avalara.* ⇒ **The platform layer has
+already conceded `R101-1`.** Medusa's tax-provider interface, Odoo's fiscal positions and Solidus's
+calculator classes are all shaped for a **paid external determination service**, which is why the one
+permissive US engine on the plane (`open-sales-tax`) shipped **as a Medusa provider and a WooCommerce
+plugin** rather than as a platform patch.
+
+📌 **So the deliverable is not "add tax to the platform". It is: own the provider slot.** A studio that
+implements the provider interface against an open rate table controls the seam the platform already built
+and the vendor already occupies — and it is a **30-minute integration** on Medusa or WooCommerce against a
+**multi-quarter** one on ERPNext, where the licence forces an out-of-process design anyway.
+
+⚠️ **Licence discipline, because this plane's platforms are the copyleft-heaviest the KB has measured:**
+of the six, **two are permissive (Medusa MIT, Sylius MIT), one BSD-3, one Apache-2.0, one LGPL-3.0 and one
+GPL-3.0.** The determination engine should be a **separate process with a network boundary** in every case
+— which is good architecture here regardless of licence, because rate content changes weekly and the
+platform's release train does not.

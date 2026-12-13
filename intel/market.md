@@ -1686,6 +1686,49 @@ untested.
 *constitutionally forbidden* (`Tornillo`) and the deliverable was evidence. Here the duty simply **does not
 exist federally** and the deliverable is **explainability for a different duty entirely**. In both cases the
 error would be to sell the EU's compliance product into a US account.
+
+#### Added 2026-12-13 (pass 39) — tax determination in North America: >13,000 jurisdictions, no national rate, and the one open engine exists only because a government published the data
+
+🔴 **There is no federal sales tax and no national rate.** The determination is **sub-national by
+construction**, and its cardinality is the finding:
+
+| Measure | Figure |
+|---|---|
+| Sales and use tax jurisdictions | **>13,000** (Avalara, recent) / **>12,000** (most of its own documentation) |
+| What counts as a jurisdiction | state, county and municipal **plus special districts** — ambulance, economic-development, school, transportation |
+| Single-state examples | Oklahoma **~580** · Texas **~1,500** |
+| Jurisdictions enforcing economic nexus | **45** (49 states + DC, less the 4 without sales tax) |
+| Most common threshold | **$100,000** — one source puts it at **41 of 46 (89.1%)** |
+| Higher thresholds | **California, Texas, New York $500,000** · **Alabama, Mississippi $250,000** |
+| Transaction-count tests | **Illinois dropped its 200-transaction test 2026-01-01**; **17 states** had dropped it by 2026-05 |
+
+⚠️ **Marketplace treatment diverges and it changes the threshold maths:** California, Louisiana and the
+Alaska Remote Seller Commission **include** marketplace sales in the seller's own threshold; Alabama,
+Arizona, Arkansas, Colorado and Illinois **exclude** them. **A client selling through marketplaces has a
+different nexus footprint in each column.**
+
+🥇🥇 **THE COMMERCIALLY IMPORTANT FACT: the only qualifying permissive US determination engine is
+[`ejosterberg/open-sales-tax`](https://github.com/ejosterberg/open-sales-tax) at 16★ (Apache-2.0), and it
+exists only because a government published the data** — free **Streamlined Sales Tax (SST)** content plus
+per-state contributor modules. It is **calculation-only by design**: no filing, no remittance.
+
+⇒ 📌 **THE PITCH IS A MANAGED DETERMINATION BOUNDARY, NOT A BUILD.** Against >13,000 jurisdictions, a
+studio that proposes to build determination is proposing to become a tax-content vendor. **Sell instead:
+the boundary (one pure call), the caching, the audit trail and the conformance suite** — the three or four
+things Avalara, Vertex, Sovos, ONESOURCE, Fonoa, Taxually, Stripe Tax and TaxJar do **not** sell you.
+
+🔴 **And this region is where `R101-1` is at its strongest, measured inside the vendor:** Avalara's entire
+public GitHub organisation is **7 repositories, max 18★** — four platform connectors, a developer-content
+repo last pushed **2022-12-08**, a managed-returns reference app, and
+`Avalara/Universal-Tax-Compliance-Standard` (4★, Apache-2.0). **Zero determination logic, zero rate
+content.** The vendor will open-source the integration surface *and a standard*, because both multiply the
+places its paid answer can be plugged into.
+
+📌 **Contrast with the region's own AI-retail context, which is a different sale entirely:** North American
+retail AI adoption is reported as surging with generative ahead of predictive and agentic, and agentic AI
+still early; retail media is concentrated, with **Amazon Ads and Walmart Connect taking 89.5% of
+incremental spend in 2026**. **Do not bundle the tax-determination pitch with the agentic-commerce pitch** —
+the buyer is the CFO's organisation, not the CMO's.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3589,6 +3632,66 @@ in marketing/e-commerce, but only 5% reporting scalable ROI.**
 ⇒ 📌 **Sell into the 90-point gap between 95% testing and 5% returns.** On this plane the gap has a precise
 shape: four platforms already model units of measure, none computes a lawful unit price, and the ℮ system
 is an opt-in trade advantage nobody has automated.
+
+#### Added 2026-12-13 (pass 39) — tax determination in EMEA: the FORMAT arm is a dated project and the DETERMINATION arm is where the commons runs out
+
+**EMEA is the only region with a dated clock, and the clock is on the document, not on the decision.**
+
+| Jurisdiction | Obligation | Date |
+|---|---|---|
+| **Belgium** | Structured domestic B2B e-invoicing via Peppol | **2026-01-01**, with a 3-month penalty tolerance through Q1 2026 |
+| **Poland (KSeF)** | Mandatory issuing, 2024 sales > PLN 200m | **2026-02-01** |
+| **Poland (KSeF)** | All other taxpayers | **2026-04-01**; smallest sellers **2027-01-01** |
+| **France** | Large and mid-sized companies | **2026-09-01** |
+| **France** | SMEs and micro-businesses | **2027-09-01** |
+| **Germany** | Issuing, turnover > €800,000 | **2027-01-01** |
+| **Germany** | All issuers | **2028-01-01** |
+| **Spain** | Turnover > €8m / all others | **2027-10-06** / **2028-10-06** ⚠️ `G39-2` |
+| **EU — ViDA** | Intra-EU B2B digital reporting; **EC Sales Lists abolished** | **2030-07-01** |
+| **EU — ViDA** | Commission interim evaluation (may propose postponement) | **2033-03-31** |
+| **EU — ViDA** | Member states with qualifying pre-existing domestic real-time reporting align | **2035-01-01** |
+
+Instrument: **Council Directive (EU) 2025/516**. ⚠️ **Germany's 2027 date is reported as standing despite a
+request to postpone it.** ⚠️ **A legacy-VIES phase-out at 2032-07-01 appears in ONE source and is NOT
+citable** (`G39-3`).
+
+🥇🥇 **THE STRUCTURAL FINDING, AND IT IS THE PASS HEADLINE IN REGIONAL FORM.** EMEA has, on the **format**
+arm, everything `healthcare`'s `Trend 148` says is required — **a single machine-readable spec (EN 16931)
+and deadlines already live** — and the format arm is correspondingly **populated: 14 badge-permissive repos,
+16 counting the two `T39-7` recoveries**, led by `ZUGFeRD/mustangproject` (512★ Apache-2.0), `horstoeko/zugferd` (449★ MIT) and
+`stephanstapel/ZUGFeRD-csharp` (394★ Apache-2.0). On the **determination** arm — *which rate applies* —
+EMEA has **no dated mandate, no spec, and 27 member states of enumerable rules**, and the commons produced
+exactly one dominant engine: **[`laravel/vat-calculator`](https://github.com/laravel/vat-calculator), 1,286★
+MIT**, plus `wbond/vat_moss-python` / `vat-moss.js` (65★ / 51★ MIT) for place of supply.
+
+⇒ 📌 **EMEA is the region where the two causes are visible side by side: a near-dated spec fills the format
+tier, and low cardinality fills the determination tier WITHOUT either a spec or a date.** That is why this
+KB now locates the variable in **cardinality** (`R39-1`) rather than in specification.
+
+🥇 **THE SALES CONSEQUENCE: EMEA is the one region where "build it on open source" is an honest answer to
+the determination question.** 27 states × B2B/B2C × a handful of rates is enumerable, a 1,286★ MIT engine
+already exists, and the rate tables are permissive and maintained
+([`vatnode/eu-vat-rates-data`](https://github.com/vatnode/eu-vat-rates-data) 12★ MIT, official-source,
+daily-checked, 45 European jurisdictions; [`ibericode/vat-rates`](https://github.com/ibericode/vat-rates)
+84★ MIT; [`kdeldycke/vat-rates`](https://github.com/kdeldycke/vat-rates) 102★ BSD-2-Clause for digital
+services). **Lead with the format deadline, because that is what has a date — then sell determination as
+the thing the deadline will expose.**
+
+⚠️ **Licence discipline just moved in the studio's favour here** (`T39-7`): `gflohr/e-invoice-eu` (395★) is
+**WTFPL v2** and `akretion/factur-x` (318★) is **BSD-3-Clause**, both badged `NOASSERTION`. **713★ of
+EMEA format foundation is importable that a badge-only reading would have excluded.** Still genuinely
+unlicensed: **`OpenPeppol/peppol-bis-invoice-3` (161★) — the standards body's own repository.**
+
+**MEA, inside this region's vocabulary:** the blank did not re-form, but it is **format-only** —
+[`nowa070-collab/zatca-kit`](https://github.com/nowa070-collab/zatca-kit) (MIT, Saudi ZATCA/Fatoora QR +
+UBL), [`balwahidi/jofotara-kit`](https://github.com/balwahidi/jofotara-kit) (MIT, Jordan ISTD sandbox),
+`DoubleH10/zatca-mcp` (NOASSERTION), `aghfatehi/laravel-zatca` (no licence). **All below the ≥10★ floor.
+No MEA determination code was found in any licence** — stated as an informed gap, not offered as substrate.
+
+📌 **Regional AI context, for the same buyer meeting:** the **EU AI Act** begins enforcing key provisions
+**2026-08-02** including transparency duties for certain AI-generated content, which reaches retailers using
+AI-generated advertising or virtual models; McKinsey puts €240–320bn of value across European retail over
+five years. **These are different budgets from tax determination; keep the proposals separate.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5412,6 +5515,52 @@ skills and data quality rather than the technology**.
 adversary (shrinkflation), zero open-source implementations, and buyers whose stated blocker is data
 quality — which is exactly what a unit-price engine fixes.** This is the strongest commercial position on
 the plane in any region.
+
+#### Added 2026-12-13 (pass 39) — tax determination in APAC: the region where the decision is a CLASSIFICATION problem, and the region that supplies this plane's labour
+
+🥇 **India is the clearest determination regime on earth and its decision is not arithmetic — it is
+classification.**
+
+| Element | State |
+|---|---|
+| What decides the rate | 🔴 **HSN classification, not the marketing label** |
+| Rate rationalisation | Most revised rates effective **2025-09-22**, after the **56th GST Council** meeting |
+| What place of supply decides | **IGST** vs **CGST + SGST** |
+| Place of supply for goods | generally the **delivery state**, *not* the buyer's registered office; where a separate shipping address is on the invoice, **the shipping state controls** |
+| Invoice requirement | place of supply must appear on interstate invoices |
+| HSN digits on invoices | reported **6 digits** above ₹5 crore turnover, **4** for smaller B2B ⚠️ unverified |
+| E-invoicing scope | widening **2027-01-01** ⚠️ sources conflict (`G39-5`) |
+
+⚠️ **`G39-5` is live and material:** the threshold ladder is reported both as a **₹5 crore** line and as
+**₹100 crore → ₹50 → ₹20 → ₹10**, and one source applies the 2027 change to reverse-charge transactions
+only. **Not citable without the CBIC notification.**
+
+🥇🥇 **THE FINDING THAT SHOULD CHANGE HOW A STUDIO STAFFS THIS PLANE: APAC supplies its labour.** Of the
+**18** repositories on earth matching the statutory phrase `"place of supply"`, **roughly half are India
+GST** — `sushant-ipte/gst-kit` (MIT), `SaravananRamaiah/frappe_precision_checklist` (MIT, ERPNext),
+`hemalatha-0307/InvoiceFlow-GST`, `Someone-anon-coder/india-gst` (MIT), `sajwan05/hisaab`,
+`anjan-talukdar/laravel-gst-invoice` (MIT), `dasarimihir583-creator/GST_Tools` and more — **nearly all
+0–1★ and pushed during 2026.** The EU-facing rows on the same token are the *old* ones
+(`wbond/vat-moss.js` last pushed **2022-12-06**).
+
+⇒ 📌 **"Place of supply" is, on GitHub, an INDIAN term of art.** An engagement staffed from APAC will find
+engineers who know the concept cold; one staffed from EMEA will find engineers who know the *directive*.
+**Neither is interchangeable, and the India tier's star counts mean these are individuals' repos, not
+foundations — hire the knowledge, do not import the code.**
+
+🔴 **And the gap that follows: no open engine performs HSN/product classification**, which is the step that
+actually decides the Indian rate. The India repos implement GSTIN checksums, state codes and the
+CGST/SGST-vs-IGST split — **the arithmetic AFTER classification.** ⇒ 🥇 **On `R39-1`'s terms the Indian
+decision space is a CLASSIFICATION TREE, whose cardinality is the HSN schedule — large, and correspondingly
+empty of open code. The sellable deliverable in APAC is a classification assistant with an audit trail, not
+a calculator.**
+
+📌 **Regional AI context:** Deloitte puts APAC at roughly **two-thirds of new global retail sales over five
+years**, with agentic AI adoption at **~29% today rising to 76% within two years**; NRF APAC 2026 in
+Singapore was dominated by agentic commerce, with Bain's counter-note that *the technology is ready, the
+organisations are not*. On governance, **Singapore favours voluntary, accountability-based AI governance
+over prescriptive rules**, and IMDA with Enterprise Singapore has launched digital and AI categories for
+retail SMEs. ⚠️ **No country-by-country APAC AI-regulation breakdown was located — an informed gap.**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -7387,6 +7536,58 @@ reads.
 consumer-adoption curve (15% → 42% in a year) is the strongest demand signal in any region on this plane.
 **Lead with "nobody has built this for your market, and here is what your shelf prices look like to an
 outside observer today" — not with a statute number this pass could not verify.**
+
+#### Added 2026-12-13 (pass 39) — tax determination in LATAM: the fleet's sharpest `R101-1` datum, because the rate did not exist when this pass ran
+
+🥇🥇🥇 **Brazil's 2027 CBS rate was due from the Senate by 2026-12-15 — TWO DAYS AFTER THIS MEASUREMENT.**
+
+| Element | State as measured 2026-12-13 |
+|---|---|
+| 2026 test rates | **CBS 0.9% + IBS 0.1% = 1.0% combined** |
+| Treatment of the test amounts | offsettable against **PIS/COFINS** ⚠️ sources disagree on whether payment is waived for compliant filers or merely offsettable |
+| Invoice fields | from **2026-08-01**, **NF-e / NFC-e / NFS-e must carry CBS and IBS fields** |
+| Split payment | the payment provider separates CBS and IBS **at settlement** and remits directly; **integration tests from 2026-10-15**; still being regulated by the **IBS Steering Committee (CGIBS)** |
+| 2027 CBS rate | 🔴 **set by the Senate by 2026-12-15 — UNSET at the time of this pass** |
+| Combined rate estimates | **~26–28%** — **estimates only** |
+| Transition | phased **2026–2033** |
+
+⚠️ **`G39-4`: Decree 12,955/2026 and CGIBS Resolution 6/2026 were NOT read directly.** Everything above is
+secondary. **Not citable to a client without the primary texts.**
+
+🥇🥇 **WHY THIS IS THE BEST `R101-1` EVIDENCE IN THE FLEET: you cannot open-source a rate table whose rate
+is set by a Senate vote two days from now, and no vendor can sell you that number either.** They can only
+sell the **promise to update it**. ⇒ **This is `R39-1` at its limit — a decision space whose cardinality is
+not merely large but NOT YET DEFINED.** The open tier here is not empty because developers are lazy or
+because there is no spec; it is empty because **the answer does not exist yet**.
+
+⇒ 📌 **AND THAT MAKES THE REFUSAL THE SALES POINT** (`Pattern 174`). Build the plumbing — the CBS/IBS
+invoice fields (schema work, where open format code exists) and the **split-payment settlement and
+reconciliation**, which is the largest engineering item and is a *payments* problem rather than a tax one.
+**Refuse to hardcode any 2027 rate, and say why:** *"we are building the rate as a parameter with an audit
+trail, because the number is set by a Senate vote and then by the CGIBS; anyone quoting you a 2027 rate
+today is quoting an estimate."*
+
+**The LATAM code that exists is FORMAT, and it is real:**
+[`TIPS-SA/facturacionelectronicapy-xmlgen`](https://github.com/TIPS-SA/facturacionelectronicapy-xmlgen)
+(**115★ MIT**, NodeJS XML generator for Paraguay's SET — **the largest permissively licensed LATAM
+e-invoicing repo on this plane**) and
+[`CSalcedoDataBI/ubl-star`](https://github.com/CSalcedoDataBI/ubl-star) (2★ MIT, UBL 2.1 for **DIAN
+Colombia** and Peppol, into a star schema). 🔴 **No open engine determines Brazilian CBS/IBS. Searched; the
+reason is in the row above, not in the commons.**
+
+📌 **Regional AI context, and it is unusually strong this cycle:** the **Adyen Retail Report 2026** puts
+**42% of Mexican consumers using AI assistants when shopping, up from 15% a year earlier**; medium-sized
+LATAM retailers are moving from GenAI pilots to full deployment, yet **38% of LATAM companies have
+implemented GenAI and only 23% generate measurable economic value**; a Google Cloud / R/GA *Retail Garage
+2026* study found **80% of major LATAM e-commerce platforms have critical deficiencies in technical
+performance and AI adoption**. **Walmart with OpenAI and Alibaba launched AI-first shopping modes that
+pushed Mexican merchants toward generative engine optimisation.**
+
+🔴 **`G39-11`: no LATAM-specific AI retail REGULATION was located** — the only regulatory reference the
+regional sweep returned was a vendor's mention of **GDPR**, which is European. **The gap is stated rather
+than filled: LATAM's live regulatory energy on this plane is FISCAL, not AI.** ⇒ **That is itself the
+positioning: in LATAM, sell tax-reform readiness; in EMEA, sell AI-Act transparency. Swapping those two
+pitches across the Atlantic is the most expensive mistake available on this plane.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -9381,3 +9582,120 @@ EOF-appending files** (`agents/top.md`, `repos/foundations.md`, `verticals/solut
 EOF cluster in this file**. 🔴 **`^## Opportunities by region$` matches ONCE as a full line and TWELVE times
 as a loose substring (measured after this pass's own additions; it was 9 before): anchor with a full-line regex and assert the hit count, or a substring search will
 corrupt 1.9 MB.**
+
+## Market size — pass 39 addendum: this plane is sized by CARDINALITY, and the only defensible numbers are the jurisdiction counts
+
+🔴 **Do not quote a TAM for tax determination from this pass.** No market-size figure for the determination
+software market was measured, and the AI-retail market numbers the regional sweep returned **conflict with
+each other** — one source puts North America at **39.4% share / $5.90bn in 2026**, another at **66.83% of
+2025 value / $6.43bn in 2026**. **Those are different denominators wearing the same label. Not citable.**
+
+**What IS defensible, because it was measured or is the vendor's own published figure:**
+
+| Quantity | Figure | Grade |
+|---|---|---|
+| US sales-tax jurisdictions | **>13,000** (recent) / **>12,000** (most docs) | 🟡 **vendor's own, self-consistent range** — cite as "about 12,000–13,000" with the date |
+| US jurisdictions enforcing economic nexus | **45** | 🟡 secondary, multiple sources agreeing |
+| Most common nexus threshold | **$100,000** | 🟡 secondary |
+| EU member states in the MOSS decision | **27** | 🟢 definitional |
+| European jurisdictions in the largest open rate dataset | **45** (`vatnode/eu-vat-rates-data`) | 🟢 measured |
+| Brazil 2026 combined test rate | **1.0%** (CBS 0.9 + IBS 0.1) | 🟡 secondary, consistent across sources |
+| Brazil 2027+ combined rate | **~26–28%** | 🔴 **ESTIMATE — the 2027 CBS rate was unset at pass time** |
+| Qualifying permissive determination engines on earth | **4** | 🟢 **measured under frozen criteria** |
+| Qualifying permissive rate-DATA repos | **5** | 🟢 measured |
+| Qualifying permissive format repos (top-12 depth, 3 queries) | **14** badge-permissive; **16** incl. `T39-7` recoveries | 🟢 measured, **depth stated** |
+
+📌 **How to size an engagement instead of the market** (`Pattern 171`): ask *how many distinct rate outcomes
+must this system produce?* Under ~100, the open substrate carries it. Over ~1,000 and changing weekly, the
+determination is a subscription and the studio sells the **boundary, the caching, the audit trail and the
+conformance suite**. 🥇 **The 80.4× star ratio between the EU-MOSS engine (1,286★) and the US engine (16★)
+is the cleanest number this pass produced — but it is a fact about GitHub, not about a client's budget.**
+
+## Citability & gaps — pass 39 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **The repository census**, every row re-verified ALIVE by `git ls-remote` after writing: **4** permissive
+  determination engines, **5** permissive rate-data repos, **14** badge-permissive format repos at stated
+  depth (**16** counting the two `NOASSERTION` repos resolved by byte-probe).
+- **Licences read from the file by bytes**, not from the API badge — including the `NOASSERTION`
+  resolutions (`medusajs/medusa` MIT · `gflohr/e-invoice-eu` **WTFPL v2** · `akretion/factur-x`
+  **BSD-3-Clause** · `ejosterberg/opensalestax-medusa` **Apache-2.0 OR GPL-2.0+** · `odoo/odoo` LGPL-3.0
+  composite).
+- **Avalara's public GitHub organisation**: 7 repositories, max 18★, connectors and a standard, **no
+  determination logic and no rate content** — measured directly.
+- **Token populations**: `"place of supply"` 18 (**10/10 on-plane**) · `nexus` 144,654 (**0/10**) ·
+  `"2006/112"` **2** · `vida` 65,445 · `"vat rate"` 199 · `"reverse charge"` 68 · `"economic nexus"` 26 ·
+  `"tax determination"` 13 · `"saf-t"` 9,112.
+- **Fork-mode identity**, exact on 3/3 tokens, shares **39.9% / 60.0% / 34.4%**.
+- **ViDA 2030-07-01** for intra-EU digital reporting with EC Sales Lists abolished — consistent across every
+  source consulted, **but secondary** (see `G39-1`).
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- **Spain's e-invoicing status** — sources directly contradict each other on whether the implementing order
+  has taken effect (`G39-2`).
+- **The ViDA 2032 legacy-VIES phase-out** — single source (`G39-3`).
+- **Brazil's 2027+ rates and the 2026 payment mechanics** — the rate was unset at pass time and sources
+  disagree on whether payment is waived or offsettable (`G39-4`).
+- **India's e-invoicing thresholds and HSN digit requirements** — ladders conflict (`G39-5`).
+- **Any AI-retail market size or share figure** — the two sources located disagree on both the share and
+  the absolute value.
+- **"No permissive open core" for Vertex, Sovos, ONESOURCE, Fonoa, Taxually, Stripe Tax and TaxJar** —
+  **strong for Avalara (measured), inferred for the other seven** (`G39-6`).
+
+### 🪦 Declared gaps of this pass
+
+`G39-1` no primary regulator reachable — **ninth consecutive pass**; `G39-2` Spain contradictory;
+`G39-3` ViDA 2032 single-sourced; `G39-4` Brazil primary texts unread; `G39-5` India thresholds conflict;
+`G39-6` no vendor ToS read; **`G39-7` CLOSED by measurement** (713★ recovered); `G39-8`
+`OxalisCommunity/oxalis` and `phax/phoss-smp` unprobed; `G39-9` fork-share predictor still missing;
+`G39-10` `gitterHQ/vat-calculator` unresolved and nine years stale; `G39-11` no LATAM AI-retail regulation
+located.
+
+### 🔧 Hygiene of this pass
+
+Frontmatter present and in the closed vocabulary on **13/13** files (`industry: retail`, `region: Global`);
+final newline **13/13**; `^## Opportunities by region$` matches **exactly once** as a full line
+(**11× as a loose substring — a substring anchor would corrupt 1.9 MB**); regional census **4/4**, each
+block's claimed region verified by walking **up** to a heading whose text is exactly one of the five region
+names, **0** outside the anchor. Placeholder gate: **0 real / 974 inert**, **11 controls exercised**, the
+gate's own self-test having **killed three earlier versions** (`T39-10`). Existence: **25/25 ALIVE**,
+**2/2 invented controls DEAD**, re-verified after writing. **Zero third-party code executed — 24th
+consecutive pass, it is policy. Zero outward actions: 0 issues, 0 PRs, 0 comments.**
+
+## Regional-insert pointer — pass 40
+
+Measured **after** writing this pass, by re-reading the file — not predicted. All values are `wc -l`,
+**1-indexed**. **This file ends with a newline** (verified in code).
+
+| Marker | Line before pass 39 | Line after pass 39 (MEASURED) |
+|---|---|---|
+| `### North America` | 108 | 108 |
+| `### EMEA` | 1,689 | **1,732** |
+| `### APAC` | 3,592 | **3,695** |
+| `### LATAM` | 5,415 | **5,564** |
+| `## Globant positioning` | 7,390 | **7,591** |
+| EOF | 9,383 | **9,664** (before this pointer block) |
+
+⇒ **PASS 40 INSERTS AFTER LINES 1731 / 3694 / 5563 / 7590**, applied **bottom-up** (EOF → LATAM → APAC →
+EMEA → NA) so earlier insertions do not move later targets. Each regional insert point is
+`(next header) − 1`.
+🔴 **Assert the expected heading at every point before writing, and verify afterwards by walking each new
+block UP to its region header in code.**
+
+📌 **THE POINTER MECHANISM IS NOW CONFIRMED FOR THE FOURTH CONSECUTIVE PASS: pass 38's predicted insert
+lines (1688 / 3591 / 5414 / 7389) were EXACT, all four anchors matched the expected heading on the first
+try, and nothing had to be re-measured.** ⇒ **Keep writing a measured pointer, and keep measuring it AFTER
+the write.**
+
+⚠️ **Walk-up census caveat, re-confirmed a third time: this region's `###` sub-headings sit at the SAME
+level as the bare region headings** (e.g. `### The finding that inverts this plane's regional hierarchy`).
+**A walk-up that stops at any `###` reports false mismatches.** Walk up only to a heading whose text is
+**EXACTLY** one of the five region names — with that rule the census came back **4/4**.
+
+📌 **Re-run the cheap percentage test before trusting any of the above** — `grep` the previous pass id and
+print each hit's offset as a percentage of file length. 🔴 **`^## Opportunities by region$` matches ONCE as
+a full line and ELEVEN times as a loose substring (it was 12 after pass 38 and is 11 now, because the count
+moves with each pass's own prose): anchor with a full-line regex and assert the hit count — NEVER with a
+substring, and never carry the substring count forward as a constant.**

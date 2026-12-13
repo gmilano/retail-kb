@@ -4472,3 +4472,122 @@ deliverable and not a SELECT.
 - ⚠️ `world.openfoodfacts.org` could **not** be reached from this session (DNS refused — the host is outside
   the session's allowed network domains), so the OFF field names above come from the project's schema
   documentation and repository, **not** from a live API call this pass. Tracked as `G38-2`.
+
+## Pass 39 (2026-12-13) — foundations for the tax-rate determination & place-of-supply plane
+
+**The plane splits into three arms and the foundations are NOT where a buyer expects them.** Under the
+frozen criteria (live, permissive, ≥10★), the determination arm has **4** engines and the rate-DATA arm has
+**5** — so the commons supplies the **input**, and the vendor sells the **decision**.
+
+### 🥇🥇 `T39-5` Arm 3 fired: the determination commons is a RATE-TABLE commons
+
+This is the third shape the envelope was required to carry, and it is the one that occurred. Every row is
+permissive, ≥10★ and live:
+
+| Repo | Licence | ★ | What it contains |
+|---|---|---|---|
+| [kdeldycke/vat-rates](https://github.com/kdeldycke/vat-rates) | BSD-2-Clause | 102 | Digital/cloud/electronic/online services VAT rate database. **The plane's largest rate dataset** |
+| [ibericode/vat-rates](https://github.com/ibericode/vat-rates) | MIT | 84 | Community-maintained VAT rates for EU member states |
+| [apilayer/euvatrates.com](https://github.com/apilayer/euvatrates.com) | MIT | 54 | Static web service returning VAT rates for all EU member states |
+| [gem-shards/europe.rb](https://github.com/gem-shards/europe.rb) | MIT | 16 | Ruby library retrieving EU data: VAT rates, VAT validation |
+| [vatnode/eu-vat-rates-data](https://github.com/vatnode/eu-vat-rates-data) | MIT | 12 | Official-source EU VAT rates for 45 European jurisdictions, daily-checked JSON dataset |
+
+**Excluded on licence, and they are the ones a careless pass would have imported:**
+[`staaky/vatrates`](https://github.com/staaky/vatrates) (29★, **no licence file**) and
+[`apilayer/vatlayer-API`](https://github.com/apilayer/vatlayer-API) (20★, **no licence**). 🔴 **Both are
+rate data with no grant — the most copied kind of artefact on this plane and the least licensed.**
+
+⇒ 📌 **The commercial reading: a table is exactly as unspecified by the mandate as an engine is, yet the
+table exists and the engine does not.** That is why `T39-1` locates the cause in **cardinality** rather
+than in specification: a 27-row table is writable by one person in an afternoon, and a 13,000-row one that
+changes weekly is a subscription.
+
+### The substrate that actually exists — the FORMAT arm, for contrast
+
+Measured to the same depth (top 12 by stars, three queries) the format arm returns **14** badge-permissive
+repos against the determination arm's **4** — and **16** once the two `NOASSERTION` repos recovered in
+`T39-7` are counted (`gflohr/e-invoice-eu` **WTFPL**, `akretion/factur-x` **BSD-3-Clause**). All live:
+
+| Repo | Licence | ★ | Role |
+|---|---|---|---|
+| [ZUGFeRD/mustangproject](https://github.com/ZUGFeRD/mustangproject) | Apache-2.0 | 512 | Java e-invoicing library, validator and tool (Factur-X/ZUGFeRD, UN/CEFACT) |
+| [horstoeko/zugferd](https://github.com/horstoeko/zugferd) | MIT | 449 | ZUGFeRD / XRechnung / Factur-X PHP library |
+| [stephanstapel/ZUGFeRD-csharp](https://github.com/stephanstapel/ZUGFeRD-csharp) | Apache-2.0 | 394 | C# e-invoicing library, create and read ZUGFeRD |
+| [phax/phase4](https://github.com/phax/phase4) | Apache-2.0 | 247 | AS4 client and server with Peppol support |
+| [pretix/python-drafthorse](https://github.com/pretix/python-drafthorse) | Apache-2.0 | 186 | Pure-Python ZUGFeRD implementation |
+| [josemmo/einvoicing](https://github.com/josemmo/einvoicing) | MIT | 181 | Read and create EN 16931-compliant European e-invoices |
+| [atgp/factur-x](https://github.com/atgp/factur-x) | MIT | 155 | PHP library for Factur-X / ZUGFeRD 2.0 PDF invoices |
+| [num-num/ubl-invoice](https://github.com/num-num/ubl-invoice) | MIT | 143 | PHP library to read and create valid UBL and Peppol BIS files |
+| [OpenIndex/ZUGFeRD-Manager](https://github.com/OpenIndex/ZUGFeRD-Manager) | Apache-2.0 | 125 | Desktop application creating and validating ZUGFeRD invoices |
+| [TIPS-SA/facturacionelectronicapy-xmlgen](https://github.com/TIPS-SA/facturacionelectronicapy-xmlgen) | MIT | 115 | NodeJS XML generator for Paraguay's SET. **LATAM format code that exists** |
+| [phax/phive](https://github.com/phax/phive) | Apache-2.0 | 77 | Generic business-document validation engine |
+| [phax/phoss-ap](https://github.com/phax/phoss-ap) | Apache-2.0 | 66 | Open-source Peppol Access Point |
+| [phax/peppol](https://github.com/phax/peppol) | MIT | 63 | Overview repository pointing to the Peppol solution set |
+| [klst-de/e-invoice](https://github.com/klst-de/e-invoice) | Apache-2.0 | 16 | Create XML invoices conforming to CIUS XRechnung / EN 16931 |
+
+🥇🥇 **`T39-2` BOTH INHERITED LAWS SURVIVE, EACH ON ITS OWN ARM, SEPARATED INSIDE ONE PLANE.** The
+envelope's "what would make this pass worthless" clause required exactly this separation:
+
+| | FORMAT arm | DETERMINATION arm |
+|---|---|---|
+| Dated mandate | ✅ **live and near** — BE 2026-01-01, PL 2026-02/04, FR 2026-09-01, DE 2027/2028, ES 2027/2028, ViDA **2030-07-01** | 🔴 **none** — a perennial duty with no commencement date |
+| Machine-readable spec | ✅ **one** — EN 16931 | 🔴 **none** |
+| Decision cardinality | **low** — one schema | **high** — >13,000 US jurisdictions × product × date |
+| Commodity vendor sells it | ✗ | ✅ Avalara, Vertex, Sovos, ONESOURCE, Fonoa, Taxually, Stripe Tax, TaxJar |
+| **Qualifying permissive repos** | **14** badge-permissive, **16** incl. `T39-7` recoveries | **4** |
+
+⇒ **`Trend 148` is confirmed on the format arm; `R101-1` is confirmed on the determination arm.** One
+plane, two causes, measured apart rather than allowed to corroborate each other.
+
+### 🥇🥇🥇 `T39-7` The licence finding that REVERSES an exclusion — `NOASSERTION` is a PARSER FAILURE, not a licensing fact
+
+I first wrote this section to exclude the format arm's two highest-starred `NOASSERTION` repos as
+unimportable. **Then I read the bytes, and both carry a clean permissive grant:**
+
+| Repo | ★ | API badge | **Licence read from the file** | Importable? |
+|---|---|---|---|---|
+| [gflohr/e-invoice-eu](https://github.com/gflohr/e-invoice-eu) | 395 | `NOASSERTION` | 🥇 **WTFPL v2** ("DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE", 654 B) | ✅ **Maximally permissive** |
+| [akretion/factur-x](https://github.com/akretion/factur-x) | 318 | `NOASSERTION` | 🥇 **BSD-3-Clause** (1,508 B; the no-endorsement clause present) | ✅ **Yes** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37702 | `NOASSERTION` | 🥇 **MIT** (1,075 B, "The MIT License (MIT)") | ✅ **Yes** |
+| [ejosterberg/opensalestax-medusa](https://github.com/ejosterberg/opensalestax-medusa) | 2 | `NOASSERTION` | **Dual: Apache-2.0 OR GPL-2.0-or-later** (241 B) | ✅ **Take the Apache arm** |
+| [odoo/odoo](https://github.com/odoo/odoo) | 56471 | `NOASSERTION` | **LGPL-3.0, in a 43,529 B COMPOSITE** (LGPL ×2 + GPL ×1 + MIT ×4 third-party notices) | ⚠️ Copyleft — link, don't bundle |
+| [PatrickPi1312/eu-vat-conformance](https://github.com/PatrickPi1312/eu-vat-conformance) | 0 | `NOASSERTION` | **Unresolved** | 🔴 No |
+
+⇒ 🥇 **5 of 6 `NOASSERTION` repos carried a real, readable grant, and 4 of those are permissive or
+permissively-dual. `713★` of format foundation that this very file excluded two paragraphs ago is
+RECOVERED** (`G39-7` **CLOSED by measurement, not declared**).
+
+🔴🔴 **AND THIS INVERTS `media` PASS 101'S GUARD.** `media` published: *"a disagreement between the API
+badge and the probe is evidence about the PROBE."* Measured here on six repos, the disagreement was
+**evidence about the BADGE every single time.** 📌 **Corrected rule, and it is the fleet-wide one:
+a disagreement is evidence about whichever side is a CLASSIFIER. `NOASSERTION` is a classifier OUTPUT
+meaning "could not parse this file" — it is `unknown`, never `unlicensed`. Resolve it by bytes, always.**
+⚠️ **Every pass in every industry that excluded a repo on a bare `NOASSERTION` badge has been discarding
+usable foundation.**
+
+**Still genuinely excluded, and for a different reason — no licence file at all:**
+`OpenPeppol/peppol-bis-invoice-3` (161★ — **the standards body's own repo, unlicensed**),
+`staaky/vatrates` (29★), `apilayer/vatlayer-API` (20★). **Unresolved:** `OxalisCommunity/oxalis` (150★)
+and `phax/phoss-smp` (220★) still read `NOASSERTION` and were **not** probed by bytes this pass — they are
+candidates for the next pass's cheapest possible win.
+
+### What was searched and NOT found — an informed gap is information
+
+- **No open engine determines Brazilian CBS/IBS.** Searched; the LATAM code that exists is **format**
+  (`TIPS-SA/facturacionelectronicapy-xmlgen` for Paraguay,
+  [`CSalcedoDataBI/ubl-star`](https://github.com/CSalcedoDataBI/ubl-star) for DIAN Colombia / Peppol).
+  **And there is a reason beyond effort — see `intel/market.md` LATAM: the 2027 rate was still unset at
+  the moment of this pass.**
+- **No open engine performs HSN/product classification for India GST**, which is the step that *decides*
+  the Indian rate. The India repos on this plane implement GSTIN checksums, state codes and CGST/SGST vs
+  IGST splits — the arithmetic *after* classification.
+- **MEA has format code and no determination code**, consistent with the plane:
+  [`nowa070-collab/zatca-kit`](https://github.com/nowa070-collab/zatca-kit) (MIT, Saudi ZATCA/Fatoora QR +
+  UBL), [`balwahidi/jofotara-kit`](https://github.com/balwahidi/jofotara-kit) (MIT, Jordan ISTD sandbox),
+  `DoubleH10/zatca-mcp` (NOASSERTION), `aghfatehi/laravel-zatca` (no licence). **All below the ≥10★ floor —
+  named as an informed gap, not offered as foundations.**
+- **A shape worth noting for reuse:**
+  [`PatrickPi1312/eu-vat-conformance`](https://github.com/PatrickPi1312/eu-vat-conformance) (NOASSERTION) is
+  *vendor-neutral conformance fixtures for EU VAT treatment* — **the artefact is the test suite.** On a
+  plane where no one will open-source the engine, **open-sourcing the ORACLE is the available move**
+  (`Pattern 173`).
