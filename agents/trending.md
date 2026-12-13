@@ -12,6 +12,72 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 50: a 90-repository homework cohort owns 42% of a compliance token, and the only live agent-facing rows on the plane read PENALTIES rather than scores
+
+**Append-only. Newest section on top; everything below is history.**
+
+### New this week on the food-hygiene disclosure plane
+
+| Signal | Repo | Licence | ★ / pushed | Why it is here |
+|---|---|---|---|---|
+| 🆕 **Newest live thing on the plane** | [aussiedatagal/nsw-food-penalty-map](https://github.com/aussiedatagal/nsw-food-penalty-map) | **NONE** ⛔ | 0★ / **2026-11-09** | Maps NSW food businesses on the **penalty notice and prosecution registers**. ★ **The adverse register has live code; the voluntary score register (`"scores on doors"`) has ZERO repositories in all of GitHub** |
+| 🆕 Pushed the same day as this pass | [food-hygiene-uk/main-site-builder](https://github.com/food-hygiene-uk/main-site-builder) | **GPL-3.0** (35,148 B) ⛔ | 1★ / **2026-12-13** | Generator of a UK ratings site with shareable custom lists. The only actively-developed UK producer |
+| 🆕 Still moving in the US | [data-liberation-project/aphis-inspection-reports](https://github.com/data-liberation-project/aphis-inspection-reports) | **NONE** ⛔ | 18★ / **2026-12-13** | "Inspection data **and PDFs**" liberated from USDA APHIS. ⚠️ Adjacent (animal/plant, not retail premises) but mechanically exact |
+| 🟢 Alive, 2026 | [code-for-syracuse/eatsafecny](https://github.com/code-for-syracuse/eatsafecny) | **BSD-3-Clause** (1,522 B) | 5★ / **2026-04-22** | The one civic-tech row that has not decayed |
+| 🟢 Vendor sample, 2026 | [SAP-samples/aicore-multioutput-regression-restaurant-inspections](https://github.com/SAP-samples/aicore-multioutput-regression-restaurant-inspections) | **Apache-2.0** (11,333 B) | 5★ / **2026-06-15** | The only large-vendor artefact on the plane, and it treats inspections as a demo dataset |
+| 🔴 Dormant since 2016–2021 | [Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper) · [auxesis/nsw_food_authority_penalty_notices](https://github.com/auxesis/nsw_food_authority_penalty_notices) | Apache-2.0 · MIT | 8★ · 0★ | The permissive brigade tier exists and **stopped**. Listed with dates so no later pass rediscovers them as new |
+
+### 🥇🥇 The cohort: 90 repositories, ~90 owners, one fictional client
+
+Four rows in the top 15 of `"food hygiene rating"` (**213**) shared a phrase — *"to assist **Eat Safe, Love**
+magazine"*, *"help the UK Food Standards Agency journalists and food critics decide"*. **"Eat Safe, Love" is a
+fictional magazine.** It appears in no FSA document. It is a data-analytics bootcamp's NoSQL assignment brief.
+
+🔴 **`"Eat Safe, Love" OR "Eat Safe Love"` ⇒ 90 repositories.** Top 20 = **20 distinct owners**, nearly all
+named `nosql-challenge` / `nosql_challange` / `NoSQL-Challenge`, created **2023-01 → 2024-09**, **every one
+0–1★**, mostly unlicensed.
+
+🥇 **A cohort is not a farm, and this is why the fleet's detector missed it.** Pass 49's farm was **60 repos,
+ONE owner** — detected as repos-per-owner. A cohort is **90 repos, 90 owners**: it scores **1.0
+repos/owner** and is invisible to that test. **New detector (`P53`): lift the most distinctive proper noun out
+of two suspicious descriptions and search it as a quoted phrase.** A coursework brief always invents a client,
+and an invented client occurs in no real regulatory text.
+
+⚠️ **Operational consequence:** 42% of this plane's richest token is homework. **A count is not a population.**
+
+### 🔴 Three agent-token traps found this week
+
+1. 🥇 **`smiley` (5,420) is an EMOJI SHORTCODE** — `:smiley_cat:` sits in hundreds of descriptions. New
+   contamination mechanism for this fleet, distinct from a substring collision or a dictionary entry.
+2. 🔴 **`FHRS` (172) collides with FETAL HEART RATE** — 11 of 15 top rows are CTG/obstetrics research. It is
+   the scheme's own official acronym, so it is the first thing a buyer types.
+3. ⚠️ **`UCP` means uterine contraction pressure** in `BlackThompson/NeuroFetalNet`. **This KB's
+   agentic-commerce flagship token has a clinical homonym** — relevant to `agents/top.md`'s protocol rows, not
+   just to this plane.
+
+### Agentic-commerce protocol layer — governance moved this year (⚠️ secondary sourcing, `G50-8`)
+
+The four protocols this KB tracks all changed **custodian** rather than code in 2026, which is the more
+important signal for a client engagement:
+
+| Protocol | Reported 2026 governance change | Source grade |
+|---|---|---|
+| **AP2** (Google) | **Donated to the FIDO Alliance**, reported 2026-04-28 | ⚠️ secondary |
+| **x402** | **x402 Foundation operational under the Linux Foundation**, reported 2026-07-14; Lightning added to the spec 2026-09-23 | ⚠️ secondary |
+| **ACP** (OpenAI + Stripe) | **Meta joined as a maintainer**, reported 2026-04-24; README still marks the spec **beta** | ⚠️ secondary |
+| **UCP** (Google) | **Catalog feed added** — bulk product data with live price/stock checks, reported 2026-12-01; spec version 2026-08-25, Apache-2.0 | ⚠️ secondary |
+
+⚠️ **`G50-8`: every date in this table comes from a curated list or vendor blog, not from a primary
+announcement.** Two community trackers are maintained daily and are the fastest way to re-verify:
+[borjasolerme/awesome-agentic-commerce-sthamann](https://github.com/borjasolerme/awesome-agentic-commerce-sthamann)
+and [xpaysh/awesome-agentic-commerce](https://github.com/xpaysh/awesome-agentic-commerce). **Treat the
+governance moves as directional and re-read the specs before quoting a version in a client deck.**
+
+🥇 **Why this matters more than a version bump:** three of the four protocols are now held by a **neutral
+foundation or a multi-vendor maintainer set** rather than by their author. For Globant that changes the
+build-on risk calculus far more than any feature in the diff.
+
+
 ## 2026-12-13 — pass 49: the newest thing on the franchise-disclosure plane was created three days ago, and the biggest thing on it is a 60-repository farm with one owner
 
 **Plane:** pre-contractual franchise disclosure (pass 49) — the FDD, the COF, the DIP, the Korean 정보공개서

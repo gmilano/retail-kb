@@ -2118,6 +2118,39 @@ predictive and agentic with **agentic still early**, and retail media is concent
 **89.5%** of incremental spend in 2026. ⚠️ **AI regulation is state-level and in flux**; data-privacy and
 AI-audit rules are already cited as a growth restraint. **Treat AI governance as per-state, not national.**
 
+
+#### Pass 50 addendum — the hygiene-disclosure opportunity, and the only region where the published artefact is a VIOLATION
+
+**Market signal (2026).** Mordor Intelligence puts the Americas AI-retail market at **USD 6.43 bn in 2026**,
+with capital-rich leaders advancing while mid-market peers are constrained by talent and budget; it rates
+**data-privacy and AI-audit regulation as a moderate drag** on the forecast. A Brain Research Group survey of
+North American retailers finds generative AI deployment running **ahead of predictive and agentic AI**, with
+agentic still early — and warns retailers may **overestimate** the impact achieved. Retail media remains the
+concentrated arena: **Amazon Ads and Walmart Connect together took 89.5% of incremental spend in 2026**.
+⚠️ **One aggregator's "58% active deployment / 39.4% North American share / USD 5.90 bn" figures are
+low-confidence (non-primary source) and should not be quoted.**
+
+**Regulation on this pass's plane.** Disclosure is **municipal and county-level, and it is the one region
+where the published artefact records a violation rather than a compliment.** NYC has required a posted letter
+grade since 2010 (**0–13 = A, 14–27 = B, 28+ = C**); LA County posts placards under **County Ordinance
+97-0071**, and when the grade falls below "A" the Food Official Inspection Report is **printed and handed to
+the person in charge the same day**. 🔴 **Publication form is MIXED — NYC, Chicago and LA County all run
+open-data portals alongside documents, and NYC's own grade notice says to call 311 for a copy of the report —
+so North America must not be cited as a clean "document region" (`G50-3`).**
+
+**Opportunity, placed.** 🥇 **North America holds the largest open tier on the plane — `"restaurant
+inspection"` 684, `"food inspection"` 759 — and it is the only region whose tier contains real normalisers
+rather than dashboards:** [Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper)
+(**Apache-2.0**), [openva/reichl](https://github.com/openva/reichl) (a Virginia inspection-**report** parser),
+[code-for-syracuse/eatsafecny](https://github.com/code-for-syracuse/eatsafecny) (**BSD-3-Clause**, alive
+2026-04-22). **The sellable gap is cross-jurisdiction normalisation**: LIVES was the attempt, it has **three
+repositories on earth**, and a jurisdiction's own open-data entry says it has been unused since **2021**.
+⚠️ **The decay is the risk and the opening: four of six brigade repositories stopped between 2017 and 2021.
+A national chain operating across hundreds of counties has no maintained way to read its own placards.**
+
+🥇 **And the artefact to show a US client is Chicago's own:** [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation),
+**476★** — a city government's model for predicting critical violations to order its inspection queue, **16×
+the next on-plane repository.** ⛔ **`NOASSERTION`, so cite it, do not import it.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4534,6 +4567,43 @@ governance tranche), reaching retailers using virtual models, AI-generated adver
 AI — **including UK retailers serving EU customers**. ⚠️ **All of this is secondary: `eur-lex.europa.eu` does
 not resolve from this environment for the tenth consecutive fleet pass (`G49-1`).**
 
+
+#### Pass 50 addendum — the region that publishes a complete national dataset for free, and gets homework for it
+
+**Market signal (2026).** McKinsey with EuroCommerce (June 2026) sizes the European retail AI opportunity at
+**€240–320 bn** and concludes that **scaling**, not capability, is the binding constraint — legacy workflows,
+fragmented data and talent shortages. TCS's Global Retail Outlook 2026 puts **only 24%** of retailers using AI
+for autonomous decision-making. KPMG places Europe/Central Asia at the "Enable" stage of adoption.
+
+**Regulation.** The **EU AI Act** is the driver, with transparency obligations for AI-generated and
+AI-manipulated content reported as applying from **2 August 2026** — directly relevant to retailers using
+virtual models, AI-generated advertising and customer-facing assistants. On **this pass's plane**, the basis is
+**Regulation (EU) 2017/625** (Official Controls): a general transparency duty to publish, at least annually and
+including online, the organisation and performance of official controls and the **type, number and outcome** of
+controls — plus **express permission to publish ratings of individual operators**, conditional on the rating
+criteria being "objective, transparent and publicly available". ⚠️ **Secondary: `eur-lex.europa.eu` does not
+resolve from this environment for the eleventh consecutive fleet pass (`G50-1`). Do not quote sub-article
+numbers from this KB.**
+
+**The two national shapes, and the result that surprised this pass.**
+
+| Member State | Scheme | Published as | Open supply |
+|---|---|---|---|
+| **UK** (retained basis) | Food Hygiene Rating Scheme; display mandatory in **Wales and Northern Ireland** | 🟢 **Open API, no sign-up / no key / no login**, XML or JSON, **363** authority IDs, coordinates, **OGL v3.0**, Welsh-language output | **213 repositories** |
+| **Denmark** | Smiley scheme; smiley at the entrance, reports published per establishment and linked from the operator's own site (last four for wholesalers) | 🔴 **Per-establishment reports** | 🔴 **2 repositories** |
+
+🥇 **Opportunity, placed — and it is a warning, not a lead.** The UK's 213 looks like a thriving ecosystem and
+is not: **90 of those repositories are a single data-analytics bootcamp assignment** built against a fictional
+client ("Eat Safe, Love magazine"), created 2023–2024, all 0–1★, mostly unlicensed. **A free, complete,
+key-less national dataset recruits LEARNERS, not obliged parties** (`intel/trends.md` §1–2). The genuine UK
+engineering is two repositories by one author ([gregrs-uk/fhodot](https://github.com/gregrs-uk/fhodot),
+[gregrs-uk/python-fhrs-osm](https://github.com/gregrs-uk/python-fhrs-osm)) and both are **GPL-3.0**.
+
+⇒ **For an EMEA engagement the sellable asset is not a reader — the API is trivial to call — it is the
+PERMISSIVELY-LICENSED reader, because there is not one.** `mjmgooch/food-hygiene-ratings` fetches from the API
+and carries **no grant**; no typed client exists in any language. ⚠️ **Denmark, and any Member State
+publishing documents rather than data, is a genuinely empty market: `kontrolrapport`, the Danish word for the
+inspection report, returns ZERO repositories.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6850,6 +6920,40 @@ data and thin margins demanding fast payback. ⚠️ **Regulation is the thin pa
 favours voluntary, accountability-based AI governance over prescriptive rules, and Deloitte flags regulatory
 gaps themselves as a barrier. **Treat APAC AI governance as per-market and largely non-statutory.**
 
+
+#### Pass 50 addendum — the world's newest mandate on this plane is eleven months old and has one repository
+
+**Market signal (2026).** Deloitte (March 2026) expects APAC to drive about **two-thirds of the world's new
+retail sales over the next five years**, with **~29% of firms adopting agentic AI today rising to 76% within
+two years**. KPMG Singapore reports **38% of APAC consumers already use AI to help them shop** and **59% are
+open to purchasing through AI**. Bain's NRF APAC 2026 read: the technology is ready, the organisations are not.
+Named platform leaders in agentic retail: **Alibaba, Lazada, Grab**.
+
+**Regulation.** Singapore favours **voluntary, accountability-based AI governance** over prescriptive rules
+(IMDA/Enterprise Singapore also run digital and AI solution categories for retail SMEs); Deloitte flags
+**regulatory gaps themselves** as an APAC barrier. **Treat APAC AI governance as per-market and largely
+non-statutory.**
+
+**On this pass's plane — and my sealed assumption about this region was wrong.**
+
+| Market | Scheme | Status | Open supply |
+|---|---|---|---|
+| **Singapore** | SFA **SAFE framework** — replaced the old A–D hygiene grades on **19 January 2026**; grades **A/B/C** based on food-safety track record and management systems; consumers check by **scanning the QR code on the displayed SFA licence**; Phase 2 detail promised **by 2027** | 🟢 mandatory, published via licence QR | 🔴 **1 repository**: [siewsphone/hawker-finder](https://github.com/siewsphone/hawker-finder), **MIT** |
+| **Australia (NSW)** | **Scores on Doors** | 🔴 **VOLUNTARY — opt-in via participating councils, no extra inspection, no fee.** There is no national Australian scheme | 🔴 **`"scores on doors"` = 0 repositories** |
+| **Australia (NSW)** | **Penalty-notice and prosecution registers** ("name and shame") | 🟢 published by the Authority | 🥇 **9 repositories, 3 of them MIT, still alive — [aussiedatagal/nsw-food-penalty-map](https://github.com/aussiedatagal/nsw-food-penalty-map) pushed 2026-11-09** |
+
+🥇🥇 **The NSW pair is the most valuable measurement in this pass and it sits in APAC.** One regulator, one
+website, one language, the same reading cost — and the register that names a **penalty** has nine
+repositories while the register that awards a **score** has zero. **That comparison is why `R49-1` (reading
+cost) is dead and `R50-1` (adverse consequence) replaced it** (`intel/trends.md` §1).
+
+**Opportunity, placed.** 🥇 **Singapore is the cleanest greenfield on the plane anywhere in the world: a brand
+new mandate (Jan 2026), a QR-based consumer lookup, a 2027 Phase 2 still unspecified, and exactly ONE
+MIT repository.** For a regional grocery or foodservice client, a permissively-licensed SAFE-grade reader is
+a week of work and has no incumbent. ⚠️ **In Australia the lead is the adverse register, not the score** —
+and `liampearson/nsw-food-authority-name-and-shame` plus `thejollyoldman/nsw_food_auth_search` show
+independent demand. 🔴 **`G50-7`: Japan, Korea, China and India were NOT searched on this plane. That is an
+unsearched region, not a measured-thin one, and it is labelled as such.**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -9357,6 +9461,50 @@ before it is innovation. 🔴 **Brazil-specific retail-AI data did not surface i
 nothing on LATAM AI regulation for retail did either (`G49-10`).** Mexico's 2026 tariff increases on 1,000+
 product lines ahead of the USMCA review are trade policy, not AI rules, and should not be cited as such.
 
+
+#### Pass 50 addendum — the region where the code exists and is written for the REGULATOR
+
+**Market signal (2026).** The Adyen Retail Report 2026 records AI-assistant use among Mexican shoppers rising
+from **15% to 42% in a year**. Broader adoption is thinner than that implies: **38% of Latin American companies
+have implemented generative AI and only 23% generate measurable economic value**, and a Google Cloud / R/GA
+study finds **80% of major LATAM e-commerce platforms show critical deficiencies** in technical performance and
+AI adoption. Stripe is pushing agentic payments into the region; Walmart (with OpenAI) and Alibaba launched
+AI-first shopping modes, pushing Mexican merchants toward generative-engine optimisation.
+⚠️ **Almost nothing surfaced on LATAM AI-specific regulation for retail beyond privacy framing — a measured
+thin result, searched in Spanish and Portuguese.**
+
+**On this pass's plane.** 🔴 **No consolidated national per-establishment results register was found for
+Brazil or Mexico.** Enforcement is real and reported **in aggregate, as press releases**: Brazil's Federal
+District sanitary surveillance reported **10,152 kg of unfit food seized in 2026**, **603 infraction notices**
+and **169 full or partial closures**, with analyses released within **72 hours**; a December 2026 holiday
+operation ran through **18 December** across bakeries, restaurants and markets; Maceió (Alagoas) reported
+**41 closures** and about **35 tonnes** seized across 2025–2026.
+
+**The supply shape, and it is unlike any other region on this plane.**
+
+| Token | Repos | What they actually are |
+|---|---|---|
+| `COFEPRIS` | **42** | Mexican **registration** lookups and document management — `registros_cofepris`, `edms-cofepris` |
+| `"vigilancia sanitaria"` | **39** | 🥇 **Systems for the AUTHORITY to RUN inspections** — `sysvisa` ("Sistema de Gestão Vigilância Sanitária"), `SGVISAv2.0`, `SISVISA2019`, and a municipal complaints/process monitor for Camaragibe |
+| readers of a published result | 🔴 **0 permissive** | — |
+
+🥇 **Typed per pass 49's obligation: this is "0 permissive readers of a published result", NOT "0
+repositories" — 81 repositories exist on these tokens.** The two are different findings and the distinction is
+the whole LATAM result: **where nothing is published, open code does not disappear — it changes audience.
+LATAM's developers are building the regulator's case-management system, because that is the only artefact that
+exists.**
+
+⚠️ **And the row that taught this pass a method lesson:** [wagneto/sysvisa](https://github.com/wagneto/sysvisa)
+was created **2011-04-16** with **`pushed_at: null`** — a sanitary-surveillance management system that exists
+as a repository and holds **zero commits**. It is the specimen that made the existence probe's third state
+discriminable (`intel/trends.md` §3b).
+
+**Opportunity, placed.** 🔴 **There is no consumer-facing or retailer-facing hygiene-disclosure opportunity in
+LATAM, because there is no published per-establishment artefact to read.** The honest LATAM play on this plane
+is the **public-sector** one: the authority-side systems are unlicensed, single-municipality, and in several
+cases abandoned, while the enforcement volumes above show the workload is real. 🥇 **For a Globant LATAM
+engagement the plane sells to the regulator, not to the retailer — and that is the opposite of every other
+region here.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -12248,3 +12396,57 @@ duty surviving.
   one.**
 - **`G49-11`** ⚠️ **GetApp's "open source" filter for franchise management returns commercial SaaS.** Treat
   vendor-directory licence filters as evidence of nothing.
+
+## Market size — pass 50 addendum
+
+**Retail AI, the figures this pass could source, with grades attached.** Nothing below is a vendor blog
+percentage presented as a measurement.
+
+| Region | Figure | Source | Grade |
+|---|---|---|---|
+| **North America** | **USD 6.43 bn** Americas AI-retail market, 2026 | Mordor Intelligence | 🟡 market-research vendor |
+| **North America** | **89.5%** of *incremental* retail-media spend taken by Amazon Ads + Walmart Connect, 2026 | trade press | 🟡 secondary |
+| **EMEA** | **€240–320 bn** European retail AI opportunity | McKinsey + EuroCommerce, June 2026 | 🟢 named consultancy + trade body, press release available |
+| **EMEA** | **24%** of retailers using AI for autonomous decision-making | TCS Global Retail Outlook 2026 | 🟡 vendor survey |
+| **APAC** | **~two-thirds** of the world's new retail sales over five years; **29% → 76%** agentic-AI adoption within two years | Deloitte, 30 March 2026 | 🟢 named report, dated |
+| **APAC** | **38%** of consumers use AI to shop; **59%** open to purchasing through AI | KPMG Singapore, May 2026 | 🟡 vendor deck |
+| **LATAM** | Mexican shopper AI-assistant use **15% → 42%** in one year | Adyen Retail Report 2026 | 🟡 vendor survey |
+| **LATAM** | **38%** of companies implemented GenAI, **23%** with measurable value; **80%** of major e-commerce platforms with critical deficiencies | trade press; Google Cloud + R/GA | 🟡 secondary |
+| **Global** | **40%** of enterprise applications to include task-specific AI agents by end-2026 | Gartner, via NRF | 🟡 projection, not a measurement |
+
+🔴 **Explicitly NOT quoted:** one aggregator's "58% active deployment / 39.4% North America share / USD 5.90
+bn" set. The source is not a primary research body and the figures conflict with Mordor's on the same year.
+⚠️ **Every percentage above is a survey or a projection. None is a measured outcome. The only measured
+numbers in this pass are the GitHub censuses in `intel/trends.md`.**
+
+## Regional-insert pointer — pass 50
+
+The four regional addenda for this pass sit **inside** `## Opportunities by region`, at the end of their own
+`###` blocks, not here:
+
+- **North America** — the only region whose published artefact is a **violation**; 684 repositories, real
+  normalisers, and Chicago's own 476★ targeting model.
+- **EMEA** — a free key-less national API that recruited **90 repositories of homework**; the genuine
+  engineering is two GPL-3.0 repos by one author.
+- **APAC** — 🥇 the pass's decisive control (NSW: penalty register **9**, voluntary score **0**) and the
+  world's newest mandate (Singapore SAFE, **19 January 2026**) with **one MIT repository**.
+- **LATAM** — no published per-establishment register; **81 repositories** exist and they are written **for
+  the regulator**.
+
+## Citability & gaps — pass 50 addendum
+
+- ✅ **Citable as measured:** every GitHub count, licence byte-length and hash in `intel/trends.md` pass 50.
+  They are reproducible with the commands in `compose/patterns.md` `P53`.
+- ✅ **Citable as sourced:** the UK API's shape (no key, XML/JSON, 363 authorities, OGL v3.0); Denmark's
+  display-and-publish duty; NYC's grade bands and 2010 start; LA County Ordinance 97-0071; Singapore's SAFE
+  framework and its **19 January 2026** start; NSW Scores on Doors being **voluntary**; LIVES' January 2013
+  origin with Yelp, San Francisco and New York.
+- ⚠️ **Cite with the hedge attached:** Reg. (EU) 2017/625's transparency and operator-rating provisions —
+  **the wording is from search excerpts and the UK-retained text, not the Official Journal (`G50-1`)**. Do not
+  quote sub-article numbers.
+- 🔴 **Do not cite:** the Danish report's exact publication format (PDF vs rendered record) — unresolved
+  (`G50-2`); the US as a clean "document region" — it is mixed (`G50-3`); any APAC market beyond Singapore and
+  NSW — unsearched (`G50-7`); the agentic-commerce governance dates — secondary (`G50-8`).
+- 🔴 **Unmeasured, recorded as unmeasured rather than zero:** `"food standards agency"` and
+  `chicago food inspections` were truncated by GitHub secondary rate limiting (`G50-6`). **After `T50-5`, this
+  pass does not convert a failed query into a zero.**

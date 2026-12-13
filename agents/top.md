@@ -3790,3 +3790,61 @@ judgement — is the commercial product**, which is `R101-1` arriving from the o
 **not** mean "unknown" in any of the four cases tested — it meant a carve-out (`R49-3`, `repos/foundations.md`).
 
 **Noise series #203.**
+
+## Pass 50 — the food-hygiene disclosure plane: the agent-facing rows, and why the biggest one is the regulator's
+
+**Plane:** the hygiene result an inspector assigns to a food retail premises, which the operator must display
+and the authority must publish. **All rows below were verified alive with `git ls-remote` AFTER being written
+(54/57 alive, 2/2 invented controls dead, 1 third-state row — see `intel/trends.md` §3b). Licences were read
+by BYTES, not inferred** — and `intel/trends.md` §3 records three defects found in this KB's own `P52` probe
+while doing it, so **the licence column here is the API SPDX cross-checked against the operative sentence of
+the file**, never against its title or length.
+
+### Tier 1 — permissive, on-plane, and currently alive
+
+| Does what | Repo | Licence (read) | ★ / pushed | Notes |
+|---|---|---|---|---|
+| **Scrape a regulator's PENALTY register and map it** | [aussiedatagal/nsw-food-penalty-map](https://github.com/aussiedatagal/nsw-food-penalty-map) | **NONE** ⛔ | 0★ / **2026-11-09** | "Map of NSW food businesses on the Food Authority's penalty notice and prosecution registers." ★ **The newest live thing on the plane and the clearest instance of `R50-1`: it reads the ADVERSE register, not the voluntary score.** No grant — ask the author |
+| **Normalise a name-and-shame list** | [auxesis/nsw_food_authority_penalty_notices](https://github.com/auxesis/nsw_food_authority_penalty_notices) | **MIT** | 0★ / 2016-11-06 | Companion to `…_prosecution_notices` (also **MIT**) by the same author. Dormant but **permissively granted and directly reusable as a shape** |
+| **Consumer front end over an authority grade** | [siewsphone/hawker-finder](https://github.com/siewsphone/hawker-finder) | **MIT** | 0★ | Singapore hawker centres + stalls + Michelin Bib Gourmand + **SFA hygiene grades**. 🥇 **The ONLY on-plane repository in APAC outside Australia, and it was invisible to every query longer than two words (`T50-5`)** |
+| **Parse a health department's inspection REPORTS** | [openva/reichl](https://github.com/openva/reichl) | **NO LICENCE FILE** (tree listed) ⛔ | 5★ / 2014 | "Tools to parse and analyze Virginia Department of Health restaurant inspection reports." ★ **Exactly the document-parser artefact `R49-1` predicted — it exists, it is just not where `R49-1` needed it to be** |
+| **Serve a county's inspections as an API** | [Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper) | **Apache-2.0** (11,324 B · `a8ad31b1c3f4`) | 8★ / 2017-05-28 | Brigade-built scraper feeding `…-api` (**GPL-2.0**, 18,025 B) and `…-app` (**GPL-3.0**). ⚠️ **Mixed-licence stack: the scraper is adoptable, the API and app are not** |
+| **Regional consumer search over inspections** | [code-for-syracuse/eatsafecny](https://github.com/code-for-syracuse/eatsafecny) | **BSD-3-Clause** (1,522 B · `b12cade805e2`) | 5★ / **2026-04-22** | 🔴 **This is the specimen `P52` misreported as `ISC`, because `ISC` is a substring of D-ISC-LAIMER (`T50-3`). The API badge was right and the probe was wrong** |
+| **Datasette over a city's open inspection data** | [myles/dinesafe-toronto](https://github.com/myles/dinesafe-toronto) | **MIT** (1,074 B · `c6c16df36b9f`) | 2★ / 2023-07-27 | Toronto DineSafe as a queryable Datasette. 🥇 **Byte-identical in LENGTH to `canayter/food-hygiene-rating-data` (1,074 B) with a DIFFERENT hash — the pass's proof that length is not identity** |
+| **Native app over a city's inspection feed** | [nomatteus/dinesafe-ios](https://github.com/nomatteus/dinesafe-ios) | **MIT** (per API; see note) | 4★ / 2020-03-14 | Ships on the App Store, with [nomatteus/dinesafe](https://github.com/nomatteus/dinesafe) as its Rails backend. 🔴 **The repo whose tree listing made `P52` fetch `Bariol_Bold_Italic.otf` — 85,592 bytes of FONT — and report it as the licence, because `lic` is a substring of "Italic"** |
+| **Replicate a regulator's targeting model** | [nd1/DC_RestaurantViolationForecasting](https://github.com/nd1/DC_RestaurantViolationForecasting) | **MIT** | 11★ | "Replicating Chicago's Food Inspection Forecasting project with DC data in python." ★ **The only permissive implementation of the plane's flagship idea** |
+| **Emit the plane's published open standard** | [courtney-rosenthal/atx-lives-feed](https://github.com/courtney-rosenthal/atx-lives-feed) | **NONE** ⛔ | 0★ | Generates a **LIVES** feed from Austin, TX scores. ⚠️ See `intel/trends.md` §8: **LIVES has three repositories on earth and a published epitaph** |
+| **Analyse LIVES data** | [pubdata/restaurant-inspections](https://github.com/pubdata/restaurant-inspections) | **MIT** | 0★ | The one permissive LIVES consumer |
+| **Warehouse a city's inspection data** | [piyush-an/NYC-Restaurant-Inspection](https://github.com/piyush-an/NYC-Restaurant-Inspection) | **MIT** (1,069 B · `e1a586f59b38`) | 7★ | Data-warehousing application over NYC food inspections |
+| **ETL + AutoML over inspections** | [lqdev/RestaurantInspectionsSparkMLNET](https://github.com/lqdev/RestaurantInspectionsSparkMLNET) | **MIT** (1,073 B · `4851222389e6`, on **`master`**) | 15★ | Spark.NET + ML.NET pipeline. The highest-starred **MIT** row on the plane |
+| **Multi-output regression on inspections** | [SAP-samples/aicore-multioutput-regression-restaurant-inspections](https://github.com/SAP-samples/aicore-multioutput-regression-restaurant-inspections) | **Apache-2.0** (11,333 B · `8971d33075d4`) | 5★ / **2026-06-15** | ★ **A vendor sample, not a civic project — the only large-vendor artefact on the plane, and it treats inspections as an ML demo dataset** |
+| **Text-message lookup of inspection reports** | [mheadd/derbycityfood](https://github.com/mheadd/derbycityfood) | **MIT** (`LICENSE.txt`, 1,075 B · `e955946a4eea`, on **`master`**) | 3★ | 🔴 **The specimen whose MIT file OMITS the title line, so `P52` reported NO LICENCE IDENTITY on a verbatim MIT grant (`T50-3`, defect 3)** |
+
+### Tier 2 — on-plane, cited as evidence, NOT adoptable
+
+| Repo | Why it is here, and why you may not import it |
+|---|---|
+| [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation) | 🥇 **476★ — the largest artefact on the plane by 16×, and the City of Chicago wrote it.** Predicts critical violations to order the inspection queue. ⛔ **`NOASSERTION`: per pass 49's `R49-3` that means a CARVE-OUT, not "unknown", 4 for 4. Do not adopt until the carve-out is read** |
+| [bswinnerton/nyc-restaurant-grades](https://github.com/bswinnerton/nyc-restaurant-grades) | 29★, GraphQL + REST over NYC health inspections — the second-largest on-plane row. ⛔ **No licence file** |
+| [gregrs-uk/fhodot](https://github.com/gregrs-uk/fhodot) + [gregrs-uk/python-fhrs-osm](https://github.com/gregrs-uk/python-fhrs-osm) | The only sustained UK engineering on the plane: joins FSA ratings to OpenStreetMap. ⛔ **GPL-3.0** (`COPYING` 35,149 B · `3972dc9744f6`; `LICENCE` **35,143 B** · `9fdccdfd95c0` — two different lengths, same licence, same author) |
+| [food-hygiene-uk/main-site-builder](https://github.com/food-hygiene-uk/main-site-builder) | ⛔ **GPL-3.0** (35,148 B). ★ **Pushed 2026-12-13 — the same day as this pass. The only actively-developed UK producer on the plane** |
+| [kmpoppe/fhrsPlugin](https://github.com/kmpoppe/fhrsPlugin) | JOSM plugin that searches the FHRS API and merges into OSM. ⛔ GPL-3.0 |
+| [data-liberation-project/aphis-inspection-reports](https://github.com/data-liberation-project/aphis-inspection-reports) | ⚠️ **Adjacent, not on-plane** (USDA animal/plant inspections, not retail food premises) — but mechanically perfect: "inspection data **and PDFs**" liberated from a regulator, pushed **2026-12-13**. ⛔ No licence file |
+| [wagneto/sysvisa](https://github.com/wagneto/sysvisa) | 🥇 **The third-state row.** "Sistema de Gestão Vigilância Sanitária", created **2011-04-16**, **`pushed_at: null`** — the repository exists and holds **zero commits**. Cited only as the specimen that made `R47-7` discriminable (`intel/trends.md` §3b). **There is nothing in it to adopt** |
+
+### Tier 3 — ⛔ do NOT import: matched the plane's tokens and is not on the plane
+
+Recorded so no later pass rediscovers these as findings. Every one was returned by a token a buyer would
+reach for first (`intel/trends.md` §6):
+
+| Repo | ★ | Why it matched | What it actually is |
+|---|---|---|---|
+| [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) | 128,896 | `grade` | "Production-**grade** container scheduling" — an adjectival suffix |
+| [ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) | 28,921 | `inspection` | Deep **packet** inspection circumvention |
+| [atelier-anchor/smiley-sans](https://github.com/atelier-anchor/smiley-sans) | 15,008 | `smiley` | 得意黑 — a **Chinese typeface** |
+| [ashaduri/gsmartcontrol](https://github.com/ashaduri/gsmartcontrol) | 805 | `"health inspection"` | **Hard disk and SSD** health inspection. 🔴 **Star-ranked first on a quoted compliance phrase, and entirely off-plane** |
+
+🔴 **And the acronym trap, which is the expensive one:** `FHRS` — the UK scheme's **own official acronym** —
+returns **172** repositories of which **11 of the top 15 are FETAL HEART RATE (FHR)** research. One of them,
+`BlackThompson/NeuroFetalNet`, describes "FHR and **UCP** Impact", where `UCP` is **uterine contraction
+pressure** — ⚠️ **a clinical homonym for this KB's own agentic-commerce flagship token.**

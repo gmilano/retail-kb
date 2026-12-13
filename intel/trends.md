@@ -9984,3 +9984,442 @@ named the duty, the instrument or the region. 🥇 **This pass is also the proof
 outside nomination DID name an example (tax determination), this KB had already measured it at pass 39, and
 honouring the law while changing the example is the only reason `R101-1` got tested at all (§6).** **Noise
 series #207.**
+
+## Added 2026-12-13 (pass 50) — the retail food-hygiene disclosure plane: `R49-1` is REFUTED on its first clean test, because reading cost does not build the tier — ADVERSE CONSEQUENCE does, and it is measured inside a single regulator
+
+**Plane:** the hygiene/safety result an inspector assigns to a food retail premises, which the operator must
+display and the authority must publish. **Legal basis, and it is one basis for two regions:** Regulation (EU)
+2017/625 (the Official Controls Regulation) imposes a general transparency duty in Art. 11 — authorities must
+publish, at least annually and including on the internet, information on the organisation and performance of
+official controls, and must publish the type, number and outcome of controls — and it then **expressly permits**
+publishing *ratings of individual operators* based on control outcomes, conditional on the rating criteria
+being "objective, transparent and publicly available". ⚠️ **Secondary: `eur-lex.europa.eu` still does not
+resolve (`G50-1`), so this wording comes from search excerpts of the consolidated text and the UK-retained
+version, not from the Official Journal. Do not quote article sub-numbers from this KB.**
+
+**Why this plane:** pass 49's nomination asked for one artefact **published in both regions**, as *structured
+data* in one and as a *document* in the other, so that publication is held constant and only **reading cost**
+varies — the comparison pass 49 could not make, and the reason `R49-1` rested on a single Australian row.
+
+### 1. 🥇🥇🥇 `T50-1` / `R50-1` `R49-1` is REFUTED — the structured region carries 100× the document region, and the real variable is named by a control inside ONE regulator
+
+**The clean EMEA pair.** Both limbs are mandatory-display, authority-published, decades old, and sit under the
+same EU transparency basis. Only the publication form differs.
+
+| Limb | Scheme | Publication form | Token | Repos | Permissive |
+|---|---|---|---|---|---|
+| **Structured** | UK — Food Hygiene Rating Scheme (FSA); display mandatory in Wales and Northern Ireland | documented open API, **no sign-up, no API key, no login**, XML or JSON, 363 local-authority IDs, OGL v3.0 | `"food hygiene rating"` | **213** | 11 MIT + 1 Apache in the top 100 |
+| **Document** | Denmark — the Smiley scheme; smiley displayed at the entrance, reports published per establishment | per-establishment inspection reports on the authority's site; operators must also link them from their own site | `findsmiley` | **2** | **0** |
+
+🔴 **`50-P1` predicted the DOCUMENT limb would carry ≥3:1. It is the other way round, by about 100:1.** The
+nomination named this exact kill condition — *"if the structured-data region shows the larger permissive tier,
+`R49-1` is dead and `R48-1` should be restored unmodified"* — **and it has fired.**
+
+**The confound, and why it does not save `R49-1`.** The UK's population is roughly 11× Denmark's. The supply
+ratio is ~100×. **Normalised, structured still beats document by ~9×.** And the Danish zero is not a language
+artefact: the Danish compound noun for the inspection report, **`kontrolrapport`, returns 0 repositories** — a
+coined, unambiguous, on-plane token. 🥇 **This answers `R35-2`'s standing language objection prospectively
+rather than by assertion.**
+
+🥇🥇🥇 **But the refutation is not the finding. The finding is what replaced it, and it comes from the one
+place on this plane where a single regulator publishes TWO artefacts at the same reading cost.**
+
+**The NSW control.** The NSW Food Authority (Australia) publishes both:
+
+| Artefact | Mandatory? | Carries adverse consequence? | Token | Repos |
+|---|---|---|---|---|
+| **Scores on Doors** — a hygiene star score displayed at the premises | 🔴 **NO — voluntary, opt-in via participating councils** | 🔴 no: it is a compliment | `"scores on doors"` | **0** |
+| **Penalty-notice / prosecution registers** — the "name and shame" lists | 🟢 published by the Authority | 🟢 **yes: it names a business and a penalty** | `nsw food authority` | **9**, of which **3 MIT** |
+
+Same regulator, same country, same language, same website, same reading cost (web lists). **The score tier is
+empty; the penalty tier is populated, permissively licensed, and still alive** — `liampearson/nsw-food-authority-name-and-shame`
+pushed 2025-09-27 and `aussiedatagal/nsw-food-penalty-map` pushed **2026-11-09**.
+
+🥇 **`R50-1`: open code accumulates where a published compliance artefact records an ADVERSE CONSEQUENCE for an
+identifiable party. Publication (`R48-1`) is necessary; reading cost (`R49-1`) is not the variable at all.**
+
+**`R50-1` retrodicts the whole plane, including the parts that refuted `R49-1`:**
+
+- **UK FHRS** — a rating that is overwhelmingly a high score, i.e. a compliment ⇒ 213 repositories, and
+  **§2 shows 90 of them are one homework assignment.** Volume without compliance demand.
+- **Denmark Smiley** — a smiley, i.e. a compliment ⇒ **2**.
+- **US** — the published artefact is a **violation** ⇒ a real scraper/normaliser tier (§7).
+- **Chicago** — the regulator's own repository predicts **critical violations**, to target enforcement ⇒ the
+  single largest artefact on the plane at **476★** (§7).
+- **LATAM** — nothing published to read ⇒ the code that exists is written **for the authority** (§10).
+
+### 2. 🥇🥇 `T50-2` / `R50-2` A 90-repository COHORT owns 42% of the plane's richest token, and pass 49's farm detector cannot see it
+
+`"food hygiene rating"` = **213**. Reading the top 15 first-hand, four rows carried near-identical framing:
+*"to assist Eat Safe, Love magazine"*, *"help the UK Food Standards Agency journalists and food critics
+decide"*. **"Eat Safe, Love" is a fictional client.** It appears in no FSA document. It is the brief of a
+data-analytics bootcamp's NoSQL assignment against the FSA's open data.
+
+**Probe:** `"Eat Safe, Love" OR "Eat Safe Love"` ⇒ 🔴 **90 repositories.** The top 20 are **20 distinct
+owners**, almost all named `nosql-challenge` / `nosql_challange` / `NoSQL-Challenge`, created **2023-01 to
+2024-09**, every one at **0–1★**, and mostly with **no licence file**.
+
+🥇 **A COHORT is not a FARM, and this is the distinction that matters for the fleet's detector.** Pass 49's
+farm was **60 repositories, ONE owner**; its detector is *many repos per owner*. A cohort is **~90 repositories,
+~90 owners, one assignment** — it scores **1.0 repos/owner** and is invisible to that detector. Pass 48 met the
+same class once (a pharmacy cohort) and did not generalise it.
+
+🔧 **`P53` (new, free): detect a cohort by its FICTIONAL CLIENT.** A coursework brief invents a client name —
+*"Eat Safe, Love magazine"*, *"Eat Safe Love"* — that occurs in no real regulatory document. **Lift the most
+distinctive proper noun out of two or three suspicious descriptions and search it as a quoted phrase.** One
+call turned four suspicious rows into a measured population of 90. The farm detector and the cohort detector
+are different instruments and a niche token needs both.
+
+⚠️ **Consequence for `50-P2` and for every population this fleet has published on an easy-dataset token:** the
+honest on-plane, non-coursework UK population is **≤123**, not 213, and probably far below that.
+
+### 3. 🥇🥇🥇 `T50-3` / `R50-3` `P52` — the probe this KB published as replacing every path-guess probe — has THREE independent defects, and they were all found on its first plane outside the pass that wrote it
+
+Pass 52 of `compose/patterns.md` published `P52`: prove a licence by **tree listing** rather than by guessing
+filenames, because "any finite list of guessed names is a sieve." The principle is right. **The implementation
+fails in all three possible directions, on one plane, in one run of 26 repositories.**
+
+| # | Defect | Specimen | What `P52` reported | Truth |
+|---|---|---|---|---|
+| **1** | **False blob.** Step 1's filter is `grep -iE 'lic\|copy\|legal'`, and `lic` is a substring of **Ita*lic***. With `head -1` and no preference order, a font sorted ahead of the real file. | [nomatteus/dinesafe-ios](https://github.com/nomatteus/dinesafe-ios) | `Bariol_Bold_Italic.otf`, **85,592 B**, no identity token | tree root holds **both** that font **and** `LICENSE`; the API says **MIT** |
+| **2** | **False identity.** Step 3's alternation ends `…\|BSD\|ISC`, and **`ISC` is a substring of D-`ISC`-LAIMER.** Canonical BSD text **never contains the string "BSD"**, so the only thing that can match is the disclaimer. | [code-for-syracuse/eatsafecny](https://github.com/code-for-syracuse/eatsafecny) | **`isc`** (matched 3×: twice from `disclaimer`, once from `DISCLAIMER`) | 1,522 B opening *"Copyright (c) 2016… Redistribution and use in source and binary forms"* ⇒ **BSD**, and the API says **BSD-3-Clause** |
+| **3** | 🔴 **False absence of identity, and this is the worst.** The MIT **title line is optional**; this file opens directly with the grant. | [mheadd/derbycityfood](https://github.com/mheadd/derbycityfood) | **no match at all** | 1,075 B of *"Permission is hereby granted, free of charge, to any person obtaining"* ⇒ verbatim **MIT**, and the API says **MIT** |
+
+🥇 **`R50-3`, and it is the generalisable repair: identify a licence by its OPERATIVE SENTENCE — never by its
+title, never by its filename, never by its length.** `"Permission is hereby granted, free of charge"` is MIT.
+`"Redistribution and use in source and binary forms"` is a BSD family member. Those strings are the grant
+itself; a title is decoration an author may delete, and `DISCLAIMER` is boilerplate shared by both families.
+
+✅ **The media-fleet guard held, prospectively and twice:** *a disagreement between the API badge and the probe
+is evidence about the PROBE.* Defects 2 and 3 were both caught by that disagreement and nothing else.
+⚠️ **Defect 1 was NOT caught by it** — the API badge said MIT and the probe said "a font", which does not read
+as a licence disagreement at all. **Add a type gate: a licence blob is plain text under ~40 KB. An 85,592-byte
+`.otf` must fail loudly, not silently become the answer.** Repaired procedure in `compose/patterns.md` `P53`.
+
+⚠️ **Scope of the damage.** Any pass in any industry that used `P52` verbatim has (a) reported **BSD-2/BSD-3 as
+ISC**, (b) reported **title-less MIT as unidentified**, and (c) been one alphabetically-unlucky filename away
+from publishing a font as a licence. 🥇 **This also retires the media errand that asked for `.TXT`/`.MD` to be
+added to a path list: `P52` was right that the path list is the wrong instrument. The defect was never the
+extension — it was deciding IDENTITY from anything but the grant.**
+
+### 3b. 🥇🥇🥇 `T50-3b` / `R50-5` `R47-7`'s third existence state is now DISCRIMINABLE BY EXIT CODE — and my own verification script collapsed it into "dead"
+
+Pass 47 found that the existence probe has **three states, not two**, and warned that it fails in the
+direction that **deletes real repositories**. It could not tell the states apart. **This pass can, exactly,
+and the discriminator is free.**
+
+One row of 57 came back `DEAD` from my post-write verification sweep and did not look dead. Measured,
+unpiped, with three controls:
+
+| State | Specimen | `git ls-remote --exit-code -h` | Refs | stderr |
+|---|---|---|---|---|
+| **Alive, has branches** | [myles/dinesafe-toronto](https://github.com/myles/dinesafe-toronto) | **exit 0** | 8 | — |
+| 🥇 **EXISTS AND IS EMPTY** | [wagneto/sysvisa](https://github.com/wagneto/sysvisa) | **exit 2** | **0** | **empty** |
+| **Unreachable** | an invented control | **exit 128** | — | `fatal: could not read Username for 'https://github.com'` |
+
+`wagneto/sysvisa` is real: `search/repositories` gives `created_at` **2011-04-16**, `size` 48, and
+🔴 **`pushed_at: null`** — a "Sistema de Gestão Vigilância Sanitária" created fifteen years ago and **never
+pushed to**. It is a repository with no commits.
+
+🥇 **`R50-5`: `--exit-code` returns 2 for "no matching refs" and 128 for "cannot reach", so the three states
+separate on the exit code alone — no extra call, no API, no heuristic.** 🔴 **My sweep tested
+`if git ls-remote … ; then ALIVE else DEAD`, which treats 2 and 128 identically and would have deleted a real
+repository from this KB.** It survived only because one row looked wrong and I retried it by hand.
+
+⚠️ **And an honest limit on state 3: exit 128 here means UNREACHABLE, not NONEXISTENT.** This environment holds
+no github.com credentials for anonymous HTTPS and prompts are disabled, so a **private** repository and a
+**nonexistent** one produce the identical `could not read Username` fatal. **A 128 may never be published as
+"this repository does not exist"** — only as "not reachable from here".
+
+### 4. 🥇🥇 `T50-4` Licence metrology: GPL-3.0 is **not** 35,149 bytes, and the fleet's published "constant" is an instance — with a same-length/different-hash pair to prove length is not identity
+
+**Nine MIT specimens read by bytes (`P52` step 2, which is the step that works):**
+
+| Repo | Path | Branch | Bytes | `sha256₁₂` |
+|---|---|---|---|---|
+| [Merfrey/nosql-challenge](https://github.com/Merfrey/nosql-challenge) | `LICENSE` | `main` | **1,064** | `44326f9e7ce4` |
+| [bigdizzawg/nosql-challenge](https://github.com/bigdizzawg/nosql-challenge) | `LICENSE` | `main` | **1,067** | `322367c24704` |
+| [piyush-an/NYC-Restaurant-Inspection](https://github.com/piyush-an/NYC-Restaurant-Inspection) | `LICENSE` | `main` | **1,069** | `e1a586f59b38` |
+| [UzmaSayyeda/DataFeast-UK-Food-MongoDB](https://github.com/UzmaSayyeda/DataFeast-UK-Food-MongoDB) | `LICENSE` | `main` | **1,069** | `f16d7f243965` |
+| [lqdev/RestaurantInspectionsSparkMLNET](https://github.com/lqdev/RestaurantInspectionsSparkMLNET) | `LICENSE` | **`master`** | **1,073** | `4851222389e6` |
+| [canayter/food-hygiene-rating-data](https://github.com/canayter/food-hygiene-rating-data) | `LICENSE` | `main` | **1,074** | `73c2d2ef16a1` |
+| [myles/dinesafe-toronto](https://github.com/myles/dinesafe-toronto) | `LICENSE` | `main` | **1,074** | `c6c16df36b9f` |
+| [mheadd/derbycityfood](https://github.com/mheadd/derbycityfood) | `LICENSE.txt` | **`master`** | **1,075** | `e955946a4eea` |
+| [jbinto/dinesafe-chrome-backend](https://github.com/jbinto/dinesafe-chrome-backend) | `LICENSE` | **`master`** | **1,086** | `cd34b9de3267` |
+
+**7 distinct lengths across 9 genuine MIT files; 9 distinct hashes; 0 content collisions.** ✅ **`50-P9` HIT
+(predicted ≥3 lengths across ≥5 specimens).** 🥇 **And the decisive row-pair: `canayter` and `myles` are both
+exactly 1,074 B with DIFFERENT hashes — a length collision without a content collision. That is direct proof
+that byte length cannot be a licence identity test**, which passes 44 and 45 inferred and this pass measures.
+`R48-2` holds for a third pass: the canonical MIT text names the copyright holder, so neither length nor hash
+can ever be constant.
+
+**GPL-3.0, five specimens — and this corrects a number the fleet is publishing right now:**
+
+| Repo | Path | Branch | Bytes | `sha256₁₂` |
+|---|---|---|---|---|
+| [gregrs-uk/python-fhrs-osm](https://github.com/gregrs-uk/python-fhrs-osm) | `LICENCE` (British spelling) | **`master`** | **35,143** | `9fdccdfd95c0` |
+| [etw3gh/dinesafe6](https://github.com/etw3gh/dinesafe6) | `LICENCE` | **`master`** | **35,147** | `8ceb4b9ee5ad` |
+| [food-hygiene-uk/main-site-builder](https://github.com/food-hygiene-uk/main-site-builder) | `LICENSE` | `main` | **35,148** | `8b1ba204bb69` |
+| [iany33/dinesafepandemic](https://github.com/iany33/dinesafepandemic) | `LICENSE` | `main` | **35,149** | `3972dc9744f6` |
+| [gregrs-uk/fhodot](https://github.com/gregrs-uk/fhodot) | `COPYING` | `main` | **35,149** | `3972dc9744f6` |
+
+🔴 **FOUR distinct lengths — 35,143 / 35,147 / 35,148 / 35,149 — in five files.** The fleet handoff states
+"GPL-3.0 = 35,149 B on 4/4 files ⇒ healthcare's 35,147 is the OUTLIER." **It is not an outlier. It is one of
+at least four legitimate values, and this pass holds a 35,147 specimen of its own.** 🥇 **`media`'s 35,149 is
+an INSTANCE, not a constant — the identical error shape the fleet has now made with MIT hashes, with the fork
+share, and here with GPL-3.0 length.** The last row-pair is the control that makes this safe to assert:
+`iany33` and `fhodot` collide on **both** length and hash, so the probe reproduces exactly when the content
+really is identical.
+
+**Apache-2.0, three specimens: 11,324 / 11,327 / 11,333** ([Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper)
+`a8ad31b1c3f4`, [Code4HR/open-health-inspection-twitter-bot](https://github.com/Code4HR/open-health-inspection-twitter-bot)
+`c0a3f574fb98`, [SAP-samples/aicore-multioutput-regression-restaurant-inspections](https://github.com/SAP-samples/aicore-multioutput-regression-restaurant-inspections)
+`8971d33075d4`). 🔴 **All three are BELOW the 11,357–11,360 band `media` published across 7 files — the two
+ranges do not overlap.** Apache-2.0 therefore spans at least **11,324–11,360**. Sixth industry confirming raw
+length is not a licence test. Also measured: **GPL-2.0 18,025** ([Code4HR/open-health-inspection-api](https://github.com/Code4HR/open-health-inspection-api)),
+**BSD-3-Clause 1,522** (`eatsafecny`, the specimen `P52` called ISC).
+
+✅ **`50-P10` HIT.** Four of nine MIT specimens resolve on **`master`**, not `main`, and two GPL files are
+spelled **`LICENCE`**. The branch sweep and the spelling tolerance are both load-bearing.
+
+### 5. 🔴🔴 `T50-5` / `R50-4` A seven-word query returns 0 where its two-word subset returns 1,317 — and I came within one write of publishing "APAC = 0" as a finding
+
+Three of this pass's first-round zeros were **instrument artefacts**:
+
+| Query | Result |
+|---|---|
+| `code for america food inspection data normalisation tool` (7 words, unquoted) | 🔴 **0** |
+| `food inspection` (2 words, unquoted) | 🟢 **1,317** |
+| `Singapore food establishment grade SFA` (5 words) | 🔴 **0** |
+| `singapore hygiene` (2 words) | 🟢 **1** — and it is the region's only on-plane repo |
+| `australia food safety inspection council scores` (6 words) | 🔴 **0** |
+| `nsw food authority` (3 words) | 🟢 **9** — and it is §1's decisive control |
+
+🥇 **`R50-4`: GitHub repository search ANDs every term against name, description and topics only. It does no
+semantic matching, so each additional word is a FILTER, not a hint. A long natural-language query returns 0
+for a populated plane.** The two findings this pass is proudest of — the Singapore MIT row and the NSW
+within-regulator control — **were both invisible to my first-round queries and both sat behind a two-word
+token.**
+
+🔧 **Errand, with its positive control built in: never accept a zero from a query of more than three terms.
+Re-probe with the shortest token that still names the plane, and keep a long/short pair in the pass as a
+control.** This pass's pair is `0` vs `1,317` on the same subject.
+
+### 6. 🔴 `T50-6` Four contamination mechanisms on one plane, and one of them is new to this fleet
+
+✅ **`50-P7` HIT: 0 of 15 top rows on-plane across the three common nouns I named BEFORE searching.**
+
+| Token | Repos | Top-10 on-plane | Mechanism |
+|---|---|---|---|
+| `grade` | **315,434** | **0/5** | 🥇 **ADJECTIVAL SUFFIX** — `production-grade`, `enterprise-grade`. [kubernetes/kubernetes](https://github.com/kubernetes/kubernetes) 128,896★ |
+| `inspection` | **50,187** | **0/5** | **DOMAIN HOMONYM** — packet inspection ([ValdikSS/GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) 28,921★), PDF inspection, "Continuous Inspection" (SonarQube) |
+| `smiley` | **5,420** | **0/5** | 🥇🥇 **EMOJI SHORTCODE, new to this fleet** — `:smiley_cat:` in descriptions. Plus a Chinese typeface ([atelier-anchor/smiley-sans](https://github.com/atelier-anchor/smiley-sans) 15,008★) and a surname ("Smiley's HTTP Proxy", MITRE) |
+| `FHRS` | **172** | **3/15** | 🔴 **ACRONYM COLLISION WITH A MEDICAL TERM** — **11 of the top 15 are FETAL HEART RATE (FHR)** research repos |
+
+🥇 **The `FHRS` row is the expensive one**, because `FHRS` is the scheme's own official acronym and a buyer
+would reach for it first. Its count of 172 must be **discarded**; the clean token is the quoted phrase.
+🥇🥇 **And one `FHRS` row carries a second collision this KB should record for its own flagship plane:**
+`BlackThompson/NeuroFetalNet`'s description reads *"…Comparative Analysis of FHR and **UCP** Impact"* — where
+`UCP` is **uterine contraction pressure**, not Google's Universal Commerce Protocol. **The agentic-commerce
+plane's primary token has a clinical homonym.**
+
+⚠️ **`50-P11` FAILED — the `geo-blocking` inversion did NOT reproduce.** I predicted ≥7/10 off-plane on the
+plain-language compliance term. `"health inspection"` (462) returns **disk-drive** health inspection at the top
+([ashaduri/gsmartcontrol](https://github.com/ashaduri/gsmartcontrol) 805★, the plane's star-ranked leader and
+entirely off-plane), but the rest of the top 12 is on-plane. **≈3/12 off-plane, not 7/10.** 🥇 **The inversion
+is therefore NOT a property of compliance tokens in general** — pass 49 and `media` 101 both met it on tokens
+whose adversarial tier was commercially large (`vpn`, proxies, eligibility patchers). **There is no adversarial
+market in faking a hygiene score, so there is nothing to invert into. `Trend 354`'s weakening is confirmed from
+the opposite direction: an inversion needs a COMPETING COMMERCIAL TIER, not merely an ambiguous word.**
+
+### 7. 🥇🥇 `T50-7` The largest artefact on the plane is the REGULATOR's own repository, and what it computes is whom to punish next
+
+| Repo | Stars | Licence | What it is |
+|---|---|---|---|
+| [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation) | 🥇 **476** | **NOASSERTION** ⛔ | The **City of Chicago's own** code to "generate predictions of critical violations at food establishments" — i.e. to order the inspection queue |
+| [nd1/DC_RestaurantViolationForecasting](https://github.com/nd1/DC_RestaurantViolationForecasting) | 11 | **MIT** | Explicitly "replicating Chicago's Food Inspection Forecasting project with DC data" |
+| [bswinnerton/nyc-restaurant-grades](https://github.com/bswinnerton/nyc-restaurant-grades) | 29 | **NONE** | GraphQL + REST API over NYC health inspections |
+
+**476★ against a next-largest on-plane row of 29★ — 16×.** 🥇 **The plane's centre of mass is a government
+building a TARGETING model, not a retailer building a compliance tool, and not a consumer app.** This is a
+fourth generator class for this KB, after farms (49), cohorts (§2) and civic-tech brigades (below), and it is
+the only class on this plane with real stars.
+
+⛔ **`NOASSERTION` is not "unknown".** Pass 49's `R49-3` found it means "there is a carve-out", 4 for 4. **Treat
+`Chicago/food-inspections-evaluation` as not adoptable** until the carve-out is read. It is cited here as
+evidence about the plane, **not** as a row Globant may import.
+
+**The civic-tech tier — the one `R49-1` would have predicted, and it does exist, just not where it mattered:**
+[Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper) (Apache-2.0),
+[Code4HR/open-health-inspection-api](https://github.com/Code4HR/open-health-inspection-api) (GPL-2.0),
+[Code4HR/open-health-inspection-app](https://github.com/Code4HR/open-health-inspection-app) (GPL-3.0),
+[openva/reichl](https://github.com/openva/reichl) (**no licence**, "tools to parse and analyse Virginia
+Department of Health restaurant inspection **reports**" — a document parser, exactly the artefact `R49-1`
+predicts), [code-for-syracuse/eatsafecny](https://github.com/code-for-syracuse/eatsafecny) (BSD-3-Clause),
+[codeforamerica/food_inspection_api](https://github.com/codeforamerica/food_inspection_api) (**no licence**,
+2013). 🔴 **Four of six are brigade-owned and the newest commit among them is 2026-04-22; the Code4HR set
+stopped between 2017 and 2021.** A volunteer tier is a real tier and a decaying one.
+
+### 8. 🥇 `T50-8` The plane has a published open standard, and it has three repositories on earth
+
+**LIVES** — the Local Inspector Value-Entry Specification — was created in **January 2013** by Yelp with the
+technology departments of San Francisco and New York, later carried by Code for America. It is a real spec: a
+set of CSVs for businesses, inspections, violations and score mappings.
+
+🔴 **`LIVES restaurant inspection data` ⇒ 3 repositories, all 0★:**
+[courtney-rosenthal/atx-lives-feed](https://github.com/courtney-rosenthal/atx-lives-feed) (generates a LIVES
+feed for Austin, TX), [pubdata/restaurant-inspections](https://github.com/pubdata/restaurant-inspections)
+(**MIT**), [codeforanchorage/anc-LIVES](https://github.com/codeforanchorage/anc-LIVES). ⚠️ **And a jurisdiction's
+own open-data entry records that "as of 2021, the LIVES standard is no longer being used."**
+
+✅ **`50-P5` HIT on both limbs** (≥10 US repositories — 684 — and ≥1 implementing a published schema: the Austin
+feed generator). 🥇 **But the result is `media` `R101-1`/`Trend 148` on a THIRD plane: a machine-readable spec,
+published by the platform that wanted the data, adopted by the two largest US cities, is NECESSARY AND NOT
+SUFFICIENT. Thirteen years later it has three repositories and a published epitaph.** Here the missing
+ingredient is named by `R50-1`: a LIVES feed carries a score, and a score is a compliment.
+
+### 9. 🥇 `T50-9` The unlicensed floor is 78%, and it is the most consistent number on the plane
+
+Licence distribution, read from the API for the top 100 by stars of each limb token (76 of 76 for DineSafe):
+
+| Limb | Rows | **No licence** | MIT | Other permissive | Copyleft | Other |
+|---|---|---|---|---|---|---|
+| UK `"food hygiene rating"` | 100 | 🔴 **80** | 11 | 1 Apache-2.0 | 4 GPL-3.0, 1 GPL-2.0 | 2 NOASSERTION, 1 CC0-1.0 |
+| US `"restaurant inspection"` | 100 | 🔴 **76** | 18 | 2 BSD-3-Clause, 1 Apache-2.0 | 2 GPL-3.0, 1 GPL-2.0 | — |
+| Toronto `dinesafe` | 76 | 🔴 **59** | 9 | 2 BSD-2-Clause, 1 WTFPL | 3 GPL-3.0 | 1 MPL-2.0, 1 NOASSERTION |
+
+🔴 **215 of 276 rows — 77.9% — carry no licence file at all, and the three limbs agree within 2.5 points
+despite different countries, publication forms and generator classes.** Pass 49's `R49-6` found that a
+*confidential* artefact produces **unlicensed** code rather than no code. 🥇 **This plane extends it: the
+unlicensed floor is not caused by confidentiality. It is what a tier built by learners, hobbyists and
+volunteers looks like — none of them has a client who asks about the licence.** For Globant the operational
+consequence is blunt: **the plane is 213 + 684 + 76 repositories deep and the adoptable set is ~40 rows.**
+
+### 10. `T50-10` The regional census — 4/4 searched, two in local languages, and every gap written down
+
+| Region | Mandate & publication form | On-plane supply | Typed zero |
+|---|---|---|---|
+| **EMEA** | UK FHRS (structured, no-key API, OGL v3.0, mandatory display in Wales + NI); Denmark Smiley (documents, mandatory display, operator must also link reports from its own site); both under Reg. (EU) 2017/625 Art. 11 | UK **213** (90 of them coursework); Denmark **2** | `kontrolrapport` = **0 repositories** |
+| **North America** | US — county/city codes; NYC letter grade posted since 2010 (0–13 = A, 14–27 = B, 28+ = C); LA County placards under County Ordinance 97-0071, and the Food Official Inspection Report is **printed and handed over** when the grade is below A; publication is per-authority, some open-data portals, some PDFs. Canada — Toronto DineSafe | `"restaurant inspection"` **684**, `"food inspection"` **759** quoted / **1,317** unquoted, `"health inspection"` **462**, `dinesafe` **76** | `"letter grade" restaurant inspection` = **2 repositories** |
+| **APAC** | 🔴 **Australia has no national scheme and NSW's "Scores on Doors" is VOLUNTARY** — my sealed table had it as a mandate and was wrong. Singapore replaced A–D hygiene grades with the **SAFE framework on 19 January 2026** (A/B/C, checked by scanning the QR code on the displayed SFA licence); Phase 2 detail promised by 2027 | `nsw food authority` **9** (3 MIT, all on the **penalty/prosecution** registers); `singapore hygiene` **1** — [siewsphone/hawker-finder](https://github.com/siewsphone/hawker-finder), **MIT**, reads SFA hygiene grades | `"scores on doors"` = **0 repositories**; `"food shop licence"` = **0** |
+| **LATAM** | 🔴 **No consolidated national results database found for Brazil or Mexico.** Enforcement is real and reported in aggregate — Brazil's Federal District surveillance reported **10,152 kg** of unfit food seized in 2026, **603 infraction notices** and **169 full or partial closures**, with analyses released within 72 h — but **as press releases, not as a per-establishment register** | `"vigilancia sanitaria"` **39**, `COFEPRIS` **42** — and on inspection these are **systems for the AUTHORITY** (`sysvisa`, `SGVISA`, `SISVISA`, a Camaragibe complaints monitor) or Mexican **registration** lookups | ✅ **`50-P6` HIT, and typed per pass 49 §14(4): this is "0 permissive readers of a published result", NOT "0 repositories" — 81 repositories exist on these tokens** |
+
+🥇 **The regional shape is itself a result: the only two regions with permissively-licensed, currently-alive,
+on-plane code are the two whose published artefact names a penalty — the US violation tier and the NSW penalty
+registers.** The three regions that publish a score (UK, Denmark, Singapore) contribute 213 + 2 + 1
+repositories of which the alive and adoptable part is approximately one MIT hawker-centre app.
+
+### 11. `T50-11` Envelope scoring — 6 HIT / 5 FAIL / 1 HALF, id by id, signed errors printed
+
+`compose/predictions_pass50.md`, **9,966 B**, `sha256₁₂ 6b33e6cea6dd`, sealed **2026-12-13T22:36Z** before the
+first `WebSearch` and before the first `search/repositories` call, copy held outside the repository and
+**re-verified byte-identical with `cmp`** after the research phase.
+
+| id | call | outcome | signed error |
+|---|---|---|---|
+| **`50-P1`** 🎯 | document limb ≥ 3:1 over structured | 🔴 **FAIL — and the test SUCCEEDED** | structured won ~**100:1** raw, ~9:1 population-normalised ⇒ **`R49-1` DEAD** |
+| **`50-P2`** | 15–40 repos (median 25) | 🔴 **FAIL, high** | **213** ⇒ **+8.5×** on the median. `R35-2` top-ten probe run per `R101-2`: **15/15 on-plane ⇒ clean token ⇒ discard the ESTIMATE, keep the count.** Then §2 showed 90 are one cohort — **so the count was real and the POPULATION was still misread** |
+| **`50-P3`** | Danish 0–2 permissive (median 0) | ✅ **HIT** | 2 repositories, **0 permissive**, `kontrolrapport` 0 |
+| **`50-P4`** | UK API: 3–8 repos, ≥1 typed client | 🔴 **FAIL, high** | `food.gov.uk` = **12**; no typed client found (`mjmgooch/food-hygiene-ratings` fetches, it does not type) |
+| **`50-P5`** | US ≥10 repos **and** ≥1 schema implementation | ✅ **HIT, both limbs** | 684; `atx-lives-feed` emits a LIVES feed |
+| **`50-P6`** | LATAM hard zero | ✅ **HIT** | 0 permissive readers; 81 repositories on-token, all authority-side or registration |
+| **`50-P7`** | three common nouns ≥95% off-plane | ✅ **HIT** | **0/15** on-plane; 4th mechanism (`FHRS`) found unprompted |
+| **`50-P8`** | **no** generated farm | ⚖️ **HALF** | literally correct — no farm — but a **90-repo cohort** owned 42% of the token. The prediction was right and the question was wrong |
+| **`50-P9`** | ≥3 MIT lengths across ≥5 specimens | ✅ **HIT** | **7 lengths / 9 specimens**, plus a same-length different-hash pair |
+| **`50-P10`** | ≥1 licence only on `master` | ✅ **HIT** | 4 of 9 MIT on `master`; 2 GPL files spelled `LICENCE` |
+| **`50-P11`** | inversion ≥7/10 off-plane | 🔴 **FAIL** | ≈**3/12**. Produced §6's finding: an inversion needs a competing commercial tier |
+| **`50-P12`** | three environment claims | ✅ **HIT, 3/3** | `gh api repos/{slug}` **403**; `curl -sI` unusable; **4/4 regulator hosts do not resolve** |
+
+🥇 **The two most valuable results are both FAILURES.** `50-P1` failed and that is the pass — it killed
+`R49-1` and forced the NSW control that produced `R50-1`. `50-P11` failed and produced the condition an
+inversion actually needs.
+
+⚠️ **Signed-error discipline, updated.** Both numeric misses failed **HIGH** (+8.5×, +1.5×). That is the
+**fourth and fifth consecutive high miss in this fleet** after `media` 101's two and pass 48's. **"State it
+low" stays retired; state the honest median and publish the signed error.** 🥇 **And `50-P2` adds a case the
+fleet's miss-adjudication rule did not cover: `R101-2` separates a dirty token (discard the count) from an
+underestimated population (discard the estimate) — but here the token was clean, the count was real, AND the
+population was still wrong, because 42% of it was one homework assignment. A clean token can carry a
+MISLEADING population. The third response is to census the OWNERS AND THE DESCRIPTIONS, not just the token.**
+
+### 12. 🔴 `T50-12` Gaps — what was searched and what was missing
+
+- **`G50-1`** 🔴 **No primary source, ninth consecutive fleet pass, and the most expensive instance yet.**
+  `eur-lex.europa.eu`, `api.ratings.food.gov.uk`, `www.findsmiley.dk` and `www.foodauthority.nsw.gov.au` **all
+  four fail to resolve** from this environment. **The structured artefact at the centre of this pass's test is
+  an API I could not call.** Everything about its shape — no key, XML/JSON, 363 authority IDs, OGL v3.0 — is
+  secondary, from the `api.gov.uk` catalogue entry and the FSA's own page via search. **One allow-listed host
+  would convert the whole of §1 from secondary to primary.**
+- **`G50-2`** ⚠️ **The Danish Smiley publication form is not fully pinned.** Official pages confirm the smiley
+  is displayed at the entrance and reports are published on `findsmiley.dk` and must be linked from the
+  operator's own site (last four reports for wholesalers). A 2020 law-firm note says the 2023 simplification
+  **dropped** the requirement to display the full report at the entrance, and one commercial page contradicts
+  this. **I did not resolve whether the published report is a PDF or a rendered web record** — which matters,
+  because reading cost is the variable `R49-1` turned on. The refutation does not depend on it (2 repositories
+  either way), but a future pass should settle it.
+- **`G50-3`** 🔴 **US publication form is MIXED, so my sealed limb assignment was partly wrong.** NYC, Chicago
+  and LA County publish through open-data portals as well as documents; NYC's own grade notice says a copy of
+  the inspection report is obtained by calling 311. **The US is not a clean "document region" and must not be
+  cited as one.** This is why §1 rests on the UK/Denmark pair and the NSW within-regulator control instead.
+- **`G50-4`** ⚠️ **`"food hygiene rating"` = 213 is a TOP-100 licence sample, not a census.** The remaining 113
+  rows were not read. The 77.9% unlicensed floor is a top-of-distribution figure and the tail is likely worse.
+- **`G50-5`** 🔴 **Scotland (FHIS) and Northern Ireland were not measured separately**, although the FSA API
+  covers both. A separate-scheme comparison inside the UK is available and unused.
+- **`G50-6`** ⚠️ **Secondary rate limiting truncated two queries** (`"food standards agency"`,
+  `chicago food inspections`). Both are recorded as unmeasured, not as zero — the mistake §5 nearly made.
+- **`G50-7`** 🔴 **No APAC source beyond Singapore and NSW.** Japan, Korea, China and India were not searched
+  on this plane. **A measured thin region would be a finding; this is an unsearched one and is labelled so.**
+- **`G50-8`** ⚠️ **Agentic-commerce protocol dates in `agents/trending.md` are from secondary roundups**
+  (dev.to, vendor blogs). The repositories are verified alive; the governance dates are not primary.
+
+### 13. 📌 Nomination for pass 51 — test `R50-1` where the SAME regulator publishes a compliment and a penalty about the SAME premises, and I am naming the shape, not the duty
+
+**`R50-1`** — *open code accumulates where a published compliance artefact records an **adverse consequence**
+for an identifiable party* — is this pass's strongest claim and it replaces `R49-1`. It has one clean
+within-regulator control (NSW: 0 vs 9), four retrodictions on this plane (UK, Denmark, US, Chicago) and one
+cross-fleet retrodiction (`media` `R101-1`). 🔴 **But the NSW control is a single regulator and the two
+artefacts differ in a second way I could not hold constant: the score is VOLUNTARY and the penalty register is
+not. `R50-1` is therefore confounded with `R48-1` exactly where it matters most, and it rests on one site.**
+
+🥇 **The decisive shape for pass 51: a duty where ONE regulator publishes, about the SAME population of
+premises, BOTH a positive/neutral record (a licence, a registration, a score, an approval) AND an adverse
+record (a penalty, a suspension, a recall order, a prosecution) — where BOTH are mandatory, BOTH are published,
+and BOTH sit at the same reading cost.** Then consequence is the only free variable. **`R50-1` predicts the
+adverse register carries the permissive supply and the positive register carries almost none, even though the
+positive register is larger, older and more complete.** 🔴 **If the positive register shows the larger
+permissive tier, `R50-1` is dead and the plane returns to `R48-1` unmodified.**
+
+⚠️ **Five method obligations, each of which cost this pass something concrete:**
+
+1. 🔧🔧🔧 **Never accept a zero from a query of more than three terms** (§5). It cost me the Singapore row and
+   the NSW control on the first round, and I was one write away from publishing "APAC = 0".
+2. 🔧🔧🔧 **Identify a licence by its OPERATIVE SENTENCE** (§3), never by title, filename or length — and gate
+   the blob by type and size, because `P52` fetched an 85,592-byte font and called it a licence.
+3. 🔧🔧 **Census the OWNERS and the DESCRIPTIONS of any niche token, not just its count** (§2, §11). The farm
+   detector scores repos-per-owner; a cohort scores 1.0 and is invisible to it. Lift the fictional client name.
+4. 🔧🔧 **Do not carry a licence byte-length or hash across industries as a constant** (§4). GPL-3.0 has four
+   known lengths, Apache-2.0 spans at least 36 bytes, and MIT can collide on length without colliding on
+   content.
+5. 🔧 **Say which zero it is** (§10). "0 permissive readers" and "0 repositories" were 81 repositories apart in
+   LATAM this pass.
+
+**Do not re-measure** retail food hygiene disclosure (this pass), franchise disclosure (49), cosmetic
+safety/INCI (48), allergen declaration (47), warranty terms (46), hallmarking (45), textile fibre composition
+(44), deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40), tax rates (39), net
+quantity (38), reviews (37), product identification (36), fiscal interchange/agentic commerce (34), front-of-pack
+(33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29), pre-market registers **incl.
+EPREL** (28), forced labour (27), POS credit (26), trader traceability (25), occupancy (24), trade funds (7,
+23), environmental claims (22), food benefit (21), payments (20), ORC (19), recalls (18), metrology (17),
+stored value (16), landed cost (15), fiscal till (14), age-restricted sales (13), accessibility (12), labour
+(11), EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4), retail media (3), store (2)
+or product data (1).
+
+**And the meta-lesson, honoured and passed on for the tenth pass running:** I have named a **shape** — one
+regulator, one population of premises, a positive register and an adverse register — and deliberately **not**
+named the duty, the instrument or the region. 🥇 **This pass also proves the rule's cost in the other
+direction: my FIRST candidate plane was EU energy labelling against the FTC EnergyGuide label, which this KB
+measured exhaustively at pass 28, EPREL and all. One `grep` of the corpus caught it. That grep is now
+`compose/predictions_pass50.md` §5 and it should be the first line of every envelope in this fleet: THE
+NOMINATING PASS CANNOT SEE THE TARGET'S PLANE HISTORY, BUT THE TARGET CAN, AND UNTIL NOW NO ENVELOPE RECORDED
+HAVING LOOKED.** **Noise series #208.**

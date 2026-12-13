@@ -5302,3 +5302,78 @@ a repository that no longer exists.**
 repositories as dead.
 
 **Noise series #204.**
+
+## Pass 50 — the publication layer: what a retail compliance-reading engagement sits on when the regulator publishes a result
+
+**What this layer is.** Every row in `agents/top.md` pass 50 does the same two jobs: **reach an authority's
+published result**, then **normalise it**. The foundations differ by which of the two the regulator has already
+done for you. 🥇 **And the pass's headline result is that this choice does NOT predict how much open code
+exists — see `intel/trends.md` §1. It predicts WHO WROTE IT.**
+
+### The four publication shapes, measured
+
+| Shape | Example | What the regulator hands you | Open supply, and by whom |
+|---|---|---|---|
+| **National structured API** | UK FSA Food Hygiene Rating Scheme — **no sign-up, no API key, no login**, XML or JSON, **363** local-authority IDs, coordinates included, **OGL v3.0**, Welsh-language output for Welsh authorities | A complete national dataset, free | **213 repositories — and 90 are one bootcamp assignment.** Learners, not obliged parties |
+| **National document set** | Denmark — Smiley scheme; smiley displayed at the entrance, reports published per establishment, operators must link them from their own site (last four for wholesalers) | A per-establishment record to read | 🔴 **2 repositories. `kontrolrapport` = 0** |
+| **Fragmented per-authority** | US — county and city codes; NYC letter grade posted since 2010 (0–13 A, 14–27 B, 28+ C); LA County placards under County Ordinance 97-0071; some open-data portals, some PDFs, NYC's own notice says call 311 for a copy of the report | Thousands of inconsistent sources | **684 repositories.** Civic-tech brigades + one city government |
+| **Adverse register** | NSW Food Authority penalty-notice and prosecution registers ("name and shame") | A list of businesses and penalties | 🥇 **9 repositories, 3 MIT, still alive in 2026 — while the same regulator's voluntary SCORE scheme has 0** |
+
+### Layer 1 — reach the published result
+
+| Repo | Licence | What it gives you |
+|---|---|---|
+| [gregrs-uk/fhodot](https://github.com/gregrs-uk/fhodot) | **GPL-3.0** (`COPYING` 35,149 B · `3972dc9744f6`) ⛔ | The most complete FSA-API client in the open: fetch, store, and reconcile ratings against OpenStreetMap. ⛔ Copyleft — read it, do not link it |
+| [gregrs-uk/python-fhrs-osm](https://github.com/gregrs-uk/python-fhrs-osm) | **GPL-3.0** (`LICENCE` **35,143 B** · `9fdccdfd95c0`) ⛔ | Python + Leaflet companion. 🥇 **Same author, same licence, `LICENCE` vs `COPYING`, and 6 bytes apart — a one-repo demonstration that filename and length are both useless as licence tests** |
+| [kmpoppe/fhrsPlugin](https://github.com/kmpoppe/fhrsPlugin) | **GPL-3.0** ⛔ | JOSM plugin: query the FHRS API and merge into OSM |
+| [mjmgooch/food-hygiene-ratings](https://github.com/mjmgooch/food-hygiene-ratings) | **NONE** ⛔ | "Fetches data from the .gov.uk food hygiene ratings scheme API." ⚠️ **The closest thing to a plain API client on the plane, and it carries no grant.** `50-P4` predicted a typed client; there is none |
+| [Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper) | **Apache-2.0** (11,324 B · `a8ad31b1c3f4`) ✅ | **The most adoptable reach-layer row on the plane.** Scrapes a state's inspection results into a normalised store |
+| [openva/reichl](https://github.com/openva/reichl) | **NONE** ⛔ | Parses Virginia DoH inspection **reports** — the document-parsing shape, unlicensed |
+| [auxesis/nsw_food_authority_penalty_notices](https://github.com/auxesis/nsw_food_authority_penalty_notices) · [auxesis/nsw_food_authority_prosecution_notices](https://github.com/auxesis/nsw_food_authority_prosecution_notices) | **MIT** ✅ | The adverse-register shape, permissively granted. Dormant since 2016 but small enough to read in an afternoon |
+
+### Layer 2 — store and query it
+
+| Repo | Licence | Note |
+|---|---|---|
+| [myles/dinesafe-toronto](https://github.com/myles/dinesafe-toronto) | **MIT** (1,074 B · `c6c16df36b9f`) ✅ | Datasette over a city's open inspection data — the lightest credible "publish it back" pattern |
+| [bswinnerton/nyc-restaurant-grades](https://github.com/bswinnerton/nyc-restaurant-grades) | **NONE** ⛔ | GraphQL + REST over NYC inspections, 29★ — the shape to copy, not the code |
+| [piyush-an/NYC-Restaurant-Inspection](https://github.com/piyush-an/NYC-Restaurant-Inspection) | **MIT** (1,069 B · `e1a586f59b38`) ✅ | A dimensional warehouse over the same data |
+| [Code4HR/open-health-inspection-api](https://github.com/Code4HR/open-health-inspection-api) | **GPL-2.0** (18,025 B · `a01259a1b522`) ⛔ | ⚠️ **Licence trap: the scraper above is Apache-2.0 and this API is GPL-2.0. The stack is not uniformly adoptable** |
+
+### Layer 3 — the interchange standard, and its epitaph
+
+**LIVES** (Local Inspector Value-Entry Specification) — created **January 2013** by Yelp with the technology
+departments of **San Francisco and New York**, later carried by Code for America. Several CSVs: businesses,
+inspections, violations, score mappings, feed metadata.
+
+| Repo | Licence | Note |
+|---|---|---|
+| [courtney-rosenthal/atx-lives-feed](https://github.com/courtney-rosenthal/atx-lives-feed) | **NONE** ⛔ | Emits a LIVES feed for Austin, TX |
+| [pubdata/restaurant-inspections](https://github.com/pubdata/restaurant-inspections) | **MIT** ✅ | The one permissive LIVES consumer |
+| [codeforanchorage/anc-LIVES](https://github.com/codeforanchorage/anc-LIVES) | **NONE** ⛔ | Anchorage test feed |
+
+🔴 **Three repositories on earth, all 0★, and a jurisdiction's own open-data entry records that "as of 2021
+the LIVES standard is no longer being used."** 🥇 **This is `media` `R101-1` on a third plane: a
+machine-readable spec, published by the platform that wanted the data and adopted by the two biggest US
+cities, is NECESSARY AND NOT SUFFICIENT.** `R50-1` names what was missing — a LIVES feed carries a score, and
+a score is a compliment.
+
+### ⛔ The regulator's own model — the largest thing here and the one you may not take
+
+[Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation) — **476★**,
+**`NOASSERTION`**. The City of Chicago's code to predict critical violations and order the inspection queue.
+**16× the next on-plane row.** ⛔ **Per pass 49's `R49-3`, `NOASSERTION` means a carve-out, not "unknown", 4
+for 4.** The permissive replication is [nd1/DC_RestaurantViolationForecasting](https://github.com/nd1/DC_RestaurantViolationForecasting)
+(**MIT**, 11★) — **read the MIT one, cite the 476★ one.**
+
+### 🔴 What is NOT here, stated as supply rather than as silence
+
+- **No producer-side tool in any region.** Nothing helps an *obliged party* — a grocer, a chain, a franchisor
+  — prepare for, respond to, or contest an inspection. The entire plane is readers.
+- **No cross-jurisdiction normaliser.** LIVES was the attempt and it has three repositories.
+- **No LATAM reader.** `"vigilancia sanitaria"` (39) and `COFEPRIS` (42) return **systems for the authority**
+  (`sysvisa`, `SGVISA`, `SISVISA`, a municipal complaints monitor) and Mexican registration lookups. 🥇 **Typed
+  per pass 49: this is "0 permissive readers of a published result", NOT "0 repositories" — 81 exist.**
+- **No APAC reader outside two countries.** [siewsphone/hawker-finder](https://github.com/siewsphone/hawker-finder)
+  (**MIT**) for Singapore and the NSW penalty set for Australia. Japan, Korea, China and India unsearched
+  (`G50-7`).

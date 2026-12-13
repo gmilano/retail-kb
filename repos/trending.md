@@ -12,6 +12,77 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 50: a seven-word query returns 0 where its two-word subset returns 1,317, and the plane's largest repo belongs to a city government
+
+**Append-only. Newest section on top; everything below is history.**
+
+### 🔴🔴 The measurement artefact that nearly became a published finding
+
+| Query | Terms | Result |
+|---|---|---|
+| `code for america food inspection data normalisation tool` | 7 | 🔴 **0** |
+| `food inspection` | 2 | 🟢 **1,317** |
+| `Singapore food establishment grade SFA` | 5 | 🔴 **0** |
+| `singapore hygiene` | 2 | 🟢 **1** — the region's only on-plane repo |
+| `australia food safety inspection council scores` | 6 | 🔴 **0** |
+| `nsw food authority` | 3 | 🟢 **9** — this pass's decisive control |
+
+🥇 **`R50-4`: GitHub repository search ANDs every term against name, description and topics only. There is no
+semantic matching, so each extra word is a FILTER, not a hint.** A long natural-language query returns **0**
+on a populated plane.
+
+🔧 **Errand with a built-in positive control: never accept a zero from a query of more than three terms.**
+Re-probe with the shortest token that still names the plane and keep the long/short pair in the pass as
+evidence. **This pass's two best findings were both behind a two-word token and both invisible on round one.
+I was one write away from publishing "APAC = 0".**
+
+### Trending by what it says about the plane, not by stars
+
+| Repo | ★ | Licence | Pushed | Why it ranks |
+|---|---|---|---|---|
+| [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation) | 🥇 **476** | **NOASSERTION** ⛔ | — | **The City of Chicago's own** model predicting critical violations, to order the inspection queue. **16× the next on-plane row.** The plane's centre of mass is a government targeting model |
+| [bswinnerton/nyc-restaurant-grades](https://github.com/bswinnerton/nyc-restaurant-grades) | 29 | **NONE** ⛔ | — | GraphQL + REST over NYC health inspections |
+| [data-liberation-project/aphis-inspection-reports](https://github.com/data-liberation-project/aphis-inspection-reports) | 18 | **NONE** ⛔ | **2026-12-13** | Inspection data **and PDFs** liberated from USDA APHIS. Adjacent but mechanically exact |
+| [lqdev/RestaurantInspectionsSparkMLNET](https://github.com/lqdev/RestaurantInspectionsSparkMLNET) | 15 | **MIT** (1,073 B, `master`) | — | Highest-starred **permissive** row on the plane |
+| [B-E-A-F/seattle-safe-eats](https://github.com/B-E-A-F/seattle-safe-eats) | 16 | **NONE** ⛔ | — | SvelteKit lookup over King County inspections |
+| [gregrs-uk/fhodot](https://github.com/gregrs-uk/fhodot) | 11 | **GPL-3.0** (`COPYING`, 35,149 B) ⛔ | — | The only sustained UK engineering: FSA ratings joined to OpenStreetMap |
+| [nd1/DC_RestaurantViolationForecasting](https://github.com/nd1/DC_RestaurantViolationForecasting) | 11 | **MIT** | — | The only permissive replication of Chicago's model |
+
+### 🥇 The unlicensed floor is 78% and it is the most stable number on the plane
+
+| Limb | Rows read | **No licence** | MIT | Other permissive | Copyleft |
+|---|---|---|---|---|---|
+| UK `"food hygiene rating"` (213) | top 100 | 🔴 **80** | 11 | 1 Apache-2.0 | 4 GPL-3.0, 1 GPL-2.0 |
+| US `"restaurant inspection"` (684) | top 100 | 🔴 **76** | 18 | 2 BSD-3-Clause, 1 Apache-2.0 | 2 GPL-3.0, 1 GPL-2.0 |
+| Toronto `dinesafe` (76) | **all 76** | 🔴 **59** | 9 | 2 BSD-2-Clause, 1 WTFPL | 3 GPL-3.0 |
+
+**215 of 276 rows — 77.9% — have no licence file, and the three limbs agree within 2.5 points** across
+different countries, publication forms and generator classes. 🥇 **Pass 49 found that a confidential artefact
+produces unlicensed code; this plane shows confidentiality is not the cause. This is simply what a tier built
+by learners, hobbyists and volunteers looks like — none of them has a client who asks about the licence.**
+⚠️ `G50-4`: these are top-of-distribution samples; the 113 unread UK rows are likely worse.
+
+### 🔴 Infrastructure-token census, with the zeros typed
+
+| Token | Repos | On-plane (top 10) | Note |
+|---|---|---|---|
+| `"food inspection"` (quoted) | **759** | high | — |
+| `"restaurant inspection"` | **684** | ~11/12 | The real US tier |
+| `"health inspection"` | **462** | ~9/12 | 🔴 Star-ranked **first** row is disk-drive health (`gsmartcontrol`, 805★) |
+| `"food hygiene rating"` | **213** | **15/15** | 🔴 **90 of the 213 are one homework cohort** |
+| `FHRS` | **172** | **3/15** | 🔴 11/15 are **fetal heart rate** |
+| `dinesafe` | **76** | **12/12** | Coined, clean, and better-licensed than the UK token |
+| `"vigilancia sanitaria"` | **39** | authority-side only | LATAM code is written **for the regulator** |
+| `COFEPRIS` | **42** | registration lookups | — |
+| `food.gov.uk` | **12** | high | The UK API's direct consumers |
+| `LIVES restaurant inspection data` | 🔴 **3** | 3/3 | A published 2013 standard by Yelp + SF + NY, with **3 repositories on earth**, all 0★ |
+| `"letter grade" restaurant inspection` | 🔴 **2** | 2/2 | — |
+| `findsmiley` | 🔴 **2** | 2/2 | Denmark, coined token |
+| `kontrolrapport` | 🔴 **0** | — | 🥇 **The Danish word for the inspection report: ZERO. Denmark's emptiness is not a language artefact** |
+| `"scores on doors"` | 🔴 **0** | — | A **voluntary** scheme, and the only register on its regulator's site with no code |
+| `"food shop licence"` | 🔴 **0** | — | Singapore |
+
+
 ## 2026-12-13 — pass 49: an 8,014-repository token at 0/10 on-plane, a fork share of 0.0% where `media` measured 77.2%, and a false licence absence on an Apache top-level project
 
 **Plane:** pre-contractual franchise disclosure (pass 49). Infrastructure and measurement findings; the

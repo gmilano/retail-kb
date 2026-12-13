@@ -2677,3 +2677,44 @@ judgement. You sell the pipeline and the schema** — and you sell it to whoever
 writing one is a lawyer's signature and no software substitutes for it.
 
 **Noise series #205.**
+
+## Pass 50 — the systems that already hold a premises record, and the licence traps in putting a compliance reader on top
+
+**Why this section exists.** Pass 50's plane (`intel/trends.md`) is about reading an authority's published
+hygiene result for a food premises. In a client engagement that result has to land **somewhere** — and in
+retail that somewhere is almost always an existing store/ERP/POS system, not a new app. These are the real,
+customisable systems that already hold the premises record, with licences read rather than inferred.
+
+| Platform | Licence | Holds the premises record as | Fit for a compliance-reader layer |
+|---|---|---|---|
+| **Odoo** (Community) | **LGPL-3.0** | `res.partner` + inventory/POS per location | ✅ Strong: `res.partner` already carries addresses and external IDs, so an authority rating keys cleanly. ⚠️ LGPL — module boundaries matter |
+| **ERPNext / Frappe** | **GPL-3.0** | Warehouse / Customer / Supplier doctypes | ✅ Doctype model makes a custom "Inspection Result" trivial. ⛔ Copyleft. 🔴 **Its licence file is `license.txt`, ALL-LOWERCASE** — the specimen that defeated this KB's 24-path probe at pass 52 |
+| **Medusa** | **MIT** (core) | Stock locations, sales channels | ✅ **The permissive default.** ~36.5K★ as of 2026-10-01. Node + PostgreSQL only |
+| **Saleor** | **BSD-3-Clause** | Warehouses, channels | ✅ Permissive. ⚠️ Heavier to self-host: Python + Redis + a Celery worker. ~23.4K★ |
+| **Spree** | **BSD-3-Clause** (core) | Stock locations | ✅ Permissive, Rails |
+| **Vendure** | **GPL-3.0** | Channels, stock locations | ⛔ Copyleft — built for complex B2B. ~8.5K★ |
+| **Open Mercato** | **MIT** | Custom entities | ⚠️ Newer (~1,964★, v0.10.0). Listed because it is one of the few genuinely **MIT** ERP-shaped options; retail module depth unverified |
+| **Dolibarr** | **GPL-3.0** | Third parties, warehouses | ⛔ Copyleft. ⚠️ Its licence was **not stated** in any directory result — read it, do not trust a listing |
+
+🔴 **Vendor-directory licence filters remain evidence of nothing** (`G49-11`, reconfirmed): a search for
+"open source retail ERP, MIT or Apache" returned **ERPNext (GPL-3.0)** and **opentaps (GPL-2.0)** as matches,
+and left the licence blank for two others. **Every licence in the table above was read or cross-checked; none
+was taken from a directory badge.**
+
+### 🥇 The composition that the plane actually supports
+
+**There is no producer-side tool on this plane in any region** (`repos/foundations.md` pass 50). So a retail
+client cannot buy or fork a "hygiene compliance module" — the only available shape is:
+
+> **an existing platform's premises record + a thin authority-reader + a normalised result table.**
+
+Concretely, the one fully-permissive chain this pass can certify:
+
+**Medusa (MIT) stock location → `Code4HR/open-health-inspection-scraper` (Apache-2.0) as the reach layer →
+`myles/dinesafe-toronto`'s Datasette pattern (MIT) as the query layer.** Every link permissive, every licence
+read by bytes. See `compose/patterns.md` pass 50 for the wiring.
+
+⚠️ **And the warning that belongs in a client conversation, not a deck:** 77.9% of this plane's repositories
+carry **no licence file at all** (215 of 276 rows read). The three most useful artefacts on it — Chicago's
+476★ targeting model (`NOASSERTION`), NYC's GraphQL API (no licence) and the Virginia report parser (no
+licence) — **are all unadoptable.** The plane is deep and the adoptable set is roughly 40 rows.

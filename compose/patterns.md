@@ -8094,3 +8094,211 @@ arithmetic is the first thing to be wrong.
 clock. The document itself is signed by a lawyer, and nothing we ship changes that.**
 
 **Noise series #206.**
+
+## Pattern 220 — Read an authority's hygiene verdict into a retail platform, with every link permissive
+
+**When:** a grocery, convenience or foodservice client wants its own premises' published hygiene results — and
+its competitors' — inside the system it already runs. **`intel/trends.md` pass 50 §9: there is no
+producer-side tool on this plane in any region, so there is nothing to fork. This is the only shape available.**
+
+**The fully-permissive chain, every licence read by bytes:**
+
+| Layer | Component | Licence (verified) |
+|---|---|---|
+| Premises record | **Medusa** stock locations / sales channels | **MIT** (core) |
+| Reach — fragmented/document regions | [Code4HR/open-health-inspection-scraper](https://github.com/Code4HR/open-health-inspection-scraper) | **Apache-2.0** · 11,324 B · `a8ad31b1c3f4` |
+| Reach — adverse registers | [auxesis/nsw_food_authority_penalty_notices](https://github.com/auxesis/nsw_food_authority_penalty_notices) + [`…_prosecution_notices`](https://github.com/auxesis/nsw_food_authority_prosecution_notices) | **MIT** |
+| Reach — structured national API | the UK FSA scheme directly: **no key, no sign-up**, XML/JSON, 363 authority IDs, **OGL v3.0** | n/a — public data |
+| Store + query | [myles/dinesafe-toronto](https://github.com/myles/dinesafe-toronto)'s Datasette pattern | **MIT** · 1,074 B · `c6c16df36b9f` |
+| Warehouse (if BI is wanted) | [piyush-an/NYC-Restaurant-Inspection](https://github.com/piyush-an/NYC-Restaurant-Inspection) | **MIT** · 1,069 B · `e1a586f59b38` |
+
+**Wiring:**
+
+1. Key every premises on the platform's own location id, **plus** the authority's own identifier. 🥇 **Never
+   key on business name** — the UK API returns coordinates precisely because name matching fails, and
+   `gregrs-uk/fhodot` exists to reconcile FSA entries against OpenStreetMap for the same reason.
+2. Pick the reach layer by what the regulator publishes, not by region: **a key-less API** (UK) is a direct
+   call; **per-authority documents** (US counties, Denmark) need the scraper shape; **an adverse register**
+   (NSW) needs the `auxesis` shape.
+3. Normalise to one table: `premises_id, authority, scheme, verdict, verdict_scale, inspected_on,
+   retrieved_on, source_url`. **Keep `verdict_scale`** — NYC is 0–13/14–27/28+, Singapore is A/B/C since
+   19 January 2026, the UK is 0–5, Denmark is three smileys for consumer-facing and 1–4 for B2B. **A single
+   normalised "score" column across schemes is a data defect.**
+4. Re-read on a schedule and keep `retrieved_on`. **Verdicts change and the published record is the only
+   authority.**
+
+⛔ **Do not import, however useful they look:** [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation)
+(**476★**, `NOASSERTION` = a carve-out per `R49-3`), [bswinnerton/nyc-restaurant-grades](https://github.com/bswinnerton/nyc-restaurant-grades)
+(no licence), [openva/reichl](https://github.com/openva/reichl) (no licence), `Code4HR/open-health-inspection-api`
+(**GPL-2.0** — ⚠️ **the scraper in the same org is Apache-2.0; the stack is not uniformly adoptable**).
+
+## Pattern 221 — Rank a compliance plane by ADVERSE CONSEQUENCE before estimating its market
+
+**When:** deciding whether a published-compliance-artefact plane has a buyable market at all, before spending a
+pass or a proposal on it.
+
+**Why:** `R49-1` said reading cost creates the tier and **pass 50 refuted it** — a free key-less national API
+drew 213 repositories of which 90 were homework, while a document-published national scheme drew 2.
+**`R50-1`** replaced it: open code accumulates where the published artefact records an **adverse consequence
+for an identifiable party**.
+
+**The procedure, one query per row:**
+
+1. List the artefacts **one regulator** publishes about **one population**. 🥇 **Stay inside a single
+   regulator** — it is the only way to hold reading cost, language, market size and developer population
+   constant. Pass 50's whole result rests on NSW publishing both a score and a penalty register.
+2. For each, answer one question: **does it name a party and record something bad about them?** A rating, a
+   licence, an approval, a registration, a star score ⇒ **no**. A penalty, a prosecution, a suspension, a
+   closure, a recall order, a violation ⇒ **yes**.
+3. Census each with its **shortest distinctive token** (≤3 terms — `R50-4`).
+4. Predict: the adverse register carries the permissive supply. **Pass 50 measured 9 (3 MIT, live 2026) vs 0.**
+
+**Scoreboard across the fleet, as of pass 50:**
+
+| Artefact | Consequence | Supply |
+|---|---|---|
+| NSW penalty + prosecution registers | adverse | **9**, 3 MIT, alive 2026 |
+| NSW Scores on Doors | compliment (and voluntary) | **0** |
+| US county inspection violations | adverse | **684** |
+| Chicago's violation-targeting model | adverse (enforcement) | **476★**, the plane's largest |
+| UK FHRS rating | compliment | 213, **90 of them homework** |
+| Denmark Smiley | compliment | **2** |
+| Singapore SAFE grade | compliment | **1** |
+| LIVES feed (a score interchange) | compliment | **3**, standard abandoned 2021 |
+
+⚠️ **Kill condition, carried honestly:** `R50-1`'s one clean control also varies **voluntary vs mandatory**,
+so it is still confounded with `R48-1`. Pass 51's nomination exists to separate them.
+
+## Pattern 222 — Separate a generated FARM from a coursework COHORT before publishing any niche-token population
+
+**When:** any token with fewer than ~500 repositories, before a count goes into a deck or a KB.
+
+**Why:** two different generators inflate a niche population and **they need different detectors**. Pass 49
+met a farm (**60 repos, ONE owner**). Pass 50 met a cohort (**90 repos, ~90 owners, one assignment**) that
+owned **42%** of its plane's richest token and was **invisible** to the farm detector, which scores
+repos-per-owner — a cohort scores **1.0**.
+
+| | Farm | Cohort |
+|---|---|---|
+| Owners | **one** (or a handful) | **one per repo** |
+| Repo names | framework-suffixed variants (`-ios`, `-android`, `-flutter`, `-rn`) | **one assignment name** (`nosql-challenge`, `nosql_challange`, `NoSQL-Challenge`) |
+| Descriptions | paraphrased from one template | quote a **fictional client** |
+| Dates | one window, often days | one window, **academic terms** (2023-01 → 2024-09) |
+| Stars | uniform, 8–10★ | uniform, **0–1★** |
+| Licence | often present and uniform | **mostly absent** |
+
+**The detectors, both cheap:**
+
+```bash
+# FARM — repos per owner in the top N
+cut -f1 census.tsv | cut -d/ -f1 | sort | uniq -c | sort -rn | head
+# COHORT — lift the most distinctive proper noun from two suspicious descriptions
+#          and search it as a quoted phrase. A brief invents a client; a regulator never does.
+gh api -X GET search/repositories -f q='"Eat Safe, Love" OR "Eat Safe Love"' --jq .total_count   # => 90
+```
+
+🥇 **The cohort signature in one line: a proper noun that occurs in NO regulatory document.** "Eat Safe, Love
+magazine" is not an FSA entity; it is a teaching fiction. One query turned four suspicious rows into a
+measured population of 90, and reduced a published-grade population estimate from 213 to **≤123**.
+
+## Pattern 223 — Prove a licence by its OPERATIVE SENTENCE (this replaces `P52`)
+
+**When:** every licence claim this KB publishes.
+
+**Why `P52` is retired.** `P52` correctly rejected path-guessing, and then failed in **all three possible
+directions** on one plane of 26 repositories (`intel/trends.md` pass 50 §3):
+
+| Defect | Cause | Specimen |
+|---|---|---|
+| **False blob** — fetched an 85,592-byte font and called it the licence | `grep -iE 'lic'` matches **Ita*lic*** , and `head -1` had no preference order | `nomatteus/dinesafe-ios` |
+| **False identity** — reported **ISC** for a BSD file | **`ISC` is a substring of D-`ISC`-LAIMER**, and canonical BSD text never contains the string "BSD" | `code-for-syracuse/eatsafecny` |
+| **False absence** — reported **no identity** for verbatim MIT | the MIT **title line is optional**; this file opens with the grant | `mheadd/derbycityfood` |
+
+### `P53` — the repaired procedure
+
+```bash
+# 1. EXISTENCE + TREE. Blobless, no checkout. Nothing is built and nothing is executed.
+git clone -q --filter=blob:none --no-checkout --depth 1 "https://github.com/$SLUG" d
+BR=$(git -C d symbolic-ref --short HEAD)            # never assume main; 4 of 9 MIT here were master
+
+# 2. CANDIDATE PATHS — anchored at the START of the name, not a substring anywhere in it.
+#    Case-insensitive, any extension, British spelling. This is what kept the font out.
+git -C d ls-tree HEAD --name-only \
+  | grep -iE '^(licen[cs]e|copying|copyright|notice|legal)(\.[a-z]+)?$'
+
+# 3. BYTES — curl -o, never $(curl …): command substitution strips the trailing newline.
+curl -s -o blob "https://raw.githubusercontent.com/$SLUG/$BR/$PATH_FROM_TREE"
+stat -c%s blob; sha256sum blob | cut -c1-12
+
+# 4. TYPE GATE — a licence is plain text under ~40 KB. An 85,592-byte .otf must fail LOUDLY.
+[ "$(stat -c%s blob)" -gt 40000 ] && echo "TOO LARGE — NOT A LICENCE BLOB"
+file blob | grep -qi text || echo "NOT TEXT — NOT A LICENCE BLOB"
+
+# 5. IDENTITY BY OPERATIVE SENTENCE — the grant itself, never the title, filename or length.
+T=$(tr -s '[:space:]' ' ' < blob)
+case "$T" in
+  *"Permission is hereby granted, free of charge"*)        echo "MIT-family grant" ;;
+  *"Redistribution and use in source and binary forms"*)   echo "BSD-family grant" ;;
+  *"Licensed under the Apache License"*|*"Apache License, Version 2.0"*) echo "Apache-2.0" ;;
+  *"GNU AFFERO GENERAL PUBLIC LICENSE"*)                   echo "AGPL" ;;
+  *"GNU GENERAL PUBLIC LICENSE"*)                          echo "GPL" ;;
+esac
+
+# 6. STUB GATE — a grant naming no grantor is a form, not a licence.
+grep -qE '\[year\]|\[fullname\]|YEAR:|COPYRIGHT HOLDER:' blob && echo "TEMPLATE — NOT A GRANT"
+
+# 7. DISAGREEMENT GATE — compare with the API's SPDX. A disagreement is evidence about the PROBE.
+#    This caught defects 2 and 3. It did NOT catch defect 1, which is why step 4 exists.
+```
+
+🔴 **Never publish a byte length as a licence constant.** Measured on this plane alone: **MIT 1,064 / 1,067 /
+1,069 / 1,073 / 1,074 / 1,075 / 1,086** (7 lengths, 9 files, and **two files collide at 1,074 with different
+hashes**); **GPL-3.0 35,143 / 35,147 / 35,148 / 35,149** (4 lengths, 5 files — so the fleet's "GPL-3.0 =
+35,149" is an instance); **Apache-2.0 11,324 / 11,327 / 11,333** (below `media`'s 11,357–11,360 band, two
+non-overlapping ranges); **GPL-2.0 18,025**; **BSD-3-Clause 1,522**. `R48-2` is the reason: the canonical MIT
+text names the copyright holder.
+
+## Pattern 224 — Three-state existence, discriminated by exit code
+
+**When:** verifying any repository URL before publishing it.
+
+```bash
+git ls-remote --exit-code -h "https://github.com/$SLUG" >refs 2>err; RC=$?
+case $RC in
+  0)   echo "ALIVE — $(wc -l <refs) refs" ;;
+  2)   echo "EXISTS BUT EMPTY — zero refs. A REAL repository with no commits. DO NOT call it dead" ;;
+  128) echo "UNREACHABLE — does not exist OR is private. Never publish this as 'does not exist'" ;;
+esac
+```
+
+**Measured, with three controls** (`intel/trends.md` pass 50 §3b): `myles/dinesafe-toronto` ⇒ **0**, 8 refs ·
+[wagneto/sysvisa](https://github.com/wagneto/sysvisa) ⇒ **2**, 0 refs, empty stderr, `created_at` 2011-04-16
+with **`pushed_at: null`** · an invented slug ⇒ **128**, `fatal: could not read Username`.
+
+🥇 **This makes pass 47's `R47-7` operational: the third state is now discriminable from the exit code alone,
+with no extra call.** 🔴 **The naive form — `if git ls-remote …; then ALIVE else DEAD` — collapses 2 and 128
+and deletes real repositories. This pass's own verification script had that bug and it was caught by retrying
+one row that looked wrong.**
+
+## Pattern 225 — Never accept a zero from a query longer than three terms
+
+**When:** every census, and especially before writing "region X = 0" into a KB.
+
+**Why:** GitHub repository search **ANDs** every term against name, description and topics only. There is no
+semantic matching, so each extra word is a **filter**, not a hint.
+
+```bash
+# The control to keep in the pass, not just the result:
+gh api -X GET search/repositories \
+  -f q='code for america food inspection data normalisation tool' --jq .total_count   # => 0
+gh api -X GET search/repositories -f q='food inspection' --jq .total_count            # => 1317
+```
+
+🔴 **Three of pass 50's first-round zeros were artefacts, and the two findings the pass is proudest of — the
+Singapore MIT row and the NSW within-regulator control — were both behind a two-word token.** `singapore
+hygiene` ⇒ 1; `Singapore food establishment grade SFA` ⇒ 0. `nsw food authority` ⇒ 9; `australia food safety
+inspection council scores` ⇒ 0.
+
+🔧 **Rule: re-probe every zero with the shortest token that still names the plane, and publish the long/short
+pair as a control.** A genuine zero survives a two-word quoted token — `kontrolrapport` ⇒ **0** and
+`"scores on doors"` ⇒ **0** are real; `apac_sfa` ⇒ 0 was not.
