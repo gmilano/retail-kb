@@ -7687,3 +7687,185 @@ about. Conversely, scoping a plugin onto a green-claims duty builds a checklist 
 🔴 **The guard that matters most, because it is the one that cost real code this pass:** a
 `license:mit` filter on GitHub **hid three of the four MIT Magento implementations** of a live EU mandate.
 **Never let a licence filter define a tier's population. List the tier, then read each licence.**
+
+## Pattern 212 — Separate PRESENCE from TRUTH, because the plane's own best repo does and nobody sells it that way
+
+**Problem.** "Allergen compliance" is quoted as one deliverable. It is two, with different failure modes,
+different owners and different evidence.
+
+**The seam, taken from [Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator)'s
+own README, which names its sibling `menu-a11y-engine` as the presence checker and itself as the truth
+checker:**
+
+| | **Presence** | **Truth** |
+|---|---|---|
+| Question | Is the allergen line there, readable, prominent enough? | Do the declared allergens match the ingredients? |
+| Fails when | A SKU ships with no line, or in 6 pt grey | A line exists and is **wrong** |
+| Consequence | Labelling citation | 🔴 **Recall — 197 in Australia alone, 2021–2025** |
+| Owner | Packaging / e-commerce | Food safety / QA |
+| Evidence needed | A rendering, per SKU per market | A derivation, ingredient → allergen |
+
+**Wiring.**
+
+```
+product/recipe data
+   ├─► TRUTH:    Technika11y/allergen-validator   (Apache-2.0, 11,341 B, 453bce2dbc9e)
+   │              ingredients → implied allergens → diff against declared
+   │              emits SARIF 2.1.0  ──►  existing code-scanning dashboard
+   └─► PRESENCE: thereforejs/foodlabel            (MIT, 1,074 B, 26ec7b1bb6f0)
+                  renders the list with Art. 21 emphasis
+                  highlight: uppercase|bold · highlightScope: name|allergen
+```
+
+🥇 **The SARIF step is the non-obvious part and it is free.** `allergen-validator` already emits SARIF 2.1.0,
+so **undeclared-allergen findings land in the same dashboard as code vulnerabilities**, with the same triage,
+severity and sign-off workflow a client already operates. **No compliance vendor on this plane offers that.**
+
+⚠️ **Hardening required before any client build, stated honestly:** the validator is **pre-alpha
+`v0.2.0a0`**; **FALCPA Big-9 is complete, EU FIC is NOT** — only the wheat→gluten and shellfish→crustaceans
+bridges exist. Its own roadmap names "Complete EU FIC (14)". **Extending it to Annex II is the engagement's
+first sprint, on an Apache-2.0 base, and it is bounded work.** Its disclaimer is correct and should be
+repeated to the client: *"never treat a clean result as a substitute for a proper allergen program."*
+
+## Pattern 213 — The effective-dated allergen vocabulary, because a hard-coded enum was wrong in April
+
+**Problem.** Every schema models allergens as an enum. **The enum changes, per country, on dated
+commencements** — so a correct schema in 2024 is a non-compliant schema in 2026.
+
+**The facts that break the enum.** Japan's mandatory list went **7 → 8** (walnut, transition ended
+**2025-03-31**) **→ 9** (cashew, finalised **2026-04-01**), with **pistachio** on the recommended list to
+**2028-03-31**. Current set sizes: **EMEA 14 · North America 9 · Japan 9 mandatory + recommended tier · Brazil
+~17 incl. natural latex · ANZ under PEAL naming rules.**
+
+**Model it as a temporal relation, not a list:**
+
+```
+allergen_term(term_id, canonical_name, jurisdiction, tier, valid_from, valid_to)
+   tier ∈ {mandatory, recommended}
+   -- JP cashew:     tier mandatory,   valid_from 2026-04-01
+   -- JP walnut:     tier mandatory,   valid_from 2025-04-01   (transition ended 2025-03-31)
+   -- JP pistachio:  tier recommended, valid_from ~2028-04-01  (expected; UNVERIFIED)
+   -- EU Annex II:   14 terms,         valid_from 2014-12-13
+   -- US FALCPA 8:   valid_from 2006-01-01 ; sesame valid_from 2023-01-01
+
+query: allergens_required(jurisdiction, as_of_date) -> set<term>
+```
+
+🥇 **`as_of_date` is the whole point: a label printed last year was judged against last year's set, and a
+recall decision taken today must reproduce that judgement.** Never answer "which allergens apply" without a
+date. 📌 **New ontology entity: a CLOSED SET WITH A COMMENCEMENT DATE PER MEMBER** (`intel/trends.md` §10).
+
+⚠️ **Seed it from the regulator, not from this pattern.** Japan's dates here come from a FARRP regulatory
+update and a Consumer Affairs Agency document reached via search, **not from the CAA text itself** (`G47-4`).
+
+## Pattern 214 — The per-jurisdiction allergen renderer, and why one `allergens[]` array cannot work
+
+**Problem.** A product record carries `allergens: ["soy","wheat"]`. A team assumes rendering is formatting.
+**It is not: the four regions require four structurally different operations on the label.**
+
+```
+EMEA  (Reg. 1169/2011 Art. 21)
+      MUTATE the typeset of the allergen token INSIDE the existing ingredient list
+      (font | style | background colour); compound ingredients too;
+      "contains X" ONLY where no ingredient list exists
+      -- the one region NOT satisfiable by appending text
+NA    (FALCPA + FASTER Act)
+      APPEND, two permitted forms:  "natural flavor (sesame)"  OR  "Contains: ..." adjacent to the list
+MX    (NOM-051)
+      APPEND a prescribed opener at the END of the list, bolded:
+      "CONTIENE: SOYA (ACEITE)"  |  "PUEDE CONTENER ..."
+BR    (ANVISA RDC 26/2015)
+      APPEND  +  a documented Allergen Control Program behind any "pode conter"
+      (read together with RDC 259/2002 — two instruments, not one)
+APAC  (JP FLS / FSANZ PEAL)
+      APPEND, against an effective-dated vocabulary (Pattern 213) and PEAL plain-English naming
+```
+
+**Wiring.** One pure `determine(ingredients, jurisdiction, as_of) -> required_allergens` call
+(`allergen-validator`, extended per `Pattern 212`), then a **renderer per jurisdiction** — because the EU
+renderer manipulates a typeset and the others concatenate, so they cannot share an implementation.
+Platform hooks that exist today: [mhonty/AllergenModulePsForEU](https://github.com/mhonty/AllergenModulePsForEU)
+(**MIT**, PrestaShop, multilingual), [LucaCraft89/grav-plugin-pizzeria-menu](https://github.com/LucaCraft89/grav-plugin-pizzeria-menu)
+(**MIT**, Grav), [mjtpena/fabric-app-label-bench](https://github.com/mjtpena/fabric-app-label-bench)
+(**MIT**, Microsoft Fabric, and the only one modelling the **kitchen cross-contact map** rather than the
+label).
+
+🔴 **Do not promise a QR-only EMEA solution.** As of 2026 no EU rule lets a QR code replace the physical label
+for allergens, ingredients or use-by date. **Art. 44 non-prepacked food is different** — digital menus can
+satisfy it, which is where an AI menu layer is lawful rather than merely convenient.
+
+## Pattern 215 — Pick the product shape from the ARTEFACT'S MECHANICS, not from the market's size
+
+**Observation from this plane, and it reproduces the regional split exactly.** The EMEA tier is full of label
+**generators** (`foodlabel`, `etichetta-facile`, `etiquettepro`, `lmiv`, `dacia-meniu`, `Eu1169-calculator`);
+the North American tier is full of **checkers** (`allergen-validator`, `Allergen-Information-Infrastructure`).
+**Nobody chose this. The mechanics did:**
+
+| If the duty requires… | …the software that appears is | Sell |
+|---|---|---|
+| mutating an existing string's typeset | a **generator** — it must own the rendering to control the typeset | the language/lexicon matrix + evidence-of-emphasis per SKU per market |
+| appending a prescribed string | a **checker** — appending is trivial, so the value is verifying it happened | the determination + the audit trail |
+| forming an assessment against a threshold | 🔴 **nothing appears at all** (`R47-2`) | a risk tool with a named expert in the loop — **never a compliance guarantee** |
+| a documented process behind a hedge | a **workflow system** (Brazil's Allergen Control Program) | the evidence system, which is where the money is |
+
+🥇 **Use this before scoping, as a one-minute triage.** Read the duty, decide which row it is in, and the
+product shape — and the thing worth charging for — follows. ⚠️ **Row 3 is the commercially important one: it
+tells you where NOT to build.** ED05/VITAL precautionary labelling is arithmetic over a published reference
+table and it has **zero** open implementations and no commercial open market, because the liability sits on a
+judgement a buyer will not outsource to software.
+
+### `P54` — The two-population separator, and the licence rules this pass settled
+
+```
+1. SEPARATE BEFORE COUNTING                                        (R47-1)
+   For each repo on a plane, read the description and ask ONE question:
+   does it NAME AN INSTRUMENT (a citation, a statute, a bill number)?
+     YES -> Stratum A, clock-driven.    Evidence about LAW.
+     NO  -> Stratum B, ambient.         Evidence about the COST OF WRITING CODE.
+   This pass: 51 repos = 13 + 38, and the halves have unrelated generators.
+   A raw count sums two populations and means nothing.
+
+2. NEVER PREDICT A TOKEN COUNT                                     (R47-6)
+   A token measures POLYSEMY; a tier measures SUPPLY.
+   One number was -6.2x wrong as a token count and +8.2x wrong as a tier size
+   AT THE SAME TIME.  Predict the on-plane population; predict the token
+   only as a RATIO to it.
+
+3. LICENCE LENGTH IS A FINGERPRINT, NEVER A TEST                   (R45-4, settled)
+   MIT, nine specimens, EIGHT lengths: 1070 1071 1073 1074 1074 1075 1086 1089 1098
+   Apache-2.0: a fourth length, 11341, vs the fleet's 11357/11358/11360
+   AGPL-3.0: 34523
+
+4. EQUAL LENGTH IS NOT DERIVATION                                  (R47-4)
+   Two specimens at exactly 1074 B, hashes 26ec7b1bb6f0 vs 134983626184.
+   Hash equality CANNOT detect derivation (the copyright line differs by
+   construction).  Shared upstream is a SUBSTRING test.            (R46-6)
+
+5. ONE-BYTE DISAGREEMENTS RESOLVE UPWARD
+   Where two passes of this KB disagree by one byte on the same file, the
+   LARGER number is correct: the smaller one predates pass 44 and lost the
+   trailing newline to $(...).  Repaired this pass: openfoodfacts AGPL
+   34522 -> 34523, 0d96a4ff68ad.
+
+6. EXISTENCE: READ THE EXIT CODE, NEVER THE EXIT STATUS           (R47-7, new)
+   git ls-remote --exit-code -h <url>
+     exit 0   + refs>0                     -> EXISTS, has commits
+     exit 2   + empty stdout, empty stderr -> EXISTS, ZERO COMMITS (NOT dead)
+     exit 128 + "could not read Username"  -> DOES NOT EXIST / private
+   Treating 2 and 128 alike is a FALSE ABSENCE: it drops a real repo from a
+   tier.  Caught on Flo0806/lmiv, which search/repositories resolves at
+   total_count 1 while ls-remote returns no refs at all.
+   curl -sI is still unusable: an IDENTICAL "403 Forbidden" for a LIVE repo
+   and an INVENTED one -- positive and negative control in one probe.
+   gh api repos/{slug} remains REFUSED under repository scope; use
+   search/repositories with batched repo: (5/5 resolved this pass).
+
+7. NEVER SEARCH A STATUTE BY A REMEMBERED NUMBER                   (R47-5)
+   I searched California's as "AB 1799".  It is SB 68.
+   Search the DUTY and let the corpus name the instrument.
+
+8. NEVER CENSUS AN ACRONYM                                         (pass 30, 2nd confirmation)
+   PEAL is a substring of repeal/appeal: 25 occurrences in this KB, 0 of them
+   the acronym.  FALCPA returns an ATARI FALCON palette demo.
+   Two traps, two hemispheres, one duty.
+```

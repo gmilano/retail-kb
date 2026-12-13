@@ -2538,3 +2538,38 @@ Commission's, redistributable **only unaltered** and **not relicensable** — so
 clean permissive package. It is permissive code **plus** a carve-out that must be carried through to the
 client, exactly as the three MIT Magento modules do (`intel/trends.md` §7). **A studio that does not
 reproduce that carve-out is shipping an attribution defect, not a plugin.**
+
+## Added 2026-12-13 (pass 47) — the allergen field across customisable platforms, and the pass-33 question that is still open
+
+**The platform layer is where this duty is actually discharged, because an allergen is a product attribute
+before it is a label.** Pass 33 measured the *indexing* of this field and published the counts below; this
+pass adds the licence and the customisation seam, and is explicit about what it did **not** re-measure.
+
+| Platform | Repo | Licence | ★ | Allergen notion | Customisation seam for an AI layer |
+|---|---|---|---|---|---|
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | **NOASSERTION** (badge; blob not read this pass) | **56,474** | `allergen` **65** hits (pass 33) | Product attribute + POS; the deepest European grocery installed base |
+| **PrestaShop** | [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | **NOASSERTION** (badge) | **9,283** | `allergen` **15** hits (pass 33) | Module API — and a real MIT allergen module exists, below |
+| **PrestaShop allergen module** | [mhonty/AllergenModulePsForEU](https://github.com/mhonty/AllergenModulePsForEU) | **MIT** (1,071 B, `0f5112aa6748`) | 0 | Allergen tagging, **multilingual** | Drop-in; the multilingual part is the load-bearing bit for EMEA |
+| **Open Food Facts** | [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | **AGPL-3.0** (34,523 B, `0d96a4ff68ad`) | **1,228** | Allergen tags over millions of products | API + data dumps — ⚠️ **AGPL: the licence, not the price, is the constraint** |
+| **Grav CMS** | [LucaCraft89/grav-plugin-pizzeria-menu](https://github.com/LucaCraft89/grav-plugin-pizzeria-menu) | **MIT** | 0 | EU allergen labelling per dish | Flat-file CMS plugin — viable for single-site hospitality |
+| **Microsoft Fabric** | [mjtpena/fabric-app-label-bench](https://github.com/mjtpena/fabric-app-label-bench) | **MIT** (1,075 B, `2489ebcaad7e`) | 0 | Allergen labels + **cross-contact kitchen map** | Fabric App — the only artefact here that models the KITCHEN, not the label |
+| **Sylius** | [Sylius/Sylius](https://github.com/Sylius/Sylius) | — | **2,560** | `allergen` **0** (pass 33) | No allergen notion at all |
+
+⚠️ **The pass-33 errand is STILL OPEN and I am not pretending otherwise.** Pass 33 wrote: *"`Odoo`'s 65
+allergen hits were not read — I did not check whether they are a product field, a POS feature…"* **I did not
+read them either.** `gh api repos/{slug}` is refused under this session's repository scope (re-confirmed this
+pass) and a full `odoo/odoo` clone is not justifiable for one count. 🔧 **Carried forward as `G47-6`: the
+cheap discharge is `git clone --filter=blob:none --no-checkout` plus `ls-tree -r | grep -i allergen`, which
+names the FILES without fetching them.** An honest open errand beats a confident guess about a 56,474★ repo.
+
+🥇 **The commercial tier, named because `R101-1` needs it named.** Allergen determination and label compliance
+ship as **products with data behind them**: **Trustwell** (Genesis R&D), **ESHA**, **FoodChain ID**,
+**Decernis**, **Ideagen**, **Access Procure Wizard Evo**, **Kafoodle**, **Nutritics**, **AllerCheck**,
+**Kitchen CUT**. ⚠️ **None of these was verified against its own product page this pass — they are named from
+search summaries and should be treated as a market map, not a specification** (`G47-4`).
+
+🔴 **And the honest correction to `R101-1`'s mechanism.** `media` pass 101 held that permissive supply is ~0
+*because you buy the answer*. **On this plane you do not buy it: Open Food Facts gives it away, for free, at
+1,228★ — under AGPL-3.0.** ⇒ **The constraint is not price, it is the licence regime that DATA attracts.**
+A determination that ships as a dataset lands under AGPL / ODbL / CC-BY-SA far more often than code does, so
+the permissive tier is ~0 whether the dataset is sold or donated (`R47-3`, `intel/trends.md` §6).

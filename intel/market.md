@@ -1984,6 +1984,49 @@ Connecticut **2026-07-01** and Texas **2026-09-01** (devices ≥ **$50** net who
 denying a claim without demonstrable damage from an unauthorised part creates **Magnuson-Moss exposure**.
 ⇒ 🥇 **Sell the warranty-text audit as the compliance deliverable of a right-to-repair engagement.** The
 clocked duty pays for the clockless one — which is `R46-1` turned into a sales motion.
+
+#### Allergen declaration — pass 47 (region: North America)
+
+🥇 **The live clock on this plane is American, it is five months old, and it is the only clock that recruited
+any code.** **California SB 68, the Allergen Disclosure for Dining Experiences (ADDE) Act**, effective
+**2026-07-01**: first-in-the-nation; binds **restaurant chains with 20 or more California locations** offering
+substantially the same menu items; covers the **nine** major allergens (milk, eggs, peanuts, tree nuts, fish,
+shellfish, wheat, soy, sesame); disclosure **on the menu, adjacent to each item, or digitally via QR —
+digital only if a non-digital alternative (chart, grid, booklet) is also offered**; **excludes** compact mobile
+food operations and non-permanent facilities; enforced by **CDPH** and local health agencies.
+
+**The federal layer, by contrast, is two decades old and recruited nothing.** **FALCPA** (2004, compliance
+**2006-01-01**) set the eight major allergens; the **FASTER Act** (signed April 2021) added **sesame as the
+ninth from 2023-01-01**. ⚠️ **FDA's stock-in-commerce position is a compliance trap worth knowing:** food
+already in interstate commerce before 2023, *including product on retail shelves*, **need not be removed or
+relabelled** — so unlabelled-for-sesame stock was lawfully saleable indefinitely.
+
+**The state wave is the forward-looking asset.** Allergen menu-labelling bills are reported moving in
+**Maryland, New Jersey, Illinois, Ohio, Missouri, New York and Michigan**. New Jersey **S3394** (introduced
+**2026-02-09**, Senate Health committee; companion **A4826**) would require written notice of major allergens
+per menu item, in type **at least as prominent as the item's name or price**, via menu, chart/booklet, or QR.
+🔴 **Its first reprint adds a safe harbour: signage reading "Please ask a store associate for allergen
+information" may satisfy the duty.** New Jersey already requires (2019) an allergen-awareness sign and
+manager training.
+
+**Supply, measured 2026-12-13.** `"major food allergen"` — the statutory term itself — returns **0
+repositories**. `FALCPA` returns **3**, one of which is an **Atari Falcon palette demo**
+([PeyloW/falcpal](https://github.com/PeyloW/falcpal), MIT). The two artefacts that do exist were created
+**+5 and +8 days after SB 68 took effect**: [Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator)
+(Apache-2.0, FALCPA Big-9 determination, SARIF 2.1.0 output, **pre-alpha**) and
+[Zrizvi28/Allergen-Information-Infrastructure](https://github.com/Zrizvi28/Allergen-Information-Infrastructure)
+(MIT, *"Supporting NJ S3394"*). **Both at 0★.**
+
+**Opportunity (North America).** 🥇 **This is the one region where the duty's shape matches Globant's client
+shape.** SB 68 binds **20+ location chains** — i.e. enterprise QSR and grocery-foodservice, not single sites.
+The deliverable is a **menu-item → allergen determination service with an evidence trail**, sellable on three
+grounds no competitor currently combines: (1) the only open determination engine is **pre-alpha and
+US-complete but EU-partial**, so hardening it is a bounded, ~weeks-scale piece of work on an Apache-2.0 base;
+(2) SARIF output means allergen violations can be surfaced in **existing CI/code-scanning dashboards**, which
+is a genuinely novel compliance-ops angle; (3) the **multi-state divergence** (nine allergens in California,
+prominence rules in New Jersey, safe harbours that may or may not survive) makes a **per-state rule router**
+the durable asset rather than any one implementation. ⚠️ **Price the safe-harbour risk explicitly:** if the
+NJ-style "ask an associate" carve-out spreads, the labelling product collapses into a training product.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4242,6 +4285,61 @@ three distributions** — `magenxcommerce` carries CopeX's paragraph byte-identi
 its own licence (`R46-6`). 🥇 **The highest-value service is not the renderer: it is proving the notice was
 displayed, in colour, in the right language, on existing stock, from 2026-09-27 onward.** None of the eleven
 repositories does that.
+
+#### Allergen declaration — pass 47 (region: EMEA)
+
+🥇 **Twelve years to the day.** **Regulation (EU) No 1169/2011** (the Food Information to Consumers Regulation)
+became applicable on **2014-12-13** — this pass runs on **2026-12-13**. Its mandatory nutrition declaration
+followed on **2016-12-13**, ten years ago to the day. **This is the oldest fully-applicable retail labelling
+clock this KB has measured, and it is the anniversary itself that makes the plane diagnostic.**
+
+**What Article 21 actually requires, and why it is unusual.** An **Annex II** allergen (the closed list of
+**14**) appearing in the ingredient list must be **emphasised by a typeset that clearly distinguishes it from
+the rest of the list — "such as by means of font, style or background colour."** Where there is no ingredient
+list, the allergen name must be preceded by the word **"contains"**. Where several ingredients derive from one
+Annex II substance, the link must be made clear for **each**. Allergens inside a **compound ingredient** must
+also be emphasised. **Article 44** extends mandatory allergen information to **non-prepacked food**, which is
+what brings restaurants and delis inside the regulation.
+⇒ 🥇 **The load-bearing requirement is TYPOGRAPHIC. The duty is discharged in a typeset.**
+
+**UK, the region's second clock.** The **Food Information (Amendment) (England) Regulations 2019** —
+*"Natasha's Law"*, after Natasha Ednan-Laperouse, who died in 2016 after eating a prepacked baguette
+containing sesame — required **prepacked for direct sale (PPDS)** food to carry a full ingredient list with
+the 14 allergens emphasised, from **2021-10-01**. Before it, allergen information for PPDS could be given
+**verbally**. GOV.UK guidance for England, Wales and Northern Ireland was refreshed **2026-07-17**.
+
+⚠️ **No reform is pending, and vendor claims that one is should be discounted.** Searches surfaced compliance
+vendors asserting a Commission revision of 1169/2011 (allergen-list updates, digital labelling), but **no
+formal proposal was located**, and the position as of 2026 is that **a QR code may NOT replace the physical
+label** for allergens, ingredients or use-by date. **Digital menus can satisfy Art. 44 for non-prepacked
+food**; packaging itself must still carry the text.
+
+**Supply.** `"1169/2011"` = **12 repositories** — the largest exact-citation population on the plane, and all
+of it tiny: [thereforejs/foodlabel](https://github.com/thereforejs/foodlabel) (MIT, 1★),
+🔴 **[Flo0806/lmiv](https://github.com/Flo0806/lmiv) — which EXISTS on GitHub and contains ZERO COMMITS** (§13b), [edoargo1996/etichetta-facile](https://github.com/edoargo1996/etichetta-facile)
+(Italian), [Ludo1377/etiquettepro](https://github.com/Ludo1377/etiquettepro) (French, *générateur
+d'étiquettes INCO*), [daciadining/dacia-meniu](https://github.com/daciadining/dacia-meniu) (Romanian),
+[dushinitspec-ux/allergen-labels](https://github.com/dushinitspec-ux/allergen-labels) (EN/RU/TR/DE),
+[mnemony/Eu1169-calculator](https://github.com/mnemony/Eu1169-calculator) (2019 — **the plane's oldest
+repository**), [rhcompbuilds/Allereasy](https://github.com/rhcompbuilds/Allereasy) (GPL-3.0).
+**The EMEA tier is a set of national-language one-person label generators, every one at 0–1★.**
+
+🥇 **And the typography IS implemented, which refutes this pass's own contrarian prediction.**
+`thereforejs/foodlabel` exposes `highlight: "uppercase" | "bold"` and — the precise part —
+`highlightScope: "name" | "allergen"`, rendering **`ROGGENMEHL`** versus **`ROGGENmehl`**: emphasis on the
+whole ingredient name, or on **the allergenic component inside a compound word**. That second mode is
+Article 21's compound-ingredient clause expressed as an enum. ⚠️ **It offers uppercase and bold only — not
+font, not background colour** — and states *"the library is no legal advice"* and *"it calculates, it never
+guesses."*
+
+**Opportunity (EMEA).** The buyer is a **multi-country grocer or manufacturer**, and the sellable asset is
+**not** the renderer — twelve people have written one. It is (1) the **language matrix**: Art. 21 emphasis must
+be applied to the allergen token *inside* compound words in each national language, which is a
+lexicon problem no repository here solves beyond German and a handful of EN/RU/TR/DE strings; (2) **evidence
+of emphasis** — proving a typeset was applied on every SKU in every market, which is the same
+evidence-of-display gap pass 46 found on guarantee notices and which **none** of the twelve repositories
+addresses; (3) **Art. 44 non-prepacked**, where digital delivery *is* permitted and therefore where an AI
+menu layer is lawful rather than merely convenient. ⚠️ **Do not sell "QR-replaces-label" in EMEA.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6392,6 +6490,61 @@ commercial, visible on GitHub**. A studio building the EMEA notice engine (Patte
 arm for **marginal cost**: the same document model, the same placement and evidence-of-display problem, a
 different fixed string. ⇒ **Quote APAC as an add-on to an EMEA guarantee engagement, never as a standalone
 compliance sale** — because with no clock, nothing forces the buyer's hand.
+
+#### Allergen declaration — pass 47 (region: APAC)
+
+🥇 **APAC is the region that produced the world's quantitative allergen framework and almost none of the
+world's allergen code.** Two findings make it the most interesting region on this plane.
+
+**1. The vocabulary MOVES — Japan.** Japan's Food Labelling Standards carry a **mandatory** allergen list and
+a separate **recommended** list, and the mandatory list has changed three times in four years:
+**walnut** was added by the amendment in force **2023-03-09** with its transition ending **2025-03-31**;
+**cashew nut** was upgraded from recommended to mandatory, finalised **2026-04-01**; **pistachio** has been
+added to the **recommended** list with a transition expected to end **2028-03-31**. The mandatory group was
+**seven** (egg, milk, wheat, buckwheat, peanut, shrimp, crab), became **eight** with walnut, and is now
+**nine** with cashew. ⇒ 🔴 **"Closed vocabulary" does NOT mean "constant vocabulary." Any schema that hard-codes
+an allergen enum is wrong within 24 months in this region.**
+
+**2. The thresholds — Australia/New Zealand, and they are the global reference.** **FSANZ Proposal P1044,
+Plain English Allergen Labelling (PEAL)**, amended Standard **1.2.3**: three-year transition **2021-02-25 →
+2024-02-25**, then a **stock-in-trade** window, now concluded. ⚠️ **Sources disagree by one day on when it
+ended — the Australian Government import notice gives 2026-02-25, the Allergen Bureau and AIFS give
+2026-02-26 (`G47-1`). Do not cite a date to a client without the Food Standards Code itself.** Separately, the
+**Allergen Bureau of Australia and New Zealand** maintains **VITAL** (Voluntary Incidental Trace Allergen
+Labelling), published 2007, at **version 4.0 since mid-2024**, which **adopted the FAO/WHO reference doses**.
+VITAL expresses an **action level** as a combination of an **eliciting dose (ED05 — the dose at which 5% of
+the allergic population may react, in mg of protein)** and the amount of food eaten in one sitting; below the
+reference dose, precautionary labelling is generally unnecessary, above it, it is required.
+⚠️ **It is contested: the Dutch regulator declines to use VITAL reference doses on the stated ground that how
+they were determined is not clear.**
+
+🥇🥇 **And here is the counterexample that constrains `R46-1` from the other side.** The precautionary limb has
+a **live, international, quantitative clock** — the UK FSA needed a position on the **Codex PAL standard
+including ED05 thresholds in time for CCFL in May 2026**, and the UK Committee on Toxicity has formally
+queried ED05 versus ED01. **Supply for it: `"precautionary allergen"` = 0 repositories. Zero.**
+⇒ **A live clock with a quantitative, machine-computable rule produced NO code, while a 12-year-dead EMEA
+clock has twelve implementations.** (`intel/trends.md` §2.)
+
+**Supply.** `"Plain English Allergen Labelling"` = **0 repositories**. The acronym is unsearchable: `PEAL` is
+a substring of *repeal* and *appeal* — censused at **25** occurrences in this KB's own files, **none** of them
+the acronym (credit pass 30, re-measured this pass). **The one genuine APAC artefact on the plane is**
+[pipeworx-io/mcp-hk-food-alerts](https://github.com/pipeworx-io/mcp-hk-food-alerts) (**MIT**, 1,070 B,
+`42501667035e`, created 2026-11-17): an **MCP server over Hong Kong CFS food alerts** — surveillance of
+*failures*, not production of *labels*. Also on-plane and genuinely regional:
+[rohitt1909/allergen-labeling-india](https://github.com/rohitt1909/allergen-labeling-india), an analysis of
+allergen labelling in **Indian** packaged foods built on Open Food Facts data (no licence in root tree).
+📌 **India's own regime (FSSAI labelling regulations) was NOT located in this pass's searches — stated as a
+gap, not as absence (`G47-2`).**
+
+**Opportunity (APAC).** 🥇 **Sell the moving vocabulary, not the label.** The durable deliverable is a
+**versioned, effective-dated allergen-vocabulary service** — allergen sets as *temporal* data with per-country
+commencement dates (walnut 2025-03-31, cashew 2026-04-01, pistachio 2028-03-31, PEAL stock-in-trade
+2026-02-25/26) — because every client with Japanese and ANZ distribution has a schema that silently went
+stale this April. Second: **VITAL/ED05 is arithmetic over a reference dose and a serving size, and there is no
+open implementation of it anywhere**; a quantitative PAL calculator is a small, well-specified, genuinely
+unoccupied build. ⚠️ **But price it as a risk-assessment tool with a named expert in the loop, never as a
+compliance guarantee** — the regulator disagreement on ED05 is live, and the Dutch position shows a buyer can
+be told their threshold is unfounded.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -8729,6 +8882,57 @@ deficiency finding is the lever**: the same engagement that fixes a LatAm storef
 the *termo de garantia* / *póliza* generator as a low-cost, legally grounded module. ⚠️ **But price it as a
 module, never as a compliance-driven sale: no clock exists in either country**, and this pass's central
 result is that **without a clock nobody buys** (`R46-1`).
+
+#### Allergen declaration — pass 47 (region: LATAM)
+
+**LATAM has real, old, specific allergen law and zero repositories implementing it — and unusually, it also
+has published evidence of its own non-compliance.**
+
+**Brazil.** **ANVISA Resolução RDC nº 26/2015**, published in the **DOU nº 125 of 2015-07-03**, applies
+**complementarily to RDC nº 259/2002** (general prepacked labelling) rather than replacing it — so the
+allergen duty and the labelling duty are **two instruments that must be read together**, which is itself a
+modelling constraint. Covered: **wheat, rye, barley, oats and their hybridised strains; crustaceans; eggs;
+fish; peanuts; soy; milks of all mammals; almonds, hazelnuts, cashews, walnuts, pistachios** and other tree
+nuts — and, distinctively, **natural latex**. 🥇 **A precautionary ("pode conter") statement must be based on
+an Allergen Control Program (*Programa de Controle de Alergênicos*)** — i.e. Brazil requires a *process*
+behind the hedge, not merely the words. ⚠️ **No later amending resolution was checked (`G47-3`).**
+
+🔴 **The compliance evidence, and it is the hardest number on this plane.** A peer-reviewed analysis of **303
+products consumed by young children** found **only 33.1% carried the mandatory statement for all allergenic
+ingredients actually present**. **Two thirds non-compliant, on a duty in force since 2016.**
+
+**Mexico.** **NOM-051-SCFI/SSA1-2010**, as modified in 2020 with phases running to a third phase from
+**2025-10-01**, requires allergens to be declared **at the end of the ingredient list**, in visible type,
+introduced by **"CONTIENE:"** or **"PUEDE CONTENER"**, **bolded** — GS1 Mexico's worked example reads
+**`CONTIENE: SOYA (ACEITE)`**. The older *"elaborado en equipo que procesa…"* formulations were replaced by
+this fixed pair of openers.
+
+🥇🥇 **The cross-region incompatibility, stated precisely, because it is the finding a studio can sell.**
+**The EU emphasises the allergen INSIDE the ingredient list (Art. 21, by font/style/background colour).
+Mexico appends a SEPARATE prescribed statement AFTER the list, in bold, opening with one of two fixed words.
+The US permits either a parenthetical after the ingredient name — "natural flavor (sesame)" — or a "Contains"
+statement adjacent to the list.** ⇒ 🔴 **These are not three renderings of one artefact; they are three
+different artefacts over the same fact.** A single `allergens[]` array on a product record satisfies none of
+them without a per-jurisdiction renderer, and **the EU's is the only one that cannot be satisfied by appending
+text at all** — it requires mutating the typeset of an existing string.
+
+**Supply.** `"RDC 26/2015"` = **0 repositories**. Searches in Portuguese and Spanish surfaced regulatory
+summaries, ANVISA's own guidance booklet (*Rotulagem de alimentos alergênicos*, 5th ed. 2017) and academic
+compliance studies — **but no code**. The only Spanish-language on-plane artefact is
+[ivangm123/Don-Kebab-Implementacion](https://github.com/ivangm123/Don-Kebab-Implementacion), a single-venue
+regulatory-compliance audit (no licence in root tree), and it is **EU-facing, not LATAM-facing**.
+⇒ **LATAM is the emptiest region on this plane, and it is empty by measurement, not by omission.**
+
+**Opportunity (LATAM).** 🥇 **The 33.1% figure IS the sales motion, and it is unusually strong because it is
+peer-reviewed rather than vendor-sourced.** A Brazilian grocer or manufacturer can be shown a published
+finding that two thirds of a product category misses a duty that has been in force for a decade, with ANVISA
+guidance and PROCON exposure behind it — this is the rare engagement where the **audit** sells before the
+**build**. Concretely: (1) an **allergen-declaration auditor** over existing product catalogues, which is a
+read-only, low-risk first engagement; (2) the **`CONTIENE:` / `PUEDE CONTENER` renderer for Mexico**, which is
+genuinely trivial code and therefore should be bundled, never quoted; (3) the **Programa de Controle de
+Alergênicos**, which is where the actual money is — Brazil requires a documented control process behind every
+"pode conter", and that is a workflow-and-evidence system, not a label. ⚠️ **Quote LATAM as an audit-led
+engagement; the renderer alone is a week of work and no buyer will pay for it.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -11370,3 +11574,80 @@ licence-blob fingerprints in §7; the farm census in §9.
 | `G46-6` | Australia reg 90: services wording effective 8 or 9 June 2019 |
 | `G46-7` | The verbatim Annex I and reg 90 strings — **primary text, unreachable** |
 | `G46-8` | Whether the `awesome-agentic-commerce` clone cluster is a farm — probe returned 0, not resolved, not claimed |
+
+## Market size — pass 47 addendum: this plane is sized by RECALLS, because it is the one retail duty whose failures are counted in public
+
+Every prior pass has had to warn that a TAM for a compliance plane is not measurable. **This plane is the
+exception, and the reason is that undeclared allergens are the leading cause of food recalls, so the failure
+rate is published by regulators rather than estimated by vendors.**
+
+| Figure | Value | Source grade |
+|---|---|---|
+| Australia: food recalls due to undeclared allergens, 2021–2025 | **197** | 🥇 FSANZ, the regulator's own recall statistics |
+| Australia: most common undeclared allergens | **milk, wheat/gluten, tree nuts** | 🥇 FSANZ |
+| New Zealand, 2025: most frequent undeclared allergen | **milk — 9 recall events** | 🟡 trade press citing NZ data |
+| USA, 2026-08-12 → 2026-11-04: FDA enforcement-report events naming a major allergen | **33**, of which **8** name a label/pack failure, 4 an ingredient carrier, 2 a positive test, **19 unstated** | 🔴 third-party tracker over FDA data, not FDA itself |
+| Brazil: products carrying the mandatory statement for **all** allergens present (303 products for young children) | 🔴 **33.1%** | 🥇 peer-reviewed study |
+| Share of all food recalls attributable to allergens | "approximately 26.2%–34%" | 🔴 uncited industry blog — **do not quote to a client** |
+| UK FSA retail surveillance 2025–26 | PAL "only identified on receipt" in **14 instances** | 🟡 FSA programme report |
+
+⚠️ **The honest framing for a proposal: this plane is not sized in licence revenue, it is sized in AVOIDED
+RECALLS.** A single undeclared-allergen recall carries destruction, logistics, retailer penalties and
+reputational cost; 197 of them in one mid-sized market over four years is the number that justifies a build.
+🔴 **Do not aggregate the rows above into a global total — three of the seven are secondary or uncited, and
+the US and Australian counts are over different windows and different denominators.**
+
+**Retail-wide context gathered this pass, for the general KB rather than this plane** (all consultancy or
+vendor forecasts, directional only): Deloitte reports **38%** of retailers using AI/genAI for demand planning
+and forecasting; NRF cites Gartner that **40%** of enterprise applications will include task-specific AI
+agents by end-2026; TCS puts autonomous decision-making at **24%**; Deloitte APAC estimates **~29%** of
+organisations adopting agentic AI today rising to **~76%** within two years, and KPMG reports **38%** of APAC
+consumers already using AI to shop; Adyen (via MBN) reports **42%** of Mexican consumers using AI assistants
+when shopping, up from **15%** a year earlier; a Google Cloud / R/GA study finds **80%** of major LATAM
+e-commerce platforms show critical deficiencies in technical performance and AI adoption; McKinsey and
+EuroCommerce (survey of 36 retail executives, early 2026) conclude scaling — not experimentation — is now
+European retail's binding constraint. **The EU AI Act's transparency provisions for AI-generated content
+begin applying 2026-08-02**, which is the live horizontal clock over every agent in this KB.
+
+## Regional-insert pointer — pass 47
+
+The four pass-47 regional blocks sit **inside** the single `## Opportunities by region` anchor, at the end of
+each region's own section:
+
+| Region | Block | Line (at time of writing) | One-line finding |
+|---|---|---|---|
+| North America | `#### Allergen declaration — pass 47 (region: North America)` | 1988 | California SB 68 (2026-07-01) is the only clock on the plane that recruited code — and it recruited it within 8 days |
+| EMEA | `#### Allergen declaration — pass 47 (region: EMEA)` | 4289 | Reg. 1169/2011 applicable 2014-12-13, twelve years to the day; the duty is discharged in a TYPESET |
+| APAC | `#### Allergen declaration — pass 47 (region: APAC)` | 6494 | The mandatory vocabulary MOVES (Japan 7→8→9); VITAL/ED05 is the global threshold framework and has zero open implementations |
+| LATAM | `#### Allergen declaration — pass 47 (region: LATAM)` | 8886 | Real law since 2016, zero repositories, and a peer-reviewed 33.1% compliance rate |
+
+`region:` in every pass-47 file's frontmatter remains **Global**, matching the eight-file convention; the
+per-region claims are located by the headings above, each verified by walking **up** to its `###` region
+heading. **4/4 regions searched. 0 regional blocks outside the anchor.**
+
+## Citability & gaps — pass 47 addendum
+
+🔴 **`eur-lex.europa.eu` DOES NOT RESOLVE from this environment — ninth consecutive pass with no primary
+regulator text (`G47-5`).** New this pass: 🔴 **`www.legislation.gov.uk` also does not resolve**, and it is the
+host that actually served the Article 21 wording via search snippets. **On a plane whose central finding is
+the exact statutory phrase "font, style or background colour", every quotation of it is therefore SECONDARY.**
+One allow-listed host would convert this entire pass's EMEA section from secondary to primary.
+
+**Named but NOT verified against a primary source — do not cite to a client without checking:**
+
+| Item | Why it is uncertain |
+|---|---|
+| FSANZ PEAL stock-in-trade end date | 🔴 **Sources disagree: 2026-02-25 (Australian Government import notice) vs 2026-02-26 (Allergen Bureau, AIFS)** (`G47-1`) |
+| India's allergen regime (FSSAI) | Not located in this pass's searches — **a gap, not an absence** (`G47-2`) |
+| Later amendments to ANVISA RDC 26/2015 | Not checked (`G47-3`) |
+| Commercial vendors (Trustwell, ESHA, FoodChain ID, Decernis, Ideagen, Access, Kafoodle, Nutritics, AllerCheck, Kitchen CUT) | Named from search summaries only; **no product page read** (`G47-4`) |
+| Codex CCFL May 2026 outcome on ED05 | **No decision located** — the FSA needed a position *for* that meeting; whether the standard was adopted is unknown |
+| Japan cashew-nut mandatory date (2026-04-01) | From a FARRP regulatory update, not the Consumer Affairs Agency text |
+| Odoo's 65 `allergen` hits | 🔧 **Still unread, open since pass 33** (`G47-6`) |
+| Brazilian VOD/streaming and EU audiovisual items | Not in scope this pass; see `media` pass 101 |
+
+⚠️ **A self-caught error, recorded because the fleet's rule is to publish them.** I searched California's
+statute from memory as **"AB 1799"**. 🔴 **It is SB 68.** The search returned the correct instrument and no
+source mentioned AB 1799 — but had the wrong number returned a plausible-looking result, it would have been
+published. **Never search a statute by a number recalled from memory; search the duty and let the corpus name
+the instrument** (`R47-5`).

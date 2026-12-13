@@ -12,6 +12,51 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 47: a tier of 51 repositories whose maximum star count is 7, on a duty mandatory since 2014 — the star filter is not hiding this tier, there is nothing to hide
+
+**Plane:** the **allergen-DECLARATION duty** (pass 47).
+
+**The cohort, assembled from the union of six on-plane queries and de-duplicated: 51 distinct repositories.**
+
+| Measure | Value |
+|---|---|
+| Distinct on-plane repositories | **51** |
+| Maximum stars, on-plane | 🔴 **7** ([Larryzpl123/ssa_e-dining](https://github.com/Larryzpl123/ssa_e-dining), a school dining-hall platform) |
+| Repositories at **0★** | **45 of 51** |
+| Repositories at 0★ or 1★ | **49 of 51** |
+| Maximum stars on the bare token `allergen` (2,608 repos) | **35** ([dmsl/foodscanner](https://github.com/dmsl/foodscanner)) |
+| **No licence blob / `NONE`** | 🔴 **34 of 51 (67%)** |
+| MIT | 12 · Apache-2.0 1 · GPL-3.0 1 · NOASSERTION 2 |
+| Created in **2026** | **38 of 50 dated (76%)** |
+| Created 2019 / 2024 / 2025 | 1 / 5 / 6 |
+| Pushed within the last 12 months | **40 of 50 (80%)** |
+
+🥇🥇 **`stars:>7` empties this plane completely — 51 repositories to zero.** Pass 45 concluded that *a star
+filter hides a shallow tier*; this plane is the strong form of that and then some. **There is no star
+threshold above 7 at which any allergen-labelling repository survives, and no threshold above 35 at which the
+whole 2,608-repository token survives.** A studio that screens candidate open source at the conventional
+`stars:>50` sees **an empty industry** where 51 live projects exist.
+
+🔴 **And 67% have no licence at all.** The tier is simultaneously **populated and unusable**: Globant can
+build on 13 of 51 repositories, and the 13 sum to 25★ of which 24 are an icon font.
+
+**Creation by month, 2026 (on-plane):** 01 **1** · 03 **5** · 04 **2** · 05 **2** · 06 **2** · 07 **4** ·
+08 **3** · 09 **1** · 10 **7** · 11 **8** · 12 **3**.
+
+⚠️ **Read that honestly: the 2026 bulk does NOT cluster on any legal date.** It rises toward **October–November
+2026**, when nothing happened in allergen law anywhere. Only **4** repositories were created in July 2026, the
+month California SB 68 took effect — and **two of those four are the plane's only jurisdiction-naming
+permissive artefacts** while the other two are a hostel mess-menu app and a plate-costing tool.
+⇒ 🥇 **Two populations, two generators** (`R47-1`, `intel/trends.md` §1).
+
+✅ **The farm gate fired and found NOTHING, and that is a result.** Maximum repositories per owner on-plane =
+**2** ([Therealayus](https://github.com/Therealayus), a frontend/backend pair created the same day — a normal
+split, not a farm). Largest same-day creation cluster = **2**. No paraphrased-description cluster, no
+N-frameworks fan-out. **Passes 41, 45 and 46 each found at least one manufactured-supply farm; pass 47 finds
+none.** I predicted ≥1 and said aloud that predicting zero would be the brave call. **The brave call was
+right and I did not make it** (`47-P9` FAIL). 📌 **Working hypothesis for pass 48: farms target tokens with
+something to sell. A tier whose ceiling is 7★ has no SEO value, so nobody manufactures into it.**
+
 ## 2026-12-13 — pass 46: a regulation that became applicable 77 days ago has eleven implementations; one that has been mandatory for fourteen years has zero
 
 **Plane:** the **consumer warranty-TERMS duty** (pass 46). Infrastructure, protocol and platform repos here;

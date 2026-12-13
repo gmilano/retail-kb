@@ -3584,3 +3584,45 @@ opinion, and plugins when compliance requires a string.**
 since July." That is still true at **2026-07-18**, and `anthropics/commerce-agents` (**3,591★**, pushed
 **2026-12-11**) is now the most active and most-starred agent artefact in this table. **A studio that
 standardised on ACP in Q3 should re-check that assumption before quoting.**
+
+## Added 2026-12-13 (pass 47) — the allergen-DECLARATION plane: every agent on it was built this year for a duty that became binding in 2014, and not one of them has a second user
+
+**Plane:** *this food contains one of a statutorily enumerated set of allergens — which set, must it be
+emphasised inside the ingredient list, and what may a "may contain" statement say?* Pass 33 drew this exact
+boundary and declined to cross it (*"an allergen is a FIELD YOU STORE; a warning seal is a VERDICT"*); this
+pass crosses it and measures the field side.
+
+**Census, `search/repositories`, 2026-12-13.** `allergen` **2,608** · `allergens` **1,770** ·
+`"allergen labelling"` **15** · `"allergen labeling"` **16** · `"allergen declaration"` **2** ·
+`"1169/2011"` **12** · `FALCPA` **3** · `"major food allergen"` **0** ·
+`"Plain English Allergen Labelling"` **0** · `"RDC 26/2015"` **0** · `"Natasha law"` **2** ·
+`"precautionary allergen"` **0**. Invented controls `allergenzzqx` and `"quorvex allergen protocol"` both **0**.
+
+🥇 **The agents on this plane, all verified ALIVE by `git ls-remote` after writing, all licences read as BLOBS
+from the root tree (`P53`), never from a path list or a badge.**
+
+| Agent / skill | Repo | Licence (blob-read) | ★ | Created → pushed | What it actually does |
+|---|---|---|---|---|---|
+| Allergen vs. ingredient validator | [Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator) | **Apache-2.0** — 11,341 B, `453bce2dbc9e` | 0 | 2026-07-06 → 2026-11-30 | **The only DETERMINATION engine on the plane.** Derives allergens from ingredients, flags undeclared ones, warns on declared labels outside the regime's list, models PAL, emits **SARIF 2.1.0** for code scanning. Self-declared **pre-alpha `v0.2.0a0`**; FALCPA Big-9 complete, **EU FIC only partial (wheat→gluten, shellfish→crustaceans)** |
+| School-meal allergen cross-check agent | [sbdnakashima/agentic-star-school-meal-allergen-check-agent](https://github.com/sbdnakashima/agentic-star-school-meal-allergen-check-agent) | **MIT** — 1,074 B, `134983626184` | 0 | 2026-09-25 → 2026-09-25 | Cross-checks school meal plans against supplier allergen declarations |
+| EU 14-allergen menu checker | [domve10/eu-allergen-menu-checker](https://github.com/domve10/eu-allergen-menu-checker) | **MIT** — 1,073 B, `4d7cbd7e9bad` | 0 | 2026-11-02 → 2026-11-02 | Apify Actor detecting the 14 Annex II allergens in menu and dish text |
+| Hong Kong food-alert MCP server | [pipeworx-io/mcp-hk-food-alerts](https://github.com/pipeworx-io/mcp-hk-food-alerts) | **MIT** — 1,070 B, `42501667035e` | 0 | 2026-11-17 → 2026-11-17 | MCP server over Hong Kong CFS (Centre for Food Safety) alerts — **the plane's only genuine APAC artefact** |
+| Restaurant menu allergen/nutrition skill | [kod16-tr/restaurant-menu-allergen-nutrition-compliance](https://github.com/kod16-tr/restaurant-menu-allergen-nutrition-compliance) | **NOASSERTION** — badge unparsed, treat as a QUESTION (`R46-5`) | 0 | 2026-10-28 → 2026-10-28 | Agent Skill surfacing allergens/calories on restaurant menus; already in this KB since pass 33 |
+| On-device label auditor | [atharvac9/-Label-Scanner-](https://github.com/atharvac9/-Label-Scanner-) | **NONE in root tree** | 1 | 2026-08-28 → 2026-09-02 | Offline, on-device packaged-food auditor reading ingredient lists (Kotlin) |
+| Ingredient-scanning consumer agent | [sornambiga-7/ingredientlens-ai](https://github.com/sornambiga-7/ingredientlens-ai) | **NONE in root tree** | 12 | 2026 | AI agent analysing packaged-food ingredient photos — **the highest-starred agent here, and it is consumer-side, not compliance-side** |
+| Allergen label generator (front/back pair) | [Therealayus/allergen-label-generator](https://github.com/Therealayus/allergen-label-generator) | **NONE in root tree** | 0 | 2025-12-20 → 2025-12-20 | Backend generating allergen labels from recipe data |
+
+🔴 **Eight agents, and their combined star count is 13 — of which 12 belong to the one that does not do
+compliance.** The determination engine, the only artefact on the plane that decides rather than displays, has
+**zero stars and says of itself "never treat a clean result as a substitute for a proper allergen program."**
+
+🥇 **The division of labour is explicit and worth copying.** `allergen-validator`'s README names its sibling
+`menu-a11y-engine` as the tool that checks the allergen line is *present and readable*, and says this tool
+checks that the line is *true*. **Presence and truth are two different products** — a distinction the
+commercial tier does not market separately, and the cleanest composition seam on the plane (`Pattern 212`).
+
+⚠️ **`FALCPA` returns 3 repositories and one of them is an Atari demo.**
+[PeyloW/falcpal](https://github.com/PeyloW/falcpal) (**MIT**) is a *"Falcon GEM palette photo compo for
+Sommarhack 2024"*. **The US allergen statute's acronym collides with Atari Falcon palette tooling** — a new
+false friend, and the second acronym trap recorded on this plane after pass 30's `PEAL` ⊂ *repeal* / *appeal*.
+**Do not search this duty by its acronym in either hemisphere.**

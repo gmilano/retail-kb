@@ -5117,3 +5117,58 @@ as **one upstream with three distributions**, not three independent options.
 repository."* **Any prior pass in this KB citing `apache/ofbiz` as the live OFBiz repository is citing a
 redirect notice.** `vendure-ecommerce/vendure` resolved **ALIVE** by `git ls-remote` but did not return in
 the batched `repo:` query, so **its stars and licence are deliberately omitted rather than guessed.**
+
+## Added 2026-12-13 (pass 47) — the allergen-declaration foundations: one AGPL dataset holds 99.9% of the plane's stars, and the entire permissive tier holds one
+
+**Licence metrology, 11 repositories read as BLOBS from the root tree (`P53` steps 2–3), never by path list,
+never from the API badge.** Existence proved by `git ls-remote --exit-code`: **11/11 ALIVE**, invented control
+`zzz-invented/no-such-allergen-repo` **DEAD**.
+
+| Repo | Licence (blob) | Bytes | `sha256₁₂` | ★ | Pushed | Role on the plane |
+|---|---|---|---|---|---|---|
+| [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | **AGPL-3.0** | **34,523** | `0d96a4ff68ad` | **1,228** | 2026-12-13 | The allergen *data* — products, ingredients, allergen tags. In this KB since pass 8 |
+| [Erudus/erudus-icons](https://github.com/Erudus/erudus-icons) | **MIT** | 1,098 | `8ed6c1dba0a0` | **24** | 2026-10-19 | Icon set + font for the 14 allergens and diets, from a real UK food-data company |
+| [Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator) | **Apache-2.0** | **11,341** | `453bce2dbc9e` | 0 | 2026-11-30 | The only determination engine (pre-alpha) |
+| [thereforejs/foodlabel](https://github.com/thereforejs/foodlabel) | **MIT** | 1,074 | `26ec7b1bb6f0` | 1 | 2026-10-24 | Reg. (EU) 1169/2011 label library — **and it implements Art. 21 emphasis** |
+| [Zrizvi28/Allergen-Information-Infrastructure](https://github.com/Zrizvi28/Allergen-Information-Infrastructure) | **MIT** | 1,089 | `188bc8844174` | 0 | 2026-09-14 | Open database of restaurant allergen disclosures (US state law) |
+| [mhonty/AllergenModulePsForEU](https://github.com/mhonty/AllergenModulePsForEU) | **MIT** | 1,071 | `0f5112aa6748` | 0 | 2025-06-03 | PrestaShop allergen tagging, multilingual |
+| [domve10/eu-allergen-menu-checker](https://github.com/domve10/eu-allergen-menu-checker) | **MIT** | 1,073 | `4d7cbd7e9bad` | 0 | 2026-11-02 | Annex II detection in menu text |
+| [SlateGitOrg/allergen-labeler](https://github.com/SlateGitOrg/allergen-labeler) | **MIT** | 1,086 | `960d8443ad64` | 0 | 2026-12-12 | Recipe→label propagation for prepacked food |
+| [sbdnakashima/agentic-star-school-meal-allergen-check-agent](https://github.com/sbdnakashima/agentic-star-school-meal-allergen-check-agent) | **MIT** | 1,074 | `134983626184` | 0 | 2026-09-25 | Supplier-declaration cross-check agent |
+| [pipeworx-io/mcp-hk-food-alerts](https://github.com/pipeworx-io/mcp-hk-food-alerts) | **MIT** | 1,070 | `42501667035e` | 0 | 2026-11-17 | Hong Kong CFS alerts over MCP |
+| [mjtpena/fabric-app-label-bench](https://github.com/mjtpena/fabric-app-label-bench) | **MIT** | 1,075 | `2489ebcaad7e` | 0 | 2026-11-27 | Allergen labels + cross-contact kitchen map as a Microsoft Fabric app |
+
+🔴 **The star arithmetic is the finding.** `openfoodfacts-server` = **1,228★ AGPL-3.0**. The ten permissive
+repositories above sum to **25★**, and **24 of those 25 belong to an icon font**. **The permissive tier that
+actually implements the duty — determination, propagation, Annex II detection, platform tagging — sums to
+exactly 1★.** ⇒ **1,228 : 1** between the copyleft dataset and the permissive implementation tier.
+
+🥇🥇 **NINE MIT specimens, EIGHT distinct byte lengths: 1,070 · 1,071 · 1,073 · 1,074 · 1,074 · 1,075 · 1,086 ·
+1,089 · 1,098.** This is the largest single-pass MIT sample this fleet has taken and it closes the question
+`R45-4` opened: **raw MIT length is a fingerprint, never a licence test.** The 1,098 B specimen
+(`erudus-icons`) opens *"The MIT License (MIT)"* while the others open *"MIT License"* — a different upstream
+template, exactly the cause pass 30 identified for `rust-lang/rust`.
+
+🥇 **And the pair that proves `P53` step 5 in one line:** `thereforejs/foodlabel` and
+`sbdnakashima/agentic-star-…` are **both exactly 1,074 B** and their hashes are `26ec7b1bb6f0` vs
+`134983626184`. **Equal length, different content.** ⇒ **Length collision is not derivation, and a hash probe
+cannot detect derivation either, because the copyright line differs by construction. Shared upstream must be
+tested by SUBSTRING** (`R46-6`, now independently reproduced).
+
+✅ **A free repair to this KB's own records.** `repos/foundations.md` has carried `openfoodfacts-server` at
+**34522 B** since pass 8 while `verticals/solutions.md` carries it at **34523 B**. Blob-read today:
+**34,523 B**, `0d96a4ff68ad`. ⇒ **34522 was one byte low, exactly as pass 44 predicted for every length this
+fleet published before it (`$(…)` strips the trailing newline). The 34523 record is correct; the 34522 record
+is the artefact.** Both are left in place above and below so the correction is auditable rather than silent.
+
+⚠️ **Apache-2.0 measured 11,341 B here**, against the 11,357 / 11,358 / 11,360 this fleet has recorded on
+seven prior files. **A fourth, shorter Apache length ⇒ sixth industry confirming Apache length is not a test
+either.**
+
+🔴 **Do NOT import these for retail allergen work, though a keyword search will surface them.** They are the
+other three senses of the token (§ `intel/trends.md` pass 47 §4):
+[raghavagps/algpred2](https://github.com/raghavagps/algpred2) (**GPL-3.0**, 10★) predicts *allergenic
+proteins* — computational biology, not labelling; [bieniu/ha-zadnego-ale](https://github.com/bieniu/ha-zadnego-ale)
+(**Apache-2.0**, 15★) is a Home Assistant integration for **airborne pollen concentration**;
+[Trustii-team/AllergenChip](https://github.com/Trustii-team/AllergenChip) (**MIT**, 8★) is a **clinical
+allergy-diagnostics** data challenge. All three are real, maintained and completely off-plane.

@@ -12,6 +12,45 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 47: the allergen agents were all built in 2026 for deadlines set in 2006, 2014 and 2016 — and the two best ones were built in the week a Californian statute took effect
+
+**Plane:** the **allergen-DECLARATION duty** (pass 47) — the enumerated allergen set, emphasis inside the
+ingredient list, and precautionary "may contain" wording.
+
+**What is new this week, and it is genuinely this week.**
+[SlateGitOrg/allergen-labeler](https://github.com/SlateGitOrg/allergen-labeler) (**MIT**, 1,086 B,
+`960d8443ad64`) was **created 2026-12-12 — yesterday**: allergen labels for a café group's prepacked food,
+with allergens propagated through recipes. [danial-001/menumint](https://github.com/danial-001/menumint)
+appeared **2026-12-05**, [Patz369/Pan-Pal](https://github.com/Patz369/Pan-Pal) **2026-12-04**.
+🔴 **Three on-plane repositories created in the eleven days before this pass, on a duty that became binding on
+2026-12-13 minus TWELVE YEARS.**
+
+🥇 **The week's real finding is a date coincidence that is not one.** The two most substantive permissive
+artefacts on the entire plane were created **within eight days of each other, and within eight days of
+California SB 68 taking effect on 2026-07-01**:
+
+| Repo | Created | Days after SB 68 | Licence | What it names |
+|---|---|---|---|---|
+| [Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator) | 2026-07-06 | **+5** | Apache-2.0 | FALCPA Big-9 determination, SARIF output |
+| [Zrizvi28/Allergen-Information-Infrastructure](https://github.com/Zrizvi28/Allergen-Information-Infrastructure) | 2026-07-09 | **+8** | MIT (1,089 B, `188bc8844174`) | *"Supporting NJ S3394"* — names a **pending state bill** by number |
+
+**California SB 68, the Allergen Disclosure for Dining Experiences (ADDE) Act**, took effect **2026-07-01**:
+first-in-the-nation, binding on **restaurant chains with 20+ California locations** serving substantially the
+same menu, covering the **nine** major allergens, enforced by **CDPH** and local health agencies. A QR code is
+permitted **only** alongside a non-digital alternative.
+
+⇒ 🥇 **A twelve-year-old EU deadline recruited nobody this week; a five-month-old Californian one recruited
+the only two agents on the plane that name a jurisdiction.** The clock that matters is the newest one, not the
+duty's own.
+
+⚠️ **And the trend to watch into pass 48: the state wave.** Advocacy reporting names allergen menu-labelling
+bills moving in **Maryland, New Jersey, Illinois, Ohio, Missouri, New York and Michigan**. New Jersey's
+**S3394** (introduced 2026-02-09, referred to Senate Health; companion **A4826**) carries a **first-reprint
+safe harbour**: signage reading *"Please ask a store associate for allergen information"* may satisfy the
+duty. 🔴 **If that safe harbour survives, it converts a labelling duty into a staff-training duty and the
+software market for it disappears** — the clearest instance this KB has recorded of a drafting change that
+deletes a product.
+
 ## 2026-12-13 — pass 46: the only agents on the plane attack the limb that needs an OPINION, and the limb that needs a STRING produced plugins instead
 
 **Plane:** the **consumer warranty-TERMS duty** — designation, enumerated disclosures, prescribed wording,

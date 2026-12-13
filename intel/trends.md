@@ -8932,3 +8932,362 @@ not a determination — so the plane cannot discriminate `R101-1` either way, an
 evidence against it.** `R101-1` still has exactly one measurement, `media`'s own, and it remains open. The
 in-industry chain this pass was obliged to answer was pass 45's `R45-1`, and that is what §1 settles.
 **Noise series #199.**
+
+## Added 2026-12-13 (pass 47) — the allergen-declaration plane: pass 46's nomination is answered, and the answer is that a PLANE DOES NOT HAVE A CLOCK — one duty carries seven deadlines from 0.45 to 21 years old, the tier it produced is 76% younger than one year, and its ceiling is 7 stars
+
+**Plane:** *this food contains one of a statutorily enumerated set of allergens — which set, must it be
+emphasised inside the ingredient list, and what may a "may contain" statement say?* Chosen because pass 46
+nominated a **shape** (a duty whose deadline is years past) and withheld the duty, to test `R46-1` — *a star
+filter hides a shallow tier, but only a clock creates one* — against the rival **pulse/cohort** hypothesis.
+
+**Adjacency declared before sealing, because this plane is not virgin.** Pass 33 drew this exact boundary and
+**declined to cross it**: *"an allergen is a FIELD YOU STORE — the part of EU 1169/2011 that is discharged by
+storing and printing a list; a warning seal is a VERDICT."* It measured the verdict side and left an explicit
+unread result — *"Odoo's 65 allergen hits were not read."* This pass measures the field side. Censused before
+searching: `allergen` **29**, `1169/2011` **9**, `Annex II` **29**, `openfoodfacts` **100**, `ANVISA` **28**;
+zero for `FALCPA`, `sesame`, `Natasha`, `peanut`, `gluten`, `RDC 26`, `FSANZ`, `PPDS`.
+
+### 1. 🥇🥇🥇 `T47-1` / `R47-1` The nomination is answered: a plane does not have *a* clock, and the tier is TWO POPULATIONS with two different generators
+
+Pass 46 asked what happens to a tier once the deadline is history. **The question presupposes that a duty has
+one deadline. This one has seven, simultaneously:**
+
+| Instrument | Region | Deadline | Age at 2026-12-13 |
+|---|---|---|---|
+| FALCPA (8 allergens) | North America | 2006-01-01 | **20.9 y** |
+| Reg. (EU) 1169/2011 Art. 21 + Annex II (14) | EMEA | **2014-12-13** | **12.0 y — to the day** |
+| ANVISA RDC 26/2015 | LATAM | 2016-07 | 10.4 y |
+| Food Information (Amendment) (England) 2019, PPDS | EMEA | 2021-10-01 | 5.2 y |
+| FASTER Act — sesame, 9th allergen | North America | 2023-01-01 | 3.95 y |
+| FSANZ P1044 PEAL — transition ends | APAC | 2024-02-25 | 2.8 y |
+| FSANZ PEAL — stock-in-trade ends | APAC | 2026-02-25/26 | 0.8 y |
+| **California SB 68 (ADDE Act)** | North America | **2026-07-01** | **0.45 y** |
+
+**The measured tier: 51 distinct repositories. 38 of 50 dated ones (76%) created in 2026. 40 of 50 (80%)
+pushed within 12 months. Maximum stars: 7. 34 of 51 (67%) carry no licence.**
+
+🥇 **Neither sealed arm fires.** Arm PERSIST required ≥50% pushed in 12 months (**80% ✓**) *and* creation
+spread over ≥6 distinct years (**4 — 2019, 2024, 2025, 2026 ✗**). Arm PULSE required <25% recent pushes
+(**✗**) and creation clustered around a deadline (**✗**). Arm EMPTY required <5 repositories (**✗**).
+**Three arms, no winner — the third consecutive pass in this fleet where the answer is an unnamed shape**
+(pass 100's `Trend 355`, pass 101's `101-P3`/`P4`, now `47-P2`). 🔴 **And the lesson is sharper than "carry a
+third arm": my third arm was EMPTY, a MAGNITUDE arm, when the real variation was in TIME ORIGIN. A third arm
+drawn from the same dimension as the first two is not a third hypothesis.**
+
+🥇🥇 **`R47-1`, the shape that is actually there: the tier is two populations.**
+
+| | **Stratum A — clock-driven** | **Stratum B — ambient** |
+|---|---|---|
+| Size | ~13 (the permissive, jurisdiction-naming set) | ~38 (0★, mostly unlicensed menu/recipe apps) |
+| Names a statute by number? | **Yes** — "FALCPA Big-9", "Reg. 1169/2011 Annex II", "NJ S3394" | No — "allergen info", "allergen labels" |
+| Creation timing | **Clustered on the NEWEST clock**: the two most substantive were created **+5 and +8 days after California SB 68 took effect** | Rises monotonically through 2026 — peak **October (7) and November (8)**, months in which nothing happened in allergen law anywhere |
+| Licence | MIT / Apache-2.0 | 67% none |
+
+⇒ **`R46-1` survives for Stratum A and is SILENT about Stratum B — and Stratum B is 75% of the count.**
+**Any measurement that counts repositories attributes the clock's effect to the wrong population.** This is
+why the fleet's clock tests keep producing ambiguous numbers: a count sums two populations with
+uncorrelated generators. 🔧 **The separator is free and should now be standard: does the repository NAME AN
+INSTRUMENT? If yes it is evidence about law; if no it is evidence about the cost of writing code.**
+
+### 2. 🥇🥇🥇 `T47-2` / `R47-2` The counterexample from the other side: a LIVE, quantitative, international clock with exactly ZERO repositories
+
+The precautionary limb of this very plane carries a live clock. The UK FSA had to settle a position on the
+**Codex PAL standard including ED05 thresholds in time for CCFL in May 2026**; its Committee on Toxicity
+formally queried **ED05 versus ED01**; the **Allergen Bureau's VITAL 4.0** (mid-2024) **adopted the FAO/WHO
+reference doses**, expressing an **action level** from an eliciting dose in **mg of protein** and a serving
+size. **This is more machine-specified than most duties this fleet has measured: a numeric threshold, a
+published reference table, and arithmetic.**
+
+🔴 **`"precautionary allergen"` = 0 repositories. `"may contain"` as a labelling rule: no implementation
+found.**
+
+⇒ 🥇 **A live clock + a computable rule produced NOTHING, while a 12-year-dead clock has twelve
+implementations.** So a clock is **neither necessary nor sufficient**. `R47-2` names what separates them:
+**code appears for duties discharged by PUBLISHING A STRING, and does not appear for duties discharged by a
+JUDGEMENT.** Art. 21 emphasis, "CONTIENE:", a Big-9 cross-check — all are string production, and all have
+code. ED05 risk assessment requires deciding *whether contamination may exceed a dose*, which is a
+professional opinion with liability attached, and it has none. ⚠️ **This also predicts where NOT to sell
+software, which is the commercially useful half.**
+
+### 3. 🥇🥇 `T47-3` The star ceiling is 7, and it kills the "hidden tier" framing for good
+
+**51 on-plane repositories. Maximum 7★** (a school dining-hall platform). **45 at 0★. 49 at 0–1★.** On the
+bare token `allergen` — 2,608 repositories — **the maximum is 35★.**
+
+⇒ **`stars:>7` empties this plane from 51 to zero.** Pass 45 said a star filter *hides* a shallow tier. **On
+this plane there is nothing to hide: the tier has no stars.** A studio screening at the conventional
+`stars:>50` concludes the industry has no open source, when 51 live projects exist — **and would be right
+about adoption while being wrong about existence.** 🥇 **Those are different questions and this plane
+separates them cleanly: EXISTENCE is 51, ADOPTION is 1★ across the whole permissive implementation tier.**
+
+### 4. 🔴🔴 `T47-4` The duty's own noun is polysemous in FOUR senses, and the top ten is wrong in all but two rows
+
+`allergen` = **2,608**. Top ten by stars, adjudicated:
+
+| ★ | Repo | Sense | On-plane for retail labelling? |
+|---|---|---|---|
+| 35 | [dmsl/foodscanner](https://github.com/dmsl/foodscanner) | consumer food analyzer | ✗ |
+| 24 | [Erudus/erudus-icons](https://github.com/Erudus/erudus-icons) | **allergen icon set/font (MIT)** | **✓ display layer** |
+| 15 | [naeohmi/can-i-eat-this](https://github.com/naeohmi/can-i-eat-this) | consumer preferences | ✗ |
+| 15 | [bieniu/ha-zadnego-ale](https://github.com/bieniu/ha-zadnego-ale) | 🔴 **airborne POLLEN concentration** (Home Assistant) | ✗ |
+| 12 | [sornambiga-7/ingredientlens-ai](https://github.com/sornambiga-7/ingredientlens-ai) | consumer scanner | ✗ |
+| 10 | [raghavagps/algpred2](https://github.com/raghavagps/algpred2) | 🔴 **allergenic-PROTEIN prediction** (computational biology) | ✗ |
+| 10 | [dsanchez07/react-allergens](https://github.com/dsanchez07/react-allergens) | **allergen icons, React** | **✓ display layer** |
+| 9 | [2scraper/woolworths-scraper](https://github.com/2scraper/woolworths-scraper) | retail price/data scraper | ~ adjacent |
+| 8 | [Trustii-team/AllergenChip](https://github.com/Trustii-team/AllergenChip) | 🔴 **clinical allergy diagnostics** | ✗ |
+| 8 | [Allergenius/allergenius](https://github.com/Allergenius/allergenius) | allergy tracking app | ✗ |
+
+⇒ **2 of 10 on-plane, and both are ICON SETS — the display layer, never the determination.** The token spans
+**four unrelated domains**: retail labelling, clinical allergy, **environmental pollen**, and **protein
+bioinformatics**. 🥇 **`R35-2` reproduced for the fourth industry, with a new and worse failure mode:
+a polysemous token does not merely add noise, it returns a COHERENT WRONG MARKET.** A buyer searching
+`allergen` finds consumer apps and concludes the opportunity is a scanner.
+
+### 5. 🔴 `T47-5` Two acronym traps on one plane, in opposite hemispheres
+
+**`FALCPA` returns 3 repositories and one is an Atari demo** —
+[PeyloW/falcpal](https://github.com/PeyloW/falcpal), **MIT**, *"Falcon GEM palette photo compo for Sommarhack
+2024"*. **`PEAL` is a substring of *repeal* and *appeal***: censused at **25** occurrences in this KB's own
+files, **none** of them the acronym (credit pass 30, which found 15 and coined the rule; re-measured today at
+25, same cause). ⇒ **Pass 30's rule — never census an acronym, census the phrase the KB would write — now has
+a second, independent confirmation and a cross-hemisphere one. This duty cannot be searched by its acronym in
+either the US or ANZ.**
+
+### 6. 🥇🥇 `T47-6` / `R47-3` `R101-1` gets its second measurement and survives — but its MECHANISM is refuted, because the answer is FREE
+
+`media` pass 101 proposed `R101-1`: *where the regulated decision ships as a cheap commercial dataset,
+permissive supply is ~0 because you BUY the answer.* Pass 46 correctly recorded it as **n = 1 and open**.
+
+**The mass result confirms it.** [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server)
+= **1,228★, AGPL-3.0** (34,523 B, `0d96a4ff68ad`). The ten permissive on-plane repositories sum to **25★**, of
+which **24 belong to an icon font** ⇒ **the permissive tier that implements the duty sums to exactly 1★.**
+**Ratio 1,228 : 1.** And the commercial tier is real and crowded (Trustwell/Genesis R&D, ESHA, FoodChain ID,
+Decernis, Ideagen, Access, Kafoodle, Nutritics, AllerCheck, Kitchen CUT).
+
+🔴 **But the mechanism is wrong. Open Food Facts does not sell the answer — it gives it away.** The barrier is
+not price; it is **AGPL-3.0**. ⇒ 🥇 **`R47-3`: where the regulated decision ships as DATA, the permissive tier
+is ~0 regardless of whether the data is sold or donated — because a determination expressed as a dataset
+attracts the share-alike licence regime (AGPL / ODbL / CC-BY-SA) that datasets attract, which is
+systematically more restrictive than the licence regime code attracts.** `R101-1` and `R47-3` predict the same
+observable and differ in cause, and `R47-3` is the one that survives a free dataset. ⚠️ **`R101-1` is NOT
+dead, but it now has one confirming instance with the wrong mechanism, and a competitor that explains both.**
+
+⚠️ **And its strong form IS falsified: a permissive determination engine exists.**
+[Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator) (**Apache-2.0**, 11,341 B,
+`453bce2dbc9e`) derives allergens from ingredients, flags undeclared ones, models PAL and emits **SARIF
+2.1.0**. It is **0★**, self-declared **pre-alpha `v0.2.0a0`**, **FALCPA-complete and EU-partial**, and says
+*"never treat a clean result as a substitute for a proper allergen program."* **Existence: yes. Adoption:
+zero.** `R101-1` should be restated over **adoption**, not existence — `47-P6` scored **HALF** for exactly
+this reason.
+
+### 7. 🥇🥇🥇 `T47-7` / `R47-4` Licence metrology: nine MIT specimens, eight lengths, and a 1,074-byte collision that settles the derivation question
+
+All licences read as **blobs from the path the root tree named** (`P53` steps 2–3). **11/11 repositories ALIVE
+by `git ls-remote`; invented control DEAD.**
+
+**MIT: 1,070 · 1,071 · 1,073 · 1,074 · 1,074 · 1,075 · 1,086 · 1,089 · 1,098 B** — **nine specimens, eight
+distinct lengths.** The largest single-pass MIT sample this fleet has taken. ⇒ **`R45-4` is settled: raw MIT
+length is a fingerprint, never a test.** The 1,098 B outlier (`erudus-icons`) opens *"The MIT License (MIT)"*
+where the rest open *"MIT License"* — a different upstream template, **the same cause pass 30 diagnosed for
+`rust-lang/rust`, now confirmed on an unrelated specimen.**
+
+🥇 **The collision that proves `P53` step 5 in one line.** `thereforejs/foodlabel` and
+`sbdnakashima/agentic-star-…` are **both exactly 1,074 B**, hashes `26ec7b1bb6f0` vs `134983626184`.
+**Equal length, different bytes.** ⇒ **`R47-4`: length equality is not derivation and hash equality cannot
+detect derivation (the copyright line differs by construction). Shared upstream is a SUBSTRING test** —
+`R46-6`, reproduced independently.
+
+**Apache-2.0 = 11,341 B** against the fleet's 11,357 / 11,358 / 11,360 on seven prior files ⇒ **a fourth
+Apache length, sixth industry confirming Apache length is not a test either.** **AGPL-3.0 = 34,523 B.**
+
+✅ **A free repair to this KB's own records, found by measurement rather than by audit.** `repos/foundations.md`
+has carried `openfoodfacts-server` at **34522 B** since pass 8; `verticals/solutions.md` carries **34523 B**.
+Blob-read today: **34,523**. ⇒ **34522 was one byte low — precisely the `$(…)`-strips-the-trailing-newline
+defect pass 44 predicted for every length published before it. The disagreement inside this KB was itself the
+evidence, and it resolves in favour of the later number.** 🔧 **Where two passes of this KB disagree by one
+byte on the same file, the LARGER number is the correct one.**
+
+### 8. ✅ `T47-8` The farm gate fired and found nothing — and I predicted wrongly, having named the right answer and declined to choose it
+
+Maximum on-plane repositories per owner: **2** (a same-day frontend/backend pair — a normal split). Largest
+same-day creation cluster: **2**. No paraphrased-description fan-out, no N-frameworks pattern.
+**Passes 41, 45 and 46 each found ≥1 manufactured farm. Pass 47 finds none.**
+
+🔴 **`47-P9` FAIL, and the failure is instructive about forecasting, not about farms.** I wrote in the sealed
+envelope: *"the base rate is now high enough that predicting zero would be the brave call, and I am not making
+it."* **I identified the correct answer, labelled it brave, and predicted the base rate instead.**
+⇒ 🔧 **A prediction that names its own braver alternative should make it; otherwise the envelope is measuring
+my risk appetite rather than the world.** 📌 **Hypothesis for pass 48: farms target tokens with something to
+sell, and a tier whose ceiling is 7★ has no SEO value.**
+
+### 9. 🥇🥇 `T47-9` Four regions, four INCOMPATIBLE artefacts over one fact — and only one of them can be satisfied by appending text
+
+| Region | Instrument | The artefact | Mechanically |
+|---|---|---|---|
+| EMEA | Reg. 1169/2011 Art. 21 | allergen **emphasised inside** the ingredient list, *"font, style or background colour"*; `"contains"` where no list exists | 🔴 **mutate the typeset of an existing string** |
+| North America | FALCPA + FASTER Act | parenthetical after the ingredient — *"natural flavor (sesame)"* — **or** a `Contains` statement adjacent to the list | append, either of two forms |
+| LATAM (MX) | NOM-051 | **`CONTIENE:`** or **`PUEDE CONTENER`**, bolded, **at the end of** the ingredient list | append a prescribed opener |
+| LATAM (BR) | RDC 26/2015 | declaration + **"pode conter" must rest on a documented Allergen Control Program** | append **+ a process** |
+| APAC | Japan FLS / FSANZ PEAL | mandatory set that **CHANGES** (JP 7→8→9); PEAL plain-English naming | **a temporal vocabulary** |
+
+⇒ 🥇 **These are not five renderings of one artefact. A single `allergens[]` array satisfies none of them.**
+And the EU's is structurally hardest: **every other region is satisfiable by concatenation; Art. 21 requires
+re-typesetting text that already exists.** That is why the EMEA tier is full of label *generators* and the
+North American tier is full of *checkers* — **the artefact's mechanics, not the market's size, select the
+software shape** (`Pattern 215`).
+
+### 10. 🥇 `T47-10` The closed vocabulary is closed but NOT constant, and Japan proves it three times in four years
+
+Japan's **mandatory** allergen list: **seven** (egg, milk, wheat, buckwheat, peanut, shrimp, crab) → **eight**
+with **walnut** (amendment in force 2023-03-09, transition ended **2025-03-31**) → **nine** with **cashew
+nut** (finalised **2026-04-01**). **Pistachio** is on the **recommended** list with a transition expected to
+end **2028-03-31**. Set sizes across regions **right now**: EMEA **14**, North America **9**, Japan **9
+mandatory** plus a recommended tier, Brazil ~**17 including natural latex**, ANZ under PEAL naming rules.
+
+⇒ 🔴 **Any schema with a hard-coded allergen enum was wrong in Japan as of this April.** The correct model is
+an **effective-dated vocabulary service**, which is also the APAC sales motion (`intel/market.md`, APAC).
+📌 **This is a new entity type for the ontology: a CLOSED SET WITH A COMMENCEMENT DATE PER MEMBER.**
+
+### 11. `T47-11` The regional census — 4/4 searched, two in local languages, gaps written down rather than implied
+
+**North America** ✓ California SB 68, FALCPA, FASTER Act, NJ S3394/A4826, seven-state wave.
+**EMEA** ✓ Reg. 1169/2011 Art. 21/44, Annex II, Natasha's Law PPDS, FSA PAL position, QR limits.
+**APAC** ✓ FSANZ P1044/Standard 1.2.3, VITAL 4.0, Japan FLS, Hong Kong CFS; 🔴 **India not located (`G47-2`)**.
+**LATAM** ✓ searched **in Portuguese** (*rotulagem alergênicos ANVISA*) and **in Spanish** (*NOM-051
+declaración alérgenos*) — ANVISA RDC 26/2015, RDC 259/2002, NOM-051, GS1 Mexico, peer-reviewed 33.1%.
+**No region is silently empty; LATAM is empty of CODE by measurement and full of LAW.**
+
+### 12. `T47-12` Envelope scoring — 6 HIT / 4 FAIL / 2 HALF, id by id, signed errors printed
+
+Sealed **2026-12-13T19:35Z** before the first `WebSearch` and the first `search/repositories`:
+`compose/predictions_pass47.md`, **8,254 B / `sha256₁₂ e72e49ce4710`**, copy held outside the repository.
+
+| id | Result | Detail, with signed error |
+|---|---|---|
+| `47-P1` | 🔴 **FAIL** | Predicted `allergen` ≈ **420**; actual **2,608**. Signed error **−6.21×**. 🥇 **And the diagnosis is the finding: the same prediction is ALSO wrong by +8.2× in the other direction, because the on-plane population is 51.** One number cannot be both a token count and a tier size — see `R47-6` below |
+| `47-P2` | 🔴 **FAIL (no arm)** | PERSIST ✗ (recency ✓ 80%, spread ✗ 4 years), PULSE ✗, EMPTY ✗. **Three arms, no winner** — §1 |
+| `47-P3` | ✅ **HIT (weak)** | Predicted depth non-monotone in deadline age, FALCPA (20.9 y) > PEAL (2.8 y): **3 (really 2, after the Atari false friend) > 0** ✓. Weak because both are ≈ 0 |
+| `47-P4` | 🟡 **PARTIAL 4/5** | `FALCPA` ≤3 → **3** ✓ · `"RDC 26/2015"` = 0 → **0** ✓ · `"Plain English Allergen Labelling"` = 0 → **0** ✓ · `"Natasha law"` ≤2 → **2** ✓ · 🔴 `1169/2011` ≤6 → **12**, signed error **+2.0×** |
+| `47-P5` | ✅ **HIT** | Predicted ≤3/10 on-plane in the bare noun's top ten; actual **2/10**, and both are icon sets |
+| `47-P6` | 🟡 **HALF** | Share-alike dataset carries the mass ✓ (**1,228★ AGPL**, permissive implementation tier **1★**); but a **permissive determination engine exists** ✗ (Apache-2.0, 0★, pre-alpha). `R101-1` survives on adoption, fails on existence, mechanism refuted → `R47-3` |
+| `47-P7` | ✅ **HIT** | Predicted `openfoodfacts-server` ≈ **1,290★**; actual **1,228★**. Signed error **+5.05%** |
+| `47-P8` | ✅ **HIT** | Predicted ≥3 distinct MIT lengths; actual **8**. ⚠️ **My band (1,060–1,090 B) was too narrow — the 1,098 B specimen falls outside it.** Predicted ≥1 repo with no licence; actual **34 of 51** (by API field; the 11 blob-probed all had one) |
+| `47-P9` | 🔴 **FAIL** | Predicted ≥1 farm; **none**. §8 — I named the brave call and declined it |
+| `47-P10` | ✅ **HIT** | LATAM real law + **0** permissive implementations ✓; APAC PEAL tier **0** ✓. ⚠️ **Correction: APAC is not empty overall** — the HK CFS MCP server is a genuine regional artefact |
+| `47-P11` | ✅ **HIT 3/3, with controls** | `eur-lex` **does not resolve** (and newly, nor does `www.legislation.gov.uk`); `gh api repos/{slug}` **refused**; 🥇 **`curl -sI` returned an IDENTICAL `403 Forbidden` for a live repo AND an invented one — a positive and a negative control in one probe, which is the cleanest proof yet that it cannot test existence** |
+| `47-P12` | 🔴 **FAIL (contrarian call lost)** | The requirement **is** typographic ✓, but **open code DOES render it** ✗: `thereforejs/foodlabel` exposes `highlight: uppercase\|bold` and `highlightScope: name\|allergen` — **`ROGGENMEHL` vs `ROGGENmehl`**, i.e. Art. 21's compound-ingredient clause as an enum. It offers no font/colour/background, and disclaims legal advice |
+
+🥇 **`R47-6`, from `47-P1`, and it is the most portable thing in this pass: NEVER state a point estimate on a
+TOKEN COUNT.** A token count measures **polysemy**; a tier size measures **supply**. My single number was
+6.2× too low as a token count and 8.2× too high as a tier size **at the same time**. ⇒ **Predict the ON-PLANE
+POPULATION, and predict the token count only as a ratio to it.** This also repairs `media`'s `R101-2`
+(*a high miss has two causes needing opposite responses*): **the two causes can co-exist in one prediction,
+and then neither response is right — the prediction itself was malformed.**
+
+### 13. 🔴 `T47-13` Gaps — what was searched and what was missing
+
+🔴 **`eur-lex.europa.eu` does not resolve; `www.legislation.gov.uk` does not resolve either.** Ninth
+consecutive pass with no primary regulator text (`G47-5`), and the most expensive it has been: **this pass's
+central EMEA finding IS a statutory phrase** — *"font, style or background colour"* — and every quotation of
+it here is **secondary**.
+**`G47-1`** PEAL stock-in-trade end date: **2026-02-25 vs 2026-02-26**, official import notice against
+Allergen Bureau/AIFS. **`G47-2`** India/FSSAI not located. **`G47-3`** post-2015 amendments to RDC 26/2015
+not checked. **`G47-4`** ten commercial vendors named from search summaries, no product page read.
+**`G47-6`** Odoo's 65 `allergen` hits still unread, **open since pass 33** — the cheap discharge is
+`--filter=blob:none --no-checkout` + `ls-tree -r | grep -i allergen`. **Codex CCFL May 2026 outcome: not
+located.** ⚠️ **Self-caught: I searched California's statute from memory as "AB 1799"; it is SB 68** (`R47-5`
+— never search a statute by a remembered number).
+
+### 13b. 🥇🥇🥇 `T47-14` / `R47-7` The existence probe has THREE states, not two — found by the one URL that failed verification, and it fails in the direction that DELETES real repositories
+
+**Post-write verification caught this; it is recorded as a late finding rather than presented as part of the
+original design.** Of 40 distinct GitHub URLs added this pass, `git ls-remote --exit-code -h` reported **39
+ALIVE / 1 DEAD**. The dead one — [Flo0806/lmiv](https://github.com/Flo0806/lmiv) — **is not dead.**
+
+| Probe | `Flo0806/lmiv` | Verdict |
+|---|---|---|
+| `git ls-remote --exit-code -h` | 🔴 **exit 2**, stdout **0 bytes**, stderr **empty** | reads as DEAD |
+| `git ls-remote --exit-code` (all refs) | **exit 2**, no refs at all | reads as DEAD |
+| `search/repositories` `repo:Flo0806/lmiv` | ✅ **`total_count: 1`** | **EXISTS** |
+| `raw.githubusercontent.com/.../main/README.md` | 404 | inconclusive (no README, or branch not `main`) |
+
+⇒ **It is an EXISTING but EMPTY repository: created, never committed to.** And the three exit codes
+discriminate perfectly, which the fleet has never written down:
+
+```
+exit 0   + refs > 0                      -> EXISTS, has commits          (alive)
+exit 2   + empty stdout + empty stderr   -> EXISTS, ZERO COMMITS         (empty, NOT dead)
+exit 128 + "could not read Username"     -> DOES NOT EXIST, or private   (dead)
+```
+
+🔴 **`R47-7`: `P53` step 1 conflates exit 2 with exit 128 whenever it is used as a success/failure test, and
+that is a FALSE ABSENCE — it drops a real repository out of a tier.** This is the same failure *direction*
+that cost pass 45/46 real MIT code on the licence probe, now found on the **existence** probe, and it is the
+fourth instrument in this fleet to fail by being treated as a binary. 🔧 **Test the EXIT CODE, never the
+exit status.**
+
+⚠️ **And the substantive consequence for this plane: at least one of the twelve `"1169/2011"` repositories
+contains no code at all.** On a tier whose star ceiling is 7, somebody registered the name of an EU
+food-labelling library and wrote nothing — which strengthens §1's Stratum B reading rather than weakening it.
+**The tier is thinner than its own count.**
+
+### 14. 📌 Nomination for pass 48 — test `R47-2` where the duty requires a JUDGEMENT rather than a STRING, and I am naming the shape, not the duty
+
+**`R47-2`** — *code appears for duties discharged by publishing a string, and not for duties discharged by a
+judgement* — is this pass's strongest new claim and it has **one measurement, mine**, from a single plane where
+both limbs happened to co-exist. That is the n = 1 weakness that has killed `R39-1`, `R40-1`, `R41-1`,
+`R42-4`, `R43-1`, `R45-1` and, in its strong form this pass, `R46-1`.
+
+🥇 **The decisive shape: a retail duty with TWO limbs on ONE instrument — one discharged by emitting a
+prescribed artefact, one discharged by forming an assessment — so the comparison is internally controlled and
+no cross-plane confound can explain it.** This pass found that accidentally (declaration vs. ED05
+precautionary labelling); **pass 48 should choose it deliberately.** `R47-2` predicts the string limb carries
+the supply and the judgement limb is empty **even when the judgement limb is the more precisely specified of
+the two** — which is the counter-intuitive part, because ED05 came with a published numeric table and still
+produced zero. 🔴 **If a judgement limb shows real permissive supply while its string limb is empty, `R47-2`
+is dead on its first independent test.**
+
+⚠️ **And test it with the SEPARATOR, not with a count** (`R47-1`): classify each repository by whether it
+**names an instrument**. A raw count will mix clock-driven and ambient supply and return a number that means
+nothing — this pass's 51 repositories are 13 + 38, and the two halves have unrelated causes.
+
+**Do not re-measure** allergen declaration (this pass), warranty terms (46), hallmarking (45), textile fibre
+composition (44), deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40), tax rates
+(39), net quantity (38), reviews (37), product identification (36), fiscal interchange/agentic commerce (34),
+front-of-pack (33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29), pre-market
+registers (28), forced labour (27), POS credit (26), trader traceability (25), occupancy (24), trade funds
+(7, 23), environmental claims (22), food benefit (21), payments (20), ORC (19), recalls (18), metrology (17),
+stored value (16), landed cost (15), fiscal till (14), age-restricted sales (13), accessibility (12), labour
+(11), EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4), retail media (3), store
+(2) or product data (1).
+
+**Eight errands, every one of which cost something this pass:**
+
+1. 🔧🔧🔧 **Predict the ON-PLANE POPULATION, never a token count** (`R47-6`). One malformed number was wrong
+   by −6.2× and +8.2× simultaneously.
+2. 🔧🔧🔧 **A third arm must come from a DIFFERENT DIMENSION than the first two** (§1). My three arms were all
+   about magnitude; the answer was about time origin, so none fired.
+3. 🔧🔧 **Classify supply by whether it NAMES AN INSTRUMENT** before counting it (`R47-1`). It is one read of
+   the description field and it separates two populations with unrelated generators.
+4. 🔧🔧 **If a prediction names its own braver alternative, MAKE IT** (§8). Otherwise the envelope measures
+   risk appetite, not the world.
+5. 🔧 **Never search a statute by a number recalled from memory** (`R47-5`). Search the duty; let the corpus
+   name the instrument.
+6. 🔧 **Where two passes of this KB disagree by one byte, the LARGER number is correct** (§7) — the
+   `$(…)`-strips-the-newline defect, now usable as a repair rule rather than a warning.
+
+7. 🔧🔧🔧 **Test the existence probe's EXIT CODE, not its exit status** (`R47-7`, §13b). `exit 2` means
+   *exists and empty*; `exit 128` means *does not exist*. Treating them alike deletes real repositories.
+8. 🔧🔧🔧 **Never run an unscoped string replacement on an append-only file — assert the occurrence count
+   FIRST.** 🔴 **I changed "Six errands" to "Seven errands" and silently rewrote the identical heading in
+   pass 43's and pass 46's sections**, three modifications where one was intended. Caught only by the
+   `git diff --shortstat` deletion count, which is why that check runs on every pass and why it must run
+   **before** the commit, not after. ⇒ **On an append-only corpus, every edit is either an APPEND or a
+   bug. Edit by asserted line number, or assert `count == 1` and let the assertion kill the run.**
+
+**And the meta-lesson, honoured and passed on for the seventh pass running:** I have named a **shape** — one
+instrument with a string limb and a judgement limb — and deliberately **not** named the duty, the instrument
+or the jurisdiction, because I cannot see the next pass's plane history and a nomination that names an
+example wastes a pass. 🥇 **This pass is again the proof: `media` pass 101 nominated `retail` to measure
+tax-rate determination, which `retail` had already measured at pass 39; pass 46 honoured the meta-lesson,
+changed the example, and that is how this pass reached Art. 21.** **Noise series #200.**
