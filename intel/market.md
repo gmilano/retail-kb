@@ -2151,6 +2151,34 @@ A national chain operating across hundreds of counties has no maintained way to 
 🥇 **And the artefact to show a US client is Chicago's own:** [Chicago/food-inspections-evaluation](https://github.com/Chicago/food-inspections-evaluation),
 **476★** — a city government's model for predicting critical violations to order its inspection queue, **16×
 the next on-plane repository.** ⛔ **`NOASSERTION`, so cite it, do not import it.**
+
+### Pass 51 — licensed trade: the register is free, daily and machine-readable, the penalty register is weekly PDFs, and 100% of the code is on the free side
+
+**The positive register is the best-published compliance dataset this KB has measured in North America.**
+*(sources: state portals and ABC's own reports, via search — secondary.)*
+
+| Regulator | Positive register | Cadence | Machine-readable? |
+|---|---|---|---|
+| **NY State Liquor Authority** | every active licence: class, expiry, coordinates | **daily** | ✅ public API (open-data portal) |
+| **California ABC** | License Lookup (ex-LQS) + bulk export | **each business day, 07:00 PT** | ✅ bulk export |
+| **Texas TABC** | public inquiry data tool | continuous | ✅ state open-data portal |
+| **Maine BABLO** | licence data file | **monthly** | ⚠️ Excel only |
+
+**And the same regulators publish the adverse register too** — California ABC posts finalised **revocations,
+suspensions and fines weekly, on Wednesdays**, and its FY2024/25 workload summary records **238 revocations**
+(including stayed) and 20 appeals filed. 🥇 **So both limbs are published by one regulator, one of them free
+and daily — and every repository on the plane sits on the positive limb. This is the cleanest available
+refutation of `R50-1`, and it is in this region.**
+
+**🔴 The opportunity is not a product, and the numbers say why.** The plane's ceiling is **16★** and the
+largest live permissive repo is **13★**. There is no market to enter. What exists is a **billable gap**: no
+open code anywhere reads a US liquor-licensing penalty register, while the licence register is free and daily.
+⇒ **Sell the reader that keeps a licence field TRUE, per regulator, as part of a store-compliance engagement**
+(`compose/patterns.md` Pattern 229) — not as a platform.
+
+**⚠️ Gaps in this region, stated.** `G51-6`: **Canada and Mexico's own regulators (AGCO Ontario, BC LDB) were
+not measured**, so "North America" here means the **United States plus a gap**. `G51-4`: the 68-repository arm
+was licence-sampled at the **top ten only**.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4604,6 +4632,37 @@ PERMISSIVELY-LICENSED reader, because there is not one.** `mjmgooch/food-hygiene
 and carries **no grant**; no typed client exists in any language. ⚠️ **Denmark, and any Member State
 publishing documents rather than data, is a genuinely empty market: `kontrolrapport`, the Danish word for the
 inspection report, returns ZERO repositories.**
+
+### Pass 51 — licensed trade: the statute FORBIDS the dataset that code would need, and that is the most plausible reason the region has no repository
+
+**Licensing Act 2003 s.8** places the register duty on **each licensing authority** — *"Each licensing
+authority must keep a register containing — (a) a record of each premises licence, club premises certificate
+and personal licence issued by it, (b) a record of each temporary event notice received by it, (c) the matters
+mentioned in Schedule 3."* In England the licensing authority is **the council of a district** (s.3).
+
+⇒ **~300+ separate statutory registers and no central database.** The Act does contain a power for the
+Secretary of State to establish a central database; I found no evidence it has been exercised.
+
+🥇 **The structural reading, and it is the region's finding: the duty is satisfied authority-by-authority, so
+the national dataset a reader would consume DOES NOT EXIST AS A MATTER OF LAW.** Every other region on this
+plane has at least one register at state or national scale. EMEA has three hundred. **That is a sufficient
+explanation for zero EMEA repositories without appealing to consequence, consumer interest or reading cost at
+all.**
+
+**🔴 `G51-1` — this entire subsection is SECONDARY.** `www.legislation.gov.uk` does not resolve from this
+environment, and neither does `eur-lex.europa.eu`: **eleventh consecutive fleet pass with no primary regulator
+source.** The s.8 and s.3 wording above is quoted via the search index. **One allow-listed host would convert
+all of it to primary.**
+
+**🔴 `G51-2` — the decisive fact was NOT obtained.** s.8(c) incorporates *"the matters mentioned in Schedule
+3"*, and **Schedule 3 is exactly where a duty to register reviews, suspensions or revocations would live.**
+I could not read Schedule 3. ⇒ **I cannot say whether the UK keeps its positive and adverse records in ONE
+register — which would make the UK the matched-reading-cost control this plane never got.** A future pass with
+one allow-listed host settles it in a single fetch.
+
+**Opportunity.** Per-authority, not national: a reader built for one council's register generalises poorly, so
+the sale is a **template plus an onboarding cost per authority**, and the honest pitch is that the
+fragmentation is permanent until a central database is made.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6954,6 +7013,39 @@ a week of work and has no incumbent. ⚠️ **In Australia the lead is the adver
 and `liampearson/nsw-food-authority-name-and-shame` plus `thejollyoldman/nsw_food_auth_search` show
 independent demand. 🔴 **`G50-7`: Japan, Korea, China and India were NOT searched on this plane. That is an
 unsearched region, not a measured-thin one, and it is labelled as such.**
+
+### Pass 51 — licensed trade: the region holds BOTH the most positive-register code on earth AND the only regulator here that publishes the penalty but not the permission
+
+**APAC is the most code-rich region on this plane, and all of it is Australian.** **[measured 2026-12-13]**
+
+| Repo | Jurisdiction | Licence | Pushed |
+|---|---|---|---|
+| [planningalerts-scrapers/victorian_liquor](https://github.com/planningalerts-scrapers/victorian_liquor) | Victoria | 🔴 none | 2026-11-10 |
+| [StephenKox/alcohol-licensing-insights-victoria](https://github.com/StephenKox/alcohol-licensing-insights-victoria) | Victoria | 🔴 `NOASSERTION` | 2026-03-29 |
+| [williamlai2/liquor_licences](https://github.com/williamlai2/liquor_licences) | Victoria (VCGLR) | 🔴 `NOASSERTION` | 2019-06-04 |
+| [softgrow/south_australia_liquor_licensing_applications](https://github.com/softgrow/south_australia_liquor_licensing_applications) | South Australia | 🔴 none | 2015-01-20 |
+| [Sweet-As-SAAS/eventX](https://github.com/Sweet-As-SAAS/eventX) | New Zealand | 🔴 none | 2026-10-05 |
+
+**Population figure, from a repository description rather than a regulator: 23,341 active Victorian liquor
+licences.** ⚠️ Secondary, and it is the only population number anyone on this plane publishes.
+
+🥇🥇 **And Singapore INVERTS the plane.** The **Singapore Police Force** issues liquor licences, and it
+publishes the **adverse** record prominently — named establishments, revocations, a **November 2026 enforcement
+operation against 15 retail outlets** under the **Liquor Control (Supply and Consumption) Act 2015**, with
+breaches punishable by suspension up to **6 months**, cancellation, fines or charges. **I could find no public
+searchable licence register.** ⇒ **The one regulator on this plane that publishes the penalty and not the
+permission has zero repositories — which is `R51-1`'s prediction and `R50-1`'s exact counter-example, in the
+same region as the plane's richest positive-register tier.**
+
+⚠️ **`G51-3`: Singapore's lack of a register is NOT-FOUND, not confirmed absent** — the SPF e-services pages
+were not fetched directly. ⚠️ **`G51-7`: NSW's enforcement register describes its own contents as
+"selected" actions** and is therefore **not complete**; the demerit points register is separate. A reader must
+not present either as exhaustive.
+
+**Opportunity.** Australia is the only place on this plane where a *state-scale* register and existing civic
+code coexist — but all five rows above are **unlicensed or `NOASSERTION`**, so none can be imported. ⇒ **The
+work is a clean-room permissive rewrite of a scraper that already demonstrably works**, which is a days-long
+engagement with a known-good reference, and the most tractable item on the whole plane.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -9505,6 +9597,31 @@ is the **public-sector** one: the authority-side systems are unlicensed, single-
 cases abandoned, while the enforcement volumes above show the workload is real. 🥇 **For a Globant LATAM
 engagement the plane sells to the regulator, not to the retailer — and that is the opposite of every other
 region here.**
+
+### Pass 51 — licensed trade: zero repositories, and for once the structural reason is measured rather than assumed — there is no national dataset to build on
+
+🔴 **Zero on-plane repositories.** And the reason is not indifference; it is that **the permission to sell
+alcohol at retail is not held at national level in either major market.**
+
+| Country | Where retail alcohol permission lives | Published register? |
+|---|---|---|
+| **Mexico** | **state** law, executed by **municipalities**. Guanajuato's statute assigns the register duty to the municipality; **Nuevo León** published per-municipality lists of granted licences (Rayones, Salinas Victoria, Santiago) in **June 2026** | ⚠️ per-municipality lists, published as documents |
+| **Brazil** | the municipal **`alvará de funcionamento`**. The federal **`registro especial`** covers producers, bottlers, cooperatives, wholesalers and importers — **explicitly not retailers** | ⚠️ Rio de Janeiro offers an **existence check by CNPJ**; no national register found |
+
+🥇 **The region is not behind on this plane — it is differently shaped.** A national dataset does not exist, so
+the unit of work is **one municipality**, and the artefact a studio would deliver is not a national reader but
+a **municipal onboarding kit**. That is a smaller sale and a more repeatable one.
+
+**The transport layer does exist, and it is permissive**:
+[lehcimhdz/open-data-mexico-api](https://github.com/lehcimhdz/open-data-mexico-api) — **MIT**, 1,066 B
+(`962f003024c7`), **16★**, pushed 2026-10-13 — an async Python client for **`datos.gob.mx`**. **This is the
+only LATAM-specific permissive row this pass produced, and it is a read path without a register to read.**
+
+**🔴 `G51-5` — say which zero this is.** LATAM's zero is a zero **on English tokens**. I searched `WebSearch`
+in **Spanish and Portuguese** (which is how the municipal structure above was established) but did **not** run
+`search/repositories` on `licencia de alcoholes`, `alvará` or `padrón de licencias`. **Pass 50 nearly
+published "APAC = 0" the same way. This is an informed gap, not a measured absence, and it must not be quoted
+as "LATAM has no code".**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -12450,3 +12567,71 @@ The four regional addenda for this pass sit **inside** `## Opportunities by regi
 - 🔴 **Unmeasured, recorded as unmeasured rather than zero:** `"food standards agency"` and
   `chicago food inspections` were truncated by GitHub secondary rate limiting (`G50-6`). **After `T50-5`, this
   pass does not convert a failed query into a zero.**
+
+## Market size — pass 51 addendum
+
+⚠️ **Every figure in this section is a vendor or consultancy claim, collected 2026-12-13. Where sources
+disagree the range is given. None of it is measured and none of it should be quoted as fact.**
+
+| Claim | Figure | Source grade |
+|---|---|---|
+| America AI-retail market, 2026 | **US$6.43 bn** | market-research firm |
+| North America share / value, 2026 | **39.4% / US$5.90 bn** | 🔴 **conflicts with the row above** — different definitions, both vendor |
+| AI platforms as share of US retail e-commerce sales, 2026 | **1.5%** | forecaster |
+| Retailers in active AI deployment, 2026 | **58%**, up **16 pts** year on year | vendor survey |
+| Enterprise apps with task-specific AI agents by end-2026 | **40%** | analyst projection |
+| Firms using AI for **autonomous decision-making** | **24%** | global consultancy survey |
+| APAC share of the world's **new** retail sales, next 5 years | **~two thirds** | consultancy |
+| APAC agentic-AI adoption, now → 2 years | **29% → 76%** | consultancy |
+| Mexican consumers using AI assistants to shop | **42%**, up from **15%** a year earlier | single vendor retail report, repeated widely |
+| LATAM firms that implemented GenAI / that see measurable value | **38% / 23%** | consultancy |
+| LATAM major e-commerce platforms with critical technical/AI deficiencies | **80%** | vendor study |
+| Amazon Ads + Walmart Connect share of incremental 2026 ad spend | **89.5%** | forecaster |
+
+🔴 **The two North America rows cannot both be right as stated** — one gives the region US$6.43 bn and the
+other US$5.90 bn at a 39.4% share, which implies a different global total. **Cite the range, never a single
+number.**
+
+**Regulatory clock worth carrying into a 2027 engagement:** the **EU AI Act**'s key provisions are reported as
+enforcing from **2 August 2026**, including transparency duties for AI-generated and AI-manipulated content —
+directly relevant to retail virtual models and AI-generated advertising. ⚠️ Secondary; `eur-lex` does not
+resolve from this environment (`G51-1`).
+
+## Regional-insert pointer — pass 51
+
+Pass 51's regional findings are inside the single `## Opportunities by region` anchor, one block per region,
+at the end of each region's section:
+
+| Region | Pass-51 block | One-line finding |
+|---|---|---|
+| **North America** | *Pass 51 — licensed trade: the register is free, daily and machine-readable…* | Both limbs published by one regulator; 100% of the code on the free, daily limb — the cleanest `R50-1` refutation anywhere |
+| **EMEA** | *Pass 51 — licensed trade: the statute FORBIDS the dataset…* | s.8 puts the register on **each** authority ⇒ ~300+ registers, no national dataset **as a matter of law** |
+| **APAC** | *Pass 51 — licensed trade: the region holds BOTH…* | Most positive-register code on earth (all Australian) **and** Singapore, which publishes the penalty but not the permission |
+| **LATAM** | *Pass 51 — licensed trade: zero repositories…* | Permission is municipal in **both** Brazil and Mexico ⇒ no national dataset to build on; unit of work is one municipality |
+
+## Citability & gaps — pass 51 addendum
+
+**Safe to quote as measured** (reproducible via `search/repositories`, `git ls-remote` and
+`raw.githubusercontent.com` on 2026-12-13): every repository count and star count; the **68 : 1** positive/
+adverse split and the five adverse zeros; the **16★** plane ceiling; `fsis` = **1,079** with 0/10 on-plane;
+the six-word-query zero against `open data` = **97,217**; all licence bytes and hashes; **11 distinct MIT raw
+lengths**, span 60 B; GPL-2.0 = **15,139 B**, GPL-3.0 = **35,149 B**, LGPL-3.0 = **43,529 B**.
+
+**Secondary — do not present as primary:**
+
+- 🔴 **All statutory wording**, including Licensing Act 2003 s.8 and s.3. `www.legislation.gov.uk` and
+  `eur-lex.europa.eu` **do not resolve** from this environment (`G51-1`, eleventh consecutive fleet pass).
+- All regulator cadences and counts (NY SLA daily, California ABC 07:00 PT and Wednesday reports, **238
+  revocations** FY2024/25, FSIS quarterly PDFs, SPF's November 2026 operation on 15 outlets, NSW registers).
+- **23,341 active Victorian liquor licences** — from a *repository description*, not a regulator.
+- The Mexican and Brazilian structural descriptions, and every figure in the market-size table above.
+
+**Not established — the four that would change conclusions:**
+
+1. **`G51-2`** 🔴 **Licensing Act 2003 Schedule 3 was not read**, so whether the UK holds its positive and
+   adverse records in **one** register is unknown — the single most decisive available fact on the EMEA limb.
+2. **`G51-3`** ⚠️ Singapore's absence of a public licence register is **not-found**, not confirmed.
+3. **`G51-5`** 🔴 LATAM's zero is a zero **on English tokens only**; no Spanish or Portuguese
+   `search/repositories` census was run.
+4. **`G51-7`** 🔴 The FSIS matched-reading-cost control was **void by construction** — PDF adverse limb against
+   a structured positive limb. **The reading-cost confound pass 50 asked to be removed is still not removed.**

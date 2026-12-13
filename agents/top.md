@@ -3848,3 +3848,66 @@ reach for first (`intel/trends.md` §6):
 returns **172** repositories of which **11 of the top 15 are FETAL HEART RATE (FHR)** research. One of them,
 `BlackThompson/NeuroFetalNet`, describes "FHR and **UCP** Impact", where `UCP` is **uterine contraction
 pressure** — ⚠️ **a clinical homonym for this KB's own agentic-commerce flagship token.**
+
+## Pass 51 — the licensed-trade register plane: the whole agent-facing population reads the PERMISSION, and the one that reads the PENALTY is a county statistic
+
+> Plane: alcohol beverage retail licensing — one regulator, a positive register (the licence) and an adverse
+> register (suspension, revocation, discipline). **Every row verified 2026-12-13**: existence by
+> `git ls-remote --exit-code`, stars and last-push from the same `search/repositories` call, licence read **by
+> bytes** from `raw.githubusercontent.com` and adjudicated by `Pattern 226` (first title line + version line,
+> grant sentence only where no title exists). **23 of 23 repos resolved ALIVE; 2 of 2 invented controls DEAD.**
+
+**Read this before using the table.** The plane's ceiling is **16★**. There is no large agent here, and the
+honest finding is that the adverse limb of this duty has **no agent-facing code at all** — five plane-specific
+adverse tokens returned zero (`intel/trends.md` pass 51 §1). The rows below are real and small; they are
+starting points for a municipal engagement, not a market.
+
+### Tier 1 — live and permissive (the only three on the plane)
+
+| Agent / Engine | Repo | License (read by bytes) | Stars | Last push | What it does |
+|---|---|---|---|---|---|
+| boston-liquor-license-tracker | [codeforboston/boston-liquor-license-tracker](https://github.com/codeforboston/boston-liquor-license-tracker) | **MIT** — 1,072 B, `2da2b83e5c3a` | 13 | 2026-12-09 | Makes the **status and process of obtaining** a Boston liquor licence visible to applicants. The plane's largest live permissive repo, pushed four days before this pass |
+| FSIS eligibility control tower | [techric/Cloud-Native-FSIS-Eligibility-Control-Tower---Staying-Ahead-of-the-Unknown-](https://github.com/techric/Cloud-Native-FSIS-Eligibility-Control-Tower---Staying-Ahead-of-the-Unknown-) | **MIT** — 1,064 B, `20acf51ca531` | 0 | 2026-01-13 | Monitors **USDA FSIS establishment eligibility** and detects status changes. 🥇 The only FSIS repo on earth, and it reads the **positive** limb although an **adverse** token found it |
+| spiking-detection-toolkit | [Berry314159/spiking-detection-toolkit](https://github.com/Berry314159/spiking-detection-toolkit) | **MIT** — 1,068 B, `229c84617d2b` | 0 | 2026-09-30 | Joins **alcohol-licensing** data to US police, CAD and EMS records to locate non-consensual drugging. The only repo here that uses the register for a harm signal |
+
+### Tier 2 — on-plane, real, but unlicensed or dormant (read, do not import)
+
+| Agent / Engine | Repo | License | Stars | Last push | Why it is here |
+|---|---|---|---|---|---|
+| CityPredictions | [joelcatapano/CityPredictions](https://github.com/joelcatapano/CityPredictions) | 🔴 **no licence file** | 16 | 2016-07-13 | **The plane's largest repository.** Uses taxis + liquor licences to forecast **rental prices** — the register as an economic feature, not compliance |
+| opening-soon-nyc | [aurelius-enterprises/opening-soon-nyc](https://github.com/aurelius-enterprises/opening-soon-nyc) | 🔴 **no licence file** | 0 | **2026-12-13** | New NYC liquor-licence applications by borough, off `data.ny.gov`. Pushed the **same day** as this pass |
+| alcohol-licensing-insights-victoria | [StephenKox/alcohol-licensing-insights-victoria](https://github.com/StephenKox/alcohol-licensing-insights-victoria) | 🔴 `NOASSERTION` | 0 | 2026-03-29 | Case study over **23,341 active Victorian liquor licences** — the only published population figure on the plane |
+| victorian_liquor | [planningalerts-scrapers/victorian_liquor](https://github.com/planningalerts-scrapers/victorian_liquor) | 🔴 **no licence file** | 1 | 2026-11-10 | Victorian licence **applications** scraper. Part of the platform cohort — see `compose/patterns.md` Pattern 228 |
+| south_australia_liquor_licensing_applications | [softgrow/south_australia_liquor_licensing_applications](https://github.com/softgrow/south_australia_liquor_licensing_applications) | 🔴 **no licence file** | 1 | 2015-01-20 | South Australian licence applications into `planningalerts.org.au` |
+| liquorinfo | [fkh/liquorinfo](https://github.com/fkh/liquorinfo) | 🔴 **no licence file** | 2 | 2014-02-21 | Licence-review data for **NYC community boards** — the register read by the body that objects to it |
+| cic-liquor-licences | [runkelcorey/cic-liquor-licences](https://github.com/runkelcorey/cic-liquor-licences) | **GPL-3.0** — 35,149 B, `3972dc9744f6` | 0 | 2022-07-04 | Licence clustering vs racial divisions in Cambridge, MA. 🔴 Copyleft — see the licence note below |
+| iowa-liquor-store | [blane07/iowa-liquor-store](https://github.com/blane07/iowa-liquor-store) | **MIT** — 1,069 B, `fdd0abf3cccf` | 1 | 2018-04-18 | Store siting from licence data. Permissive but dormant eight years |
+| dataset-ic-bars | [mikecolbert/dataset-ic-bars](https://github.com/mikecolbert/dataset-ic-bars) | 🔴 **no licence file** | 1 | 2024-01-11 | Name + address of every liquor-licence holder in Iowa City |
+| liquor_licences (VCGLR) | [williamlai2/liquor_licences](https://github.com/williamlai2/liquor_licences) | 🔴 `NOASSERTION` | 0 | 2019-06-04 | Victorian VCGLR licence data in Python |
+| liquor-licencing-applications | [jaketclarke/liquor-licencing-applications](https://github.com/jaketclarke/liquor-licencing-applications) | 🔴 `NOASSERTION` | 0 | 2025-07-07 | Applications scraper, platform cohort |
+| maine-bablo | [akatie/maine-bablo](https://github.com/akatie/maine-bablo) | 🔴 **no licence file** | 1 | 2014-11-20 | Maine liquor licensing **rules** as data — rare attempt to encode the rule, not the register |
+| eventX | [Sweet-As-SAAS/eventX](https://github.com/Sweet-As-SAAS/eventX) | 🔴 **no licence file** | 0 | 2026-10-05 | NZ council permit + liquor licence pack from one event description. Hackathon entry (Saasthon 2026) |
+
+### Tier 3 — the adverse limb, in full
+
+| Agent / Engine | Repo | License | Stars | Last push | Why this is the whole tier |
+|---|---|---|---|---|---|
+| liquor-law-arrests | [CT-Data-Collaborative/liquor-law-arrests](https://github.com/CT-Data-Collaborative/liquor-law-arrests) | 🔴 `NOASSERTION` | 0 | 2019-01-11 | Arrests per 10,000 for liquor-law violations. 🥇 **The only repository the adverse limb can claim across five plane-specific tokens — and it reports COUNTY AGGREGATES, so it records no identifiable party at all** |
+
+### 🔴 Do not import — three rows that are on the token but must not become data
+
+| Repo | Why not |
+|---|---|
+| [carlcelinodspnza/liquorlicense-mockup](https://github.com/carlcelinodspnza/liquorlicense-mockup) | 🔴 **Its own description declares the content fabricated**: *"#testimonials contains fabricated placeholder quotes"*. A brokerage mockup, not a licensing artefact |
+| [willowridge1234/new-liquor-license-data-guide](https://github.com/willowridge1234/new-liquor-license-data-guide) | A guide to building **sales lead lists** from licence records. Useful as evidence for `R51-1`, useless as code, `NOASSERTION` |
+| [raglover/AZ-Dept.-of-Liquor-Website](https://github.com/raglover/AZ-Dept.-of-Liquor-Website) | The **Arizona regulator's own website** code, no licence file, untouched since **2009-12-18**. Cite as provenance, never as a dependency |
+
+### Licence notes a studio must carry into the engagement
+
+- **The non-OSI floor on this plane is 84.2%** (16 of 19 rows across both spellings' top tens, measured). Of
+  everything above, exactly **four** repos are permissive and only **three** of those are alive.
+- 🔴 **`runkelcorey/cic-liquor-licences` is GPL-3.0, not AGPL-3.0**, although a substring probe says otherwise:
+  **GPL-3.0's own §13 contains the words "GNU Affero General Public License"**. Adjudicate by the title line
+  plus the version line under it (`Pattern 226`), never by substring.
+- 🔴 **`NOASSERTION` does not mean "no licence"** — it means GitHub could not parse the file. Two of this
+  pass's `NOASSERTION`/unparsed cases resolved cleanly when read by bytes (`intel/trends.md` pass 51 §7).

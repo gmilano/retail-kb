@@ -5377,3 +5377,60 @@ for 4.** The permissive replication is [nd1/DC_RestaurantViolationForecasting](h
 - **No APAC reader outside two countries.** [siewsphone/hawker-finder](https://github.com/siewsphone/hawker-finder)
   (**MIT**) for Singapore and the NSW penalty set for Australia. Japan, Korea, China and India unsearched
   (`G50-7`).
+
+## Pass 51 — the layer the licensed-trade register actually sits on: SODA/CKAN clients, which is why the positive limb has code and the adverse limb has none
+
+> The pass-51 plane (alcohol retail licensing) has **no compliance framework** to build on. What it has is an
+> **open-data transport layer** — and that layer is large, permissive and alive. 🥇 **This is the structural
+> explanation for pass 51 §1: the positive register is published on Socrata/CKAN portals with APIs, so reading
+> it costs one client library; the adverse register is published as weekly PDFs and HTML notices, so reading it
+> costs a parser nobody has written.** All rows verified **2026-12-13** (`git ls-remote` for existence,
+> `search/repositories` for stars and last push, licence read **by bytes** and adjudicated by `Pattern 226`).
+
+### Layer 1 — SODA (Socrata) clients: the transport for every US state licence register
+
+The NY State Liquor Authority, Texas TABC and most US city portals publish on Socrata. One of these libraries
+is the whole read path. **`socrata soda client` → 15 repositories; 5 of the top 5 are MIT.**
+
+| Repo | License (read by bytes) | Stars | Last push | Role |
+|---|---|---|---|---|
+| [afeld/sodapy](https://github.com/afeld/sodapy) | **MIT** — 1,081 B, `568dc0c00223` | 433 | 2026-07-06 | **Python** client for the Socrata Open Data API. The canonical entry point for the whole US positive-register layer |
+| [socrata/soda-ruby](https://github.com/socrata/soda-ruby) | **MIT** — 1,057 B, `544de8d662f6` | 122 | — | **Ruby** client, published by Socrata itself |
+| [CityofSantaMonica/SODA.NET](https://github.com/CityofSantaMonica/SODA.NET) | **MIT** — 1,077 B, `c8f977c32849` | 71 | 2022-08-09 | **.NET** client. 🥇 Maintained by a **city government**, which is the second time this KB has found the best-maintained artefact on a plane owned by a public body |
+| [SebastiaanKlippert/go-soda](https://github.com/SebastiaanKlippert/go-soda) | **MIT** — 1,086 B, `eb89471ff01d` | 49 | 2021-09-26 | **Go** GET client. Right choice for a sidecar that polls a register on a schedule |
+| [allejo/PhpSoda](https://github.com/allejo/PhpSoda) | **MIT** — 1,112 B, `6345c7bc797d` | 17 | 2022-09-30 | **PHP** client — relevant where the client's stack is already WordPress/Laravel |
+| [j3lte/deno-soda](https://github.com/j3lte/deno-soda) | **MIT** — 1,117 B, `84ef3e70f849` | 5 | 2026-06-13 | **Deno/Node** client, the most recently maintained of the set |
+| [mebauer/sodapy-tutorial-nyc-opendata](https://github.com/mebauer/sodapy-tutorial-nyc-opendata) | **MIT** (badge) | 22 | 2024-12-15 | Worked tutorial against **NYC Open Data** — the fastest way to a first licence-register query |
+
+🥇 **`afeld/sodapy` and `xmunoz/sodapy` are ONE project**: identical licence bytes at identical hash
+(1,081 B / `568dc0c00223`). Use `afeld`. Do not publish both as separate dependencies.
+
+### Layer 2 — CKAN clients: the transport for EMEA and LATAM portals, and the licence trap of the layer
+
+| Repo | License (read by bytes) | Stars | Last push | Role |
+|---|---|---|---|---|
+| [lehcimhdz/open-data-mexico-api](https://github.com/lehcimhdz/open-data-mexico-api) | **MIT** — 1,066 B, `962f003024c7` | 16 | 2026-10-13 | 🥇 **The LATAM row.** Unofficial async Python client for **`datos.gob.mx`**. The region has zero on-plane licensing repos, and this is the transport that would carry one |
+| [opendatatrentino/ckan-api-client](https://github.com/opendatatrentino/ckan-api-client) | **BSD-family** — 1,298 B, `a64d9135f238` | 9 | 2016-09-12 | Python CKAN client, permissive, dormant |
+| [datopian/ckan-client-py](https://github.com/datopian/ckan-client-py) | **MIT** (badge; ⚠️ probe found no file — see `G51-9`) | 3 | 2021-01-25 | CKAN SDK with cloud storage. Maintained by a CKAN core vendor |
+| [ckan/ckan](https://github.com/ckan/ckan) | 🔴 **AGPL-3.0** — 2,504 B, `843897bdf5db`, **NOTICE BUNDLE** | — | — | 🔴🔴 **The portal software itself, and the licence trap of this layer.** GitHub badges it `NOASSERTION`; read by bytes it is **AGPL-3.0** with a bundled BSD notice. **Network copyleft — do not host a modified CKAN for a client without legal sign-off** |
+
+### Layer 3 — reading the adverse limb, where no client library exists
+
+The adverse register is PDFs and HTML notices (California ABC weekly reports, FSIS quarterly PDF tables,
+Singapore police media releases). There is no standard for it, so the layer is generic:
+
+| Repo | License (read by bytes) | Role |
+|---|---|---|
+| [xuri/excelize](https://github.com/xuri/excelize) | **BSD-family** — 1,567 B, `0b8e4f8789b8` | Reads the **Excel** files Maine and several states publish monthly. Permissive, actively maintained |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** — 11,906 B, `cbac9a0fde05` | The ERP the licence state would land in. 🔴 Its licence file is **11,906 B**, far outside the fleet's 11,357–11,360 Apache span, because Apache's appendix invites appended notices |
+| [openaustralia/planningalerts-parsers](https://github.com/openaustralia/planningalerts-parsers) | 🔴 **GPL-2.0** — 15,139 B, `1fecaead4597` | The APAC civic-scraper ancestor, **[phased out]** since 2016-02-17. 🔴 Badged GPL-2.0 and it is GPL-2.0 — a **title-only** probe calls it GPL-3.0, because the GPL title is identical across versions |
+
+### 🔴 The three licence facts from this layer that a studio must not get wrong
+
+1. **`ckan/ckan` is AGPL-3.0**, not unlicensed, and the badge says `NOASSERTION`. Hosting a modified CKAN is
+   the single largest licensing risk in a register-reading engagement.
+2. **`odoo/odoo` is LGPL-3.0, not GPL-3.0** — 43,529 B, `abc09dad5f84`. Its own LICENSE explains the
+   confusion: *"the LGPL is a set of additional permissions on top of the GPL, the text of the GPL is
+   included"*. **A licence file that nests another licence cannot be identified by any substring.**
+3. **MIT raw length is not a licence test.** Eleven distinct lengths this pass, span **60 bytes** (1,057 →
+   1,117), every one of them genuine MIT. Use `Pattern 226`.

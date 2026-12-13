@@ -12,6 +12,48 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 51: five adverse tokens return five zeros, the whole agent population reads the PERMISSION, and the one repo that reads the PENALTY counts arrests per 10,000
+
+**Append-only. Newest section on top; everything below is history.**
+
+**The week's measurement.** On the licensed-trade register plane — one regulator, a licence register and a
+disciplinary register — the agent-facing population splits **68 : 1** in favour of the register that grants
+permission. **[measured 2026-12-13]**
+
+| Limb | Best token | Repositories |
+|---|---|---|
+| Positive (the licence) | `liquor license` | **68** |
+| Adverse (penalty/suspension) | `liquor license violation`, `liquor license suspension`, `"disciplinary action" register`, `alcohol enforcement actions`, `liquor enforcement register` | **0, 0, 0, 0, 0** |
+| Adverse, 2-word fallback | `liquor violation` | **1** |
+
+**New and live this week.** Only two rows on this plane were pushed in the last month, and both read the
+positive limb:
+
+| Repo | Licence | Stars | Pushed | Note |
+|---|---|---|---|---|
+| [codeforboston/boston-liquor-license-tracker](https://github.com/codeforboston/boston-liquor-license-tracker) | **MIT** 1,072 B | 13 | **2026-12-09** | The plane's largest live permissive repo — and what it tracks is the **application process**, not compliance |
+| [aurelius-enterprises/opening-soon-nyc](https://github.com/aurelius-enterprises/opening-soon-nyc) | 🔴 none | 0 | **2026-12-13** | New NYC licence applications by borough off `data.ny.gov`, pushed the day of this pass |
+| [planningalerts-scrapers/victorian_liquor](https://github.com/planningalerts-scrapers/victorian_liquor) | 🔴 none | 1 | 2026-11-10 | Victorian applications scraper — part of a five-owner platform cohort (Pattern 228) |
+
+**🥇 The finding of the week.** `R50-1` from pass 50 — *code accumulates where a published artefact records an
+adverse consequence for an identifiable party* — is **REFUTED, in the opposite direction**. And on its own
+wording the supporting population is **exactly zero**: the single adverse-limb repository,
+[CT-Data-Collaborative/liquor-law-arrests](https://github.com/CT-Data-Collaborative/liquor-law-arrests),
+reports **county arrest rates**, so it names no identifiable party at all.
+
+**Replacement (`R51-1`):** code accumulates on a register that is a **useful input to a product that is not
+compliance**. Every on-plane repo is rent forecasting, application-process visibility, civic scraping, "what's
+opening soon", neighbourhood analysis, or a **sales lead list** — not one is compliance software. A licence
+register is a **market map**; a penalty register is **one party's history**.
+
+**🔴 Reality check, published with the ratio.** The plane's ceiling is **16★**
+([joelcatapano/CityPredictions](https://github.com/joelcatapano/CityPredictions), unlicensed, dormant since
+2016). The ratio is real; the market is not there. **Quote both or neither.**
+
+**Agent-facing gap of the week, stated rather than left silent.** `"disciplinary action" register` → **0
+repositories**, and the 2-word control `enforcement register` → **243**, all off-plane. **There is no open
+agent anywhere that reads a retail licensing penalty register** — in any region, under any token tried.
+
 ## 2026-12-13 — pass 50: a 90-repository homework cohort owns 42% of a compliance token, and the only live agent-facing rows on the plane read PENALTIES rather than scores
 
 **Append-only. Newest section on top; everything below is history.**

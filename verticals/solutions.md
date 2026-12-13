@@ -2718,3 +2718,36 @@ read by bytes. See `compose/patterns.md` pass 50 for the wiring.
 carry **no licence file at all** (215 of 276 rows read). The three most useful artefacts on it — Chicago's
 476★ targeting model (`NOASSERTION`), NYC's GraphQL API (no licence) and the Virginia report parser (no
 licence) — **are all unadoptable.** The plane is deep and the adoptable set is roughly 40 rows.
+
+## Pass 51 — licensed trade: the systems that already hold a licence number, and why the vertical layer is the wrong place to put the compliance logic
+
+> On the pass-51 plane the licence is not a document a retailer produces — it is a **field on the store
+> record**, and every system below already has somewhere to put it. **The vertical layer is therefore not
+> where the work is.** What is missing is the **register reader** (`compose/patterns.md` Pattern 229), and that
+> sits beside these platforms, not inside them. Licences below were **read by bytes** and adjudicated by
+> `Pattern 226`, not taken from a badge or a listicle.
+
+| Platform | Repo | License (read by bytes) | Where the licence state goes | Licence trap |
+|---|---|---|---|---|
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** — 11,906 B, `cbac9a0fde05` | `Facility` / `ProductStore` party records; licence number as a `PartyIdentification` type | ✅ None. Permissive, and the only full ERP+CRM+commerce stack here a studio may fork freely |
+| **Odoo** (Community) | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **LGPL-3.0** — 43,529 B, `abc09dad5f84` | `res.partner` + `stock.warehouse`; licence as a custom field or a dedicated model | 🔴🔴 **Badged `NOASSERTION`; it is LGPL-3.0.** Module linking is fine; **copying LGPL code into a proprietary module is not.** And **Enterprise is a different licence entirely** |
+| **CKAN** | [ckan/ckan](https://github.com/ckan/ckan) | 🔴 **AGPL-3.0** — 2,504 B, `843897bdf5db`, NOTICE BUNDLE | Not a retail system — it is the **portal the regulator publishes the register on**, so it is the other end of the pipe | 🔴🔴 **Network copyleft.** Hosting a modified CKAN for a client triggers AGPL §13. The riskiest row in this file |
+
+### 🥇 The finding that should change where a studio puts the effort
+
+The register is machine-readable on the **positive** limb in North America (NY SLA daily API, California ABC
+daily bulk export, Texas TABC portal) and **not machine-readable on the adverse limb anywhere** (California
+ABC posts finalised revocations as **weekly reports**; FSIS posts enforcement as **quarterly PDF tables**;
+Singapore's police publish revocations as **media releases**).
+
+⇒ **A platform customisation that stores a licence number is a one-day job on any of the three rows above.
+The thing a client cannot buy is the reader that keeps that field TRUE over time** — and on the adverse limb
+that reader does not exist in open source, in any region, under any token (five tokens, five zeros, pass 51
+§1). **That asymmetry, not the ERP work, is the engagement.**
+
+### ⚠️ What this file deliberately does not claim
+
+- **No row here is a licensing-compliance product.** There is no open-source liquor-licence management
+  platform; `verticals/` had no candidate to add, so none was invented.
+- Star counts for the three platform rows were **not re-measured this pass** and are deliberately omitted
+  rather than carried forward from an earlier cycle — the licence bytes and hashes above *were* measured today.

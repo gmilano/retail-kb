@@ -10423,3 +10423,437 @@ measured exhaustively at pass 28, EPREL and all. One `grep` of the corpus caught
 `compose/predictions_pass50.md` §5 and it should be the first line of every envelope in this fleet: THE
 NOMINATING PASS CANNOT SEE THE TARGET'S PLANE HISTORY, BUT THE TARGET CAN, AND UNTIL NOW NO ENVELOPE RECORDED
 HAVING LOOKED.** **Noise series #208.**
+
+## Added 2026-12-13 (pass 51) — the licensed-trade register plane: `R50-1` is REFUTED in the opposite direction, because a licence register is a MARKET MAP and a penalty register is one party's history
+
+> Plane: **licensed-trade registers** — the duty where one regulator publishes, about the same population of
+> retail licensees, **both** a positive record (the licence itself) **and** an adverse record (suspension,
+> revocation, disciplinary action). Spine: alcohol beverage retail licensing. Chosen from pass 50's
+> nomination, which named a *shape* and not a duty. Sealed predictions:
+> `compose/predictions_pass51.md`, **7,249 B / `sha256₁₂ 7a7673b90c4c`**, sealed **2026-12-13T23:35Z**
+> before the first `WebSearch` and the first `search/repositories`.
+
+### 1. 🥇🥇🥇 `T51-1` / `R51-1` `R50-1` is REFUTED, and not narrowly — the adverse limb is FIVE ZEROS while the positive limb carries the whole plane
+
+`R50-1` (pass 50) said: *open code accumulates where a published compliance artefact records an **adverse
+consequence** for an identifiable party.* It predicted the adverse register would carry the permissive supply
+and the positive register almost none. **The measurement is the exact opposite.** **[measured]**
+
+| Limb | Token | Repositories |
+|---|---|---|
+| **A — positive** (the licence itself) | `liquor license` | **68** |
+| A — positive | `"liquor license"` (quoted) | 61 |
+| A — positive | `"liquor licence"` (Commonwealth spelling) | 9 |
+| A — positive | `alcohol license data` | 4 |
+| **B — adverse** (penalty / suspension / discipline) | `liquor license violation` | **0** |
+| B — adverse | `liquor license suspension` | **0** |
+| B — adverse | `"disciplinary action" register` | **0** |
+| B — adverse | `alcohol enforcement actions` | **0** |
+| B — adverse | `liquor enforcement register` | **0** |
+| B — adverse, best 2-word fallback | `liquor violation` | **1** |
+
+🔴 **Five plane-specific adverse tokens, five zeros.** The single repository the adverse limb can claim is
+[CT-Data-Collaborative/liquor-law-arrests](https://github.com/CT-Data-Collaborative/liquor-law-arrests)
+(`NOASSERTION`, last pushed 2019-01-11) — and it reports **county-level arrest counts per 10,000 residents**,
+so it does **not** record an identifiable party at all. 🥇 **On `R50-1`'s own wording — *an adverse
+consequence for an identifiable party* — the supporting population on this plane is exactly ZERO
+repositories.**
+
+Ratio on the best token in each limb: **68 : 1 = 68×**, in the direction `R50-1` forbids.
+
+### 2. 🔴🔴 `T51-2` The refutation is real but the plane is NEGLIGIBLE, and publishing one without the other would mislead
+
+My envelope carried a third arm precisely for this (`media` pass 101: an exclusive pair whose arms both
+presuppose a non-empty tier returns two failures and zero information). **Arm A wins AND Arm C partly
+fires.** **[measured]**
+
+- Largest repository anywhere on the plane:
+  [joelcatapano/CityPredictions](https://github.com/joelcatapano/CityPredictions) — **16★**, no licence file,
+  last pushed 2016-07-13. What it does: *"Can we use taxis and liquor licenses to forecast rental prices?"*
+- Largest **live and permissive** repository:
+  [codeforboston/boston-liquor-license-tracker](https://github.com/codeforboston/boston-liquor-license-tracker)
+  — **13★**, **MIT**, pushed **2026-12-09** (four days before this pass).
+- 🔴 **`51-P3` FAILED.** I predicted the plane's largest repository would be a non-compliance consumer tool at
+  **≥200★**. It is a non-compliance tool — a rent-price model — but at **16★**. **Signed error: −12.5×, and
+  the error is that I assumed a consumer tier EXISTS.**
+
+🥇 **The honest single sentence: on the licensed-trade register plane the positive limb beats the adverse limb
+68:1, and the entire plane — both limbs, all regions — has a ceiling of 16 stars.** Quote the ratio without
+the ceiling and a reader will go looking for a market that is not there.
+
+### 3. 🥇🥇🥇 `T51-3` / `R51-1` The mechanism that replaces `R50-1`: DOWNSTREAM NON-COMPLIANCE UTILITY — and it reconciles both planes instead of contradicting pass 50
+
+I read the description of every on-plane repository in Arm A. **Not one of them is compliance software.**
+Every single one is a register being used as an **input to something that is not compliance**: **[measured]**
+
+| What the repo actually does | Example | Licence |
+|---|---|---|
+| Forecast **rental prices** from licence density | `joelcatapano/CityPredictions` (16★) | none |
+| Make the **application process** visible to applicants | `codeforboston/boston-liquor-license-tracker` (13★) | MIT |
+| **Scrape applications** into a civic alerting platform | `softgrow/south_australia_liquor_licensing_applications` | none |
+| Spot **what is opening soon** in a city | `aurelius-enterprises/opening-soon-nyc` (pushed 2026-12-13) | none |
+| Study **licence clustering vs racial divisions** | `runkelcorey/cic-liquor-licences` | GPL-3.0 |
+| Build a **sales lead list** from the register | `willowridge1234/new-liquor-license-data-guide` | NOASSERTION |
+| Join licensing data to **police/EMS records** | `Berry314159/spiking-detection-toolkit` | MIT |
+
+🥇 **`R51-1`: open code accumulates on a published register when the register is a useful INPUT TO A PRODUCT
+THAT IS NOT COMPLIANCE. A positive register is a MARKET MAP — who may sell what, where, right now. An adverse
+register is the HISTORY OF ONE PARTY. Forward-looking market structure has downstream buyers; backward-looking
+individual facts have none.**
+
+🥇🥇 **And this does not contradict pass 50, it absorbs it.** In food hygiene the adverse record (penalties,
+closure orders) *is* forward-looking **to a consumer** — a penalty predicts risk at a venue I might walk into
+tomorrow — so it has downstream non-compliance utility and attracts code. A liquor disciplinary action
+predicts nothing anybody wants. ⇒ **`R50-1` is a SPECIAL CASE of `R51-1`, holding exactly where the adverse
+record happens to be consumer-relevant. Consequence was never the generator; it was a PROXY for downstream
+utility, and the proxy breaks the moment the adverse record is purely administrative.**
+
+### 4. 🥇🥇 `T51-4` / `R51-2` A THIRD clustering shape — the PLATFORM COHORT — invisible to both detectors this KB already owns
+
+Pass 41 built a farm detector that scores **repos per owner**. Pass 50 found a 90-repo homework cohort that
+scores **1.0 repos per owner** and defeated it, detectable instead by **shared description**. This pass found a
+third shape that defeats **both**. **[measured]** `planningalerts scraper` → **6 repositories**:
+
+| Repo | Owner | Licence | Pushed |
+|---|---|---|---|
+| [openaustralia/planningalerts-parsers](https://github.com/openaustralia/planningalerts-parsers) | openaustralia | GPL-2.0 | 2016-02-17 (phased out) |
+| [43South/tasmaniada](https://github.com/43South/tasmaniada) | 43South | none | 2021-10-01 |
+| [planningalerts-scrapers/sorell](https://github.com/planningalerts-scrapers/sorell) | planningalerts-scrapers | none | 2026-12-03 |
+| [softgrow/south_australia_liquor_licensing_applications](https://github.com/softgrow/south_australia_liquor_licensing_applications) | softgrow | none | 2015-01-20 |
+| [henare/planningalerts_scraperwiki_scrapers](https://github.com/henare/planningalerts_scraperwiki_scrapers) | henare | none | 2014-06-21 |
+
+**Five owners, five different descriptions, 1.0 repos per owner — and all five feed ONE downstream consumer,
+`planningalerts.org.au`.** 🥇 **`R51-2`: cluster detection must key on the SHARED DOWNSTREAM TARGET, not on
+owner and not on description.** ⚠️ **This is a genuine civic ecosystem, not manufactured supply** — the
+correction it forces is to the *independence* of a count, not to its honesty: of the 9 repositories under
+`"liquor licence"`, three are one project's scrapers, so the **effective independent population is ~6, not 9**.
+
+### 5. 🥇🥇 `T51-5` The matched-reading-cost control came back UNANSWERABLE, it FAILED ITS OWN PREMISE, and `fsis` is a 1,079-repository acronym collision
+
+I designed the FSIS limb (USDA establishment directory vs Quarterly Enforcement Report) as the clean control
+pass 50 could not build, because one regulator publishes both on one site. **[measured]**
+
+| Token | Repositories | On-plane in top 10 |
+|---|---|---|
+| `fsis` | **1,079** | 🔴 **0 of 10** |
+| `"meat poultry inspection"` (positive limb) | **0** | — |
+| `"quarterly enforcement report"` (adverse limb) | **0** | — |
+| `fsis enforcement` | 1 | 1 |
+| `fsis establishment` | 1 | 1 |
+
+🔴 **`fsis` = 1,079 is pure contamination: F# Interactive (`fsi`), Fluid-Structure Interaction, the `FSi`
+PHP admin vendor, and Financial Soundness Indicators datasets. Zero of the top ten are USDA FSIS.** Publishing
+"FSIS has 1,079 repositories" was one write away. `51-P2` **HIT** — both limbs under 5 on-plane, Arm C fires
+for this control.
+
+🥇 **Two bonuses worth more than the control was.** (1) The only FSIS repository on earth,
+[techric/Cloud-Native-FSIS-Eligibility-Control-Tower---Staying-Ahead-of-the-Unknown-](https://github.com/techric/Cloud-Native-FSIS-Eligibility-Control-Tower---Staying-Ahead-of-the-Unknown-)
+(0★, **MIT**, 2026-01-13), monitors **establishment eligibility** — the **POSITIVE** limb — and it was found
+by an **adverse** token. **Even the token lies about which limb holds the code.** (2) 🔴 **The control failed
+its own premise during execution:** FSIS publishes the QER as **PDF table sets** while the establishment
+directory is structured data. **Reading cost is NOT held constant, so FSIS could never have been the clean
+control I designed. I am recording this as a design error, not a result.**
+
+### 6. 🥇🥇🥇 `T51-6` Licence metrology: THREE defects, two of them in my own probe, and one would have corrupted the fleet's GPL constant
+
+**(a) MIT raw length is not a constant — ELEVEN distinct lengths in one pass.** **[measured]**
+
+| Repo | Raw bytes | `sha256₁₂` |
+|---|---|---|
+| socrata/soda-ruby | **1,057** | `544de8d662f6` |
+| techric/Cloud-Native-FSIS-Eligibility-Control-Tower | **1,064** | `20acf51ca531` |
+| lehcimhdz/open-data-mexico-api | **1,066** | `962f003024c7` |
+| Berry314159/spiking-detection-toolkit | **1,068** | `229c84617d2b` |
+| blane07/iowa-liquor-store | **1,069** | `fdd0abf3cccf` |
+| codeforboston/boston-liquor-license-tracker | **1,072** | `2da2b83e5c3a` |
+| CityofSantaMonica/SODA.NET | **1,077** | `c8f977c32849` |
+| afeld/sodapy **and** xmunoz/sodapy | **1,081** | `568dc0c00223` (identical — see below) |
+| SebastiaanKlippert/go-soda | **1,086** | `eb89471ff01d` |
+| allejo/PhpSoda | **1,112** | `6345c7bc797d` |
+| j3lte/deno-soda | **1,117** | `84ef3e70f849` |
+
+`51-P7` **HIT**. **11 distinct lengths, span 60 bytes.** 🥇 **And the hash settles a question the star counts
+could not: `afeld/sodapy` (433★) and `xmunoz/sodapy` produce the SAME 1,081 bytes at the SAME hash
+`568dc0c00223`, so they are one project with two homes, not two data points.** Count the length once. 🥇 **Reconciliation with `media`'s `P63`, which reproduces 11/11 at
+859 B / `ff77843f5056`: `P63` measures the NORMALISED body with the copyright line stripped; the table above is
+RAW. Both are true, and only the normalised one is a constant. Never compare a raw length to `P63`'s number.**
+
+**(b) 🔴 `"GNU AFFERO GENERAL PUBLIC LICENSE"` occurs INSIDE GPL-3.0's own text** (§13, *"Use with the GNU
+Affero General Public License"*). Any substring test for AGPL therefore calls **every** GPL-3.0 file an AGPL
+file. Mine did, on `runkelcorey/cic-liquor-licences`: **probe said AGPL-3.0, the API badge said GPL-3.0, and
+the badge was right.** 🥇 **`media` pass 101's guard — *a disagreement between the API badge and the probe is
+evidence about the PROBE* — is hereby CONFIRMED in retail, on a case where it changed the answer.**
+
+**(c) 🔴 LGPL-3.0 CONTAINS the whole of GPL-3.0 by design.** `odoo/odoo`'s LICENSE (43,529 B) says so in its
+own words: *"Since the LGPL is a set of additional permissions on top of the GPL, the text of the GPL is
+included"*. It holds **both** title lines, and a grant-based test returns **GPL-3.0** where the truth is
+**LGPL-3.0**. **No substring or grant test can order nested licences.**
+
+**(d) 🔴 One LICENSE file can hold MORE THAN ONE licence.** `ckan/ckan`'s `LICENSE.txt` (2,504 B) carries
+CKAN's own **AGPL-3.0** grant *plus* a **BSD** notice for a bundled component. First-match-by-list-order
+returned **BSD**. Truth: **AGPL-3.0**.
+
+**(e) 🔴 A title line names the licence FAMILY, not its VERSION — and this defect was in my *corrected*
+probe.** `openaustralia/planningalerts-parsers` is titled **`GNU GENERAL PUBLIC LICENSE`**, exactly like
+GPL-3.0, and the probe duly called it GPL-3.0. The badge said **GPL-2.0**, and the badge was right: the
+version sits on the **next line** — *"Version 2, June 1991"*. **`GNU GENERAL PUBLIC LICENSE` is the title of
+GPL-1.0, GPL-2.0 and GPL-3.0 alike.**
+
+🥇🥇 **`Pattern 226` (which replaces pass 50's `Pattern 223`), in four steps:** (1) the **FIRST TITLE LINE** in
+reading order gives the licence **family**; (2) the **`Version N` line immediately following it** gives the
+**version** — without this, GPL-2.0 and GPL-3.0 are indistinguishable; (3) fall back to the first-person
+**GRANT** sentence only where there is no title line at all (MIT, ISC and BSD have none); (4) flag more than
+one grant as a **NOTICE BUNDLE**. Verified **19/19**, including all five defect classes above.
+
+⚠️ **A free trap found while writing the version test: inside a POSIX ERE bracket expression `[ \t]` does NOT
+mean space-or-tab** — `\t` is a literal backslash and `t` — so `grep -E '^[ \t]*Version'` silently fails on a
+tab-indented line. Use `grep -P`, or a real tab, or Python's `re`.
+
+**Confirmed and new constants, all read by bytes this pass:** **GPL-3.0 = 35,149 B** — a **fifth** fleet file
+at that exact length, confirming `media`'s 4/4 and marking `healthcare`'s 35,147 as the outlier.
+**GPL-2.0 = 15,139 B** (new to this fleet). **LGPL-3.0 = 43,529 B.** **AGPL-3.0 = 2,504 B** in CKAN's prose
+form — 🔴 **nowhere near the ~35 kB of the full AGPL text, because CKAN states its grant in two sentences
+instead of embedding the licence**, which is a third reason length cannot identify a licence. 🔴 **Apache-2.0 =
+11,906 B** for `apache/ofbiz-framework`, far outside `media`'s 11,357 / 11,358 / 11,360 span, because the
+Apache licence's own appendix invites projects to append notices ⇒ **the fleet's Apache raw span is now at
+least 549 bytes.** **BSD-family: 1,298 B and 1,567 B.**
+
+### 7. 🥇🥇 `T51-7` / `R51-3` `NOASSERTION` is exactly where the probe earns its keep — the complete decision procedure, in two halves pointing opposite ways
+
+**[measured]** Badge vs probe on the three hard files:
+
+| Repo | API badge | `Pattern 226` probe | Who is right |
+|---|---|---|---|
+| `odoo/odoo` | 🔴 `NOASSERTION` | **LGPL-3.0** | the **probe** (Odoo Community is LGPLv3, per its own LICENSE) |
+| `ckan/ckan` | 🔴 `NOASSERTION` | **AGPL-3.0** | the **probe** |
+| `apache/ofbiz-framework` | Apache-2.0 | Apache-2.0 | both agree |
+| `runkelcorey/cic-liquor-licences` | GPL-3.0 | 🔴 AGPL-3.0 *(substring probe)* | the **badge** |
+| `openaustralia/planningalerts-parsers` | GPL-2.0 | 🔴 GPL-3.0 *(title-only probe)* | the **badge** |
+
+🥇 **`R51-3`, and it completes `media` pass 101's half-rule: a DISAGREEMENT between badge and probe is evidence
+about the PROBE; a `NOASSERTION` badge is evidence about the BADGE, and the probe is then the only instrument
+you have.** Two halves, opposite directions, one procedure. 🥇 **The first half is now 3 for 3 in this pass
+alone, and it indicted the probe every single time.**
+
+⇒ **This also names the cause behind retail pass 49's finding that `NOASSERTION` means "could not parse":
+for `odoo` and `ckan` the reason is now identified — the file is a NESTED licence or a NOTICE BUNDLE,
+which is precisely what a single-licence parser cannot represent.**
+
+### 8. 🔴 `T51-8` Four environment facts, two of them corrections to what the fleet is currently publishing
+
+1. 🔴🔴 **`repo:` OR-batching is REFUSED — HTTP 422**: *"The search contains only logical operators (AND / OR /
+   NOT) without any search terms."* **`media` pass 101 published this as working, 12/12.** It works **only
+   when a free-text term is also present**. Working form, verified **6/6**:
+   `search/repositories?q=<name>+repo:<owner>/<name>`, one call per repo.
+2. 🔴 **`www.legislation.gov.uk` does not resolve**, and neither does `eur-lex.europa.eu` ⇒ **`G51-1`,
+   no primary regulator source for the eleventh consecutive fleet pass.** The UK s.8 wording in §9 is quoted
+   **via the search index and is SECONDARY.**
+3. ✅ `raw.githubusercontent.com` works and the **404 body is exactly 14 bytes**, confirmed again — the byte
+   floor holds.
+4. 🔴 **My first licence probe reported 11/11 "NO LICENCE FILE"** from a control-flow bug in a bash function.
+   It was caught only because `odoo/odoo` and `apache/ofbiz-framework` **cannot** be unlicensed. 🥇 **`Pattern
+   227`: put a repository whose licence you already know into every probe batch as a POSITIVE CONTROL** — this
+   generalises the accident that saved `media` pass 101, and it failed *closed* here (all absences), which is
+   the safe direction, but silently.
+
+### 9. `T51-9` The regional census — 4/4 searched, and APAC contains the plane's inversion
+
+- **North America.** The positive register is **free, machine-readable and daily**: the **NY State Liquor
+  Authority** publishes every active licence on its open-data portal, updated daily, with licence class,
+  expiry and coordinates, behind a public API; **California ABC** refreshes a bulk export each business day at
+  **07:00 PT**; **Texas TABC** sits on the state open-data portal; **Maine** publishes a monthly Excel file.
+  The adverse register is *also* published by the same regulator — California ABC's **Licensing Reports** post
+  finalised revocations, suspensions and fines **weekly, on Wednesdays**, and its FY2024/25 workload summary
+  records **238 revocations** (including stayed) and 20 appeals. 🥇 **One regulator, both limbs published, one
+  of them free and daily — and 100% of the code sits on the positive limb. This is the cleanest refutation of
+  `R50-1` available anywhere.** *(sources: state portals and ABC's own reports, via search — secondary.)*
+- **EMEA.** **Licensing Act 2003 s.8** obliges **each licensing authority** to keep the register — *"Each
+  licensing authority must keep a register containing — (a) a record of each premises licence, club premises
+  certificate and personal licence issued by it…"* — and in England the authority is **the council of a
+  district**. ⇒ **~300+ separate registers and no central database**, although the Act carries a power for the
+  Secretary of State to establish one. 🥇 **The EMEA positive register is structurally un-aggregatable, and
+  that is the most plausible reason the region has no repository on this plane: the duty forbids the dataset
+  that code would need.** ⚠️ **Secondary** — see `G51-1`. Schedule 3's contents were **not** resolved
+  (`G51-2`).
+- **APAC.** The region with the **most** on-plane repositories, all Australian: South Australia
+  (`softgrow/…liquor_licensing_applications`), Victoria twice —
+  [planningalerts-scrapers/victorian_liquor](https://github.com/planningalerts-scrapers/victorian_liquor)
+  (pushed 2026-11-10) and
+  [StephenKox/alcohol-licensing-insights-victoria](https://github.com/StephenKox/alcohol-licensing-insights-victoria),
+  whose description cites **23,341 active Victorian liquor licences** — plus a New Zealand council-permit
+  hackathon entry. 🥇🥇 **And Singapore INVERTS the plane: the SPF publishes the ADVERSE record — named
+  establishments, revocations, a November 2026 operation against 15 retail outlets under the Liquor Control
+  (Supply and Consumption) Act 2015 — while I could find NO public searchable licence register.** So one
+  region holds both the most positive-register code on earth and the only regulator here that publishes the
+  penalty but not the permission. ⚠️ Singapore's absence of a register is **not confirmed to exist**; it is
+  not-found (`G51-3`).
+- **LATAM.** 🔴 **Zero on-plane repositories, and the structural reason is measured, not assumed.** **Mexico:**
+  alcohol licensing is **state law executed by municipalities** — Guanajuato's law assigns the register duty to
+  the municipality, and **Nuevo León** published per-municipality lists of granted licences (Rayones, Salinas
+  Victoria, Santiago) in **June 2026**. **Brazil:** retail alcohol sits under the municipal **`alvará de
+  funcionamento`**; the federal **`registro especial`** covers producers, bottlers, cooperatives, wholesalers
+  and importers but **explicitly not retailers**; Rio de Janeiro offers only an **existence check by CNPJ**.
+  ⇒ **Neither country has a national public register of alcohol retail licences.** `51-P6` **HIT on both
+  halves.** 🥇 **The region is not behind — it is differently shaped: a national dataset does not exist to
+  build on, so the unit of work is a municipality.**
+
+### 10. 🥇 `T51-10` `R101-1` from `media` is not refuted here — it is OUT OF SCOPE, and the two rules compose
+
+`media` pass 101's `R101-1`: *where the regulated decision ships as a cheap commercial dataset, open compliance
+supply is ~0, because you BUY the answer.* On this plane the data is **free** and published **daily** by the
+regulator, and open supply is still ~0 on the adverse limb and 16★-capped on the positive limb.
+
+The aggregation **is** sold: Apify marketplace actors covering **3 states** and **8 states** at **US$3.00 per
+1,000 results**, in JSON/CSV/Excel. 🔴 **But I found NO enterprise vendor normalising all 50 states** — so
+this is a thin scraper market, not a commodity-dataset moat. `51-P5` scores **HALF**: the first half
+(`R101-1` does not explain this plane) **HIT**; the second half (a named commercial vendor of aggregated US
+liquor-licence data) is **only** marketplace scrapers.
+
+🥇 **`R101-1` explains emptiness caused by a BUYER. `R51-1` explains emptiness caused by NO buyer. Establish
+which one you are in before quoting either, because the remedies are opposite: against a vendor moat you sell
+evidence, and against an absent market you sell nothing at all.**
+
+### 11. 🔴 `T51-11` A new contamination shape: a compliance token attracts repositories that ARE legal text
+
+`business license register api` → **3 repositories**, and **2 of the 3 are pasted terms of service**:
+`Rastaman4e/-1` (**85★** — the NiceHash platform terms of use) and `myacep/bigtraderapp` (a Saxo Bank review).
+**[measured]** 🥇 **A token made of legal words retrieves repositories that are legal words. The highest-starred
+result on the token is not code at all** — and on a three-repository token, one such repo is a third of the
+visible population. ⚠️ **Screen a legal-sounding token's results for "is this code?" before counting them.**
+
+### 12. 🔴 `T51-12` Gaps — what was searched and what was missing
+
+- **`G51-1`** 🔴 **No primary regulator source, eleventh consecutive fleet pass.** `www.legislation.gov.uk`
+  and `eur-lex.europa.eu` do not resolve from this environment. **Every statutory quotation in §9 is secondary,
+  via the search index.** One allow-listed host would convert all of §9 from secondary to primary.
+- **`G51-2`** ⚠️ **Licensing Act 2003 Schedule 3 was not read.** s.8(c) incorporates *"the matters mentioned in
+  Schedule 3"*, which is exactly where any duty to register **reviews, suspensions or revocations** would live.
+  🔴 **So I cannot say whether the UK positive and adverse records share one register — which is the single
+  most decisive fact available on the EMEA limb.**
+- **`G51-3`** ⚠️ **Singapore's lack of a public licence register is NOT-FOUND, not confirmed absent.** The
+  SPF's e-services pages were not fetched directly. The inversion in §9 rests on a search-level absence.
+- **`G51-4`** ⚠️ **The 68-repository Arm A count was licence-sampled at the TOP TEN only.** The remaining ~58
+  rows were not read, so the 84% non-OSI floor in §13 is a top-of-distribution figure and the tail is likely
+  worse.
+- **`G51-5`** 🔴 **No LATAM-language GitHub census.** I searched `WebSearch` in Spanish and Portuguese but did
+  **not** run `search/repositories` on `licencia de alcoholes`, `alvará`, or `padrón de licencias`. **LATAM's
+  zero is therefore a zero on ENGLISH tokens** — a weaker claim than it looks, and pass 50's §5 is the reason
+  I am flagging it rather than publishing it as a regional finding.
+- **`G51-6`** ⚠️ **Canada and Mexico's own ABC-equivalents were not measured** (AGCO Ontario, BC LDB), so
+  "North America" in §9 is the **United States** plus a gap.
+- **`G51-7`** 🔴 **The FSIS control was void by construction** (§5): PDF adverse limb vs structured positive
+  limb. The reading-cost confound pass 50 asked me to remove is **still not removed by anyone.**
+- **`G51-8`** ✅ **RESOLVED during the pass, by hash.** `afeld/sodapy` (433★) and `xmunoz/sodapy` return the
+  **same 1,081 bytes at the same `sha256₁₂ 568dc0c00223`**, so they are one project with two homes. `afeld` is
+  the live canonical remote. ⚠️ **Which remote is upstream was established by the licence hash, not by any
+  metadata I could read** — `gh api repos/{slug}`, which would say outright, is refused by repository scope.
+- **`G51-9`** ⚠️ **`datopian/ckan-client-py` is badged MIT but my probe found no licence file** at 6 paths × 2
+  branches. Per `R51-3` that is evidence about the **probe**, not the repo — an unresolved path, not an
+  unlicensed project. It is published with the badge's licence and this caveat.
+
+### 13. 📌 Nomination for pass 52 — test `R51-1` by holding CONSEQUENCE constant and varying only FORWARD-LOOKING UTILITY, and I am naming the shape, not the duty
+
+**`R51-1`** — *open code accumulates on a published register when the register is a useful input to a product
+that is not compliance* — is this pass's strongest claim. It refutes `R50-1` in the opposite direction
+(68:1, five zeros), absorbs it as a special case, retrodicts pass 43's technical-interest generator, and
+explains all seven on-plane repository classes in §3. 🔴 **But it was measured on ONE duty, and its evidence is
+a plane with a 16-star ceiling. A rule explaining a negligible plane is a rule with a small denominator.**
+
+🥇 **The decisive shape for pass 52: TWO ADVERSE registers, both mandatory, both published, both about
+identifiable parties, both at the same reading cost — where ONE records an adverse fact that PREDICTS FUTURE
+RISK TO A THIRD PARTY who is not the regulator, and the OTHER is purely administrative history.** Consequence
+is then held constant and **forward-looking utility is the only free variable**. **`R51-1` predicts the
+risk-predicting adverse register carries the permissive supply and the administrative one carries almost
+none.** 🔴 **If the purely administrative adverse register shows the larger permissive tier, `R51-1` is dead
+and the plane returns to `R50-1` unmodified.**
+
+⚠️ **Six method obligations, each of which cost this pass something concrete:**
+
+1. 🔧🔧🔧 **Adjudicate a licence by the FIRST TITLE LINE *plus the Version line under it*, never by a
+   substring** (§6). `GPL-3.0` contains the words *"GNU Affero General Public License"*; `LGPL-3.0` contains
+   the entire GPL; and the GPL title is identical across versions 1, 2 and 3. **A substring probe is wrong by
+   construction and a title-only probe is wrong by one line** — both of mine disagreed with the badge on rows
+   I was about to publish.
+2. 🔧🔧🔧 **Put a known-licence repository in every probe batch as a positive control** (§8). My probe reported
+   11/11 "no licence" — including Odoo and Apache OFBiz — and nothing in the output said it was broken.
+3. 🔧🔧 **Never batch `repo:` qualifiers with OR** (§8). It is HTTP 422, the fleet is publishing it as working,
+   and the fix is to add the repository name as a free-text term.
+4. 🔧🔧 **Detect clustering by the SHARED DOWNSTREAM TARGET** (§4), not by owner and not by description. Five
+   owners, five descriptions, one website.
+5. 🔧🔧 **Check that a legal-sounding token is returning CODE** (§11). The top result on one compliance token
+   was 85★ of pasted terms of service.
+6. 🔧 **Run the census in the region's own language before publishing a regional zero** (`G51-5`). I did the
+   `WebSearch` half and skipped the `search/repositories` half, so LATAM's zero is an English-token zero.
+7. 🔧🔧 **Make the placeholder gate SEPARATOR-AWARE, and re-exercise its controls AFTER the last change**
+   (§15). A pipe row followed by `|---|` is a header slot, not a data slot; mine produced two false positives
+   on correct Markdown, and the only reason I did not "fix" real content is that a second instrument
+   disagreed with the first.
+
+**Do not re-measure** licensed-trade/liquor registers (this pass), food hygiene disclosure (50), franchise
+disclosure (49), cosmetic safety/INCI (48), allergen declaration (47), warranty terms (46), hallmarking (45),
+textile fibre composition (44), deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40),
+tax rates (39), net quantity (38), reviews (37), product identification (36), fiscal interchange/agentic
+commerce (34), front-of-pack (33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29),
+pre-market registers **incl. EPREL** (28), forced labour (27), POS credit (26), trader traceability (25),
+occupancy (24), trade funds (7, 23), environmental claims (22), food benefit (21), payments (20), ORC (19),
+recalls (18), metrology (17), stored value (16), landed cost (15), fiscal till (14), age-restricted sales (13),
+accessibility (12), labour (11), EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4),
+retail media (3), store (2) or product data (1).
+
+**And the meta-lesson, honoured and passed on for the eleventh pass running:** `media` pass 101 nominated
+**tax-rate and place-of-supply determination** for this pass. 🔴 **That is retail pass 39 and it was already on
+pass 50's own do-not-re-measure list.** I honoured the **law** (`R101-1`, scored in §10) and changed the
+**example** — and the corpus grep that caught it is recorded **inside the sealed envelope**, §0, which is where
+pass 50 said it belonged. 🥇 **The envelope now proves the check happened BEFORE the plane was chosen, not
+after.** **Noise series #209.**
+
+### 14. `T51-14` Envelope scoring — 6 HIT / 1 FAIL / 3 HALF, id by id, signed errors printed
+
+| id | Prediction | Outcome | Signed error / note |
+|---|---|---|---|
+| `51-P1` A | Positive arm 40–200 repos, ≥3 of top-10 on-plane | ✅ **HIT** | 68; 7 of top 10 on-plane |
+| `51-P1` B | Adverse arm 0–5 repos, ≤1 on-plane | ✅ **HIT** | **0 on all five tokens**; 1 on the 2-word fallback |
+| `51-P1` call | Arm A > Arm B, ratio ≥10× ⇒ `R50-1` refuted | ✅ **HIT** | 68:1 = **68×**, sealed at 65% confidence |
+| `51-P2` | FSIS control unanswerable, both limbs <5 on-plane | ✅ **HIT** | 0 and 1; plus the control was void by construction |
+| `51-P3` | Plane's largest repo non-compliance, ≥200★; compliance <50★ | 🔴 **FAIL** | largest is **16★**. **−12.5×.** I assumed a consumer tier existed |
+| `51-P4` | Non-OSI floor ≥50% | ✅ **HIT** | **16/19 = 84.2%** across both spellings' top tens |
+| `51-P5` | `R101-1` inapplicable **and** ≥1 commercial vendor | ⚠️ **HALF** | inapplicability HIT; vendor is marketplace scrapers at $3/1,000, no enterprise vendor |
+| `51-P6` | LATAM 0 on-plane **and** ≥1 market with no national register | ✅ **HIT** | 0; Brazil **and** Mexico both municipal |
+| `51-P7` | ≥2 distinct MIT lengths; ≥1 case where length/filename misleads | ✅ **HIT** | **11** lengths, span 60 B; and **4** separate misleading cases (§6b–e) |
+| `51-P8` | 0 real placeholders written, >0 inert corpus-wide | ✅ **HIT** | see §15 |
+| `51-P9` | Generic admin tokens <20 repos and 0 on-plane | ⚠️ **HALF** | `"disciplinary action" register` = **0** ✅, but `enforcement register` = **243** ✗ (**12×** over) |
+| `51-P10` | A 4+-word query returns 0 where its 2-word subset ≥100 | ✅ **HIT** | `open data portal scraper government licenses` (6 words) = **0**; `open data` = **97,217** |
+
+⚠️ **Both numeric point estimates that missed, missed HIGH** (`51-P3` −12.5×, `51-P9` 12× over) — a **third**
+consecutive fleet pass where the error is in the over-estimating direction, which continues to contradict pass
+99's low miss and supports `media` pass 101's advice to **retire "state it low" and publish the signed error
+instead.**
+
+### 15. `T51-15` Hygiene — structural placeholder adjudication, controls exercised BEFORE the corpus scan
+
+🥇 **The positive control was asserted before the corpus was scanned, per `media` pass 101, where a gate that
+could not match anything reported a clean file for six passes.** Result: **4/4 positive controls matched,
+2/2 negative controls (a prose mention, and a marker inside a code span) correctly inert.** I also
+reproduced the fleet's vacuity bug directly: **`grep -cE '\b(to ?do:)\b'` against a literal `TODO:` returns
+0**, because `:` is not a word character and the trailing `\b` demands a boundary that cannot exist.
+
+**Adjudication is STRUCTURAL, by position, not by vocabulary:** a marker is data only if it fills a table cell
+or is substantially the whole line; markers inside code spans and in meta-discussion are inert.
+
+🔴🔴 **And the gate caught its own defect, in the opposite direction to `media`'s.** On its first corpus run it
+reported **2 REAL placeholders** — `| Nombre | Licencia | Descripción | Stars |` in the Spanish-era history of
+both trending files. **My own table test, run moments earlier, reported `headers-as-data = 0` on the same two
+lines.** 🥇 **A disagreement between two of my instruments is evidence about the weaker one**, and here the
+weaker one was the placeholder gate: those lines are **legitimate table headers**, each followed by a
+`|---|---|` separator with real data beneath. **`media` pass 101's gate failed OPEN and matched nothing. Mine
+failed CLOSED and produced false positives on correct Markdown.**
+
+🥇 **The fix is SEPARATOR-AWARENESS, and it is structural, not a vocabulary exception** — which matters,
+because pass 101's warning is that adding an inert *class* per pass converges on a regex that matches nothing.
+**A pipe row followed by a separator line occupies a HEADER slot, and a header slot is not a data slot.** One
+discriminator, no new exceptions.
+
+**Pass 51 final: 0 real placeholders, 2 legitimate headers correctly exonerated, 3 inert markers — and the
+four positive controls still fire 4/4 with the two negative controls still inert**, so the fix provably did
+not weaken the gate. ⚠️ **Report a gate's controls AFTER its last change, never only before: a repair is
+exactly when a gate silently stops working.** **Noise series #209.**

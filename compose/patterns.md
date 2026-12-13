@@ -8302,3 +8302,146 @@ inspection council scores` ⇒ 0.
 🔧 **Rule: re-probe every zero with the shortest token that still names the plane, and publish the long/short
 pair as a control.** A genuine zero survives a two-word quoted token — `kontrolrapport` ⇒ **0** and
 `"scores on doors"` ⇒ **0** are real; `apac_sfa` ⇒ 0 was not.
+
+## Pattern 226 — Identify a licence by its TITLE LINE plus the VERSION LINE under it (this replaces Pattern 223)
+
+**Problem it solves.** Pass 50's `Pattern 223` said to identify a licence by its **operative sentence**. On its
+first use outside the pass that wrote it, that rule produced **four wrong answers in one batch**, two of them
+on repositories this KB was about to publish. The operative sentence is not unique to a licence:
+
+| Trap | Concrete case this pass | What a substring/sentence probe returns | Truth |
+|---|---|---|---|
+| **A licence cites another licence** | GPL-3.0 §13 contains the words *"GNU Affero General Public License"* | AGPL-3.0 | **GPL-3.0** |
+| **A licence nests another licence** | `odoo/odoo` LICENSE: *"the LGPL is a set of additional permissions on top of the GPL, the text of the GPL is included"* | GPL-3.0 | **LGPL-3.0** |
+| **One file holds several licences** | `ckan/ckan` `LICENSE.txt`: CKAN's AGPL grant **plus** a bundled BSD notice | BSD (or AGPL — whichever your list orders first) | **AGPL-3.0** |
+| **A title is shared across versions** | `openaustralia/planningalerts-parsers` is titled `GNU GENERAL PUBLIC LICENSE`, version on the next line | GPL-3.0 | **GPL-2.0** |
+
+**The recipe, in four steps.**
+
+1. **First title line in reading order → the FAMILY.** Match anchored, standalone title lines only:
+   `^[ \t]*GNU AFFERO GENERAL PUBLIC LICENSE[ \t]*$`, then `GNU LESSER…`, then `GNU GENERAL…`, then
+   `^[ \t]*Apache License[ \t]*$`. **Order matters: the outermost licence appears first**, which is what makes
+   LGPL-3.0 resolvable at all.
+2. **The `Version N` line immediately after the title → the VERSION.** Without this step GPL-1.0, GPL-2.0 and
+   GPL-3.0 are indistinguishable, because they share a title.
+3. **No title line at all → fall back to the first-person GRANT**, earliest in the file: MIT
+   (*"Permission is hereby granted, free of charge"*), ISC (*"Permission to use, copy, modify, and/or
+   distribute"*), BSD (*"Redistribution and use in source and binary forms"*). These three have no title line.
+4. **More than one grant present → flag NOTICE BUNDLE** and take the earliest. A bundle means the repo ships
+   third-party components; read what they are before depending on it.
+
+**Gates that stay from the earlier patterns.** Byte floor: the `raw.githubusercontent.com` 404 body is
+**exactly 14 bytes** — anything ≤20 B is a miss, confirmed again this pass. Type gate: reject anything
+containing a NUL byte, and anything over ~60 kB is not a licence.
+
+**Path list** (extend it; `media` pass 101 published a false absence on a 564★ repo by stopping at 9 paths):
+`LICENSE LICENSE.md LICENSE.txt LICENSE.TXT LICENSE.MD LICENSE.Txt LICENCE LICENCE.md LICENSE-MIT COPYING`,
+across both `main` and `master`.
+
+**Verification.** **19 of 19 licence files**, including all four traps above, and **11 distinct MIT raw
+lengths** (1,057–1,117, span 60 B) all correctly identified as MIT.
+
+⚠️ **Free trap found while implementing step 2: in a POSIX ERE bracket expression `[ \t]` does NOT mean
+space-or-tab** — `\t` is a literal backslash and `t`. `grep -E '^[ \t]*Version'` silently fails on the
+tab-indented version line. Use `grep -P`, a literal tab, or Python's `re`.
+
+**Constants read by bytes this pass** (as *instances*, never as identity tests): GPL-2.0 **15,139 B**;
+GPL-3.0 **35,149 B** (fifth fleet file at that length); LGPL-3.0 **43,529 B**; AGPL-3.0 **2,504 B** in CKAN's
+prose form; Apache-2.0 **11,906 B**; BSD-family **1,298 B** and **1,567 B**.
+
+---
+
+## Pattern 227 — Put a known-licence repository in every probe batch as a POSITIVE CONTROL
+
+**Problem it solves.** My first licence probe this pass reported **`NO LICENCE FILE` for 11 of 11
+repositories** — including `odoo/odoo` and `apache/ofbiz-framework`, which cannot be unlicensed. The cause was
+a control-flow bug in a bash function; **nothing in the output said the instrument was broken.** It failed
+*closed* (every absence), which is the safe direction, but silently, and a published "no licence" row is a
+publication-grade error either way.
+
+**The recipe.**
+
+1. Add **two** repositories to every batch whose licence you already know: one permissive
+   (`apache/ofbiz-framework` → Apache-2.0) and one copyleft (`odoo/odoo` → LGPL-3.0).
+2. **Assert them before reading any result you care about**, and let the assertion kill the run. This is the
+   same ordering that saved `media` pass 101's placeholder gate.
+3. Keep the **two invented negative controls** that must come back dead — this pass used
+   `THIS-OWNER-DOES-NOT-EXIST-51/invented-control-alpha` and `gmilano/invented-control-beta-51`, both
+   `rc=128`, 2/2.
+4. **When the API badge and the probe disagree, suspect the PROBE** (`media` pass 101). This pass that rule
+   fired **three times and indicted the probe every time**. Its complement: **when the badge says
+   `NOASSERTION`, suspect the BADGE** — the probe is then the only instrument you have.
+
+**Why a positive control and not just a count.** A count cannot distinguish "these repos are unlicensed" from
+"my reader is broken". A known answer can.
+
+---
+
+## Pattern 228 — Detect a repository cluster by its SHARED DOWNSTREAM TARGET, not by owner or description
+
+**Problem it solves.** This KB now owns three cluster detectors and the first two are blind to the third shape:
+
+| Detector | Keys on | Defeated by |
+|---|---|---|
+| Pass 41 farm detector | repos **per owner** | a cohort at 1.0 repos/owner |
+| Pass 50 cohort detector | shared **description** | five genuinely different descriptions |
+| **Pattern 228** | shared **downstream consumer** | — |
+
+**The case.** `planningalerts scraper` → 6 repositories. Five of them — `openaustralia/planningalerts-parsers`
+(GPL-2.0), `43South/tasmaniada`, `planningalerts-scrapers/sorell`,
+`softgrow/south_australia_liquor_licensing_applications`, `henare/planningalerts_scraperwiki_scrapers` — have
+**five different owners, five different descriptions, 1.0 repos per owner, and all five feed one website,
+`planningalerts.org.au`.**
+
+**The recipe.** For any niche token, extract from each result's description and README the **destination** of
+the data: a named platform, portal, website or API. Group by destination. Report the count of **independent
+destinations** alongside the raw repository count.
+
+**What it changes, and what it does not.** On this plane it reduced `"liquor licence"` from **9 repositories**
+to an **effective independent population of ~6**. ⚠️ **It is not a fraud test.** PlanningAlerts is a genuine
+civic ecosystem; the correction is to a count's *independence*, not to its honesty. Pass 41's farms and pass
+50's homework cohort were different in kind — those inflate supply; this one just isn't six separate projects.
+
+---
+
+## Pattern 229 — Keep a licence field TRUE over time (the register reader this plane has no open code for)
+
+**Problem it solves.** Every platform in `verticals/solutions.md` can store a licence number in a day. None of
+them can tell you the licence was **revoked last Wednesday**. On the pass-51 plane that reader does not exist
+in open source in any region (five adverse tokens, five zeros), and the two limbs are published in formats
+that are *not alike*, so one pipeline cannot do both.
+
+**The recipe — two readers, not one, because the limbs differ in kind.**
+
+**Limb A — the positive register (structured, free, daily).**
+
+1. Transport: [afeld/sodapy](https://github.com/afeld/sodapy) (MIT, 433★) against the state portal — NY SLA
+   publishes every active licence daily with class, expiry and coordinates; California ABC refreshes a bulk
+   export each business day at 07:00 PT; Texas TABC sits on the state open-data portal. For `datos.gob.mx` use
+   [lehcimhdz/open-data-mexico-api](https://github.com/lehcimhdz/open-data-mexico-api) (MIT).
+2. Store: `PartyIdentification` in [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework)
+   (Apache-2.0), or a custom model in Odoo — **link, do not copy, because Odoo is LGPL-3.0**.
+3. Diff on a schedule and emit `licence_appeared` / `licence_expired` / `licence_changed`. The published
+   prior art for exactly this shape is
+   [techric/Cloud-Native-FSIS-Eligibility-Control-Tower---Staying-Ahead-of-the-Unknown-](https://github.com/techric/Cloud-Native-FSIS-Eligibility-Control-Tower---Staying-Ahead-of-the-Unknown-)
+   (MIT) — status-change detection over a government eligibility register, and the only FSIS repo on earth.
+
+**Limb B — the adverse register (unstructured, periodic, per-regulator).** There is **no** library. Build
+per regulator and keep them separate:
+
+| Regulator | Artefact | Cadence | Reader |
+|---|---|---|---|
+| California ABC | finalised revocations, suspensions, fines | **weekly, Wednesdays** | HTML/PDF table extraction |
+| USDA FSIS | Quarterly Enforcement Report | **quarterly, PDF tables** | PDF table extraction; the data.gov entry is **CC0** |
+| Singapore Police Force | revocation media releases, named establishments | ad hoc | text extraction + entity matching |
+| Liquor & Gaming NSW | enforcement actions and decisions register, **demerit points register** | continuous | ⚠️ the register describes its own content as *"selected"* actions — **it is not complete, and a reader must not present it as complete** |
+
+4. Join the two limbs on the licence number and **keep the provenance of each**, because they do not have the
+   same authority: limb A is the register, limb B is a published notice about the register.
+5. 🔴 **Do not join across regions.** The licence number means a different thing in each, and in LATAM there is
+   no national key at all — Brazil's retail alcohol permission is a **municipal `alvará`** and Mexico's is a
+   **state licence held in a municipal register**. The unit of delivery there is one municipality.
+
+**What this pattern is worth, stated honestly.** The plane it serves has a **16★ ceiling** and the whole
+adverse limb is empty. **This is not a product; it is the smallest honest deliverable for a client who already
+has to do it** — and the asymmetry (limb A free and daily, limb B nonexistent) is the part worth selling.

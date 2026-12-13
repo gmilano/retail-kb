@@ -12,6 +12,58 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 51: `fsis` is a 1,079-repository acronym collision, a six-word query returns 0 where `open data` returns 97,217, and the plane's real layer is a 433★ MIT client library
+
+**Append-only. Newest section on top; everything below is history.**
+
+**🔴 Contamination of the week.** `fsis` → **1,079 repositories, 0 of the top 10 on-plane.** The token
+collides with **F# Interactive** (`fsi`), **Fluid-Structure Interaction**, the **FSi** PHP admin vendor, and
+**Financial Soundness Indicators** datasets. Publishing *"FSIS has 1,079 repositories"* was one write away.
+**[measured 2026-12-13]**
+
+| Token | Repositories | On-plane in top 10 |
+|---|---|---|
+| `fsis` | 1,079 | 🔴 **0 of 10** |
+| `"meat poultry inspection"` | **0** | — |
+| `"quarterly enforcement report"` | **0** | — |
+| `fsis enforcement` | 1 | 1 |
+
+**🔴 Query-length effect of the week — Pattern 225 replicates on a six-word query.**
+
+| Query | Words | Repositories |
+|---|---|---|
+| `open data portal scraper government licenses` | 6 | **0** |
+| `open data portal` | 3 | 1,523 |
+| `government licenses` | 2 | 259 |
+| `open data` | 2 | **97,217** |
+
+**A six-word query returns zero where its two-word subset returns ninety-seven thousand.** Never accept a zero
+from a long query.
+
+**🥇 The infrastructure finding.** The licensed-trade plane has **no compliance framework** — but the layer it
+actually sits on is large, permissive and alive, because US licence registers are published on **Socrata**:
+
+| Repo | Licence (read by bytes) | Stars | Pushed | Role |
+|---|---|---|---|---|
+| [afeld/sodapy](https://github.com/afeld/sodapy) | **MIT** 1,081 B `568dc0c00223` | **433** | 2026-07-06 | Python SODA client — the read path for every US state licence register |
+| [socrata/soda-ruby](https://github.com/socrata/soda-ruby) | **MIT** 1,057 B | 122 | — | Ruby client, from Socrata itself |
+| [CityofSantaMonica/SODA.NET](https://github.com/CityofSantaMonica/SODA.NET) | **MIT** 1,077 B | 71 | 2022-08-09 | 🥇 .NET client maintained by a **city government** |
+| [SebastiaanKlippert/go-soda](https://github.com/SebastiaanKlippert/go-soda) | **MIT** 1,086 B | 49 | 2021-09-26 | Go client |
+| [lehcimhdz/open-data-mexico-api](https://github.com/lehcimhdz/open-data-mexico-api) | **MIT** 1,066 B | 16 | 2026-10-13 | 🥇 The **LATAM** transport — async client for `datos.gob.mx` |
+
+🥇 **This explains the whole plane**: the positive register costs **one client library** to read; the adverse
+register is weekly PDFs and media releases and costs a parser nobody has written.
+
+**🔴 Licence trap of the week — two repos the badge gets wrong and the bytes get right.**
+`ckan/ckan` is badged `NOASSERTION` and is **AGPL-3.0** (2,504 B, with a bundled BSD notice).
+`odoo/odoo` is badged `NOASSERTION` and is **LGPL-3.0** (43,529 B) — its own file says *"the LGPL is a set of
+additional permissions on top of the GPL, the text of the GPL is included"*. **A nested licence cannot be
+identified by any substring**, which is why `Pattern 223` is replaced by `Pattern 226` this week.
+
+**🔴 New contamination shape.** `business license register api` → **3 repositories**, and **2 of the 3 are
+pasted terms of service** (`Rastaman4e/-1`, **85★**, is the NiceHash terms of use). A token made of legal words
+retrieves repositories that *are* legal words. **Check that a compliance token is returning code.**
+
 ## 2026-12-13 — pass 50: a seven-word query returns 0 where its two-word subset returns 1,317, and the plane's largest repo belongs to a city government
 
 **Append-only. Newest section on top; everything below is history.**
