@@ -2471,3 +2471,43 @@ extraneous-fibre allowance on a "100%" claim** and the US **withholds its 3% tol
 claim**. **A garment at 1.5% stray fibre is lawfully "100% cotton" in the EU and misbranded in the United
 States, at up to $53,088 per violation with each item a separate violation.** Any platform configured with a
 single global composition string is **generating that exposure at catalogue scale.**
+
+## Added 2026-12-13 (pass 45) — the jewellery vertical: ERPNext is this sector's Odoo, and the capability lives in customisation apps rather than in products
+
+**The question this pass answers for the vertical shelf:** when a client's duty is to *strike a mark and
+bind it to a register row*, is there an Odoo-class platform to customise? **Yes, but it is ERPNext, and the
+jewellery capability exists only as third-party customisation apps — none of them maintained by the
+platform vendor, and none with more than one star.**
+
+| platform | licence | scale | what it gives a jewellery/precious-metal engagement | what it does NOT give |
+|---|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (`license.txt`, lowercase, **34916 B** · `f333043685c8`) | **42,127 ★** | Manufacturing, batch/serial inventory, multi-branch, accounting — and an **app model** that the three jewellery apps below all use | No fineness vocabulary, no mark model, no HUID field. ⚠️ **GPL-3.0: your app is a derived work** |
+| [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ `NOASSERTION` | **56,474 ★** | The larger ERP and the better-known brand in LATAM and EMEA mid-market | 🔴 **No jewellery module surfaced in any query this pass.** The gap is real |
+| [EDSTeam/jewellery-erpnext](https://github.com/EDSTeam/jewellery-erpnext) · [imagpt/jewellery-erpnext](https://github.com/imagpt/jewellery-erpnext) | MIT (**1082 B** · `66233e26c546`, **identical in both**) | 1 ★ each | Jewellery manufacturing/retail doctypes on ERPNext. 🥇 **The identical licence hash is how the two were identified as one upstream** | Unmaintained since 2025; no documentation of the purity model |
+| [aerele/gurukrupa_erpnext](https://github.com/aerele/gurukrupa_erpnext) | ⚠️ MIT **unfilled template** (`license.txt`, **1069 B** · `002c2696d92b`, `Copyright (c) [year] [fullname]`) | 1 ★ | The most recently pushed ERPNext jewellery customisation (2026-02-23), by an implementation partner | ⚠️ **No copyright holder named — a grant with no grantor** |
+| [webotapp-academy/jewellery-software](https://github.com/webotapp-academy/jewellery-software) | 🔴 **NONE in the root tree** (README badges MIT, links to a non-existent `LICENSE`) | 28 ★ | 🥇 **Functionally the best fit in existence**: item-level HUID assignment, live rates, wastage/making charges, old-gold exchange, karigar job-work, GST, savings schemes | 🔴 **Unimportable.** And see the farm note below — this is one of 31 vertical ERPs from a single owner |
+| [Globussoft-Technologies/caratflow](https://github.com/Globussoft-Technologies/caratflow) | **AGPL-3.0** (**34523 B** · `8486a10c4393`) | 8 ★ | Karat-wise/purity-based inventory with five valuation methods — the most explicit purity model under any licence | **AGPL: network copyleft.** Fine for an internal pilot, fatal for a client product |
+| [Taha-Aalam/SarafaERP](https://github.com/Taha-Aalam/SarafaERP) | MIT (**1087 B** · `2b47c4f18244`) | 0 ★ | Vault inventory with barcodes/tags and **rate management with derived purities** | No mark model, no register integration, pushed 2026-12-09 and very young |
+
+### 🔴 The farm note, because it changes how every row above should be read
+
+`owner:webotapp-academy` holds **31 repositories**, and the top ten are the *same* Laravel+Tailwind
+"enterprise-grade ERP" applied to jewellery, a pathology lab, accounting practice, events, a college, a
+kirana store, manufacturing, physiotherapy, a law firm and a fertility clinic — **all pushed within three
+weeks of each other, 9 of 10 with no licence file, each README carrying an MIT badge.** This is a **new
+farm species for this KB**: not generated slop (pass 41), not a registry mirror (pass 44), but a
+**one-owner multi-vertical ERP factory**. 🥇 **The consequence for the vertical shelf: the single best
+functional fit on this plane is farm output whose licence badge is unbacked — and on a niche plane the farm
+can be the entire visible population.** Run `owner:` before you quote any of it (`compose/patterns.md`
+**`P52`**).
+
+### What a studio should actually do with this shelf
+
+**Build the mark-and-register capability as an ERPNext app, licence it, and own the only one that exists.**
+The functional spec is already written for you — in a repository you may not copy — and the field set is
+small: a fineness value from a closed statutory list, a sponsor/responsibility mark, an assay-office or
+accreditation reference, a per-item identifier, and an exemption-weight test. **Four of the six regional
+regimes measured this pass need exactly those five fields in a different arrangement**
+(`intel/market.md`). The work is days, not months; the reason nobody sells it is that the people who
+already built it never licensed it — the same conclusion pass 44 reached on a different plane, now
+reproduced on a second (`R44-1`).

@@ -12,6 +12,43 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 45: the duty's own term of art survives on GitHub only as a metaphor, and the plane's best agent is farm output with an unbacked MIT badge
+
+**Plane:** **precious-metal hallmarking and fineness marking** — *who certifies that this ring is 18 karat,
+in what mark, and against whose register?* The shape pass 44 nominated: a duty whose artefact is a **field
+definition**, not a calculation. Full write-up `intel/trends.md` §1–§14; tier `agents/top.md` §45.1–45.2;
+recipes `compose/patterns.md` **Patterns 204–207** and **`P52`**. Envelope **7,874 B /
+`sha256₁₂ fc80f4448e56`**, sealed before the first search — **5 HIT / 3 FAIL / 2 HALF**.
+
+**🥇🥇 New this week, and it is the finding of the pass:** `assay office` returns **4 repositories in all of
+GitHub, and all four are METAPHORS** — an "assay office for tokenized repos", an "independent assay office"
+for a developer cohort. **The duty's own term of art has been borrowed by people describing code-quality
+instruments, and the duty itself holds none of it.** Meanwhile `fineness` returns **98,306** repositories
+owned entirely by the **LLM fine-tuning** corpus, and `hallmark`'s top row is `Nutlope/hallmark`
+(**69,946★ MIT**), an anti-AI-slop design skill. 🔴 **A studio searching the three obvious terms concludes
+the tier is empty. The key that works is the two-token conjunction `hallmark HUID` — 6 repos, 3 on-plane,
+2 of them MIT.**
+
+**Newly surfaced agents and agent-adjacent systems, all URLs `git ls-remote`-verified today:**
+
+| what | repo | licence (bytes · `sha256₁₂`) | ★ | note |
+|---|---|---|---|---|
+| Item-level HUID assignment (the only one) | [webotapp-academy/jewellery-software](https://github.com/webotapp-academy/jewellery-software) | 🔴 **NONE in the root tree** — README badges MIT and links to a `LICENSE` that does not exist | 28 | **Best functional fit on the plane, unimportable.** One of **31** vertical ERPs from one owner (farm) |
+| BIS standards RAG assistant | [owais265/ManakMitra](https://github.com/owais265/ManakMitra) | MIT (**1073 B** · `2382f9b6eb36`) | 2 | 🥇 **The best of 20 near-identical entries to one government hackathon problem statement (`SIH26107`)** — a supply species new to this KB |
+| Shopping + merchant agent blueprint | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | Apache-2.0 (**11358 B** · `cfc7749b96f6`) | **3,590** | Pushed 2026-12-11 |
+| ACP **and** UCP reference implementation | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0 (**11348 B** · `756005f96384`) | 92 | Implements both specs — the safe bet while the specs compete |
+| Shopping assistant blueprint | [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | Apache-2.0 | 112 | Pushed 2026-12-11 |
+| Catalogue enrichment from product images | [NVIDIA-AI-Blueprints/Retail-Catalog-Enrichment](https://github.com/NVIDIA-AI-Blueprints/Retail-Catalog-Enrichment) | Apache-2.0 | 51 | 🥇 The nearest thing to an **attribute-population** engine, which is what a field-definition duty needs |
+| Agent shopping skill over UCP | [Shopify/ucp-cli](https://github.com/Shopify/ucp-cli) | MIT | 84 | Platform-vendor built |
+| Agent↔merchant trust | [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | MIT | 180 | Pushed 2026-12-02 |
+| PIM write-back for agents | [unopim/unopim-mcp](https://github.com/unopim/unopim-mcp) | MIT | 4 | The clean pattern for an agent writing a **regulated** attribute into the record of truth |
+| Agentic-retail teaching code | [gradient-divergence/agentic-retail-foundations](https://github.com/gradient-divergence/agentic-retail-foundations) | MIT | 26 | Companion code to a 2026 text |
+
+🔴 **Protocol-layer movement worth acting on: UCP pushed 2026-12-13, ACP not pushed since 2026-07-18.** A
+studio that standardised on ACP in Q3 should re-check that assumption before quoting
+(`compose/patterns.md` **Pattern 207**). ⚠️ **Two widely mis-cited slugs do not exist:**
+`stripe/agentic-commerce-protocol` and `google/universal-commerce-protocol` — both fail `git ls-remote`.
+
 ## 2026-12-13 — pass 44: six artefacts, zero licences — the first plane where supply fails at permission rather than at code
 
 **Plane:** the **textile fibre-composition declaration** — *which statutory fibre names, in which percentages

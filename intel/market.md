@@ -1909,6 +1909,47 @@ data-science talent shortage** the larger constraint. In retail media, **Amazon 
 capture 89.5% of incremental spend in 2026** (EMARKETER). ⚠️ Policy items — the *Great American Artificial
 Intelligence Act*, AI Action Plan executive action, state bills — **could not be status-confirmed.**
 
+
+### Pass 45 — hallmarking: the region with no marking mandate at all, and why that is the easier sale
+
+**The regime (secondary-sourced; `www.ecfr.gov` DNS FAIL, `G45-6`).** 🥇 **The United States does not
+require precious-metal articles to be marked.** Marking is voluntary; what is regulated is the **truth of
+the claim**:
+
+- **16 CFR Part 23 (FTC Jewelry Guides) § 23.3** — misrepresenting the presence, quantity or karat fineness
+  of gold is deceptive. Using "Gold" for an alloy requires a karat designation at least as conspicuous as
+  the word; the 2018 revision **removed the minimum karat threshold**, so "9 Karat Gold" is now an
+  acceptable marking provided the karat is clearly disclosed.
+- **National Gold and Silver Stamping Act, 15 U.S.C. §§ 294–300** — tolerance **3 parts per thousand**
+  without solder, **7 parts per thousand** with solder; and **whenever a quality mark is applied, a
+  registered trademark or the applier's name must accompany it**.
+- ⚠️ **`G45-5`:** several secondary sites give **0.5 karat** as the tolerance. That appears to be the
+  pre-1981 figure. **Do not quote a tolerance to a US client from a secondary source.**
+
+**AI-retail context for the region (consultancy and vendor sources, figures conflict).** North American AI
+adoption in retail is described as surging while retailers likely **overestimate meaningful impact**;
+generative AI is deployed more than predictive or agentic AI, and agentic AI is still early. One tracker
+puts active deployment at **58% in 2026**; EMARKETER projects AI platforms at **1.5% of US retail
+ecommerce sales in 2026 (≈ $20.9 bn)**. 🔴 **Market-size figures disagree materially — $5.90 bn at a 39.4%
+share versus $6.43 bn with North America at 66.83% of 2025 value — and the two sources plainly define the
+market differently. Quote neither without naming the definition.** Retail media remains concentrated:
+Amazon Ads and Walmart Connect are reported to capture **89.5% of incremental spend in 2026**.
+🔴 **No federal AI-specific retail rule located**; the live items are state bills and a federal AI bill in
+motion.
+
+**Opportunities, placed.**
+
+1. 🥇 **Claim-substantiation tooling, not marking tooling.** Because the duty attaches to the *claim*, the
+   deliverable is an evidence pipeline: listing/label claim extraction, assay-result linkage, and an
+   immutable substantiation file per SKU. **This is the single most portable artefact on the plane** — it
+   also satisfies the UK's enforcement ask (`compose/patterns.md` **Pattern 205**) and the Mexican posted-
+   notice duty.
+2. **The trademark-pairing check is a one-day build and nobody ships it.** Any SKU carrying a quality mark
+   must also carry a registered trademark or name. A catalogue-wide screen for *quality mark present,
+   maker identification absent* is a trivial query against a PIM and a real exposure.
+3. ⚠️ **Do not sell a hallmarking compliance product here.** There is no mandate to comply with; a studio
+   that pitches one is pitching against the regime. Sell truth-of-claim and cross-border readiness —
+   **the same catalogue that is lawful unmarked in the US is unsellable in a covered Indian district.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4073,6 +4114,55 @@ decision-making.** The **EU AI Act** enforces key transparency and governance pr
 systems — **including UK retailers serving EU customers.** Kaspi.kz launched its **Kasper** assistant in
 Kazakhstan in July 2026 (KPMG).
 
+
+### Pass 45 — hallmarking: the region with the oldest mandate, the newest political fight, and no EU harmonisation whatsoever
+
+**The structural fact (secondary-sourced; `hallmarkingconvention.org` DNS FAIL, `G45-6`).** 🔴 **There is
+no harmonised EU hallmarking regime.** The **Vienna Convention on the Control and Marking of Articles of
+Precious Metals** (in force **1975**) is the only multilateral instrument: **16 EU Member States** are
+parties, plus **Switzerland, Norway and Israel**. A CJEU Advocate General opinion in **C-525/14** states
+the Convention provides only *minimum harmonisation*, is **outside the scope of EU law**, and **cannot
+ground the EU-derived principle of mutual recognition**. Several established assay states stayed out
+entirely and run **bilateral** recognition treaties instead.
+
+**The UK, and the live opportunity.** The **Hallmarking Act 1973** requires a struck mark — sponsor's mark,
+fineness, assay-office mark — with **statutory exemption weights** (silver **< 7.78 g** under para 12A
+inserted by the 2007 Exemption Amendment No. 2 Order; gold **1 g**; platinum **0.5 g**; palladium **1 g**)
+and minimum finenesses **375 / 800 / 850 / 500**. 🥇 **In December 2025 the four assay offices (Birmingham,
+Edinburgh, London, Sheffield), backed by the NAJ, wrote jointly to MPs demanding a consultation**:
+technology-neutral definitions of *trader*, *digital commerce*, *online marketplace operator* and *social
+commerce*; confirmation that **a digital listing is an "offer to sell"**; **extended liability for
+marketplace operators**; and **powers to monitor listings, demand takedowns and compel platform compliance
+data**. The Department for Business and Trade replied positively and invited officials-level meetings.
+🔴 **No consultation document, no timetable, no draft — engagement without a clock (`G45-4`).**
+
+**Other national movement.** Finland notified a **new precious-metals act** through TRIS intended to enter
+into force **2026-01-01**, referencing the Vienna Convention and the Mutual Recognition Regulation. Spain's
+**Ley 17/1985** recognises five gold standards (999/916/750/585/375) with **no downward tolerance** — a
+stricter arithmetic than the US 3‰. Spain also brought **Royal Decree 813/2026** into effect
+**2026-10-28**, requiring even small jewellers to appoint a SEPBLAC representative (AML, adjacent to this
+plane but same buyer).
+
+**AI-retail context.** European retail is past pilots: McKinsey sizes end-to-end AI transformation at
+**€240–320 bn over five years**, concentrated in buying and merchandising. The **EU AI Act** is the
+regulatory driver, with transparency duties for AI-generated and AI-manipulated content reported from
+**August 2026** and applying to UK retailers serving EU customers. Adoption is uneven — one global study
+puts autonomous decision-making at **24%**.
+
+**Opportunities, placed.**
+
+1. 🥇🥇 **Sell the UK ask as a marketplace-monitoring build, because that is what it is.** Listing
+   ingestion, claim extraction, mark-evidence capture, an exemption-weight screen to kill false positives,
+   and a takedown workflow with SLA tracking (**Pattern 205**). **Buyers: the assay offices, Trading
+   Standards, the NAJ, and any marketplace that would rather build the monitor than be liable for the
+   listings.** The political window is open now and there is no vendor in it.
+2. **A per-territory mark router for EU sales.** With 16 Convention states, non-Convention assay states and
+   bilateral treaties, *"which mark does this piece need to be sellable in this country"* is a decision
+   table nobody has published. **Build it as data, version it, and it becomes the asset the engagement
+   renews on.**
+3. ⚠️ **Never build to "the EU hallmarking rules".** They do not exist. A single-regime design is the
+   fastest way to lose this engagement — and it is the identical error to the one the Convention's own
+   CJEU opinion warns against.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6136,6 +6226,59 @@ Bain's read of NRF APAC 2026: *the technology is ready, the organisations are no
 in the secondary literature is thin and Singapore-centric; no country-by-country AI rules for China, Japan,
 Korea or Australia were obtainable.**
 
+
+### Pass 45 — hallmarking: the only region whose artefact is a DATABASE KEY, and the only hard deadline on the plane
+
+🥇🥇 **This is the richest region on this plane by a wide margin, and the only one where the duty is
+addressable by software at all.** All figures secondary-sourced (`www.bis.gov.in` DNS FAIL, `G45-6`).
+
+**India — the artefact is a per-item government identifier.** BIS mandatory hallmarking of gold jewellery
+operates over a **named district list**, expanded in phases; the **sixth phase took effect 2026-03-02**
+adding Rupnagar, Banda, Beed, Gomati, Katihar, Beawar and Neemuch. Each hallmarked piece carries a
+**six-character alphanumeric HUID bound to a BIS register row**. Coverage is reported for **six caratages
+— 14K, 18K, 20K, 22K, 23K, 24K**; exemptions include **articles under two grams**, export articles meeting
+a foreign buyer's specification, and industrial/medical items. 🔴 **The district total is contradicted
+across sources — 380 (BIS/ANI at phase six) vs 385 (amendment 2026-04-28) vs 392 (amendment effective
+2026-08-03, and a BIS-linked page as of 2026-10-01). DO NOT QUOTE A DISTRICT COUNT (`G45-2`).**
+**Silver:** under **IS 2112:2025**, silver *submitted for* hallmarking has required a HUID since
+**2025-09-01**, but **hallmarking silver itself remains voluntary**; an October 2026 mandate was reported
+and is **unconfirmed (`G45-3`)**.
+
+**China — a dated vocabulary change.** 🔴 **GB 11887-2026 is a mandatory national standard, issued, with
+implementation 2027-11-01**, replacing GB 11887-2012. It **adds 333‰ (8K), 417‰ (10K) and 958‰ silver**,
+keeps **990‰** as the top grade, **replaces the manufacturer code with a "responsibility mark"**, requires
+precious-metal **weight in grams**, and **aligns to ISO 9202:2026** (Edition 4, published 2026-05; the 2019
+edition withdrawn 2026-05-20). Pre-existing stock gets a transition **beginning 13 months after
+implementation**. **This is the only hard clock on the entire plane.**
+
+**Japan — voluntary.** The Japan Mint performs **fineness certification** of platinum, gold and silver
+articles submitted by manufacturers, importers and retailers (hallmarking work dating to 1929), but it is
+**voluntary**, and much domestic jewellery carries only the maker's own quality stamp. Japan leads the
+world in per-capita platinum jewellery consumption. 🔴 **No tolerance figure obtainable (`G45-7`)**, and one
+trade source flatly contradicts the Mint's documented role.
+
+**AI-retail context.** APAC is forecast to drive about **two-thirds of new global retail sales over five
+years**; agentic AI adoption is reported at **29% today rising to 76% within two years**, with **38% of
+APAC consumers already using AI to shop** and **59% open to buying through it**. Barriers named are gaps in
+**regulation**, physical infrastructure and digital access. Singapore is the one named policy posture:
+**voluntary, accountability-based AI governance rather than prescriptive rules.** 🔴 **No detailed
+regulatory analysis located for China, Japan, India or Australia.**
+
+**Opportunities, placed.**
+
+1. 🥇🥇 **The GB 11887-2026 migration is the easiest compliance sale on this plane**: a dated,
+   published, mandatory vocabulary change with a transition window (**Pattern 206**). Inventory sweep →
+   vocabulary diff → mark-schema migration (manufacturer code → responsibility mark) → gram-weight
+   declaration → versioned dual-run. **Sell it in 2027 Q1, not Q4.**
+2. 🥇 **India is where the only real software product on this plane lives, and it is unlicensed.** The sole
+   production-grade item-level HUID implementation has **28★ and no licence file** (and is one of 31
+   vertical ERPs from a single owner). **Build the licensed version as an ERPNext app and you own the
+   category** (**Pattern 204**). Second buyer: the **district-expansion** problem itself — a retailer with
+   stores across a moving district list needs a per-store applicability engine, which is a data product.
+3. **Japan is a certification-workflow opportunity, not a compliance one.** Voluntary certification means
+   the pitch is premium assurance and provenance, sold to the brand rather than to compliance.
+4. ⚠️ **Never port an Indian design to China or vice versa.** India's artefact is a register key; China's
+   is a vocabulary with no register. The field sets overlap by one column.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -8384,6 +8527,52 @@ merchants toward generative engine optimisation. 🔴 **No LATAM-specific AI reg
 only regulatory reference in the whole regional search was a vendor's mention of GDPR, an EU instrument.
 That is a gap, not an absence of rules.**
 
+
+### Pass 45 — hallmarking: the region where the duty is a POSTED NOTICE, and the region where it could not be found at all
+
+🔴 **Searched in Spanish and Portuguese. One mandate located, one blank, and the blank is written down
+rather than smoothed over.**
+
+**Mexico — a minimum and a notice, not a mark.** **NOM-033-SCFI-1994** sets a **minimum of 10 karats** for
+gold articles and requires jewellers to **display a visible karat↔milésimas equivalence notice** in the
+shop. 🥇 **That is the only duty measured anywhere on this plane whose compliance artefact is a SIGN ON A
+WALL** — a field definition rendered as point-of-sale disclosure. ⚠️ **`G45-8`:** one secondary source
+states NOM-033-SCFI-1994 was replaced by **NOM-033/1-SE-2020**, published December 2021; **no official DOF
+confirmation was obtainable.** Adjacent and dated: the **LFPIORPI** AML regime for jewellers saw a
+regulatory reform published in the **DOF on 2026-03-27**, with thresholds expressed in UMA (reported as
+**805 UMA** for identification and **1,605 UMA** for SAT reporting, vendor-summarised).
+
+**Brazil — 🔴 nothing located.** A full Portuguese query across Inmetro, ABNT, *teor*, *quilate* and
+*marcação* returned **consumer blogs and a testing laboratory's marketing page only**. ABNT alloy
+standardisation and Inmetro enforcement of karat marking are **asserted by commercial sources and by no
+official one**. **`G45-1`: no Brazilian hallmarking or karat-marking mandate was found. This is an
+informed gap, not coverage** — and on the largest retail market in the region it is the most expensive gap
+in this pass.
+
+**AI-retail context.** Adoption is uneven and measurable returns are concentrated in product discovery and
+customer service: **38% of LATAM companies have implemented generative AI, only 23% generate measurable
+economic value**. In Mexico, consumers using AI assistants while shopping reached **42%, up from 15% a year
+earlier**; a Google Cloud/R⁄GA study found **80% of major LATAM e-commerce platforms show critical
+technical-performance and AI-adoption deficiencies**. 🔴 **No national AI law located for Mexico or Brazil
+in this pass's searches**; the only governance reference found was companies aligning to GDPR as a de facto
+standard, plus Visa's Trusted Agent Protocol on the payments side.
+
+**Opportunities, placed.**
+
+1. 🥇 **Mexico: the posted-notice duty is a digital-signage and PIM problem, and it is trivially
+   automatable.** A karat↔milésimas conversion display, generated from the catalogue and versioned for
+   audit, satisfies a real obligation in an afternoon. Bundle it with the **claim-substantiation**
+   pipeline sold in North America — same artefact, different renderer.
+2. 🥇 **Brazil: sell the DETERMINATION of the obligation before selling compliance with it.** When a
+   regulator's own position cannot be established from outside the country, the first deliverable is a
+   **sourced legal baseline with citations** — and the studio that produces it holds the only such
+   document in the market. **Price the research, not the build.**
+3. **The AML adjacency is the warmer door in both countries.** Jewellers are a designated vulnerable
+   activity under LFPIORPI with a **2026-dated** reform; the buyer who must now identify and report is the
+   same buyer who owns the product master. Enter through AML, extend into marking.
+4. ⚠️ **Do not assume the EMEA or India designs transfer.** Neither Mexican nor (as far as can be
+   established) Brazilian law requires a struck mark or a per-item identifier. **A product built around a
+   HUID field has nothing to sell here.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -10905,3 +11094,55 @@ licence byte length — these were measured directly against `search/repositorie
 `raw.githubusercontent.com`, with licences captured by **`curl -o` + `stat -c%s`** (see `intel/trends.md`
 §2 for why the capture method is load-bearing) and every URL re-verified with `git ls-remote` after writing.
 **Everything legal is secondary.**
+
+## Market map — pass 45 addendum: the hallmarking plane, sized honestly
+
+**The plane is small, and saying so is the finding.** Pass 45 measured both ratios separately for the first
+time (`intel/trends.md` §2):
+
+| quantity | value | what it means |
+|---|---|---|
+| On-plane permissive tier, total stars | **≈ 12 ★** across ~6 repositories | The entire open supply for a mandatory per-item government identifier |
+| Best functional artefact | **28 ★**, 🔴 **no licence file** | `webotapp-academy/jewellery-software` — and it is farm output (1 of 31) |
+| Adjacent market (bullion/price trackers) | top ten ≈ **112 ★**, largest **39 ★** | 🔴 **9 : 1 against compliance — the neighbouring market is TINY too** |
+| False-friend collision | `Nutlope/hallmark` **69,946 ★** | **5,829 : 1 — and it is a Claude Code design skill, not a competitor** |
+| Dirtiest token measured | `fineness` **98,306** repos, **0/10 on-plane** | Owned by the LLM fine-tuning corpus |
+| Clean key | `hallmark HUID` **6** repos, **3 on-plane** | The only retrievable door into the plane |
+
+🥇 **The commercial reading: do not size this plane by its repository mass — size it by the duty-bearing
+population.** Mandatory gold hallmarking covers a **named, expanding district list in India** (count
+disputed, `G45-2`); the UK regime covers every trader selling above the exemption weights; **GB 11887-2026
+binds every supplier into China from 2027-11-01.** Those populations are large and the software serving
+them is six unstarred repositories.
+
+## Regional-insert pointer — pass 45
+
+The four regional findings for this plane are placed **inside** `## Opportunities by region`, one per
+region, each as a `### Pass 45 — hallmarking` block at the end of its region:
+
+- **North America** — no marking mandate; the duty attaches to the **claim** (16 CFR Part 23, National
+  Stamping Act 3‰/7‰). Opportunity: claim substantiation, trademark-pairing screen.
+- **EMEA** — **no EU harmonisation** (Vienna Convention, 16 Member States, outside EU law per C-525/14);
+  UK assay offices demanding a digital-economy reform of the Hallmarking Act 1973. Opportunity:
+  marketplace monitoring, per-territory mark router.
+- **APAC** — the only **database-key** artefact (India HUID) and the only **hard clock** (GB 11887-2026,
+  2027-11-01). Opportunity: the migration, and the licensed ERPNext app.
+- **LATAM** — Mexico's duty is a **posted conversion notice** (NOM-033-SCFI-1994, 10-karat floor);
+  🔴 **Brazil: no mandate located (`G45-1`)**. Opportunity: sell the legal baseline, enter via AML.
+
+## Citability & gaps — pass 45 addendum
+
+**Citable first-hand from this pass:** every star count, `pushed_at`, `total_count`, owner-repo count,
+licence byte length and `sha256₁₂` — measured directly against `search/repositories`,
+`raw.githubusercontent.com` and root-tree listings, with licence bytes captured by **`curl -o` +
+`stat -c%s`**; **41 of 41 published URLs re-verified ALIVE with `git ls-remote` after writing, and 2 of 2
+invented controls DEAD**.
+
+🔴 **Everything legal in this pass is SECONDARY.** Three primary hosts were attempted and **all three
+failed DNS** — `www.ecfr.gov`, `www.bis.gov.in`, `hallmarkingconvention.org` — making this the **fifteenth
+consecutive pass with no primary regulator text** (`G45-6`). On this plane that is unusually expensive,
+because the finding *is* the statute's vocabulary: fineness lists, exemption weights, tolerances and
+district counts are all quoted from trade press, law-firm notes and compliance vendors. **Eight gaps are
+named in `intel/trends.md` §13 with what was searched for each.** 🔴 **Three figures must not be quoted to
+a client without primary confirmation: India's district count (380/385/392), the US tolerance (3‰/7‰ vs
+0.5 karat), and whether Indian silver hallmarking became mandatory in October 2026.**

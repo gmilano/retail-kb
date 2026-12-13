@@ -5018,3 +5018,44 @@ published from the wrong instrument is indistinguishable from a different file �
 `INESCTEC/hypertex-ml` (custom), `lilylalalal/Fibre_composition`,
 `WPPlugins/sim0-textile-labels-for-woocommerce`, `saraelhamri2003/TextileBot-`,
 `xiaolixia0714-dotcom/AI_Label_Review`. **Eight of the plane's most relevant artefacts; not one importable.**
+
+## Added 2026-12-13 (pass 45) — foundations for a mark-and-register duty, and the agentic-commerce base layer as it stands this week
+
+Two blocks. **(A)** the base platforms a hallmarking capability can be built *on*, because the duty has no
+foundation repo of its own. **(B)** the agentic-commerce protocol layer, which moved again this quarter and
+is the one general retail foundation that changed since pass 44. Every licence below was captured by bytes
+from `raw.githubusercontent.com`; every URL re-verified with `git ls-remote` after writing.
+
+### (A) The base platforms — there is no foundational hallmarking repo, so these are what you extend
+
+| repo | licence (bytes · `sha256₁₂`) | ★ | why it is the foundation here |
+|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** — `license.txt`, **all-lowercase** (**34916 B** · `f333043685c8`), opening with a `###` markdown heading rather than the canonical preamble | **42,127** | 🥇 **The de facto jewellery-ERP base**: all three MIT jewellery apps on this plane are ERPNext *customisation apps*, which is the Odoo-style pattern for this vertical. ⚠️ **GPL-3.0 — the app you write on top is a derived work; price that in before the engagement** |
+| [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ `NOASSERTION` as the API reports it | **56,474** | The other ERP base. 🔴 **No jewellery module surfaced in any search this pass** — the vertical gap is real and is an opportunity, not an oversight |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ `NOASSERTION` | **37,708** | Headless commerce, now self-describing as "for agents and developers". The storefront half of a certified-jewellery build |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | **23,660** | 🥇 **The most permissive large commerce core available** — the right base when a client's legal team will not accept copyleft |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | — | — | 🥇 **ALIVE.** Pass 44 logged this slug as an unexplained shortfall in a batched `repo:` call (`G44-7`); `git ls-remote --exit-code` resolves it. **`G44-7` is now CLOSED with a mechanism** (`intel/trends.md` §9) |
+| [TiredofSleep/Custom-POS](https://github.com/TiredofSleep/Custom-POS) | MIT (**1072 B** · `78fcae642c12`) | 2 | A self-contained POS builder — the smallest honest starting point for a single-counter till that must print a mark |
+
+### (B) The agentic-commerce protocol layer — the one general retail foundation that moved this quarter
+
+| repo | licence (bytes · `sha256₁₂`) | ★ | pushed | what it is |
+|---|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | Apache-2.0 (**11358 B** · `cfc7749b96f6`) | **3,590** | 2026-12-11 | Reference blueprint for a customer-facing shopping agent and a staff-facing merchant agent, with retail/travel/telecom examples. **A blueprint, not a product** |
+| [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | Apache-2.0 | **3,555** | 2026-12-13 | The UCP specification — discovery, buying, post-purchase. ⚠️ **The slug is NOT `google/universal-commerce-protocol`**; that path does not resolve |
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | Apache-2.0 | **1,617** | 2026-07-18 | ACP, the OpenAI/Stripe-originated interaction model. ⚠️ **Not `stripe/agentic-commerce-protocol`** — that path does not resolve either. **Last push July: the spec has gone quiet while UCP ships weekly** |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0 (**11348 B** · `756005f96384` — **10 bytes shorter than Anthropic's Apache file**) | 92 | 2026-12-07 | Reference implementation of **both** ACP and UCP: merchant API, PSP delegated-payment service, MCP apps SDK |
+| [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | Apache-2.0 | 112 | 2026-12-11 | End-to-end shopping-assistant blueprint |
+| [NVIDIA-AI-Blueprints/Retail-Catalog-Enrichment](https://github.com/NVIDIA-AI-Blueprints/Retail-Catalog-Enrichment) | Apache-2.0 | 51 | 2026-11-30 | GenAI catalogue enrichment from product images — 🥇 **the nearest thing to an attribute-population engine, which is what a mark-and-fineness field set needs** |
+| [Shopify/ucp-cli](https://github.com/Shopify/ucp-cli) | MIT | 84 | 2026-11-09 | A shopping skill for agents over UCP, from a platform vendor |
+| [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | MIT | 180 | 2026-12-02 | Agent↔merchant authentication and data encryption |
+| [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) | ⚠️ `NOASSERTION` | 228 | 2025-10-28 | Visa's agent-trust standard. ⚠️ **Badge unresolved and no push in over a year — treat as a reference document** |
+| [magebitcom/magento2-universal-commerce-module](https://github.com/magebitcom/magento2-universal-commerce-module) | MIT | 14 | 2026-12-04 | UCP for Magento/Adobe Commerce (**in progress, says its own description**) |
+| [agentic-commerce-lab/SwagUcp](https://github.com/agentic-commerce-lab/SwagUcp) | MIT | 12 | 2026-09-14 | UCP plugin for Shopware 6 |
+| [MehmetHilmiEmel/fastucp](https://github.com/MehmetHilmiEmel/fastucp) | MIT | 14 | 2026-01-17 | FastAPI implementation of UCP — the smallest readable reference |
+| [gradient-divergence/agentic-retail-foundations](https://github.com/gradient-divergence/agentic-retail-foundations) | MIT | 26 | 2026-10-27 | Companion code to a 2026 agentic-retail text — teaching-grade, well-organised |
+| [unopim/unopim-mcp](https://github.com/unopim/unopim-mcp) | MIT | 4 | 2026-10-26 | MCP server for a PIM — 🥇 **the cleanest pattern for letting an agent write a regulated product attribute back into the catalogue of record** |
+
+**14 foundation rows, all alive, all licences read rather than inferred.** 🔴 **The structural reading: the
+protocol layer has consolidated around UCP (Apache-2.0, shipping weekly) while ACP has not been pushed
+since July — and a studio that standardised on ACP in Q3 should re-check that assumption before quoting.**

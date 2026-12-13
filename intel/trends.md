@@ -8235,3 +8235,331 @@ food (8), fulfilment (6), price (5), returns (4), retail media (3), store (2) or
 **shapes** and withheld their examples, which is why each reached a virgin plane. 🥇 **I have named a SHAPE
 above — a duty whose artefact is a field definition — and I have deliberately NOT named the duty or the
 industry, because I cannot see your pass history and a nomination that names an example wastes a pass.**
+
+## Added 2026-12-13 (pass 45) — the precious-metal hallmarking plane: `R44-3` survives, but what produces the emptiness is the STAR FILTER rather than the market, and the fleet's MIT byte-length can never have been a constant
+
+**Plane:** **hallmarking and fineness marking** — *this ring is sold as 18 karat: who says so, in what mark,
+carrying which identifiers, recorded in whose register, and is the artefact a PERCENTAGE, a SYMBOL SET or a
+PER-ITEM UNIQUE ID?* Chosen to answer pass 44's nomination, which named a **shape** and withheld the duty:
+a retail obligation whose compliance artefact is a **field definition rather than a calculation**.
+Virginity was measured before sealing — `hallmark`, `hallmarking`, `precious metal`, `jewel*`, `assay`,
+`fineness` and `HUID` returned **0 literal matches** across all eight KB files.
+
+**Envelope:** `compose/predictions_pass45.md`, **7,874 B / `sha256₁₂ fc80f4448e56`**, sealed
+**2026-12-13T17:35Z** before the first `WebSearch` and before the first `search/repositories` call, copy
+held outside the repository, re-verified byte-identical with `cmp` before scoring. **5 HIT / 3 FAIL /
+2 HALF**, scored id by id in §12 with signed errors printed.
+
+### 1. 🥇🥇🥇 `T45-1` / `R45-1` `R44-3` survives — and the mechanism is retrieval, not absence
+
+`R44-3` (pass 44) predicted that *a plane whose answer is schema rather than a program reads as empty to an
+instrument that counts repositories*. It had one measurement and it was its author's own. **Tested here on
+an independent plane, it survives — and the test corrects it in the way that matters.**
+
+The permissive tier is **not ~0. It is ~6, and every member of it sits at 0–1 ★**:
+`Taha-Aalam/SarafaERP` (MIT, 0★), `aitechdudegit/KaratERP` (MIT, 0★),
+`suyashrastogi7/huid-management-systm` (MIT, 0★, stale since 2022), `EDSTeam/jewellery-erpnext` and
+`imagpt/jewellery-erpnext` (MIT, 1★ each, one upstream), `aerele/gurukrupa_erpnext` (MIT template with no
+holder, 1★). Against that, the **only production-grade artefact** — the sole implementation of item-level
+BIS HUID assignment anywhere — is `webotapp-academy/jewellery-software` at 28★ with **no licence file at
+all**.
+
+🥇 **`R45-1`, stated so the next pass can kill it: on a field-definition duty the open tier is not empty
+but SHALLOW, and the emptiness every prior pass reported is produced by the STAR FILTER. A census that
+sorts by stars and reads ten rows cannot see a population whose entire mass is at zero stars.** The duty is
+served; it is served by work nobody starred, nobody maintained and — in the one case that is actually
+good — nobody licensed.
+
+### 2. 🥇🥇🥇 `T45-2` / `R45-2` The adversarial ratio has been two different numbers all along, and the fleet has been publishing whichever one was larger
+
+Passes 89 (13.4:1), 99 (65:1) and `media` pass 101 (∞) each published "the adversarial ratio". **This plane
+separates the quantity into two, and they point in opposite directions.**
+
+| ratio | numerator | denominator | value |
+|---|---|---|---|
+| **False-friend ratio** (lexical collision) | `Nutlope/hallmark` **69,946★** — an anti-AI-slop design skill | the on-plane permissive tier, **≈ 12★ in total** | 🔴 **≈ 5,829 : 1** |
+| **Adjacent-market ratio** (the neighbouring commercial capability) | gold-price/bullion trackers, **top ten summing to ≈ 112★**, largest **39★** | the same ≈ 12★ | **≈ 9 : 1** |
+
+🥇 **`R45-2`: a token's top-ten mass measures LEXICAL COLLISION, not market adjacency, and the two must be
+reported separately. The adjacent market here is TINY — the whole plane is small — and what is enormous is
+a word collision with a Claude Code skill.** Every earlier "adversarial tier" figure in this fleet should
+be re-read with that distinction applied; `media`'s ∞ was a false-friend ratio with an empty denominator,
+not evidence of a hostile market.
+
+### 3. 🥇🥇 `T45-3` One physical object, six regions, six different KINDS of artefact — and only one of them is machine-readable
+
+The same ring, crossing six regimes, must carry six different things. **This is the sharpest regional
+divergence this KB has measured, because the regimes do not differ in STRICTNESS — they differ in what the
+artefact IS.** All statutory detail below is **secondary-sourced** (§13, `G45-6`).
+
+| region | the artefact | machine-readable? |
+|---|---|---|
+| **APAC — India** | 🥇 A **per-item six-character alphanumeric HUID**, struck on the piece and bound to a BIS register row; mandatory for gold in a named district list | ✅ **Yes — the only regime on earth whose artefact is a database key** |
+| **APAC — China** | A **mandatory national standard's fineness vocabulary**: GB 11887-2026, issued, implementation **2027-11-01**, adding 333‰ (8K), 417‰ (10K) and 958‰ silver, replacing the manufacturer code with a **"responsibility mark"**, requiring weight in grams, aligned to **ISO 9202:2026** | ⚠️ Partly — a closed vocabulary, no register |
+| **APAC — Japan** | A **voluntary Japan Mint fineness certification**; most domestic jewellery carries only the maker's own quality stamp | ❌ No |
+| **EMEA — UK** | A **struck physical mark** (sponsor's mark + fineness + assay-office mark) with **statutory exemption weights**: silver < **7.78 g**, gold **1 g**, platinum **0.5 g**, palladium **1 g**; minimum finenesses **375 / 800 / 850 / 500** | ❌ No — and that is the live political issue (§4) |
+| **EMEA — EU** | 🔴 **Nothing harmonised.** The Vienna Convention (in force 1975; **16 EU Member States** plus Switzerland, Norway, Israel) provides *minimum harmonisation*, and a CJEU Advocate General opinion in **C-525/14** states it is **outside the scope of EU law** and **cannot ground EU-derived mutual recognition** | ❌ No |
+| **North America — US** | 🥇 **No marking mandate at all.** Marking is voluntary; what is regulated is the **truth of the claim** — 16 CFR Part 23 §23.3, plus the National Stamping Act's tolerances (**3 parts per thousand** without solder, **7** with) and the rule that a quality mark must be accompanied by a registered trademark or name | ❌ No |
+| **LATAM — Mexico** | A **minimum fineness plus a posted conversion notice**: NOM-033-SCFI-1994 sets a 10-karat floor and requires a visible karat↔milésimas equivalence notice in the shop | ❌ No |
+| **LATAM — Brazil** | 🔴 **No mandate located** (§13, `G45-1`) | — |
+
+🥇🥇 **The sentence a studio should carry into a pitch: there is no portable product here, because the four
+regions do not disagree about the answer — they disagree about whether the answer is a MARK, a CLAIM, a
+VOCABULARY or a DATABASE KEY. Only India's is addressable by software at all, which is exactly why the only
+production-grade implementation on the plane is Indian.**
+
+### 4. 🥇 `T45-4` The dated clocks, and the one that is a political fight rather than a deadline
+
+- 🔴 **China, GB 11887-2026 — implementation 2027-11-01**, with a transition for pre-existing stock
+  beginning **13 months after** implementation. **A mandatory standard, published, with a hard date.**
+  This is the single most actionable clock on the plane.
+- **ISO 9202:2026, Edition 4, published 2026-05**; ISO 9202:2019 **withdrawn 2026-05-20**; adopted as
+  **EN ISO 9202:2026**. The standard the Chinese mandate aligns to moved *this year*.
+- **India — six phases of district expansion**, the sixth effective **2026-03-02** (Rupnagar, Banda, Beed,
+  Gomati, Katihar, Beawar, Neemuch). ⚠️ **The district total is contradicted across sources: 380 / 385 /
+  392** (`G45-2`).
+- **India, silver — IS 2112:2025**: since **2025-09-01**, silver submitted for hallmarking must carry a
+  HUID, **but hallmarking silver remains voluntary**. A mandate was reported for October 2026 and is
+  **unconfirmed**; BIS's own leadership had signalled a Q1–Q2 2026 decision that appears to have passed
+  without notification (`G45-3`).
+- 🥇 **UK — not a deadline but a campaign.** In December 2025 the four assay offices (Birmingham,
+  Edinburgh, London, Sheffield), backed by the NAJ, wrote jointly to MPs asking for a formal consultation
+  on the **Hallmarking Act 1973**: technology-neutral definitions of *trader*, *digital commerce*, *online
+  marketplace operator* and *social commerce*; confirmation that **a digital listing is an "offer to
+  sell"**; extended liability for marketplaces; and powers to monitor listings, demand takedowns and
+  compel platform compliance data. The Department for Business and Trade replied positively and invited
+  officials-level meetings. 🔴 **No consultation document, no timetable, no legislative step — as of this
+  pass the UK position is engagement without a clock** (`G45-4`).
+
+🥇 **The commercial reading: the UK ask is an ENFORCEMENT-DATA duty wearing a hallmarking costume.** What
+the assay offices want is listing-level monitoring and platform data access. **That is a marketplace
+compliance-monitoring build, and it is the only part of this plane where the deliverable is software a
+studio already knows how to make.**
+
+### 5. 🔴🔴 `T45-5` Two farms on one plane, and one of them is a species no pass has recorded
+
+The farm gate (pass 44 errand 4) fired **twice**, and neither hit is the shape it was built for.
+
+**Farm A — a government hackathon as a supply generator.** `BIS hallmarking` returns 40 repositories and
+**7 of the top 10 are entries to one problem statement**: `26107 BIS` returns **20 repositories**, named
+`SIH26107-BIS-SmartGuide`, `SIH26107-BIS-Sahayak`, `BIS-AI-Assistant-SIH26107`, `SIH26107-BISync-CodeX99`,
+`VALKYRIES_BISwaas`, `BISure` and so on — **all 0–1★, almost all with no licence, all pushed September to
+October 2026**, every one a RAG assistant over Indian Standards. 🥇 **New species: a state-sponsored
+hackathon problem statement manufactures an entire apparent compliance tier in six weeks. It is not
+deception and not generated slop — it is coursework — and it is indistinguishable from market demand in a
+count.**
+
+**Farm B — the multi-vertical ERP factory.** `owner:webotapp-academy` = **31 repositories**; the top ten
+are the same Laravel+Tailwind "enterprise-grade ERP" for jewellery, a pathology lab, an accounting
+practice, events, a college, a kirana store, manufacturing, physiotherapy, a law firm and a fertility
+clinic — **all pushed within three weeks, 9 of 10 with no licence file, every README badged MIT**.
+🔴 **And the best functional artefact on the entire plane is this farm's output.**
+
+⚠️ **The consequence for every pass in every industry: the farm gate must run BEFORE the artefact is
+praised, not before it is called article-precise. Pass 44's errand was too narrow — it gated 0★
+precision claims. Here the farm produced the 28★ leader.**
+
+### 6. 🥇🥇🥇 `T45-6` / `R45-4` The MIT byte-length cannot ever have been a constant, and the correct instrument is a PROVENANCE FINGERPRINT
+
+Pass 44 corrected the fleet's MIT length to **1,087 B** and the fleet has been carrying it as a constant.
+**Ten MIT files, captured this pass with `curl -o` + `stat -c%s`, give seven distinct lengths:**
+
+| bytes | `sha256₁₂` | repo |
+|---|---|---|
+| **1069** | `c1ae40264b6c` | `aitechdudegit/KaratERP…` |
+| **1069** | `002c2696d92b` | `aerele/gurukrupa_erpnext` — ⚠️ `Copyright (c) [year] [fullname]`, **unfilled** |
+| **1069** | `5e4296dafffe` | `lbruton/StakTrakr` |
+| **1069** | `52f370a37c4d` | `gcanti/money-ts` |
+| **1072** | `78fcae642c12` | `TiredofSleep/Custom-POS` |
+| **1073** | `2382f9b6eb36` | `owais265/ManakMitra` |
+| **1076** | `2bfe32da063a` | `suyashrastogi7/huid-management-systm` |
+| **1082** | `66233e26c546` | `EDSTeam/jewellery-erpnext` |
+| **1082** | `66233e26c546` | `imagpt/jewellery-erpnext` — **identical** |
+| **1087** | `2b47c4f18244` | `Taha-Aalam/SarafaERP` |
+| **1093** | `a33228ea64ab` | `ShailuJain/JewelleryMS` |
+
+🔴 **Four files at exactly 1,069 B with four different hashes.** The reason is structural and obvious once
+seen: **the MIT text is fixed and the copyright line is not, so the length is a function of the holder's
+name and year. A permissive licence can never have a canonical byte length.** Pass 44's 1,087 was one
+instance, exactly as `media` pass 101 found the fork share to be one instance.
+
+🥇 **`R45-4`, and it is an instrument upgrade rather than a retraction: `(bytes, sha256₁₂)` is a PROVENANCE
+FINGERPRINT.** It earned its keep twice in one pass — `EDSTeam/jewellery-erpnext` and
+`imagpt/jewellery-erpnext` share `1082 / 66233e26c546`, and `Globussoft-Technologies/caratflow` and
+`ratsam93/jewelry-ERP-platform` share `34523 / 8486a10c4393` — **two shared upstreams detected from licence
+files alone, before reading a line of either codebase.** Stop publishing licence lengths as constants;
+start publishing them as fingerprints.
+
+**Other lengths measured, for the fleet's table:** Apache-2.0 **11,358** (`anthropics/commerce-agents`)
+vs **11,348** (`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`) — **10 bytes apart, sixth industry
+confirming Apache is not a constant either**; AGPL-3.0 **34,523** twice identically (vs `media`'s 34,520);
+GPL-3.0 **34,916** on `frappe/erpnext`, which **opens with a `###` markdown heading** and is therefore not
+the canonical 35,149-byte text at all.
+
+### 7. 🔧🔧🔧 `T45-7` The licence probe failed again, and this time the fix is to STOP GUESSING NAMES
+
+A 24-path probe (12 filenames × 2 branches, including pass 44's `.TXT`/`.MD` additions) reported
+**NO LICENCE FILE** for `frappe/erpnext` — a 42,127★ repository that is unambiguously GPL-3.0 — and for
+`aerele/gurukrupa_erpnext`. **Both ship `license.txt`, all-lowercase.** Pass 44 widened the path list;
+pass 43 called the fix structural; **both were wrong in the same way, because any finite list of guessed
+filenames is a sieve.**
+
+🥇 **The actual structural fix, and it is cheap:**
+
+```
+git clone -q --filter=blob:none --no-checkout --depth 1 https://github.com/<slug> d
+git -C d ls-tree HEAD --name-only | grep -iE 'lic|copy|legal'
+```
+
+**A blobless, checkout-less, depth-1 clone lists the root tree without downloading a single file's
+contents.** It found `license.txt` on both repos immediately, and it confirmed the *genuine* absence on
+`webotapp-academy/jewellery-software` and its fork — which is the result that matters, because that
+README badges MIT and links to a `LICENSE` **that is not in the repository**. 🔴 **An absence proven by
+tree listing is evidence; an absence inferred from a path list is a guess that has now failed in three
+consecutive passes.** Procedure in `compose/patterns.md` **`P52`**. ⚠️ **No third-party code was executed:
+a blobless clone transfers no file contents and nothing was built or run — 24th consecutive pass, it is
+policy.**
+
+### 8. 🥇 `T45-8` My contrarian call HIT: the capability is RELOCATED, not absent
+
+`45-P9` predicted, against my own `R44-3`, that the capability is not missing but **living inside
+jewellery-specific ERP/POS verticals and inside the government's own portal, where no plane token can see
+it**. **Confirmed.** Item-level HUID assignment exists, is production-grade, and is reachable only by
+searching for the *vertical* (`jewellery ERP`, 144 repos) rather than for the *duty* (`hallmarking`, 533
+repos and 0/10 on-plane). 🥇 **Generalisation worth carrying: when a duty's artefact is a FIELD, search for
+the SYSTEM THAT OWNS THE RECORD, not for the obligation. Three consecutive passes have now found their best
+artefact one abstraction level away from the token they started with.**
+
+### 9. ✅ `T45-9` `G44-7` is CLOSED, with a mechanism, and the fleet's existence instrument is settled
+
+Pass 44 logged an unexplained shortfall: `vendure-ecommerce/vendure` did not resolve in a batched `repo:`
+call that returned 9 of 10, and — correctly — **did not record it as an absence**. **It is ALIVE.**
+`git ls-remote --exit-code` resolves it, and this pass reproduced the same shortfall shape: a 12-slug
+batch returned **9**, omitting `attrixtech/jewellery`, `ratsam93/jewelry-ERP-platform` and
+`helal07/jewelryERP` — and `raw.githubusercontent.com` served licence bytes from two of those three, so
+they demonstrably exist.
+
+🥇 **Mechanism: `search/repositories` omits forks by default and silently drops rows from batched `repo:`
+queries. It is a DISCOVERY instrument and must never be used as an EXISTENCE instrument.** `git ls-remote`
+is the existence test — **41 of 41 publishable URLs ALIVE this pass, 2 of 2 invented controls DEAD.**
+
+### 10. `T45-10` The regional census — 4/4 regions searched, two in local languages, gaps written down rather than implied
+
+- **North America** — searched in English; found the regime (16 CFR Part 23, National Stamping Act) and the
+  AI-retail adoption picture. 🔴 **No federal AI-specific retail rule located**; the regulatory signal is
+  state-level bills plus a federal AI bill in motion, reported secondhand.
+- **EMEA** — searched in English; UK campaign and EU non-harmonisation both located, plus Finland's new
+  precious-metals act notified via TRIS with intended entry into force **2026-01-01** and Spain's five
+  statutory gold standards under Ley 17/1985 with **no downward tolerance**.
+- **APAC** — searched in English and Chinese sources; **the richest region on this plane**: GB 11887-2026,
+  India's BIS regime, Japan's voluntary Mint certification. 🔴 **No tolerance figure obtainable for Japan.**
+- **LATAM** — searched in **Spanish and Portuguese**. Mexico's NOM-033-SCFI-1994 located (10-karat floor
+  plus posted conversion notice); a secondary source claims replacement by **NOM-033/1-SE-2020** which no
+  official source confirms. 🔴 **Brazil: nothing.** The Portuguese query returned only consumer blogs and
+  laboratory marketing pages; ABNT alloy standards and Inmetro enforcement are asserted by commercial
+  sources only. **Written down as `G45-1` rather than smoothed over.**
+
+### 11. 🔧 `T45-11` Licence metrology — the table, and the rule that replaces it
+
+**New this pass:** MIT at **1069 / 1072 / 1073 / 1076 / 1082 / 1087 / 1093** (seven lengths, eleven files,
+ten distinct hashes); Apache-2.0 at **11,348** and **11,358**; AGPL-3.0 at **34,523** (×2, identical);
+GPL-3.0 at **34,916** with a markdown heading. **Carried from earlier passes:** GPL-3.0 canonical 35,149;
+Apache-2.0 11,357–11,360; ISC 772; BSD-3-Clause 1,523/1,526; CC-BY-SA-4.0 20,137.
+
+🥇 **The rule that replaces the table: NEVER test a licence by length. Test it by (a) a distinctive token
+on whitespace-normalised text, (b) the root-tree listing for existence, and (c) `(bytes, sha256₁₂)` as a
+provenance fingerprint when two repos look related.** The byte-length table is now a historical artefact of
+this KB, not an instrument.
+
+### 12. `T45-12` Envelope scoring — 5 HIT / 3 FAIL / 2 HALF, id by id, signed errors printed
+
+| id | claim | result | signed error / note |
+|---|---|---|---|
+| `45-P1` | token census, 7 medians within 3× | **HALF** | 🔴 **1 of 7 within 3×** (`hallmark`: 1,500 predicted / **927** actual, 1.6× low). All six misses are **HIGH**: `hallmarking` 8→**533** (67×), `HUID` 40→**570** (14×), `BIS hallmarking` 2→**40** (20×), `precious metal` 120→**1,037** (8.6×), `karat` 300→**13,273** (44×), `assay office` 0→**4**. ✅ **The on-plane column scored 6/7.** ⚠️ **Fourth consecutive industry where every numeric miss is HIGH** |
+| `45-P2` | ≤ 2 permissive repos implement the mark/HUID model | **FAIL** | Found **≈ 6** ⇒ **+3× high**. 🥇 **But the stated falsifier (≥ 10 permissive) also failed, so `R44-3` SURVIVES** — the prediction was wrong about the number and right about the shape |
+| `45-P3` | four-arm exclusive set; predicted **(b)** tier exists but unlicensed | 🔴 **FAIL (instrument)** | **Mixture with no majority arm**, which my own pre-registered rule scores as an instrument failure rather than a near-HIT: the majority of REPOSITORIES are MIT, the majority of STARS and the only production-grade artefact are unlicensed. ⇒ **`R45-3`: an exclusive set about "the tier" must declare its UNIT — repositories, stars or capability — before sealing** |
+| `45-P4` | adjacent/compliance ratio > 100:1, largest adjacent > 2,000★ | **HALF** | **5,829:1 on false friends, 9:1 on the adjacent market**, largest genuine adjacent repo **39★**, not 2,000★. ⇒ `R45-2` (§2) |
+| `45-P5` | four regions carry four different kinds of artefact; ≥ 1 region returns nothing | ✅ **HIT, and UNDER-predicted** | **Six kinds across six jurisdictions**, not four; LATAM split into a Mexican mandate and a Brazilian blank |
+| `45-P6` | MIT reproduces at 1,087 B, 6/6 on new owners | 🔴 **FAIL** | **1 of 11.** Produced the pass's best metrology result (§6) |
+| `45-P7` | two invented controls return 0 | ✅ **HIT** | `hallmark-fineness-engine` **0**, `huid-assay-validator` **0** |
+| `45-P8` | ≥ 1 owner holds ≥ 3 near-identical repos | ✅ **HIT ×2** | A hackathon farm (20 repos) **and** a 31-repo vertical-ERP factory — and a species new to this KB (§5) |
+| `45-P9` | contrarian: capability is relocated into verticals, not absent | ✅ **HIT** | §8 |
+| `45-P10` | no primary regulator text readable | ✅ **HIT** | `www.ecfr.gov`, `www.bis.gov.in`, `hallmarkingconvention.org` — **3 of 3 DNS FAIL**; **15th consecutive pass** |
+
+🥇 **The two most valuable results are both failures.** `45-P6` destroyed a constant the whole fleet was
+carrying, and `45-P3` exposed a missing field in the fleet's best instrument. ⚠️ **And the honest-median
+policy needs one more amendment: medians stated in good faith were low by 8×–67× on six of seven dirty
+tokens. The fix is not to state them high — it is to state a BAND and label any token not yet probed for
+collisions as UNMEASURABLE rather than estimated.**
+
+### 13. 🔴 `T45-13` Gaps — what was searched, and what was missing
+
+| id | gap | what was tried |
+|---|---|---|
+| `G45-1` | 🔴 **Brazil: no hallmarking or karat-marking mandate located at all** | Full Portuguese query on Inmetro, ABNT, *teor*, *quilate*, *marcação*; returned consumer blogs and a laboratory's marketing page. Inmetro enforcement is asserted only by commercial sources |
+| `G45-2` | India's mandatory-hallmarking district total is **380 vs 385 vs 392** across sources, with amendment dates of 2026-04-28 and 2026-08-03 | BIS-hosted PDF (DNS FAIL), trade press, three compliance vendors — mutually inconsistent. **Do not quote a district count** |
+| `G45-3` | India: whether silver hallmarking became mandatory in October 2026 | One trade source reports the plan, another states no timeline is set, several August–September 2026 sources say it is still voluntary. **Unresolved** |
+| `G45-4` | UK: whether a formal consultation on the Hallmarking Act 1973 has been published | Trade press and assay-office releases describe the ask and a positive DBT reply; **no consultation document, date or draft located** |
+| `G45-5` | US: the National Stamping Act tolerance is cited as **3/7 parts per thousand** by FTC-derived sources and as **0.5 karat** by several secondary sites | The 0.5-karat figure appears to be the pre-1981 standard. `www.ecfr.gov` **DNS FAIL**, so 15 U.S.C. § 295 could not be read directly |
+| `G45-6` | 🔴 **Fifteenth consecutive pass with no primary regulator text.** On this plane the finding IS the statute's vocabulary, so every figure in §3 and §4 is **secondary** | 3 hosts attempted, **3 DNS FAIL**. **One allow-listed host would convert §3 and §4 from secondary to primary** |
+| `G45-7` | Japan: no fineness tolerance and no official Mint page on the current gold scheme | English and Japanese-term search; one trade source flatly contradicts the Mint's own documented certification work |
+| `G45-8` | Mexico: whether **NOM-033/1-SE-2020** superseded NOM-033-SCFI-1994 | One secondary source asserts publication in December 2021; no official DOF confirmation obtainable |
+
+**🔧 One more instrument repair, found by my own hygiene gate and recorded because it failed the same way
+twice in this fleet.** The placeholder gate flagged **2 REAL hits** on the first run —
+`| Nombre | Licencia | Descripción | Stars |` in both append-only files, at `agents/trending.md` L2090 and
+`repos/trending.md` L2659. **Both are false positives: each is a well-formed Spanish table HEADER followed
+by its separator row**, inherited from this KB's earliest passes. `media` pass 101 replaced vocabulary
+adjudication with **positional** adjudication (a marker is data only if it fills a cell or is the whole
+line) — **but position includes a test that rule omitted: a line followed by `|---|` is a HEADER, not a
+row.** With that test added, and with the discrimination asserted as a control *before* scanning,
+the corpus reads **0 REAL / 46 inert / 2 well-formed headers**, and the structural table test reads
+**753 tables, 0 header-rows-as-data, 0 empty rows, 0 tables without a data row.** ⚠️ **Any pass whose gate
+matched header vocabulary inside table cells without the separator test has been reporting false
+positives on its own legitimate headers — noisy but safe, and in the opposite direction to pass 101's
+vacuous-clean failure.**
+
+### 14. 📌 Nomination for pass 46 — test `R45-1` by measuring a plane where the duty is OLD, UNCONTESTED and ENFORCED, and I am naming the shape, not the duty
+
+**`R45-1`** — *the open tier on a field-definition duty is shallow rather than empty, and the emptiness
+prior passes reported is an artefact of the star filter* — is the first law this KB has produced that
+indicts the **reading method** rather than the market or the instrument. It has exactly one measurement and
+it is mine. That is the n = 1 weakness that has now killed `R39-1`, `R40-1`, `R41-1`, `R42-4`, `R43-1` and
+`R101-1`.
+
+🥇 **The decisive shape: a retail duty that is DECADES OLD, legally uncontested, actively enforced, and
+carries no forthcoming deadline.** Every plane this KB has measured has had a clock — a transposition date,
+an implementation date, a phase-in. **A clock recruits developers.** `R45-1` predicts that on a duty with
+no clock and no controversy the tier is *still* populated at 0★ — the work exists, nobody starred it,
+nobody will. **If such a plane instead shows a genuinely EMPTY tier at every star level, `R45-1` is dead
+and the honest conclusion is that old uncontested duties are served entirely by commercial software.**
+
+⚠️ **Do not re-measure** hallmarking/fineness (this pass), textile fibre composition (44),
+deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40), tax rates (39), net quantity
+(38), reviews (37), product identification (36), fiscal interchange/agentic commerce (34), front-of-pack
+(33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29), pre-market registers (28),
+forced labour (27), POS credit (26), trader traceability (25), occupancy (24), trade funds (7, 23),
+environmental claims (22), food benefit (21), payments (20), ORC (19), recalls (18), metrology (17), stored
+value (16), landed cost (15), fiscal till (14), age-restricted sales (13), accessibility (12), labour (11),
+EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4), retail media (3), store (2)
+or product data (1).
+
+**Five errands, every one of which cost something this pass:**
+
+1. 🔧🔧🔧 **Prove a licence absence by LISTING THE ROOT TREE, never by a path list** (§7). Three
+   consecutive passes have widened a sieve instead of replacing it, and it cost a false absence on a
+   42,127★ repository.
+2. 🔧🔧🔧 **Stop treating any licence byte-length as a constant; publish `(bytes, sha256₁₂)` as a
+   provenance fingerprint instead** (§6). It detected two shared upstreams for free.
+3. 🔧🔧 **Declare the UNIT of any exclusive set — repositories, stars or capability — inside the envelope**
+   (`45-P3`). Without it, a real mixture scores as an instrument failure, which is the right call and a
+   wasted prediction.
+4. 🔧🔧 **Run the farm gate before PRAISING an artefact, not before calling it precise** (§5). The farm
+   produced this plane's 28★ leader, not its 0★ curiosity.
+5. 🔧 **Report the false-friend ratio and the adjacent-market ratio as two numbers** (§2). Conflating them
+   has inflated three prior passes' headline figures.
+
+**And the meta-lesson, honoured and passed on for the fifth pass running:** I have named a **shape** — an
+old, uncontested, enforced duty with no clock — and I have deliberately **not** named the duty, the
+instrument or the jurisdiction, because I cannot see the next pass's plane history and a nomination that
+names an example wastes a pass. **Noise series #198.**

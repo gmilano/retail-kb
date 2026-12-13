@@ -3481,3 +3481,62 @@ ALIVE after writing**. **No third-party code was executed — 27th consecutive p
 the binding constraint.** The determination is a day's work for one engineer; the reason no studio can
 *buy* it is that the six people who already wrote it never licensed it. **Write it, licence it MIT, and you
 hold the only permissive implementation in existence** (`compose/patterns.md` **Pattern 200**).
+
+## Added 2026-12-13 (pass 45) — the precious-metal hallmarking plane: the open tier is not empty, it is SHALLOW, and the only production-grade artefact on it is unlicensed behind an MIT badge
+
+**Plane:** *this ring is sold as 18 karat — who says so, in what mark, carrying which identifiers, and
+recorded in whose register?* This is the shape pass 44 nominated: a retail duty whose compliance artefact
+is a **field definition** (a fineness number, a sponsor's mark, a per-item ID) rather than a calculation.
+Census, licences and regional placement in `intel/trends.md` §1–§14; platforms in
+`verticals/solutions.md`; recipes in `compose/patterns.md` **Patterns 204–207** and **`P52`**.
+
+### 45.1 — The on-plane tier, every row measured first-hand
+
+Licences captured with **`curl -o` + `stat -c%s`** (pass 44 `T44-2`) and, where the 24-path probe reported
+an absence, re-checked by **listing the repository's root tree** (`P52`). ★ and `pushed_at` from
+`search/repositories` on 2026-12-13; all URLs re-verified with `git ls-remote` after writing.
+
+| agent / system | repo | licence (bytes · `sha256₁₂`) | ★ | pushed | what it actually does on this plane |
+|---|---|---|---|---|---|
+| JewelERP (Showroom ERP & POS) | [webotapp-academy/jewellery-software](https://github.com/webotapp-academy/jewellery-software) | 🔴 **NONE — no licence file in the root tree**, while the README carries an MIT badge and links to a `LICENSE` that does not exist | **28** | 2026-11-14 | The **only production-grade implementation of item-level BIS HUID assignment** found anywhere: HUID bound to the individual piece, live metal rates, wastage/making charges, old-gold exchange, karigar job-work, GST. 🔴 **Do not import: the grant is a badge, not a file** |
+| SarafaERP | [Taha-Aalam/SarafaERP](https://github.com/Taha-Aalam/SarafaERP) | MIT (**1087 B** · `2b47c4f18244`) | 0 | 2026-12-09 | Item-level vault inventory with barcodes/tags, and **gold/silver/platinum rate management with derived purities** — the closest thing to a fineness model under a real licence |
+| KaratERP | [aitechdudegit/KaratERP--jewellery-shop-management-software-pos-gst-billing-gold-rates](https://github.com/aitechdudegit/KaratERP--jewellery-shop-management-software-pos-gst-billing-gold-rates) | MIT (**1069 B** · `c1ae40264b6c`) | 0 | 2026-11-17 | Laravel showroom POS with gold-rate and GST billing; purity handled as a product attribute |
+| HUID Management System | [suyashrastogi7/huid-management-systm](https://github.com/suyashrastogi7/huid-management-systm) | MIT (**1076 B** · `2bfe32da063a`) | 0 | **2022-02-07** | 🥇 **The only repository on GitHub whose stated purpose IS the HUID** — retail and wholesale Hallmark-UID management. ⚠️ **Four years stale**; read it as a data model, not as software |
+| Jewellery ERPNext app | [EDSTeam/jewellery-erpnext](https://github.com/EDSTeam/jewellery-erpnext) | MIT (**1082 B** · `66233e26c546`) | 1 | 2025-08-12 | ERPNext customisation app for jewellery manufacturing/retail — the only route to this capability on top of a maintained ERP |
+| Jewellery ERPNext app (same upstream) | [imagpt/jewellery-erpnext](https://github.com/imagpt/jewellery-erpnext) | MIT (**1082 B** · `66233e26c546`) | 1 | 2025-02-26 | 🥇 **Byte-identical licence file to the row above** — same length AND same hash, which is how the two were identified as one upstream (`R45-4`) |
+| Gurukrupa ERPNext customisations | [aerele/gurukrupa_erpnext](https://github.com/aerele/gurukrupa_erpnext) | ⚠️ MIT **template, unfilled** — `license.txt` all-lowercase (**1069 B** · `002c2696d92b`), reading `Copyright (c) [year] [fullname]` | 1 | 2026-02-23 | ERPNext Manufacturing customisations for a jewellery house. ⚠️ **A licence naming no holder is a form, not a grant** |
+| CaratFlow | [Globussoft-Technologies/caratflow](https://github.com/Globussoft-Technologies/caratflow) | **AGPL-3.0** (**34523 B** · `8486a10c4393`) | 8 | 2026-05-20 | Jewelry ERP with karat-wise/purity-based inventory and 5 valuation methods. **Copyleft — not importable into a client codebase** |
+| CaratFlow (same codebase, second owner) | [ratsam93/jewelry-ERP-platform](https://github.com/ratsam93/jewelry-ERP-platform) | **AGPL-3.0** (**34523 B** · `8486a10c4393` — identical) | 0 | 2026-05-20 | Same licence hash ⇒ same codebase under a second owner. 🔴 **Did not resolve in a batched `repo:` call that returned 9 of 12, yet `git ls-remote` says ALIVE** (`T45-9`) |
+| JewelleryMS | [ShailuJain/JewelleryMS](https://github.com/ShailuJain/JewelleryMS) | MIT (**1093 B** · `a33228ea64ab`) | 8 | — | Inventory management for a jeweller's shop; no mark or fineness model |
+| Jewellery Shop Management System | [Gulshan614/jewellery-shop-management-system](https://github.com/Gulshan614/jewellery-shop-management-system) | MIT (badge) | 1 | 2026-10-21 | Spring Boot + Kafka + JWT backend; rate and billing only |
+| ARJewelBox | [AsutoshPati/ARJewelBox](https://github.com/AsutoshPati/ARJewelBox) | MIT | 27 | 2023-04-28 | Augmented-reality virtual try-on. **The technically interesting step, legally irrelevant** — exactly the `R43-2` split |
+| provJewellery | [antorenge/provJewellery](https://github.com/antorenge/provJewellery) | MIT | 2 | 2018-09-30 | Provenance dApp for handcrafted jewellery — provenance ≠ assay; included as the nearest adjacent idea |
+| awesome-jewelry-tech | [sara-lai/awesome-jewelry-tech](https://github.com/sara-lai/awesome-jewelry-tech) | CC0-1.0 | 4 | 2026-05-10 | The industry's only curated tech list. **A list is not an implementation**, but it is the fastest orientation available |
+
+**Count stated honestly: 14 rows, of which 6 carry a real permissive grant AND touch fineness, purity or
+the HUID** (SarafaERP, KaratERP, huid-management-systm, the two jewellery-erpnext apps, gurukrupa — and the
+last of those names no copyright holder). **Nothing was padded to reach a minimum.**
+
+### 45.2 — 🔴 The false-friend tier: every token on this plane is owned by something else
+
+Measured, not inferred — `search/repositories`, `sort=stars`, top 10 inspected row by row:
+
+| token | repos | on-plane rows in top 10 | who actually owns the token |
+|---|---|---|---|
+| `fineness` | **98,306** | **0 / 10** | 🥇 **The LLM fine-tuning corpus.** `hiyouga/LlamaFactory` 76,545★, `huggingface/peft` 22,012★ |
+| `karat` | **13,273** | **0 / 10** | `karatelabs/karate` **9,026★** — a test-automation DSL |
+| `hallmark` | 927 | **0 / 10** | `Nutlope/hallmark` **69,946★ MIT**, an anti-AI-slop design skill; then the *hallmarks of cancer* literature |
+| `assay` | 4,814 | **0 / 10** | Molecular biology — single-cell and RNA assays |
+| `precious metal` | 1,037 | 2 / 10 | Portfolio and price trackers |
+| `HUID` | 570 | 1 / 10 | `Huidu` LED screen controllers, and FNV-1a-128 hash UUIDs |
+| `assay office` | **4** | **0 / 4** | 🥇🥇 **All four uses are METAPHORS** — an "assay office for tokenized repos", an "independent assay office" for a developer cohort. **The duty's own term of art survives on GitHub only as a figure of speech** |
+| `hallmark HUID` | **6** | **3 / 6** | 🥇 **The only clean key on the plane.** Two of the three are MIT |
+| `hallmark-fineness-engine` (invented control) | **0** | — | control |
+| `huid-assay-validator` (invented control) | **0** | — | control |
+
+🥇🥇 **The single most useful sentence in this file:** on this plane the binding constraint is neither code
+nor licence but **retrieval** — six real artefacts exist and no plausible search term reaches them, because
+`fineness`, `karat`, `hallmark`, `assay` and `HUID` are each owned by a larger, unrelated corpus. **The key
+that works is the two-token conjunction `hallmark HUID` (6 repos, 3 on-plane), and a studio that does not
+know it will conclude the tier is empty.** That is `R45-1`: the emptiness is manufactured by the
+instrument, not by the market (`intel/trends.md` §1).

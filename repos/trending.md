@@ -12,6 +12,48 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 45: a 42,127★ GPL repository was reported as having no licence, and the whole plane's permissive tier sits at zero stars
+
+**Plane:** **precious-metal hallmarking and fineness marking** (pass 45). Infrastructure and platform repos
+here; agents in `agents/trending.md`. Full write-up `intel/trends.md` §1–§14.
+
+**🔴 The instrument failure first, because it affects every pass in every industry.** A 24-path licence
+probe (12 filenames × 2 branches, including pass 44's `.TXT`/`.MD` additions) reported **NO LICENCE FILE**
+for [frappe/erpnext](https://github.com/frappe/erpnext) — **42,127★, unambiguously GPL-3.0**. The file is
+`license.txt`, **all-lowercase**. Same false absence on
+[aerele/gurukrupa_erpnext](https://github.com/aerele/gurukrupa_erpnext). 🥇 **The fix is to stop guessing
+names: a blobless, checkout-less, depth-1 clone lists the root tree without downloading any file contents,
+and it found both in one call.** Procedure in `compose/patterns.md` **`P52`**. ⚠️ **No third-party code was
+executed — a blobless clone transfers no file contents.**
+
+**🥇 And the measurement that retires a fleet-wide constant:** eleven MIT files captured by bytes this
+afternoon give **seven distinct lengths** — 1069, 1072, 1073, 1076, 1082, 1087, 1093 — with **four files at
+exactly 1,069 B carrying four different hashes**. The copyright line is part of the file, so **a permissive
+licence can never have a canonical byte length.** `(bytes, sha256₁₂)` is a **provenance fingerprint**
+instead, and it paid for itself twice: `1082 / 66233e26c546` identified two jewellery-ERPNext repos as one
+upstream, `34523 / 8486a10c4393` identified two jewellery-ERP repos as one codebase.
+
+**Platform and foundation repos newly placed, every URL `git ls-remote`-verified today:**
+
+| repo | licence (bytes · `sha256₁₂`) | ★ | why it is here |
+|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** — `license.txt` lowercase (**34916 B** · `f333043685c8`), opening with a `###` markdown heading, **not** the canonical 35,149-byte text | **42,127** | 🥇 **This vertical's Odoo**: all three MIT jewellery apps are ERPNext *customisation apps* |
+| [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ `NOASSERTION` | **56,474** | 🔴 **No jewellery module surfaced in any query** — a real vertical gap |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | **23,660** | The most permissive large commerce core — the answer when legal refuses copyleft |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ `NOASSERTION` | **37,708** | Now self-describes as "for agents and developers" |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | — | — | ✅ **ALIVE — pass 44's `G44-7` is CLOSED.** `search/repositories` dropped it from a batched `repo:` call; `git ls-remote` resolves it. **The search API is a DISCOVERY instrument, never an EXISTENCE one** |
+| [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | Apache-2.0 | **3,555** | Pushed **2026-12-13** — the live spec |
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | Apache-2.0 | **1,617** | 🔴 **Not pushed since 2026-07-18** |
+| [Globussoft-Technologies/caratflow](https://github.com/Globussoft-Technologies/caratflow) | **AGPL-3.0** (**34523 B** · `8486a10c4393`) | 8 | The most explicit purity model on the plane — **network copyleft, do not import** |
+| [Taha-Aalam/SarafaERP](https://github.com/Taha-Aalam/SarafaERP) | MIT (**1087 B** · `2b47c4f18244`) | 0 | Rate management with **derived purities**, under a real grant |
+| [TiredofSleep/Custom-POS](https://github.com/TiredofSleep/Custom-POS) | MIT (**1072 B** · `78fcae642c12`) | 2 | Smallest honest till that could print a mark |
+| [sara-lai/awesome-jewelry-tech](https://github.com/sara-lai/awesome-jewelry-tech) | CC0-1.0 | 4 | The sector's only curated tech list |
+
+🥇 **The structural reading of this week's trend: the entire permissive tier for a mandatory, actively
+enforced, per-item government identifier sits at 0–1 ★, while the one production-grade implementation has
+28★ and no licence file. Supply is not absent — it is unstarred and unlicensed, which a star-sorted census
+reports as absence** (`R45-1`).
+
 ## 2026-12-13 — pass 44: a mandate three years from adoption outproduces one enforceable for fourteen years, 4.5 : 1
 
 **Plane:** textile fibre-composition declaration (**Reg (EU) 1007/2011**, in force since **2012**, 🔴 **no

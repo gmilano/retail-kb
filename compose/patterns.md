@@ -7402,3 +7402,149 @@ the defect that prose recipes were hiding. **The method, stated so it cannot dri
 
 **Noise series #198** — a plane where the answer is a lookup table and a subtraction, and the only thing
 missing is permission to use someone else's.
+
+## Pattern 204 — Build the mark-and-register capability as an ERPNext app, and own the only licensed one in existence
+
+**When this applies:** a jewellery, watch or precious-metal retail client operating in India or the UK, or
+importing into China before **2027-11-01**.
+
+**Why it is buildable in days:** the field set is small and statutory, and the functional spec has already
+been written by someone you may not copy (`webotapp-academy/jewellery-software`, 28★, **no licence file**).
+
+**The five fields, and nothing more:**
+
+```
+fineness_value     ← closed statutory list, per metal and per region:
+                     gold 999/958/916/750/585/375  (+ 417 and 333 once GB 11887-2026 applies)
+                     silver 999/958/925/830/800 · platinum 999/950/900/850 · palladium 999/950/500
+responsibility_mark ← sponsor's / maker's mark (UK), "responsibility mark" (GB 11887-2026, replacing the
+                     manufacturer code), or registered trademark/name (US National Stamping Act, which
+                     requires it WHENEVER a quality mark is applied)
+assay_reference    ← assay-office mark (UK), BIS accreditation (India), Mint certification (Japan), null (US)
+item_identifier    ← India HUID, six-character alphanumeric, ONE PER PIECE, bound to a register row
+exemption_test     ← weight threshold: silver < 7.78 g · gold 1 g · platinum 0.5 g · palladium 1 g (UK);
+                     under 2 g and export-to-buyer-spec (India)
+```
+
+**Wire it like this:**
+
+1. **Base:** [frappe/erpnext](https://github.com/frappe/erpnext) (**GPL-3.0** — your app is a derived work;
+   get that decision signed before day one).
+2. **Pattern to copy:** [EDSTeam/jewellery-erpnext](https://github.com/EDSTeam/jewellery-erpnext) /
+   [imagpt/jewellery-erpnext](https://github.com/imagpt/jewellery-erpnext) (MIT, **same licence hash ⇒ one
+   upstream**) for the doctype layout; [Taha-Aalam/SarafaERP](https://github.com/Taha-Aalam/SarafaERP) (MIT,
+   1087 B · `2b47c4f18244`) for rate management with derived purities.
+3. **Do NOT import:** `webotapp-academy/jewellery-software` (no licence),
+   `Globussoft-Technologies/caratflow` / `ratsam93/jewelry-ERP-platform` (**AGPL-3.0, network copyleft**),
+   `aerele/gurukrupa_erpnext` (MIT **naming no copyright holder**). Read them; do not copy them.
+4. **Identifier discipline:** `item_identifier` is a **per-piece primary key**, not a product attribute.
+   The single most common modelling error here is hanging the HUID off the SKU — which makes every ring in
+   a tray legally identical and the register row unreconcilable.
+5. **Licence the result MIT** and you hold the only permissive implementation of this duty that exists.
+
+**Anti-pattern:** treating fineness as a free-text field because "the label already says 18K". The
+statutory vocabularies differ per metal and per region, and **GB 11887-2026 adds two gold values and one
+silver value with a dated switch-over** — a free-text column cannot be migrated against a clock.
+
+## Pattern 205 — The UK ask is a marketplace-monitoring build; quote that, not a hallmarking build
+
+**The opportunity, stated as the assay offices stated it:** confirm that **a digital listing is an "offer
+to sell"**, extend liability to marketplace operators, and give enforcement bodies powers to **monitor
+listings, demand takedowns and compel platform compliance data**. 🥇 **None of that is metallurgy. It is
+listing ingestion, claim extraction, evidence capture and a takedown workflow — work a studio already
+knows how to cost.**
+
+**Wire it:**
+
+```
+listing ingestion   →  per-marketplace adapters; snapshot the listing as served, with a content hash
+claim extraction    →  LLM extraction of fineness claims ("18K", "750", "sterling", "925", "solid gold")
+                       from title + description + images; emit {claim, confidence, source_span}
+mark evidence       →  image crop + attribute lookup: is a sponsor's mark and assay mark claimed at all?
+exemption screen    →  stated weight vs the 7.78 g / 1 g / 0.5 g / 1 g thresholds, to kill false positives
+case file           →  immutable evidence bundle: snapshot hash, extracted claim, timestamp, seller id
+takedown workflow   →  notice generation, platform response SLA tracking, re-check after N days
+```
+
+**Base repos:** [NVIDIA-AI-Blueprints/Retail-Catalog-Enrichment](https://github.com/NVIDIA-AI-Blueprints/Retail-Catalog-Enrichment)
+(Apache-2.0) for the image→attribute step, and [unopim/unopim-mcp](https://github.com/unopim/unopim-mcp)
+(MIT) for writing a verified attribute back into the catalogue of record.
+⚠️ **Nothing in this pattern needs a statutory tolerance figure**, which matters because none of them could
+be read from a primary source this pass (`intel/trends.md` `G45-5`, `G45-6`).
+
+## Pattern 206 — The GB 11887-2026 migration, the only hard clock on this plane
+
+**Dated: implementation 2027-11-01**, transition for pre-existing stock beginning **13 months after**
+implementation, aligned to **ISO 9202:2026** (Edition 4, published 2026-05; the 2019 edition was withdrawn
+2026-05-20). **Secondary-sourced** — confirm against the standard before a client signs.
+
+```
+1. inventory sweep     → every SKU sold into China, current fineness value and mark content
+2. vocabulary diff     → add 333‰ (8K) and 417‰ (10K) gold, 958‰ silver; 990‰ remains the top grade
+3. mark migration      → manufacturer code  →  "responsibility mark"  (a schema change, not a reprint)
+4. weight declaration  → precious-metal weight in GRAMS on the label; flag non-precious components
+                         above the standard's mass threshold
+5. dual-run window     → both vocabularies valid during transition: version the field, do not overwrite it
+```
+
+🥇 **The commercial point: this is a data-migration engagement with a published date, which is the easiest
+kind of compliance work to sell and the only one on this plane that has a deadline at all.**
+
+## Pattern 207 — The agentic-commerce base layer, as it actually stands this week
+
+**What changed since pass 44:** UCP is shipping (pushed **2026-12-13**), ACP has not been pushed since
+**2026-07-18**. 🔴 **A studio that standardised on ACP in Q3 should re-check that assumption before
+quoting.**
+
+```
+spec layer     →  Universal-Commerce-Protocol/ucp (Apache-2.0, 3,555★)  ← the live one
+               →  agentic-commerce-protocol/agentic-commerce-protocol (Apache-2.0, 1,617★)  ← quiet since July
+agent layer    →  anthropics/commerce-agents (Apache-2.0, 3,590★) — shopping agent + merchant agent
+reference impl →  NVIDIA-AI-Blueprints/Retail-Agentic-Commerce (Apache-2.0) — merchant API, delegated-payment
+                  PSP service, MCP apps SDK; implements BOTH specs, which is why it is the safe bet
+platform edge  →  Shopify/ucp-cli (MIT) · magebitcom/magento2-universal-commerce-module (MIT, in progress)
+               →  agentic-commerce-lab/SwagUcp (MIT, Shopware 6) · MehmetHilmiEmel/fastucp (MIT, smallest read)
+trust layer    →  forter/trusted-agentic-commerce-protocol (MIT) · visa/trusted-agent-protocol (NOASSERTION,
+                  no push in over a year — reference document, not a dependency)
+commerce core  →  saleor/saleor (BSD-3-Clause) when legal will not accept copyleft
+               →  medusajs/medusa (NOASSERTION) · odoo/odoo (NOASSERTION) · frappe/erpnext (GPL-3.0)
+```
+
+⚠️ **Two slugs that do not exist and are widely mis-cited:** `stripe/agentic-commerce-protocol` and
+`google/universal-commerce-protocol`. Both fail `git ls-remote`. **Cite the org repos above.**
+
+### P52 — Proving a licence by TREE LISTING, which replaces every path-guess probe this KB has published
+
+**Why:** passes 43 and 44 each "fixed" the licence probe by adding filenames. This pass's 24-path probe
+(12 names × 2 branches) still reported **NO LICENCE FILE** for `frappe/erpnext` — GPL-3.0, 42,127★ —
+because the file is `license.txt`, **all-lowercase**. **Any finite list of guessed names is a sieve.**
+
+```bash
+# 1. EXISTENCE — list the root tree without downloading any file contents.
+#    Blobless, no checkout, depth 1. Nothing is built and nothing is executed.
+git clone -q --filter=blob:none --no-checkout --depth 1 "https://github.com/$SLUG" d
+git -C d ls-tree HEAD --name-only | grep -iE 'lic|copy|legal'
+
+# 2. BYTES — fetch only the path the tree actually named. curl -o, never $(curl …):
+#    command substitution strips the trailing newline and every length this fleet
+#    published before pass 44 is exactly one byte low.
+curl -s -o blob "https://raw.githubusercontent.com/$SLUG/$BRANCH/$PATH_FROM_TREE"
+stat -c%s blob ; sha256sum blob | cut -c1-12
+
+# 3. IDENTITY — one distinctive token on whitespace-normalised text. Never a multi-word title.
+tr -s '[:space:]' ' ' < blob | grep -oiE 'MIT License|Apache License|GNU AFFERO|GNU GENERAL PUBLIC|BSD|ISC'
+
+# 4. STUB / TEMPLATE GATE — a grant naming no grantor is a form, not a licence.
+grep -qE '\[year\]|\[fullname\]|YEAR:|COPYRIGHT HOLDER:' blob && echo "TEMPLATE — NOT A GRANT"
+[ "$(stat -c%s blob)" -lt 400 ] && echo "STUB"
+
+# 5. PROVENANCE — (bytes, sha256_12) is a FINGERPRINT, never a constant.
+#    Equal pair across two repos ⇒ shared upstream. It found two this pass.
+```
+
+**Results this pass:** 2 false absences repaired (`frappe/erpnext`, `aerele/gurukrupa_erpnext`), 1 genuine
+absence *proven* rather than guessed (`webotapp-academy/jewellery-software`, whose README badges MIT and
+links to a file not in the repository), 1 unfilled template caught, and 2 shared upstreams detected from
+licence hashes alone. 🔴 **And the rule this retires: MIT has seven distinct byte-lengths across eleven
+files measured in one afternoon, because the copyright line is part of the file. Never test a licence by
+its length again.**
