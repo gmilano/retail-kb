@@ -3301,3 +3301,133 @@ to clear an innocent high-volume owner, so it would have had to either smear `dc
 Do not start by training a classifier. **Start by asking whether the regulator published one** — on this
 plane two did (Brazil RFB, UK HMRC), and nobody in the market has noticed. Then borrow the
 evidence-chain + reproducible-test discipline from `guandun-agent` and put it over the state's engine.
+
+## Pass 43 (2026-12-13) — the deforestation-free due-diligence plane: the institutions DID publish, they hold six of the top nine slots, and the whole tier still stops at 44★ — because open supply follows what is technically interesting, not what is legally expensive
+
+**Plane:** *was the land that produced this commodity deforested after **2020-12-31**, and was production
+**legal in the country of origin**?* The **plot-level verdict**, not the due-diligence statement.
+**Reg (EU) 2023/1115**, binding on large and medium operators from **2026-12-30 — seventeen days after this
+pass** (micro/small non-timber: **2027-06-30**).
+
+🥇🥇 **The headline, and it kills the law I was sent to test AND the law I proposed to replace it.** Pass 42
+nominated `R42-4` — *a permissive open tier exists only where the **regulator** published its own
+implementation* — to be tested where the regulator publishes nothing. I predicted the regulator-free case
+would still produce a ≥100★ engine, published by a **public-good institution** (`R43-1`, sealed).
+**Both are wrong, and the measurement says precisely how:**
+
+- **The institutions published.** `forestdatapartnership/whisp` (FAO-hosted coalition) **44★ MIT**,
+  `undp/monbo` (UNDP) **4★ LGPL-3.0**, `gs1/EUDR-tool` (GS1) **1★ Apache-2.0**,
+  `TechnoServe/TerraTrac-*` **2★/1★ MIT**, `agstack/*` (Linux Foundation) **0★ MIT**. **Institutions hold
+  six of the plane's top nine slots.** `R42-4` is **DEAD**: the regulator published nothing and the tier
+  exists anyway.
+- **And it bought them nothing.** The EUDR-specific tier's **ceiling is 44★** — **56 stars short** of my own
+  threshold. `R43-1` as sealed is **FALSE**: institutional publication decides **who occupies** the decision
+  tier, not **how large** it gets.
+
+🥇🥇🥇 **What the plane actually says (`R43-2`, and it unifies the last six passes).** Two tiers sit on this
+duty and they differ by **8.7×**:
+
+| tier | what it does | ceiling | licence health |
+|---|---|---|---|
+| **Capability** | sense and process forest-cover change | **381★** (`Climate-Vision/ClimateVision`), 323★, 238★, 175★ | mostly permissive |
+| **Decision** | *is this plot compliant?* | **44★** (`forestdatapartnership/whisp`) | permissive but GEE-bound |
+| **The statutory lookup** | country → risk tier → check rate | 🔴 **0 repositories** | n/a |
+
+**The hardest sub-problem is richly supplied; the trivial one is empty.** The **country benchmarking** table
+(**Implementing Reg (EU) 2025/1093**: 4 high-risk, ~140 low-risk, remainder standard by default, driving
+statutory check rates of **1% / 3% / 9%** and deciding whether risk assessment is required at all) is a
+**closed vocabulary over a closed country list, published free by the regulator** — and it returned
+🔴 **0 repositories on three independent queries, the same score as the two repository names I invented as
+controls.** ⇒ **Open supply tracks TECHNICAL INTEREST, not legal consequence and not specification
+quality.** Satellite forest-change analysis is interesting; a 144-row lookup table is not, however much
+money rides on it.
+
+⚠️ **This refutes `healthcare`'s `Trend 148` on its best possible case** — *a machine-readable spec with a
+near date is the only variable that moves the open tier.* The benchmarking table is **more** machine-ready
+than the geospatial duty, carries the **same** near date, and has **nothing**.
+
+### Tier A — the EUDR determination tier, complete and in rank order (every row measured this pass)
+
+| ★ | repo | licence (bytes, first-token adjudicated) | what it does | verdict for a studio |
+|---|---|---|---|---|
+| **44** | `github.com/forestdatapartnership/whisp` | **MIT** | 🥇 **The engine.** Plot → land-use/disturbance statistics → risk band, from forest-cover, commodity and disturbance layers either side of 2020 | ✅ **Start here.** ⚠️ **Runtime is Google Earth Engine — permissive code, proprietary compute. Not self-hostable as-is** |
+| **24** | `github.com/mfrntic/eudr-api-client` | 🔴 **AGPL-3.0 + paid commercial** (`LICENCE.md`, 2,391 B) | Node.js client for the TRACES EUDR system, WS-Security | 🔴 **DO NOT IMPORT.** Badge reads `NOASSERTION`; the bytes are a **dual licence with a sales address**. AGPL reaches your SaaS |
+| **13** | `github.com/4bdullatif/eudr-php-client` | **MIT** (1,066 B) | Framework-agnostic PHP TRACES client | ✅ Usable; thin |
+| **12** | `github.com/forestdatapartnership/whisp-app` | **MIT** | Web front-end for Whisp (≤10,000 plots per job) | ✅ Reference UI |
+| **8** | `github.com/forestdatapartnership/whisp-dashboards` | 🔴 **NONE** | Dashboards over Whisp output | ⚠️ Read-only; no grant |
+| **4** | `github.com/undp/monbo` | **LGPL-3.0** (7,652 B) | UNDP deforestation-free commodity traceability | ⚠️ Copyleft; ⚠️ **default branch is `dev`, not `main`** |
+| **3** | `github.com/ranajahanzaib/deforestation-free-trade-checker` | **MIT** | Shipment-level DDS workbench, React + Cloudflare Worker | ✅ Closest thing to an agentic front door |
+| **2** | `github.com/TechnoServe/TerraTrac-Mobile` | **MIT** | Field app: smallholder plot capture | ✅ **The data-collection half nobody else covers** |
+| **2** | `github.com/forestdatapartnership/whisp-plugin` | **MIT** | Whisp as a QGIS plugin | ✅ Analyst-facing |
+| **2** | `github.com/joakimja/Eudr.Traces.ApiClient` | **MIT** | .NET TRACES connector | ✅ Only .NET option found |
+| **1** | `github.com/gs1/EUDR-tool` | **Apache-2.0** (11,356 B) | Generates EUDR notifications from the GS1 Web Vocabulary | 🥇 **The within-owner control — see below** |
+| **1** | `github.com/TechnoServe/TerraTrac-Validation-Portal` | **MIT** (1,069 B) | Portal half of TerraTrac | ✅ |
+| **1** | `github.com/Rhaduxu/eudr-geojson-check` | **MIT** | Zero-dependency GeoJSON pre-flight for TRACES | ⚠️ Owner has 2 repos only — single-domain, do not treat as independent corroboration |
+| **1** | `github.com/forestdatapartnership/geoid-plugin` | **MIT** | Mints/resolves GeoIDs for field boundaries | ✅ Pairs with AgStack |
+| **0** | `github.com/aolagoke-dsae/eudr-geojson-validator` | **MIT** | Conformance checker separating spec breaches from warnings | ✅ **Farm-cleared by domain spread** (see §Farms) |
+| **0** | `github.com/coelho85/EUDR_free_check` | **Apache-2.0** (11,356 B) | Browser-only plot screening against JRC 2020 + Hansen | ✅ Fully client-side |
+| **0** | `github.com/giovanninocera/eudr-plot-screening` | **MIT** | Whisp API + GEE plot screening | ✅ Smallest working wiring of Whisp |
+| **0** | `github.com/agstack/TerraTrac-validator-portal` | **MIT** (1,069 B) | AgStack's fork of the TechnoServe portal | ✅ Linux-Foundation-hosted |
+| **0** | `github.com/dulickmoul/eudr-coffee-risk` | **MIT** | Coffee-plot deforestation screening | ⚠️ Toy scale |
+| **0** | `github.com/3erMundo/monitoreo-eudr-cacao` | 🔴 **NONE** | 🥇 **The only Spanish-language artefact on the plane** — cacao plots × post-2020 alerts | ⚠️ Demo, unlicensed |
+
+**That is the whole tier. 20 rows, every URL `git ls-remote`-verified ALIVE after writing.** There is no
+21st row above 0★ that this pass could find in English, Portuguese or Spanish.
+
+### Tier B — 🥇 the within-owner control, which is the most rigorous thing on this plane
+
+`gs1/*` publishes **both** layers under **one owner, one licence policy, one engineering culture**:
+
+| GS1 repo | ★ | layer |
+|---|---|---|
+| `gs1/DigitalLinkDocs` | **69** | capability (identification) |
+| `gs1/GS1_DigitalLink_Resolver_CE` | **66** | capability |
+| `gs1/WebVoc` | **55** | capability |
+| `gs1/gs1-syntax-engine` | **54** | capability |
+| **`gs1/EUDR-tool`** | 🔴 **1** | **compliance decision** |
+
+**A 69× gap inside one organisation, holding publisher, licence and quality constant.** The star gap is
+caused by the **artefact type**, not by who published it. This is the cleanest confound-free comparison
+this KB has recorded, and it cost one `org:` call.
+
+### Tier C — the agentic / LLM tier: real, growing daily, and entirely at 0★
+
+`EUDR MCP OR agent OR LLM compliance` = **106 repos; on-plane maximum = 3★.** `EUDR compliance due
+diligence` = **12 repos; maximum 3★.** Named agents found: `hashos034/eudr-compliance-agent` (MIT, drafts a
+DDS from coffee supplier data), `jthepochholdings/EUDR-compliance-AI-Agent` (🔴 NONE),
+`SanchayPahalwani/veritas-eudr` (NOASSERTION — *ingest → validate → deforestation intersect → risk → DDS*,
+the most complete pipeline description on the plane), `francodesystems/n8n-nodes-sourevo` + `sourevo-odoo`
+(MIT / NONE — n8n and Odoo entry points), `HuaLeeeee/eudr-traceability-tool` (MIT).
+
+🥇 **The plane is being born right now:** `afkzonagroup/plotline`, `skupriienko/eudr-geojson` and
+`moacirnascimento439/eudr-compliance-checker` were all pushed **2026-12-12 / 2026-12-13**, and
+`forestdatapartnership/whisp-app` on **2026-12-12**. ⚠️ **Two of those three are farm or learning output —
+see the farm section before citing any of them.**
+
+### 🔴 Farms: FOUR found, and one is a species this KB has not seen
+
+`43-P7` predicted none. **Wrong, and expensively so — one farm's EUDR repo was the most article-precise
+description on the entire plane.**
+
+| owner | repos | all created | ★ | shape |
+|---|---|---|---|---|
+| `afkzonagroup` | **15** | **2026-11-08, one day** | all 0 | 🥇🔴 **NEW SPECIES — the REGULATION farm.** One repo per EU mandate: GPSR Art. 19/22(9), DSA statements of reasons, Data Act Ch. VI, DORA Art. 28(3), **EUDR Art. 9(1)(d)**, Right-to-Repair Art. 4, AI Act Art. 4 **and** Art. 50, dark patterns, CRD Art. 11a, Pay Transparency 2023/970 |
+| `skupriienko` | **139** | **2026-12-07**, pushed 2026-12-12 | all 0 | 🔴 **The largest farm this KB has measured.** Self-declared "132-repo catalog"; uniform description grammar |
+| `jwrkh0943-ctrl` | **41** | 2026-11-29 → 12-04 | all 0 | 🔴 pass 42's `AccioWork` pattern industrialised: "free browser calculator" × ~20 jurisdictions, 8+ languages — incl. **`pl-ksef`, `ro-calc` (e-Factura), `sa-calc` (ZATCA)** |
+| `moeiz16` | **19** | 2026-11-13 → 15 | all 0 | 🔴 one repo per vertical: zoning, tariffs, legal CDD, SecOps, insurance FNOL, **EUDR**, prior auth, utility shut-offs |
+
+🥇🥇 **A free cross-farm detector, found by accident: THE NAMES COLLIDE.** `afkzonagroup` and `moeiz16` each
+shipped an EUDR repo called **`Plotline`**; `afkzonagroup` and `skupriienko` each shipped **`roster`** and
+**`rationale`**. Independent farms do not converge on three names by chance. **A repo name held by two
+unrelated 0★ owners is a farm signal costing one search.**
+
+✅ **Cleared by DOMAIN SPREAD** (pass 42 errand 6, working exactly as designed): `aolagoke-dsae` — 7 repos
+across grid carbon intensity, soil-carbon kriging, EU soil-crop allocation and heat risk in Hessen. A real
+environmental-data-science portfolio; **its EUDR validator is citable.** `moacirnascimento439` — 23 repos,
+a Portuguese-language learning portfolio (bakery site, weather app, PHP studies); **a real person, but its
+1-day-old EUDR checker is coursework, not a production artefact.**
+
+⚠️⚠️ **The structural warning this pass owes the fleet (`R43-4`):** farms target **newly-dated regulatory
+mandates**, because that is where search demand exists and no incumbent ranks. **This KB selects planes by
+exactly the same criterion.** The method and the farms are hunting the same ground — so the farm gate is
+not optional hygiene here, it is load-bearing.

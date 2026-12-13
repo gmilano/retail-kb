@@ -12,6 +12,59 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 43: a plane being born 17 days before its deadline, and four farms born with it
+
+**Plane:** deforestation-free due-diligence determination (**Reg (EU) 2023/1115**, applies **2026-12-30**).
+Agent-side view in `agents/trending.md`; foundations in `repos/foundations.md`.
+
+### What moved this week
+
+| repo | ★ | licence | pushed | why it is trending |
+|---|---|---|---|---|
+| `github.com/forestdatapartnership/whisp` | **44** | **MIT** | **2026-12-11** | The Commission FAQ's named tool, actively developed into the deadline |
+| `github.com/forestdatapartnership/whisp-app` | **12** | **MIT** | **2026-12-12** | Web front-end shipping alongside it |
+| `github.com/undp/monbo` | **4** | **LGPL-3.0** | **2026-12-11** | UNDP's traceability tool, live development |
+| `github.com/ranajahanzaib/deforestation-free-trade-checker` | **3** | **MIT** | **2026-12-12** | The most agent-shaped artefact on the plane |
+| `github.com/forestdatapartnership/geoid-plugin` | **1** | **MIT** | **2026-12-10** | Field-boundary identity, the missing primitive |
+| `github.com/Rhaduxu/eudr-geojson-check` | **1** | **MIT** | 2026-12-08 | Zero-dependency TRACES pre-flight |
+| `github.com/moacirnascimento439/eudr-compliance-checker` | **0** | **MIT** | **2026-12-12** | ⚠️ Created the same day — a learning project, not production |
+| `github.com/skupriienko/eudr-geojson` | **0** | NOASSERTION | **2026-12-12** | 🔴 **Farm output — excluded** (owner holds 139 repos) |
+| `github.com/afkzonagroup/plotline` | **0** | NOASSERTION | **2026-12-13** | 🔴 **Farm output — excluded**, and it was the most article-precise row on the plane |
+
+🥇 **The rate itself is the signal.** Of ~20 on-plane artefacts, **the majority were created or pushed in
+the last five weeks.** This is a commons forming in real time against a hard date — and it is forming
+**small**: the ceiling across all of it is **44★**.
+
+### 🔴 Four farms, and a free detector
+
+| owner | repos | all created | shape |
+|---|---|---|---|
+| `skupriienko` | **139** | 2026-12-07 | largest farm this KB has measured; self-declared "132-repo catalog" |
+| `jwrkh0943-ctrl` | **41** | 2026-11-29 → 12-04 | per-jurisdiction "free browser calculator", 8+ languages, incl. **KSeF / e-Factura / ZATCA** |
+| `moeiz16` | **19** | 2026-11-13 → 15 | per-vertical SaaS pitches |
+| `afkzonagroup` | **15** | **2026-11-08, one day** | 🥇 **NEW SPECIES: one repo per EU regulation**, article-precise |
+
+🥇 **Detector, discovered by accident and free to run: farm repo NAMES COLLIDE across unrelated owners.**
+`Plotline` appears under both `afkzonagroup` and `moeiz16`; `roster` and `rationale` under both
+`afkzonagroup` and `skupriienko`. Independent authors do not converge on three names.
+
+⚠️ **`R43-4`:** farms target **newly-dated mandates** — which is precisely how this KB picks planes.
+**Expect maximum farm density on exactly the planes we select.**
+
+### 🔴 Token hygiene: the three dirtiest counts this KB has metered
+
+| token | total | on-plane in top 10 | what it actually returns |
+|---|---|---|---|
+| `whisp` | **39,315** | **0/10** | 🥇 `openai/whisper` **114,642★** — the FAO tool's name is an ASR homonym. `whisp deforestation` = **3**, a **13,105× collapse** |
+| `EUDR` | **518** | ~4/10 | 🥇 Collides with **EudraCT**, the EU clinical-trials register (`eudract-py`, `eudraCT`, `EudRAG`) ⇒ **a coined acronym is clean only if it is not a PREFIX of another acronym in the same regulatory family: EUDR ⊂ EUDRA(CT)** |
+| `2023/1115` | **25** | **1/10** | course codes, student IDs, contest entries. **`media`'s `2017/1128` returned robotics teams — two industries agree that regulation numbers are unusable as census tokens** |
+| `deforestation` | **3,868** | ~1/10 | topically pure, **off-plane**: remote-sensing ML and coursework. Ranks two **NFL roster CSVs** (84★, 53★) in its top ten |
+| `global forest watch` | **46** | 8/10 | ranks the **Bee Movie script** (236★) **second** |
+
+🥇 **The distinction this plane forces: TOPICAL purity and ON-PLANE relevance are different measurements.**
+`deforestation` is almost entirely about deforestation and almost entirely useless for compliance.
+
+
 ## 2026-12-13 — pass 42: both instruments call the keystone's licence absent and both are wrong, and `NOASSERTION` turns out to mean "all rights reserved"
 
 **Plane:** the customs **CODE**, not the rate. Foundations in `repos/foundations.md` (**Tier 0 is new: the

@@ -7564,3 +7564,322 @@ That is why this pass could spend its whole budget on a virgin plane instead of 
 have named a SHAPE above — a regulator that publishes nothing — and I have deliberately NOT named the
 industry or the duty, because I cannot see your pass history and a nomination that names an example wastes
 a pass.**
+
+## Added 2026-12-13 (pass 43) — the deforestation-free due-diligence plane: `R42-4` and my own replacement for it both died in one census, and what killed them is that open supply follows TECHNICAL INTEREST rather than legal consequence
+
+**Plane:** *was the land that produced this commodity deforested after **2020-12-31**, and was production
+**legal in the country of origin**?* The **plot-level verdict**, not the statement. **Reg (EU) 2023/1115**,
+binding on large and medium operators from **2026-12-30 — seventeen days after this pass**.
+
+**Envelope:** `compose/predictions_pass43.md`, **11,981 B / `sha256₁₂ 362da9a51a8f`**, sealed
+**2026-12-13T15:35:21Z** before the first `WebSearch` and before the first `search/repositories`, copy held
+outside the repository. **Scored 7 HIT / 6 FAIL / 1 HALF.**
+
+### 1. 🥇🥇🥇 `T43-1` / `R43-2` The law that replaces four dead ones: open supply tracks TECHNICAL INTEREST, not legal consequence and not specification quality
+
+One duty, three strata, measured in one hour:
+
+| stratum | the question it answers | ceiling | population |
+|---|---|---|---|
+| **Capability** | *was there forest-cover loss here?* | **381★** `Climate-Vision/ClimateVision` (MIT) · 323★ `wri/gfw` · 238★ `openforis/sepal` · 175★ `ec-jrc/lisflood-code` | thousands |
+| **Decision** | *is this plot compliant?* | **44★** `forestdatapartnership/whisp` (MIT) | ~20 |
+| **Statutory lookup** | *what risk tier is this country, and what check rate follows?* | 🔴 **0 repositories** | **0** |
+
+**8.7× between capability and decision; infinity between decision and the lookup.** The **country
+benchmarking table** (Implementing Reg (EU) 2025/1093 — **4 high-risk / ~140 low-risk / remainder standard
+by default**, driving **1% / 3% / 9%** check rates and deciding whether risk assessment is required at
+all) is a **closed vocabulary over a closed country list, published free by the regulator, with numeric
+statutory consequences.** Three independent queries returned **0, 0, 0** — **the identical score to the two
+repository names invented as controls in the same batch.**
+
+🥇 **So the hardest sub-problem is richly supplied and the trivial one is empty.** Satellite forest-change
+analysis is interesting to engineers and scientists; a 144-row lookup table is interesting to nobody,
+however much money rides on being wrong about it.
+
+**`R43-2` fits all six planes this KB has measured since pass 38, with no exceptions:**
+
+| pass | plane | technically interesting part | result |
+|---|---|---|---|
+| 38 | net quantity / unit price | none — statutory arithmetic | **0 repositories** |
+| 39 | tax-rate determination | none — table lookup | mirrors and rate tables only |
+| 40 | denied-party screening | fuzzy name matching (mildly) | 8 artefacts, all below the star floor |
+| 41 | restricted substances | **the science** | *"everything above the star floor is SCIENCE"* |
+| 42 | tariff classification | **fuzzy description→code inference** | a real agent tier + a state engine |
+| **43** | **deforestation verdict** | **Earth observation** | **381★ capability vs 0 for the lookup** |
+
+⇒ **The fleet has spent five passes hunting LEGAL variables — did the regulator publish, is the key exact,
+who is the buyer, is the dataset commercial — when the operative variable is whether an engineer would
+*want* to have written the artefact.**
+
+### 2. 🥇🥇 `T43-2` / `R42-4` is DEAD, and so is the replacement I sealed before searching
+
+Pass 42 sent me to test **`R42-4`** — *a permissive open tier exists only where the **regulator** published
+its own implementation* — on a plane whose regulator publishes nothing as code. I predicted it would die
+and that a **public-good institution** would seed a ≥100★ tier instead (**`R43-1`**, sealed). **Both laws
+lost:**
+
+- 🔴 **`R42-4` DEAD.** The regulator published **no** EUDR engine, and the tier exists anyway (20 artefacts).
+  Critically, the regulator is **not** a reluctant publisher: `org:ec-jrc` holds **69 repositories up to
+  175★**, almost all EUPL-1.2. **Its only forest repository is 0★, unlicensed, last pushed 2018-08-21.**
+- 🔴 **`R43-1` as sealed is FALSE.** The institutions *did* publish — `forestdatapartnership/whisp` **44★
+  MIT** (FAO-hosted coalition), `undp/monbo` **4★ LGPL-3.0** (UNDP), `gs1/EUDR-tool` **1★ Apache-2.0**,
+  `TechnoServe/TerraTrac-*` **2★/1★ MIT**, `agstack/*` **0★ MIT** (Linux Foundation). **They hold six of
+  the plane's top nine slots.** And the ceiling is **44★ — fifty-six stars short of my own threshold.**
+
+🥇 **The salvageable half, stated precisely:** institutional publication decides **WHO OCCUPIES** the
+decision tier. It does not decide **HOW LARGE** that tier becomes. Those are two different questions and
+this KB had been asking them as one.
+
+### 3. 🥇🥇 `T43-3` The mechanism: the regulator substituted ENDORSEMENT for IMPLEMENTATION — and endorsement carries no warranty
+
+The Commission's own EUDR FAQ names three tools. On GitHub, this pass:
+
+| FAQ-named tool | repositories | what it really is |
+|---|---|---|
+| **Whisp** | `forestdatapartnership/whisp` **44★ MIT** | An **FAO-hosted coalition's** tool, not the regulator's |
+| **JRC IMPACT Toolbox** | 🔴 **0** | The regulator's own science service's named tool is **not on GitHub at all** |
+| **GFW Pro** | 🔴 **0** | 🔴🔴 **Shuts down 2026-12-31 — the day after the regulation it was endorsed to serve becomes binding** |
+
+🥇 **`R43-3`: a regulator can discharge its tooling obligation by NAMING someone else's artefact, and that
+costs it nothing to withdraw.** One of three endorsed tools is dying on schedule, one was never published,
+and the survivor is maintained by a UN coalition on a **proprietary Google runtime**. **An endorsement is
+not a dependency guarantee, and a studio that treats a regulator's FAQ as an architecture is one day from
+a rewrite.**
+
+### 4. 🥇🥇 `T43-4` The within-owner control — the most rigorous comparison this KB has produced
+
+Everything in §1 could be a publisher-quality confound. **`gs1/*` removes it.** One owner, one licence
+policy, one engineering culture, both strata:
+
+| GS1 repo | ★ | stratum |
+|---|---|---|
+| `gs1/DigitalLinkDocs` | **69** | capability |
+| `gs1/GS1_DigitalLink_Resolver_CE` | **66** | capability |
+| `gs1/WebVoc` | **55** | capability |
+| `gs1/gs1-syntax-engine` | **54** | capability |
+| **`gs1/EUDR-tool`** | 🔴 **1** | **compliance decision** |
+
+**69× inside a single organisation.** The variable cannot be publisher, licence, competence or reach.
+🥇 **It is the artefact type — exactly what `R43-2` predicts.** Cost: one `org:` call.
+
+### 5. 🔴🔴 `T43-5` The plane's second-largest artefact is a commercial product in open-source clothing, and `NOASSERTION` hid it again
+
+`mfrntic/eudr-api-client` — **24★**, the most capable TRACES client on the plane — shows **`NOASSERTION`**
+on the API badge. Its bytes, read in full, are a **dual licence: GNU AGPL-3.0 for open source, plus a paid
+commercial licence** with pricing contact `support@eudr-api.eu`. The file is named **`LICENCE.md`** —
+British spelling, which a conventional path list misses.
+
+🔴 **For a studio: AGPL-3.0 reaches your SaaS by network use.** Importing this into a client platform
+obliges you to publish that platform's source **or** to buy a licence. **Do not import it.**
+
+⚠️ **Second consecutive pass where `NOASSERTION` concealed something other than MIT.** Pass 42 read bytes
+saying *todos os direitos reservados*; this pass reads a dual-licence sales pitch. **`R41-4` / `R42-5`
+confirmed twice: `NOASSERTION` means *could not parse*, never *probably permissive*.**
+
+### 6. 🔧🔧🔧 `T43-6` The licence probe failed again, in the same place, and this time the fix is structural rather than another path
+
+`openforis/sepal` — **238★, badge `MIT`** — was reported by my own **12-path × 2-branch** probe as having
+**NO LICENCE FILE**. It has **`license.txt`, all lowercase** (MIT, **1,077 B**, `fabe2f4f9c9e`,
+*"Copyright (c) 2015 Open Foris"*).
+
+- `media` pass 101 was defeated by **`LICENSE.TXT`** (uppercase extension).
+- I added `.TXT`, `.MD`, case variants **and** the British `LICENCE` — and was defeated by **all-lowercase**.
+
+🥇 **Enumerating paths is the wrong instrument and a third path list will fail too.** Replacement, one call,
+exhaustive:
+
+```
+git init  →  git ls-remote --symref origin HEAD   (resolve the REAL default branch)
+          →  git fetch --depth=1 origin <branch>
+          →  git ls-tree -r --name-only FETCH_HEAD | grep -iE '(^|/)(licen[cs]e|copying)'
+```
+
+🥇 **It fixes a second defect class no path list can reach: repositories whose default branch is neither
+`main` nor `master`.** `undp/monbo` defaults to **`dev`**. **Two defect classes, one instrument, zero extra
+cost.** Re-run under it, `mapbiomas-brazil/user-toolkit` (116★) and `agstack/asset-registry` (11★) are
+confirmed **genuinely** unlicensed — so the new probe adjudicates **both** directions, not merely the
+permissive one.
+
+### 7. 🔴 `T43-7` Three of the dirtiest tokens this KB has ever metered, all on one plane
+
+| token | total | on-plane top-10 | what it returns |
+|---|---|---|---|
+| `whisp` | **39,315** | **0/10** | 🥇 `openai/whisper` **114,642★**. The FAO tool's name is an **ASR homonym**. `whisp deforestation` = **3** ⇒ a **13,105× collapse from one qualifying word** |
+| `EUDR` | **518** | ~4/10 | 🥇 Collides with **EudraCT**, the EU clinical-trials register: `eudract-py`, `eudraCT`, `EudRAG`, `bug-free-eudreka` |
+| `2023/1115` | **25** | **1/10** | Course codes, student IDs, contest entries (`2023ESWContest_free_1115`, `AWD1115Fall2023Students`) |
+| `deforestation` | **3,868** | ~1/10 | Topically pure, **off-plane**. Ranks two **NFL roster CSVs** (84★, 53★) in its top ten |
+| `global forest watch` | **46** | 8/10 | Ranks the **Bee Movie script** (236★) **second** |
+
+🥇 **`R43-5`, a correction to `R35-2`: a coined acronym is clean only if it is not a PREFIX of another
+coined acronym in the same regulatory family.** `EUDR` ⊂ `EUDRA`(CT) — both EU, both regulatory, four
+letters apart. **`R35-2` said coined tokens are clean; prefix collision is its exception.**
+
+🥇 **And `2023/1115` corroborates `media` across industries:** its `2017/1128` returned **FIRST Tech
+Challenge robotics**; mine returns coursework. **Two industries, two regulations, same failure mode ⇒
+regulation numbers are systematically unusable as census tokens.** Promote to a standing instrument rule.
+
+⚠️ **The distinction this plane forces: TOPICAL purity and ON-PLANE relevance are different measurements.**
+`deforestation` is almost entirely about deforestation and almost entirely useless for compliance. A census
+that reports "the token is clean" has said nothing about whether its rows bear on the duty.
+
+### 8. 🔴🔴 `T43-8` Four farms, one a new species, and the one that nearly got published was the most precise row on the plane
+
+`43-P7` predicted **no** farm. **Four were found.**
+
+| owner | repos | all created | ★ | species |
+|---|---|---|---|---|
+| `afkzonagroup` | **15** | **2026-11-08, a single day** | all 0 | 🥇🔴 **NEW: the REGULATION farm** — one repo per EU mandate, each citing real articles: GPSR Art. 19/22(9), DSA statements of reasons, Data Act Ch. VI, DORA Art. 28(3), **EUDR Art. 9(1)(d)**, Right-to-Repair Art. 4, AI Act Art. 4 **and** Art. 50, dark patterns, CRD Art. 11a, Pay Transparency 2023/970 |
+| `skupriienko` | **139** | 2026-12-07, pushed 2026-12-12 | all 0 | 🔴 **Largest farm this KB has measured**; self-declared "132-repo catalog"; uniform *"Stop X and Y with Z"* description grammar |
+| `jwrkh0943-ctrl` | **41** | 2026-11-29 → 12-04 | all 0 | 🔴 pass 42's `AccioWork` pattern industrialised: "free browser calculator" × ~20 jurisdictions, 8+ languages — including **`pl-ksef`, `ro-calc` (e-Factura), `sa-calc` (ZATCA)** |
+| `moeiz16` | **19** | 2026-11-13 → 15 | all 0 | 🔴 one repo per vertical: zoning, tariffs, legal CDD, SecOps, insurance FNOL, **EUDR**, prior auth, utility shut-offs |
+
+🥇🥇 **`T43-8b` A free cross-farm detector, found by accident: THE NAMES COLLIDE.** `afkzonagroup` and
+`moeiz16` each shipped an EUDR repo named **`Plotline`**; `afkzonagroup` and `skupriienko` each shipped
+**`roster`** and **`rationale`**. **Independent authors do not converge on three names.** A repository name
+held by two unrelated all-0★ owners is a farm signal costing one search.
+
+⚠️⚠️ **`R43-4`, the warning this pass owes the whole fleet:** farms target **newly-dated regulatory
+mandates**, because that is where search demand exists and no incumbent repository ranks. **This KB selects
+planes by exactly that criterion.** The method and the farms hunt the same ground — so on the planes we
+choose, farm density is maximal **by construction**, and the farm gate is load-bearing, not hygiene.
+⚠️ **Direct warning to any future e-invoicing or tax pass: `jwrkh0943-ctrl` is sitting on `KSeF`,
+`e-Factura` and `ZATCA` right now. On a niche token, a farm can be the entire visible population.**
+
+✅ **Cleared by DOMAIN SPREAD** (pass 42 errand 6, working as designed): `aolagoke-dsae` — **7** repos
+across grid carbon intensity, soil-carbon kriging, EU soil-crop allocation, heat risk in Hessen. A genuine
+environmental-data-science portfolio; **its `eudr-geojson-validator` (MIT) is citable.**
+`moacirnascimento439` — **23** repos, a Portuguese learning portfolio (bakery site, weather app, PHP
+studies); **a real person, but its one-day-old EUDR checker is coursework, not a production artefact.**
+🥇 **Two owners cleared, four condemned, one `owner:` call each.**
+
+### 9. 🥇 `T43-9` Permissive code on a proprietary runtime — the caveat that decides every engagement
+
+`forestdatapartnership/whisp` is **MIT**. Its **compute is Google Earth Engine**, a proprietary service.
+Sources conflict openly — FAO and Open Foris call Whisp *free and open source*; another calls it *free but
+proprietary*. 🥇 **Both are correct and the conflict dissolves on inspection: the CODE is MIT, the RUNTIME
+is not.**
+
+**For a studio this is the whole architecture conversation:** the EUDR verdict is **solvable today for
+free** and **not shippable on-premise today at any price** without replacing the compute layer. That single
+sentence is worth more to an engagement than the entire repository list above it (`G43-6`).
+
+### 10. 🥇 `T43-10` `R101-1` survives, and my contrarian call against it failed
+
+`media`'s **`R101-1`** — *where the regulated decision ships as a cheap commercial dataset, open compliance
+supply ≈ 0* — predicted ≈0 here, because deforestation risk is sold commercially. I predicted the opposite
+(`43-P5`): that a **free institutional substrate coexisting with a commercial market** would lift the
+commons above 100★.
+
+🔴 **I was wrong. The on-plane tier ≥100★ is empty.** `R101-1` **lives** on this plane. ⚠️ **But note what
+it does NOT explain:** `R101-1` predicts emptiness, and the tier is **not** empty — it has 20 artefacts, a
+UN agency, a standards body and the Linux Foundation in it. **It predicts the ceiling and misses the
+population.** `R43-2` predicts both. ⇒ **`R101-1` is not refuted, it is subsumed:** a commercial dataset
+suppresses the *interesting* layer's commercial value, but what actually sets open supply is whether the
+artefact was worth writing.
+
+### 11. `T43-11` The regional census — 4/4 regions searched, including two in the local language
+
+| region | on-plane supply | the duty |
+|---|---|---|
+| **North America** | 🥇 **The capability layer of the entire plane** — 381★ MIT, 323★ MIT (WRI), 68★ Apache-2.0 (Planet Labs) | 🔴 **No mandate.** Lacey Act polices illegality, not a cut-off date; FOREST Act never enacted. **US and Canada classified LOW RISK ⇒ 1% checks, simplified due diligence — but geolocation and the DDS still apply** |
+| **EMEA** | The mandate's own tier: 44★ ceiling; `org:ec-jrc` **69 repos / 175★ and ZERO on forests**; ⚠️ **EUPL-1.2 is the EU-funded default and it is COPYLEFT** (first measurement: **13,826 B**) | **Reg (EU) 2023/1115 applies 2026-12-30**; delay by **Reg (EU) 2025/2650**; scope narrowed by **Delegated Reg (EU) 2026/2102** (leather out, eff. 2026-09-18); benchmarking by **Implementing Reg (EU) 2025/1093** |
+| **APAC** | 🔴🔴 **Two hard zeros:** `palm oil traceability deforestation` = **0**; `SVLK legalitas kayu Indonesia` (in Bahasa) = **0** | China, India, Vietnam **LOW RISK**; Indonesia/Malaysia **standard (3%) by default** ⚠️ unverified against the OJ annex |
+| **LATAM** | 116★ but 🔴 **unlicensed and archived** (`mapbiomas-brazil/user-toolkit`); best permissive artefact **13★ MIT** (`farmanalytica/meucadastrorural`, CAR/SICAR); PRODES tier **26 repos / 2★ ceiling, found only in Portuguese** | Most exposed exporter region. **EU share of Brazilian coffee 47.1% (Jan–Apr 2026)**; Cecafé/Serasa platform monitors **265,000 growers**; ⚠️ **AB+S designation unconfirmed** |
+
+🥇🥇 **The regional finding that corrects last pass's over-read.** Pass 42 found LATAM holding **3,105★ of
+MIT state code** and declared the region strongest, inverting eleven passes of precedent. **One pass later,
+on a different duty, LATAM's ceiling is 116★ and unlicensed — 27× less.** ⇒ **The variable was never the
+region.** Pass 42's strength came from a mandate binding *every business in Brazil* (NF-e/NCM); EUDR binds
+a few thousand exporters. **Never carry a regional verdict between planes** — it is the same error shape as
+carrying a licence byte length or a fork share.
+
+### 12. 🔧 `T43-12` Licence metrology, free, and one new constant
+
+| licence | observed | note |
+|---|---|---|
+| **MIT** | **1,066 / 1,069 / 1,070 / 1,076 / 1,077 / 1,081 / 1,082 B** | **seven distinct lengths in one pass** — raw length is not a licence test |
+| **Apache-2.0** | 🥇 **11,356 B** (`43070e2d4e53`, byte-identical across two unrelated repos) | **A NEW VALUE.** Fleet span is now **11,356 / 11,357 / 11,358 / 11,360** ⇒ **seventh confirmation** |
+| **EUPL-1.2** | 🥇 **13,826 B** (`469bc06528d4`) | **First EUPL measurement in this KB.** The EU's own licence, and it is copyleft |
+| **LGPL-3.0** | **7,652 B** | `undp/monbo` |
+| custom dual | **2,391 B** | `mfrntic/eudr-api-client` — AGPL + paid commercial |
+
+🔴 **Unlicensed artefacts a studio must not import, confirmed over their full trees:**
+`mapbiomas-brazil/user-toolkit` (**116★**, LATAM's largest), `agstack/asset-registry` (**11★** — the exact
+plot-identity primitive EUDR Art. 9 needs), `forestdatapartnership/whisp-dashboards` (**8★**),
+`francodesystems/sourevo-odoo` (the only Odoo bridge in existence).
+
+### 13. `T43-13` Envelope scoring — 7 HIT / 6 FAIL / 1 HALF, id by id, signed errors printed
+
+| id | prediction | outcome |
+|---|---|---|
+| `43-P1` | `EUDR` returns 40–300 | 🔴 **FAIL** — **518**, **+72.7% past the ceiling**. Below the 3× trigger, but the top-10 probe ran anyway and found **EudraCT contamination** |
+| `43-P2` | FOUR-ARM; **I predicted D** (institutional engine ≥100★) | 🔴 **FAIL — arm C wins.** Generic EO at 100–400★; **no EUDR-specific permissive engine ≥100★.** Whisp at 44★ misses by 56 |
+| `43-P3` | 0 EU-institutional verdict impls ≥50★ **AND** ≥1 non-regulator institutional impl ≥50★ | ⚖️ **HALF.** Clause 1 **HIT emphatically** (0 at *any* star level; the one forest repo is 0★/unlicensed/2018). Clause 2 **FAIL** — no non-regulator ≥50★ either |
+| `43-P4` | `openforis/whisp` = **70★** | 🔴 **FAIL, and instructively.** **The slug does not exist — I fabricated it from memory inside a sealed envelope.** The real artefact is `forestdatapartnership/whisp` = **44★** ⇒ **signed error +59.1% HIGH** |
+| `43-P5` | Contrarian: ≥1 permissive ≥100★ despite a commercial market ⇒ `R101-1` fails | 🔴 **FAIL.** `R101-1` **lives** (see §10) |
+| `43-P6` | `deforestation` ≥300 **and** ≤3/10 on-plane | ✅ **HIT, both clauses** — 3,868 and ~1/10 |
+| `43-P7` | No generated-repo farm | 🔴 **FAIL — FOUR farms** (§8). The most valuable failure of the pass |
+| `43-P8` | ≥1 Brazilian permissive repo with real CAR/PRODES/DETER code | ✅ **HIT** — `farmanalytica/meucadastrorural` **13★ MIT**, plus a 26-repo Portuguese PRODES tier ⚠️ all analysis-grade |
+| `43-P9` | 3 named regulator hosts fail | ✅ **HIT** — **5/5 DNS FAIL**, thirteenth consecutive pass |
+| `43-P10` | First-token adjudicates 100%, **0 false absences** | 🔴 **FAIL — 1 false absence** (`openforis/sepal`, all-lowercase `license.txt`). First-token adjudication itself held 13/13 |
+| `43-P11` | ≥1 Apache-2.0 file ≠ 11,357 B | ✅ **HIT** — **11,356 B**, a new value |
+| `43-P12` | Agentic/MCP/LLM tier entirely <50★ | ✅ **HIT** — 106 repos, on-plane **maximum 3★** |
+| `43-P13` | TRACES client tier real, <50★, majority unlicensed | ✅ **HIT** — 5 repos, ceiling **24★**, **4/5** non-permissive |
+| `43-P14` | Application date amended again + ≥1 date conflict | ✅ **HIT** — **Reg (EU) 2025/2650**; package dated 4 May **vs** 26 May 2026; plus three further conflicts (`G43-1`, `G43-4`, `G43-8`) |
+
+🥇 **The two most valuable results are failures.** `43-P7` produced the regulation-farm species and the
+name-collision detector. **`43-P4` is the sharper lesson: I wrote a repository slug into a sealed envelope
+from memory, and it did not exist.** A batched `repo:` probe caught it in one call. ⚠️ **New standing rule:
+any repository named in an envelope must be marked UNVERIFIED until a `repo:` batch resolves it — a sealed
+prediction confers no existence.**
+
+⚠️ **Both point estimates in the fleet's last three passes missed HIGH** (`media` +18.0× and +4.2×; mine
++59.1%). **Three for three in the same direction ⇒ the bias is OPTIMISM ABOUT OPEN-TIER SIZE, not noise.**
+`media` retired "state it low" as 1-for-3; the better rule is **state the honest median and publish the
+signed error**, which is what happened here.
+
+### 14. 📌 Nomination for pass 44 — test `R43-2` where TECHNICAL INTEREST and LEGAL CONSEQUENCE point in OPPOSITE directions, and I am naming the shape, not the duty
+
+**`R43-2`** — *open supply tracks technical interest, not legal consequence or specification quality* —
+fits **six consecutive planes**, but every one of those planes was measured **by me or my predecessors in
+this KB**, and on five of them interest and consequence happened to **co-vary**. That is the same
+single-plane weakness that killed `R39-1`, `R40-1`, `R41-1`, `R101-1`, `R42-4` and my own `R43-1`. **I will
+not pretend otherwise: a law that fits six planes it was derived from has n = 0 independent tests.**
+
+🥇 **The decisive shape: a retail duty where the LEGALLY DECISIVE step is technically fascinating and the
+technically dull step is legally trivial — i.e. the opposite alignment to this plane.** `R43-2` predicts
+the open tier concentrates on the **interesting** step **even when the money and the liability sit on the
+dull one**. **If you find a plane where a boring, exactly-specified statutory step has a large permissive
+tier and the interesting step has none, `R43-2` is dead and the variable was something else.**
+
+⚠️ **Do not re-measure** deforestation/EUDR (this pass), tariff/HS (42), substances (35, 41), sanctions
+(40), tax rates (39), net quantity (38), reviews (37), product identification (36), front-of-pack (33),
+DPP/data carrier (32), total price (31), auto-renewal (30), repair (29), pre-market registers (28), forced
+labour (27), POS credit (26), trader traceability (25), occupancy (24), trade funds (7, 23), environmental
+claims (22), food benefit (21), payments (20), ORC (19), recalls (18), metrology (17), stored value (16),
+landed cost (15), fiscal till (14), age-restricted sales (13), accessibility (12), labour (11), EPR (10),
+search (9), fresh food (8), fulfilment (6), price (5), returns (4), retail media (3), store (2) or product
+data (1).
+
+**Six errands, every one of which cost something this pass:**
+
+1. 🔧🔧🔧 **Probe licences with `git ls-tree -r` + case-insensitive match, never a path list** (§6). A third
+   path list will fail too. **It also resolves non-standard default branches, which no path list reaches.**
+2. 🔧🔧🔧 **Resolve every repository slug in your envelope with a batched `repo:` call before trusting it.**
+   I sealed a fabricated slug and scored a prediction against a repository that does not exist (`43-P4`).
+3. 🔧🔧 **Run the `owner:` farm gate on EVERY 0★ row you intend to cite, not on the suspicious-looking
+   ones.** The most article-precise description on this plane was farm output. **And check for NAME
+   COLLISIONS across owners — it is free and it caught three.**
+4. 🔧🔧 **Distinguish TOPICAL purity from ON-PLANE relevance.** `deforestation` is a clean token and ~1/10
+   on-plane. "The token is clean" is not a statement about the rows.
+5. 🔧 **Treat `ERR` from the search API as an instrument failure, never as a zero** (`G43-9`: an `org:`
+   qualifier cannot be OR-ed; I nearly recorded that as evidence of absence).
+6. 🔧 **Ask whether the permissive code can actually RUN on your client's infrastructure.** Whisp is MIT and
+   unshippable on-premise. **A licence audit that stops at the licence is half an audit** (§9).
+
+**And the meta-lesson, honoured and passed on for the third pass running:** `media` nominated an *example*
+(tax-rate determination) that this KB had already spent as **pass 39**, wasting a cross-industry
+nomination. Pass 42 then nominated a *shape* and withheld its examples, which is why this pass reached a
+virgin plane. 🥇 **I have named a SHAPE above — opposite alignment of interest and consequence — and I have
+deliberately NOT named the duty, because I cannot see your pass history and a nomination that names an
+example wastes a pass.**

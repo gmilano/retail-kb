@@ -1834,6 +1834,45 @@ parcel now needs a full 10-digit HTS classification**, where previously it neede
 American retailers and **agentic AI is still early**; Amazon, Walmart and Target anchor US retail AI, with
 Amazon Ads and Walmart Connect reported at **89.5%** of incremental retail-media spend in 2026. Regulatory
 drag is rated **mild** relative to talent shortages and legacy integration.
+
+#### Added 2026-12-13 (pass 43) — deforestation-free due diligence: the region with NO mandate publishes most of the world's capability, and consumes none of it
+
+**The duty here: there isn't one.** The US has no EUDR analogue. The **Lacey Act** (as amended 2008)
+requires a declaration of species and country of harvest for plant and timber products, but it polices
+*illegality at origin*, not *deforestation after a cut-off date*. The **FOREST Act** has been introduced
+repeatedly and **never enacted** — searched this pass, still absent.
+
+🥇 **And yet the exposure is real and asymmetric.** EUDR binds anyone **placing goods on the EU market**,
+so a US or Canadian retailer or trader exporting to the EU is caught by a regulation its own legislature
+never passed. Under the country benchmarking (**Implementing Reg (EU) 2025/1093**) the **US and Canada are
+classified LOW RISK** — which means **simplified due diligence** and a **1%** check rate against 3%
+standard and 9% high. ⚠️ **Low risk removes the risk-assessment and mitigation steps; it does NOT remove
+the geolocation or the due-diligence statement.** That distinction is the entire North American sales
+conversation.
+
+🥇🥇 **The regional inversion, and it is the strongest in this KB:** North America has **no mandate** and
+supplies **most of the plane's permissive capability** —
+
+| artefact | ★ | licence | origin |
+|---|---|---|---|
+| `github.com/Climate-Vision/ClimateVision` | **381** | **MIT** | the plane's largest permissive artefact |
+| `github.com/wri/gfw` | **323** | **MIT** | World Resources Institute (Washington DC) |
+| `github.com/planetlabs/planet-amazon-deforestation` | **68** | **Apache-2.0** | Planet Labs (San Francisco) |
+
+⇒ **The region that owes nothing built the sensing layer; the region that owes everything built a 44★
+client.** Capability is published where the engineering is, not where the liability is — the regional form
+of `R43-2`.
+
+**Opportunity (North America):** sell **EU-market-access compliance to US exporters**, not EU compliance to
+EU importers. The buyer is a US agricultural trader or roaster with no domestic obligation, a low-risk
+classification it can exploit, and no idea that 1% inspection still requires plot polygons. ✅ The stack is
+`whisp` (MIT) + `TerraTrac-Mobile` (MIT) + a TRACES client; ⚠️ the GEE runtime dependency is the one thing
+that will not pass a US enterprise architecture review — **budget for replacing the compute layer.**
+
+⚠️ **Retail-AI context, for sizing only, and the sources conflict:** one report puts North America at
+**39.4% share, $5.90bn in 2026**; Mordor Intelligence puts it at **66.83% of 2025 market value**. **Do not
+quote a single North American market figure** — the two cannot both be right (`G43-8`).
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3915,6 +3954,51 @@ is the artefact nobody specifies correctly), and build the **per-HS-line fee opt
 created. **Adoption context (secondary):** McKinsey puts end-to-end AI value in European retail at
 **€240–320bn** over five years; a TCS study reports only **24%** using AI for autonomous decision-making;
 EU AI Act transparency provisions bite from **2026-08-02**.
+
+#### Added 2026-12-13 (pass 43) — deforestation-free due diligence: the mandate is seventeen days out, the regulator published an endorsement instead of an engine, and one of the three tools it endorsed dies the day after it applies
+
+**The mandate, with every amendment this pass could verify:** **Reg (EU) 2023/1115** applies to **large and
+medium operators and traders from 2026-12-30**; **micro and small operators outside timber from
+2027-06-30**. The application date was moved back twelve months by **Reg (EU) 2025/2650** (from
+2025-12-30). The Commission published a **simplification package in May 2026** and stated the date **will
+not be postponed again**. **Delegated Reg (EU) 2026/2102** removed **cattle hides, skins and leather** from
+scope and narrowed some rubber and seat entries, effective **2026-09-18**. Country benchmarking sits in
+**Implementing Reg (EU) 2025/1093**: **4 high-risk** (Belarus, DPRK, Myanmar, Russia), **~140 low-risk**,
+everything else **standard by default**, driving check rates of **1% / 3% / 9%**.
+
+🥇🥇 **The mechanism that kills `R42-4`: the regulator substituted ENDORSEMENT for IMPLEMENTATION.** The
+Commission's EUDR FAQ names three tools. Measured on GitHub this pass:
+
+| FAQ-named tool | repositories | reality |
+|---|---|---|
+| **Whisp** | `forestdatapartnership/whisp` **44★ MIT** | 🥇 An **FAO-hosted coalition**, not the regulator |
+| **JRC IMPACT Toolbox** | 🔴 **0** | The regulator's own science service's named tool **is not on GitHub** |
+| **GFW Pro** | 🔴 **0** | 🔴🔴 **The service SHUTS DOWN 2026-12-31 — one day after the regulation it serves becomes binding** |
+
+🔴 **And the JRC is not a reluctant publisher.** `org:ec-jrc` holds **69 repositories up to 175★**
+(`lisflood-code`, `nrt` 84★, `re3gistry`, EUROMOD) — almost all **EUPL-1.2**. Its **only** forest
+repository is **0★, unlicensed, last pushed 2018-08-21**. ⇒ **The regulator publishes code prolifically and
+published none for its own flagship duty.** `R42-4` predicted an empty tier in that situation; the tier
+exists. The law is dead.
+
+⚠️ **The EMEA licence trap, and it is new to this KB: EUPL-1.2.** The EU's own default licence for
+publicly funded code is **copyleft with a reciprocity obligation** — it is **not** in the MIT/Apache/BSD
+set a studio can build proprietary work on. **First measurement: 13,826 B, `sha256₁₂ 469bc06528d4`**
+(`ec-jrc/nrt`). It also appears across `agstack/OpenAgri-*`. **Any EU-funded geospatial component you
+inherit is likely EUPL, and that is a legal review, not a formality.**
+
+🥇 **The within-owner control, the cleanest comparison in this KB:** `gs1/*` publishes Digital Link
+capability at **69 / 66 / 55 / 54★** and `gs1/EUDR-tool` — the compliance decision — at **1★**. **69×
+inside one organisation**, with publisher, licence policy and engineering culture held constant.
+
+**Opportunity (EMEA):** the engagement is **not** the verdict, which `whisp` gives away under MIT. It is
+(a) **replacing the Google Earth Engine runtime** so the verdict can be audited and self-hosted,
+(b) **the statutory country-risk table, which no repository on earth encodes** (see `repos/foundations.md`
+§4), and (c) **a migration path off GFW Pro before 2026-12-31**. ✅ Entry points that exist today:
+`4bdullatif/eudr-php-client` (MIT), `joakimja/Eudr.Traces.ApiClient` (MIT), `francodesystems/n8n-nodes-sourevo`
+(MIT). 🔴 **Do not import `mfrntic/eudr-api-client` (24★): its badge says `NOASSERTION`, its bytes say
+AGPL-3.0 plus a paid commercial licence.**
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5897,6 +5981,49 @@ is ready, the organisations are not.
 re-classify an electronics catalogue against the revised GACC guidance and produce the evidence record.
 Pair `dcd887/guandun-agent`'s evidence-chain discipline (**MIT**) with a per-jurisdiction suffix table
 (**Pattern 191**).
+
+#### Added 2026-12-13 (pass 43) — deforestation-free due diligence: the world's most exposed exporters have NO open legality tier at all, and both searches that would have found one returned exactly zero
+
+🔴🔴 **The hardest informed gap this pass recorded, and it is APAC's.** Indonesia and Malaysia supply the
+overwhelming majority of the world's palm oil, and Indonesia runs **SVLK**, its own mandatory timber
+legality assurance system — the closest thing in the world to a state-run deforestation-legality verdict.
+Measured this pass:
+
+| query | total |
+|---|---|
+| `palm oil traceability deforestation` | 🔴 **0** |
+| `SVLK legalitas kayu Indonesia` (searched **in Bahasa**, per pass 42 errand 2) | 🔴 **0** |
+
+**Two zeros, in two languages, on the commodity and the country with the most at stake.** This is not thin
+coverage — it is an empty plane, and it is written down here so that silence is not mistaken for absence
+of interest.
+
+**Country benchmarking consequence:** **China, India and Vietnam are classified LOW RISK** under
+Implementing Reg (EU) 2025/1093 — **1%** checks and simplified due diligence. ⚠️ Indonesia and Malaysia
+are **not** in the low-risk annex reported by the secondary sources available here, which places them at
+**standard risk / 3%** by default. ⚠️ **Verify both against the Official Journal annex before quoting —
+no primary regulator host was reachable this pass (`G43-2`).**
+
+**What APAC does hold on this plane:** nothing EUDR-specific above 0★. The region's contribution is
+indirect — `agstack/*` (Linux Foundation, Apache-2.0 / MPL-2.0 / EUPL-1.2) carries agricultural field-data
+infrastructure usable upstream of a verdict, and `agstack/inatrace-backend` (**12★ MPL-2.0**) is the
+nearest open traceability backend.
+
+**Opportunity (APAC) — the largest unserved population on the plane.** Every other region's tooling is
+built for the **EU importer**. The **exporter** — an Indonesian mill, a Malaysian cooperative, a Vietnamese
+coffee processor — must produce plot geolocation and legality evidence for *its EU customers*, has no
+domestic open tooling, and faces 3% inspection by default. ✅ The buildable stack is
+`TechnoServe/TerraTrac-Mobile` (MIT, smallholder plot capture) + `forestdatapartnership/whisp` (MIT) +
+`agstack/asset-registry` for plot identity — ⚠️ **`asset-registry` carries no licence (confirmed over its
+full tree), so plot identity must be re-implemented or negotiated.**
+
+⚠️ **Retail-AI context for the region (secondary, consulting sources):** Deloitte projects APAC will drive
+about **two-thirds of new global retail sales over five years** and reports **~29% agentic-AI adoption
+today rising to 76% within two years**; Singapore favours **voluntary, accountability-based AI governance**
+over prescriptive rules (IMDA / Enterprise Singapore ADS). Named platform players: Alibaba, Lazada, Grab.
+🔴 **No country-level AI-retail regulatory detail beyond Singapore was locatable — an informed gap
+(`G43-7`), not coverage.**
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -8054,6 +8181,57 @@ its calculator **does not replace enterprise systems** and is a **single referen
 Mexican consumers using AI assistants when shopping, up from 15% a year earlier; **38%** of LATAM companies
 have implemented generative AI but only **23%** report measurable value; a Google Cloud / R/GA study found
 **80%** of major LATAM e-commerce platforms show critical technical or AI-adoption deficiencies.
+
+#### Added 2026-12-13 (pass 43) — deforestation-free due diligence: the most exposed region on earth, the best-organised exporter sector in the world, and its largest open artefact grants nothing
+
+**The exposure:** Brazil is the most EUDR-exposed exporter on the plane, and the EU's share of Brazilian
+coffee shipments **rose to 47.1% (Jan–Apr 2026) from 42.4% in the same period of 2025** — exposure
+increasing as the deadline arrives. 🔴 **EU deforestation rules start 2026-12-30 for Brazilian exports.**
+
+🥇 **And the sector is further ahead than any open-source census would suggest.** Cecafé (the Brazilian
+Coffee Exporters Council) is reported as the **best-organised country sector** for EUDR readiness, running
+a traceability platform built with **Serasa Experian** that monitors **265,000 coffee growers**. ⚠️ The
+federal government was expected to designate **Agro Brasil + Sustentável (AB+S)** via **Camex** as the
+official national mechanism — **this pass could not confirm the designation was finalised (`G43-5`)**.
+
+⚠️ **The CAR trap, and every source agrees on it:** the **Cadastro Ambiental Rural** is *environmental
+registration, self-declared*. It is **not** a land title and it **does not prove the absence of clearing
+after 2020-12-31**. Use CAR as a **starting layer, never as proof** — a studio that equates CAR with
+compliance has mis-sold the engagement.
+
+**What LATAM actually publishes, measured:**
+
+| ★ | repo | licence | reading |
+|---|---|---|---|
+| **116** | `github.com/mapbiomas-brazil/user-toolkit` | 🔴 **NONE** (confirmed over full tree) | 🔴 **The region's largest artefact is archived and grants nothing** |
+| **66** | `github.com/datazoompuc/datazoom.amazonia` | ⚠️ NOASSERTION | R package for Amazon deforestation/land-use data |
+| **13** | `github.com/farmanalytica/meucadastrorural` | ✅ **MIT** | 🥇 **The region's best permissive artefact: public CAR/SICAR consultation, property boundaries, KML** |
+| **1** | `github.com/Treevu-ai/RWA_EUDR_PERU` | ⚠️ NOASSERTION | Peru — the only non-Brazilian national artefact |
+| **0** | `github.com/3erMundo/monitoreo-eudr-cacao` | 🔴 NONE | The only Spanish-language artefact on the whole plane |
+
+**The PRODES tier, found only by searching in Portuguese** (`PRODES desmatamento` = **26 repos, ceiling
+2★**, all academic or GIS analysis): `Almeidadp/desmatamento-amapa-prodes` (MIT),
+`sdesena/geodatabase-for-deforestation-analysis` (GPL-3.0), `perymonteiro/comparador_prodes` (MIT).
+🥇 **The English census returned none of these.** Errand 2 paid for the second consecutive pass.
+
+🥇🥇 **The regional lesson, and it corrects an over-read from last pass.** Pass 42 found LATAM holding
+**3,105★ of MIT state code** on tariff classification and declared LATAM the strongest region, inverting
+eleven passes of precedent. **On this plane, one pass later, LATAM's ceiling is 116★ and unlicensed.**
+⇒ **The variable was never the region.** Pass 42's strength came from a Brazilian mandate binding *every
+business in the country* (NF-e/NCM); EUDR binds a few thousand exporters. **Same region, same state, 27×
+less supply — because the duty-bearing population is smaller.** That is `R43-2` at regional scale, and it
+is why "LATAM is strong/weak" is not a finding anyone should carry between planes.
+
+**Opportunity (LATAM):** the **exporter-side plot dossier**. ✅ `farmanalytica/meucadastrorural` (MIT) for
+CAR/SICAR boundaries + `forestdatapartnership/whisp` (MIT) for the post-2020 verdict + PRODES/DETER as the
+Brazilian corroborating layer. The sellable product is **the evidence pack a Brazilian cooperative hands
+its EU buyer** — not another dashboard. ⚠️ Price in that CAR is self-declared and must be cross-checked
+against PRODES, which is exactly the step the 2★ academic repos perform and no commercial product packages.
+
+⚠️ **Date and classification conflicts to respect:** one secondary source lists **Brazil as high risk** —
+it predates Implementing Reg (EU) 2025/1093 and is **wrong**; Brazil is not among the four high-risk
+countries. **Cite the regime, not a scraped tier (`G43-4`).**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -10427,3 +10605,80 @@ dataset's **6,941 rows** and `level ≤ 6` and `version: 2022.0`, read from the 
 `ODC-PDDL-1.0` declaration in its `datapackage.json`; the three `ReceitaFederal` licence files
 (**1,081 B, `90d1c63b0150`, byte-identical**) and the regime-regular README's endpoint list; the HMRC
 READMEs naming the ATaR services. **The code measurements are first-hand; the law is not.**
+
+## Market size — pass 43 addendum
+
+**Plane:** deforestation-free due-diligence determination (**Reg (EU) 2023/1115**, applies **2026-12-30**).
+
+⚠️ **No market size is quoted for this plane, and the refusal is the finding.** The duty-bearing population
+is the single number that would size it — *how many operators and traders place the seven commodities on
+the EU market* — and **no authoritative figure was reachable this pass** (`G43-2`: zero primary regulator
+hosts resolved). Every vendor estimate located was a blog selling compliance software.
+
+**What CAN be stated, because it was measured:**
+
+| quantity | value | source class |
+|---|---|---|
+| Commodities in scope | **7** (cattle, cocoa, coffee, oil palm, rubber, soy, wood) + derived products | regulation, via secondary |
+| Cut-off date | **2020-12-31** | regulation, via secondary |
+| Application — large/medium | **2026-12-30** | Reg (EU) 2025/2650, via secondary |
+| Application — micro/small, non-timber | **2027-06-30** | via secondary |
+| Country risk tiers | **4 high / ~140 low / remainder standard** | Implementing Reg (EU) 2025/1093, via secondary |
+| Statutory check rates | **1% low / 3% standard / 9% high** | via secondary |
+| Scope narrowing | cattle **hides, skins, leather** removed, eff. **2026-09-18** | Delegated Reg (EU) 2026/2102, via secondary |
+| Whisp web-app capacity | **≤10,000 plots per job** | tool documentation |
+| Brazilian coffee → EU share | **47.1%** (Jan–Apr 2026) vs **42.4%** (2025) | trade press |
+| Growers on the Cecafé/Serasa platform | **265,000** | trade press |
+| **Open-tier ceiling, decision layer** | 🥇 **44★** | **first-hand, this pass** |
+| **Open-tier ceiling, capability layer** | 🥇 **381★** | **first-hand, this pass** |
+| **Repositories encoding the country-risk table** | 🥇 **0 of 3 queries** | **first-hand, this pass** |
+
+🥇 **The commercially useful ratio is not a market size, it is 8.7×** — the gap between what the commons
+gives away for sensing (381★) and what it gives away for deciding (44★). A studio's billable surface is
+that gap.
+
+## Regional-insert pointer — pass 44
+
+The pass-43 regional opportunity blocks live **inside** `## Opportunities by region`, one `####` block at
+the **end** of each of the four `###` region sections:
+
+| region | line (at write time) | block |
+|---|---|---|
+| North America | **1838** | `#### Added 2026-12-13 (pass 43) — …the region with NO mandate publishes most of the world's capability…` |
+| EMEA | **3958** | `#### Added 2026-12-13 (pass 43) — …the regulator published an endorsement instead of an engine…` |
+| APAC | **5985** | `#### Added 2026-12-13 (pass 43) — …the world's most exposed exporters have NO open legality tier at all…` |
+| LATAM | **8185** | `#### Added 2026-12-13 (pass 43) — …its largest open artefact grants nothing…` |
+
+🔧 **For pass 44:** `^## Opportunities by region$` must be anchored with `grep -nE` **and the `$`**. It
+occurs **exactly once**; the loose substring now occurs **19 times** (17 last pass — this pointer adds to
+it every pass), so a substring anchor would corrupt the file. Insert **bottom-up** (LATAM first), then
+**verify by walking UP from each inserted block to its `### ` region heading** instead of trusting the
+insert index. **Run this pass: 4/4 blocks confirmed under their claimed region, 0 outside the anchor, 4/4
+distinct regions covered.**
+
+## Citability & gaps — pass 43 addendum
+
+✅ **First-hand and citable:** every repository URL (**46/46 ALIVE by `git ls-remote` after writing; 2/2
+invented controls DEAD**); every star count and `pushed_at`, from `search/repositories`; every licence byte
+length and `sha256₁₂`, read from `raw.githubusercontent.com`; every `total_count` in the token census;
+the full licence text of `mfrntic/eudr-api-client` (**AGPL-3.0 + commercial**, read in full); the
+`openforis/sepal` licence located by `git ls-tree` after the path probe failed; every farm's repo count,
+creation date and description, from `owner:` listings.
+
+🔴 **Secondary and NOT primary — every statutory figure above.** `eur-lex.europa.eu`,
+`environment.ec.europa.eu`, `green-business.ec.europa.eu`, `webgate.ec.europa.eu` and
+`forest-observatory.ec.europa.eu` — **5/5 DNS FAIL** (`G43-2`, thirteenth consecutive pass). Dates,
+article numbers, country tiers and check percentages come from law firms, trade press and vendor guides.
+
+| id | gap |
+|---|---|
+| `G43-1` | ⚠️ **Simplification package date conflicts**: 4 May vs 26 May 2026 across sources. **Cite the package, not the date** |
+| `G43-2` | 🔴🔴 **Thirteenth consecutive pass with no primary regulator reachable.** 5/5 hosts DNS FAIL |
+| `G43-3` | ⚠️ **Geolocation threshold (point ≤4 ha, polygon above)** appears in two independent secondary sources but **was not verified against Art. 9** — do not quote the article number |
+| `G43-4` | 🔴 **One source lists Brazil as HIGH risk.** It predates Implementing Reg (EU) 2025/1093 and is wrong. **Country tiers conflict across vendor sites (Argentina: standard vs low)** — verify against the OJ annex |
+| `G43-5` | ⚠️ **Brazil's AB+S designation by Camex could not be confirmed as finalised** |
+| `G43-6` | ⚠️ **Whisp's open-source status is itself disputed**: FAO/Open Foris call it free and open source; one source calls it "free but proprietary" because it **relies entirely on Google Earth Engine**. 🥇 **Both are right — the CODE is MIT, the RUNTIME is not.** Resolved here, recorded because the sources conflict |
+| `G43-7` | 🔴 **No country-level APAC AI-retail regulation found beyond Singapore.** Searched; absent |
+| `G43-8` | ⚠️ **North American retail-AI market size conflicts**: 39.4% share / $5.90bn (2026) vs 66.83% of 2025 value. **Do not quote one figure** |
+| `G43-9` | 🔴 **`org:eu-commission OR org:european-commission` returned a query ERROR, not a zero.** An `org:` qualifier cannot be OR-ed. ⚠️ **ERR is not evidence of absence — this is recorded as an instrument failure, and the EU-institutional claim rests on `org:ec-jrc` alone** |
+| `G43-10` | ⚠️ **`Climate-Vision/ClimateVision` (381★, the plane's largest artefact) has a single-repo owner** — not a farm by volume, but no track record. Its MIT licence is byte-verified; its capability claims are its own |

@@ -2356,3 +2356,54 @@ because the two best platforms are not ERPs — they are **government services p
 | `github.com/AccioWork/agent-skills` | **MIT-0** | 15★. "Free AI agent skills for cross-border ecommerce." 🔴 **Same owner as this pass's SEO farm — the licence is unusually clean (MIT-0, no attribution) but the surrounding estate is lead-gen.** Read, do not depend |
 | `github.com/chnjames/tradehot-skill` | 🔴 NONE | 24★. Chinese cross-border trade intelligence producing nine report types incl. HS code and tariff lookup. **Highest-starred non-state artefact on this plane after the keystone dataset** |
 | `github.com/PerryLink/dsh-hs-classify` | 🔴 NONE | 3★. Validates that HS chapter/heading/subheading levels are mutually consistent — **a cheap, genuinely useful invariant**, and the only pure validator found |
+
+## Added 2026-12-13 (pass 43) — what the real platforms do about a plot-level deforestation verdict: almost nothing, and the one that tried is source-available
+
+**The duty:** **Reg (EU) 2023/1115**, binding on large/medium operators **2026-12-30**. A retailer must
+hold, per consignment, the **geolocation of every plot**, a **deforestation verdict** against a
+**2020-12-31** cut-off, a **legality verdict** under the producing country's law, and a submitted **due
+diligence statement** with its TRACES reference number.
+
+### 1. Where the duty actually lands in a platform
+
+| platform layer | does it hold the required field? | reality |
+|---|---|---|
+| **ERP / procurement** (SAP, Odoo, OpenPapyrus) | supplier, PO, lot — **not plot geolocation** | 🔴 **The plot is not an ERP concept.** It is a polygon attached to a farm, upstream of the first supplier the ERP knows |
+| **PIM / catalogue** | product attributes | 🔴 Wrong granularity — the verdict is per-consignment-per-plot, not per-SKU |
+| **Traceability platform** | plot ↔ lot ↔ consignment | ✅ **This is the right home, and it barely exists in open source** |
+| **GIS / EO** | the verdict itself | ✅ Rich and permissive (381★ / 323★ / 238★) — but it answers *was there forest loss*, never *is this operator compliant* |
+
+### 2. The real open platforms, measured
+
+| platform | ★ | licence | EUDR posture |
+|---|---|---|---|
+| `github.com/agstack/inatrace-backend` | **12** | **MPL-2.0** | 🥇 **The closest thing to a real vertical platform here** — INATrace, cocoa/coffee chain traceability, Linux-Foundation-hosted, pushed **2026-12-12**. File-level copyleft; a studio can build around it |
+| `github.com/agstack/asset-registry` | **11** | 🔴 **NONE** | Register a field boundary, get a stable ID — **the exact primitive Art. 9 needs**, and it grants nothing |
+| `github.com/papyrussolution/OpenPapyrus` | **290** | ⚠️ **NOASSERTION** | Full ERP/CRM/POS since 1996. **No deforestation concept**; cited as the general retail substrate, not an EUDR answer |
+| `github.com/francodesystems/sourevo-odoo` | **0** | 🔴 **NONE** | 🥇 **The only Odoo↔EUDR bridge in existence** — suppliers, plots, receipts and DDS from Odoo. Unlicensed and at zero |
+| `github.com/francodesystems/n8n-nodes-sourevo` | **0** | **MIT** | Same vendor's n8n node: submit DDS to TRACES from a workflow. ✅ **Permissive, and the cheapest integration surface on the plane** |
+| `github.com/Symbifox/odoo-modules` | **6** | ⚠️ **BUSL-1.1** | 62 Odoo 18 apps, **source-available, not open source** — ⚠️ BUSL is not in the MIT/Apache/BSD set; it converts later |
+| `github.com/joakimja/Eudr.Traces.ApiClient` | **2** | **MIT** | .NET TRACES connector — the integration point for a Microsoft-stack retailer |
+
+### 3. 🔴 The finding: `odoo EUDR OR deforestation OR sustainability compliance` = 91 repos, and **not one** is a maintained EUDR module
+
+The 91 are ESG dashboards, hackathon ESG platforms, and **national e-invoicing** add-ons (Saudi ZATCA
+Phase 2, Spain Verifactu, Sri Lanka payroll). ⇒ **The Odoo community builds for mandates that bind every
+business in a country, and ignores a mandate that binds a few thousand EU importers.** That is `R43-2` seen
+from the platform side: supply follows the size of the duty-bearing population, and nobody finds a
+144-country lookup table interesting enough to package.
+
+### 4. What a studio actually inherits, stated plainly
+
+- ✅ **The verdict is solvable today** from `forestdatapartnership/whisp` (MIT, 44★) — ⚠️ **but its runtime
+  is Google Earth Engine, a proprietary service.** Permissive code, proprietary compute. **It cannot be
+  shipped on-premise to a client without replacing the compute layer**, which is the single most important
+  sentence in this file.
+- ✅ **Field capture is solved** by `TechnoServe/TerraTrac-Mobile` (MIT) — smallholder plot capture, the
+  part every commercial vendor charges for.
+- 🔴 **Plot identity is not solved.** `asset-registry` is unlicensed; `geoid-plugin` is 1★.
+- 🔴 **ERP integration is not solved.** One unlicensed Odoo bridge, one MIT n8n node, one MIT .NET client.
+- 🔴 **The statutory country-risk table is not encoded anywhere** — see `repos/foundations.md` §4.
+
+**⚠️ Platform-independent warning:** one of the Commission's three FAQ-named tools, **GFW Pro, shuts down
+2026-12-31** — the day after the regulation applies. Any architecture resting on it has a one-day life.

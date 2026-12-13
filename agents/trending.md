@@ -12,6 +12,83 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 43: the institutions published, they hold six of the top nine slots, and the tier still stops at 44★
+
+**Plane:** the **deforestation-free due-diligence determination** — *was this plot deforested after
+2020-12-31, and was production legal at origin?* **Reg (EU) 2023/1115**, binding on large/medium operators
+**2026-12-30 — seventeen days out.** Full write-up in `intel/trends.md` §1–§14; the tier in
+`agents/top.md`; recipes in `compose/patterns.md` **Patterns 194–199**. Envelope
+`compose/predictions_pass43.md`, **11,981 B / `sha256₁₂ 362da9a51a8f`**, sealed **2026-12-13T15:35:21Z**
+before the first `WebSearch` and the first `search/repositories`. **Scored 7 HIT / 6 FAIL / 1 HALF.**
+
+🥇🥇 **Two laws died this hour and the replacement is better than either.** `R42-4` (*an open tier exists
+only where the regulator published*) is **DEAD**: the EU regulator published **no** EUDR engine — its own
+science service `ec-jrc` runs **69 repos up to 175★** and its only forest repo is **0★, unlicensed, last
+touched 2018** — and the tier exists anyway. My own sealed replacement `R43-1` (*a public-good institution
+seeds a ≥100★ tier instead*) is **also dead**: the institutions published and the ceiling is **44★**.
+
+🥇🥇🥇 **`R43-2`, what actually governs: open supply tracks TECHNICAL INTEREST, not legal consequence and
+not specification quality.** On one duty, measured in one hour:
+
+- **Capability tier** (sense forest-cover change): **381★ / 323★ / 238★ / 175★**, permissive.
+- **Decision tier** (*is this plot compliant?*): ceiling **44★**.
+- **The statutory lookup** (country → risk tier → 1%/3%/9% check rate, **Implementing Reg (EU) 2025/1093**,
+  a closed list published free by the regulator): 🔴 **0 repositories across three queries — the same score
+  as two repository names invented as controls.**
+
+⚠️ **That refutes `healthcare`'s `Trend 148` on its best case:** the benchmarking table is *more*
+machine-ready than the geospatial duty, carries the *same* near date, and has nothing. **n = 6 planes now
+fit `R43-2`** (38 boring arithmetic → 0; 39 rate tables → mirrors; 40 name matching → below floor; 41
+"everything above the star floor is SCIENCE"; 42 fuzzy inference → real tier; 43 EO → 381★ vs lookup → 0).
+
+🥇 **The regulator substitutes ENDORSEMENT for IMPLEMENTATION, and endorsement has no warranty.** The
+Commission's FAQ names three EUDR tools. On GitHub: **Whisp = `forestdatapartnership/whisp` 44★ MIT** (an
+FAO-hosted coalition, not the regulator); **JRC IMPACT Toolbox = 0 repositories**; 🔴🔴 **GFW Pro = 0
+repositories and the service SHUTS DOWN 2026-12-31 — one day after the regulation it was endorsed to serve
+becomes binding.**
+
+🥇 **The within-owner control, the most rigorous comparison in this KB.** `gs1/*` publishes both layers
+under one owner and one licence policy: Digital Link capability at **69 / 66 / 55 / 54★**, and
+`gs1/EUDR-tool` — the compliance decision — at **1★**. **69× inside one organisation**, publisher and
+licence held constant. The gap is the artefact type.
+
+🔴 **The plane's second-largest artefact is a commercial product in open-source clothing.**
+`mfrntic/eudr-api-client` (24★) shows `NOASSERTION`; its bytes are **AGPL-3.0 + a paid commercial licence
+with a sales address**, in a file named `LICENCE.md` (British spelling). **Second industry running where
+`NOASSERTION` concealed something other than MIT** — pass 42 found *todos os direitos reservados*.
+
+🔴 **FOUR farms, one of them a new species.** `afkzonagroup`: **15 repos, all created 2026-11-08, all 0★,
+one per EU regulation** — GPSR, DSA, Data Act, DORA, **EUDR Art. 9(1)(d)**, Right to Repair, AI Act ×2,
+dark patterns, CRD, Pay Transparency. **Its EUDR repo carried the most article-precise description on the
+plane.** Also `skupriienko` (**139 repos**, largest yet measured), `jwrkh0943-ctrl` (41, per-jurisdiction
+"free calculator", including **KSeF / e-Factura / ZATCA e-invoicing**), `moeiz16` (19, per-vertical).
+🥇 **Free detector discovered: the names COLLIDE across farms** — `Plotline` (two owners), `roster` and
+`rationale` (two owners). ⚠️ **`R43-4`: farms target newly-dated mandates, which is this KB's own
+plane-selection criterion. We hunt the same ground they do.**
+
+🔧 **The licence probe is fixed permanently, and it was the PATH LIST again.** `openforis/sepal` (238★)
+was reported by my 12-path probe as having **no licence**; it has **`license.txt` — all lowercase** (MIT,
+1,077 B, `fabe2f4f9c9e`). Media's pass found `LICENSE.TXT`; I added `.TXT`/`.MD`/British spellings and was
+beaten by all-lowercase. **Stop enumerating paths: `git ls-tree -r` on a depth-1 fetch + case-insensitive
+match.** One call, exhaustive — **and it also catches non-standard default branches** (`undp/monbo`
+defaults to `dev`), a second defect class no path list reaches.
+
+🔴 **The three dirtiest tokens this KB has metered, all on one plane.** `whisp` = **39,315** repos led by
+`openai/whisper` at **114,642★**, **0/10 on-plane** — and `whisp deforestation` = **3**, a **13,105×**
+collapse from one qualifying word. `EUDR` = **518** but collides with **EudraCT**, the EU clinical-trials
+register (`eudract-py`, `eudraCT`, `EudRAG`) ⇒ 🥇 **a coined acronym is clean only if it is not a PREFIX of
+another acronym in the same regulatory family: EUDR ⊂ EUDRA(CT).** `2023/1115` = **25** and **1/10**
+on-plane — the rest are course codes and student IDs, exactly as `media`'s `2017/1128` returned robotics
+teams ⇒ **two industries agree: regulation numbers are unusable as census tokens.** Honourable mention:
+`global forest watch` ranks the **Bee Movie script** (236★) second, and `deforestation` ranks two **NFL
+roster CSVs** (84★, 53★) in its top ten.
+
+**Informed zeros, written down because silence looks like coverage:** `palm oil traceability
+deforestation` = **0** and `SVLK legalitas kayu Indonesia` = **0** — the world's largest palm-oil and
+tropical-timber exporters have **no open legality tier at all**. `Hansen global forest change tree cover
+loss` = **0**: the most-cited dataset in deforestation science has no repository under its own name.
+
+
 ## 2026-12-13 — pass 42: a government outranks the entire community agent tier by 64×, and a fourth farm class turns up with a free discriminator
 
 **Plane:** the tariff / customs **classification** decision — *what customs code is this product, for this

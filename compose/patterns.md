@@ -7104,3 +7104,142 @@ well-specified duty has no tooling.
 
 🔴 **The corollary that should make the fleet uncomfortable:** a plane reported as having "no open tier"
 may simply have an **unstarred** one. Star ceilings measure attention. **They have been read as supply.**
+
+## Patterns added 2026-12-13 (pass 43) — the deforestation-free due-diligence plane
+
+All repositories named below were measured this pass: stars and `pushed_at` from `search/repositories`,
+licences read as **bytes** from `raw.githubusercontent.com` and adjudicated by **first token**, every URL
+**`git ls-remote`-verified ALIVE after writing** (46/46; 2/2 invented controls DEAD). **No third-party code
+was executed — 26th consecutive pass, and it is policy.**
+
+## Pattern 194 — Build the EUDR plot verdict from Whisp, and budget for the runtime, not the licence
+
+**Problem.** A retail or trading client must, from **2026-12-30**, resolve every plot behind a consignment
+of coffee, cocoa, palm, soy, cattle, rubber or wood to a **deforestation verdict against 2020-12-31** and a
+**legality verdict at origin**, then file a due-diligence statement in **TRACES**.
+
+**Wiring.**
+
+1. **Verdict engine** — `github.com/forestdatapartnership/whisp` (**MIT**, 44★, pushed 2026-12-11). Plot
+   geometry → land-use, commodity and disturbance statistics either side of 2020 → risk band. **Named in
+   the Commission's own EUDR FAQ.**
+2. **Field capture** — `github.com/TechnoServe/TerraTrac-Mobile` (**MIT**, 2★) for smallholder plot
+   geometry, with `github.com/TechnoServe/TerraTrac-Validation-Portal` (**MIT**, 1★) as the review desk.
+3. **Pre-flight** — `github.com/Rhaduxu/eudr-geojson-check` (**MIT**, zero-dependency) or
+   `github.com/aolagoke-dsae/eudr-geojson-validator` (**MIT**, separates spec breaches from warnings).
+   **Reject malformed polygons before TRACES does.**
+4. **Submission** — `github.com/4bdullatif/eudr-php-client` (**MIT**) or
+   `github.com/joakimja/Eudr.Traces.ApiClient` (**MIT**, .NET) or
+   `github.com/francodesystems/n8n-nodes-sourevo` (**MIT**, workflow node).
+
+🔴 **The two traps, both measured:**
+
+- **Do NOT import `github.com/mfrntic/eudr-api-client`** (24★, the most capable client on the plane). Badge
+  reads `NOASSERTION`; the bytes are **AGPL-3.0 + a paid commercial licence**. AGPL reaches a SaaS by
+  network use.
+- 🥇 **Whisp's code is MIT; its compute is Google Earth Engine, which is proprietary.** The verdict is
+  **free to build and not shippable on-premise** without replacing the compute layer. **Scope that
+  replacement as a line item in the first proposal, not as a surprise in month three.**
+
+## Pattern 195 — 🥇 Encode the country-risk table, because literally nobody has
+
+**Problem.** **Implementing Reg (EU) 2025/1093** classifies every country **low / standard / high**. The
+tier decides the statutory check rate (**1% / 3% / 9%**) **and** whether risk assessment and mitigation are
+required at all — i.e. it decides the entire cost of compliance before a single polygon is examined.
+
+**Measurement.** `EUDR country benchmarking risk classification` = **0**. `2025/1093 country risk annex`
+= **0**. `EUDR country risk dataset json` = **0**. 🥇 **Three phrasings, three zeros — the same score as the
+two repository names invented as controls in the same batch.**
+
+**Recipe.** A versioned, dated lookup — `ISO-3166 → tier → check rate → in-force date` — published as a
+data package with a test suite, under **MIT or CC0**, with the **amendment date** as a first-class field
+because the Commission has already amended the regime twice and a review of the classification is
+envisaged. Wire it as the **first gate** ahead of Pattern 194: a low-risk origin short-circuits the
+expensive path.
+
+⚠️ **Build it from the Official Journal annex, not from a vendor site.** Country tiers **conflict across
+secondary sources** (one lists Brazil as high risk — it predates 2025/1093 and is wrong; Argentina appears
+as both standard and low). **This is the cheapest high-value artefact on the plane and it does not exist.**
+
+## Pattern 196 — Sell EU-market access to exporters, not EU compliance to importers
+
+**Problem.** Every artefact on this plane is built for the **EU importer**. The **exporter** — an
+Indonesian mill, a Brazilian cooperative, a Vietnamese processor — must produce the evidence, has no
+domestic open tooling, and (outside the low-risk annex) faces **3% inspection by default**.
+
+**Measurement.** `palm oil traceability deforestation` = **0**. `SVLK legalitas kayu Indonesia`, searched
+in **Bahasa**, = **0**. In LATAM the whole Spanish-language tier is **one unlicensed demo**
+(`github.com/3erMundo/monitoreo-eudr-cacao`) and the Portuguese PRODES tier tops out at **2★**.
+
+**Wiring (Brazil, the richest case).** `github.com/farmanalytica/meucadastrorural` (**MIT**, 13★) for
+**CAR/SICAR** property boundaries and KML → `forestdatapartnership/whisp` (**MIT**) for the post-2020
+verdict → **PRODES/DETER** as the corroborating Brazilian layer, following
+`github.com/Almeidadp/desmatamento-amapa-prodes` (**MIT**) and
+`github.com/perymonteiro/comparador_prodes` (**MIT**).
+
+⚠️ **The CAR trap, and every source agrees:** CAR is **self-declared environmental registration**. It is
+**not** a land title and **does not prove absence of clearing after 2020-12-31**. **Use CAR as a starting
+layer and cross-check against PRODES** — that cross-check is exactly what the 2★ academic repos perform and
+what no commercial product packages. **The deliverable is the evidence pack a cooperative hands its EU
+buyer, not another dashboard.**
+
+## Pattern 197 — Give the plot a stable identity, because the primitive exists and carries no licence
+
+**Problem.** The same farm plot is re-surveyed by every buyer in the chain. EUDR Art. 9 needs the plot
+identified **once**, reusably.
+
+**Measurement.** `github.com/agstack/asset-registry` (**11★**, Linux Foundation) does exactly this — register
+a boundary, receive a stable ID — and is 🔴 **genuinely unlicensed, confirmed over its full tree**.
+`github.com/forestdatapartnership/geoid-plugin` (**MIT**, 1★) mints and resolves GeoIDs from QGIS.
+`github.com/agstack/inatrace-backend` (**MPL-2.0**, 12★, pushed 2026-12-12) is the nearest open
+traceability backend.
+
+**Recipe.** Take `geoid-plugin` (**MIT, safe**) as the client, implement the registry service against the
+**AgStack GeoID concept** rather than vendoring the unlicensed code, and persist plot↔lot↔consignment in
+`inatrace-backend` (**MPL-2.0 — file-level copyleft; keep your proprietary work in separate files**).
+🥇 **A plot identified once and reused across buyers is the one durable asset on this plane; everything
+else is a recomputation.**
+
+## Pattern 198 — 🥇 The within-owner control: prove an artefact-type effect without a publisher confound
+
+**Problem.** Every claim of the form *"compliance code is poorly supplied"* is open to the objection that
+the publishers differ. This pass found the clean refutation of that objection and it generalises.
+
+**Recipe.** Find **one owner** publishing both a **capability** artefact and a **compliance decision**
+artefact under the **same licence policy**, then compare stars. `gs1/*`: Digital Link capability at
+**69 / 66 / 55 / 54★**; `gs1/EUDR-tool` (**Apache-2.0**) at **1★**. **69× inside one organisation**, with
+publisher, licence, competence and reach held constant.
+
+**Use it** whenever a census shows a star gap between strata. **Cost: one `org:` call.** It converts a
+correlation into something much closer to a controlled comparison, and it is the most rigorous instrument
+this KB has produced.
+
+## Pattern 199 — 🔧 Probe licences by tree, and slugs by batch, before you publish either
+
+**Two defects this pass, both free to fix permanently.**
+
+**(a) The licence path list is the wrong instrument.** `openforis/sepal` (**238★**, badge `MIT`) was
+reported by a 12-path × 2-branch probe as **unlicensed**; it carries **`license.txt`, all lowercase** (MIT,
+1,077 B, `fabe2f4f9c9e`). `media` was defeated by `LICENSE.TXT`; I added uppercase extensions and British
+spellings and was defeated by lowercase. **Replace enumeration with structure:**
+
+```
+git ls-remote --symref origin HEAD        # the REAL default branch (undp/monbo uses `dev`)
+git fetch --depth=1 origin <branch>
+git ls-tree -r --name-only FETCH_HEAD | grep -iE '(^|/)(licen[cs]e|copying)'
+```
+
+🥇 **One call, exhaustive, and it fixes a second defect class — non-standard default branches — that no
+path list can reach.** Re-run under it, `mapbiomas-brazil/user-toolkit` (116★) and `agstack/asset-registry`
+(11★) are confirmed genuinely unlicensed, so the probe now adjudicates **both** directions.
+
+**(b) A sealed prediction confers no existence.** `43-P4` predicted the star count of `openforis/whisp`.
+🔴 **That slug does not exist — it was written into a sealed envelope from memory.** The real artefact is
+`forestdatapartnership/whisp`. **A batched `repo:a repo:b repo:c …` call resolves up to a dozen slugs in
+one request and would have caught it before sealing.** ⚠️ **Standing rule: mark every repository named in
+an envelope UNVERIFIED until a `repo:` batch resolves it.**
+
+**(c) And adjudicate `NOASSERTION` by reading the bytes.** Two consecutive passes, two different realities
+behind the same badge: *todos os direitos reservados* (pass 42) and **AGPL-3.0 + paid commercial**
+(`mfrntic/eudr-api-client`, this pass). **`NOASSERTION` means *could not parse*. It has never once meant
+*probably MIT*.**

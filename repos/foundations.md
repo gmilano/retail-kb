@@ -4851,3 +4851,84 @@ Three consequences, all load-bearing:
 |---|---|---|---|
 | `github.com/DutyCalculator/dutycalculator-php-sdk` | 5 | **2014-05-03** | Apache-2.0. Duty/tax + HS classification SDK. Twelve years stale; the API behind it is gone |
 | `github.com/taoxhsmile/hs-code` | 13 | **2018-11-07** | No licence, no description beyond its own name |
+
+## Added 2026-12-13 (pass 43) — the deforestation-free due-diligence plane: the capability layer is rich and permissive, the decision layer stops at 44★, and the statutory lookup table has nothing at all
+
+**Why a studio cares:** **Reg (EU) 2023/1115** binds large and medium operators from **2026-12-30**. Any
+retailer placing coffee, cocoa, palm oil, soy, cattle, rubber or wood — or chocolate, furniture, tyres,
+printed books — on the EU market must resolve a **geolocation** to a **deforestation verdict** and a
+**legality verdict**. Below is every foundational repo this plane offers, measured this pass, split by the
+distinction that turned out to govern the whole plane.
+
+### 1. Capability layer — sense and process forest-cover change (this is where the mass is)
+
+| ★ | repo | licence (bytes) | role | note |
+|---|---|---|---|---|
+| **381** | `github.com/Climate-Vision/ClimateVision` | **MIT** (1,082 B) | ML platform detecting deforestation, ice-melt and flooding from Sentinel-2 / Landsat | ⚠️ Owner holds exactly **1** repo — no farm by volume, but no track record either |
+| **323** | `github.com/wri/gfw` | **MIT** (1,081 B) | 🥇 **Global Forest Watch** — near-real-time global forest monitoring | 🥇 Licence reads **© 2023-2025 Vizzuality** — WRI's platform is copyright its contractor, who also built Trase |
+| **238** | `github.com/openforis/sepal` | **MIT** (1,077 B, `fabe2f4f9c9e`) | FAO's cloud geospatial processing platform — the substrate Whisp analyses on | 🔧 **Licence lives in `license.txt`, all lowercase** — see the metrology note |
+| **175** | `github.com/ec-jrc/lisflood-code` | **EUPL-1.2** | The regulator's science service, publishing prolifically — **hydrology, not forests** | 🥇 Proof the JRC *can* publish; it simply did not publish this duty |
+| **129** | `github.com/ghislainv/forestatrisk` | 🔴 **GPL-3.0** | Model and forecast deforestation risk | ⚠️ Copyleft — forecasting, not compliance |
+| **116** | `github.com/mapbiomas-brazil/user-toolkit` | 🔴 **NONE** (confirmed over the full tree) | LATAM's flagship land-use mapping toolkit | 🔴 **Archived and unlicensed — the region's largest artefact grants nothing** |
+| **84** | `github.com/ec-jrc/nrt` | **EUPL-1.2** (13,826 B, `469bc06528d4`) | Near-real-time monitoring of satellite image time-series | 🥇 **The closest the regulator's own code comes to this plane — and it is generic** |
+| **68** | `github.com/planetlabs/planet-amazon-deforestation` | **Apache-2.0** | Planet Labs' Amazon deforestation reference work | ✅ Permissive, vendor-published |
+| **66** | `github.com/datazoompuc/datazoom.amazonia` | ⚠️ **NOASSERTION** | R package for Brazilian Amazon data (deforestation, land use, emissions) | ⚠️ Read the bytes before importing |
+| **60** | `github.com/openforis/collect-earth-online` | **MIT** | Collaborative visual interpretation of satellite imagery | ✅ The human-verification half |
+| **35** | `github.com/Vizzuality/trase` | **MIT** (1,076 B) | Commodity supply-chain transparency (Trase) | 🔴 **Last pushed 2024-01-25 — going stale on the eve of the mandate** |
+
+### 2. Decision layer — *is this plot compliant?* (the ceiling is 44★; full tier in `agents/top.md`)
+
+| ★ | repo | licence | role |
+|---|---|---|---|
+| **44** | `github.com/forestdatapartnership/whisp` | **MIT** | 🥇 **The keystone.** Named in the Commission's own EUDR FAQ. Plot → risk band |
+| **24** | `github.com/mfrntic/eudr-api-client` | 🔴 **AGPL-3.0 + commercial** | TRACES client — **do not import** |
+| **13** | `github.com/4bdullatif/eudr-php-client` | **MIT** | TRACES client, PHP |
+| **12** | `github.com/forestdatapartnership/whisp-app` | **MIT** | Whisp web app |
+| **4** | `github.com/undp/monbo` | **LGPL-3.0** | UNDP traceability tool (default branch `dev`) |
+| **2** | `github.com/forestdatapartnership/whisp-plugin` | **MIT** | Whisp for QGIS |
+
+### 3. Field-boundary identity — the half-built foundation nobody finished
+
+| ★ | repo | licence | why it matters |
+|---|---|---|---|
+| **12** | `github.com/agstack/inatrace-backend` | **MPL-2.0** | INATrace — cocoa/coffee chain traceability, Linux-Foundation-hosted |
+| **11** | `github.com/agstack/asset-registry` | 🔴 **NONE** (confirmed over the full tree) | 🥇 **Register a field boundary and get a stable ID — exactly the primitive EUDR Art. 9 needs — and it carries no licence** |
+| **1** | `github.com/forestdatapartnership/geoid-plugin` | **MIT** | Mint and resolve GeoIDs from QGIS |
+
+🥇 **The gap a studio can own:** a plot identified once, with a stable ID, reusable across every buyer in
+the chain. `asset-registry` is the right idea, is unlicensed, and sits at 11★.
+
+### 4. 🔴 What is NOT here — informed gaps, each one searched and empty
+
+| query | total | reading |
+|---|---|---|
+| `EUDR country benchmarking risk classification` | **0** | 🥇🥇 **The statutory country → risk-tier → check-rate table (Implementing Reg (EU) 2025/1093) has no implementation anywhere** |
+| `2025/1093 country risk annex` | **0** | same duty, second phrasing |
+| `EUDR country risk dataset json` | **0** | same duty, third phrasing — **matching the two invented control queries exactly** |
+| `IMPACT toolbox JRC forest` | **0** | the Commission FAQ's second named tool is **not on GitHub** |
+| `GFW Pro global forest watch pro` | **0** | its third named tool — 🔴 **and the service shuts down 2026-12-31** |
+| `palm oil traceability deforestation` | **0** | 🔴 **APAC: no open legality tier for the world's largest palm-oil exporters** |
+| `SVLK legalitas kayu Indonesia` | **0** | 🔴 **APAC: Indonesia's own timber-legality system, searched in Bahasa, returns nothing** |
+| `Hansen global forest change tree cover loss` | **0** | the field's most-cited dataset has no repository under its own name |
+| `org:ec-jrc` ∩ forest/deforestation/tmf | **1**, 0★, 🔴 unlicensed, pushed **2018-08-21** | the regulator's science service on its own duty |
+| `deforestacion trazabilidad cumplimiento` | **1**, 0★, unlicensed | LATAM's Spanish-language tier is one demo |
+
+### 5. 🔧 Licence metrology — the probe was broken again, and the fix is structural
+
+| licence | raw bytes observed this pass | note |
+|---|---|---|
+| **MIT** | 1,066 / 1,069 / 1,070 / 1,076 / 1,077 / 1,081 / 1,082 | **seven distinct lengths in one pass** — raw length is not a licence test |
+| **Apache-2.0** | 🥇 **11,356** (`43070e2d4e53`, byte-identical on two unrelated repos) | **a NEW value** — fleet span is now **11,356 / 11,357 / 11,358 / 11,360** |
+| **EUPL-1.2** | **13,826** (`469bc06528d4`) | 🥇 **first EUPL measurement in this KB** — the licence EU-funded projects default to, and it is **copyleft** |
+| **LGPL-3.0** | 7,652 | `undp/monbo` |
+| custom dual | 2,391 | `mfrntic/eudr-api-client` — AGPL + paid commercial |
+
+🔧🔧🔧 **Stop enumerating licence paths.** `openforis/sepal` (238★, badge **MIT**) was reported by a
+12-path × 2-branch probe as having **no licence file**. It has **`license.txt`, all lowercase**. `media`'s
+pass was defeated by `LICENSE.TXT`; I added uppercase extensions and British spellings and was defeated by
+all-lowercase. **Replacement, one call and exhaustive:** `git init` → `git fetch --depth=1` the default
+branch resolved from `git ls-remote --symref` → `git ls-tree -r --name-only FETCH_HEAD` → case-insensitive
+match on `licen[cs]e|copying`. 🥇 **It also fixes a second defect class no path list can reach: repos whose
+default branch is neither `main` nor `master`** (`undp/monbo` defaults to `dev`). Re-run under the new
+probe, `mapbiomas-brazil/user-toolkit` and `agstack/asset-registry` are confirmed **genuinely** unlicensed —
+so the instrument does not merely fail permissive, it now adjudicates both directions.
