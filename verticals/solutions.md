@@ -2407,3 +2407,67 @@ from the platform side: supply follows the size of the duty-bearing population, 
 
 **⚠️ Platform-independent warning:** one of the Commission's three FAQ-named tools, **GFW Pro, shuts down
 2026-12-31** — the day after the regulation applies. Any architecture resting on it has a one-day life.
+
+## Platforms added 2026-12-13 (pass 44) — the textile fibre-composition plane
+
+**The question this file has to answer:** if no permissive implementation of the composition declaration
+exists (`agents/top.md` §44.1), **what do you customise AI on top of?** The answer on this plane is not a
+compliance tool — it is a **commerce or PIM platform**, because the statutory artefact is a **field
+definition**, not a calculation (`R44-3`, `intel/trends.md` §7).
+
+### 1. The candidate base platforms, licence-verified this pass
+
+| platform | repo | licence as the API reports it | ★ | pushed | fit for a composition field |
+|---|---|---|---|---|---|
+| **Saleor** | [saleor/saleor](https://github.com/saleor/saleor) | ✅ **BSD-3-Clause** | **23,660** | 2026-12-11 | 🥇 **Best permissive commerce base.** Typed attributes, GraphQL-first; composition models cleanly as a structured attribute |
+| **Spree** | [spree/spree](https://github.com/spree/spree) | ✅ **BSD-3-Clause** | **15,889** | 2026-12-13 | Mature Rails commerce; properties are key/value, so percentage pairs need a custom type |
+| **Sylius** | [Sylius/Sylius](https://github.com/Sylius/Sylius) | ✅ **MIT** | **8,580** | 2026-12-11 | 🥇 **The only MIT platform in the set.** Symfony; strong attribute/variant modelling |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | ✅ **Apache-2.0** | **1,183** | 2026-12-12 | ERP + CRM + catalogue in one. Heavyweight, but the licence is unambiguous and the data model is explicit |
+| **Pimcore** | [pimcore/pimcore](https://github.com/pimcore/pimcore) | ⚠️ `NOASSERTION` | 3,898 | 2026-12-13 | 🥇 **Best structural fit of all** — its class model holds GS1-style composite lists **natively**. ⚠️ **Verify the licence before committing: dual GPL/commercial** |
+| **Akeneo PIM** | [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) | ⚠️ `NOASSERTION` | 1,054 | 2026-11-29 | 🔴 **The trap, see §2.** Also [akeneo/pim-community-standard](https://github.com/akeneo/pim-community-standard) (439★) |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ `NOASSERTION` | **56,475** | 2026-12-13 | The reference ERP, and the largest. ⚠️ Community edition licensing must be confirmed per module |
+| **Medusa** | [medusajs/medusa](https://github.com/medusajs/medusa) | ⚠️ `NOASSERTION` | 37,708 | 2026-12-13 | Modern headless commerce; verify the licence directly |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴 **GPL-3.0** | 42,128 | 2026-12-13 | **Copyleft — excluded** for a client deliverable Globant cannot open-source |
+
+⚠️⚠️ **Four of these nine report `NOASSERTION`** — `odoo`, `medusa`, `pimcore`, `akeneo`. **On 44% of a
+studio's candidate base platforms the GitHub licence badge is unusable**, and §44.3 of `agents/top.md` shows
+what that costs when you trust it (a 74★ repo that is silently AGPL).
+
+### 2. 🥇🥇 The finding that decides the architecture: the leading open-source PIM cannot express the statute
+
+The duty is a **list of material/percentage pairs summing to 100%**. **GS1 US** standardises exactly that —
+each material a two-character code with a two-digit percent indicator. So the shape is settled.
+
+🔴 **But Akeneo's open-source edition has no composite attribute at all — composite attributes are
+Enterprise-only.** The statutory structure is therefore **not expressible in the free edition of the
+best-known open-source PIM** without writing a custom module. Pimcore's class model holds it out of the box.
+
+⇒ **The platform choice is made by this one property, not by stars:**
+
+- ✅ **Pick Pimcore** if the composition field is the point and you will verify its licence.
+- ✅ **Pick Sylius (MIT) or Saleor (BSD-3)** if you need an unambiguous permissive licence and will model
+  composition as a typed structured attribute yourself.
+- 🔴 **Do not pick Akeneo Community** expecting to model composition natively. It is the obvious choice and
+  the wrong one.
+- 🔴 **Do not pick ERPNext** for a closed client deliverable — GPL-3.0.
+
+### 3. What is solved, and what is not
+
+- 🔴 **The determination itself is not solved anywhere.** Six artefacts exist, **zero permissive**
+  (`agents/top.md` §44.1). **This is the gap, and it is one engineer-afternoon wide** (`compose/patterns.md`
+  **Pattern 200**).
+- 🔴 **The statutory vocabulary is not published as data** by anyone — EU Annex I and the 16 CFR 303 generic
+  names exist as prose only. **Encoding them is the highest-value cheap artefact on this plane.**
+- ✅ **Storage is solved** — by Pimcore natively, by Sylius/Saleor with a custom attribute type.
+- ✅ **Fibre *identification* is richly solved and legally pointless** — 118★ MIT attribute recognition,
+  open NIR datasets (**OpenTextile-NIR**, >11M spectra, Zenodo; a NIST spectroscopic set). **No law
+  anywhere requires measuring fibre; the law requires declaring it.** ⚠️ Do not let a client fund a
+  spectroscopy pilot as a compliance project.
+- 🔴 **Per-jurisdiction label rendering is not solved** and is the actual deliverable, because one stored
+  composition yields **four different lawful label texts** (`intel/trends.md` §3).
+
+**⚠️ Platform-independent warning, and it is the commercial core of this plane:** the EU grants a **2%
+extraneous-fibre allowance on a "100%" claim** and the US **withholds its 3% tolerance from exactly that
+claim**. **A garment at 1.5% stray fibre is lawfully "100% cotton" in the EU and misbranded in the United
+States, at up to $53,088 per violation with each item a separate violation.** Any platform configured with a
+single global composition string is **generating that exposure at catalogue scale.**

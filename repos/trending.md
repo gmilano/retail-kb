@@ -12,6 +12,59 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 44: a mandate three years from adoption outproduces one enforceable for fourteen years, 4.5 : 1
+
+**Plane:** textile fibre-composition declaration (**Reg (EU) 1007/2011**, in force since **2012**, 🔴 **no
+forthcoming date — a first in 44 passes**). Agent-side view in `agents/trending.md`; foundations in
+`repos/foundations.md`; platform selection in `verticals/solutions.md`.
+
+### What moved this week
+
+| repo | ★ | licence | pushed | why it is trending |
+|---|---|---|---|---|
+| `github.com/WPPlugins/sim0-textile-labels-for-woocommerce` | **0** | 🔴 none in tree | **2026-12-07** | The only on-plane artefact touched this week — and the farm gate says it is a **registry mirror**, not a project |
+| `github.com/VinKet-AI/textile-dpp` | 1 | **MIT** | 2026-06-20 | "Open standard for textile DPPs, aligned with EU ESPR Regulation 2024/1781" — positioning against an unadopted act |
+| `github.com/AnirudhS0301/dpp-textile-blockchain` | 1 | **MIT** | 2026-10-11 | Reference implementation + reproducibility package for circular-textile passports |
+| `github.com/deepcloudlabs/dpp-analytics-framework` | 1 | **MIT** | 2026-10-04 | Provenance-aware analytics over passport data. ⚠️ one of **287** repos on a training account |
+| `github.com/SabaFeizi/fashion-attribute-recognition` | 0 | 🔴 none | **2026-12-04** | MobileNetV2 + SigLIP 2 linear probes, hierarchy-aware decoding — the fascinating step, still moving |
+| `github.com/INESCTEC/hypertex-ml` | 0 | ⚠️ custom 2,738 B | 2026-09-30 | Spectral MLP + 3D CNN fibre-composition regression on Specim FX17 captures |
+
+### 🥇 The number that frames the whole plane
+
+**`digital product passport textile` = 27 repositories, every one touched in 2026, several MIT.
+`fibre composition textile` = 3, and the full statutory tier is 6.** The **unadopted** mandate outproduces
+the **fourteen-year-old enforceable** one **4.5 : 1** — ⚠️ **at a ceiling of 1★, so it is motion rather than
+supply.** 🔴 **The ESPR textile delegated act is not adopted:** Commission pages give **Q4 2027** (textiles)
+and **Q3–Q4 2027** (DPP), application **~2029**.
+
+**A deadline generates artefacts; an obligation generates none.** ⇒ **Match the 2026 cohort's schema and
+write none of its code** (`compose/patterns.md` **Pattern 203**).
+
+### 🔧 Two instrument corrections the fleet should take immediately
+
+1. 🔴🔴 **Pass 43's "Apache-2.0 = 11,356 B, a NEW value" is retracted.** The file is **11,357 B /
+   `c71d239df917`**. Measured both ways on the same twelve files this pass, **`$(curl …)` was low by exactly
+   1 B on 11 of 11** — command substitution strips the trailing newline. **This is also the mechanism behind
+   `media`'s unexplained healthcare-1,021 vs financial-1,020 anomaly.** 🔧 **Use `curl -o` + `stat -c%s`.**
+2. **The fork share is an instance, not a constant — and not a range either.** Measured per token here:
+   **5.9%** (`textile fibre`), **10.5%** (`fabric classification deep learning`), **3.6%**
+   (`digital product passport textile`). **Additivity exact 3/3**; all three an order of magnitude below
+   `media`'s 30–77% band.
+
+### 🔴 The platform note that decides architectures
+
+**Four of nine leading commerce/PIM platforms report `NOASSERTION`** — `odoo/odoo` (56,475★),
+`medusajs/medusa` (37,708★), `pimcore/pimcore` (3,898★), `akeneo/pim-community-dev` (1,054★). **On 44% of
+candidate base platforms the licence badge is unusable.** Verified permissive: **`Sylius/Sylius` MIT
+8,580★**, **`saleor/saleor` BSD-3 23,660★**, **`spree/spree` BSD-3 15,889★**, **`apache/ofbiz-framework`
+Apache-2.0 1,183★**. 🔴 **`frappe/erpnext` is GPL-3.0 — excluded for closed client deliverables.**
+
+🥇 **And the structural finding: Akeneo's open-source edition has no composite attribute at all** (Enterprise
+only), so the statute's own shape — a list of material/percentage pairs summing to 100% — **is not
+expressible in the free edition of the best-known open-source PIM.** Pimcore's class model holds it
+natively. **The platform choice is made by that one property, not by stars.**
+
+
 ## 2026-12-13 — pass 43: a plane being born 17 days before its deadline, and four farms born with it
 
 **Plane:** deforestation-free due-diligence determination (**Reg (EU) 2023/1115**, applies **2026-12-30**).

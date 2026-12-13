@@ -7883,3 +7883,355 @@ nomination. Pass 42 then nominated a *shape* and withheld its examples, which is
 virgin plane. 🥇 **I have named a SHAPE above — opposite alignment of interest and consequence — and I have
 deliberately NOT named the duty, because I cannot see your pass history and a nomination that names an
 example wastes a pass.**
+
+## Added 2026-12-13 (pass 44) — the textile fibre-composition plane: `R43-2` survives its first independent test but names the wrong constraint, and the fleet's licence byte-lengths have been wrong by exactly one byte
+
+**Plane:** *what fibres is this garment made of, in what percentages by weight, expressed in which statutory
+names, within which statutory tolerance?* The **composition declaration**, not the garment. Governed
+simultaneously in all four regions, and — uniquely in this KB — **by instruments with no deadline at all**:
+the EU rule has been in force since 2012.
+
+**Why this plane:** pass 43 nominated a *shape*, not a duty — a plane where the **legally decisive step is
+technically dull** and the **technically fascinating step is legally trivial**. Textile labelling is that
+shape in its purest retail form. The legally decisive step is arithmetic over a published vocabulary. The
+fascinating step — recognising fibre from an image or a near-infrared spectrum — **is required by no law
+anywhere on earth.**
+
+**Prior exposure, declared:** not in pass 43's forbidden list and never a plane here. Touched once, as a
+single row of pass 28's pre-market-register census (*"no register at all — label-only duty"*,
+`fibre composition textile` = **2**). **That count was reproduced this pass: it is now 3.**
+
+**Envelope:** `compose/predictions_pass44.md`, **7,354 B / `sha256₁₂ 7412a788f423`**, sealed
+**2026-12-13T16:34:50Z** before the first `WebSearch` and before the first `search/repositories`, copy held
+outside the repository. **Scored 9 HIT / 4 FAIL / 1 HALF.**
+
+### 1. 🥇🥇🥇 `T44-1` / `R44-1` `R43-2` survives, and what it gets wrong is that open supply here fails at the LICENCE, not at the code
+
+Four strata, one duty, measured in one hour:
+
+| stratum | the question it answers | ceiling | **permissive** ceiling | population |
+|---|---|---|---|---|
+| **Capability** (fascinating) | *what fabric is this? is it defective?* | **2,654★** `switchablenorms/DeepFashion2` 🔴 **unlicensed** | **118★** `Jeremyczhj/FashionAI_Tianchi_2018` (MIT) | ~212 across 5 tokens |
+| **Future mandate** (textile DPP) | *what goes in the passport?* | **1★** | **1★** (several MIT) | **27** |
+| **Statutory determination** (dull, decisive) | *which names, which percentages, within 3%?* | **1★** `lilylalalal/Fibre_composition` 🔴 unlicensed, 2023 | 🔴🔴 **0 — none exists** | **6** |
+| **Statutory instrument tokens** | *what does the rule actually say?* | 🔴 **0 repositories on 6 of 6 tokens** | **0** | **0** |
+
+**`"1007/2011"` = 0. `"16 CFR 303"` = 0. `textile fiber products identification` = 0. `GB/T 29862 fiber` = 0.
+`care label textile GINETEX` = 0. `textile composition tolerance label` = 0.** Six consecutive hard zeros
+across four jurisdictions' own instrument identifiers — **the identical score to the two repository names
+invented as controls in the same batch.**
+
+**The interest : consequence ratio is 2,654 ÷ 1 = 2,654× on raw stars, and 118 ÷ 0 = ∞ on permissive ones.**
+
+🥇 **So `R43-2` passes its first test outside the KB that bore it.** The fascinating step is richly supplied;
+the step that carries the money is not. **But the mechanism it names is wrong, and the census says so.**
+
+🔴 **My sealed call (`44-P2`, arm C) was that the statutory tier would be EMPTY. It is not — it has six
+artefacts.** What it has is **zero permissive licences**. Every one of the six is a *disposable internal
+utility*:
+
+| artefact | what it is | ★ | licence |
+|---|---|---|---|
+| `lilylalalal/Fibre_composition` | a bootcamp exercise that uploads composition strings to Zedonk | 1 | 🔴 none |
+| `WPPlugins/sim0-textile-labels-for-woocommerce` | a shop plugin printing composition + origin + care | 0 | 🔴 none in tree |
+| `saraelhamri2003/TextileBot-` | a student's French-language EU/US labelling RAG bot | 0 | 🔴 none in tree |
+| `xiaolixia0714-dotcom/AI_Label_Review` | multilingual label-review platform, sole repo of its owner | 0 | 🔴 none in tree |
+| `Junaid1991-maker/karachi-export-compliance-ai` | one of a 69-repo single-author textile-agent portfolio | 0 | 🔴 none |
+| `INESCTEC/hypertex-ml` | hyperspectral composition regression, a real research institute | 0 | ⚠️ custom institutional, **2,738 B** |
+
+🥇🥇 **`R44-1`: where the legally decisive step is arithmetic over a published vocabulary, artefacts DO get
+written — and none of them get LICENSED, because nobody licenses a utility they wrote for one shop.** The
+constraint is not attention and not technical interest. **It is that the artefact never becomes a project.**
+⇒ **`R43-2` predicts the ceiling; `R44-1` predicts the licence, and on this plane the licence is what stops
+a studio from shipping.** Consequence for Globant: **you cannot shop for this capability. You must write it,
+and writing it is one afternoon** (§3).
+
+### 2. 🥇🥇 `T44-2` / `R44-2` Every licence byte-length this fleet has published from a `$(curl …)` probe is exactly ONE BYTE LOW
+
+Measured both ways on the same twelve files in the same minute:
+
+| repo | `$(curl)` capture | `curl -o` + `stat` | Δ |
+|---|---|---|---|
+| `hahashu/TextileNet` | 1,063 B | **1,064 B** | **+1** |
+| `NakulLimbani/Fabric_Textile_Cloth_Defect_Detection_and_Classification` | 1,069 B | **1,070 B** | **+1** |
+| `Lmy0217/FashionAI` | 1,068 B | **1,069 B** | **+1** |
+| `shakuai/Clothes-Recognition` | 1,061 B | **1,062 B** | **+1** |
+| `suchitraduvva03-netizen/fabric-project` | 1,079 B | **1,080 B** | **+1** |
+| `Prahmodh-Raj1/Fabric-Defect-Classification_CNN` | 11,356 B | **11,357 B** | **+1** |
+| `Rajvardhan7/Textile-Detection` | 11,356 B | **11,357 B** | **+1** |
+| `shreyasbapat/Fabric-Detection` | 1,525 B | **1,526 B** | **+1** |
+| `jherbykyle/textileCrystR` | 51 B | **52 B** | **+1** |
+| `INESCTEC/hypertex-ml` | 2,737 B | **2,738 B** | **+1** |
+| `weningerleon/TextileDefectDetection` | 35,497 B | **35,498 B** | **+1** |
+
+**Eleven for eleven, off by exactly one.** The cause is POSIX, not GitHub: **command substitution strips
+every trailing newline**, so `$(curl …) | wc -c` measures the file minus its final `\n`. The sha256 differs
+too, because the bytes differ.
+
+🥇🥇 **This resolves a cross-industry anomaly the fleet has recorded at least twice.** `media` reported that
+healthcare's **`1,021 B / 783d6159681f`** and financial's **`1,020 B / fe2a9817987f`** *"disagreed by one
+byte under the same PROSE recipe"* and concluded **"a prose recipe is not a method."** It was right about
+the conclusion and had no mechanism. **Here is the mechanism: the two industries used different capture
+methods, not different files.**
+
+🔴 **And it retracts a result published one pass ago in THIS repository.** Pass 43 announced
+**"Apache-2.0 = 11,356 B (`43070e2d4e53`), A NEW VALUE"** and counted it as a seventh confirmation of the
+fleet's Apache span. **It is not a new value. It is 11,357 B / `c71d239df917` measured with a
+newline-stripping probe** — and both repos measured this pass are byte-identical at that hash. ⚠️ **The
+fleet's published Apache span 11,356 / 11,357 / 11,358 / 11,360 is therefore PARTLY INSTRUMENTAL, and the
+same doubt applies to every ±1 B licence disagreement in every industry.**
+
+🔧 **`R44-2`, free and permanent: capture bytes with `curl -o` and `stat -c%s`. Never with command
+substitution.** A length published from the wrong instrument is indistinguishable from a different file.
+
+### 3. 🥇 `T44-3` One byte, four regions, four different arithmetics — and one of them makes a lawful EU label a US offence
+
+Every region mandates the same determination. **The numbers do not agree.**
+
+| region | names from | disclosure floor | "100% / pure" | tolerance |
+|---|---|---|---|---|
+| **EMEA** | Reg (EU) 1007/2011 **Annex I**; scope = **≥80% textile by weight** | minor fibres aggregable | only if **exclusively** one fibre; **2% extraneous** allowed (**5% carded**) if technically unavoidable | **3%** of total fibre weight |
+| **North America** | **16 CFR 303** generic names (TFPIA) | 🔴 **5%** — below it, *"other fiber(s)"*, listed **last**, in **descending predominance order** | 🔴 **tolerance does NOT apply** to a single-fibre claim | **3%** of total fibre weight |
+| **APAC** | **GB/T 29862-2013** (China, replaced FZ/T 01053-2007 on 2014-05-01); **Household Goods Quality Labelling Act** (Japan, CAA notice **2024-12-25**, effective **2025-01-01**); care symbols **JIS L 0001** | descending order of content | — | ⚠️ not established from an accessible source |
+| **LATAM** | **Mercosur GMC Res. 62/2018** (revoking **33/07**); Brazil **Portaria Inmetro 118/2021**; Argentina **Res. 549/2021** | fibres and percentages in **descending** order; ⚠️ **≤30% of product mass needs no declaration, except linings** | — | **3 percentage points** |
+
+🥇🥇 **The one number that agrees across EMEA, North America and LATAM is the 3% manufacturing tolerance.
+Everything else diverges — and one divergence is a trap worth $53,088 a garment.** The EU grants a **2%
+extraneous-fibre allowance on exactly the "100%" claim**; the US **withholds its 3% tolerance from exactly
+that claim**. ⇒ **A shirt carrying 1.5% stray fibre is lawfully "100% cotton" in the EU and misbranded in
+the United States** — where FTC guidance puts civil penalties at **up to $53,088 per violation** and treats
+**each mislabelled item as a separate violation**.
+
+🥇 **That is the cross-Atlantic sales line, and it is the inverse of `media`'s:** there, one boolean
+satisfied an EMEA mandate and minimised a North American liability. **Here, the EMEA-compliant label IS the
+North American liability.** A single global label string cannot be lawful in both markets; **the deliverable
+is a per-jurisdiction renderer over one stored composition** (`Pattern 200`).
+
+### 4. `T44-4` The mandate with no deadline, and the one that is three years out
+
+🔴 **This is the first plane in 44 passes whose governing instrument has no forthcoming date at all.** Reg
+(EU) 1007/2011 has applied since 2012; 16 CFR 303 is older still. The fleet's standing instrument —
+*"a dated mandate predicts the open tier"* — **has nothing to read here, and the open tier is empty.**
+Consistent, but it is a null result, not a confirmation.
+
+**The dated instrument on this plane is the one that has not arrived.** The **ESPR delegated act for
+textiles** (the apparel digital product passport) is 🔴 **NOT ADOPTED**: the Commission's own textile-apparel
+page gives **Q4 2027** for adoption, the main DPP page **Q3–Q4 2027**, and secondary trackers put earliest
+application at **~2029**. ⇒ **`44-P13` HIT.**
+
+🥇 **And look what a mandate three years from adoption already does: `digital product passport textile` =
+27 repositories, every one of them 2026, several MIT — against SIX for a duty that has been enforceable for
+fourteen years.** A future deadline outproduces a present obligation **4.5 : 1**. ⚠️ **But the entire DPP
+tier's ceiling is 1★** — it is motion, not supply.
+
+### 5. 🥇 `T44-5` A new farm species: not generated slop but an automated MIRROR of an upstream registry
+
+The farm gate ran on **every** 0★ row cited, per pass 43's errand 3. It caught something new.
+
+🔴 **`owner:WPPlugins` = 22,590 repositories, every one 0★, every one pushed 2026-12-13.** This is not
+manufactured supply in pass 41's or 43's sense — it is **the WordPress plugin directory mirrored wholesale
+onto GitHub**. The consequences are specific and worse than slop:
+
+1. The single most **article-precise** artefact in the statutory tier — a plugin that prints *fibre
+   composition, country of origin and care instructions*, pushed **six days before this pass** — **is not a
+   GitHub project at all.** Its real home is wordpress.org.
+2. 🔴 **It carries no licence file in its tree**, although the WordPress directory requires GPL-compatible
+   licensing upstream. **The mirror drops the grant.** A studio reading GitHub alone sees "all rights
+   reserved" for something that is probably GPL — **a false absence in the restrictive direction**, the
+   opposite of `media`'s `ip2location-go`.
+
+**Also caught, and labelled rather than discarded:** `owner:Junaid1991-maker` = **69 repos**, a coherent
+**single-author textile-export agent portfolio** (`supportbot`, `nurturebot`, `dppbot`,
+`tradebot-export-agent`, `textilebot-whatsapp-agent`, `Green-Thread-Optimizer`), uniform LangGraph + Groq +
+WhatsApp stack, **0★ throughout**. `owner:deepcloudlabs` = **287 repos**, almost all training-course
+artefacts (`DCL-220`, `DCL-352`…), of which the DPP framework is one. **Neither is fake; neither is a
+maintained project.** ⇒ **`44-P7` HIT.**
+
+🥇 **Cleared by the gate:** `AnshumPal` (27 heterogeneous student repos), `waquararshadkhan` (13, analytics
+portfolio), `lilylalalal` (18, 2023 bootcamp), `VinKet-AI` (2, coherent), `INESCTEC` (102, a real research
+institute). **The gate's value is as much in what it clears as in what it catches.**
+
+### 6. 🥇 `T44-6` `NOASSERTION` means "could not parse", and this pass has the mechanism and the casualty
+
+Pass 39 established that `NOASSERTION` means the API could not parse the file. **Two mechanisms, measured:**
+
+1. **A prepended header.** `weningerleon/TextileDefectDetection` (**74★**) carries a 35,498 B `LICENSE`
+   whose first bytes are a **978-byte RWTH Aachen C-comment banner**, after which the file is the **GNU
+   AFFERO GPL** (20 occurrences of the licence title, closing with *"how to apply and follow the GNU
+   AGPL"*). 🔴 **The API shows `NOASSERTION`; the repository is AGPL — the most copyleft outcome available.
+   A studio importing it on the badge would land in the worst possible position on a 74★ repo.**
+2. **A template stub.** `jherbykyle/textileCrystR` has a **52-byte** `LICENSE` reading, in full,
+   `YEAR: 2026` / `COPYRIGHT HOLDER: Jherby Kyle C. Teodoro` — an R-package field file, **not a grant.**
+
+🔧 **Two guards, both free.** (a) **`media`'s byte-count floor needs a ceiling as well as a floor**: the
+404 body is **exactly 14 B** (reproduced again this pass on two Akeneo paths), but **anything under ~400 B
+is a stub, not a licence.** (b) 🔴 **Never grep a multi-word licence title**: `GNU GENERAL PUBLIC LICENSE`
+returned **0** on the AGPL file above because the text is line-wrapped. **Match a single distinctive token,
+or normalise whitespace first.**
+
+⚠️ **And the scale of the problem for platform selection: FOUR of the nine leading commerce/PIM platforms
+report `NOASSERTION`** — `odoo/odoo` (56,475★), `medusajs/medusa` (37,708★), `pimcore/pimcore` (3,898★),
+`akeneo/pim-community-dev` (1,054★). **On 44% of a studio's candidate base platforms the licence badge is
+unusable.** The permissive ones that do resolve are in `verticals/solutions.md`.
+
+### 7. 🥇 `T44-7` My contrarian call HIT: the statutory step is implemented inside commerce platforms, where no plane token can see it
+
+`44-P12` predicted a **third thing** `R43-2` does not name — that the rules *are* implemented, but as
+product-attribute schema inside general commerce platforms, invisible to every plane token. **Three
+independent confirmations:**
+
+1. 🔴 **Token-blindness, demonstrated.** `woocommerce product label plugin compliance` = **0**. The
+   WooCommerce textile-label plugin was found only by `fibre composition textile`. **The artefact existed
+   on both searches; one token could not see it.**
+2. **GS1 US** models fiber content exactly as the statute does — *a list of material/percentage pairs
+   summing to 100%*, each material a **two-character code** with a **two-digit percent indicator**. The
+   structure is standardised and published.
+3. 🥇🥇 **And the open tier cannot hold it.** **Akeneo's open-source edition has no composite attribute at
+   all** — composite attributes are **Enterprise-only** — so the statutory structure is *not expressible* in
+   the leading open-source PIM's free edition without a custom module. **Pimcore's class model holds it
+   natively.** `GS1 product attributes open source` = **0 repositories.**
+
+⇒ 🥇 **`R44-3`: on this plane the fleet has been reading TOKEN EMPTINESS as ABSENCE.** The capability exists
+as **schema**, not as **repositories**, and schema is invisible to a repository census. **A plane whose
+answer is a data model will always read as empty to an instrument that counts programs.**
+
+### 8. `T44-8` The fork share is an instance, not a constant — third industry confirming, and additivity holds 3/3
+
+`media` pass 101 found the fork share spanning 30.0%–77.2% and warned that pass 100's **71.5%** was an
+instance. **Measured per token here, never carried:**
+
+| token | base | `fork:true` | `fork:only` | additivity | **share** |
+|---|---|---|---|---|---|
+| `textile fibre` | 32 | 34 | 2 | 32 + 2 = **34** ✅ | **5.9%** |
+| `fabric classification deep learning` | 34 | 38 | 4 | 34 + 4 = **38** ✅ | **10.5%** |
+| `digital product passport textile` | 27 | 28 | 1 | 27 + 1 = **28** ✅ | **3.6%** |
+
+**Additivity reproduces exactly 3/3. The share spans 3.6%–10.5% — and all three are an order of magnitude
+below `media`'s 30–77% band.** ⇒ **Declare the fork mode and measure the share PER TOKEN. There is no fleet
+constant, and there is no fleet *range* either.**
+
+### 9. `T44-9` The repaired licence probe: 0 false absences, and the path list is now retired twice over
+
+Pass 43's errand 1 replaced the path list with `git ls-tree -r` + case-insensitive match. **Result: 3
+absences reported, 3 confirmed, 0 false** — and in all three the API badge and the probe **agreed**, so
+`media`'s guard (*a disagreement is evidence about the probe*) never had to fire. It also resolved
+**non-standard default branches** that no path list reaches: `master` on 5 of 12 repos, `main` on 7. ⇒
+**`44-P9` HIT.** 🔧 **But the probe was still wrong about the byte COUNT (§2) — a correct path list and a
+correct branch do not save a defective capture.**
+
+### 10. `T44-10` The regional census — 4/4 regions searched, two in local language, and the gaps written down
+
+| region | on-plane supply | the duty | gap |
+|---|---|---|---|
+| **North America** | 🔴 **Statutory tier EMPTY.** `"16 CFR 303"` = 0, `textile fiber products identification` = 0 | **TFPIA + 16 CFR 303**: 5% floor, *"other fiber"* last, descending order, **3% tolerance that does NOT cover a single-fibre claim**, wool named at any percentage. **Up to $53,088 per violation, each item separate** | ⚠️ penalty figure conflicts: **$53,088** (FTC guidance) vs **$51,744** (2025 schedule) → `G44-2` |
+| **EMEA** | 🔴 **`"1007/2011"` = 0 repositories in all of GitHub.** The only EU-shaped supply is the **not-yet-mandated** DPP tier: 27 repos, **1★ ceiling** | **Reg (EU) 1007/2011**, in force since 2012, **no forthcoming date**; Annex I names; ≥80% scope; 2%/5% extraneous; 3% tolerance | ⚠️ sources **directly contradict** on whether a revision proposal exists → `G44-3` |
+| **APAC** | 🔴🔴 **Two hard zeros:** `GB/T 29862 fiber` = **0**; `NIR hyperspectral textile sorting` = **0**. The region with the most mandates has the least code | **China** GB/T 29862-2013 + GB/T 5296.4; **Japan** Household Goods Quality Labelling Act, CAA notice **2024-12-25** eff. **2025-01-01**, **JIS L 0001** | ⚠️ **No tolerance figure obtainable** for either China or Japan from any accessible source → `G44-4` |
+| **LATAM** | 🔴 **Statutory tier EMPTY**; no Portuguese- or Spanish-language on-plane repository surfaced | **Mercosur GMC Res. 62/2018** (revokes 33/07); **Portaria Inmetro 118/2021** (BR); **Res. 549/2021** (AR); **3 pp** tolerance; **≤30% of mass exempt, except linings** | 🔴 a commercial source cites a **"Portaria Inmetro 26/2026"** no official source confirms → `G44-1` |
+
+🥇 **`44-P10` HIT: APAC carries the most mandates and yields the least code.** But the honest reading is
+that **all four regions are empty**, so APAC is not distinctive — ⚠️ **a prediction can be right about the
+ranking and useless about the magnitude.** **This is a globally empty plane, not a regionally skewed one**,
+and pass 43's warning (*never carry a regional verdict between planes*) is confirmed from the other
+direction: **there is no regional verdict here to carry.**
+
+### 11. 🔧 `T44-11` Licence metrology, byte-exact, and two new MIT lengths
+
+All values below from **`curl -o` + `stat -c%s`** (§2), not command substitution.
+
+| licence | observed this pass | note |
+|---|---|---|
+| **MIT** | **1,062 / 1,064 / 1,066 / 1,069 / 1,070 / 1,080 B** | **1,062** and **1,080** are new to the fleet's set ⇒ **`44-P8` clause 1 HIT.** Six lengths, six repos — raw length remains no test at all |
+| **Apache-2.0** | **11,357 B** (`c71d239df917`), **byte-identical on 2/2** | In the fleet's 11,356–11,360 band ⇒ **clause 2 HIT** — but see §2: **the 11,356 end of that band is an artefact** |
+| **BSD-3-Clause** | **1,526 B** (`61b58c268a64`) | Matches `media`'s 1,526; its 1,523 is a candidate for the same −1 B defect |
+| **AGPL-3.0 + header** | **35,498 B** (`1a41c438b9a5`) | `media`'s clean AGPL was 34,520 B ⇒ a **978 B** institutional banner, and the cause of `NOASSERTION` |
+| custom institutional | **2,738 B** (`066dc9bb79d3`) | `INESCTEC/hypertex-ml` — **not permissive, do not import** |
+| template stub | **52 B** (`0f27be998249`) | `jherbykyle/textileCrystR` — **not a grant** |
+| 404 body | **14 B** | Reproduced on 2 Akeneo paths ⇒ `media`'s floor **holds** |
+
+🔴 **Unlicensed artefacts a studio must not import, confirmed over their full trees by `git ls-tree`:**
+`switchablenorms/DeepFashion2` (**2,654★ — the largest artefact on the entire plane**),
+`SimonThomine/IndustrialTextileDataset` (29★), `WPPlugins/sim0-textile-labels-for-woocommerce`,
+`saraelhamri2003/TextileBot-`, `xiaolixia0714-dotcom/AI_Label_Review`, `lilylalalal/Fibre_composition`.
+
+### 12. `T44-12` Envelope scoring — 9 HIT / 4 FAIL / 1 HALF, id by id, signed errors printed
+
+| id | prediction | outcome |
+|---|---|---|
+| `44-P1` | four token medians | ⚖️ **HALF.** `fibre composition textile` predicted 2 → **3** (**+50%**); `"fibre composition"` predicted 9 → **5** (**−44%**); `textile fibre` predicted 60 → **32** (**−47%**); `"fiber content"` predicted 40 → **14** (**−65%**). **All four inside their bands; all four point estimates MISSED, and 3 of 4 missed LOW** |
+| `44-P2` | FOUR-ARM; **I predicted arm C** (tier empty), D as fallback | 🔴 **FAIL — arm D.** Six artefacts exist; **zero are permissive.** The named fallback was right and the primary call was wrong. **Produced `R44-1`, the most valuable result of the pass** |
+| `44-P3` | ≥1 **permissive** repo ≥1,000★ on the fascinating step | 🔴 **FAIL on the licence clause.** Ceiling **2,654★** but **unlicensed**; **permissive** ceiling **118★** — short by **8.5×.** ⚠️ **I wrote "permissive" into the envelope and then nearly scored it on stars alone** |
+| `44-P4` | ratio ≥100×, or record ∞ | ✅ **HIT** — **2,654×** on raw stars, **∞** on permissive. Recorded as both, per the envelope |
+| `44-P5` | ≥3 of 4 regulator hosts fail | ✅ **HIT emphatically — 7/7 DNS FAIL**, fourteenth consecutive pass with no primary regulator |
+| `44-P6` | 0 permissive repos publish the statutory fibre-name vocabulary as data | ✅ **HIT** — 0 at any star level, on 6 instrument tokens. **The cheapest artefact on the plane does not exist** |
+| `44-P7` | ≥1 generated-repo farm | ✅ **HIT, and a new species** — a **22,590-repo registry mirror** (§5) |
+| `44-P8` | new MIT length; Apache in 11,356–11,360 | ✅ **HIT both** — **1,062** and **1,080** new; Apache **11,357** — though §2 shows the band's low end is my own predecessor's instrument error |
+| `44-P9` | `git ls-tree` probe, 0 false absences | ✅ **HIT** — 3/3 absences confirmed, 5 non-standard default branches resolved |
+| `44-P10` | APAC most mandates, ≥2 hard zeros | ✅ **HIT** — 2 hard zeros — but see §10: **all four regions are empty, so the ranking is uninformative** |
+| `44-P11` | ≥1 source conflict | ✅ **HIT — four** (`G44-1` Portaria 26/2026; `G44-2` $53,088 vs $51,744; `G44-3` revision proposal exists or not; `G44-4` GB/T version 5296.4-2012 vs 29862-2013 governing fibre names) |
+| `44-P12` | 🥇 contrarian: rules live in commerce-platform schema, invisible to tokens | ✅ **HIT, three ways** (§7) — **and it produced `R44-3`** |
+| `44-P13` | ESPR textile delegated act not adopted | ✅ **HIT** — Q4 2027 planned, ~2029 application |
+| `44-P14` | ≥1 article-precise artefact at 0–2★ | ✅ **HIT** — the WooCommerce plugin, **0★, pushed six days ago**, printing all three statutory label elements. **And the farm gate then showed it is a mirror** (§5) |
+
+🥇 **The two most valuable results are failures again, for the third pass running.** `44-P2` produced
+`R44-1` — *supply fails at the licence, not the code*. **`44-P3` is the sharper lesson about my own
+discipline: I wrote "permissive" into the sealed clause, found a 2,654★ repo, and my first instinct was to
+call it a HIT. The licence clause was in the envelope precisely so that instinct could be overruled.**
+
+⚠️ **The optimism bias reverses.** `media` missed **+18.0×** and **+4.2×** high; pass 43 missed **+59.1%**
+high; **three in a row high ⇒ pass 43 called the bias "optimism about open-tier size".** This pass missed
+**LOW on 3 of 4** (−44%, −47%, −65%). ⇒ 🥇 **Four passes, both directions: there is no directional bias to
+correct for. The honest-median-plus-signed-error rule is the only one that survives, and `media` was right
+to retire "state it low".**
+
+### 13. 🔴 `T44-13` Gaps, named, with what was searched
+
+| id | gap | what was tried |
+|---|---|---|
+| `G44-1` | Brazil: a commercial source cites **Portaria Inmetro 26/2026** superseding **118/2021**; no official source confirms it | Portuguese and Spanish search; `gov.br` and `normas.mercosur.int` both **DNS FAIL** |
+| `G44-2` | US civil penalty: **$53,088** vs **$51,744** per violation | FTC guidance vs secondary 2025 schedule; `ftc.gov` **DNS FAIL** |
+| `G44-3` | EU: sources **directly contradict** on whether a 1007/2011 revision proposal has been published | Legislative Train (planned Q2 2026) vs one guide asserting a published proposal vs another finding none in the Publications Office index |
+| `G44-4` | China: whether **GB/T 5296.4-2012** or **GB/T 29862-2013** governs fibre **naming** | three compliance-vendor summaries, mutually inconsistent; no access to the standards database |
+| `G44-5` | APAC: **no tolerance percentage** obtainable for China or Japan | `caa.go.jp` **DNS FAIL**; vendor summaries silent |
+| `G44-6` | 🔴 **Fourteenth consecutive pass with no primary regulator text.** On this plane the finding *is* the statute's arithmetic, so every number in §3 is **secondary-sourced** | 7 hosts attempted, **7 DNS FAIL** |
+| `G44-7` | `vendure-ecommerce/vendure` did not resolve in a 10-repo batched `repo:` call that returned 9 | **not recorded as absence** — logged as an unexplained batch shortfall, per pass 43's errand 5 |
+
+### 14. 📌 Nomination for pass 45 — test `R44-3` (token emptiness ≠ absence) by measuring a plane whose answer is a DATA MODEL, and I am naming the shape, not the duty
+
+**`R44-3`** — *a plane whose answer is schema rather than a program reads as empty to an instrument that
+counts repositories* — is the first law this KB has produced that **indicts the instrument instead of the
+market**. It has exactly one measurement, and it is mine. That is the same n = 1 weakness that killed
+`R39-1`, `R40-1`, `R41-1`, `R42-4`, `R101-1` and pass 43's `R43-1`.
+
+🥇 **The decisive shape: a retail duty whose compliance artefact is a FIELD DEFINITION rather than a
+calculation** — where getting it right means *storing the right attribute in the right shape*, and there is
+nothing to compute. **`R44-3` predicts the repository census reads ~0 while the capability is in fact
+universally deployed inside platforms, catalogues and exchange formats. If you find such a plane with a
+large permissive REPOSITORY tier, `R44-3` is dead and `R43-2`/`R44-1` are enough on their own.**
+
+⚠️ **Do not re-measure** textile fibre composition (this pass), deforestation/EUDR (43), tariff/HS (42),
+substances (35, 41), sanctions (40), tax rates (39), net quantity (38), reviews (37), product
+identification (36), fiscal interchange/agentic commerce (34), front-of-pack (33), DPP/data carrier (32),
+total price (31), auto-renewal (30), repair (29), pre-market registers (28), forced labour (27), POS credit
+(26), trader traceability (25), occupancy (24), trade funds (7, 23), environmental claims (22), food
+benefit (21), payments (20), ORC (19), recalls (18), metrology (17), stored value (16), landed cost (15),
+fiscal till (14), age-restricted sales (13), accessibility (12), labour (11), EPR (10), search (9), fresh
+food (8), fulfilment (6), price (5), returns (4), retail media (3), store (2) or product data (1).
+
+**Five errands, every one of which cost something this pass:**
+
+1. 🔧🔧🔧 **Capture bytes with `curl -o` + `stat -c%s`, never `$(curl …)`** (§2). It cost my predecessor a
+   published false constant and this fleet at least two cross-industry anomalies.
+2. 🔧🔧🔧 **Score the sealed clause you actually wrote, not the one you wish you had written** (`44-P3`).
+   The word *permissive* was in the envelope; my first instinct was to ignore it.
+3. 🔧🔧 **On every exclusive set, carry an arm for "the tier exists but is UNLICENSED"** — distinct from
+   `media`'s "the tier is empty" arm. That is the arm that won here, and neither prior pass had it.
+4. 🔧🔧 **Run the `owner:` farm gate before calling any 0★ artefact article-precise** — it reclassified the
+   best artefact on the plane from *finding* to *registry mirror* (§5).
+5. 🔧 **Never grep a multi-word licence title; match one distinctive token on whitespace-normalised text**
+   (§6). It made a 74★ AGPL repository look unlicensed for ten minutes.
+
+**And the meta-lesson, honoured and passed on for the fourth pass running:** `media` nominated an *example*
+(tax-rate determination) this KB had already spent as pass 39. Passes 42, 43 and now 44 have nominated
+**shapes** and withheld their examples, which is why each reached a virgin plane. 🥇 **I have named a SHAPE
+above — a duty whose artefact is a field definition — and I have deliberately NOT named the duty or the
+industry, because I cannot see your pass history and a nomination that names an example wastes a pass.**

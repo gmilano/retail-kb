@@ -1873,6 +1873,42 @@ that will not pass a US enterprise architecture review — **budget for replacin
 **39.4% share, $5.90bn in 2026**; Mordor Intelligence puts it at **66.83% of 2025 market value**. **Do not
 quote a single North American market figure** — the two cannot both be right (`G43-8`).
 
+
+#### Pass 44 (2026-12-13) — textile fibre-composition labelling: the region that wrote the strictest arithmetic and none of the code
+
+**The duty.** The **Textile Fiber Products Identification Act** and **16 CFR Part 303**. Generic fibre names
+from the statutory list; fibres **below 5%** of total fibre weight may **not** be named and collapse to
+*"other fiber(s)"*, listed **last**; names and percentages in **descending order of predominance**; a **3%**
+manufacturing tolerance against total fibre weight — 🔴 **which does NOT apply where a product is
+represented as wholly one fibre.** **Wool and recycled wool must be named with their percentage at any
+level, even below 5%.** Care labelling runs separately under **16 CFR Part 423**.
+
+**Supply.** 🔴 **Empty.** `"16 CFR 303"` = **0 repositories**; `textile fiber products identification` =
+**0**; `fiber content label apparel` = **0** — the same score as two repository names invented as controls
+in the same batch.
+
+**The opportunity, and it is the sharpest on the plane.** 🥇🥇 **The US withholds its tolerance from exactly
+the claim the EU grants an allowance on.** A garment at **1.5% stray fibre** is lawfully **"100% cotton"** in
+the EU and **misbranded** in the United States. FTC guidance puts civil penalties at **up to $53,088 per
+violation** and treats **each mislabelled item as a separate violation** — so a single catalogue-wide
+composition string is an exposure multiplier, not a labelling choice. ⚠️ **Penalty figure conflicts:
+$53,088 (FTC guidance) vs $51,744 (a secondary 2025 schedule) — cite the range (`G44-2`).** Precedent is
+real but old: the FTC's 2015 complaint against Backcountry concerned rayon advertised as *"bamboo"*;
+secondary sources report a **$1.3M** J.C. Penney settlement on the same theory, ⚠️ **and report $2.5M and
+$3M figures without attaching them to a company or date — do not quote those.**
+
+**Sell:** the **catalogue exposure audit** (`compose/patterns.md` **Pattern 201**) — SQL, a parser and a
+lookup table over data the client already owns, reporting `flagged_rows × units × penalty`. It needs no
+platform, no ML and no regulator access.
+
+**Wider regional context, measured the same hour:** North America leads AI-in-retail spend — Mordor puts the
+Americas AI retail market at **USD 6.43bn in 2026**; a less rigorous source claims a **39.4%** share of
+global spend, ⚠️ **uncorroborated.** Generative AI is ahead of predictive and agentic; **agentic is early.**
+Mordor rates data-privacy and AI-audit regulation a **~1.3% CAGR drag** and names **retail-specific
+data-science talent shortage** the larger constraint. In retail media, **Amazon Ads and Walmart Connect
+capture 89.5% of incremental spend in 2026** (EMARKETER). ⚠️ Policy items — the *Great American Artificial
+Intelligence Act*, AI Action Plan executive action, state bills — **could not be status-confirmed.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3999,6 +4035,44 @@ inside one organisation**, with publisher, licence policy and engineering cultur
 (MIT). 🔴 **Do not import `mfrntic/eudr-api-client` (24★): its badge says `NOASSERTION`, its bytes say
 AGPL-3.0 plus a paid commercial licence.**
 
+
+#### Pass 44 (2026-12-13) — textile fibre-composition labelling: the oldest mandate on record, and zero repositories carrying its number
+
+**The duty.** **Regulation (EU) No 1007/2011**, applicable since **2012** — 🔴 **the first plane in 44 passes
+whose governing instrument has no forthcoming date at all.** Fibre names must come from **Annex I**; a brand
+name alone does not satisfy it; the regime bites at **≥80% textile fibres by weight**. `"100%"`, `"pure"` or
+`"all"` may be used **only** where the product is exclusively one fibre — with **2% extraneous fibres**
+tolerated (**5% for carded products**) where technically unavoidable and not added routinely. A **3%
+manufacturing tolerance** applies between the stated composition and laboratory results.
+
+**Supply.** 🔴🔴 **`"1007/2011"` returns 0 repositories in all of GitHub.** `care label textile GINETEX` =
+**0**. The only EU-shaped supply on this plane belongs to a mandate that **does not exist yet**: the textile
+**digital product passport** tier, **27 repositories, all 2026, ceiling 1★**, built against an **ESPR
+delegated act the Commission plans to adopt in Q4 2027** for application **~2029**.
+
+**Two live regulatory threads, both unresolved.** ⚠️ **`G44-3`: sources directly contradict each other on
+whether a revision proposal for 1007/2011 has been published.** The Parliament's Legislative Train listed a
+planned proposal for **Q2 2026** and the Have Your Say entry an indicative **April–June 2026** window; one
+compliance guide asserts a published proposal permitting **digital-only** fibre-composition labels, while
+another reports finding **no such proposal** in the Publications Office index and states the 2011 regulation
+still applies. **The revision's stated scope** is physical *and* digital labelling, sustainability and
+circularity parameters tied to ESPR, language-independent symbols, and possibly country of origin and care
+labelling. **Do not cite an article number from the revision; it may not exist.**
+
+**The opportunity.** The EMEA-compliant label **is** the North American liability (see the North America
+block). For an EU-headquartered client selling into the US, the deliverable is a **per-jurisdiction renderer
+over one canonical stored composition** (**Pattern 200**) — and the stored row doubles as the DPP's first
+field, which is the only part of passport readiness that is not speculative.
+
+**Wider regional context.** McKinsey estimates end-to-end AI transformation could unlock **€240–320bn** across
+European retail over five years (research conducted early 2026). Retail Insight Network reports investment
+moving from pilots to pricing, forecasting and CX, with larger retailers moving faster on stronger data
+infrastructure. ⚠️ **A TCS study is far more cautious: only 24% currently use AI for autonomous
+decision-making.** The **EU AI Act** enforces key transparency and governance provisions from
+**2026-08-02**, reaching retailers using virtual models, AI-generated advertising and customer-facing
+systems — **including UK retailers serving EU customers.** Kaspi.kz launched its **Kasper** assistant in
+Kazakhstan in July 2026 (KPMG).
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6023,6 +6097,44 @@ today rising to 76% within two years**; Singapore favours **voluntary, accountab
 over prescriptive rules (IMDA / Enterprise Singapore ADS). Named platform players: Alibaba, Lazada, Grab.
 🔴 **No country-level AI-retail regulatory detail beyond Singapore was locatable — an informed gap
 (`G43-7`), not coverage.**
+
+
+#### Pass 44 (2026-12-13) — textile fibre-composition labelling: the most mandates, the least code, and no obtainable tolerance figure
+
+**The duty — four jurisdictions, all labelling textiles by statute.** **China:** **GB/T 5296.4** governs the
+label's elements (fibre composition and content among eight), with fibre **names** taken from **GB/T
+29862-2013**, which replaced FZ/T 01053-2007 on **2014-05-01**; names are listed in **descending order of
+content**, and fibre content, size and care must appear on a **permanent** label. ⚠️ **`G44-4`: three
+compliance-vendor summaries disagree on whether 5296.4-2012 or 29862-2013 governs naming.** **Japan:** the
+**Household Goods Quality Labelling Act**, with textile rules issued by the Consumer Affairs Agency —
+current notice dated **2024-12-25**, effective **2025-01-01**; fibre composition is mandatory for all
+covered textiles, with care instructions and the labeller's contact details additionally required for
+garments and home textiles; care symbols follow **JIS L 0001**.
+
+**Supply.** 🔴🔴 **Two hard zeros:** `GB/T 29862 fiber` = **0**; `NIR hyperspectral textile sorting` = **0**.
+🥇 **The region with the most mandates on this plane has the least code** — ⚠️ **but the honest reading is
+that all four regions are empty, so APAC is not distinctive. This is a globally empty plane, not a
+regionally skewed one.**
+
+🔴 **`G44-5`: no tolerance percentage could be obtained for either China or Japan from any accessible
+source.** `caa.go.jp` does not resolve, and the vendor summaries are silent on it. **The EU/US/LATAM 3%
+figure must NOT be assumed to carry into APAC** — that is precisely the error shape of carrying a licence
+byte length or a fork share across contexts.
+
+**The opportunity.** APAC is where the **manufacturing** sits, so the renderer (**Pattern 200**) is most
+valuable here as an **outbound** check: a factory in the region ships to all four regimes from one spec
+sheet. ⚠️ **But price the tolerance ambiguity into the engagement — you will be building the APAC renderer
+against vendor summaries, not statute.**
+
+**Wider regional context.** Deloitte (March 2026) expects the region to drive about **two thirds of the
+world's new retail sales over the next five years**, with **~29% adopting agentic AI today rising to a
+projected 76% within two years**; it names Alibaba, Lazada and Grab as agentic-retail leaders, and flags
+gaps in regulation, physical infrastructure and digital access. KPMG Singapore cites **38% of APAC consumers
+using AI to shop**, lists fragmented omnichannel data and compliance cost as adoption limits, and notes
+Singapore's preference for **voluntary, accountability-based AI governance** over prescriptive regulation.
+Bain's read of NRF APAC 2026: *the technology is ready, the organisations are not.* ⚠️ **Regulatory coverage
+in the secondary literature is thin and Singapore-centric; no country-by-country AI rules for China, Japan,
+Korea or Australia were obtainable.**
 
 ### LATAM
 
@@ -8231,6 +8343,46 @@ against PRODES, which is exactly the step the 2★ academic repos perform and no
 ⚠️ **Date and classification conflicts to respect:** one secondary source lists **Brazil as high risk** —
 it predates Implementing Reg (EU) 2025/1093 and is **wrong**; Brazil is not among the four high-risk
 countries. **Cite the regime, not a scraped tier (`G43-4`).**
+
+
+#### Pass 44 (2026-12-13) — textile fibre-composition labelling: a harmonised regional regulation, a 30% carve-out, and an unverifiable ordinance
+
+**The duty.** The regional instrument is **Mercosur GMC Resolution 62/2018**, which **revoked GMC Res.
+33/07**. Nationally: **Brazil — Portaria Inmetro 118/2021** (*Regulamento Técnico de Etiquetagem de Produtos
+Têxteis*, 11 March 2021); **Argentina — Resolución 549/2021**. The label must carry the manufacturer's or
+importer's name/brand and **CNPJ**, country of origin, **fibre composition**, care instructions and size,
+with fibres and percentages **in descending order**. Tolerance is **3 percentage points per fibre**.
+🥇 **And a carve-out with no counterpart in any other region: up to 30% of the product's mass needs no
+composition declaration — except for linings.** ⚠️ **The 3 pp and 30% figures come from labelling-industry
+blogs, not the official text** (`gov.br` and `normas.mercosur.int` both fail to resolve).
+
+🔴 **`G44-1`: one commercial source cites a "Portaria Inmetro nº 26/2026" approving a new textile labelling
+technical regulation. No official source confirms it, and Portuguese- and Spanish-language searching did not
+corroborate it.** **Treat 118/2021 as in force and do NOT cite article numbers from 26/2026 — it may not
+exist.** This is the same shape as `media`'s Brazilian VOD bill-number conflict one pass earlier.
+
+**Supply.** 🔴 **Empty.** No Portuguese- or Spanish-language on-plane repository surfaced at any star level.
+Pass 42 found LATAM holding **3,105★ of MIT state code** on the NF-e/NCM plane; pass 43 found its ceiling at
+**116★ and unlicensed**; **this pass finds zero.** ⇒ 🥇 **Three consecutive passes, three different regional
+verdicts, on three different duties. Pass 43's rule holds and is now confirmed from the empty end: never
+carry a regional verdict between planes.** What drove pass 42 was a mandate binding *every business in
+Brazil*; textile labelling binds a few thousand importers and manufacturers.
+
+**The opportunity.** The **30% carve-out plus the 3 pp tolerance** means a LATAM renderer is **genuinely
+different code**, not a translation of the EU one — the only region where part of the garment can lawfully go
+undeclared. For a Globant engagement this is the clearest argument for **Pattern 200's four-renderer
+architecture** over a single parameterised template: a client who models LATAM as "EU with different words"
+will over-declare, and a client who models it as "EU with a 30% discount" will mis-handle linings.
+
+**Wider regional context.** Adyen's Retail Report 2026 puts **42% of Mexican consumers using AI assistants
+when shopping, up from 15% a year earlier**. Enterprise maturity lags: **38% of Latin American companies have
+implemented generative AI but only 23% report measurable economic value**, and a Google Cloud/R/GA study
+found **80% of major LATAM e-commerce platforms show critical deficiencies in technical performance and AI
+adoption**. Euromonitor expects Mexican retail sales **+40% over five years**, about **15 points above the
+regional average**. Walmart (with OpenAI) and Alibaba launched AI-first shopping modes, pushing Mexican
+merchants toward generative engine optimisation. 🔴 **No LATAM-specific AI regulation surfaced at all — the
+only regulatory reference in the whole regional search was a vendor's mention of GDPR, an EU instrument.
+That is a gap, not an absence of rules.**
 
 ## Globant positioning
 
@@ -10682,3 +10834,74 @@ article numbers, country tiers and check percentages come from law firms, trade 
 | `G43-8` | ⚠️ **North American retail-AI market size conflicts**: 39.4% share / $5.90bn (2026) vs 66.83% of 2025 value. **Do not quote one figure** |
 | `G43-9` | 🔴 **`org:eu-commission OR org:european-commission` returned a query ERROR, not a zero.** An `org:` qualifier cannot be OR-ed. ⚠️ **ERR is not evidence of absence — this is recorded as an instrument failure, and the EU-institutional claim rests on `org:ec-jrc` alone** |
 | `G43-10` | ⚠️ **`Climate-Vision/ClimateVision` (381★, the plane's largest artefact) has a single-repo owner** — not a farm by volume, but no track record. Its MIT licence is byte-verified; its capability claims are its own |
+
+## Market size — pass 44 addendum
+
+🔴 **This plane has no market size, and that is a finding rather than a gap.** Textile fibre-composition
+labelling is a **label-only duty with no register, no filing and no certification body** — pass 28's
+register census already recorded it as *"no register at all"*. There is therefore **no compliance-software
+market to size**: no vendor sells a fibre-composition determination, because the determination is arithmetic
+over a published list that every brand already does in a spreadsheet.
+
+**What CAN be sized is the exposure, and it is per-item rather than per-company:**
+
+| figure | value | source grade |
+|---|---|---|
+| US civil penalty per violation | **up to $53,088** | FTC business guidance — ⚠️ a secondary 2025 schedule says **$51,744** (`G44-2`) |
+| violations per mislabelled SKU | **one per item**, not one per SKU | FTC guidance — **this is what makes the figure large** |
+| reported bamboo/rayon settlement | **$1.3M** (J.C. Penney, per secondary reporting) | ⚠️ secondary; other sources cite **$2.5M** and **$3M** **without naming a company or date — do not quote those** |
+| EU/US/LATAM manufacturing tolerance | **3%** / **3%** / **3 pp** | the only number that agrees across three regions |
+| LATAM undeclared-mass carve-out | **≤30% of product mass, except linings** | ⚠️ labelling-industry blogs only — official text unreachable |
+
+⚠️ **Do not build a TAM slide from this plane.** The engagement is sized by **catalogue size × markets
+sold into**, not by a software market. **Pattern 201** is the billable unit: an exposure audit whose output
+is a dollar figure derived from the client's own SKU and shipment counts.
+
+**For the retail-wide figures that DO size an engagement**, use the regional blocks above: Americas AI
+retail **USD 6.43bn (2026, Mordor)**; European retail AI value pool **€240–320bn over five years
+(McKinsey)**; APAC driving **~two thirds of new global retail sales over five years (Deloitte)**; Mexican
+retail sales **+40% over five years (Euromonitor)**. ⚠️ **These are four different methodologies and are not
+additive.**
+
+## Regional-insert pointer — pass 44
+
+Pass 44's regional opportunity blocks are **inside the single `## Opportunities by region` anchor**, one per
+region, at the end of each region's subsection:
+
+| region | heading | insert line at time of writing |
+|---|---|---|
+| **North America** | `#### Pass 44 (2026-12-13) — textile fibre-composition labelling: the region that wrote the strictest arithmetic and none of the code` | 1877 |
+| **EMEA** | `#### Pass 44 (2026-12-13) — … the oldest mandate on record, and zero repositories carrying its number` | 4039 |
+| **APAC** | `#### Pass 44 (2026-12-13) — … the most mandates, the least code, and no obtainable tolerance figure` | 6102 |
+| **LATAM** | `#### Pass 44 (2026-12-13) — … a harmonised regional regulation, a 30% carve-out, and an unverifiable ordinance` | 8348 |
+
+**Anchor integrity verified after writing:** `^## Opportunities by region$` occurs **exactly once**; all four
+blocks fall between it and the next top-level heading; each block's claimed region was confirmed by walking
+**up** to its `### ` region heading; **0 regional blocks outside the anchor.** ⚠️ **The loose substring
+`Opportunities by region` matches far more often than the anchored form — a substring anchor would corrupt
+this file.**
+
+## Citability & gaps — pass 44 addendum
+
+🔴🔴 **Fourteenth consecutive pass with no primary regulator text, and on this plane it is the most expensive
+it has ever been, because the finding IS the statute's arithmetic.** Every tolerance, threshold and
+vocabulary rule in the four regional blocks above is **secondary-sourced**. **7 of 7 hosts attempted failed
+to resolve:** `eur-lex.europa.eu`, `single-market-economy.ec.europa.eu`, `ecfr.gov`, `ftc.gov`, `caa.go.jp`,
+`gov.br`, `normas.mercosur.int`. 🥇 **One allow-listed host would convert the whole of §3 of
+`intel/trends.md` from secondary to primary.**
+
+| id | gap | status |
+|---|---|---|
+| `G44-1` | Brazil **"Portaria Inmetro 26/2026"** cited by one commercial source; unconfirmed | 🔴 **do not cite its articles** |
+| `G44-2` | US penalty **$53,088** vs **$51,744** per violation | ⚠️ **cite as a range** |
+| `G44-3` | EU: whether a 1007/2011 **revision proposal exists** — sources directly contradict | 🔴 **do not cite revision articles** |
+| `G44-4` | China: **GB/T 5296.4-2012** vs **GB/T 29862-2013** for fibre naming | ⚠️ three vendor summaries, inconsistent |
+| `G44-5` | **No tolerance figure** obtainable for China or Japan | 🔴 **do not assume the 3% carries into APAC** |
+| `G44-6` | No primary regulator text, 14th consecutive pass | 🔴 structural |
+| `G44-7` | `vendure-ecommerce/vendure` absent from a 10-repo batched `repo:` call returning 9 | ⚠️ **logged as a batch shortfall, NOT as absence** (pass 43 errand 5) |
+
+**Citable first-hand from this pass:** every star count, `pushed_at`, `total_count`, owner-repo count and
+licence byte length — these were measured directly against `search/repositories` and
+`raw.githubusercontent.com`, with licences captured by **`curl -o` + `stat -c%s`** (see `intel/trends.md`
+§2 for why the capture method is load-bearing) and every URL re-verified with `git ls-remote` after writing.
+**Everything legal is secondary.**

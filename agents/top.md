@@ -3431,3 +3431,53 @@ a Portuguese-language learning portfolio (bakery site, weather app, PHP studies)
 mandates**, because that is where search demand exists and no incumbent ranks. **This KB selects planes by
 exactly the same criterion.** The method and the farms are hunting the same ground — so the farm gate is
 not optional hygiene here, it is load-bearing.
+
+## Agents added 2026-12-13 (pass 44) — the textile fibre-composition plane
+
+**Plane:** *which statutory fibre names, in which percentages by weight, within which tolerance?* Governed in
+all four regions; **no forthcoming deadline anywhere** (EU rule in force since 2012). Full write-up in
+`intel/trends.md` §1–§14. All stars and `pushed_at` from `search/repositories` this pass; **licences read as
+bytes with `curl -o` + `stat -c%s`** and adjudicated by **first token**; every URL **`git ls-remote`-verified
+ALIVE after writing**. **No third-party code was executed — 27th consecutive pass, and it is policy.**
+
+🔴🔴 **Read this before the table: there is no permissive agent on this plane.** The statutory tier holds
+**six** artefacts and **zero** carry a licence a studio may build on. The table below is therefore a
+**do-not-import census** plus an adjacent-capability list — not a shopping list. The minimum of 5 agents is
+**not met for the statutory determination, and that is the finding** (`44-P6`, `R44-1`).
+
+### 44.1 — The statutory determination tier: every artefact that exists, and why none can be used
+
+| agent | repo | licence | ★ | pushed | verdict |
+|---|---|---|---|---|---|
+| Fibre_composition | [lilylalalal/Fibre_composition](https://github.com/lilylalalal/Fibre_composition) | 🔴 **none in tree** | 1 | 2023-06-15 | Generates fibre lists and composition abbreviations for **Zedonk** upload. **The highest-starred statutory artefact on the plane** — and farm-gated to a **2023 bootcamp account** (18 repos: tic-tac-toe, text adventures). **Do not import** |
+| sim0-textile-labels-for-woocommerce | [WPPlugins/sim0-textile-labels-for-woocommerce](https://github.com/WPPlugins/sim0-textile-labels-for-woocommerce) | 🔴 **none in tree** | 0 | **2026-12-07** | Prints **fibre composition + country of origin + care instructions** on product pages — **all three statutory label elements, six days old.** 🔴 **But `owner:WPPlugins` = 22,590 repos all pushed the same day: this is a wordpress.org MIRROR, and the mirror drops the GPL grant.** Read it upstream |
+| TextileBot- | [saraelhamri2003/TextileBot-](https://github.com/saraelhamri2003/TextileBot-) | 🔴 **none in tree** | 0 | 2026-07-01 | French-language RAG + LLM assistant for **EU/US textile labelling compliance**. Owner cleared by the gate (6 heterogeneous repos, a real student). **Closest thing to an on-plane agent; unusable without a licence** |
+| AI_Label_Review | [xiaolixia0714-dotcom/AI_Label_Review](https://github.com/xiaolixia0714-dotcom/AI_Label_Review) | 🔴 **none in tree** | 0 | 2026-08-14 | Multilingual textile-label compliance review for cross-border trade. **Sole repository of its owner.** The right idea, zero provenance |
+| karachi-export-compliance-ai | [Junaid1991-maker/karachi-export-compliance-ai](https://github.com/Junaid1991-maker/karachi-export-compliance-ai) | 🔴 **none** | 0 | 2026-03-25 | Multimodal vision label auditing + FAISS legal RAG for Pakistan's textile export sector. ⚠️ One of a **69-repo single-author agent portfolio** (`dppbot`, `nurturebot`, `tradebot-export-agent`…), **0★ throughout**. Real work, not a maintained project |
+| hypertex-ml | [INESCTEC/hypertex-ml](https://github.com/INESCTEC/hypertex-ml) | ⚠️ **custom institutional, 2,738 B** (`066dc9bb79d3`) | 0 | 2026-09-30 | Spectral MLP + 3D CNN for **pixel-level fibre composition regression** on 224-band Specim FX17 captures. **A real research institute (102 repos).** 🔴 **Licence is a bespoke INESC TEC grant, NOT permissive — do not import** |
+
+### 44.2 — Adjacent capability that IS permissive (the fascinating step, which no law requires)
+
+| agent | repo | licence | ★ | pushed | what it actually does |
+|---|---|---|---|---|---|
+| FashionAI_Tianchi_2018 | [Jeremyczhj/FashionAI_Tianchi_2018](https://github.com/Jeremyczhj/FashionAI_Tianchi_2018) | **MIT** (1,066 B, `4525870aecca`) | **118** | 2018-06-10 | **The permissive ceiling of the entire plane.** Apparel attribute recognition, ranked 21st in the FashionAI Global Challenge |
+| FashionAI (PyTorch) | [Lmy0217/FashionAI](https://github.com/Lmy0217/FashionAI) | **MIT** (1,069 B, `f589c2bae02b`) | 80 | 2020-05-15 | Apparel attribute recognition, PyTorch. Clean, small, readable |
+| TextileNet | [hahashu/TextileNet](https://github.com/hahashu/TextileNet) | **MIT** (1,064 B, `fc3169d9179c`) | 56 | 2023-05-19 | 🥇 **A material-taxonomy-based fashion textile dataset** — the closest permissive artefact to a fibre vocabulary that exists, and it is a *taxonomy for ML*, not the statutory list |
+| Clothes-Recognition | [shakuai/Clothes-Recognition](https://github.com/shakuai/Clothes-Recognition) | **MIT** (1,062 B, `04124e6b9007`) | 6 | **2025-10-15** | Clothing detection/classification behind an API. Maintained, trivially embeddable |
+| Fabric_Textile_Cloth_Defect_Detection | [NakulLimbani/Fabric_Textile_Cloth_Defect_Detection_and_Classification](https://github.com/NakulLimbani/Fabric_Textile_Cloth_Defect_Detection_and_Classification) | **MIT** (1,070 B, `41cc8eec4fad`) | 1 | 2025-02-10 | Fabric/textile defect detection and classification. Quality control, not labelling |
+| Fabric-Defect-Classification_CNN | [Prahmodh-Raj1/Fabric-Defect-Classification_CNN](https://github.com/Prahmodh-Raj1/Fabric-Defect-Classification_CNN) | **Apache-2.0** (11,357 B, `c71d239df917`) | 4 | 2024-03-10 | CNN classifying holes, horizontal and vertical defects |
+| Fabric-Detection | [shreyasbapat/Fabric-Detection](https://github.com/shreyasbapat/Fabric-Detection) | **BSD-3-Clause** (1,526 B, `61b58c268a64`) | 8 | 2019-10-28 | Fabric detection + matching, enabling search-by-fabric |
+
+### 44.3 — 🔴 The trap on the fascinating step: the two largest artefacts cannot be imported
+
+| artefact | ★ | licence as the API reports it | licence in the TREE | consequence |
+|---|---|---|---|---|
+| [switchablenorms/DeepFashion2](https://github.com/switchablenorms/DeepFashion2) | **2,654** | `NOLIC` | 🔴 **none** | **The largest artefact on the plane is unlicensed.** 491K images, 13 clothing categories |
+| [weningerleon/TextileDefectDetection](https://github.com/weningerleon/TextileDefectDetection) | **74** | ⚠️ `NOASSERTION` | 🔴🔴 **AGPL-3.0** under a 978 B RWTH Aachen banner (**35,498 B**, `1a41c438b9a5`) | 🥇 **The worst case the fleet has measured: a repo that reads as "licence unknown" and is in fact the most copyleft licence available.** A studio importing it on the badge contaminates its client's codebase |
+| [SimonThomine/IndustrialTextileDataset](https://github.com/SimonThomine/IndustrialTextileDataset) | 29 | `NOLIC` | 🔴 **none** | Unsupervised fabric-defect dataset. Read the paper, not the repo |
+| [jherbykyle/textileCrystR](https://github.com/jherbykyle/textileCrystR) | 0 | ⚠️ `NOASSERTION` | ⚠️ **52 B template stub** (`0f27be998249`) — `YEAR:` / `COPYRIGHT HOLDER:` only | 🥇 **A 52-byte licence file is not a grant, it is an unfilled field.** New guard: below ~400 B, it is a stub |
+
+🥇🥇 **The single most useful sentence in this file:** on this plane **the licence, not the capability, is
+the binding constraint.** The determination is a day's work for one engineer; the reason no studio can
+*buy* it is that the six people who already wrote it never licensed it. **Write it, licence it MIT, and you
+hold the only permissive implementation in existence** (`compose/patterns.md` **Pattern 200**).

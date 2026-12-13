@@ -7243,3 +7243,162 @@ an envelope UNVERIFIED until a `repo:` batch resolves it.**
 behind the same badge: *todos os direitos reservados* (pass 42) and **AGPL-3.0 + paid commercial**
 (`mfrntic/eudr-api-client`, this pass). **`NOASSERTION` means *could not parse*. It has never once meant
 *probably MIT*.**
+
+## Patterns added 2026-12-13 (pass 44) — the textile fibre-composition plane
+
+All repositories named below were measured this pass: stars and `pushed_at` from `search/repositories`,
+licences read as **bytes with `curl -o` + `stat -c%s`** (never command substitution — see
+`intel/trends.md` §2) and adjudicated by **first token**, every URL **`git ls-remote`-verified ALIVE after
+writing**. **No third-party code was executed — 27th consecutive pass, and it is policy.**
+
+🔴 **These recipes are unusual for this KB: the central component does not exist and you write it.** The
+statutory tier holds six artefacts and **zero permissive licences** (`R44-1`).
+
+## Pattern 200 — Build the composition declaration yourself, because nobody has licensed one
+
+**Problem.** A retail or apparel client must print, for every garment, the fibre names and percentages by
+weight in the statutory vocabulary of each market it sells into, within each market's tolerance. **There is
+no permissive implementation of this on GitHub** — `"1007/2011"` = 0, `"16 CFR 303"` = 0, and the six
+artefacts that exist are a bootcamp exercise, a registry mirror and three unlicensed bots.
+
+**Wiring.** There is no engine to integrate. There is a data model and 200 lines of arithmetic.
+
+1. **Store the measured composition once, canonically** — an ordered list of
+   `{fibre_id, percent_by_weight}` summing to 100, plus a `measurement_basis` flag (with/without
+   ornamentation, exclusive of findings). **Never store the label string.** Model it in
+   `github.com/pimcore/pimcore` (native composite classes) or as a typed structured attribute in
+   `github.com/Sylius/Sylius` (**MIT**, 8,580★) or `github.com/saleor/saleor` (**BSD-3-Clause**, 23,660★).
+   🔴 **Not Akeneo Community — it has no composite attribute** (`verticals/solutions.md` §2).
+2. **Encode the two statutory vocabularies as data.** EU **Annex I** fibre names and the **16 CFR 303**
+   generic names, each with its permitted language variants. 🥇 **This artefact does not exist in any
+   repository in any licence — publishing it MIT is the single highest-value cheap contribution on this
+   plane** (`44-P6`).
+3. **Write four renderers over the one stored composition**, because the arithmetic genuinely differs:
+   - **EMEA** — Annex I names; scope applies at **≥80% textile by weight**; `"100%"`/`"pure"`/`"all"`
+     permitted **only** if exclusively one fibre, with **2% extraneous** tolerated (**5% carded**) where
+     technically unavoidable.
+   - **North America** — **descending predominance order**; fibres **<5%** collapse to `"other fiber(s)"`
+     and must be listed **last**; 🔴 **wool is named at any percentage**.
+   - **APAC** — GB/T 29862-2013 names, descending order (China); Household Goods Quality Labelling Act +
+     **JIS L 0001** care symbols (Japan).
+   - **LATAM** — descending order; ⚠️ **≤30% of product mass needs no declaration, except linings**
+     (Mercosur GMC Res. 62/2018 / Portaria Inmetro 118/2021).
+4. **Apply tolerance at VERIFICATION time, not at print time.** **3%** of total fibre weight in EMEA, North
+   America and LATAM — the only number all three share.
+
+🔴 **The two traps, both of which cost money:**
+
+- 🥇🥇 **The "100%" asymmetry is a one-way trap.** The EU *grants* 2% extraneous on exactly the claim from
+  which the US *withholds* its 3% tolerance. **A garment at 1.5% stray fibre is lawfully "100% cotton" in
+  the EU and misbranded in the US**, at **up to $53,088 per violation, each item a separate violation.**
+  ⇒ **A single global label string is a catalogue-scale liability generator.** The renderer must be able to
+  *refuse* to emit `"100%"` for the US while emitting it for the EU from the same stored row.
+- 🔴 **Do not seed the vocabulary from `hahashu/TextileNet`** (MIT, 56★). It is a **material taxonomy built
+  for machine learning**, not the statutory list. It is the closest permissive thing to a fibre vocabulary
+  in existence, and it is still the wrong list.
+
+**Licence outcome:** every component above is either yours or permissive (Sylius MIT / Saleor BSD-3 /
+Pimcore subject to verification). 🥇 **Ship it MIT and you hold the only permissive implementation of this
+determination that exists.**
+
+## Pattern 201 — Audit an existing catalogue for the cross-Atlantic "100%" exposure, in one afternoon
+
+**Problem.** A client already sells into the EU and the US from one PIM. Nobody has ever asked whether its
+composition strings are lawful in both.
+
+**Wiring.**
+
+1. **Extract** every product's composition string and parse it to `{fibre, percent}` pairs. Expect free
+   text — this is the step that reveals whether the client stored a *string* or a *structure*.
+2. **Flag every row claiming `100%` / `pure` / `all`.** These are the only rows where the EU and US rules
+   diverge in the dangerous direction.
+3. **Cross-reference against lab certificates** where they exist. Any flagged row whose measured purity is
+   **below 100% but within 2%** is 🔴 **EU-lawful and US-misbranded today**.
+4. **Flag every row with a named fibre below 5%** — lawful in the EU, must become `"other fiber"` in the US
+   (🔴 **except wool, which is named at any percentage**).
+5. **Flag every row whose fibres are not in descending order** — a US and China ordering breach that is
+   invisible in the EU.
+6. **Report in units of exposure, not rows:** `flagged_rows × units_shipped × $53,088`. ⚠️ Cite the penalty
+   figure as a **range** — FTC guidance says **$53,088**, a secondary 2025 schedule says **$51,744**
+   (`G44-2`).
+
+**Why this is the first engagement to sell.** It needs no new platform, no ML, and no regulator access. It
+is a SQL query, a parser and a lookup table over data the client already has — and it produces a dollar
+number. 🥇 **It is also the only way to discover whether the client's PIM stores composition as structure or
+as prose, which determines every later architecture decision.**
+
+## Pattern 202 — Fibre identification as a quality and circularity capability, explicitly NOT as compliance
+
+**Problem.** A client asks to "use AI to check our fibre labels". The honest answer is that **no law anywhere
+requires measuring fibre content** — the law requires *declaring* it — so a spectroscopy project cannot be
+booked as compliance. It can be booked as **incoming-goods QA, supplier verification, or recycling
+feedstock sorting**, where it genuinely pays.
+
+**Wiring.**
+
+1. **Attribute and material recognition** — `github.com/Jeremyczhj/FashionAI_Tianchi_2018` (**MIT**,
+   1,066 B, **118★**) or `github.com/Lmy0217/FashionAI` (**MIT**, 1,069 B, 80★). **118★ is the permissive
+   ceiling of this entire plane.**
+2. **Taxonomy** — `github.com/hahashu/TextileNet` (**MIT**, 1,064 B, 56★), a material-taxonomy textile
+   dataset. ⚠️ **A taxonomy for ML, not the statutory vocabulary** (see Pattern 200 trap 2).
+3. **Defect and quality gate** —
+   `github.com/NakulLimbani/Fabric_Textile_Cloth_Defect_Detection_and_Classification` (**MIT**, 1,070 B) or
+   `github.com/Prahmodh-Raj1/Fabric-Defect-Classification_CNN` (**Apache-2.0**, 11,357 B). 🔴🔴 **Do NOT use
+   `weningerleon/TextileDefectDetection` (74★): the API reports `NOASSERTION` and the file is AGPL-3.0
+   under a 978 B RWTH Aachen banner.**
+4. **Spectral identification** — the **open datasets are the asset, not the code**: **OpenTextile-NIR**
+   (NIR hyperspectral, >11M spectra, >6M annotated, archived on Zenodo) and a **NIST** benchtop/handheld
+   spectroscopic set. ⚠️ **Check each dataset's licence; `NIR hyperspectral textile sorting` returns
+   0 repositories**, so there is no tooling tier to inherit.
+5. 🔴 **Do not build on `INESCTEC/hypertex-ml`** despite it being the only purpose-built fibre-composition
+   regressor found (Spectral MLP + 3D CNN on 224-band Specim FX17). Its `LICENSE` is a **2,738 B bespoke
+   INESC TEC grant**, not permissive.
+
+🔴 **The dataset trap, and it is the same shape as `media`'s:** the largest artefact on the plane,
+`switchablenorms/DeepFashion2` (**2,654★**, 491K images), is 🔴 **unlicensed**, and
+`sunn-e/DeepFashion-retrieval-2019` is MIT **code over that unlicensed data**. **A permissive wrapper does
+not launder the corpus.** Ask the client's counsel before any DeepFashion-derived model ships.
+
+## Pattern 203 — Build the DPP schema now, against a specification that will not exist until 2027
+
+**Problem.** A client wants to be ready for the apparel digital product passport. 🔴 **The ESPR textile
+delegated act is not adopted** — the Commission plans **Q4 2027**, with application **~2029**.
+
+**Wiring, and the point is that it is cheap and reversible.**
+
+1. **Treat Pattern 200's canonical composition row as the DPP's first field.** It is required by the 2011
+   regulation today and will be required by the passport later. **Nothing about it is speculative.**
+2. **Watch, do not adopt, the 2026 cohort** — `github.com/VinKet-AI/textile-dpp` (**MIT**, 1★, "aligned with
+   EU ESPR Regulation 2024/1781"), `github.com/AnirudhS0301/dpp-textile-blockchain` (**MIT**, 1★),
+   `github.com/deepcloudlabs/dpp-analytics-framework` (**MIT**, 1★). **27 repositories, every one 2026,
+   ceiling 1★.** ⚠️ `deepcloudlabs` is a **287-repo training account**; the framework is one of them.
+3. **Carry the data carrier as a pointer, not a payload** — the passport resolves to a record; do not embed
+   composition in a QR code you will have to reprint.
+
+⚠️ **The honest framing for the client:** a mandate **three years from adoption** has produced **27
+repositories**, while the duty **enforceable for fourteen years** has produced **six**. **A deadline
+generates artefacts; an obligation generates none.** That tells you the 2026 DPP cohort is positioning, not
+capability — **so match its schema and write none of its code.**
+
+### P51 — The licence-capture correction, as a procedure rather than prose
+
+`media` established that a prose recipe is not a method and published `P63` as a function. This pass found
+the defect that prose recipes were hiding. **The method, stated so it cannot drift:**
+
+1. Resolve the default branch: `git ls-remote --symref <url> HEAD`. **Never assume `main` or `master`** —
+   5 of 12 repos this pass were `master`, 7 `main`.
+2. List the tree case-insensitively: `git ls-tree -r --name-only HEAD` matched against
+   `(^|/)(licen[cs]e|copying)([.-][a-z0-9.]*)?$`. **Never a path list** — it has now failed in `media`
+   (`LICENSE.TXT`) and in pass 43 (`license.txt`).
+3. 🔧🔧🔧 **Capture bytes to a file and stat it:** `curl -sL -o f <raw-url>` then `stat -c%s f`.
+   🔴 **`$(curl …)` strips the trailing newline and was low by exactly 1 B on 11 of 11 files.**
+4. Adjudicate by **first token** on whitespace-normalised text. 🔴 **Never grep a multi-word licence title**
+   — `GNU GENERAL PUBLIC LICENSE` returned 0 on a line-wrapped AGPL file.
+5. **Bound the size both ways:** the 404 body is exactly **14 B**; anything under **~400 B** is a template
+   stub, not a grant (`jherbykyle/textileCrystR`, **52 B**).
+6. **A disagreement between the API badge and the probe is evidence about the probe** (`media`) — **except
+   where the probe finds MORE licence than the badge, which is evidence about the badge** (`NOASSERTION`
+   over AGPL, this pass).
+
+**Noise series #198** — a plane where the answer is a lookup table and a subtraction, and the only thing
+missing is permission to use someone else's.

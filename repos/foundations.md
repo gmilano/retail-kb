@@ -4932,3 +4932,89 @@ match on `licen[cs]e|copying`. 🥇 **It also fixes a second defect class no pat
 default branch is neither `main` nor `master`** (`undp/monbo` defaults to `dev`). Re-run under the new
 probe, `mapbiomas-brazil/user-toolkit` and `agstack/asset-registry` are confirmed **genuinely** unlicensed —
 so the instrument does not merely fail permissive, it now adjudicates both directions.
+
+## Foundations added 2026-12-13 (pass 44) — the textile fibre-composition plane
+
+**Plane:** the composition declaration — *which statutory names, which percentages, within which tolerance?*
+Full write-up in `intel/trends.md` §1–§14; agent census in `agents/top.md` §44.1–44.3.
+
+### 1. 🔴 The foundational repositories for this duty do not exist — six tokens, six zeros
+
+The minimum of five foundational repos is **not met, and the absence is the result.** Every statutory
+instrument identifier, in four jurisdictions, returns nothing:
+
+| token | `total_count` | what it would have found |
+|---|---|---|
+| `"1007/2011"` | 🔴 **0** | the EU Textile Labelling Regulation — **in all of GitHub** |
+| `"16 CFR 303"` | 🔴 **0** | the US rules under the TFPIA |
+| `textile fiber products identification` | 🔴 **0** | the US statute by name |
+| `GB/T 29862 fiber` | 🔴 **0** | China's fibre-naming standard |
+| `care label textile GINETEX` | 🔴 **0** | the European care-symbol system |
+| `textile composition tolerance label` | 🔴 **0** | the 3% arithmetic itself |
+| `fiber content label apparel` | 🔴 **0** | the duty in plain words |
+| *(controls)* `textile-fibre-tolerance-engine-xyz`, `annex-one-fibre-name-validator-qq` | **0 / 0** | **invented names — the identical score** |
+
+🥇 **`44-P6` HIT: not one permissive repository publishes the statutory fibre-name vocabulary as data.** The
+EU Annex I list and the 16 CFR 303 generic names are closed, published, free, and **machine-readable
+nowhere.** This is the cheapest artefact on the plane and the one a studio most wants; **it is also the one
+that does not exist.**
+
+### 2. What a studio actually builds on instead — permissive, verified, and all off-plane
+
+| repo | licence (bytes, `sha256₁₂`) | ★ | role |
+|---|---|---|---|
+| [Jeremyczhj/FashionAI_Tianchi_2018](https://github.com/Jeremyczhj/FashionAI_Tianchi_2018) | **MIT** (1,066, `4525870aecca`) | **118** | The plane's **permissive ceiling.** Apparel attribute recognition |
+| [hahashu/TextileNet](https://github.com/hahashu/TextileNet) | **MIT** (1,064, `fc3169d9179c`) | 56 | Material-taxonomy fashion textile dataset — the nearest thing to a fibre vocabulary |
+| [Lmy0217/FashionAI](https://github.com/Lmy0217/FashionAI) | **MIT** (1,069, `f589c2bae02b`) | 80 | PyTorch attribute recognition |
+| [KaiJin1995/fashionAI2018](https://github.com/KaiJin1995/fashionAI2018) | **MIT** | 89 | Clothes attribute recognition |
+| [sunn-e/DeepFashion-retrieval-2019](https://github.com/sunn-e/DeepFashion-retrieval-2019) | **MIT** | 38 | Image retrieval over DeepFashion — ⚠️ the **dataset** it retrieves over is unlicensed |
+| [shreyasbapat/Fabric-Detection](https://github.com/shreyasbapat/Fabric-Detection) | **BSD-3-Clause** (1,526, `61b58c268a64`) | 8 | Fabric detection and matching |
+| [Prahmodh-Raj1/Fabric-Defect-Classification_CNN](https://github.com/Prahmodh-Raj1/Fabric-Defect-Classification_CNN) | **Apache-2.0** (11,357, `c71d239df917`) | 4 | Defect CNN |
+| [Rajvardhan7/Textile-Detection](https://github.com/Rajvardhan7/Textile-Detection) | **Apache-2.0** (11,357, `c71d239df917`) | 1 | Defect detection — **byte-identical licence to the row above** |
+
+### 3. 🥇 The DPP tier: a mandate three years from adoption outproduces one enforceable for fourteen years
+
+`digital product passport textile` = **27 repositories**, **every one touched in 2026**, several MIT —
+against **six** for the duty that is actually in force. **4.5 : 1 in favour of the rule that does not yet
+exist.** ⚠️ **Ceiling: 1★. This is motion, not supply.**
+
+| repo | licence | ★ | note |
+|---|---|---|---|
+| [VinKet-AI/textile-dpp](https://github.com/VinKet-AI/textile-dpp) | **MIT** | 1 | "Open standard for textile Digital Product Passports, aligned with EU ESPR Regulation 2024/1781". Owner cleared by the gate (2 coherent repos) |
+| [AnirudhS0301/dpp-textile-blockchain](https://github.com/AnirudhS0301/dpp-textile-blockchain) | **MIT** | 1 | Reference implementation + reproducibility package for circular-textile DPPs. Sole repo of its owner |
+| [deepcloudlabs/dpp-analytics-framework](https://github.com/deepcloudlabs/dpp-analytics-framework) | **MIT** | 1 | Provenance-aware analytics over passport data. ⚠️ One of **287** repos on a training-company account |
+| [imranbru99/industry-textile-garment-erp](https://github.com/imranbru99/industry-textile-garment-erp) | **MIT** | 1 | Multi-tenant textile/garment factory ERP (Laravel + Filament), wage-board payroll and biometrics — **a vertical ERP, not a passport** |
+| [dppa-as/dppa-digital-product-passport](https://github.com/dppa-as/dppa-digital-product-passport) | ⚠️ `NOASSERTION` | 1 | Documentation-first DPP platform for batteries, textiles and construction |
+
+🔴 **The ESPR textile delegated act is NOT ADOPTED** — Commission pages give **Q4 2027** (textiles page) and
+**Q3–Q4 2027** (DPP page), with earliest application **~2029**. Everything above is built against a
+specification that does not exist yet.
+
+### 4. 🔧 Licence metrology, byte-exact — and a retraction of this repository's own pass-43 result
+
+🔴🔴 **Pass 43 published "Apache-2.0 = 11,356 B (`43070e2d4e53`) — a NEW value". It is wrong.** The file is
+**11,357 B / `c71d239df917`**. The 11,356 figure is what you get when the bytes are captured with
+`$(curl …)`, which **strips the trailing newline**. Measured both ways on the same twelve files this pass,
+**the stripping method was low by exactly 1 B on 11 of 11** — see `intel/trends.md` §2, which also shows
+this is the mechanism behind the fleet's healthcare-vs-financial 1,021/1,020 B anomaly.
+
+| licence | byte-exact this pass | note |
+|---|---|---|
+| **MIT** | **1,062 / 1,064 / 1,066 / 1,069 / 1,070 / 1,080** | **1,062** and **1,080** new to the fleet. Six lengths, six repos |
+| **Apache-2.0** | **11,357** (`c71d239df917`), identical on 2/2 | ⚠️ the fleet's **11,356** entry should be struck |
+| **BSD-3-Clause** | **1,526** (`61b58c268a64`) | matches `media`'s 1,526; its **1,523** is a candidate for the same −1 B defect |
+| **AGPL-3.0 + banner** | **35,498** (`1a41c438b9a5`) | `media`'s clean AGPL = 34,520 ⇒ a **978 B** prepended header, and the cause of `NOASSERTION` |
+| custom institutional | **2,738** (`066dc9bb79d3`) | `INESCTEC/hypertex-ml` — **not permissive** |
+| template stub | **52** (`0f27be998249`) | not a grant |
+| 404 body | **14** | `media`'s floor **reproduced** on 2 paths |
+
+🔧🔧🔧 **Capture licence bytes with `curl -o` + `stat -c%s`. Never with command substitution.** A length
+published from the wrong instrument is indistinguishable from a different file — and this KB published one.
+
+### 5. 🔴 Unlicensed or non-permissive, confirmed over the full tree by `git ls-tree -r`
+
+`switchablenorms/DeepFashion2` (**2,654★ — the plane's largest artefact**),
+`SimonThomine/IndustrialTextileDataset` (29★), `weningerleon/TextileDefectDetection` (74★, **AGPL**),
+`INESCTEC/hypertex-ml` (custom), `lilylalalal/Fibre_composition`,
+`WPPlugins/sim0-textile-labels-for-woocommerce`, `saraelhamri2003/TextileBot-`,
+`xiaolixia0714-dotcom/AI_Label_Review`. **Eight of the plane's most relevant artefacts; not one importable.**

@@ -12,6 +12,52 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 44: six artefacts, zero licences — the first plane where supply fails at permission rather than at code
+
+**Plane:** the **textile fibre-composition declaration** — *which statutory fibre names, in which percentages
+by weight, within which tolerance?* **Reg (EU) 1007/2011, in force since 2012 — and this is the first plane
+in 44 passes with no forthcoming deadline anywhere.** Full write-up in `intel/trends.md` §1–§14; the tier in
+`agents/top.md` §44.1–44.3; recipes in `compose/patterns.md` **Patterns 200–203**. Envelope
+`compose/predictions_pass44.md`, **7,354 B / `sha256₁₂ 7412a788f423`**, sealed **2026-12-13T16:34:50Z**
+before the first `WebSearch` and the first `search/repositories`. **Scored 9 HIT / 4 FAIL / 1 HALF.**
+
+🥇🥇 **`R43-2` passes its first independent test and still names the wrong constraint.** Open supply does
+track technical interest here: fibre *recognition* peaks at **2,654★** and the composition *declaration*
+peaks at **1★**, a ratio of **2,654×** — ∞ on permissive artefacts. **But my sealed call that the statutory
+tier would be EMPTY was wrong. It has six artefacts. Not one carries a licence a studio may build on.**
+
+🥇🥇🥇 **`R44-1`, the replacement: where the legally decisive step is arithmetic over a published vocabulary,
+artefacts DO get written and none get LICENSED — because nobody licenses a utility they wrote for one
+shop.** A bootcamp exercise, a registry mirror, three unlicensed bots and one research institute's bespoke
+grant. **The constraint is not attention and not interest; it is that the artefact never becomes a project.**
+⇒ **You cannot shop for this capability. You write it, and writing it is one afternoon.**
+
+### The agent tier, such as it is
+
+| agent | ★ | licence | pushed | note |
+|---|---|---|---|---|
+| `lilylalalal/Fibre_composition` | **1** | 🔴 **none** | 2023-06-15 | **The highest-starred statutory artefact on the plane** — a 2023 bootcamp account's Zedonk upload helper |
+| `WPPlugins/sim0-textile-labels-for-woocommerce` | 0 | 🔴 **none in tree** | **2026-12-07** | Prints **all three statutory label elements**, six days old — 🔴 **and `owner:WPPlugins` = 22,590 repos pushed the same day: a wordpress.org MIRROR that drops the GPL grant** |
+| `saraelhamri2003/TextileBot-` | 0 | 🔴 **none in tree** | 2026-07-01 | French-language EU/US labelling RAG bot. **Owner cleared by the farm gate** |
+| `xiaolixia0714-dotcom/AI_Label_Review` | 0 | 🔴 **none in tree** | 2026-08-14 | Multilingual cross-border label review. Sole repo of its owner |
+| `Junaid1991-maker/karachi-export-compliance-ai` | 0 | 🔴 **none** | 2026-03-25 | ⚠️ one of a **69-repo single-author textile-agent portfolio**, 0★ throughout |
+| `INESCTEC/hypertex-ml` | 0 | ⚠️ **custom, 2,738 B** | 2026-09-30 | Real institute, real fibre-composition regressor, **non-permissive grant** |
+
+**The permissive ceiling of the whole plane is `Jeremyczhj/FashionAI_Tianchi_2018` — MIT, 118★, and it does
+attribute recognition, which no law requires.**
+
+🔴🔴 **The worst licence trap this KB has measured:** `weningerleon/TextileDefectDetection` (**74★**) reports
+`NOASSERTION` and is **AGPL-3.0** under a 978-byte RWTH Aachen banner. **A studio importing it on the badge
+contaminates its client's codebase.** And the plane's largest artefact, `switchablenorms/DeepFashion2`
+(**2,654★**), is flatly unlicensed.
+
+🥇 **The sales line, and it is the inverse of `media`'s:** the EU grants a **2% extraneous-fibre allowance on
+a "100%" claim**; the US **withholds its 3% tolerance from exactly that claim**. **A shirt at 1.5% stray
+fibre is lawfully "100% cotton" in the EU and misbranded in the United States** — **up to $53,088 per
+violation, each garment a separate violation.** `compose/patterns.md` **Pattern 201** turns that into a
+one-afternoon catalogue audit that reports a dollar number.
+
+
 ## 2026-12-13 — pass 43: the institutions published, they hold six of the top nine slots, and the tier still stops at 44★
 
 **Plane:** the **deforestation-free due-diligence determination** — *was this plot deforested after
