@@ -2275,3 +2275,44 @@ make the *module* permissive, and here it is worse than usual — the two larges
 the plane are **Elastic License 2.0** ([checkmarble/marble](https://github.com/checkmarble/marble), 637★)
 and **no licence at all** ([tg12/phantomtide](https://github.com/tg12/phantomtide), 130★). **Read the file,
 not the badge, and read it before the architecture review, not after.**
+
+## Pass 41 (2026-12-13) — platforms that can carry a restricted-substance determination layer
+
+**The honest finding first:** 🔴 **no open-source retail/commerce platform ships restricted-substance
+determination, and the one platform-native module that exists anywhere is a 3★ Magento extension for a
+single US state's warning rule.**
+
+| Platform | Licence | Can it carry this layer? | Evidence |
+|---|---|---|---|
+| **Magento / Adobe Commerce** | OSL-3.0 (core) | 🥇 **Yes, and it is the ONLY one with a real precedent**: [`TrellisCommerce/magento-proposition-65-compliance`](https://github.com/TrellisCommerce/magento-proposition-65-compliance) (**3★, MIT**, 1,080 B verified) implements Prop 65 warnings as a product attribute + storefront surface | the plane's largest permissive determination artefact is a Magento module |
+| **Odoo** | LGPL-3.0 core (apps vary; some **OEEL-1**) | Yes, via **PLM + MRP**: BoM versioning and ECOs give you the per-component structure a substance join needs | Odoo PLM manages engineering changes and parallel-version BoMs |
+| **Apache OFBiz** | **Apache-2.0** | Yes, and it is the **most permissive** option: catalog + manufacturing + inventory in one Apache-2.0 codebase | the only fully Apache-2.0 ERP with a product catalogue |
+| **Pimcore** | GPL-3.0 **or** PEL (dual) | Yes for the **data model** — PIM is the natural home for a per-SKU, per-jurisdiction substance attribute set | ⚠️ dual licence: the open arm is copyleft |
+| **Teamcenter** (proprietary, for context) | commercial | This is where the incumbent substance-compliance workflow actually lives | [`kuldeepumale/MDTWEB`](https://github.com/kuldeepumale/MDTWEB) exists purely to generate **IPC-1752** declarations for Teamcenter users — 🔴 **unlicensed** |
+
+### 🥇 The platform decision that actually matters on this plane
+
+**It is not which platform — it is which LAYER.** `R41-1` says the determination is a **join**, so it must
+live where the **bill of materials** lives, not where the storefront lives. Concretely:
+
+- A **PIM/PLM** (Pimcore, Odoo PLM, OFBiz manufacturing) can hold `sku → component → cas_rn` and therefore
+  **can** answer the question.
+- A **storefront** (Magento, Shopify) can only hold `sku → verdict` — it renders a determination made
+  elsewhere. That is exactly what the Trellis Prop 65 module does, and why it is **3★ and sufficient**: the
+  warning is a *display* obligation, so the storefront is the right layer for California and the wrong
+  layer for ECHA.
+- 🔴 **The common engagement failure is putting an EMEA SCIP obligation on a storefront.** A SCIP
+  notification is a **filing to a regulator above 0.1% w/w**, not a label. No commerce platform can carry
+  it, because the platform does not know the component tree. **If the client's PIM has no BoM, the honest
+  answer is that the determination layer cannot be built yet** — and that scoping conversation is worth more
+  than the module.
+
+### Platform-adjacent, verified this pass
+
+- [`littleblakew/msds-chain-mcp`](https://github.com/littleblakew/msds-chain-mcp) — **MIT** (1,076 B,
+  `cd21ac53e4e5`): an MCP server giving any agent SDS retrieval, SDS version diffs and restricted-chemical
+  lookup. 🥇 **The cheapest way to put this plane in front of an LLM today.** ⚠️ Its "23 watch lists / 10
+  regions" claim is unverified and its own tool count disagrees across directories (`G41-6`).
+- [`ToxMCP/toxmcp`](https://github.com/ToxMCP/toxmcp) — **Apache-2.0** (10,772 B): toxicology MCP suite,
+  **32★ and the highest-starred permissive agentic artefact anywhere near this plane** — but it serves
+  hazard science, not legality.

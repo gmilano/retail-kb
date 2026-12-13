@@ -4662,3 +4662,95 @@ writing, star counts as measured 2026-12-13.**
 🔴 **`kevintyll/ofac`'s GitHub description is the literal string `TODO`.** It is a genuine 27★ MIT library;
 the placeholder is in the *metadata*, not the code. 📌 **A placeholder gate that reads repository
 descriptions would flag this as a defect in this KB's data. It is a defect in GitHub's.**
+
+## Pass 41 (2026-12-13) — the restricted-substance plane: four tiers, and the decision tier tops out at 3★
+
+**Every row below was verified ALIVE with `git ls-remote --exit-code` AFTER writing, and every licence was
+read in BYTES from `raw.githubusercontent.com` across 15 paths × 2 branches.** Where the byte probe and the
+GitHub badge disagree, the row says so and I do **not** resolve it in the permissive direction.
+
+### Tier 1 — DOCUMENT INGESTION (the one tier with genuine adoption and genuine permissive licences)
+
+| Repo | ★ | Licence (bytes, `sha256₁₂`) | What it does |
+|---|---|---|---|
+| [`khoivan88/find_sds`](https://github.com/khoivan88/find_sds) | 55 | **GPL-3.0** · `master/LICENSE` · **35,149 B** · `3972dc9744f6` | Finds the SDS for a chemical **by CAS number** across vendor sources. Pushed 2026-12-12. 🔴 **Copyleft — the largest on-plane artefact is the one a studio cannot link into a proprietary product.** |
+| [`astepe/sds_parser`](https://github.com/astepe/sds_parser) | 35 | **MIT** · `master/LICENSE.txt` · **1,067 B** · `d8b3ffb0d19e` | Extracts user-requested fields from safety data sheets. 🥇 **The largest PERMISSIVE artefact on the plane.** |
+| [`esdscom/sdscom-xml`](https://github.com/esdscom/sdscom-xml) | 30 | 🔴 **NO LICENCE FILE at 15 paths × 2 branches** | Schema of **eSDScom** (formerly SDScom/ESCom), the industry standard for SDS exchange. **The standard itself is unlicensed — do not vendor it.** |
+| [`CrucibleSDS/tungsten`](https://github.com/CrucibleSDS/tungsten) | 7 | **MIT** · `main/LICENSE` · **1,078 B** · `1ab47303e094` | MSDS parser |
+| [`CrucibleSDS/silicon`](https://github.com/CrucibleSDS/silicon) | 4 | **MIT** · `main/LICENSE` · **1,068 B** · `b608ef966d6d` | MSDS API over the parser — a matched pair, both permissive |
+| [`meonnrel/msds-generator`](https://github.com/meonnrel/msds-generator) | 3 | **MIT** · `main/LICENSE` · **1,068 B** · `2ffcda0b3b44` | Client-side web app generating formatted MSDSs from NCBI PubChem |
+
+### Tier 2 — EXACT-KEY PRIMITIVES (`R41-1`'s signature: the plane makes validators, not engines)
+
+| Repo | ★ | Licence (bytes, `sha256₁₂`) | What it does |
+|---|---|---|---|
+| [`molshape/CASRegistryNumbers`](https://github.com/molshape/CASRegistryNumbers) | 5 | **MIT** · `main/LICENSE` · **1,069 B** · `fa2820b4a393` | Manage, **check-digit validate** and sort CAS Registry Numbers |
+| [`rapodaca/cas_number`](https://github.com/rapodaca/cas_number) | 2 | **MIT** · `master/LICENSE` · **1,057 B** · `501caf78be8d` | PostgreSQL extension for CAS RNs. ⚠️ **Headerless MIT** — the file has no `MIT License` title line, which is why it is 1,057 B and not ~1,069 B |
+| [`chadr1989/GHS-codes-from-CAS-numbers`](https://github.com/chadr1989/GHS-codes-from-CAS-numbers) | 6 | 🔴 **NO LICENCE FILE** | Scrapes PubChem for GHS hazard codes given CAS numbers |
+| [`arnauddevie/Hazard-Assessment-CAS-Lookup`](https://github.com/arnauddevie/Hazard-Assessment-CAS-Lookup) | 6 | 🔴 **NO LICENCE FILE** (badge: `NOASSERTION`) | Takes a CAS list for an inventory and assesses hazard |
+| [`mcs07/PubChemPy`](https://github.com/mcs07/PubChemPy) | — | **MIT** · `main/LICENSE` · **1,072 B** · `777751c10688` | The PubChem Python client. ⚠️ **`PubChem/pubchempy` is DEAD** — a plausible-looking slug that 404s; the live one is `mcs07`. **Caught by `git ls-remote` before publication.** |
+
+### Tier 3 — THE STATE'S OWN CODE (the state publishes openly here — just not the decision)
+
+🥇 **Seven of the top ten `comptox` results are the US EPA publishing its own software.** This is `R40-1`'s
+"state publishes" condition met **more fully than on any plane this KB has measured** — and the retail
+determination tier is still empty. **What the state publishes is hazard SCIENCE, not per-jurisdiction
+legality.**
+
+| Repo | ★ | Licence (bytes, `sha256₁₂`) | Note |
+|---|---|---|---|
+| [`USEPA/CompTox-ToxCast-tcpl`](https://github.com/USEPA/CompTox-ToxCast-tcpl) | 46 | **MIT** · `main/LICENSE.md` · **1,082 B** · `0fad58d11c80` | 🥇 **Badged `NOASSERTION`, but the bytes are canonical MIT** — © 2025 U.S. Federal Government. See `R41-4`. |
+| [`USEPA/ctxR`](https://github.com/USEPA/ctxR) | 23 | **GPL-3.0** · `main/LICENSE.md` · **34,904 B** · `585e25ef8f59` | R client for EPA's CTX APIs. ⚠️ **34,904 B, not 35,149** — same licence, Markdown rendering |
+| [`USEPA/CompTox-ExpoCast-httk`](https://github.com/USEPA/CompTox-ExpoCast-httk) | 32 | 🔴 **NO LICENCE FILE at 15 paths × 2 branches** | Toxicokinetics models |
+| [`USEPA/CompTox-ToxRefDB`](https://github.com/USEPA/CompTox-ToxRefDB) | 29 | 🔴 **NO LICENCE FILE** | EPA's Toxicity Reference Database |
+| [`USNISTGOV/NISTPFAS`](https://github.com/USNISTGOV/NISTPFAS) | — | 🔴 **NO LICENCE FILE** | NIST's suspect-screening PFAS structure list + analysis code |
+| [`RomanoLab/comptox_ai`](https://github.com/RomanoLab/comptox_ai) | 21 | ⚠️ **DUAL-LICENSED** · `master/LICENSE` · **35,895 B** · *"We offer ComptoxAI under two different licenses"* | **Read it before importing.** Also the repo that exposed `R41-3` (below). |
+
+🔴 **Four of six government artefacts here have no licence file.** On this plane the state publishes the
+data and the code and **withholds the permission** — the exact inverse of what an engagement assumes when
+it hears "the regulator publishes it openly."
+
+### Tier 4 — CHEMINFORMATICS (the layer BELOW the decision, where all the mass actually is)
+
+| Repo | ★ | Licence (bytes, `sha256₁₂`) |
+|---|---|---|
+| [`rdkit/rdkit`](https://github.com/rdkit/rdkit) | **3,739** | **BSD-3-Clause** · `master/license.txt` · **1,580 B** · `daeb8d194502` 🥇 **found only at the LOWERCASE path** |
+| [`openbabel/openbabel`](https://github.com/openbabel/openbabel) | 1,421 | **GPL-2.0** · `master/COPYING` · **15,146 B** · `81688a796b2f` |
+| [`PatWalters/practical_cheminformatics_tutorials`](https://github.com/PatWalters/practical_cheminformatics_tutorials) | 1,350 | **MIT** · `main/LICENSE` · **1,072 B** · `f6dad9c926eb` |
+| [`mims-harvard/TDC`](https://github.com/mims-harvard/TDC) | 1,309 | **MIT** ("The MIT License") · `main/LICENSE` · **1,069 B** · `72e531618603` |
+| [`gnina/gnina`](https://github.com/gnina/gnina) | 1,044 | ⚠️ **UNRESOLVED**: badge says Apache-2.0, probe returns the canonical **14-byte 404** at 15 paths × 3 branches. **Per `media`'s guard this is evidence about my PROBE — I do NOT call it unlicensed.** |
+| [`epam/ketcher`](https://github.com/epam/ketcher) | 960 | **Apache-2.0** · `master/LICENSE` · **11,343 B** · `d45ecb9e5b05` |
+| [`MolecularAI/aizynthfinder`](https://github.com/MolecularAI/aizynthfinder) | 931 | **MIT** (headerless) · `master/LICENSE` · **1,072 B** · `833f30fba672` |
+| [`MolecularAI/REINVENT4`](https://github.com/MolecularAI/REINVENT4) | 927 | **Apache-2.0** · `main/LICENSE` · **11,346 B** · `9f0f6abba6fe` |
+
+### 🔴 The DECISION tier — this is the whole of it, and it tops out at 3★
+
+| Repo | ★ | Licence (bytes) | The decision it makes |
+|---|---|---|---|
+| [`TrellisCommerce/magento-proposition-65-compliance`](https://github.com/TrellisCommerce/magento-proposition-65-compliance) | **3** | **MIT** · `main/LICENSE.md` · **1,080 B** · `648a1f39c18e` | 🥇 **The largest permissive restricted-substance DETERMINATION artefact in open source, anywhere, is a 3★ Magento module for one US state's warning rule.** |
+| [`kobo-labs-open-source/sustainable-fashion-certifications`](https://github.com/kobo-labs-open-source/sustainable-fashion-certifications) | **0** | **MIT** · `main/LICENSE` · **1,075 B** · `c0349bafeeb7` | A genuinely **CONSOLIDATED** dataset — certifications (GOTS, OEKO-TEX 100, GRS, Bluesign, C2C, EU Ecolabel, LWG, RDS…) with scope/cost/timeline, plus restricted substances and REACH/CPSIA framing. **Published, permissive, npm-distributed — and zero stars.** See `R41-2`. |
+| [`QizhiSu/fcmsafety`](https://github.com/QizhiSu/fcmsafety) | 0 | **MIT** · `main/LICENSE.md` · **1,076 B** · `d195b8a60c06` | Food-contact-material compound safety evaluation (R). Badge `NOASSERTION`, bytes canonical MIT — **second case of `R41-4`** |
+| [`maaz-asmat/ihm-material-declaration-tracker`](https://github.com/maaz-asmat/ihm-material-declaration-tracker) | 0 | **MIT** · `main/LICENSE` · **1,076 B** · `abdfa81b0b04` | IHM Part I: checks Material Declarations and SDoCs, tracks supplier coverage (maritime, pushed 2026-12-10) |
+| [`maraneta/GHS`](https://github.com/maraneta/GHS) | 3 | 🔴 **NO LICENCE FILE** | Calculates the hazards of a **finished product from its ingredients' GHS classifications** — the actual composition decision, unlicensed since 2014 |
+| [`TomLent1/GHScrunch`](https://github.com/TomLent1/GHScrunch) | 3 | 🔴 **NO LICENCE FILE** | Extracts GHS classifications from government documents |
+| [`lordmacu/echa-svhc`](https://github.com/lordmacu/echa-svhc) | 0 | 🔴 **NO LICENCE FILE** | Desktop app querying **ECHA's Candidate List by CAS number** — the plane's core lookup, unlicensed |
+| [`leenabdallaa/rohs-check`](https://github.com/leenabdallaa/rohs-check) | 0 | 🔴 **NO LICENCE FILE** | Checks material declarations against EU RoHS limits |
+| [`kuldeepumale/MDTWEB`](https://github.com/kuldeepumale/MDTWEB) | 0 | 🔴 **NO LICENCE FILE** | Generates **IPC-1752** declarations for Teamcenter substance-compliance users |
+| [`wmrb/prop65-word`](https://github.com/wmrb/prop65-word) | 0 | 🔴 **NO LICENCE FILE** | Generates Prop 65 warning documents from a CSV |
+| [`aufy1/compliance`](https://github.com/aufy1/compliance) | 0 | 🔴 **NO LICENCE FILE** | REACH/RoHS for cable assemblies (pushed **2026-12-08**, five days before this pass) |
+
+### 🔴 Do NOT import — the four classes, named
+
+1. **The two farms** — `genkidesu7` (105 repos) and `SynomosAI` (46). Details in `agents/top.md`.
+2. **The unlicensed on-plane artefacts** — 20 of 46 repos probed have **no licence file at 15 paths × 2
+   branches**, including the eSDScom standard schema (30★) and four US-government packages.
+3. **`khoivan88/find_sds` (55★, GPL-3.0)** — the plane's largest artefact, copyleft. Fine as a tool, not as
+   a library inside a client's product.
+4. **`RomanoLab/comptox_ai`** — dual-licensed; the open arm is not the only arm.
+
+### Two stale rows kept with their dates, so no later pass rediscovers them as new
+
+- `eliseu31/MSDS-Analyser` (11★, **no licence**, last pushed **2020-12-27**) — MSDS operator-procedure
+  prediction. Dormant six years.
+- `JBHollister/ECD-form` (1★, **no licence**, **2012-04-19**) — an Excel Environmental Compliance
+  Declaration form, and **one of only TWO repositories on earth matching `IPC-1752`.**

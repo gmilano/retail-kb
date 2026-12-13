@@ -3146,3 +3146,90 @@ replacement is the deliverable a client will actually pay for.
 designations.** On a plane where the law specifies **no match algorithm at all** (`T40-3`), a continuously
 regenerated conformance suite is the only evidence a studio can produce that its threshold was reasonable.
 **That is `Pattern 179`, and it is the highest-margin thing on this plane.**
+
+## Pass 41 (2026-12-13) — the restricted-substance plane: everything above the star floor is SCIENCE, everything that touches the legal decision is at zero, and two manufactured agent farms are sitting in the results
+
+**Plane:** the restricted-substance / chemical-compliance decision — *may I sell this SKU, with this bill of
+materials, in this jurisdiction, today, and what must I disclose or notify?* **The SUBSTANCE, not the
+product.** Virgin after 40 passes (`REACH` strict **0**, `ECHA` **0**, `SVHC` **0**, `CosIng` **0**,
+`Prop 65` **0**, `CPSIA` **0** in this KB's own corpus before this pass).
+
+### 🥇🥇 The finding that organises the whole tier: the floor sorts by SCIENCE vs LAW, not by quality
+
+`41-P13` predicted the agentic tier would be **entirely below 10★**, as pass 33 and `G40-10` found on two
+earlier planes. **It FAILED — and the way it failed is the result.** Five agentic artefacts clear the floor,
+and *every one of them wraps chemical SCIENCE*. **Every artefact that touches the regulatory decision is at
+0★.** The star floor on this plane is not a measurement artefact; it is a **boundary between two markets.**
+
+| Agent / agentic artefact | ★ | Licence (read in BYTES) | Repo | What it actually decides |
+|---|---|---|---|---|
+| `Augmented-Nature/PubChem-MCP-Server` | 49 | `NOASSERTION` (badge) — **not byte-verified, do not assume** | [link](https://github.com/Augmented-Nature/PubChem-MCP-Server) | MCP over PubChem; has a `get_regulatory_info` tool, but it **retrieves agency data, it does not determine legality** |
+| `ToxMCP/toxmcp` | 32 | **Apache-2.0**, `main/LICENSE`, **10,772 B**, `3c1ee6c4d719` | [link](https://github.com/ToxMCP/toxmcp) | Umbrella MCP suite for computational toxicology — **hazard science** |
+| `cyanheads/pubchem-mcp-server` | 13 | Apache-2.0 (badge) | [link](https://github.com/cyanheads/pubchem-mcp-server) | Wraps PubChem PUG REST |
+| `MysterionRise/pubchem-finder` | 12 | MIT (badge) | [link](https://github.com/MysterionRise/pubchem-finder) | Compound lookup |
+| `littleblakew/msds-chain-mcp` | sub-floor | **MIT**, `main/LICENSE`, **1,076 B**, `cd21ac53e4e5` | [link](https://github.com/littleblakew/msds-chain-mcp) | **The closest thing on earth to an open regulatory-determination agent**: SDS section retrieval, SDS version diffs, restricted-chemical lookup across *claimed* 23 watch lists / 10 regions |
+| `terravic/pubchem-database-visualize-skill` | 0 | **Apache-2.0**, `main/LICENSE`, **11,330 B**, `1ae9884070a3` | [link](https://github.com/terravic/pubchem-database-visualize-skill) | Compound profiling + GHS hazard surfacing as a packaged skill |
+| `agententerprise/chemical-resolver-finetuned-slm` | 0 | 🔴 **NO LICENCE at 15 paths × 2 branches** | [link](https://github.com/agententerprise/chemical-resolver-finetuned-slm) | Agentic REACH copilot, fine-tuned Qwen3-4B for **substance-ID resolution + obligation** — the single most on-plane agentic artefact on the plane, and **unusable** |
+| `KrishDamania21-source/radar` | 0 | 🔴 **NO LICENCE at 15 paths × 2 branches** | [link](https://github.com/KrishDamania21-source/radar) | AI agent screening supplier material declarations against EU RoHS limits and drafting the follow-up |
+| `abhawsar2004/sds-reader` | 0 | 🔴 **NO LICENCE at 15 paths × 2 branches** | [link](https://github.com/abhawsar2004/sds-reader) | Reads SDSs, flags RoHS & REACH restricted substances (pushed 2026-12-02) |
+| `duding-engicool/skill-eu-reach-expert` | 1 | 🔴 **NO LICENCE at 15 paths × 2 branches** | [link](https://github.com/duding-engicool/skill-eu-reach-expert) | Chinese-language REACH expert skill; SVHC candidate-substance queries. **Self-describes as deliberately NOT accessing EU sites** — a secondary-source oracle by design |
+
+⇒ 🥇 **`G40-8` reproduces EXACTLY, one plane later and in a different industry: the most on-plane agentic
+artefact has no licence.** It is now **two for two**. Treat "the best agent on a compliance plane is
+unlicensed" as the **expected** state, and budget a clean-room reimplementation into every such engagement
+rather than discovering it at import time.
+
+### 🔴🔴 Two manufactured agent farms are in these results, and they are a FLEET-WIDE problem, not a retail one
+
+`41-P8` predicted **no farm**. **It FAILED, twice, and this is the most valuable finding of the pass** —
+because both farms publish MIT licences, real repo URLs, recent pushes and on-plane descriptions, so they
+pass **every automated check this fleet runs.**
+
+| Farm | Repos | Licence | Created | ★ | Naming | Detectable by |
+|---|---|---|---|---|---|---|
+| `genkidesu7` | **105** | MIT (verified: `1,071 B`, `e74683d915ae`) | **2026-09-22 → 2026-09-30** (nine days) | 0–1 | `agentic-star-<domain>-<task>-agent` | **listing the OWNER** — the description and README look professional |
+| `SynomosAI` | **46** | MIT (verified: `1,066 B`, `841a73c80c4e`) | 2026-09-12 cluster | 0–2 | `<domain>-<thing>-checker` | **reading the README** — nothing else gives it away |
+
+🥇 **`SynomosAI/chem-hazmat-class-checker` is the single most instructive artefact this KB has ever
+recorded.** Its description reads *"Regulatory compliance checker … Hazardous chemical classification"*.
+Its README says, in its own words:
+
+> **Status: RESERVED (placeholder · open for adoption)** — This repo has scaffolded the industry-access
+> four-file skeleton per the platform profile, and **awaits a qualified operator in this domain to claim it
+> and fill in real rules.**
+
+**A placeholder that announces itself as a placeholder, under a valid MIT licence, with an on-plane
+description.** No URL check, no licence check, no star threshold and no description heuristic catches it.
+**Only reading the README does.**
+
+⚠️⚠️ **And both farms are built one repo per FLEET INDUSTRY.** `genkidesu7` carries capacity-market bid
+eligibility (**energy**), pharmaceutical GDP lane qualification and hospital infection control
+(**healthcare**), telecom RAN sharing (**technology**), securities-firm disclosure (**financial**),
+municipal appeal records (**enterprise**), medical-device approval (**healthcare**), EV-charging subsidy
+(**automotive**), retail video-commerce and price-claim comparison (**retail**, **media**), port customs HS
+classification and hazardous-waste manifests. `SynomosAI` carries `aut-level-checker` (**automotive**),
+`meddev-reg-path-checker` (**healthcare**), `food-sc-license-checker` (**retail**), `edu-minor-gate-checker`
+(**education**), `rob-risk-class-checker`, `ind-safety-level-checker`. 🥇 **Every industry in the rotation
+will meet one of these farms on its next compliance plane. They are not a retail finding; they are a fleet
+finding, and this is the pass that names them.**
+
+### 🥇 Three farm CLASSES now exist, and they need three DIFFERENT probes
+
+| Class | Example | Signature | The probe that finds it |
+|---|---|---|---|
+| 1 — description cluster | `media`'s `dorm-*` (6 repos, 6 owners) | one paraphrased description across **many owners** | compare descriptions **across owners** |
+| 2 — synthetic catalogue | `genkidesu7` (105 repos, 1 owner) | **one owner**, industry × task grid, real structured prose, tight creation window | **list the owner** (`owner:<name>`) |
+| 3 — self-declared placeholder | `SynomosAI` (46 repos) | valid licence, on-plane description, **README admits there are no rules** | **read the README** |
+
+🔴 **No single test finds all three, and the fleet currently runs only class 1's probe.** Adopt all three or
+keep publishing farms as supply.
+
+### What this means for an engagement
+
+1. **Do not promise an open starting point for the determination itself.** There isn't one above 3★ — see
+   `repos/foundations.md` for the full four-tier census and `intel/trends.md` §1–§3 for why.
+2. **The importable layer is document ingestion** (`astepe/sds_parser` 35★ MIT, `CrucibleSDS/*` MIT) **and
+   exact-key handling** (`molshape/CASRegistryNumbers` 5★ MIT, `rapodaca/cas_number` 2★ MIT). Both are
+   real, both are small, both are genuinely permissive — and neither decides anything.
+3. **Budget the corpus, not the engine.** `R41-1` (`intel/trends.md` §2) explains why there is no engine to
+   budget for on a plane whose matching key is exact.

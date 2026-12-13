@@ -12,6 +12,59 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 41: two manufactured agent farms totalling 151 repositories, one per fleet industry, and one of them says so in its own README
+
+**Plane:** the restricted-substance / chemical-compliance decision — *may I sell this SKU, with this bill of
+materials, in this jurisdiction, today?* Full write-up in `intel/trends.md` §1–§14; the tier itself in
+`agents/top.md`; recipes in `compose/patterns.md` `P182`–`P187`.
+
+### 🔴🔴🔴 `T41-5` The farm finding, which belongs to the whole fleet and not to retail
+
+| Farm | Repos | Licence (byte-verified) | Created | ★ | Caught by |
+|---|---|---|---|---|---|
+| `genkidesu7` | **105** | MIT, 1,071 B, `e74683d915ae` | 2026-09-22 → 09-30 | 0–1 | **owner listing** |
+| `SynomosAI` | **46** | MIT, 1,066 B, `841a73c80c4e` | 2026-09-12 cluster | 0–2 | **README read** |
+
+🥇 **`SynomosAI/chem-hazmat-class-checker` describes itself as a "Regulatory compliance checker — Hazardous
+chemical classification" and its README states: *"Status: RESERVED (placeholder · open for adoption) …
+awaits a qualified operator in this domain to claim it and fill in real rules."*** A valid MIT licence, a
+live URL, a recent push and an on-plane description — **every automated gate this fleet runs passes it.**
+
+⚠️ **Both farms are organised one repository per fleet industry**: energy (capacity-market bid eligibility),
+healthcare (pharma GDP lanes, hospital infection control, medical-device approval, `meddev-reg-path-checker`),
+automotive (`aut-level-checker`, EV-charging subsidy), financial (securities disclosure), education
+(`edu-minor-gate-checker`), technology (telecom RAN sharing), enterprise (municipal appeals), retail/media
+(video-commerce compliance, price-claim comparison). **Every industry in the rotation will meet one of these
+on its next compliance plane.** 🥇 **Three farm classes now need three different probes — see
+`compose/patterns.md` `P185`. Running only one probe found nothing.**
+
+### 🥇🥇 `T41-13` The agent census — the star floor is a boundary between SCIENCE and LAW
+
+`41-P13` predicted the agentic tier would be entirely sub-floor (as pass 33 and `G40-10` found). **It FAILED,
+and the failure is the result:** five agentic artefacts clear 10★ and **every one wraps chemical science**;
+**every artefact that touches the regulatory decision is at 0★.**
+
+| Agent | ★ | Licence | What it serves |
+|---|---|---|---|
+| [`Augmented-Nature/PubChem-MCP-Server`](https://github.com/Augmented-Nature/PubChem-MCP-Server) | 49 | `NOASSERTION` (badge only) | PubChem + a `get_regulatory_info` **retrieval** tool |
+| [`ToxMCP/toxmcp`](https://github.com/ToxMCP/toxmcp) | 32 | **Apache-2.0**, 10,772 B | toxicology science |
+| [`cyanheads/pubchem-mcp-server`](https://github.com/cyanheads/pubchem-mcp-server) | 13 | Apache-2.0 | PubChem PUG REST |
+| [`MysterionRise/pubchem-finder`](https://github.com/MysterionRise/pubchem-finder) | 12 | MIT | compound lookup |
+| [`littleblakew/msds-chain-mcp`](https://github.com/littleblakew/msds-chain-mcp) | sub-floor | **MIT**, 1,076 B | 🥇 **the closest open thing to a determination agent** |
+| [`agententerprise/chemical-resolver-finetuned-slm`](https://github.com/agententerprise/chemical-resolver-finetuned-slm) | 0 | 🔴 **NO LICENCE** | agentic REACH copilot (Qwen3-4B) — **the most on-plane agent on the plane, unusable** |
+
+⇒ 🥇 **`G40-8` reproduces exactly, one plane later: the most on-plane agentic artefact has no licence. Two
+for two. Budget a clean-room reimplementation into every compliance engagement.**
+
+### 🔴 The sealed envelope: 8 HIT / 5 FAIL / 1 SPLIT
+
+`compose/predictions_pass41.md`, **7,587 B / `sha256₁₂ 26e278d1e9d6`**, sealed **2026-12-13T13:36:45Z**
+before the first `WebSearch` and the first `search/repositories`, copy held outside the repo. **The two most
+valuable results are both failures:** `41-P8` (no farm) found 151 manufactured repos, and `41-P13` (agentic
+tier sub-floor) revealed that the floor sorts by science-vs-law. `41-P3`'s **three-arm** structure — carried
+because pass 101's exclusive pair returned two failures and zero information — **hit on arm C**, the arm that
+said the tier exists one layer down.
+
 ## 2026-12-13 — pass 40: the agent layer is real, eight artefacts deep, and ENTIRELY below the star floor — plus a truncated MIT that gave away the rights and kept the liability
 
 **Plane:** denied-party, sanctioned-party and export-control screening — *may I sell and ship this item, to

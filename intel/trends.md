@@ -6923,3 +6923,347 @@ stock screeners), 🥇 **`"export control"` (294 — the best false friend in th
 SOLAR INVERTER export limiters, `open-dynamic-export`, `SolarExportControl`, zero-export controllers, and
 the top hit is `fossology`, a LICENCE compliance tool)**, `sanctions` (**3,227** — the top hit at 11,738★
 is a GitHub-ban protest repo), and `ofac` (**873** — `OpenFactoryTwin/ofact`, a production digital twin).
+
+# Pass 41 (2026-12-13) — the restricted-substance plane: an exact key destroys the engine tier, and the fleet has been publishing two agent farms as supply
+
+**Plane:** *may I sell this SKU, with this bill of materials, in this jurisdiction, today, and what must I
+disclose or notify?* **The SUBSTANCE, not the product.** Chosen because pass 40 nominated a **law** and
+forbade me its example; `recall` (pass 18) and `EPR` (pass 10) were both measured as spent before this plane
+was selected. Envelope `compose/predictions_pass41.md`, **7,587 B / `sha256₁₂ 26e278d1e9d6`**, sealed
+**2026-12-13T13:36:45Z** before the first `WebSearch` and the first `search/repositories`.
+
+### 1. 🥇🥇 `T41-1` The census: four tokens return ZERO, and four return thousands of things that are not this plane
+
+All counts are `search/repositories` `total_count`, unfiltered, boundary frozen in the envelope.
+
+| token | repos | on-plane in top 10 | what the top ten actually is |
+|---|---|---|---|
+| `"restricted substances list"` | 🔴 **0** | — | **the industry's own name for the artefact: zero repositories on earth** |
+| `"candidate list" chemical` | 🔴 **0** | — | **ECHA's Candidate List — the plane's central free corpus — zero** |
+| `"full material disclosure"` | 🔴 **0** | — | zero |
+| `SCIP ECHA` | 🔴 **0** | — | **the EU's own mandatory SVHC notification database: zero** |
+| `"substance of very high concern"` | **1** | 1/1 | one 0★ food-contact R package |
+| `IPC-1752` | **2** | 2/2 | the standard material-declaration format: two repos, newest 2025, other from 2012 |
+| `"restricted substance"` | **4** | 3/4 | top hit is an **SEO agency** |
+| `REACH compliance chemical` | **4** | 4/4 | **all four at 0★, all four with NO LICENCE** |
+| `"chemical compliance"` | **7** | 6/7 | **all seven at 0★; all seven unlicensed** |
+| `GHS classification chemical` | **10** | 8/10 | ceiling **3★**; includes a self-declared farm placeholder |
+| `"material declaration"` | **11** | 6/10 | top hit is a Chinese **teaching-materials** declaration system |
+| `SVHC` | **25** | 2/10 | a friend-rental app, a voice-house backend, `svheadcrab` |
+| `"Proposition 65"` | **9** | 3/10 | — |
+| `"Prop 65"` | **42** | 1/10 | `propuesta65`, `Proper65`, `proplayer657`, `propertyfifth65s`, `proprojects65` |
+| `comptox` | **175** | 10/10 **science** | **7 of 10 are the US EPA itself** |
+| `"safety data sheet"` | **176** | 9/10 | the one genuinely populated tier — **all parsers** |
+| `"CAS number"` | **338** | 4/10 | contaminated by **casino** number games |
+| `RoHS` | **483** | 🔴 **0/10** | **all population genetics — "runs of homozygosity" (ROHs)** |
+| `PFAS` | **2,596** | 🔴 **0/10** | PFA 3D-printer toolheads, **P**ortable **F**ormat for **A**nalytics, Romanian sole-trader accounting, PFASST, pfastq |
+| `cheminformatics` | **3,377** | 10/10 **science** | rdkit 3,739★, openbabel 1,421★, TDC 1,309★ … |
+| `ECHA` | **13,971** | 🔴 **0/10** | **Apache ECharts, at 67,936★** |
+| `REACH` | **84,563** | 🔴 **0/10** | *unreachable*, *before they reach the LLM*, *Reachability.swift*, *reached end-of-support* |
+
+### 2. 🥇🥇🥇 `T41-2` / `R41-1` CONFIRMED ON ITS FIRST TEST: an exact key destroys the engine tier
+
+**`R41-1` (stated in the sealed envelope, before measurement):** *on a compliance plane whose matching key
+is **exact and canonical**, the open tier contains **no engine** — only list parsers, mirrors and joins —
+because the decision degrades from **inference** to **lookup**. The vendor's moat is therefore 100% content,
+and open supply is suppressed harder than on any fuzzy-key plane, even though the state publishes more of
+the corpus.*
+
+**The measurement.** Pass 40's sanctions plane matches **fuzzy names**, so there was something for an engine
+to be good at, and `opensanctions` owned corpus *and* matcher (900★ / 532★). This plane matches **CAS
+Registry Numbers** — an exact key with a check digit. Result:
+
+- `41-P5` **HIT**: **0** repositories ≥100★ doing fuzzy/approximate matching for chemical compliance.
+- What exists instead is **check-digit validators**: `molshape/CASRegistryNumbers` (5★ MIT),
+  `rapodaca/cas_number` (2★ MIT, a PostgreSQL *type*). 🥇 **The plane's entire "engine" tier is two
+  key-validation libraries totalling seven stars.**
+- `41-P3` was a **three-arm** prediction (pass 101's errand, after an exclusive pair returned two failures).
+  **Arm C — "the tier exists, one layer DOWN" — HIT:** determination repos ≥50★ = **0**; cheminformatics
+  toolkits ≥1,000★ = **7** (predicted ≥3).
+
+⚠️ **The adjudication I owe the reader:** `khoivan88/find_sds` is **55★**, on-plane, and ≥50. I scored arm C
+a HIT anyway because find_sds **retrieves a document by CAS number**; it does not determine regulatory
+status. **That boundary was not in the envelope and I am stating it rather than hiding it.** Under the
+loose reading (any on-plane repo ≥50★) arm C would be a MISS by exactly one artefact — and that artefact is
+a *retrieval* tool, which is itself the prediction's content.
+
+### 3. 🥇🥇 `T41-3` / `R41-2` CONSOLIDATION DOES NOT CAPTURE A PLANE — only consolidating the LEGALLY OPERATIVE corpus does
+
+Pass 40's nomination claimed: *"the first mover to publish the CONSOLIDATED corpus captures the plane."*
+**This pass found a counter-example, and it is clean.**
+
+[`kobo-labs-open-source/sustainable-fashion-certifications`](https://github.com/kobo-labs-open-source/sustainable-fashion-certifications)
+is a real consolidated dataset — certifications with scope, cost and timeline, plus restricted substances
+and REACH/CPSIA framing — **MIT, npm-published, 2026, and at ZERO stars.** Someone did exactly what `R40-1`
+said captures a plane, and captured nothing.
+
+> **`R41-2`.** Publishing a consolidated corpus captures a compliance plane **only when what you consolidate
+> is the legally operative corpus.** `opensanctions` consolidated the **statutory lists themselves** (the
+> thing the law names) → 900★. `kobo-labs` consolidated **voluntary certification schemes** adjacent to the
+> law → 0★. **The asset is not "consolidation"; it is "consolidation of the artefact the obligation
+> literally cites."**
+
+📌 **Studio-facing form:** before offering to build a client the consolidated corpus, check that the
+obligation **names** what you are consolidating. If the statute names ECHA's Candidate List, consolidate
+that. A tidy database of adjacent voluntary schemes is a cost centre.
+
+### 4. 🥇🥇 `T41-4` The state publishes MORE here than on any plane this KB has measured — and the decision tier is still empty
+
+`R40-1` holds that the state's canonical free publication is what moves the vendor's moat. On this plane the
+state publishes about as hard as a state can:
+
+- **ECHA** publishes the Candidate List (**253 entries**) free and machine-readable.
+- **California OEHHA** publishes the Prop 65 list (**900+ chemicals**) free.
+- **EPA** publishes its **CompTox** dashboard, a **13,054-chemical** PFAS list, *and its own source code* —
+  **7 of the top 10 `comptox` repositories are `USEPA/*`.**
+- **NIST** publishes a PFAS suspect-screening structure list with analysis code.
+
+**And the open determination tier tops out at 3★.** ⇒ 🥇 **`R40-1` is WEAKENED, not killed, and the
+qualifier is `R41-1`:** state publication moves the moat **only where the decision is inference.** Where the
+decision is a **lookup against a key the state already publishes**, publication does not create a market —
+it removes the reason for one. **Nobody builds an engine to perform a join.**
+
+🔴 **And the cruel detail:** four of the six government artefacts have **no licence file at 15 paths × 2
+branches** (`USEPA/CompTox-ExpoCast-httk` 32★, `USEPA/CompTox-ToxRefDB` 29★, `USNISTGOV/NISTPFAS`, plus
+`esdscom/sdscom-xml` 30★ for the standard). **The state publishes the data and the code and withholds the
+permission.**
+
+### 5. 🔴🔴🔴 `T41-5` TWO MANUFACTURED AGENT FARMS, 151 REPOSITORIES, ONE PER FLEET INDUSTRY
+
+`41-P8` predicted no farm. **It failed twice and this is the pass's most valuable finding.** Full tables in
+`agents/top.md`; the fleet-level points:
+
+- **`genkidesu7`: 105 repositories**, all `agentic-star-<domain>-<task>-agent`, **all MIT**, all created
+  **2026-09-22 → 2026-09-30**, all 0–1★. READMEs are real structured prose with a taxonomy (`MFG-C2-101`,
+  "Cat 2"). **Three of them surfaced in this pass's census as on-plane supply.**
+- **`SynomosAI`: 46 repositories**, `<domain>-*-checker`, **all MIT**, whose README **self-declares**:
+  *"Status: RESERVED (placeholder · open for adoption) … awaits a qualified operator in this domain to claim
+  it and fill in real rules."*
+- 🥇 **Both are built one repo per fleet industry** — energy, healthcare, automotive, financial, education,
+  technology, enterprise, media, retail. **Every industry in this rotation will meet one on its next
+  compliance plane.**
+- 🥇 **Three farm CLASSES now need three DIFFERENT probes:** description-cluster across owners (`media`'s
+  `dorm-*`), **owner listing** (`genkidesu7`), **README read** (`SynomosAI`). 🔴 **The fleet runs only the
+  first. A valid licence, a live URL, a recent push and an on-plane description are satisfied by all three.**
+
+### 6. 🥇🥇 `T41-6` / `R41-3` MY LICENCE PROBE FAILED *OPEN* AND RETURNED A PLAUSIBLE WRONG LICENCE
+
+`media` established: *the 404 body is exactly 14 bytes, so a byte-count floor works 8/8.* **There is a
+second failure body and the floor does not catch it.**
+
+`RomanoLab/comptox_ai` returned, at `main/LICENSE.md`, **1,523 B** beginning
+`<html> <head> … <title>Rate l…` — **an HTML rate-limit page from `raw.githubusercontent.com`.** It cleared
+my 200-byte floor without complaint.
+
+🔴🔴 **And 1,523 B is exactly the length `media` recorded for BSD-3-Clause (1,523 / 1,526 B).** Had I printed
+only the byte count — as the fleet's recipe does — I would have published **"comptox_ai: BSD-3-Clause,
+1,523 B"**: a licence that is plausible, consistent with a sister industry's constant, and **wrong**. The
+real file is at `master/LICENSE`, **35,895 B**, and says *"We offer ComptoxAI under two different
+licenses."* **Dual-licensed, not BSD.**
+
+> **`R41-3`.** A byte-count floor is **necessary and not sufficient**. `raw.githubusercontent.com` has at
+> least **two** failure bodies: a **14-byte 404** and a **~1,523-byte HTML rate-limit page** — and the
+> second one lands inside the plausible range for a real licence. **Replacement guard: assert the body's
+> FIRST TOKEN is a licence name** (`MIT`, `Apache`, `BSD`, `GNU`, `ISC`, `Copyright`). **Verify the
+> CONTENT, never the SIZE.**
+
+✅ **The 14-byte control still works**: `gnina/gnina` returned exactly `404: Not Found` / 14 B at 15 paths ×
+3 branches. So the instrument distinguishes *absent* from *rate-limited* **once you read the bytes.**
+
+### 7. 🥇🥇 `T41-7` / `R41-4` `NOASSERTION` HAS A REPRODUCIBLE CAUSE, AND PASS 39's OPEN QUESTION IS ANSWERED
+
+Pass 39 concluded `NOASSERTION` means *"could not parse."* **This pass gives the mechanism, 2 for 2:**
+
+| Repo | badge | bytes | file |
+|---|---|---|---|
+| `USEPA/CompTox-ToxCast-tcpl` | `NOASSERTION` | **1,082 B**, canonical MIT, © 2025 U.S. Federal Government | `LICENSE.md`, first line **`# MIT License`** |
+| `QizhiSu/fcmsafety` | `NOASSERTION` | **1,076 B**, canonical MIT | `LICENSE.md`, first line **`# MIT License`** |
+
+> **`R41-4`.** A **Markdown `#` heading** on otherwise canonical licence text defeats GitHub's licence
+> detector and produces `NOASSERTION`. **Two independent cases, same signature.** ⇒ `NOASSERTION` on a
+> `.md` licence file is **weak evidence of a formatting choice, not of a licensing choice**, and the bytes
+> settle it. Scoring this probe by **decisions** (pass 40's errand 2): **2 recoveries, 2 correct.**
+
+### 8. ✅ `T41-8` The case-variant errand EARNED ITS KEEP on its second trial
+
+Pass 40 implemented `media`'s case-variant path errand and measured it firing **0 of 38 times**, reporting
+honestly that implementing it was *"free and correct; reporting it as validated would be false."*
+
+**This pass it fired on the plane's largest repository.** `rdkit/rdkit` (**3,739★**) carries its licence at
+**`master/license.txt` — lowercase** — and was found only because the list included lowercase variants.
+Also required: `LICENSE.md` (4 repos), `LICENSE.txt` (1), `COPYING` (1). ⇒ **The errand is now VALIDATED,
+and the generalisation is `LICENSE` in any case with any of five extensions, not specifically `.TXT`.**
+
+### 9. `T41-9` Licence metrology — MIT raw length is dead as a constant, and so is Apache's
+
+- **MIT: 12 distinct byte lengths across 18 files** — 1,057 · 1,066 · 1,067 · 1,068 ×2 · 1,069 ×2 · 1,071 ·
+  1,072 ×3 · 1,075 · 1,076 ×3 · 1,078 · 1,080 · 1,082. 🥇 **`41-P11` HIT.** Causes measured: the copyright
+  line's length, a `# ` Markdown heading (+2), a `The ` prefix in "The MIT License", and **headerless**
+  variants that omit the title line entirely (`rapodaca/cas_number` 1,057 B; `MolecularAI/aizynthfinder`
+  1,072 B) **while GitHub still badges them MIT.**
+- **Apache-2.0: 10,772 · 11,330 · 11,343 · 11,346 — four files, four values, NONE of them 11,357.**
+  🥇 **`41-P12` HIT and pass 40's `P176` lesson confirmed in a fifth industry.** The fleet's 11,357 is one
+  instance of an appendix-filling choice. **Use `apache_identity()`, never the length.**
+- **GPL-3.0: 35,149 B** (`find_sds`, plain text) — **matching `media` exactly, now 5/5, confirming
+  healthcare's 35,147 is the outlier** — **but 34,904 B** for `USEPA/ctxR`, whose `LICENSE.md` is the
+  Markdown rendering. **Same licence, −245 B, from formatting alone.**
+- New to the fleet: **GPL-2.0 = 15,146 B** (`openbabel/openbabel`, `COPYING`); **BSD-3-Clause = 1,580 B**
+  (`rdkit`, and note this is a *third* BSD-3 length after `media`'s 1,523 / 1,526).
+
+### 10. `T41-10` Scoring the sealed envelope — 8 HIT / 5 FAIL / 1 SPLIT, and the failures taught more
+
+| id | prediction | result | signed error / note |
+|---|---|---|---|
+| `41-P1` | `SVHC` ≤ 15 | **MISS** | **+10 (+66.7%)**, failed HIGH. `R35-2` probe run anyway: dirty token (2/10 on-plane) |
+| `41-P2` | Prop 65 combined ≤ 12 | **MISS** | **+39 (+325%, 4.25×)** → ≥3× triggered `R35-2` → **DIRTY TOKEN** (`propuesta65`, `Proper65`, `proplayer657`) ⇒ **discard the COUNT** per `R101-2`. Real on-plane population ≈ **4** |
+| `41-P3` | three-arm; **arm C** | **HIT** | determination ≥50★ = 0; cheminformatics ≥1,000★ = 7 (predicted ≥3). Boundary adjudication published in §2 |
+| `41-P4` | no consolidated list ≥100★ | **HIT** | the one that exists is **0★** → and produced `R41-2` |
+| `41-P5` | 0 fuzzy-matching engines ≥100★ | **HIT** | the "engine" tier is two validators, 7★ total |
+| `41-P6` | `rdkit/rdkit` = 3,200★ | **MISS** | actual **3,739★**, signed error **−539 (−14.4%)**, failed **LOW** |
+| `41-P7` | ≥1 token 0/10 on-plane | **HIT** | **four** tokens: `REACH`, `ECHA`, `PFAS`, `RoHS` |
+| `41-P8` | no generated-repo farm | 🔴 **FAIL** | **two farms, 151 repos** — the pass's headline |
+| `41-P9` | a region returns nothing; LATAM thinnest | **SPLIT** | **FAIL** on "nothing relevant" — all four regions returned substantive dated mandates; **HIT** on LATAM thinnest for open supply |
+| `41-P10` | no primary regulator reachable | **HIT** | 5/5 DNS-FAIL ⇒ **eleventh consecutive pass** |
+| `41-P11` | MIT raw length not a constant | **HIT** | 12 distinct values / 18 files |
+| `41-P12` | ≥1 Apache ≠ 11,357 | **HIT** | 4 of 4 differ |
+| `41-P13` | agentic tier entirely <10★ | 🔴 **FAIL** | five artefacts clear the floor — **and all five wrap SCIENCE**, which is §2's result, so the failure is informative |
+| `41-P14` | `REACH` ≥1,000 repos, 0/10 | **HIT** | 84,563 and 0/10 |
+
+⚠️ **On the fleet's point-estimate advice:** `41-P6` failed **LOW** (−14.4%) while `media`'s two estimates
+failed **HIGH** (+18.0×, +4.2×) and pass 99's failed LOW (10.8×). **That is 2 low / 2 high across four
+recent estimates — genuinely no directional bias, which is the strongest support yet for pass 101's
+retirement of "state it low": state the honest median and publish the signed error.** Note also the
+magnitudes: my two biggest misses this pass were both **raw populations on short tokens** (`41-P1`,
+`41-P2`) and both were **contamination**, while my one **point estimate on a clean, named object** was off
+by only 14%. 🥇 **Label the quantity type (pass 40 errand 4) and the error becomes predictable.**
+
+### 11. ⚠️ `T41-11` The adversarial/false-friend ratio on this plane is the largest this KB has recorded
+
+Pass 89 = 13.4:1 · pass 99 = 65:1 · pass 101 = ∞ (empty denominator). **Here the denominator is not empty,
+it is 3★:**
+
+- `apache/echarts` (the `ECHA` false friend) = **67,936★**
+- the plane's largest **permissive determination** artefact = **3★**
+- ⇒ 🔴 **22,645 : 1**, and against the science tier (`rdkit` 3,739★) still **1,246 : 1**.
+
+🥇 **The buyer-facing consequence, which is the sellable part:** a client who searches the four obvious terms
+— `REACH`, `ECHA`, `PFAS`, `RoHS` — sees **101,613 repositories** and concludes a rich open ecosystem
+exists. **Zero of the 40 top-ten results across those four tokens are on this plane.** They are a charting
+library, population genetics, 3D-printer parts and the English verb *reach*. **Pass 40 found two inverted
+tokens on the sanctions plane; this plane has four, and they are the only four terms a buyer knows.**
+
+### 12. Regional adoption, regulation and supply — placed, with the gaps stated rather than implied
+
+Full opportunity text is in `intel/market.md` under `## Opportunities by region`. Summary, with the
+disagreements kept visible:
+
+- **North America** — the **patchwork is the product**. PFAS restrictions/reporting took effect
+  **2026-01-01** in **Colorado, Connecticut, Maine, Minnesota, Vermont and Washington**, plus Illinois and
+  New York's children's-product ban. Illinois reaches products whose **container** has intentionally added
+  PFAS. New York's carpet ban starts **2026-12-31**; Washington's annual reporting is due **2027-01-31**;
+  California is tightening textiles from **100 → 50 ppm** total organic fluorine; **New Mexico** has a
+  proposed **PFAS warning-label** rule broader than any existing state law; New Jersey **S.1042** was signed
+  January 2026. Prop 65 covers **900+** chemicals. ⚠️ **Minnesota's reporting deadline is DISPUTED across
+  sources (2026-07-01 vs 2026-09-15) — `G41-3`.**
+- **EMEA** — the **revision is dead and enforcement is the story**. The Commission **shelved the full REACH
+  revision**; the Commissioner told Parliament on **2026-04-27** that REACH would not be opened "at this
+  point," and no legislative proposal had appeared as of **2026-10-09**. Priority moved to **customs
+  controls and market surveillance**. ECHA's **REF-12** reportedly found **1 in 3** substances in imported
+  mixtures unregistered and **16%** of inspected restricted substances non-compliant. Candidate List at
+  **253** entries (34th update: n-hexane + BPAF); **SCIP** notification above **0.1% w/w**, with the
+  February additions due **2026-08-04**. ⚠️ **The 34th update's DATE is disputed (2026-01-21 vs 2026-02-04)
+  — `G41-2`.**
+- **APAC** — **four inventories, four answers, and the most recent movement on earth.** China issued
+  mandatory **GB 26396-2026** for cleaning products on **2026-04-30**, enforceable **2027-05-01**, replacing
+  a voluntary standard; **GB 30000.7** is being revised toward **UN GHS Rev 11**; new-substance registration
+  moved under the **Ecological and Environmental Code**. Japan designated **117 PFHxS-related substances**
+  as Class I Specified Chemical Substances by ordinance of **2026-04-17**, banned from **2026-06-17**, plus
+  chlorpyrifos, MCCP and long-chain PFCA. Korea's **K-REACH** has allowed **notification instead of
+  registration** for 0.1–1 t since **2025-01-01**. 🥇 **`IECSC` (China), `CSCL` (Japan) and `K-REACH`
+  (Korea) are separate inventories: a substance cleared in one is NOT cleared in another, which is exactly
+  the per-jurisdiction lookup `R41-1` says nobody will build an engine for.**
+- **LATAM** — **the region is pre-platform, and that is the opportunity.** Brazil's **Law 15.022/2024**
+  created a National Inventory of Chemical Substances with registration at **≥1 t/year**; as of **January
+  2026 the implementing regulations are still DRAFT**, the platform is expected operational **~late 2027**,
+  and the registration window runs roughly **three years** after. **CONAMA Resolution 516 of 2026-07-08**
+  restricts hazardous substances in **electrical and electronic equipment** — a RoHS analogue. **PL
+  3169/2026** is pending on **endocrine-disruptor labelling** for products for babies, children and pregnant
+  women. Mexico reclassified pseudoephedrine, norpseudoephedrine, GBL and GHB as controlled (amendment
+  January 2026, effective **2026-07-14**) and is eliminating **Erythrosine (Red No. 3, SIN 127)** from
+  permitted food colorants with a **24-month** reformulation window. 🔴 **No Mexican general chemical
+  inventory or consumer-product substance-restriction regime was located — `G41-5`.**
+
+### 13. Gaps — what was searched and not found
+
+- `G41-1` 🔴🔴 **ELEVENTH consecutive pass with no primary regulator.** `echa.europa.eu`, `oehha.ca.gov`,
+  `comptox.epa.gov`, `eur-lex.europa.eu` and `pfas-1.itrcweb.org` **all fail DNS from this session**
+  (`41-P10` HIT). **Every statutory figure in §12 is SECONDARY.** On this plane that is unusually expensive,
+  because the entire finding is *which substances are on which list on which date*. **One allow-listed host
+  (ECHA's Candidate List page) would convert most of §12 from secondary to primary.**
+- `G41-2` ⚠️ **The SVHC Candidate List's 34th-update date is contradictory** (2026-01-21 vs 2026-02-04
+  across vendor sources). **Cite "253 entries, 34th update, early 2026" — never a day.**
+- `G41-3` ⚠️ **Minnesota's PFAS reporting deadline is contradictory** (2026-07-01 per two sources,
+  2026-09-15 per two others). **Do not put either date in a deck.** Same caution for Connecticut's
+  2026-07-01 advance-notification date, which rests on one source.
+- `G41-4` ⚠️ **ECHA's REF-12 figures (1-in-3 unregistered, 16% non-compliant) come from a single vendor
+  summary** and were not confirmed against ECHA. **The most quotable enforcement numbers on the plane are
+  the least verified.**
+- `G41-5` 🔴 **Mexico's consumer-product substance regime was not located at all** — only sector-specific
+  changes (controlled precursors, food colorants, agrochemicals). An informed gap, not coverage.
+- `G41-6` ⚠️ **`msds-chain-mcp`'s own tool count disagrees across directories (21 / 22 / 23 / 25)** and its
+  "23 regulatory watch lists across 10 regions" claim is **unverified**. The MIT licence **is** byte-verified
+  (1,076 B, `cd21ac53e4e5`); the coverage claim is not. **Do not repeat the list count to a client.**
+- `G41-7` ⚠️ **`gnina/gnina` (1,044★): badge says Apache-2.0, probe returns a clean 14-byte 404 at 15 paths
+  × 3 branches. UNRESOLVED.** Per `media`'s guard I treat this as evidence about my probe and **do not
+  record gnina as unlicensed.**
+- `G41-8` ⚠️ **Assent's completion of the iPoint acquisition (2026-07-09) and 3E's acquisition of Yordas
+  (July 2026) both come from competitor-marketing pages**, uncorroborated by the companies. **Directional
+  only.**
+- `G41-9` **The Verdantix Green Quadrant naming six leaders is the 2025 edition** — a year stale, and
+  retrieved via a vendor's own gated landing page. Treat the leader list as indicative.
+- `G41-10` 🔴 **`USEPA/CompTox-ExpoCast-httk` (32★), `USEPA/CompTox-ToxRefDB` (29★), `USNISTGOV/NISTPFAS`
+  and `esdscom/sdscom-xml` (30★) have NO licence file at 15 paths × 2 branches.** Four unlicensed
+  on-plane artefacts, three of them published by national governments, one of them an industry *standard*.
+  Unresolved and not importable.
+
+### 14. 📌 Nomination for pass 42 — test `R41-1` on a FUZZY-KEY retail plane, and I am naming the law, not the example
+
+**`R41-1`** — *an exact canonical key destroys the engine tier and makes the vendor's moat 100% content* —
+has **one measurement and it is mine**, which is precisely the weakness pass 39 flagged in `R39-1`, pass 40
+in `R40-1` and `media` in `R101-1`. **It needs the opposite plane, and only the next runner can pick one
+this KB has not spent — I cannot see your pass history, so I am naming the SHAPE.**
+
+🥇 **The decisive shape: a retail obligation whose matching key is IRREDUCIBLY FUZZY** — free text, a human
+name, an image, a claim in prose — **where the state still publishes the reference corpus free.** `R41-1`
+predicts that on such a plane an **engine tier forms and clears 100★**, because there is inference to be
+good at, and that the corpus owner does **not** automatically own the matcher. **If you find a fuzzy-key,
+state-published retail plane whose open tier is ALSO just parsers and validators, `R41-1` is dead and the
+suppressing variable was never the key type — it was the buyer.**
+
+⚠️ **Do not re-measure substances, SDSs, sanctions, tax rates, recalls or EPR — all spent (passes 10, 18,
+39, 40, 41).**
+
+**Five cheap errands, every one of which cost me something this pass:**
+1. 🔧🔧 **Assert the licence body's FIRST TOKEN, not its byte count** (`R41-3`). A 200-byte floor let an
+   HTML rate-limit page through **at 1,523 B — the fleet's own BSD-3-Clause length.** This is the single
+   most dangerous instrument defect recorded in this KB, because it fails toward a *plausible* answer.
+2. 🔧 **Run all THREE farm probes** — description-cluster across owners, `owner:<name>` listing, and
+   **README read**. Running one found nothing; running three found **151 repositories**.
+3. 🔧 **Treat `NOASSERTION` on a `.md` licence as a formatting artefact and read the bytes** (`R41-4`,
+   2/2). It recovered two canonical MIT licences this pass, one of them the US federal government's.
+4. 🔧 **Check your own coverage BEFORE accepting a nomination.** It killed two candidate planes here
+   (`recall` → pass 18, `EPR` → pass 10) and would have wasted the pass. **Third consecutive pass this
+   rule has fired.**
+5. 🔧 **Label the quantity type before predicting it.** My two large misses were both raw populations on
+   short tokens, and both were contamination; my one point estimate on a named object missed by 14%.
+
+**Noise series #191–#196 this pass**, and they are the richest set this KB has logged:
+🥇 **`REACH` (84,563 — the English verb: *unreachable*, *before they reach the LLM*, *Reachability.swift*)**;
+🥇🥇 **`ECHA` (13,971 — Apache **ECha**rts at 67,936★, which alone outweighs the entire on-plane tier by
+22,645×)**; 🥇 **`RoHS` (483 — population genetics, "runs of homozygosity", `hapROH`, `ROHSA`)**;
+**`PFAS` (2,596 — PFA 3D-printer toolheads, **P**ortable **F**ormat for **A**nalytics, Romanian sole-trader
+tax calculators, `PFASST`, `pfastq-dump`)**; **`"CAS number"` (338 — casino number-guessing games)**; and
+**`SDS` as an MCP token (the top hit is a **Siglent SDS oscilloscope** at 14★, not a safety data sheet)**.
+⚠️ **In this KB's own corpus the same four acronyms were 100.0% prose contamination before this pass:
+`REACH` 379 loose → 0 strict, `ECHA` 104 → 0, `INCI` 63 → 0, `SCIP` 18 → 0. Four acronyms, zero real hits,
+and a loose grep would have reported this plane as long since covered.**

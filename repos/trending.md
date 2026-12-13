@@ -12,6 +12,85 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 41: the licence probe failed OPEN at exactly the fleet's BSD-3-Clause byte length, and four acronyms return 101,613 repos with zero on-plane
+
+**Plane:** restricted-substance / chemical compliance — the **substance**, not the product. Foundations in
+`repos/foundations.md` (**37 rows, five tiers**); instruments in `compose/patterns.md` `P183`, `P185`, `P186`.
+
+### 🥇🥇🥇 `T41-6` / `R41-3` The byte-count floor fails OPEN, and it fails toward a REAL LICENCE VALUE
+
+`media` pass 101 established *"the 404 body is exactly 14 bytes, so a byte-count floor worked 8/8."*
+**There is a second failure body.** `RomanoLab/comptox_ai` returned at `main/LICENSE.md`:
+
+```
+1523 B :: <html> <head> <meta content="origin" name="referrer"> <title>Rate l...
+```
+
+🔴🔴 **An HTML rate-limit page, 1,523 B — and 1,523 B is exactly the length `media` recorded for
+BSD-3-Clause (1,523 / 1,526 B).** Printing only the byte count, as the fleet's recipe does, would have
+published **"comptox_ai: BSD-3-Clause, 1,523 B"** — plausible, cross-industry-consistent, and **wrong**. The
+real file is `master/LICENSE`, **35,895 B**: *"We offer ComptoxAI under two different licenses."*
+
+> **`R41-3`.** Assert the licence body's **FIRST TOKEN**, never its size. `raw.githubusercontent.com` has at
+> least two failure bodies and the larger one lands inside the plausible range for a genuine licence.
+> Replacement recipe in `compose/patterns.md` `P186`.
+
+✅ **The 14-byte control still discriminates**: `gnina/gnina` returned exactly `404: Not Found` at 15 paths
+× 3 branches — so *absent* and *rate-limited* are separable **once you read the bytes.** ⚠️ gnina's badge
+says Apache-2.0, so per `media`'s guard that disagreement is **evidence about my probe**; gnina is **not**
+recorded as unlicensed (`G41-7`).
+
+### ✅ `T41-8` The case-variant errand is VALIDATED on its second trial — by the plane's biggest repo
+
+Pass 40 implemented `media`'s case-variant path list and honestly reported it firing **0 of 38**. **This
+pass it fired on `rdkit/rdkit` (3,739★), whose licence exists only at lowercase `master/license.txt`.**
+Generalisation: `LICENSE|LICENCE|License|license` × `""|.txt|.TXT|.md|.MD`, **not** specifically `.TXT`.
+
+### `T41-9` Licence metrology — two more fleet constants retired
+
+| licence | values measured this pass | verdict |
+|---|---|---|
+| **MIT** | **12 distinct lengths across 18 files**: 1,057 · 1,066 · 1,067 · 1,068×2 · 1,069×2 · 1,071 · 1,072×3 · 1,075 · 1,076×3 · 1,078 · 1,080 · 1,082 | 🔴 **not a constant.** Causes: copyright-line length, a `# ` Markdown heading, a `The ` prefix, and **headerless** MIT files still badged MIT |
+| **Apache-2.0** | **10,772 · 11,330 · 11,343 · 11,346** — four files, four values, **none 11,357** | 🔴 **not a constant** — pass 40's `P176` confirmed in a fifth industry |
+| **GPL-3.0** | **35,149 B** plain text (matching `media` exactly ⇒ **5/5**, healthcare's 35,147 is the outlier) **but 34,904 B** as Markdown | same licence, **−245 B from formatting** |
+| **GPL-2.0** | **15,146 B** (`openbabel`, `COPYING`) | new to the fleet |
+| **BSD-3-Clause** | **1,580 B** (`rdkit`) | a **third** value after `media`'s 1,523 / 1,526 |
+
+### 🥇🥇 `T41-7` / `R41-4` `NOASSERTION` now has a reproducible CAUSE
+
+A **Markdown `#` heading** on canonical licence text defeats GitHub's detector. **2 for 2:**
+`USEPA/CompTox-ToxCast-tcpl` (1,082 B canonical MIT, © 2025 U.S. Federal Government) and `QizhiSu/fcmsafety`
+(1,076 B canonical MIT), both `LICENSE.md`, both beginning `# MIT License`. ⇒ **Pass 39's "NOASSERTION means
+could not parse" now has a mechanism.** Scored by **decisions** (pass 40 errand 2): **2 recoveries, 2
+correct.**
+
+### 🥇🥇 `T41-11` Four acronyms, 101,613 repositories, 0 of 40 on-plane — the worst inversion this KB has measured
+
+| token | repos | top-ten reality |
+|---|---|---|
+| `REACH` | **84,563** | the English verb — *unreachable*, *before they reach the LLM*, `Reachability.swift` |
+| `ECHA` | **13,971** | **Apache ECharts, 67,936★** |
+| `PFAS` | **2,596** | PFA 3D-printer toolheads, **P**ortable **F**ormat for **A**nalytics, Romanian sole-trader tax calculators, `PFASST`, `pfastq-dump` |
+| `RoHS` | **483** | **population genetics — "runs of homozygosity"**, `hapROH`, `ROHSA` |
+
+**Against the plane's largest permissive determination artefact (3★), `apache/echarts` alone is 22,645:1** —
+larger than pass 89's 13.4:1 and pass 99's 65:1, and unlike pass 101's ∞ the denominator here is real.
+Meanwhile the obligation's own words: `"restricted substances list"` **0** · `"candidate list" chemical`
+**0** · `"full material disclosure"` **0** · `SCIP ECHA` **0** · `"substance of very high concern"` **1** ·
+`IPC-1752` **2**. 🥇 **Recipe in `P183`: census the statute's vocabulary, never the acronym.**
+
+### `T41-4` The state publishes its own CODE here — 7 of the top 10 `comptox` repos are `USEPA/*`
+
+🔴 **And four of six government on-plane artefacts have NO licence file at 15 paths × 2 branches**
+(`USEPA/CompTox-ExpoCast-httk` 32★, `USEPA/CompTox-ToxRefDB` 29★, `USNISTGOV/NISTPFAS`, plus the
+**eSDScom standard schema** `esdscom/sdscom-xml` 30★). **The state publishes the data and the code and
+withholds the permission** — the inverse of what an engagement assumes on hearing "the regulator publishes
+it openly." **20 of 46 repos probed this pass are unlicensed.**
+
+**Verification:** 46 distinct GitHub URLs, **46/46 re-verified ALIVE by `git ls-remote` AFTER writing**;
+**2/2 invented controls DEAD**; and one genuine near-miss caught before publication — **`PubChem/pubchempy`
+is DEAD**, the live package is `mcs07/PubChemPy`.
+
 ## 2026-12-13 — pass 40: the Apache length constant is broken by the Apache licence's own instructions, and a 56-row MIT constant is retired by reimplementing its own recipe
 
 **Plane:** denied-party / export-control screening — the **match**, not the list. Foundations in

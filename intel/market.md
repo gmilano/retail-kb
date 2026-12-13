@@ -1763,6 +1763,40 @@ duty, opposite open-source posture, and the variable is what the vendor sells.**
 2025 Americas AI-retail market value, with generative ahead of predictive and **agentic still early**. The
 screening buyer is **trade compliance and the general counsel's organisation**, not the CMO's — and on this
 plane the agentic framing is a liability argument, not a growth argument.
+
+#### Added 2026-12-13 (pass 41) — restricted substances: the patchwork IS the product, and six states moved on one day
+
+**The mandate, dated.** PFAS restrictions and reporting duties took effect **2026-01-01** in **Colorado,
+Connecticut, Maine, Minnesota, Vermont and Washington**, alongside **Illinois**'s prohibition on specified
+products with intentionally added PFAS and **New York**'s children's-product ban. Later in the clock: **New
+York's carpet ban from 2026-12-31**, **Washington's annual PFAS reporting due 2027-01-31**, and
+**California tightening textiles from 100 → 50 ppm** total organic fluorine. **New Mexico** has a proposed
+**PFAS warning-label** rule that would be **broader than any existing state law**; **New Jersey S.1042** was
+signed in January 2026 with a delayed schedule. California **Prop 65** covers **900+** chemicals. Importers
+of products subject to mandatory safety standards face **electronic certificates of compliance at entry**.
+
+🥇 **The opportunity, and it is specific to this region: nobody is paid to make the patchwork coherent.**
+Illinois reaches products whose **container** has intentionally added PFAS — a rule that cannot be evaluated
+from a product record at all, only from a **packaging** record. **A determination service that answers
+per-state, per-product-category, per-date, over both the product AND its packaging, has no open competitor
+and no single commercial product that covers all of it.** Sell the **router** (`compose/patterns.md`
+`P187`), not a lookup.
+
+🥇 **Second opportunity — the obligation type differs from EMEA's and that is the whole sale.** North
+America's duty is predominantly a **warning label** (Prop 65) and a **state report**; EMEA's is a **filing
+to a regulator** (SCIP). **One determination engine, two completely different output artefacts.** A client
+pitched a "compliance dashboard" gets neither.
+
+⚠️ **Supply, measured:** the **only** platform-native determination artefact in open source anywhere is
+[`TrellisCommerce/magento-proposition-65-compliance`](https://github.com/TrellisCommerce/magento-proposition-65-compliance)
+— **3★, MIT** (1,080 B byte-verified) — for **one state's warning rule**. The federal government publishes
+substantial code (**7 of the top 10 `comptox` repositories are `USEPA/*`**) but it is **hazard science**, and
+🔴 **`USEPA/CompTox-ExpoCast-httk` (32★), `USEPA/CompTox-ToxRefDB` (29★) and `USNISTGOV/NISTPFAS` have NO
+licence file at 15 paths × 2 branches.**
+
+🔴 **Citability warning (`G41-3`): Minnesota's reporting deadline is reported as BOTH 2026-07-01 and
+2026-09-15 across four sources. Do not put either in a deck.** Same for Connecticut's 2026-07-01
+advance-notification date, which rests on a single source.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3763,6 +3797,41 @@ at **€240–320bn** of European value over five years, while TCS finds only **
 using AI for autonomous decision-making — and the EU AI Act's **Article 50** transparency duties have
 applied since **2026-08-02**. **MEA, inside EMEA in the closed vocabulary: no screening-specific
 open-source tier was found at any star level. An informed gap, not a foundation.**
+
+#### Added 2026-12-13 (pass 41) — restricted substances: the revision is DEAD, enforcement is the budget, and the duty is a FILING
+
+**The mandate, dated.** The Commission **shelved the comprehensive REACH revision**: the Commissioner told
+Parliament on **2026-04-27** that REACH would not be opened "at this point," and no legislative proposal had
+been published as of **2026-10-09**. ⇒ 🥇 **The spend moved from *prepare for a new regulation* to *survive
+enforcement of the existing one*** — stated priority is **customs controls and market surveillance**.
+ECHA's **REF-12** project reportedly found **1 in 3** substances in imported mixtures lacked registration
+and **16%** of inspected restricted substances were non-compliant. The **SVHC Candidate List** stands at
+**253 entries** (34th update: n-hexane and BPAF); **SCIP notification** is owed where an article contains
+**> 0.1% w/w** of a Candidate List substance, with the February additions due **2026-08-04**. Member-State
+enforcement is itself inconsistent, which is a design constraint, not a footnote.
+
+🥇 **The opportunity: this is the only region where the deliverable is a FILING, and that changes who buys.**
+A SCIP notification requires the **component tree** — it cannot be produced from a storefront record. ⇒
+**The buyer is whoever owns the PIM/PLM and the supplier-declaration process, not the e-commerce team**
+(`verticals/solutions.md`, pass 41). 🔴 **The most common engagement failure on this plane is scoping an
+EMEA SCIP duty onto a commerce platform that has no bill of materials.** If the client's PIM has no BoM,
+the honest first deliverable is the BoM.
+
+🥇 **Second opportunity — enforcement-era evidence.** With the revision dead and customs the priority, the
+sellable artefact is the **dated evidence record** (`compose/patterns.md` `P184`): *what did the Candidate
+List say on the day we shipped?* A product assessed against an older list goes non-compliant **with nobody
+touching the product**, and supplier declarations do not refresh themselves.
+
+⚠️ **Supply, measured:** `SCIP ECHA` returns **0 repositories**. `"candidate list" chemical` returns **0**.
+`"substance of very high concern"` returns **1** (a 0★ food-contact R package). The one artefact that
+queries ECHA's Candidate List by CAS number — [`lordmacu/echa-svhc`](https://github.com/lordmacu/echa-svhc)
+— is **0★ and has no licence file.** 🔴 **And the token `ECHA` returns 13,971 repositories of which the top
+ten are entirely Apache ECharts (67,936★).** A buyer searching their own regulator's name finds a charting
+library.
+
+⚠️ **Citability (`G41-2`, `G41-4`): the 34th update's date is contradictory (2026-01-21 vs 2026-02-04) —
+cite "253 entries, 34th update, early 2026" and no day. The REF-12 percentages come from a single vendor
+summary and were NOT confirmed against ECHA.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5665,6 +5734,44 @@ against **two-thirds of retail leaders not expecting customers to let agents pur
 before 2028**. 🥇 **On this plane that gap is the sale: an agent that pays a counterparty is an agent that
 must screen one** (see [Mattbusel/hermes-counterparty](https://github.com/Mattbusel/hermes-counterparty),
 MIT, which frames the duty exactly that way).
+
+#### Added 2026-12-13 (pass 41) — restricted substances: four inventories give four different answers for the same CAS number
+
+**The mandate, dated, and this region moved most recently of the four.** **China** issued mandatory national
+standard **GB 26396-2026** for cleaning products on **2026-04-30**, enforceable **2027-05-01**, replacing the
+previously **voluntary** GB/T 26396-2011 — scope is soap/surfactant products in liquid, powder, bar, tablet
+and paste form, with existing stock sellable to end of shelf life. **GB 30000.7** is under revision to align
+with **UN GHS Revision 11**, and new-substance registration has moved under the **Ecological and
+Environmental Code** rather than MEE Order No. 12. **Japan** designated **117 PFHxS-related substances** as
+Class I Specified Chemical Substances by ministerial ordinance of **2026-04-17**, with manufacture, import
+and use banned from **2026-06-17**; chlorpyrifos, MCCP and long-chain PFCA were also designated under
+**CSCL**, and **G Biz ID** became required for electronic Small Amount / Low Tonnage applications from the
+fourth FY2026 batch. **Korea**'s **K-REACH** has required only a **notification** (not a full registration)
+for new chemicals in the **0.1–1 tonne** band since **2025-01-01**, and its Enforcement Decree was amended
+to improve joint-registration dispute resolution.
+
+🥇🥇 **The opportunity, and it is the sharpest statement of this plane's economics anywhere in the world:
+`IECSC` (China), `CSCL` (Japan) and `K-REACH` (Korea) are SEPARATE INVENTORIES. A substance cleared in one
+is NOT cleared in another.** The compliance question is therefore *per-jurisdiction inventory membership for
+this exact CAS number* — **a pure join against three corpora that no single vendor consolidates and no open
+project touches.** This is `R41-1` in its purest observable form: **an exact key, three disagreeing
+authorities, zero open supply, and an answer that cannot be inferred — only looked up.**
+
+🥇 **Second opportunity: a mandatory standard replacing a voluntary one is a dated reformulation event.**
+GB 26396-2026's **2027-05-01** enforcement date, with stock relief, is a 17-month runway in which every
+cleaning-product SKU sold into China must be re-assessed. **That is a scoped, dated, countable engagement**
+— and the GHS Rev 11 alignment means the hazard **classification** changes too, not just the limits.
+
+⚠️ **Supply, measured:** no APAC-specific open tier was located at any star level. The one on-plane artefact
+in the region's languages is [`duding-engicool/skill-eu-reach-expert`](https://github.com/duding-engicool/skill-eu-reach-expert)
+(**1★, NO licence**), a Chinese-language REACH skill which **self-describes as deliberately not accessing EU
+sources** — i.e. a secondary-source oracle by design. 🔴 **An informed gap, not coverage: searches returned
+the regulations but no repositories implementing them.**
+
+⚠️ **Citability: the China and Japan dates come from regulatory-consultancy newsletters (CIRS, ChemLinked,
+Eurofins, enviliance), not from SAMR/MEE/METI primary texts, which do not resolve from this session
+(`G41-1`).** The GB standard numbers and the 117-substance count are consistent across three independent
+secondary sources, which is the strongest corroboration available here.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -7732,6 +7839,49 @@ from **15%** a year earlier; **38%** of LATAM companies have implemented generat
 generate measurable economic value; and a Google Cloud / R/GA study found **80% of major LATAM e-commerce
 platforms show critical deficiencies** in technical performance and AI adoption. **That 80% is the
 integration opportunity this plane plugs into.**
+
+#### Added 2026-12-13 (pass 41) — restricted substances: the region is PRE-PLATFORM, and that is precisely the opportunity
+
+**The mandate, dated.** **Brazil's Law 15.022/2024** created a **National Inventory of Chemical
+Substances**: substances manufactured or imported at **≥ 1 tonne/year**, alone or in mixtures, must be
+registered. **As of January 2026 the implementing regulations remain in DRAFT**, the registration platform
+is under development and expected operational **~late 2027**, with a registration window of roughly **three
+years** after. Obligations fall on Brazilian manufacturers and importers but reach the whole supply chain,
+including foreign companies whose substances enter the market. For consumer products specifically, **CONAMA
+Resolution 516 of 2026-07-08** sets national restrictions on hazardous substances in **electrical and
+electronic equipment** — 🥇 **a RoHS analogue, and the most directly retail-relevant substance rule in the
+region.** **PL 3169/2026** is pending and would require **endocrine-disruptor labelling** for products
+aimed at babies, children and pregnant women. **Mexico** reclassified pseudoephedrine, norpseudoephedrine,
+GBL and GHB as controlled substances (General Health Law amendment, January 2026, effective **2026-07-14**)
+and is **eliminating Erythrosine (Red No. 3 FD&C, SIN 127)** from permitted food colorants with a
+**24-month** reformulation and sell-through window. An April 2026 change granted a **10-year** data
+protection period for new agricultural chemicals.
+
+🥇🥇 **The opportunity is a timing asymmetry no other region offers: the obligation is law and the platform
+does not exist yet.** A client with a Brazilian catalogue has **roughly 18 months before the registry
+opens** and then a three-year window. **The deliverable now is a substance inventory the client does not yet
+have — ≥1 t/y screening across their own BoM — which is useful immediately for EMEA and APAC and becomes the
+Brazilian filing when the platform opens.** 🥇 **One piece of work, three regions, and the Brazilian clock
+is the forcing function that justifies the budget.** Nothing else on this plane sells that way.
+
+🥇 **Second opportunity: CONAMA 516/2026 is a RoHS analogue, so the EMEA work ports.** A client already
+answering EU RoHS for EEE has most of the determination logic; what changes is the **list version and the
+jurisdiction row**, not the engine — exactly what `R41-1` predicts. **Price it as a corpus extension, not a
+project.**
+
+⚠️ **Supply, measured — and this region is the thinnest of the four, as predicted (`41-P9`).** No
+LATAM-specific open-source substance-compliance project was found at any star level. The single artefact
+with a Spanish-language on-plane description is
+[`lordmacu/echa-svhc`](https://github.com/lordmacu/echa-svhc) (*"Consulta la Candidate List (SVHC) de ECHA
+por número CAS"*) — **0★, NO licence file**, and it targets the **EU** list, not a LATAM one. 🔴 **An
+informed gap: searches in both English and Spanish returned regulation and consultancy coverage, and zero
+repositories.**
+
+🔴 **Citability (`G41-5`): no Mexican general chemical inventory or consumer-product substance-restriction
+regime was located at all** — only the three sector-specific changes above. Brazil's "late 2027" platform
+date and three-year window come from **one** consultancy source and should be treated as directional.
+Sources also disagree on bill numbering for the pending labelling bill; **cite the existence of the regime,
+never an article number.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -9942,3 +10092,88 @@ owners → `eaf9b7a559ea` @ 859**; **3 Apache files / 3 owners → `a7c8f46f9b2f
 source-available and truncated-licence repos appear **only** in code spans or in explicitly labelled
 "do not import" rows. **Zero third-party code EXECUTED — 25th consecutive pass, it is policy. Zero outward
 actions: 0 issues, 0 PRs, 0 comments.**
+
+## Market size — pass 41 addendum
+
+**The definition problem again, and this time it is 2.2× inside one category.** No EHS-or-chemical-specific
+sizing was obtainable; the nearest categories, 2026 figures:
+
+| scope | 2026 estimate | forecast | source |
+|---|---|---|---|
+| **Product compliance software** | **$1.42B** | $3.62B by 2035 | MarketResearchIntellect |
+| **Product compliance software** | **$2.1B** | $5.55B by 2035 | MarkWide Research |
+| **Product compliance management software** | **$3.06B** | $6.1B by 2034 | MarketIntelo |
+| Compliance software (all categories) | **$15.9B** | $42.8B by 2033 | HTF Market Report |
+| Compliance software (all categories) | **$40.8B** | $74.1B by 2031 | Mordor Intelligence |
+| Compliance software (all categories) | **$40.8B** | $119B by 2034 | Research and Markets |
+
+⚠️ **The narrow category spans 2.2× ($1.42B → $3.06B) and the broad one 2.6× ($15.9B → $40.8B) for the SAME
+year.** All are paid-report press figures with differing scopes and base years, none verified against
+filings. 🥇 **Use the SPREAD as the finding, exactly as pass 3 did for retail media (8×): quote a range and
+name the definition, or quote nothing.** For a client conversation the useful number is not the TAM — it is
+that **product compliance is ~5–8% of the compliance-software market**, i.e. a specialist budget, not an
+IT-wide one.
+
+**The structural fact that matters more than the sizing.** The **Verdantix Green Quadrant (2025)** named six
+leaders — **3E, Assent, Benchmark Gensuite, SAP, Sphera and UL Solutions** — and described the market as
+🥇 **"heavily commoditized."** Consolidation continued through 2026: ⚠️ **Assent reportedly completed its
+acquisition of iPoint on 2026-07-09 and 3E reportedly acquired Yordas Group in July 2026 — both from
+competitor-marketing pages, uncorroborated by the companies (`G41-8`).** 3E markets **500+ regulatory lists
+and 350,000+ substances**; Sphera pairs BOMcheck with a **November 2026 PPWR declaration tool**.
+
+🥇🥇 **The commercial read, and it is the sellable one.** A commoditised content market plus `R41-1`'s
+finding that **the engine is a join** means the incumbent's moat is **100% content**. ⇒ **Switching cost is
+a data migration, not a reimplementation — the cheapest competitive displacement on any compliance plane
+this KB has measured.** And the adoption data says the buyer is already stuck: Inspectorio's *State of
+Supply Chain 2026* reports **40%** of retail supply-chain leaders actively using AI (**up from 24%** two
+years earlier), **more than half** rating compliance strain at **4 of 5**, and names **data quality** — not
+model capability — as the primary obstacle. ⚠️ *Vendor-published survey; directional only (`G41-9`).*
+
+## Regional-insert pointer — pass 42
+
+The pass-41 regional opportunity blocks live **inside** `## Opportunities by region`, one `####` block at
+the **end** of each of the four `###` region sections:
+
+| region | block |
+|---|---|
+| North America | `#### Added 2026-12-13 (pass 41) — restricted substances: the patchwork IS the product…` |
+| EMEA | `#### Added 2026-12-13 (pass 41) — restricted substances: the revision is DEAD…` |
+| APAC | `#### Added 2026-12-13 (pass 41) — restricted substances: four inventories…` |
+| LATAM | `#### Added 2026-12-13 (pass 41) — restricted substances: the region is PRE-PLATFORM…` |
+
+🔧 **For pass 42:** `^## Opportunities by region$` must be anchored with `grep -nE` and the **`$`**. It
+occurs **exactly once**; the loose substring occurs **many** times, and a substring anchor would corrupt the
+file. Insert **bottom-up** (LATAM first) so earlier line numbers stay valid, then **verify each block by
+walking UP to its `### ` region heading** rather than trusting the line number you inserted at. That check
+is four lines of Python and it is the only thing standing between this file and a mis-filed region.
+
+## Citability & gaps — pass 41 addendum
+
+🔴🔴 **ELEVENTH consecutive pass with no primary regulator reachable.** `echa.europa.eu`, `oehha.ca.gov`,
+`comptox.epa.gov`, `eur-lex.europa.eu` and `pfas-1.itrcweb.org` **all fail DNS from this session**. **Every
+statutory figure in the four regional blocks above is SECONDARY** — regulatory-consultancy newsletters, law
+firm alerts and vendor briefings. On this plane that is unusually costly, because the entire finding is
+*which substance is on which list on which date*. 🥇 **One allow-listed host — ECHA's Candidate List page —
+would convert the majority of this pass's regional content from secondary to primary, and it is the single
+cheapest environmental improvement available to this KB.**
+
+**Do not put these in a deck:**
+
+| item | why |
+|---|---|
+| The SVHC 34th-update **date** | contradictory: **2026-01-21** vs **2026-02-04** (`G41-2`). Cite "253 entries, 34th update, early 2026" |
+| **Minnesota's** PFAS reporting deadline | contradictory: **2026-07-01** (2 sources) vs **2026-09-15** (2 sources) (`G41-3`) |
+| **Connecticut's** 2026-07-01 advance-notification date | single source |
+| ECHA **REF-12** figures (1-in-3 unregistered, **16%** non-compliant) | single vendor summary, not confirmed against ECHA (`G41-4`) |
+| **Mexico's** general chemical inventory | 🔴 **does not appear to exist / was not located** (`G41-5`) — an informed gap, not coverage |
+| Brazil's platform date (**~late 2027**) and 3-year window | one consultancy source; directional |
+| The pending Brazilian labelling bill's **article numbers** | source numbering disagrees; cite the regime's existence only |
+| `msds-chain-mcp`'s **"23 watch lists / 10 regions"** | unverified, and its own tool count disagrees across directories (21/22/23/25) (`G41-6`). Its **MIT licence IS** byte-verified |
+| **Assent/iPoint**, **3E/Yordas** acquisitions | competitor-marketing pages only (`G41-8`) |
+| The **Verdantix** six-leader list | **2025** edition, a year stale, via a gated vendor landing page (`G41-9`) |
+
+✅ **What IS primary and citable from this pass:** every repository URL (**46/46 verified ALIVE by
+`git ls-remote` after writing, 2/2 invented controls DEAD**), every licence byte length and `sha256₁₂`
+(read directly from `raw.githubusercontent.com`), every `total_count` in the token census, and the two
+repository farms — including `SynomosAI`'s **self-declared** placeholder status, quoted from its own README.
+**The code measurements are first-hand; the law is not.**

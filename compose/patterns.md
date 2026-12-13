@@ -6806,3 +6806,159 @@ better-attested one — reimplement both recipes and run them on the same bytes.
 function and thirty seconds, and it retired a constant carried in 56 rows. 🔴 **A digest exists only to be
 reproducible; one that cannot be reproduced from its own published recipe is decoration, however many rows
 cite it.**
+
+## Pattern 182 — The restricted-substance determination service, built as a JOIN and not as an engine
+
+**When:** a client sells a physical catalogue into more than one jurisdiction and must answer *is this SKU
+legal here today, and what must I declare?*
+
+**Why this shape:** `R41-1` (`intel/trends.md` §2). The matching key is the **CAS Registry Number** — exact,
+canonical, check-digitable. There is **no inference step**, so there is **no engine to buy or build**: the
+whole product is a *corpus + a join + an audit trail*. Spending an engagement on a matcher here is spending
+it on nothing.
+
+**Concretely — every component below was byte-verified in `repos/foundations.md` this pass:**
+
+1. **Key layer.** [`molshape/CASRegistryNumbers`](https://github.com/molshape/CASRegistryNumbers) (5★,
+   **MIT**, 1,069 B) for validation and normalisation; if the datastore is Postgres, add
+   [`rapodaca/cas_number`](https://github.com/rapodaca/cas_number) (2★, **MIT**, 1,057 B) so the key is a
+   **column type** and the join is enforced by the database. **Reject un-normalised CAS RNs at ingestion —
+   on an exact-key plane every defect is a key defect.**
+2. **Document ingestion.** [`astepe/sds_parser`](https://github.com/astepe/sds_parser) (35★, **MIT**,
+   1,067 B) as the permissive baseline; [`CrucibleSDS/tungsten`](https://github.com/CrucibleSDS/tungsten) +
+   [`silicon`](https://github.com/CrucibleSDS/silicon) (7★/4★, both **MIT**) if you want a parser/API pair.
+   ⚠️ **Do NOT link `khoivan88/find_sds` (55★) into a client product — it is GPL-3.0** (35,149 B verified).
+   Use it as an operator tool behind a process boundary, or reimplement its CAS→SDS lookup.
+3. **Chemistry layer, only if you need structure.** [`rdkit/rdkit`](https://github.com/rdkit/rdkit)
+   (3,739★, **BSD-3-Clause**, 1,580 B at `master/license.txt`). **Most restricted-substance work never needs
+   it** — the obligation is keyed on CAS, not structure. Reach for RDKit only for **PFAS**, where the
+   definition is **structural** (a perfluoroalkyl moiety), not a finite list, and a CAS join is therefore
+   *incomplete by construction*. 🥇 **This is the one place on the plane where an engine is genuinely
+   required, and it is also the place where the state's own code helps:** `USNISTGOV/NISTPFAS` publishes a
+   suspect-screening structure list, 🔴 **unlicensed — read it, do not vendor it.**
+4. **The corpus, which is the actual deliverable.** Build a per-jurisdiction table keyed on CAS RN with a
+   `valid_from` date: ECHA Candidate List (**253 entries**), REACH Annex XVII, California Prop 65 (**900+**),
+   the six US state PFAS regimes effective **2026-01-01**, RoHS Annex II, Brazil's **CONAMA 516/2026** for
+   EEE, and the four APAC inventories (**IECSC / CSCL / K-REACH**, which disagree by design).
+5. **The audit trail.** Every answer must carry *which list, which version, which date*. See `Pattern 184`.
+
+**What you are selling:** not a determination engine — **a maintained corpus with a dated join and an
+evidence record.** Price it as data operations, not as software.
+
+## Pattern 183 — Use the obligation's own vocabulary to size a plane, and never the acronym
+
+**When:** deciding whether an open-source floor exists before promising one to a client.
+
+**The failure this prevents** is measured, not hypothetical. On this plane the four acronyms a buyer knows
+return **101,613 repositories** and **0 of 40** top-ten results are on-plane:
+
+| what the buyer searches | repos | reality |
+|---|---|---|
+| `REACH` | 84,563 | the English verb |
+| `ECHA` | 13,971 | Apache ECharts, 67,936★ |
+| `PFAS` | 2,596 | PFA printer parts, Portable Format for Analytics |
+| `RoHS` | 483 | runs of homozygosity (genetics) |
+
+| what the OBLIGATION says | repos |
+|---|---|
+| `"substance of very high concern"` | **1** |
+| `"restricted substances list"` | **0** |
+| `"candidate list" chemical` | **0** |
+| `"full material disclosure"` | **0** |
+| `SCIP ECHA` | **0** |
+
+**The recipe:** take the phrase **the statute itself uses**, quote it, and census that. Then run the
+`R35-2` top-ten probe on any token returning more than ~500 results. **A plane's real size is what its legal
+vocabulary returns; an acronym measures the rest of the world.**
+
+## Pattern 184 — The dated-list evidence record, for a duty where the answer changes without your product changing
+
+**When:** any obligation whose reference list is amended on a schedule you do not control.
+
+**Why:** the SVHC Candidate List moved to **253 entries** in early 2026; the **SCIP** notification deadline
+for those additions was **2026-08-04**. A product assessed against an older list is non-compliant **without
+anybody editing the product or the code.** 🥇 **The defect is in the SNAPSHOT, not in the logic** — and
+supplier declarations do not refresh themselves.
+
+**Build:**
+- Store every determination as `(sku, cas_rn, jurisdiction, verdict, list_id, list_version, assessed_at)`.
+- Make `list_version` a **foreign key to a corpus snapshot you retain**, not a string.
+- On every corpus update, **re-run the join and diff the verdicts** — the output a client needs is *"these
+  41 SKUs changed status on this date"*, which no vendor dashboard gives them for their own catalogue.
+- Keep the **superseded** snapshot. The evidence you need in an enforcement action is what the list said
+  *when you shipped*, which is why `Pattern 179`'s regenerated-conformance idea applies here unchanged.
+
+⚠️ **Cite "253 entries, 34th update, early 2026" and never a specific day — the day is contradictory across
+sources (`G41-2`).**
+
+## Pattern 185 — The three-probe farm gate, because one probe finds nothing
+
+**When:** before any repository enters a KB, a deck, or a dependency list. **This pass found 151
+manufactured repositories that every single-probe gate passes.**
+
+| probe | command | finds |
+|---|---|---|
+| 1. description cluster | compare descriptions **across owners** | `media`'s `dorm-*` (6 repos, 6 owners, 1 paraphrase) |
+| 2. **owner listing** | `gh api -X GET search/repositories -f q='owner:<name>'` | 🥇 **`genkidesu7` — 105 repos, `agentic-star-<domain>-<task>-agent`, all MIT, all created in 9 days, all 0–1★** |
+| 3. **README read** | `curl -s raw.githubusercontent.com/<repo>/<branch>/README.md` | 🥇🥇 **`SynomosAI` — 46 repos whose READMEs say *"Status: RESERVED (placeholder · open for adoption) … awaits a qualified operator … to fill in real rules"*** |
+
+🔴 **Run all three. A valid MIT licence, a live `git ls-remote`, a push this quarter and an on-plane
+description are satisfied by all three farm classes.** The licence check, the liveness check and the star
+floor are **all** blind to them.
+
+⚠️ **And both farms are built one repo per industry** — energy, healthcare, automotive, financial,
+education, technology, enterprise, media, retail. **This is a fleet-wide gate, not a retail one.**
+
+## Pattern 186 — Probe a licence by its FIRST TOKEN, never by its length
+
+**Replaces** the byte-count floor the fleet has carried since `media` pass 101.
+
+**The defect, measured this pass:** `raw.githubusercontent.com` returns **at least two** failure bodies —
+the canonical **14-byte** `404: Not Found`, and an **HTML rate-limit page of ~1,523 B**. A `>200 B` floor
+accepts the second. 🔴 **And 1,523 B is exactly the length this fleet recorded for BSD-3-Clause**, so the
+floor does not merely fail — **it fails toward a plausible, publishable, wrong licence.**
+
+```
+# WRONG — what the fleet has been doing
+n=$(curl -s -o f -w '%{size_download}' "$url"); [ "$n" -gt 200 ] && echo "licence found: ${n}B"
+
+# RIGHT — assert the CONTENT
+n=$(curl -s -o f -w '%{size_download}' "$url")
+head -c 200 f | grep -qiE '(MIT|Apache|BSD|GNU|ISC|Mozilla|Creative Commons|Copyright)' \
+  && echo "licence: ${n}B $(sha256sum f | cut -c1-12)" \
+  || echo "NOT A LICENCE BODY (${n}B) — 404, rate limit, or HTML"
+```
+
+**Two further rules this pass earned:**
+- **A `NOASSERTION` badge on a `LICENSE.md` is a formatting artefact, not a licensing fact** (`R41-4`,
+  2/2: a `# MIT License` Markdown heading defeats GitHub's detector). **Read the bytes; it recovered
+  canonical MIT twice, once for the US federal government.**
+- **Keep the case variants.** `rdkit/rdkit` (3,739★) resolves only at lowercase **`master/license.txt`**.
+  Pass 40 implemented this errand and measured it firing 0/38; **it fired here on the plane's biggest
+  repository.** Generalise to `LICENSE|LICENCE|License|license` × `""|.txt|.TXT|.md|.MD` × `main|master`.
+
+## Pattern 187 — Sell the per-jurisdiction retention and divergence router, not the lookup
+
+**When:** pitching this plane across regions. **Why:** the four regions do not merely differ in thresholds
+— **they disagree about what the answer IS**, which is the same shape `media` `Pattern 336` found for
+geolocation, reproduced on substances.
+
+| region | the question it asks | what the client owes |
+|---|---|---|
+| **EMEA** | *is this substance on the Candidate List above 0.1% w/w?* | a **SCIP notification** to ECHA + Art. 33 information duty — **a filing, not a label** |
+| **North America** | *does this state ban or require reporting for this substance in this product category?* | **six-plus different state answers**, one of which (Illinois) reaches the **container**, and a **warning label** (Prop 65) rather than a filing |
+| **APAC** | *is this substance on THIS jurisdiction's inventory?* | **IECSC / CSCL / K-REACH give three different answers for the same CAS RN** |
+| **LATAM** | *is it registered in a platform that does not exist yet?* | Brazil: inventory registration at ≥1 t/y, **implementing regs still draft, platform ~late 2027** |
+
+🥇 **The deliverable is a router over one pure determination call**: `(cas_rn, jurisdiction, product_category,
+concentration, date) → {verdict, obligation_type, filing_target, evidence_ref}` where **`obligation_type`
+is the field that differs**, not the verdict. A product that returns only *compliant / non-compliant* is
+unsellable in three of four regions.
+
+🥇 **And the cross-regional sales line that follows from `R41-1`:** because the determination is a join and
+not an engine, **a client's incumbent vendor's moat is 100% content** — so the switching cost is a data
+migration, not a reimplementation. **That is the cheapest competitive displacement available on any
+compliance plane this KB has measured.** The Verdantix 2025 Green Quadrant called this market *"heavily
+commoditized"* across six leaders (3E, Assent, Benchmark Gensuite, SAP, Sphera, UL Solutions) — and
+consolidation continued through 2026 (⚠️ Assent/iPoint and 3E/Yordas, both vendor-sourced, `G41-8`).
+**Commoditised content + a trivial engine = the buyer is paying for list maintenance. Price against that.**
