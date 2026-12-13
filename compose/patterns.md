@@ -7978,3 +7978,119 @@ copyright lines — i.e. they were copies of one file, not six independent speci
 The extended case-variant list that `media` pass 101 paid for with a published false absence **cost nothing
 here and found nothing** — one file sat at `LICENSE.txt`, none required an uppercase extension. 🥇 **Keep the
 extended list anyway: it is free, and the failure it prevents is published-grade.**
+
+## Pattern 217 — The statutory-schema extractor: build the Item schema, not the dataset, because the law wrote the schema for you
+
+**When to use it.** A client needs to read franchise disclosure documents at scale — a lender underwriting
+franchise loans, a multi-brand franchisee group doing diligence, a broker, a private-equity buyer of a
+franchisor. **Not** for a franchisor producing one: that ends in a lawyer's signature (`Pattern 219`).
+
+**Why it works here and nowhere else on this plane.** The US FDD's **23 Items are prescribed by rule**. You
+are handed a fixed, ordered, named schema by the regulator — which is the single rarest and most reusable
+asset this KB has found on any retail compliance plane. Every on-plane repository hand-rolls extraction and
+**none of them publishes the schema**.
+
+**Wire it exactly like this.**
+
+1. **Acquire** — only from the limbs that publish. California **DFPI DocQnet**, Minnesota **CARDS**,
+   Wisconsin **DFI**, Indiana **SoS** publish filed FDDs free; Korea's KFTC publishes the 정보공개서 minus
+   trade secrets; Australia's register publishes **profile fields, not the document**. ⚠️ **A brand absent
+   from a state database is not unregistered** — it may simply not be registered *there*. Search by legal
+   entity, not brand.
+2. **Defeat the format** — [docling-project/docling](https://github.com/docling-project/docling) (71,925★
+   **MIT**) as the front end, [datalab-to/marker](https://github.com/datalab-to/marker) (41,252★
+   **Apache-2.0**) as the fallback on scanned filings, and
+   [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) (10,965★ **MIT**) for the Item 19 and Item 20
+   **tables**, which are the two Items anyone actually wants and both are tabular. 🔴 **Do not reach for
+   [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF) or [Zipstack/unstract](https://github.com/Zipstack/unstract)
+   without checking: both are AGPL-3.0.** 🔴 **Do not reach for
+   [opendatalab/MinerU](https://github.com/opendatalab/MinerU) without reading its licence file — it is in
+   `R49-3`'s `NOASSERTION` class.**
+3. **Segment by Item**, not by page. The Item headings are prescribed, so a heading classifier over the 23
+   known labels beats any generic chunker, and it is the piece worth open-sourcing because it is the schema.
+4. **Retrieve and answer** — [run-llama/llama_index](https://github.com/run-llama/llama_index) (53,252★
+   **MIT**) or [langchain-ai/langchain](https://github.com/langchain-ai/langchain) (150,746★ **MIT**).
+5. **Expose as MCP**, following the only two permissive artefacts on the plane:
+   [outis-co/franchisedata-mcp](https://github.com/outis-co/franchisedata-mcp) (**MIT**) and
+   [CLNS-KR/FRNC](https://github.com/CLNS-KR/FRNC) (**MIT**).
+
+**What to borrow and what to leave.** Read
+[athm793/muf-database-builder](https://github.com/athm793/muf-database-builder) for its approach — FDD parse
+**plus 5-state Secretary-of-State owner enrichment** is the right architecture and it names the publication
+mechanism in its own description — but 🔴 **it is unlicensed, and the parent it claims to fork
+(`Vatsal-Kumar-Singh/muf-database-builder`) no longer exists.** Same for
+[AJFR0/lendy-franchise-credit-risk](https://github.com/AJFR0/lendy-franchise-credit-risk) (the lender shape,
+unlicensed) and [CarlosCandamil/FDD-OCR](https://github.com/CarlosCandamil/FDD-OCR) (unlicensed). **Study,
+do not import.**
+
+⚠️ **Price it against the commodity.** `franchisedata.io` and `franchisedepth` already sell this answer
+(2,485 brands). **You are not competing with them on coverage.** You win only where the client's question is
+*their own* — a specific lending book, a specific territory, a specific 12 brands — or where provenance must
+be auditable to a filing. **Say that in the proposal, or lose to a USD data subscription.**
+
+## Pattern 218 — The publication triage, run before anyone scopes a compliance build
+
+**The question `R49-1` lets you answer in one meeting:** *will there be open source to start from?* Two
+checks, in this order, and both are cheap.
+
+1. **Is the artefact public?** If a regulator receives it and nobody else may read it, the permissive tier is
+   ~0 and will stay 0. **Measured this pass:** Canada 0, France 0, Mexico 0, Spain 0 (register repealed 2018),
+   Brazil 1 repository and **unlicensed**. Measured at pass 48: the confidential safety report, **0**.
+2. **Is it EXPENSIVE to read?** This is the check nobody runs, and it decides the answer.
+   - **Published as structured fields** ⇒ no parser needed ⇒ 🔴 **no tier.** Australia's register is
+     mandatory, enforced with civil penalties, and has **zero repositories**.
+   - **Published as a document a human must wade through** ⇒ ⇒ **a tier of extractors appears.** The US
+     publishes 200-page PDFs and has ~13.
+   - **Published as a machine-readable file** ⇒ the repository *becomes* the artefact rather than a tool over
+     it (`media` pass 101's geofeeds; pass 42's government tariff repo).
+
+**How to use the answer, commercially.**
+
+| Triage result | What exists | What to sell |
+|---|---|---|
+| Confidential | nothing | evidence assembly and audit trail (`Pattern 216`) — the buying trigger is an enforcement letter, not a deadline |
+| Public + structured | nothing, and nothing is needed | integration, not extraction. **Do not quote a parser.** |
+| Public + costly to read | hand-rolled extractors at 0–1★ | the schema and the pipeline (`Pattern 217`) |
+| Public + machine-readable | the data itself, as repos | curation and freshness |
+
+🥇 **Why this beats the previous version of the heuristic.** Pass 48's `R48-1` said *public ⇒ code*. That
+predicts an Australian tier, and Australia has none. **Publication is necessary; cost of reading is what
+creates the supply.** Check both and you stop quoting extraction work for registers that need none.
+
+## Pattern 219 — Read-side only: never ship software that produces a pre-contractual disclosure document
+
+**The rule.** On this plane, build for whoever **reads** the document. Never for whoever **writes** it.
+
+**Why, in measurements rather than caution.** The on-plane census is **13 readers and 0 writers** — not one
+permissive repository on earth helps a franchisor produce the document it is legally obliged to produce. That
+is not a gap in the market; it is the market telling you something.
+
+**What the writing side actually carries.** Delivery periods differ per jurisdiction and are hard deadlines
+whose breach unwinds the deal: **14 days** (US federal rule, Ontario, Korea), **20 clear days** (France,
+art. L330-3), **10 days** (Brazil), **30 days** (Spain and Mexico per secondary sources — ⚠️ both disputed,
+see `G49-4`/`G49-5`). Ontario gives the franchisee **60 days** to rescind on deficient disclosure. In Brazil a
+defective COF exposes the franchisor to **nullification, restitution and damages**. Australia's register
+carries **civil penalties**, and the ACCC has taken penalties from Harvey Norman and OPSM franchisor entities
+over register breaches.
+
+🔴 **A tool that assembles that document takes on a liability no fee covers, in a document whose defects are
+measured in rescission rights.** And the periods are not even stable across sources, so your own date
+arithmetic is the first thing to be wrong.
+
+**What you may safely build on the writing side, and it is narrow:**
+
+- **A deadline calculator that outputs a date and cites its rule** — and refuses to compute where the KB has
+  recorded a source conflict, rather than guessing (`G49-4`, `G49-5`).
+- **A register-lifecycle tracker** for Australia only, because that limb is genuinely clocked: profile
+  confirmation **before the 14th day of the 5th month after financial-year end** (14 November on the
+  Australian FY), the disclosure document updated separately by **31 October**, and the ACCC's **new
+  submission form applying from 30 March 2026**. ⚠️ **Sources disagree on whether the full document must be
+  uploaded at all (`G49-3`) — build the tracker so that question is a configuration value, not an assumption
+  compiled into it.**
+- **A completeness checklist against the 23 prescribed Items** — which flags an *absence*, and never drafts
+  the content.
+
+🥇 **The line, stated so it survives a sales conversation: we automate reading the document and tracking the
+clock. The document itself is signed by a lawyer, and nothing we ship changes that.**
+
+**Noise series #206.**

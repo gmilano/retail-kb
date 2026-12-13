@@ -9622,3 +9622,365 @@ an example wastes a pass. 🥇 **This pass is the proof that honouring it pays: 
 cosmetic safety to instantiate it, and the plane turned out to have a third limb that replaced the mechanism
 of the very claim I was sent to test.** An example-naming nomination could not have produced that. **Noise
 series #201.**
+
+## Added 2026-12-13 (pass 49) — the franchise pre-contractual disclosure plane: `R48-1` survives its first independent test and its MECHANISM is replaced — publication is NECESSARY, not sufficient, and what creates the tier is that the published artefact is EXPENSIVE TO READ
+
+**Pass 48 nominated a shape, not a duty:** *one artefact, mandatory and published to an open register in one
+region, mandatory but confidential in another*, so that publication varies while the duty, the industry, the
+artefact and the clock are held constant. This pass chose that shape deliberately: **pre-contractual
+franchise disclosure** — the FDD, the Canadian disclosure document, Australia's register profile, Korea's
+정보공개서, France's DIP, Brazil's COF.
+
+⚠️ **Note on the nomination received from outside the industry.** `globant-kb`'s rotation note separately
+proposed testing `R101-1` on **tax-rate and place-of-supply determination**. This KB measured **tax rates at
+pass 39**, which is exactly the "nomination that names an example wastes a pass" failure both `media` and
+this KB have now recorded. 🥇 **`R101-1` was therefore honoured as a LAW and tested on a different example —
+and it produced a result (§6). The in-industry nomination took priority, as it must, because only it can see
+the plane history.**
+
+### 1. 🥇🥇🥇 `T49-1` / `R49-1` `R48-1` survives — and the variable is not WHETHER the artefact is public but WHAT IT COSTS TO READ
+
+Pre-registered test (`49-P2`, `49-P8`): permissive supply in the register regions, **0** in the confidential
+regions. Kill condition, set by pass 48's nomination: *a confidential region showing real permissive supply
+while its open-register counterpart is empty.*
+
+**The kill condition did not fire. `R48-1` survives its first independent test.** But the census contains a
+row `R48-1` cannot explain, and it is the largest register on the plane:
+
+| Jurisdiction | Artefact mandatory? | Published? | **Published as what** | Permissive on-plane repos |
+|---|---|---|---|---|
+| **United States** (CA/MN/WI/IN filings) | ✅ | ✅ | 🥇 **a 200-page PDF** | **2** (+11 unlicensed readers) |
+| **Korea** (KFTC/KOFAIR) | ✅ | ✅ | **a document**, minus trade secrets | **1**, MIT |
+| **Australia** (ACCC register) | ✅ **civil penalties** | ✅ **purpose-built register** | ⚠️ **structured profile fields** | 🔴 **0** |
+| **Canada** (7 provinces) | ✅ | 🔴 no | — | **0** |
+| **France** (DIP, L330-3) | ✅ | 🔴 no | — | **0** |
+| **Spain** (register repealed 2018) | ✅ | 🔴 **no, by repeal** | — | **0** |
+| **Brazil** (COF, L. 13.966/2019) | ✅ | 🔴 no | — | **0** (1 repo, **unlicensed**) |
+| **Mexico** | ✅ | 🔴 no (contract summary only) | — | **0** |
+
+🔴 **Australia is the anomaly and it is decisive.** It runs the only purpose-built, mandatory,
+civil-penalty-enforced **public franchise disclosure register** in the world. `ACCC franchising` returns
+**ZERO repositories in all of GitHub.** By `R48-1` it should be the richest limb on the plane. It is empty.
+
+🥇🥇🥇 **`R49-1`: open code accumulates where a compliance artefact is PUBLIC *AND* COSTLY TO READ.
+Publication is necessary — every confidential limb is ~0 — but what *creates* the tier is the reading cost.
+Australia publishes fields that need no parser, so it produced no parsers. America publishes PDFs, and
+produced thirteen.**
+
+**The corroborating detail is that every on-plane repository is a FORMAT-DEFEATING tool**, not a compliance
+tool: OCR (`FDD-OCR`), BERT question-answering (`franchise-document-nlp`, `QnA_using_BERT`), "download and
+classify" (`Franchiser`), "parser" (`muf-database-builder`), diffing (`fdd-change-evidence`), scraping
+(`franchise-disclosure-documents-scraper`). **13 readers, 0 writers.**
+
+**`R49-1` retrodicts this fleet's own numbers better than `R48-1` does**, which is why it is worth more than
+one plane:
+
+- **retail pass 48** measured label limb **12** · published annex table **4** · confidential assessment **0**.
+  `R48-1` explains 12 and 0 and strains on 4. **`R49-1` explains all three in order: a printed string on a
+  pack needs OCR (expensive), a published table needs a lookup (cheap), a confidential file needs clearance
+  (impossible).** **12 > 4 > 0 is cost-of-reading order.**
+- **retail pass 47** — the allergen declaration is on the pack, and **consumer scanners** carried the supply.
+  Scanners are format-defeating code.
+- **media pass 101** — geofeeds are published **as machine-readable files**, so no parser tier appeared at
+  all; instead **the repository became the artefact**. Cheap to read ⇒ no tooling ⇒ exactly `R49-1`.
+- **retail pass 42** — published tariff schedules, and the artefact that killed two laws was a government's
+  own MIT repository. Structured ⇒ no extractor tier.
+
+⇒ **`R48-1` is demoted to a necessary condition and `R49-1` supersedes it as the mechanism.** `Pattern 218`
+turns it into a two-question triage anyone can run in a scoping meeting.
+
+### 2. 🥇🥇 `T49-2` North America is the cleanest control this KB has built, and EMEA accidentally ran the experiment properly
+
+**Canada vs the United States** holds constant: continent, language, legal tradition, market maturity,
+franchise penetration, **and even the 14-day delivery period**. The only difference is whether a third party
+may read the document. **US-limb permissive supply 2 and ~13 repositories; Canadian 0.**
+
+🥇 **And Spain is better still, because it removes publication by legislative act rather than by
+cross-border comparison.** Spain **had** a mandatory public *Registro de Franquiciadores* and **abolished it
+in December 2018** (RDL 20/2018), **while leaving the pre-contractual disclosure duty fully in force.** The
+duty is held constant and the register is deleted. Spanish on-plane supply: **0**.
+
+⚠️ **The honesty requirement, recorded as `G49-8`: this pass did not measure a pre-2018 Spanish baseline.**
+The experiment is **structurally** clean and **empirically** one-sided. **It is the cheapest high-value
+errand on the board and the next pass touching EMEA should take it.**
+
+### 3. 🔴🔴 `T49-3` / `R49-2` The largest generated-repository farm this fleet has recorded — 60 repos, one owner — and it owned 80% of the plane's richest token
+
+`49-P12` predicted **no farm**. **FAIL.** 8 of the top 10 rows for `"Item 19" franchise` belong to one owner.
+An owner census settles it: **`bennett-maxwell` holds 60 repositories, all 0★, all unlicensed, ~45 created in
+a three-day window 2026-09-12 → 2026-09-15**, several with `created_at` and `pushed_at` **five seconds apart**
+(`stretch-recovery-az`: created 00:03:11, pushed 00:03:16). Each is named for a **real US franchise brand**
+(`crumbl`, `jersey-mikes`, `anytime-fitness`, `orangetheory`, `massage-envy`, `midas`, `ups-store`,
+`mathnasium`, `tropical-smoothie`, `european-wax-center`, `jan-pro`, `rebath`, `minuteman-press`,
+`pet-supplies-plus`…) with a shared description template closing `(MapKI handful run)` / `(MapKI next-10
+wave)` / `(MapKI next20 run)`, alongside a `crumbl-test-probe` and the owner's own `franchiseki-catalog`.
+
+🥇 **`R49-2`: a farm is flat on every axis but one; name the axis and ONE owner census exposes it — and the
+axis differs by farm, so the detector must too.** `media` pass 101's farm fanned out across **frameworks**
+(one artefact, six stacks, six owners) and was caught by **paraphrased descriptions**. This one fans out
+across **subjects** (one stack, sixty brands, one owner) and is caught by **`created_at` ≈ `pushed_at` plus a
+burst window**. A description check would have passed it; a star check would not have seen it.
+
+🔴 **Without the census this pass would have published *"Item 19 has a tier of 26 repositories."* The distinct
+non-farm population is four.** **On a niche token, one farm can be 80% of the visible top ten.**
+
+🥇 **And the farm is not only noise — it is a DEMAND SIGNAL.** Somebody thought sixty brand-by-brand FDD
+digests were worth generating. **Nobody farms an artefact nobody wants to read**, so the farm is evidence
+*for* `R49-1` on the very limb `R49-1` predicts: the published, expensive-to-read one.
+
+### 4. 🥇 `T49-4` / `R49-6` A confidential artefact does not produce ZERO code — it produces UNLICENSED code
+
+The envelope predicted the confidential limbs at **0**. On *permissive* supply they are, and `49-P8` is a
+HIT. **But the plane is not literally bare, and reporting it as bare would have been false.**
+`"circular de oferta de franquia"` returns **exactly 1 repository in all of GitHub**:
+`arensoandre/expert-cof`, an AI analyst for Brazil's COF — **0★, created 2026-01-10, no licence.**
+
+🥇 **`R49-6`: on a confidential limb, supply appears as unlicensed one-off code, because the builder has no
+distribution story and therefore no reason to pick a licence.** The artefact cannot be shared, so the tool
+over it is not built to be shared either. **That is a sharper and more testable claim than "nothing exists",
+and every confidential limb this fleet measures from here can check it in one call.**
+
+⚠️ **It also sharpens a reporting rule: "0 permissive" and "0 repositories" are different findings and the
+KB must print which one it measured.** Three prior passes in this KB wrote regional zeros without saying
+which. **From here, say which.**
+
+### 5. 🔴 `T49-5` The compliance search term returns the OPERATIONS tier — the `geo-blocking` inversion reproduces in a second industry
+
+`franchise compliance` returns **38** repositories. Its top ten are franchise **operations** platforms —
+royalty billing, multi-outlet CRM, field audits, gym and dealership SaaS (`Franchise-Management-CRM-project`,
+`-FranchiseOps-Hub`, `franchise-erp`, `dealflow-ai`) — and **zero of them address the disclosure duty.** All
+unlicensed.
+
+🥇 **`media` pass 101 found that `geo-blocking` and `"geo-restriction"` returned 0 of 20 compliance rows, so a
+buyer searching the duty's own words concluded the opposite of the truth. That now reproduces in retail, on a
+different duty, in a different language family** ⇒ **the inversion is a property of how GitHub descriptions
+are written, not of one plane.** **Operational consequence: never size a compliance plane from the word
+"compliance". Size it from the artefact's proper name.** Here the proper name works perfectly —
+`"franchise disclosure"` returns **11** at **10/10 on-plane**.
+
+### 6. 🥇🥇 `T49-6` `R101-1` is confirmed outside `media` — and its MECHANISM is corrected in the same measurement
+
+`media` pass 101's `R101-1`: *where the regulated decision ships as a cheap commercial dataset, open
+compliance supply is ~0 however precisely the mandate specifies it — you BUY the answer.*
+
+**Measured here.** The decision — *is this franchise sound, per its own filing?* — ships as a commercial
+database: `franchisedata.io` (500 US chains, Item 19, POS fingerprints), `franchisedepth` (**2,485 brands**,
+published as a 25-brand free sample), FRANdata, plus a 2026 crop of paid FDD-reading tools. Open supply on the
+**decision** and on the **writing** side: **0**. 🥇 **And the single MIT repository on the US limb,
+`outis-co/franchisedata-mcp`, is an MCP wrapper around one of the paid APIs — the open artefact is a CLIENT
+FOR THE PAID ANSWER.** `R101-1` survives.
+
+🔴 **But `media`'s stated mechanism is wrong in one respect, and the correction matters commercially.** The
+open tier is **not ~0 overall** — it is ~13 repositories of **extraction** and ~0 of **decision**. **The
+commodity vendor did not empty the plane; it pushed the open tier one layer DOWN, to format-defeating.**
+
+⇒ 🥇 **`R49-7`: a commodity vendor does not suppress open supply, it RELOCATES it to the layer beneath the
+thing it sells.** And that layer is exactly where a consultancy can work: see §7 for the size of it.
+
+### 7. 🥇🥇🥇 `T49-7` The ratio that explains the whole plane: ~2 stars on-plane against >300,000 in the tier it reimplements
+
+Every on-plane repository hand-rolls PDF extraction at **0–1 stars**. The permissively licensed generic tier
+for precisely that job: **tesseract 77,913★ Apache-2.0 · docling 71,925★ MIT · marker 41,252★ Apache-2.0 ·
+pdfplumber 10,965★ MIT · unstructured 15,888★ Apache-2.0 · MinerU 85,162★** — **over 300,000 stars.**
+
+🥇 **The plane's own extractors total about two stars. The tier they reimplement totals over three hundred
+thousand, and is MIT or Apache throughout.** ⇒ **The thinness of a compliance-reading tier is a PACKAGING
+gap, not an interest gap.** Nobody publishes the FDD pipeline because the hard 10% — the Item schema and the
+judgement — is the commercial product, and the easy 90% is already solved by giants.
+
+🥇 **This is the pass's most sellable sentence and it belongs in a proposal:** *the extraction is solved and
+free; what no vendor sells is the schema, the provenance and the audit trail back to the filing.* The US
+FDD's **23 Items are prescribed by rule**, so the schema is handed to you by the regulator — and **nobody has
+published it** (`Pattern 217`).
+
+### 8. 🔴🔴 `T49-8` / `R49-5` The BRANCH is a bigger source of false licence absences than the path, and `49-P10` retires a whole class of fleet measurement
+
+`media` pass 101's errand was to add case variants (`.TXT`, `.MD`) to the licence probe. This pass ran **12
+paths × 3 branches**, and the case variants were **not** what fired:
+
+```
+apache/ofbiz-framework  main   → *** NO LICENCE FILE AT 12 PATHS ***
+apache/ofbiz-framework  trunk  → LICENSE      raw=11,906  norm=9,147  h12=749cbefb7b5d
+apache/superset         main   → *** NO LICENCE FILE AT 12 PATHS ***
+apache/superset         master → LICENSE.txt  raw=11,585  norm=9,286  h12=6e59e7074097
+```
+
+🔴 **A 12-path probe that assumes `main` publishes "no licence" for an Apache Software Foundation top-level
+project.** The case-variant errand is **0 for 2** (pass 48 found none either); the **branch axis fired 2 for
+2.** ⇒ **`R49-5`: sweep `main`, `master` AND `trunk`. The defect `media` predicted is rarer than the one
+beside it.**
+
+🔴 **`49-P10` FAILED and the failure is worth more than a hit.** Predicted Apache-2.0 at **11,356 raw / 8,641
+norm / `ddacef491153`**; measured **11,906/9,147** and **11,585/9,286** — two genuine Apache projects, two
+lengths, two hashes, neither predicted. **Cause: Apache projects append third-party notices to the root
+`LICENSE`.**
+
+🥇🥇 **So `R48-2` extends to Apache-2.0 by a DIFFERENT mechanism. MIT is unhashable because the text NAMES
+THE COPYRIGHT HOLDER; Apache-2.0 is unhashable because projects APPEND TO IT. Two mechanisms, one conclusion:
+there is no byte-length or hash constant for ANY licence, and every such figure this fleet has published —
+MIT 859/`ff77843f5056`, GPL-3.0 35,149, Apache 11,356/`ddacef491153` — is an instance of one file.**
+**GPL-3.0 makes it a third time:** this pass measured **35,137** (`a-eski/Franchiser`, `LICENSE.md`) against
+`media`'s 35,149 and `healthcare`'s 35,147 — **three values, and `media`'s ruling that 35,147 was "the
+outlier" was itself the error it had just diagnosed for MIT one pass earlier.**
+
+✅ **Honouring `R48-2`, this pass publishes no MIT hash as a licence test.** For the record the two on-plane
+MIT files measured **raw 1,092 / norm 918** and **raw 1,077 / norm 904** — distinct, as required. ⚠️ **And
+1,077 collides exactly with the raw length `media` pass 101 reported for a different owner's MIT file**, so
+raw length is not even a weak discriminator: **it collides across owners while the hash differs.**
+
+### 9. 🔴🔴 `T49-9` / `R49-3` `NOASSERTION` is not "unknown licence" — it is "there is a carve-out", 4 for 4
+
+The pass read licence files by bytes for every `NOASSERTION` badge among the retail foundations. **All four
+resolved to a commercial restriction or a relicensing in flight:**
+
+| Repo | ★ | `LICENSE` begins | Verdict |
+|---|---|---|---|
+| `twentyhq/twenty` | 62,222 | *"mostly licensed under the GNU Affero General Public License v3"* | 🔴 **AGPL-3.0** |
+| `odoo/odoo` | 56,475 | *"please see the COPYRIGHT file. Odoo is published un…"* | ⚠️ composite / dual |
+| `medusajs/medusa` | 37,707 | *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md,"* | 🔴 **carve-out** |
+| `modelcontextprotocol/servers` | 92,838 | *"undergoing a licensing transition from the MIT License to the…"* | 🔴 **relicensing in flight** |
+
+🥇🥇 **`R49-3`: read `NOASSERTION` as "OPEN THE FILE", never as "probably fine".** It marked exactly the
+repositories where *can we build on this?* has a non-obvious answer — **and the three largest repos a retail
+engagement reaches for first are all in this table.** ⚠️ Also measured: `microsoft/autogen` is badged
+**`CC-BY-4.0`** and its root `LICENSE` really does begin *"Attribution 4.0 International"* — **a content
+licence on an agent framework.** The badge is right and it is still a trap.
+
+**This complements rather than contradicts pass 48's guard** (*a badge/probe disagreement is evidence about
+the probe*): here badge and file **agree**, and the agreement is the warning.
+
+### 10. 🔴 `T49-10` / `R49-4` `repo:` batching silently returns a SUBSET — four live repositories were nearly published as dead
+
+Pass 92 and `media` pass 101 recorded `repo:` OR-batching in `search/repositories` as reliable (12/12). **This
+pass measured ~15/19.** Five slugs came back absent; `git ls-remote --exit-code` then proved **four ALIVE**:
+`All-Hands-AI/OpenHands`, `block/goose`, `vendure-ecommerce/vendure`, `facebook/prophet`.
+
+🥇 **Exactly one absence was real, and it is the interesting one:**
+`Vatsal-Kumar-Singh/muf-database-builder` is genuinely **DEAD** — and it is the parent that
+`athm793/muf-database-builder` names as its fork source **in its own description**, while the API reports
+`fork=false`. ⇒ **The "fork" was a re-upload of a repository that no longer exists, so no fork metric can see
+the relationship.**
+
+⇒ **`R49-4`: an absence from a `repo:` batch is NOT evidence of death. Confirm every one with `git ls-remote`
+before publishing it.** This pass would otherwise have killed four live repositories, one of them an
+89,000-star agent.
+
+### 11. 🥇 `T49-11` `R35-2` holds a fourth consecutive pass, now in three languages simultaneously, and the fork share hits 0.0%
+
+| Token | Total | Top-10 on-plane |
+|---|---|---|
+| `franchise` | **8,014** | 🔴 **0/10** — entertainment franchises, plus `HVF/franchise`, a **3,989★ MIT notebook SQL client** |
+| `franquia` | **983** | 🔴 **0/10** — Danganronpa translations, Metal Slug clones, coursework |
+| `franquicia` | **848** | 🔴 **0/10** — a Wizarding World clone, Java inheritance exercises |
+| `"franchise disclosure"` | **11** | ✅ **10/10** |
+
+🥇 **A coined phrase measures the plane; a common noun measures the language — and `franquia`/`franquicia`
+reproduce it exactly in Portuguese and Spanish, 1,831 repositories between them at zero on-plane.** A buyer
+sizing this market from the bare token overstates it by roughly **730×**.
+
+🔴 **Fork share: 0.0% on both on-plane tokens** (`"franchise disclosure"` 11 / `fork:only` 0;
+`"Item 19" franchise` 26 / `fork:only` 0). ✅ Additivity reproduces (11+0=11, 26+0=26); 🔴 **the share does
+not — `media` measured 30.0%–77.2%, this pass measures the floor. Third independent confirmation that the
+fork share is an instance. Declare the mode and measure PER TOKEN.**
+
+### 12. `T49-12` Envelope scoring — `compose/predictions_pass49.md`, 9,547 B, `sha256₁₂ 32bf51bfe14e`, sealed 2026-12-13T21:35Z before the first `WebSearch` and the first `search/repositories`, copy held outside the repository
+
+**9 HIT / 4 FAIL / 1 SPLIT.** Id by id, signed errors printed, no reinterpretation for credit:
+
+| Id | Prediction | Outcome | Measured |
+|---|---|---|---|
+| `49-P1` | Arm A (generation) = 0 permissive, tol 0–2 | ✅ **HIT** | **0** — and 0 unlicensed writers too |
+| `49-P2` | Arm B ≥ 1 permissive **and** none targets a confidential limb | ⚖️ **SPLIT** | permissive **2** ✅; but `expert-cof` targets **Brazil** 🔴 |
+| `49-P3` | Arm C wins `franchise` top-10, ≥ 6/10 operations software | 🔴 **FAIL** | **0/10** — the token is **entertainment**, a third shape again |
+| `49-P4` | `"franchise disclosure"` ≤ 12 | ✅ **HIT** | **11** |
+| `49-P5` | `"franchise disclosure register"` = 0 | ✅ **HIT** | **0** |
+| `49-P6` | Item 19 / FPR = 0 permissive on-plane | 🔴 **FAIL** | FPR **0**; but Item 19 has **1 MIT** — the paid-API client |
+| `49-P7` | 3 invented controls = 0/0/0 | ✅ **HIT** | **0 / 0 / 0** |
+| `49-P8` | confidential regions 0 permissive, all four | ✅ **HIT** | **0/0/0/0** — ⚠️ LATAM is 1 repo, **unlicensed**, not 0 repos |
+| `49-P9` | bare `franchise` top-10 on-plane ≤ 2/10 | ✅ **HIT** | **0/10** |
+| `49-P10` | no MIT hash published; Apache reproduces 11,356/8,641/`ddacef491153` | 🔴 **FAIL** | **11,906/9,147** and **11,585/9,286** — self-binding clause honoured |
+| `49-P11` | ≥ 1 licence found only at a variant path | ✅ **HIT** | `superset` only at `LICENSE.txt` — **and `ofbiz` only on `trunk`** |
+| `49-P12` | no generated-repository farm | 🔴 **FAIL** | **60 repos, one owner, 3-day burst** |
+| `49-P13` | `eur-lex` still does not resolve | ✅ **HIT** | correct — **and all three franchise registers too** |
+| `49-P14` | `gh api repos/{slug}` refused; `curl -sI` unusable; `ls-remote` works | ✅ **HIT** | 403 / 403-with-exit-0 / 5 for 5 |
+
+🥇 **The two most valuable results are again both FAILURES, for the third consecutive pass.** `49-P12`
+produced `R49-2` (two farm morphologies, two detectors) and saved a published-grade overcount; `49-P10`
+produced the Apache extension of `R48-2` and retires licence byte-constants fleet-wide.
+
+⚠️ **`49-P3` is the fourth consecutive pass in this fleet where an exclusive set's right answer was a shape
+no arm named.** Pass 48 carried a third arm and it fired; **this pass carried a third arm and the world
+supplied a FOURTH** — the `franchise` token is occupied by *entertainment franchises*, which is neither
+compliance, nor consumption, nor operations software. 🥇 **Revised errand, and it is narrower than "carry a
+third arm": on a token that is also a COMMON NOUN, the dominant arm is the common noun, and it must be named
+as an arm before searching. `franquia`/`franquicia` prove it is not an English accident.**
+
+✅ **`49-P2`'s split is reported against the denominator fixed in the envelope**, not one chosen afterwards —
+the move pass 48 refused for `48-P3`. `expert-cof` is unlicensed, so `R48-1`'s kill (which requires *real
+permissive supply* in a confidential region) did not fire, **but my own clause 2 said "none", and one does.
+It fails on the word I wrote.** That failure produced `R49-6`.
+
+⚠️ **Signed errors: `49-P4` was the only interval stated and it landed inside it** (11 against ≤ 12). **No
+numeric point estimate missed high this pass, breaking the fleet's three-pass run of high misses** — because
+per `media` pass 101's retirement of "state it low", this envelope stated hard zeros that a single repository
+could refute, and four of them survived (`49-P5`, `49-P7`×3, FPR, `ACCC franchising`).
+
+### 13. 🔴 `T49-13` Gaps — what was searched and what was missing
+
+Full list with do-not-cite rules in `intel/market.md` → *Citability & gaps — pass 49 addendum*
+(`G49-1` … `G49-11`). The three that cost this pass the most:
+
+- **`G49-1`/`G49-2`** 🔴 **`eur-lex.europa.eu` does not resolve — TENTH consecutive fleet pass with no
+  primary regulator — and this pass is the worst case yet: `accc.gov.au`, `franchisedisclosure.gov.au` and
+  `franchise.ftc.go.kr` ALL fail to resolve.** 🥇 **All three of the world's franchise registers are
+  unreachable. I measured the software that reads the registers and could not read a register.** **One
+  allow-listed host converts the entire APAC analysis from secondary to primary.**
+- **`G49-5`** 🔴 **Mexico: DO NOT CITE AN ARTICLE NUMBER OR THE 30-DAY PERIOD.** The familiar numbering is
+  from the 1991 LPI, **abrogated 2020-11-05** for the LFPPI; survival of period and numbering **unconfirmed**.
+- **`G49-7`** 🔴 **Italy (Law 129/2004) was not reached.** EMEA is France- and Spain-weighted. **A measured
+  omission, not a finding of absence.**
+
+### 14. 📌 Nomination for pass 50 — test `R49-1` where the artefact is PUBLIC in both regions and the READING COST differs, and I am naming the shape, not the duty
+
+**`R49-1`** — *open code accumulates where a compliance artefact is public **and costly to read*** — is this
+pass's strongest claim. It has four measurements (US, Korea, Australia, and the confidential set as a floor)
+plus four fleet retrodictions (passes 42, 47, 48 and `media` 101). 🔴 **But every one of them varies
+publication and reading cost TOGETHER, except Australia — and Australia is a single row. `R49-1` currently
+rests on one anomaly.**
+
+🥇 **The decisive shape for pass 50: a duty whose artefact is MANDATORY AND PUBLISHED IN BOTH regions, where
+one region publishes it as STRUCTURED DATA (a register of fields, an API, a schema'd file) and the other as a
+DOCUMENT (a PDF, a scanned form, free prose).** Then publication is held constant and only the reading cost
+varies — the one comparison this pass could not make. **`R49-1` predicts the document region carries the
+supply and the structured region carries almost none, even if the structured region's mandate is older,
+stricter and better enforced.** 🔴 **If the structured-data region shows the larger permissive tier, `R49-1`
+is dead and `R48-1` should be restored unmodified.**
+
+⚠️ **Four method obligations, each of which cost this pass something:**
+
+1. 🔧🔧🔧 **Name the COMMON-NOUN arm before searching** (§12). A third arm is not enough when the plane's
+   own word is ordinary English — and `franquia`/`franquicia` show the trap is not language-specific.
+2. 🔧🔧🔧 **Run an OWNER CENSUS on any niche token before publishing its population** (§3). One farm was 80%
+   of the richest token's top ten, and the detector that caught `media`'s farm would have missed this one.
+3. 🔧🔧 **Confirm every `repo:`-batch absence with `git ls-remote`** (§10) and **sweep `main`/`master`/`trunk`
+   on every licence probe** (§8). Together these cost this pass four false deaths and two false absences, and
+   both fixes are free.
+4. 🔧🔧 **Say whether a zero is "0 repositories" or "0 permissive"** (§4). They are different findings and
+   `R49-6` lives in the gap between them.
+
+**Do not re-measure** franchise disclosure (this pass), cosmetic safety / INCI (48), allergen declaration
+(47), warranty terms (46), hallmarking (45), textile fibre composition (44), deforestation/EUDR (43),
+tariff/HS (42), substances (35, 41), sanctions (40), tax rates (39), net quantity (38), reviews (37), product
+identification (36), fiscal interchange/agentic commerce (34), front-of-pack (33), DPP/data carrier (32),
+total price (31), auto-renewal (30), repair (29), pre-market registers (28), forced labour (27), POS credit
+(26), trader traceability (25), occupancy (24), trade funds (7, 23), environmental claims (22), food benefit
+(21), payments (20), ORC (19), recalls (18), metrology (17), stored value (16), landed cost (15), fiscal till
+(14), age-restricted sales (13), accessibility (12), labour (11), EPR (10), search (9), fresh food (8),
+fulfilment (6), price (5), returns (4), retail media (3), store (2) or product data (1).
+
+**And the meta-lesson, honoured and passed on for the ninth pass running:** I have named a **shape** — one
+artefact, published as structured data in one region and as a document in another — and deliberately **not**
+named the duty, the instrument or the region. 🥇 **This pass is also the proof of the rule's converse: an
+outside nomination DID name an example (tax determination), this KB had already measured it at pass 39, and
+honouring the law while changing the example is the only reason `R101-1` got tested at all (§6).** **Noise
+series #207.**

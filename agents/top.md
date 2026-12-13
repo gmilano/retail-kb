@@ -3709,3 +3709,84 @@ thin **a single university assignment is the entire visible population**.
 ⚠️ Sources disagree on ACP's authorship (Stripe's own docs say Stripe + OpenAI + Meta; Vercel's page says
 OpenAI + Stripe) and a third standard (UCP) overlaps both. **The protocol layer is still the least settled
 part of the agentic-commerce stack — do not quote a single-vendor attribution as settled fact.**
+
+## Pass 49 — the franchise pre-contractual disclosure plane: the whole agent population is an EXTRACTOR, and the generic extractor tier it should sit on is 40,000× larger
+
+**Plane:** the disclosure document a franchisor must hand a prospective franchisee before signing — **FDD**
+(US), **disclosure document** (Canada), **register profile** (Australia), **정보공개서** (Korea), **DIP**
+(France), **COF** (Brazil). Chosen to answer pass 48's nomination: *one artefact, mandatory and published to
+an open register in one region, mandatory but confidential in another.*
+
+### The on-plane agent census — 18 distinct repositories, 2 permissive, 0 of them agents in the composable sense
+
+Every row below is a real repository, verified ALIVE with `git ls-remote` after writing. ⚠️ **Star counts on
+this plane run 0–1. There is no popular artefact to pick; the table is the whole world.**
+
+| Repo | ★ | Licence | What it actually does | Reads which limb |
+|---|---|---|---|---|
+| [outis-co/franchisedata-mcp](https://github.com/outis-co/franchisedata-mcp) | 0 | **MIT** | MCP server over the **commercial** franchisedata.io API — 500 US chains, FDD Item 19, POS fingerprints | US, published (via a paid dataset) |
+| [CLNS-KR/FRNC](https://github.com/CLNS-KR/FRNC) | 0 | **MIT** | Korean FTC franchise disclosure & FDD risk checker — web **+ MCP server** | Korea, published by the KFTC |
+| [a-eski/Franchiser](https://github.com/a-eski/Franchiser) | 1 | GPL-3.0 | Downloads and classifies FDDs | US, published |
+| [madamson1230/franchise-document-nlp](https://github.com/madamson1230/franchise-document-nlp) | 1 | 🔴 none | Extracts fees from 50 FDDs with a BERT QA model | US, published |
+| [CarlosCandamil/FDD-OCR](https://github.com/CarlosCandamil/FDD-OCR) | 0 | 🔴 none | OCR extraction of franchisee data from **"publicly available"** fast-food FDDs | US, published |
+| [athm793/muf-database-builder](https://github.com/athm793/muf-database-builder) | 0 | 🔴 none | FDD parser **+ 5-state Secretary-of-State owner enrichment** | US, published — names the mechanism |
+| [AJFR0/lendy-franchise-credit-risk](https://github.com/AJFR0/lendy-franchise-credit-risk) | 0 | 🔴 none | FDD parsing → explainable credit scoring for **franchise-loan underwriting** | US, published — read by a *lender* |
+| [franchisedepth/franchise-database-sample](https://github.com/franchisedepth/franchise-database-sample) | 0 | NOASSERTION | Free 25-brand **sample** of a 2,485-brand database built from FDDs | US, published — a teaser for a paid product |
+| [AbsoluteAnchor/franchise-disclosure-documents-scraper](https://github.com/AbsoluteAnchor/franchise-disclosure-documents-scraper) | 0 | 🔴 none | Apify actor scraping FDDs | US, published |
+| [miaojunxi77-gif/fdd-change-evidence](https://github.com/miaojunxi77-gif/fdd-change-evidence) | 0 | 🔴 none | Year-on-year FDD change evidence | US, published |
+| [arensoandre/expert-cof](https://github.com/arensoandre/expert-cof) | 0 | 🔴 none | AI analyst for the Brazilian **Circular de Oferta de Franquia** | 🔴 **Brazil — CONFIDENTIAL limb** |
+| [mahithabsl/QnA_using_BERT](https://github.com/mahithabsl/QnA_using_BERT) | 0 | 🔴 none | Answer extraction over an FDD collection | US, published |
+| [dylan326/Most-Popular-Franchise-Disclosure-Documents](https://github.com/dylan326/Most-Popular-Franchise-Disclosure-Documents) | 0 | 🔴 none | Ranks FDDs for a prospective franchisee | US, published |
+
+🥇🥇🥇 **The single most important fact about this table: every row is an EXTRACTOR.** Not one repository
+generates a disclosure document, checks one for completeness, or files one. **13 readers, 0 writers.** The
+duty's own obligation — *produce this document and hand it over* — has **zero** permissive open-source
+supply anywhere on earth.
+
+### 🔴 The 2 permissive rows are both clients of something you must pay for or cannot reach
+
+- `outis-co/franchisedata-mcp` is **MIT, and useless on its own**: it is an MCP wrapper around a
+  **commercial** intelligence API. The licence covers the client, not the data.
+- `CLNS-KR/FRNC` is **MIT and genuinely self-contained**, and it is the best artefact on the plane — but it
+  reads the **Korean** register, whose host does not resolve from this environment (`G49-2`).
+
+⚠️ **So the honest answer to "what can Globant compose here?" is: the schema and the extraction stack, not
+the data.** See `compose/patterns.md` `Pattern 217`.
+
+### The agents a buyer will find instead, and why they are the wrong ones
+
+`franchise compliance` returns **38** repositories. Its top ten are **franchise OPERATIONS** platforms —
+royalty billing, multi-outlet CRM, field audits, gym and dealership SaaS — and **zero** of them address the
+disclosure duty: [Ajar665/Franchise-Management-CRM-project](https://github.com/Ajar665/Franchise-Management-CRM-project),
+[Srikantmodi/-FranchiseOps-Hub](https://github.com/Srikantmodi/-FranchiseOps-Hub),
+[APPNEURAL-ERPs/franchise-erp](https://github.com/APPNEURAL-ERPs/franchise-erp),
+[Nishant27-2006/dealflow-ai](https://github.com/Nishant27-2006/dealflow-ai) — all 🔴 **unlicensed**.
+
+🥇 **This is the buyer-misleading inversion `media` pass 101 recorded for `geo-blocking`, now reproduced in a
+second industry: the compliance search term returns the operations tier.** A buyer who types
+`franchise compliance` into GitHub concludes the plane is served. It is not served at all — it is served for
+a different problem.
+
+### 🔴 The generic tier that these 13 repositories should be built on, and are not
+
+Every on-plane repository is hand-rolling PDF extraction at 0–1 stars. The **permissively licensed** generic
+tier for exactly that job:
+
+| Repo | ★ | Licence | Why it belongs under every row above |
+|---|---|---|---|
+| [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | 77,913 | **Apache-2.0** | the OCR engine `FDD-OCR` reimplements around |
+| [docling-project/docling](https://github.com/docling-project/docling) | 71,925 | **MIT** | layout-aware document → structured output, the correct front end |
+| [datalab-to/marker](https://github.com/datalab-to/marker) | 41,252 | **Apache-2.0** | PDF → markdown/JSON at high accuracy |
+| [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | 10,965 | **MIT** | char/table-level plumbing, right for prescribed Item tables |
+| [run-llama/llama_index](https://github.com/run-llama/llama_index) | 53,252 | **MIT** | retrieval over the extracted Items |
+| [langchain-ai/langchain](https://github.com/langchain-ai/langchain) | 150,746 | **MIT** | orchestration |
+
+🥇🥇 **`R49-1` in one comparison: the plane's own extractors total ~2 stars; the generic extractor tier they
+should stand on totals over 350,000 and is MIT/Apache throughout.** The thin tier is not evidence that
+nobody wants to read the artefact. It is evidence that **the last 10% — the Item-by-Item schema and the
+judgement — is the commercial product**, which is `R101-1` arriving from the opposite direction.
+
+⚠️ **Licence traps measured BY BYTES this pass, not read off a badge.** `NOASSERTION` on the GitHub API did
+**not** mean "unknown" in any of the four cases tested — it meant a carve-out (`R49-3`, `repos/foundations.md`).
+
+**Noise series #203.**

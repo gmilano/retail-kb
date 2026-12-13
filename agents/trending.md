@@ -12,6 +12,60 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 49: the newest thing on the franchise-disclosure plane was created three days ago, and the biggest thing on it is a 60-repository farm with one owner
+
+**Plane:** pre-contractual franchise disclosure (pass 49) — the FDD, the COF, the DIP, the Korean 정보공개서
+and Australia's register profile, chosen to answer pass 48's nomination on publication-vs-confidentiality.
+
+**What is genuinely new this week.**
+[madamson1230/franchise-document-nlp](https://github.com/madamson1230/franchise-document-nlp) (1★, 🔴 **no
+licence**) was **created 2026-12-10 — three days ago**: fee extraction from 50 FDDs with a BERT QA model.
+[NavionAMS/franchise-compliance](https://github.com/NavionAMS/franchise-compliance) was **created
+2026-12-04** and pushed 2026-12-08 — 🔴 **no description, no licence, and nothing to tell you whether it
+concerns disclosure or royalties.**
+[CLNS-KR/FRNC](https://github.com/CLNS-KR/FRNC) (**MIT**, created 2026-11-20, pushed 2026-12-01) is the
+**best artefact on the plane**: a Korean-FTC franchise disclosure and risk checker shipping **as a web app
+*and* an MCP server**, over a register the KFTC publishes by law.
+[AJFR0/lendy-franchise-credit-risk](https://github.com/AJFR0/lendy-franchise-credit-risk) (created
+2026-11-29, 🔴 no licence) is the week's most interesting *shape*: **FDD parsing feeding franchise-loan
+underwriting** — the reader is a **bank**, not a franchisee.
+
+🥇🥇 **The agent-shaped artefact of the week:**
+[outis-co/franchisedata-mcp](https://github.com/outis-co/franchisedata-mcp) — **MIT**, 0★, created 2026-09-30.
+An **MCP server** over `franchisedata.io`: 500 US chains, FDD Item 19, POS hardware fingerprints. It is the
+only composable thing here and ⚠️ **the data behind it is commercial.** The MIT covers the client. **This is
+`R101-1` in miniature: the open artefact is a client for the paid answer.**
+
+### 🔴🔴 The farm, and it is the largest this fleet has recorded
+
+8 of the top 10 rows for `"Item 19" franchise` belong to **one owner**. An owner census settles it:
+**`bennett-maxwell` holds 60 repositories, every one at 0★, every one unlicensed, and ~45 of them created in
+a three-day window 2026-09-12 → 2026-09-15** — several with `created_at` and `pushed_at` **five seconds
+apart** (`stretch-recovery-az`: created 00:03:11, pushed 00:03:16). Each is named for a **real US franchise
+brand** — `crumbl`, `jersey-mikes`, `anytime-fitness`, `orangetheory`, `massage-envy`, `midas`, `ups-store`,
+`mathnasium`, `code-ninjas`, `tropical-smoothie`, `european-wax-center`, `jan-pro`, `rebath`,
+`minuteman-press`, `pet-supplies-plus` — with a shared description template ending `(MapKI handful run)`,
+`(MapKI next-10 wave)`, `(MapKI next20 run)`, plus a `crumbl-test-probe` and the owner's own
+`franchiseki-catalog`.
+
+🥇 **Two farm morphologies now, and they need different detectors.** `media` pass 101's farm fanned out
+across **frameworks** (one artefact, six stacks) and was caught by paraphrased descriptions. This one fans
+out across **subjects** (one stack, sixty brands) and is caught by **`created_at` ≈ `pushed_at` and a burst
+window**. ⇒ **`R49-2`: a farm is flat on every axis but one. Name the axis and one owner census exposes it.**
+
+🔴 **Without that census this pass would have published *"Item 19 has a tier of 26 repositories."* The real
+distinct non-farm population is four.** On a niche token a single farm can be 80% of the visible top ten.
+
+⚠️ **And the farm is not only noise — it is a demand signal.** Somebody thought sixty brand-by-brand FDD
+digests were worth generating. Nobody farms an artefact nobody wants to read.
+
+**Trend read, placed against the general agent market.** The broad 2026 picture is unchanged from pass 48:
+agentic commerce consolidating on two Apache-2.0 protocols —
+[agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol)
+(1,617★) and [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) (3,298★) — while
+verticals stay empty. **This plane's version of empty is specific and new: 13 readers, 0 writers.** Not one
+repository on earth helps a franchisor *produce* the document it is legally obliged to produce.
+
 ## 2026-12-13 — pass 48: the only MCP server on the cosmetic-safety plane is MIT and one star, and the world's entire margin-of-safety agent population is one pharmacy cohort's coursework
 
 **Plane:** cosmetic product safety (pass 48) — the ingredient declaration, the restricted-ingredient annexes,

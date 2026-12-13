@@ -5221,3 +5221,84 @@ the eleventh.**
 ⚠️ **`snktd/cosmreg-gym` carries an Apache-2.0 body at 9,674 B — 1,682 bytes shorter than canonical.** Its
 appendix is missing, so the API reports NOASSERTION. **A truncated licence is a licence question, not a
 licence. Treat as unlicensed until the owner is asked.**
+
+## Pass 49 — `NOASSERTION` is not "unknown licence", it is "there is a carve-out": 4 of 4 resolved to a commercial restriction or an in-flight relicensing
+
+This pass needed a licence answer it could act on, so it read **licence files by bytes** off
+`raw.githubusercontent.com` rather than trusting the GitHub API's `license.spdx_id`. The result is the most
+directly useful thing in the pass for anyone choosing a base platform.
+
+### 🔴 `R49-3` — the four `NOASSERTION` badges, resolved by reading the file
+
+| Repo | ★ | API badge | What `LICENSE` actually begins with | Verdict for Globant |
+|---|---|---|---|---|
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | 62,222 | `NOASSERTION` | *"This project is mostly licensed under the GNU Affero General Public License v3"* (39,965 B) | 🔴 **AGPL-3.0, "mostly"** — network copyleft; the highest-starred repo in this table is the one you can least ship |
+| [odoo/odoo](https://github.com/odoo/odoo) | 56,475 | `NOASSERTION` | *"For copyright information, please see the COPYRIGHT file. Odoo is published un…"* (43,529 B) | ⚠️ **composite**: Community edition vs Enterprise; the root file does not state one licence |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,707 | `NOASSERTION` | *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md,"* (1,402 B) | 🔴 **permissive WITH AN ENTERPRISE CARVE-OUT** — and it markets itself as *"the commerce platform for agents"* |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | 92,838 | `NOASSERTION` | *"The MCP project is undergoing a licensing transition from the MIT License to the…"* (12,227 B) | 🔴 **relicensing IN PROGRESS** on the reference MCP servers |
+
+🥇🥇🥇 **`R49-3`: `NOASSERTION` is a positive signal, not a null.** In 4 of 4 cases it marked precisely the
+repository where *"can we build on this?"* has a non-obvious answer — a carve-out, a dual licence, or a
+licence change in flight. **Read it as "OPEN THE FILE", never as "probably fine".** The three largest repos
+a retail engagement would reach for first are all in this table.
+
+⚠️ **And one badge that is correct and still a trap:**
+[microsoft/autogen](https://github.com/microsoft/autogen) is badged **`CC-BY-4.0`**, and its root `LICENSE`
+really does begin *"Attribution 4.0 International"* (18,650 B). **That is a content licence, not a software
+licence.** Check per-directory licensing before taking code from it.
+
+### The foundations that are clean, with the licence stated as measured
+
+| Repo | ★ | Licence (API) | Role in a retail build |
+|---|---|---|---|
+| [Sylius/Sylius](https://github.com/Sylius/Sylius) | 8,580 | **MIT** | headless commerce on Symfony/API Platform — **the cleanest permissive full platform here** |
+| [saleor/saleor](https://github.com/saleor/saleor) | 23,660 | **BSD-3-Clause** | composable headless commerce API, GraphQL-first |
+| [spree/spree](https://github.com/spree/spree) | 15,889 | **BSD-3-Clause** | DTC/B2B/marketplace, REST + TypeScript SDKs |
+| [solidusio/solidus](https://github.com/solidusio/solidus) | 5,351 | **BSD-3-Clause** | Rails eCommerce framework |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1,183 | **Apache-2.0** | the only genuinely permissive **full ERP** — accounting, orders, inventory |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 42,127 | GPL-3.0 | full ERP; copyleft, viable for hosted delivery |
+| [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | 7,968 | GPL-3.0 | ERP/CRM for SME retail |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | 10,633 | GPL-2.0 | WordPress commerce, enormous installed base |
+
+🥇 **The decision this table makes for you:** if the engagement must ship proprietary extensions,
+**Sylius (MIT) or Saleor/Spree/Solidus (BSD-3) for commerce and OFBiz (Apache-2.0) for ERP**. Odoo, Medusa and
+Twenty are the ones to run past legal first, not the GPL ones — copyleft is at least *legible*.
+
+### The document-extraction tier, which is where this plane's actual value is
+
+| Repo | ★ | Licence | Note |
+|---|---|---|---|
+| [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | 77,913 | **Apache-2.0** | OCR engine |
+| [docling-project/docling](https://github.com/docling-project/docling) | 71,925 | **MIT** | documents → gen-AI-ready structure |
+| [datalab-to/marker](https://github.com/datalab-to/marker) | 41,252 | **Apache-2.0** | PDF → markdown/JSON |
+| [jsvine/pdfplumber](https://github.com/jsvine/pdfplumber) | 10,965 | **MIT** | char/table-level extraction |
+| [Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured) | 15,888 | **Apache-2.0** | document ETL |
+| [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | 85,162 | ⚠️ NOASSERTION | strongest on complex PDFs — **and in `R49-3`'s class, so read the file** |
+| [pymupdf/PyMuPDF](https://github.com/pymupdf/PyMuPDF) | 11,307 | 🔴 AGPL-3.0 | excellent and **copyleft** — a frequent accidental import |
+| [Zipstack/unstract](https://github.com/Zipstack/unstract) | 7,510 | 🔴 AGPL-3.0 | LLM-driven unstructured extraction; same caution |
+
+### Forecasting and recommendation, the retail workhorses
+
+[Nixtla/statsforecast](https://github.com/Nixtla/statsforecast) (5,023★ **Apache-2.0**),
+[Nixtla/neuralforecast](https://github.com/Nixtla/neuralforecast) (4,341★ **Apache-2.0**),
+[unit8co/darts](https://github.com/unit8co/darts) (9,621★ **Apache-2.0**),
+[awslabs/gluonts](https://github.com/awslabs/gluonts) (5,272★ **Apache-2.0**),
+[salesforce/Merlion](https://github.com/salesforce/Merlion) (4,485★ **BSD-3-Clause**, ⚠️ last push 2026-03-11),
+[recommenders-team/recommenders](https://github.com/recommenders-team/recommenders) (22,035★ **MIT**),
+[gorse-io/gorse](https://github.com/gorse-io/gorse) (9,956★ **Apache-2.0**).
+**All permissive; this is the part of the retail stack with no licence problem at all.**
+
+### 🔴 `R49-4` — `search/repositories` with batched `repo:` silently returns a SUBSET
+
+Pass 92 and `media` pass 101 recorded `repo:` OR-batching as reliable (12/12). **This pass measured ~15/19.**
+Five slugs came back from a `repo:` batch as *absent*; `git ls-remote` then proved **four of them ALIVE**:
+`All-Hands-AI/OpenHands`, `block/goose`, `vendure-ecommerce/vendure`, `facebook/prophet`. Exactly one absence
+was real: `Vatsal-Kumar-Singh/muf-database-builder` — **the parent that `athm793/muf-database-builder` names
+as its fork source in its own description, while the API reports `fork=false`. The "fork" was a re-upload of
+a repository that no longer exists.**
+
+🥇 **Guard, and it is free: an absence from a `repo:` batch is NOT evidence of death. Confirm every one with
+`git ls-remote --exit-code` before publishing it.** This pass would otherwise have published four live
+repositories as dead.
+
+**Noise series #204.**

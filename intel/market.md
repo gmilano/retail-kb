@@ -2067,6 +2067,57 @@ the regional AI-retail market at **USD 5.9–6.4 bn in 2026**, ~39% share; anoth
 captured **89.5% of incremental spend in 2026**. ⚠️ **Regulatory picture is fragmented and moving at state
 level**, with federal AI legislation and executive action in flux; data-privacy and AI-audit rules are
 already cited as a growth restraint. **Treat the AI-governance layer as per-state, not national.**
+#### Pass 49 — franchise disclosure: the region with NO federal register produced the world's entire open tier, because it publishes 200-page PDFs
+
+**Region: North America.** One artefact — the pre-contractual franchise disclosure document — and **two
+opposite publication regimes inside one region**, which makes this the pass's internal control.
+
+**United States.** The federal Franchise Rule requires the FDD to be **delivered** to a prospect at least
+**14 days** before signing or payment, and 🔴 **requires no filing with the FTC at all.** But ~14
+"registration states" require filing, and four publish the filings **free and online** — California
+(**DFPI DocQnet**), Minnesota (**CARDS**), Wisconsin (**DFI**), Indiana (**SoS**). ⚠️ Sources disagree on the
+count of registration states ("fourteen" vs "roughly a dozen"), and recent state movement includes
+**Maryland's Franchise Reform Act (effective 2026-10-01)**, **North Dakota dropping its state-specific
+addendum (2026-04-01)** and Nebraska's exemption now referencing the FTC Rule **as it stood 2026-01-01**.
+**No sweeping federal rule change in 2026** per the same commentary (`G49-6` — all secondary).
+
+**Canada.** Seven provinces regulate franchising (ON, AB, BC, MB, NB, PEI, and 🥇 **Saskatchewan's Franchise
+Disclosure Act, in force 2026-06-30** — a brand-new mandate). Disclosure is mandatory **14 days** before
+signing or payment, with a **60-day rescission right** on deficient disclosure. 🔴 **No registry. No filing
+step. Nothing published.**
+
+**Measured state of the open tier: ~13 repositories, 2 permissive, ALL of them readers of the US published
+filings; Canada has ZERO.** Same continent, same artefact, same industry, same 14-day clock — and the limb
+that publishes carries 100% of the supply.
+
+🥇🥇 **Why this region is the sharpest test in the pass.** Canada controls for everything a cross-border
+comparison usually cannot: language, legal tradition, market maturity, franchise penetration, even the
+delivery period. **The only difference is whether a third party may read the document.** That is `R48-1`
+holding on its first independent test — and the US side then shows *why*, because every one of those 13
+repositories is an **extractor** (OCR, BERT QA, "download and classify", "parser") rather than a compliance
+tool. **America's register is a pile of PDFs, and PDFs are what create software** (`R49-1`).
+
+**Opportunity, stated as what can actually be sold here.**
+
+1. 🥇 **The lender/diligence read, not the franchisor build.** The most interesting artefact on the plane is
+   [AJFR0/lendy-franchise-credit-risk](https://github.com/AJFR0/lendy-franchise-credit-risk) — FDD parsing
+   feeding **franchise-loan underwriting**. Banks, SBA lenders and multi-brand franchisee groups have a
+   recurring, auditable, budgeted need to read these filings. **That is the buyer.** (`Pattern 217`)
+2. **The 23-Item schema as the reusable asset.** The Items are prescribed by rule, so the schema is free and
+   stable; nobody has published it. It is the one piece of this plane worth open-sourcing under Globant's
+   name, and it costs a week.
+3. ⚠️ **Compete on provenance, not coverage.** `franchisedata.io` (500 chains) and `franchisedepth` (2,485
+   brands) already sell the dataset, and the only MIT repository on the US limb is a **client for a paid
+   API**. Sell *their own book, audited to the filing* — not a bigger database.
+4. 🔴 **Do not sell FDD *generation*.** 13 readers, 0 writers, and a 60-day rescission right in Ontario
+   (`Pattern 219`).
+
+**Wider regional context for the same engagement.** North America leads AI-retail spend (regional AI-retail
+market estimated at **USD 5.9–6.4 bn in 2026**, ~**39%** share), surveys report generative AI outpacing
+predictive and agentic with **agentic still early**, and retail media is concentrated — two platforms took
+**89.5%** of incremental spend in 2026. ⚠️ **AI regulation is state-level and in flux**; data-privacy and
+AI-audit rules are already cited as a growth restraint. **Treat AI governance as per-state, not national.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4429,6 +4480,60 @@ at **24%**. **Large retailers with real data infrastructure are pulling away fro
 Commission's health domain both fail DNS), for the NINTH consecutive pass across the fleet.** Every statutory
 wording in this section is secondary. **On this plane that is the most expensive it has been, because the
 finding IS the wording.**
+#### Pass 49 — franchise disclosure: the region that DELETED its public register, and the cleanest natural experiment this KB has found
+
+**Region: EMEA.** 🔴 **There is no EU instrument on franchise disclosure at all.** No directive, no
+regulation, no harmonised duty — the obligations are national, in national languages, with no common register.
+**On a plane where every other region has a statute to point at, EMEA's defining feature is the absence of
+one**, and that is itself the finding.
+
+**What the national duties are.** **France** — the *document d'information précontractuelle* (**DIP**) under
+**art. L330-3 Code de commerce**, from law no. 89-1008 of 1989-12-31, handed over with the draft contract at
+least **20 clear days** before signing or any payment; the duty covers *any* contract licensing a brand or
+trade name with an exclusivity commitment, not only franchises. **Spain** — pre-contractual disclosure
+survives, with sources split between **20 and 30 days** (`G49-4`). **Italy** — Law 129/2004 is the
+instrument, ⚠️ **not reached by this pass's searches** (`G49-7`). 🔴 **None of these is filed. None is
+published.**
+
+🥇🥇🥇 **And Spain ran the experiment for us.** Spain **had** a mandatory public *Registro de Franquiciadores*
+and **abolished it in December 2018** (Royal Decree-Law 20/2018; sources differ between 8 and 9 December),
+removing both the registration duty and its sanctions **while leaving the pre-contractual disclosure duty
+fully in force.** Regional registration may survive only for franchisors operating inside a single region.
+
+**Measured state of the open tier: ZERO.** `"document d information precontractuelle"` = **0 repositories in
+all of GitHub.** `franquicia` = **848**, 🔴 **0/10 on-plane** — a Wizarding World clone, Java inheritance
+exercises, a pharmacy ERP. **Spain is the only jurisdiction on earth where the duty stayed and the register
+left, and its open tier went to zero and stayed there.**
+
+🥇 **This is the strongest single data point for `R48-1` in the pass, because it holds the duty constant and
+removes publication by legislative act.** The confound a cross-border comparison can never fully exclude —
+*maybe those countries just write less software* — does not apply to a before/after inside one country.
+⚠️ **Honesty requirement: this pass did not measure a pre-2018 Spanish baseline**, so the experiment is
+*structurally* clean and *empirically* one-sided. **Recorded as `G49-8`, and it is the cheapest high-value
+errand available to the next pass that touches EMEA.**
+
+**Opportunity, stated as what can actually be sold here.**
+
+1. 🔴 **Do not scope a disclosure-reading product for EMEA.** There is nothing to read. The artefact exists
+   in a drawer at the franchisee's lawyer's office. **This is a region where `Pattern 218`'s triage returns
+   "confidential ⇒ sell evidence assembly, not extraction".**
+2. **Sell the 20-clear-days clock, and sell it as a date with a citation.** French *jours francs* arithmetic
+   is unforgiving, the remedy is nullity of the contract, and the practical control is a **dated signed
+   receipt** fixing when the period starts. That is a small, unglamorous, genuinely wanted artefact.
+3. 🥇 **Sell the multi-jurisdiction comparison to franchisors expanding INTO Europe.** A US or Australian
+   franchisor arriving in Europe discovers there is no single duty, that its FDD does not satisfy any of
+   them, and that the periods differ per country. **A per-country delivery-obligation matrix is the
+   deliverable, and it is consulting, not software.**
+4. ⚠️ **Never port a US FDD.** The same warning Brazilian counsel gives applies here.
+
+**Wider regional context for the same engagement.** McKinsey/EuroCommerce size the European retail AI
+opportunity at **€240–320 bn** and name legacy workflows, fragmented data and talent as the barriers to
+scaling. The **EU AI Act** is the live regulatory driver: transparency duties for AI-generated and
+AI-manipulated content and broader governance obligations land in **August 2026** (2 August cited for the
+governance tranche), reaching retailers using virtual models, AI-generated advertising or customer-facing
+AI — **including UK retailers serving EU customers**. ⚠️ **All of this is secondary: `eur-lex.europa.eu` does
+not resolve from this environment for the tenth consecutive fleet pass (`G49-1`).**
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6685,6 +6790,66 @@ open to buying through AI. Governance is **light-touch and accountability-based*
 the region's lead market, with gaps in regulation, infrastructure and digital access named as the brake.
 ⚠️ **Regulatory coverage beyond one or two markets was NOT found this pass — treat APAC AI governance as
 unmeasured rather than absent (`G48-6` applies here too).**
+#### Pass 49 — franchise disclosure: APAC runs BOTH open registers on earth, and only one of them produced software — the one that publishes a document
+
+**Region: APAC.** 🥇 **This region alone contains the pass's whole argument**, because it holds the two
+jurisdictions that genuinely publish franchise disclosure to the world, and they produced **opposite**
+results.
+
+**Australia — the purest open register that exists.** Under the remade **Franchising Code of Conduct** (new
+Code commenced 2025) every franchisor must create a **franchise profile and publish business information on
+the Franchise Disclosure Register** at `franchisedisclosure.gov.au`; must **join at least 14 days** before
+entering a franchise agreement; and must **confirm or update the profile before the 14th day of the 5th month
+after financial-year end** — **14 November** for an Australian financial year, with the disclosure document
+itself updated separately by **31 October**. The ACCC issued a **new submission form applying from
+2026-03-30**. Enforcement is real: most substantive Code obligations, the good-faith duty included, carry up
+to **600 penalty units**, and the ACCC has taken penalties from **Harvey Norman** and **OPSM** franchisor
+entities over alleged register breaches in 2025–2026. ⚠️ **Sources conflict on whether the full disclosure
+document must be uploaded or only the profile fields (`G49-3`).**
+
+**Korea — mandatory registration AND statutory public disclosure.** Franchisors must register the
+**정보공개서** with the **KFTC** (delegated to **KOFAIR**) or the competent metropolitan/provincial authority,
+and provide it to a prospect at least **14 days** before signing or payment. 🥇 **The KFTC then discloses the
+registered document to the public, withholding personal information and trade secrets.** Registration is
+**free**, must be in **Korean**, and the KFTC has announced a shift **from pre-review registration to
+post-review public disclosure**. ⚠️ Sources differ on update frequency (annual vs unspecified).
+
+**Measured state of the open tier — and this is the result that replaced the pass's own hypothesis:**
+
+| Jurisdiction | Register | Published payload | Permissive on-plane repos |
+|---|---|---|---|
+| **Australia** | ✅ mandatory, enforced, purpose-built | **structured profile fields** | 🔴 **0** — `ACCC franchising` returns **ZERO repositories** |
+| **Korea** | ✅ mandatory, statutory disclosure | **the document** (minus trade secrets) | **1, and it is MIT** |
+
+🥇🥇🥇 **`R48-1` predicted supply wherever the artefact is public. Australia is public, mandatory, clocked,
+penalised — and empty.** The single MIT repository in APAC is
+[CLNS-KR/FRNC](https://github.com/CLNS-KR/FRNC), a **Korean** FTC disclosure and risk checker shipping as a
+web app *and* an MCP server. **The difference between the two is not publication. It is that Australia
+publishes fields nobody needs to parse, and Korea publishes a document somebody does.** That is `R49-1`, and
+APAC is where it was found.
+
+**Opportunity, stated as what can actually be sold here.**
+
+1. 🥇 **Australia: sell the register LIFECYCLE, not a reader.** Two dates per franchisor per year (**31
+   October**, **14 November**), a changed submission form, and an active regulator issuing penalties for
+   missing exactly this. **It is dull, clocked, enforced and nobody's PIM covers it** — the best-qualified
+   small engagement in this pass. ⚠️ Make "is the full document required?" a configuration value (`G49-3`).
+2. 🥇 **Korea: this is where a reading product has a real register behind it.** A Korean-language
+   disclosure corpus published by statute, with an MIT precedent already shipping MCP. **Highest technical
+   fit in the region** — and the obvious partner shape, since the filings are in Korean.
+3. ⚠️ **China** files franchise information with the commerce ministry; this pass did **not** verify the
+   current register or its public scope (`G49-9`). **Do not quote it.**
+4. 🔴 **Do not sell an Australian FDD reader.** There is no document to read, and the client will discover
+   that in week one.
+
+**Wider regional context for the same engagement.** Deloitte expects APAC to drive about **two-thirds of new
+global retail sales** over five years on AI-driven commerce, with agentic adoption at ~**29%** today and a
+projected **76% within two years**, led by marketplaces and super-apps (Alibaba, Lazada, Grab); most leaders
+do **not** expect customers to fully delegate purchasing before **2028**. Barriers are fragmented omnichannel
+data and thin margins demanding fast payback. ⚠️ **Regulation is the thin part of the picture**: Singapore
+favours voluntary, accountability-based AI governance over prescriptive rules, and Deloitte flags regulatory
+gaps themselves as a barrier. **Treat APAC AI governance as per-market and largely non-statutory.**
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -9131,6 +9296,67 @@ e-commerce platforms show critical deficiencies** in technical performance and A
 is the measured gap: this pass found essentially nothing on AI-specific rules for retail in the region
 beyond general data-protection alignment. That is an informed gap, not coverage — a national-AI-law sweep
 across Brazil, Mexico, Chile and Colombia is the single highest-value missing input for a LATAM engagement.**
+#### Pass 49 — franchise disclosure: LATAM is not empty, it is ONE unlicensed repository — and that is a different finding from zero
+
+**Region: LATAM.** Mandatory disclosure in both major markets, **published nowhere**, and an open tier of
+exactly one repository that nobody may legally use.
+
+**Brazil.** **Law 13.966/2019** requires the *Circular de Oferta de Franquia* (**COF**), **written in
+Portuguese**, delivered at least **10 days** before any signing or payment; breach lets the franchisee
+**annul** the deal and recover what was paid. The COF covers fees, the condition of the network, pending
+litigation and financial statements for the last two fiscal years. 🥇 **Brazilian courts can find a franchise
+exists even with no COF at all** — substance over label — so a missing or defective COF does not prevent the
+finding, it merely exposes the agreement to nullification, restitution and damages. 🔴 **Brazil requires no
+government registration of the COF before offering franchises.** ⚠️ **A US FDD does not satisfy the Brazilian
+duty.**
+
+**Mexico.** Franchise disclosure is owed **30 days** before execution, with the regulation enumerating the
+technical, economic and financial information required; false information gives the franchisee **nullity plus
+damages**, exercisable within **one year**. A franchise-contract summary is recorded with **IMPI** for effect
+against third parties — ⚠️ **a contract summary, not the disclosure document, and not a public disclosure
+register.** 🔴 **Vigencia warning: the familiar article numbering belongs to the 1991 Ley de la Propiedad
+Industrial, abrogated 2020-11-05 and replaced by the Ley Federal de Protección a la Propiedad Industrial.
+This pass could NOT confirm the current numbering or that the 30-day period survived. DO NOT CITE AN ARTICLE
+NUMBER FOR MEXICO FROM THIS PASS (`G49-5`).**
+
+**Measured state of the open tier — and the distinction matters more than the number.**
+`"circular de oferta de franquia"` returns **exactly 1 repository in all of GitHub**:
+[arensoandre/expert-cof](https://github.com/arensoandre/expert-cof) — *"Analista em Circular de Ofertas de
+Franquias com Inteligência Artificial"*, **0★, created 2026-01-10, 🔴 no licence.** `franquia` returns
+**983**, of which 🔴 **0/10 on-plane** (Danganronpa translations, Resident Evil fan portals, Metal Slug
+clones, university coursework).
+
+🥇🥇 **This is the honest result and it cost the pass a prediction.** The sealed envelope predicted the
+confidential limbs would show **zero**. On *permissive* supply they do — `expert-cof` is unlicensed, so
+**0 permissive**, and `R48-1` survives. **But the plane is not literally bare, and reporting it as bare would
+have been false.** One Brazilian developer built an AI analyst for a document that is never published,
+presumably for the party that *receives* one. ⇒ 🥇 **`R49-6`: a confidential artefact does not produce zero
+code, it produces UNLICENSED code — because the builder has no distribution story, so no reason to choose a
+licence.** That is a sharper claim than "nothing exists", and it is testable on every confidential limb this
+fleet measures from here.
+
+**Opportunity, stated as what can actually be sold here.**
+
+1. 🥇 **Sell to the RECEIVING side, in Portuguese.** `expert-cof` is the market signalling where the demand
+   is: a candidate franchisee, or an adviser, who has been handed a COF and has **10 days**. A review
+   assistant over a document the client already lawfully holds needs no register at all. **This is the one
+   product on this plane that works in a confidential jurisdiction.**
+2. **Sell the 10-day clock and the two-fiscal-year financial annex** — the Brazilian COF has a defined
+   content list, so a completeness checklist is well-formed even without a register.
+3. 🥇 **Sell inbound-expansion advisory.** A foreign franchisor entering Brazil must produce a
+   Portuguese-language COF that its home-country FDD does **not** satisfy, into a regime where courts find
+   franchises by substance. **That is a documented, recurring, high-stakes need.**
+4. 🔴 **Do not build on `expert-cof`.** Unlicensed. Study the shape; write your own.
+5. ⚠️ **Do not quote Mexican article numbers or the 30-day period as settled** (`G49-5`).
+
+**Wider regional context for the same engagement.** Mexican AI-assistant use in shopping reached **42%** in
+2026, up from **15%** a year earlier; Euromonitor projects Mexican retail sales up ~**40%** over five years,
+**15 points above the LATAM average**. ⚠️ A Google Cloud/R\&GA study found **most Latin American e-commerce
+platforms show critical gaps in performance and AI adoption** — the regional opportunity is remediation
+before it is innovation. 🔴 **Brazil-specific retail-AI data did not surface in this pass's searches, and
+nothing on LATAM AI regulation for retail did either (`G49-10`).** Mexico's 2026 tariff increases on 1,000+
+product lines ahead of the USMCA review are trade policy, not AI rules, and should not be cited as such.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -11925,3 +12151,100 @@ filed with the state.
   AI governance — found for one or two markets only**; **North America — fragmented and state-level, with
   federal action in flux**. A national-AI-law sweep for LATAM (Brazil, Mexico, Chile, Colombia) is the
   single highest-value missing input.
+
+## Market size — pass 49 addendum: this plane is sized by the COMMODITY SELLER, because it is the only party here with revenue
+
+🔴 **There is no "franchise disclosure compliance software" market to size.** The duty's writing side has
+**zero** permissive open-source supply and no identifiable software vendor; the reading side is sold as
+**data**, not software. So the honest sizing walks the money, not the duty.
+
+**What is actually bought and sold on this plane.**
+
+| Layer | Who sells it | Evidence measured this pass |
+|---|---|---|
+| **The dataset** (the answer) | `franchisedata.io`, `franchisedepth`, FRANdata, broker data services | `franchisedepth` publishes a **25-brand free sample of a 2,485-brand** FDD-derived database as a teaser |
+| **The commercial reading tool** | a visible 2026 crop of paid FDD-analysis products | surfaced repeatedly in search, none open source |
+| **The open client** | nobody, commercially | the only MIT repo on the US limb is **a client for a paid API** |
+| **Franchise operations** | Franpos, Erply, KORONA POS, Poster, Squadle, + Odoo apps | populated, commercial, **and about royalties, not disclosure** |
+| **The legal work** | franchise counsel, per jurisdiction | the document is signed by a lawyer; nothing displaces that |
+
+🥇🥇 **`R101-1` is confirmed on its first test outside `media`, and by a route the envelope did not predict.**
+`media` pass 101 claimed: *where the regulated decision ships as a cheap commercial dataset, open compliance
+supply is ~0 — you BUY the answer.* Measured here: the decision (*is this franchise a sound investment, per
+its own filing?*) ships as a commercial database; open supply on the writing side is **0**; and the one
+permissive artefact is **an MCP wrapper around the paid product**. ⚠️ **But the arrival route refutes
+`media`'s mechanism in one respect: the open tier is not ~0 overall — it is ~13 repositories of *extraction*,
+with ~0 of *decision*. The commodity vendor has not emptied the plane; it has pushed the open tier one layer
+down, to format-defeating.**
+
+**The sizeable number, and it is not on this plane.** The generic document-extraction tier these 13
+repositories should stand on — tesseract **77,913★**, docling **71,925★**, marker **41,252★**, pdfplumber
+**10,965★**, unstructured **15,888★**, MinerU **85,162★** — exceeds **300,000 stars** and is MIT/Apache
+throughout. 🥇 **Ratio worth carrying: the plane's own extractors total ~2 stars against >300,000 in the
+generic tier they reimplement. The thin tier is a packaging gap, not an interest gap.**
+
+**Adjacent regional sizing already captured in the four regional blocks above**, and none of it is
+franchise-specific: North America **USD 5.9–6.4 bn** AI-retail (~39% share); EMEA **€240–320 bn** AI
+opportunity (McKinsey/EuroCommerce); APAC ~two-thirds of new global retail sales over five years, agentic
+adoption **29% → 76%** in two years; LATAM Mexican AI-assistant shopping **15% → 42%** in one year.
+⚠️ **All vendor/consultancy forecasts. Do not present any of them as franchise-sector figures.**
+
+## Regional-insert pointer — pass 49
+
+The pass-49 regional analysis of the **franchise pre-contractual disclosure** plane sits inside
+`## Opportunities by region` above, one `#### Pass 49 —` block at the end of each of the four region
+sections. **Each was verified by walking UP to its own region heading; 4/4 correct, 0 outside the anchor.**
+
+| Region | Register? | Permissive on-plane | The one-line commercial read |
+|---|---|---|---|
+| **North America** | US: 4 states publish PDFs · Canada: 🔴 none | **2** (both US-limb) | sell the **lender/diligence read** and the 23-Item schema |
+| **EMEA** | 🔴 none, and **Spain repealed its register in 2018** | **0** | nothing to read — sell the **20-clear-day clock** and inbound-expansion advisory |
+| **APAC** | 🥇 **both world registers**: AU (fields) · KR (document) | **1** (Korea, MIT) | AU: **register lifecycle**; KR: the only reading product with a real register |
+| **LATAM** | 🔴 none (BR no COF filing · MX records a contract summary only) | **0** (1 repo, **unlicensed**) | sell to the **receiving** side in Portuguese, on the 10-day clock |
+
+🥇 **Read the table as the pass's argument:** the two regions with registers hold the only permissive
+repositories on earth, **and the register that publishes structured fields (Australia) has none.**
+
+## Citability & gaps — pass 49 addendum
+
+✅ **Citable with confidence** (multiple independent secondary sources, consistent): the US federal 14-day
+delivery rule and the absence of any FTC filing; the four US states publishing filings free online; Canada's
+absence of any registry and its 60-day rescission right; Saskatchewan's Act in force 2026-06-30; Australia's
+register obligations, the 14-day join rule, the 5th-month/14-November confirmation, the 31-October document
+update, the 2026-03-30 form change, the 600-penalty-unit exposure and the Harvey Norman / OPSM penalties;
+Korea's KFTC registration via KOFAIR with statutory public disclosure minus trade secrets, free, in Korean,
+14 days; France's DIP at art. L330-3 with 20 clear days; Brazil's Law 13.966/2019 COF at 10 days in
+Portuguese with annulment and restitution; Spain's registry abolition in December 2018 with the disclosure
+duty surviving.
+
+🔴 **Gaps and do-not-cite rules, so that an informed gap is on the record rather than silence:**
+
+- **`G49-1`** 🔴 **`eur-lex.europa.eu` does not resolve from this environment — TENTH consecutive fleet pass
+  with no primary regulator.** Every statutory wording above is **secondary**.
+- **`G49-2`** 🔴 **And this pass is the worst case yet: `accc.gov.au`, `franchisedisclosure.gov.au` and
+  `franchise.ftc.go.kr` ALL fail to resolve.** 🥇 **All three of the world's franchise registers are
+  unreachable from here. I can measure the software that reads the registers and cannot read a register.**
+  **One allow-listed host would convert the entire APAC block from secondary to primary.**
+- **`G49-3`** ⚠️ **Australia: sources conflict on whether the FULL disclosure document must be uploaded to
+  the register or only the profile fields.** One summary says the upload requirement was dropped; the ACCC's
+  own pages emphasise profile fields. **Do not state either as settled** — and build it as configuration.
+- **`G49-4`** ⚠️ **Spain: pre-contractual period reported as both 20 and 30 days**, with 20 in more sources.
+  **Do not cite a number.**
+- **`G49-5`** 🔴 **Mexico: DO NOT CITE AN ARTICLE NUMBER OR THE 30-DAY PERIOD.** The familiar numbering is
+  from the 1991 LPI, **abrogated 2020-11-05**; whether the LFPPI preserved the period or the numbering was
+  **not confirmed**. Same discipline as `media` pass 101 for Brazil's streaming bill and pass 48 for ANVISA.
+- **`G49-6`** ⚠️ **US registration-state COUNT is disputed** ("fourteen" vs "roughly a dozen"), and the 2026
+  state changes (Maryland 2026-10-01, North Dakota 2026-04-01, Nebraska 2026-01-01 reference date) come from
+  vendor trackers only. **Check each state's regulator before relying on a list.**
+- **`G49-7`** 🔴 **Italy (Law 129/2004) was NOT reached** by this pass's searches. The EMEA picture is
+  France- and Spain-weighted. **This is a measured omission, not a finding of absence.**
+- **`G49-8`** ⚠️ **The Spanish natural experiment has no measured pre-2018 baseline.** Structurally the
+  cleanest test of `R48-1` available; empirically one-sided until someone measures the before. **Cheapest
+  high-value errand on the board.**
+- **`G49-9`** ⚠️ **China's commerce-ministry franchise filing and the public scope of its register were NOT
+  verified.** Do not quote.
+- **`G49-10`** 🔴 **LATAM: no Brazil-specific retail-AI data and nothing on LATAM AI regulation for retail
+  surfaced.** Searched; returned Mexico-weighted trade press. **A measured thin region, not an unsearched
+  one.**
+- **`G49-11`** ⚠️ **GetApp's "open source" filter for franchise management returns commercial SaaS.** Treat
+  vendor-directory licence filters as evidence of nothing.

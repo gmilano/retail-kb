@@ -2619,3 +2619,61 @@ That pipeline **can** be assembled from permissive parts today:
 on licences and star counts.** Every licence above that is marked unambiguous was confirmed against the
 repository; every one marked unverified was not. **Do not let a directory page be the authority for a licence
 in a client deck.**
+
+## Pass 49 — franchise disclosure: three public registers, three different payloads, and only the PDF one grew a software tier
+
+**The vertical in one line:** franchising is retail's dominant multi-unit ownership structure, every
+jurisdiction on this list mandates a pre-contractual disclosure document, and **the platforms that exist
+serve franchise OPERATIONS while the disclosure duty itself has no platform at all.**
+
+### The registers, as systems you could integrate with
+
+| Jurisdiction | System | Mandatory? | Payload a third party can actually read | Open tier it produced |
+|---|---|---|---|---|
+| **Australia** | Franchise Disclosure Register (`franchisedisclosure.gov.au`, ACCC) | ✅ profile mandatory for every franchisor | **structured profile fields**, annual refresh | 🔴 **ZERO repositories** |
+| **Korea** | KFTC 정보공개서 registration (delegated to KOFAIR) | ✅ registration + public disclosure | **the document**, minus trade secrets | 1 repo, **MIT** |
+| **United States** | state filings — CA (DFPI DocQnet), MN (CARDS), WI (DFI), IN (SoS) | ✅ in registration states; ❌ no federal filing | **the whole FDD, as a PDF** | **~13 repositories** |
+| **Canada** | provincial statutes (ON, AB, BC, MB, NB, PEI, SK) | ✅ delivery only | 🔴 nothing — no register | **0** |
+| **France** | DIP, art. L330-3 Code de commerce | ✅ delivery only | 🔴 nothing | **0** |
+| **Brazil** | COF, Law 13.966/2019 | ✅ delivery only | 🔴 nothing | 1 repo, unlicensed |
+| **Spain** | 🔴 franchisor registry **ABOLISHED** Dec 2018 | disclosure survives; registry gone | 🔴 nothing, by repeal | **0** |
+
+🥇🥇🥇 **Read the first and last columns together.** Australia runs the world's only purpose-built, mandatory,
+civil-penalty-enforced **public franchise register** — and it has produced **no software whatsoever**. The
+United States has **no federal register at all**, and produced the entire visible tier. **The difference is
+the payload: Australia publishes fields, America publishes a 200-page PDF.** A register of fields needs no
+parser. That is `R49-1`, and it is the pass's central finding (`intel/trends.md` §1).
+
+### Real platforms you can customise, with what they are honestly for
+
+**Franchise operations — populated, commercial, and not about disclosure.**
+Franpos, Erply, KORONA POS, Poster and Squadle all automate royalty collection, multi-unit reporting and
+field audits. ⚠️ **GetApp's "open source" filter for franchise management is unreliable** — its listings are
+mostly commercial SaaS. Treat that filter as evidence of nothing.
+
+**The one customisable open platform that reaches this vertical:**
+**Odoo** + the **Cerevantix Franchise Management** app (Odoo 17.0) covers franchisee application intake,
+digital contract signing, territory control, **royalty billing computed from linked POS revenue**, KPI
+tracking and compliance audits. ⚠️ **Licence of the app itself is not stated on its listing, and Odoo's own
+root `LICENSE` is composite (`R49-3`)** — check both before quoting a build.
+
+**Where to put AI on top of a real system, concretely:**
+
+1. **Odoo/ERPNext as the system of record** for the franchise network (franchisees, territories, royalties).
+2. **Docling or marker (MIT/Apache-2.0)** to turn each published FDD into structured Items.
+3. **A statutory schema**, because the US FDD's **23 Items are prescribed by rule** — the schema is given to
+   you by law, which is rare and is the main reusable asset on this plane (`Pattern 217`).
+4. **Stop before the conclusion.** Nothing here should output *"this franchise is a good investment"*.
+
+### 🔴 The commodity tier that already sells the answer
+
+`franchisedata.io` (500 US chains, Item 19, POS fingerprints), `franchisedepth` (a **2,485-brand** database
+built from FDDs, published as a 25-brand free sample), FRANdata, and a visible 2026 crop of commercial
+FDD-reading tools. **The only MIT repository on the US limb is a client for one of these paid APIs.**
+
+🥇 **The vertical lesson for a studio: on this plane you cannot sell the data and you should not sell the
+judgement. You sell the pipeline and the schema** — and you sell it to whoever has to *read* the documents
+(a lender, a multi-brand franchisee group, a broker), never to the franchisor who has to *write* one, because
+writing one is a lawyer's signature and no software substitutes for it.
+
+**Noise series #205.**

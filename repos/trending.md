@@ -12,6 +12,92 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 49: an 8,014-repository token at 0/10 on-plane, a fork share of 0.0% where `media` measured 77.2%, and a false licence absence on an Apache top-level project
+
+**Plane:** pre-contractual franchise disclosure (pass 49). Infrastructure and measurement findings; the
+agent-shaped rows are in `agents/trending.md`.
+
+### Token census, with the on-plane share printed next to the count
+
+| Token | Total | Top-10 on-plane | What occupies it instead |
+|---|---|---|---|
+| `franchise` | **8,014** | 🔴 **0/10** | entertainment franchises + `HVF/franchise`, a **3,989★ MIT notebook SQL client** |
+| `franquia` | **983** | 🔴 **0/10** | Danganronpa translations, Resident Evil portals, Metal Slug clones, coursework |
+| `franquicia` | **848** | 🔴 **0/10** | a Wizarding World clone, Java inheritance exercises, pharmacy ERPs |
+| `franchisee` | 266 | 2/10 | franchisee portals, a Salesforce CRM project, IPL cricket data |
+| `franchise compliance` | 38 | 🔴 **0/10 on the DUTY** | royalty/multi-outlet **operations** platforms, all unlicensed |
+| `"Item 19" franchise` | 26 | ⚠️ **8/10 are ONE FARM** | `bennett-maxwell`, 60 repos, 0★ (see `agents/trending.md`) |
+| `"franchise disclosure"` | **11** | **10/10** | the real plane — all readers, all 0–1★ |
+| `"franchise disclosure document"` | 10 | 10/10 | same population |
+| `"circular de oferta de franquia"` | **1** | 1/1 | 🔴 Brazil's whole world, unlicensed |
+| `ACCC franchising` | 🔴 **0** | — | the only mandatory public franchise register on earth, named by nothing |
+| `"financial performance representation"` | 🔴 **0** | — | the FDD's most-read section, by its statutory name |
+| `"franchise disclosure register"` | 🔴 **0** | — | the Australian register's own official name |
+| `"document d information precontractuelle"` | 🔴 **0** | — | France's artefact |
+| 3 invented controls | **0 / 0 / 0** | — | ✅ the channel is a measuring instrument |
+
+🥇 **`R35-2` holds for the fourth consecutive pass and in three languages at once.** A coined phrase
+(`"franchise disclosure"`, 11, **10/10 on-plane**) measures the plane; a common noun (`franchise`, 8,014,
+**0/10**) measures the English language. **`franquia` and `franquicia` reproduce it exactly in Portuguese and
+Spanish — 1,831 repositories between them, zero on-plane.** A buyer sizing this market from the bare token
+overstates it by a factor of about 730.
+
+### 🔴 The fork share is 0.0% here and `media` measured 77.2% — it was never a constant
+
+`media` pass 101 warned the fleet that the fork share is an instance, not a constant, after spanning
+30.0%–77.2% across tokens. **This pass is the third independent data point and it is the floor:**
+
+```
+"franchise disclosure"   11 · fork:true 11 · fork:only  0  ⇒ fork share 0.0%
+"Item 19" franchise      26 · fork:true 26 · fork:only  0  ⇒ fork share 0.0%
+```
+
+✅ **Additivity reproduces exactly** (11+0=11, 26+0=26). 🔴 **The share does not.** ⇒ **Declare the fork mode
+and measure the share PER TOKEN; a share carried from another token is a fabricated number.**
+
+### 🔴🔴 `R49-5` — the BRANCH is a bigger source of false licence absences than the path
+
+`media` pass 101's errand was to add case variants (`.TXT`, `.MD`) to the licence probe. This pass ran **12
+paths × 3 branches** and the case variants were **not** what fired:
+
+```
+apache/ofbiz-framework  branch main   → *** NO LICENCE FILE AT 12 PATHS ***
+apache/ofbiz-framework  branch trunk  → LICENSE  raw=11,906  norm=9,147  h12=749cbefb7b5d
+apache/superset         branch main   → *** NO LICENCE FILE AT 12 PATHS ***
+apache/superset         branch master → LICENSE.txt raw=11,585 norm=9,286 h12=6e59e7074097
+```
+
+🥇 **A 12-path probe assuming `main` publishes "no licence" for an Apache Software Foundation top-level
+project.** The case-variant errand is now **0 for 2** (pass 48 also found none) while the branch axis fired
+**2 for 2**. ⇒ **Narrow the errand: keep the extension variants, and ALWAYS sweep `main`, `master` and
+`trunk`. The defect `media` predicted is rarer than the one next to it.**
+
+### 🔴 `49-P10` failed, and the failure retires a whole class of fleet measurement
+
+Predicted Apache-2.0 at **11,356 raw / 8,641 norm / `ddacef491153`**. Measured **11,906/9,147** and
+**11,585/9,286** — two genuine Apache projects, two different lengths, two different hashes, neither the
+prediction. Cause: **Apache projects append third-party notices to the root `LICENSE`.**
+
+🥇🥇 **So `R48-2` extends to Apache-2.0 by a *different* mechanism.** MIT is unhashable because **the text
+names the copyright holder**; Apache-2.0 is unhashable because **projects append to it**. Two mechanisms, one
+conclusion: 🔴 **there is no byte-length or hash constant for ANY licence, and every such figure this fleet
+has published — MIT 859/`ff77843f5056`, GPL-3.0 35,149, Apache 11,356/`ddacef491153` — should be read as an
+instance of one file.** GPL-3.0 makes the point a third time: this pass measured **35,137** (`a-eski/Franchiser`,
+`LICENSE.md`) against `media`'s 35,149 and `healthcare`'s 35,147 — **three values, and `media`'s verdict that
+35,147 was "the outlier" was itself the error it had just diagnosed for MIT.**
+
+✅ Honouring `R48-2`, **this pass publishes no MIT hash as a licence test.** For the record the two on-plane
+MIT files measured **raw 1,092 / norm 918** and **raw 1,077 / norm 904** — distinct, as `R48-2` requires. ⚠️
+And `1,077` **collides exactly with the raw length `media` pass 101 reported for a different owner's MIT
+file** ⇒ raw length is not even a weak discriminator: it collides across owners while the hash differs.
+
+### Plane age
+
+The plane is young and shallow: of 18 on-plane repositories, **10 were created in 2026**, the oldest is from
+**2018-11-30** (`dylan326/Most-Popular-Franchise-Disclosure-Documents`, 0★), and the newest is **three days
+old**. ⚠️ **17 of 18 sit at 0–1 stars. Pass 45's warning applies in full: a star filter of any kind erases
+this entire plane.**
+
 ## 2026-12-13 — pass 48: a 50,287-repository token with ZERO on-plane rows, and the licence fingerprint four industries have published turns out to be unpublishable
 
 **Plane:** cosmetic product safety (pass 48). **33 URLs probed by exit code — 31 alive, 1 alive-but-EMPTY, 2
