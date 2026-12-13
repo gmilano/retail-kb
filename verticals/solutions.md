@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -2232,3 +2232,46 @@ of the six, **two are permissive (Medusa MIT, Sylius MIT), one BSD-3, one Apache
 GPL-3.0.** The determination engine should be a **separate process with a network boundary** in every case
 — which is good architecture here regardless of licence, because rate content changes weekly and the
 platform's release train does not.
+
+## Pass 40 (2026-12-13) — platforms that can carry a denied-party screening layer, and the one platform decision that actually matters
+
+**Plane:** denied-party / export-control screening — the **match**, not the list. Write-up in
+`intel/trends.md` §1–14.
+
+📌 **The platform question on this plane is unusually simple, and it is not "which platform has a screening
+module".** Screening fires at **checkout, at fulfilment and at payout** — three different subsystems — and
+the duty attaches to the *merchant of record*, not to the software. So what matters is whether the platform
+has **a hookable decision point before the order is captured and before the parcel is released.**
+
+| Platform | Licence (as recorded elsewhere in this file) | Hookable pre-capture point? | Fit for a screening layer |
+|---|---|---|---|
+| **Odoo** Community | **LGPL-3.0** (`T36-8` — its LICENSE contains the strings `AGPL`, `GPL`, `commercial` and `proprietary`; it is LGPL-3.0) | ✅ sale-order confirm + delivery validate | **Best fit in the ERP tier.** Partner records already carry country and VAT; a screening gate on `sale.order` confirm is a contained change |
+| **Medusa** | **MIT** (read in bytes by pass 39 at 1,075 B, badge said `NOASSERTION`) | ✅ cart-completion and fulfilment workflows | **Best fit in the commerce tier** — the workflow engine is designed for exactly this interception |
+| **Apache OFBiz** | **Apache-2.0** | ✅ order-entry service hooks | Viable; heaviest to staff |
+| **ERPNext** | **GPL-3.0** | ✅ server-side hooks on Sales Order | Viable; **copyleft decides the commercial conversation before the architecture does** |
+| **Saleor** | **BSD-3-Clause** | ✅ checkout mutations + webhooks | Viable, and the most permissive of the commerce tier |
+
+🔴 **None of the five ships a sanctions-screening module, and that is the correct state of the world** — a
+platform cannot carry the liability, only the hook. **Do not search for the module. Sell the gate.**
+
+### The decision a studio should actually make
+
+🥇 **Put the screening call BEHIND the platform, not inside it.** One pure service —
+[moov-io/watchman](https://github.com/moov-io/watchman) (532★, **Apache-2.0**, verified canonical at
+11,357 B) or a self-hosted [opensanctions/yente](https://github.com/opensanctions/yente) (194★, **MIT**) —
+answered by HTTP, with the platform holding only (a) the call site, (b) the hold state and (c) the audit
+record. Reasons, in order of how much money they save:
+
+1. **The three call sites are in three subsystems.** A module lives in one of them.
+2. **The corpus updates daily and the platform release cycle does not.**
+3. 🥇 **The duty has no statutory algorithm** (`T40-3`), so the threshold will be re-tuned after go-live,
+   repeatedly, against a benchmark (`Pattern 179`). **That is a service-shaped change, not a release.**
+4. **Two independent implementations of the same matching interface already exist**
+   (`yente` and [apognu/motiva](https://github.com/apognu/motiva), 16★ MIT) ⇒ **the HTTP boundary is a real
+   standard you can swap behind.** This is the thing pass 39's tax plane could not offer at any price.
+
+⚠️ **The platform-tier caveat that keeps recurring in this file:** a permissive *platform* licence does not
+make the *module* permissive, and here it is worse than usual — the two largest screening-adjacent repos on
+the plane are **Elastic License 2.0** ([checkmarble/marble](https://github.com/checkmarble/marble), 637★)
+and **no licence at all** ([tg12/phantomtide](https://github.com/tg12/phantomtide), 130★). **Read the file,
+not the badge, and read it before the architecture review, not after.**

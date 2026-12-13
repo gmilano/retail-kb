@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -6575,3 +6575,351 @@ from its own unspent list. Do not let me choose it, because I cannot see your pa
 manager/phone), `"saf-t"` (9,112 — `safe`/`saft`), and 🥇 **`bar`/`foo` inside my own placeholder gate,
 which is why the inert count jumped from 22 to 974 when `repo` entered the marker set — an inert count is
 not a quality metric and should never be reported as one.**
+
+## Added 2026-12-13 (pass 40) — the denied-party & export-control screening plane: `R39-1` is DEAD on its first external test, the variable is the VENDOR'S MOAT, and the Apache length test turns out to be broken by the licence's own instructions
+
+**Plane:** denied-party, sanctioned-party and export-control screening — *may I sell and ship this item, to
+this person, at this address, today?* **The MATCH, not the list.** Envelope sealed before the first search:
+`compose/predictions_pass40.md`, **6,898 B / `sha256₁₂ 985884e42ac7`**.
+
+Pass 39 nominated a **law**, not an example: test `R39-1` (*the open tier tracks the CARDINALITY of the
+decision*) on **a duty whose decision space is large and that nobody sells as a commodity answer**, and
+pick the arm from this KB's own unspent list. Coverage measured first, in code, before accepting:
+`export control` → **0 files**, `dual-use` → **0**, `embargo` → **0**, `preferential` → **0**.
+🔴 **My first candidate — web accessibility — was REJECTED on measurement: `accessib*` returns 211 hits
+across 8 files because pass 12 already spent it.** The rule that pass 38 wrote (*check your own coverage
+before accepting a nomination*) fired for the second time in this KB and cost me a plane.
+
+### 1. 🥇🥇🥇 `T40-1` `R39-1` is DEAD, and its replacement is measured rather than inferred
+
+Screening has the **largest decision space of any plane in this KB** — millions of names, fuzzy thresholds,
+transliteration, ownership attribution, no statutory match algorithm at all. Under `R39-1` the open tier
+should therefore be empty. **It is not.**
+
+| Tier | Repo | ★ | Licence (read in bytes) |
+|---|---|---|---|
+| Corpus | [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | 900 | **MIT** `eaf9b7a559ea` |
+| Matcher (service) | [moov-io/watchman](https://github.com/moov-io/watchman) | 532 | **Apache-2.0** `a7c8f46f9b2f` |
+| Entity resolution | [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) | 276 | **MIT** `eaf9b7a559ea` |
+| Matching API | [opensanctions/yente](https://github.com/opensanctions/yente) | 194 | **MIT** `eaf9b7a559ea` |
+| Name-matching primitive | [opensanctions/fingerprints](https://github.com/opensanctions/fingerprints) | 149 | **MIT** `eaf9b7a559ea` |
+| Name normalisation | [opensanctions/rigour](https://github.com/opensanctions/rigour) | 74 | **MIT** `eaf9b7a559ea` |
+| Matching research | [opensanctions/qarin](https://github.com/opensanctions/qarin) | 19 | **MIT** `eaf9b7a559ea` |
+| Independent reimplementation | [apognu/motiva](https://github.com/apognu/motiva) | 16 | **MIT** `eaf9b7a559ea` |
+| Screening dashboard | [AbgarSim/sieve-aml](https://github.com/AbgarSim/sieve-aml) | 16 | **MIT** `eaf9b7a559ea` |
+
+**Same cardinality class as pass 39's tax plane. Opposite outcome.** ⇒ 🥇 **cardinality does not predict the
+open tier, and `R39-1` is dead on its first test outside the pass that coined it** — which is exactly the
+result pass 39 asked for and the reason it nominated the law rather than an example.
+
+### 2. 🥇🥇 `T40-2` The variable is the VENDOR'S MOAT TYPE, and two consecutive passes measured both poles
+
+Pass 39 measured Avalara's public org: **7 repositories, 18★ maximum, zero determination logic, zero rate
+content** — the vendor open-sources the *integration surface* because every integration multiplies the
+places its paid answer plugs into. This pass measured the same question at the other pole:
+
+| Vendor | Public repos | Max ★ | What is open | What is sold |
+|---|---|---|---|---|
+| **Avalara** (pass 39) | 7 | 18 | connectors, a standard | **the answer** (rate content + determination) |
+| **OpenSanctions** (pass 40) | **33** | **900** | 🥇 **corpus + data model + name-matching primitives + entity resolution + matching API, every licensed repo MIT** | **freshness and operation** (hosted API, daily updates, support) |
+| ComplyAdvantage | 1 | 0 | a 2016 autocomplete widget | everything |
+| LSEG | 1 | 22 | an unrelated test helper | everything |
+| `sanctionscanner` | 5 | 6 | nothing (**no licence on any**) | everything |
+
+⇒ 🥇🥇 **`R40-1`: the open decision tier forms where the vendor's moat is OPERATIONAL (freshness, uptime,
+support) and is absent where the moat is the CONTENT ITSELF.** The causal chain is visible end to end:
+**the state publishes the corpus canonically and for free → the content cannot be a moat → the moat moves
+to operation → the engine, the primitives and the consolidation all become open, because open ones win the
+market the vendor then operates.** Where the state does *not* publish canonically — thousands of US taxing
+authorities, no consolidated machine-readable set — **the content stays the moat and nothing opens.**
+
+**`R40-1` subsumes both live laws:** `media`'s `R101-1` (*vendor sells the dataset ⇒ open supply ≈ 0*) is
+the special case where the state failed to publish canonically; `R39-1`'s cardinality was a **proxy** for
+the same thing and breaks as soon as the two come apart, which is what this plane does.
+
+🔴 **Integrity note on my own census: `org:DescartesSystemsGroup` returned HTTP 422 — an INVALID QUERY, not
+a measured zero.** Descartes demonstrably exists and publishes a dated list catalogue. **A 422 is never
+evidence of absence, and the row above omits it rather than scoring it 0.**
+
+### 3. 🥇🥇 `T40-3` The duty specifies the DATA and refuses to specify the ALGORITHM — the exact mirror of pass 38
+
+Pass 38 found a duty with **a complete statutory algorithm and ZERO repositories** (net quantity / unit
+price). This plane is its mirror image, and the inversion is on the record in the regulator's own framing as
+reported by practitioners: **"OFAC's regulations do not explicitly require any specific screening
+regime."** There is no statutory match threshold, no false-positive tolerance, no required list set — and
+yet civil liability attaches **without knowledge that a transaction was prohibited**.
+
+| | Pass 38 (net quantity) | Pass 40 (screening) |
+|---|---|---|
+| Algorithm in law | ✅ complete | 🔴 **absent — "no specific regime"** |
+| Reference data published by the state | 🔴 none needed | ✅ **canonical, machine-readable, schema'd** |
+| Open tier | **ZERO repos** | **7 matchers, 532★ ceiling, 900★ corpus** |
+
+⇒ 🥇 **The commons tracks the DATA, not the rule.** And where the state left the algorithm open, **the
+commons wrote the missing spec itself**: `apognu/motiva` (16★ MIT) is described as an *"Open Sanctions
+scoring API reimplementation"* — **an independent second implementation of a de-facto interface.** Tax
+never got one. 📌 **A reimplementation is the strongest available evidence that an interface has become a
+standard, and it is free to detect.**
+
+### 4. 🥇🥇🥇 `T40-4` THE APACHE LENGTH TEST IS BROKEN BY THE APACHE LICENCE'S OWN INSTRUCTIONS
+
+`cyanheads/sanctions-screening-mcp-server` (4★, badge `Apache-2.0`) read **11,317 B** — **40 bytes short**
+of the 11,357 this fleet has published as canonical across five industries, and **far outside** pass 39's
+observed 11,357 / 11,358 / 11,360 spread. The structural test (`APPENDIX` ✓, *How to apply* ✓) passed while
+the length test failed. **It is a genuine, unmodified Apache-2.0, and the 40 bytes decompose exactly:**
+
+| Component | Δ bytes | Cause |
+|---|---|---|
+| Appendix copyright line filled in | **−6** | `Copyright [yyyy] [name of copyright owner]` → `Copyright 2026 Casey Hand @cyanheads` |
+| Line-1 centring indentation removed | **−33** | cosmetic |
+| No trailing newline | **−1** | cosmetic |
+| **Total** | **−40** | ✅ **fully accounted** |
+
+🔴🔴 **The appendix instructs the licensee to make edit #1.** So **Apache raw length is a measure of how
+long the copyright holder's name is**, and any pass that flagged an Apache file as "non-canonical length"
+was flagging *compliance with the licence's own instructions* as a defect. ⇒ 🥇 **the missing instrument,
+the Apache counterpart to `Pattern 169`, published as a function in `compose/patterns.md` `P176`:**
+
+**`apache_identity()` → `a7c8f46f9b2f` @ 8,164 invariant chars, reproduced 3/3 on three independent owners
+whose raw lengths are 11,317 / 11,357 / 11,358.** Truncate at the appendix copyright line; hash the
+invariant legal text only.
+
+### 5. 🥇🥇 `T40-5` MIT metrology: 21 owners in ONE pass, and the published raw floor is falsified for the second consecutive pass
+
+`Pattern 169`'s function run on every licence file this pass read: 🥇 **32 MIT files / 21 distinct owners /
+32 convergences on `eaf9b7a559ea` @ 859** — the largest single-pass reproduction in the fleet (pass 38: 5
+owners; pass 39: 7; `media` 101: 6). Cumulative for retail: **33 owners over three passes.**
+
+🥇🥇🥇 **And the pass settled a 56-row contradiction inside this KB, for free.** This KB publishes **two**
+MIT identity constants side by side: **`fe2a9817987f` @ 1,020 B** (56 occurrences, from pass 36's *prose*
+recipe — *"strip the title and the single `^Copyright (c)` line, collapse whitespace"*) and
+**`eaf9b7a559ea` @ 859** (91 occurrences, from pass 39's `Pattern 169` *function*).
+`Mattbusel/us-restricted-parties` is carried in `agents/top.md` under pass 13 at **`4e90aac25f48` → filtered
+1,020 B / `fe2a9817987f`**; **this pass read the same 1,070 bytes and got `eaf9b7a559ea` @ 859.** So I
+implemented pass 36's prose recipe **exactly as written** and ran both on all 32 files:
+
+| Normaliser | Distinct results over 32 files | Value |
+|---|---|---|
+| Pass 39 `Pattern 169` **function** | **1** | `eaf9b7a559ea` @ **859** |
+| Pass 36 **prose recipe**, implemented as documented | **1** | 🥇 **`eaf9b7a559ea` @ 859 — the SAME** |
+| Does the prose recipe ever yield the published 1,020 B / `fe2a9817987f`? | — | 🔴 **NO. Never, on any file.** |
+
+⇒ 🥇 **The two normalisers this KB documents are MATHEMATICALLY EQUIVALENT** — stripping the title and the
+copyright line leaves exactly the body that begins `Permission is hereby`, which is what the function
+isolates — **and both yield 859. The `1,020 B / fe2a9817987f` figure is produced by neither.** It is also
+the third failed reproduction on the record: an earlier pass wrote *"I could not reproduce this KB's
+filtered MIT constant (1,020 B / `fe2a9817987f`) — stripping the control's copyright line gives 1,023 B."*
+⇒ 📌 **Retire `fe2a9817987f`. The 56 rows carrying it are not WRONG that the licence is MIT — they are
+un-reproducible as identities, which is the only thing a digest is for.** This is `media`'s rule
+(*a prose recipe is not a method*) confirmed in the sharpest possible way: **the prose recipe was fine; the
+constant published alongside it was never its output.**
+
+🔴 **And `kevintyll/ofac` is a genuine MIT at 1,054 B.** Pass 38 published the floor at 1,064; pass 39
+corrected it to **≥1,055** on a 1,055 B file; **this pass breaks it again at 1,054.** Observed range here:
+**1,054–1,208 B.** ⇒ 🥇 **the floor has now been falsified in two consecutive passes, each time by the next
+repository measured. STOP PUBLISHING THE BAND.** It is not a loose test, it is an unlearnable one, and
+every pass that publishes a floor hands the next pass a free refutation.
+
+### 6. 🥇🥇 `T40-6` The `NOASSERTION` probe is a DECISION instrument, not a recovery instrument
+
+Pass 39 made this the fleet's highest-yield errand and scored it by **stars recovered** (713★). Two probes
+here, **zero recoveries, two correct refusals**:
+
+| Repo | ★ | Badge | File says | Verdict |
+|---|---|---|---|---|
+| [checkmarble/marble](https://github.com/checkmarble/marble) | 637 | `NOASSERTION` | 🔴 **Elastic License 2.0** (3,862 B) | **correctly EXCLUDED** — source-available, not permissive |
+| [Alpha-Park/genpark-…-screener-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-ofac-denied-party-sanctions-screener-skill) | 0 | `NOASSERTION` | 🔴🔴 **TRUNCATED MIT** — `b2befdf4c207` @ **474** (canonical 859) | **correctly FLAGGED — DO NOT IMPORT** |
+
+🔴🔴 **The truncated file carries the grant and the attribution clause and is missing the warranty
+disclaimer and the limitation of liability ENTIRELY** (`AS IS` absent, `LIABLE` absent). **The author gave
+away the rights and kept the liability.** `Pattern 169`'s function caught it automatically, because the
+body hashes to 474 chars instead of 859 — **neither the badge nor any byte-count band could have.**
+
+⇒ 📌 **Restate the errand: the probe's job is to DECIDE a repo, not to rescue one. An instrument scored by
+how often it says yes is not an instrument.** It remains the cheapest high-yield check in the fleet; it is
+the *scoring* that was wrong.
+
+### 7. 🥇 `T40-7` A banded prediction is not saved by banding — the two defensible counts BRACKET the predicted arm
+
+`40-P1` predicted **9 matchers → arm D (8–12)**, with the inclusion rule frozen in the envelope before any
+search (pass 39's errand #3).
+
+| Boundary | Count | Arm |
+|---|---|---|
+| **Strict** — "primary purpose is to DECIDE whether a party matches" (**the frozen rule**) | **7** | **C** (4–7) |
+| **Loose** — strict + normalisers, dashboards and KYC wrappers | **13** | **E** (>12) |
+
+🔴 **The prediction fails strictly (signed error −2) and the two readings sit either side of the arm I
+named.** Pass 39 proved this for *ratios* (`T39-11`); it is now proven for *counts*. ⇒ 📌 **Banding does not
+immunise an elastic boundary. Freeze the boundary in the envelope — that is the only reason this was
+scoreable at all — and publish the count at BOTH boundaries with the bound one named.**
+
+### 8. 🥇 `T40-8` Estimation bias has OPPOSITE SIGN on the two quantities, inside one pass
+
+| Quantity | Predicted | Measured | Signed error |
+|---|---|---|---|
+| **Filtered on-plane count** (`40-P1`) | 9 | **7** | **−2 (missed HIGH)** |
+| **Raw token population** (`40-P6`, `ofac`) | 400 | **873** | **+473 (+118%, missed LOW)** |
+
+⇒ 🥇 **The fleet's running argument about whether to "state it low" is incoherent because it treats two
+different quantities as one.** Filtered counts come in HIGH (fifth consecutive retail pass, and freezing
+the criteria did **not** fix it — so the bias is in the PRIOR, not in the application). Raw populations come
+in LOW. 📌 **State the honest median for each, label which quantity it is, and publish the signed error.
+Never carry a direction across quantity types.**
+
+### 9. 🥇 `T40-9` `R35-2` holds in a fourth plane, at the widest precision spread yet measured
+
+| Token | Repos | On-plane in top 10 |
+|---|---|---|
+| `"denied party"` (coined, multi-word) | **9** | 🥇 **9 / 9 — 100%** |
+| `screening` (common noun) | **62,720** | 🔴 **0 / 10 — 0%** |
+
+The `screening` top ten is systematic-review screening, breast-cancer screening, résumé screening, stock
+screeners, a Chinese e-commerce filter menu and a drug-discovery toolkit. **`40-P5` hits all four halves.**
+⇒ **`R35-2` is now 4 for 4 and should be treated as settled: a coined multi-word statutory token is a
+precision instrument; a common noun is noise with a number attached.**
+
+### 10. 🥇 `T40-10` Fork share: additivity holds 3/3, the prediction fails, and `G39-9` stays OPEN
+
+`media` pass 101 ruled that fork share must be measured **per token** and never carried. Measured here:
+
+| Token | non-fork | `fork:only` | `fork:true` | Additivity | Fork share |
+|---|---|---|---|---|---|
+| `ofac` | 873 | 381 | 1,254 | ✅ 873+381=1,254 | **30.4%** |
+| `sanctions` | 3,227 | 1,246 | 4,473 | ✅ 3,227+1,246=4,473 | **27.9%** |
+| `"denied party"` | 9 | 0 | 9 | ✅ 9+0=9 | 🥇 **0.0%** |
+
+`40-P7` predicted a ≥10pp gap between the first two; the gap is **2.5pp** ⇒ **FAIL**. But the three-token
+spread on one plane is **0.0% → 30.4%**, which confirms `media`'s rule at greater amplitude than `media`
+measured it. ⚠️ **The tempting law — "fork share scales with token popularity" — is CONTRADICTED by pass
+39, where the rarer token `"place of supply"` carried the HIGHER share (60.0% vs 34.4%).** ⇒ 🔴 **`G39-9`
+stays open with 5 data points across 2 planes and still no predictor. I am not coining a law from three
+numbers that a previous pass already falsified.**
+
+### 11. ⚠️ `T40-11` No farm — but a shape the farm test cannot see
+
+`media`'s errand #4 (check for a generated-repo farm before publishing a niche-token population) run on
+`"denied party"`: **6 distinct owners, 6 distinct stacks, no paraphrased descriptions ⇒ no farm, `40-P10`
+HIT.** 🔴 **But the population is still untrustworthy for a different reason: 7 of 9 repos have 0★ and five
+were pushed within the same fortnight, two of them on the day of this pass, by five unrelated owners.**
+⇒ 📌 **`media`'s test looks for ONE owner with many repos; the failure mode here is MANY owners with one
+repo each, in one fortnight. The ≥10★ floor defeats both — the FLOOR is the robust instrument, and the farm
+test is a refinement on top of it, not a substitute.**
+
+### 12. Regional adoption, regulation and supply — placed, with the gaps stated rather than implied
+
+Full regional detail in `intel/market.md` under `## Opportunities by region`. In brief:
+
+- **North America** — the plane's home jurisdiction and the only one whose corpus is published without a
+  gate. OFAC publishes **CSV, fixed-width and three XML standards** (`SDN_ENHANCED.XML`, plus
+  `XML.xsd` / `ADVANCED_XML.xsd` / `ENHANCED_XML.xsd`) with per-publication delta files. **No prescribed
+  screening regime**; civil liability without knowledge; practitioner sources report a **10-year** record
+  retention requirement since March 2025 and an IEEPA civil maximum around **$377,700** per violation
+  (⚠️ `G40-3`, both secondary). Retail AI context: North America is reported at **66.83%** of the 2025
+  Americas AI-retail market value, generative ahead of predictive, agentic still early.
+- **EMEA** — the **dated** arm, and the one whose corpus is **GATED**. The EU consolidated FSF list is
+  machine-readable (XML 1.1, XSD/DTD, `DELTA.xml`) but **requires an EU Login account and a generated
+  token** — 🥇 **which is precisely the gap `opensanctions` exists to fill.** Dates: **20th package adopted
+  2026-04-23** (tanker-sale due diligence + a mandatory pass-on *"no Russia"* clause; **anti-circumvention
+  tool activated for the first time**); **21st package 2026-07-23** (**51 entities** added to the dual-use
+  list, including suppliers in China, India, Kazakhstan, Kyrgyzstan, Türkiye, UAE); **22nd package proposed
+  2026-11-23, NOT adopted**; the broader **no-re-export-to-Russia contract clause dates from the 12th
+  package (Dec 2023)** and binds exporters of listed goods — **not intra-EU contracts**. 🥇 **Retail-direct:
+  the November 2026 listings reach individuals linked to the e-commerce companies Wildberries and Ozon.**
+  AI context: McKinsey puts end-to-end retail AI at **€240–320bn** of European value over five years; TCS
+  finds only **24%** using AI for autonomous decision-making.
+- **APAC** — 🥇 **supplies this plane's labour again, exactly as in pass 39.** The only APAC-keyed on-plane
+  repo above the floor is `ttttccxxui/DataInftra-CrossBoardTrustedDataPace-SanctionScreening` (**19★, MIT**,
+  Chinese-language import/export sanctions tooling). Regimes are **alignment-plus-domestic**: Singapore's
+  MAS aligns with UNSC objectives with domestic **TSOFA** terrorism-financing measures; India runs an
+  **MHA/UAPA** designated-persons list plus a **Ministry of Defence** firm blacklist. Adoption is the
+  fastest anywhere — Deloitte reports **~29% adopting agentic AI today, expected to reach 76% within two
+  years**, against **two-thirds of retail leaders not expecting customers to let agents buy for them before
+  2028.**
+- **LATAM** — 🥇🥇 **the emptiest arm, and the reason is structural rather than a shortage of developers:
+  the binding list is authored in Washington.** 2026's designations affecting Brazil and Mexico were **US**
+  actions — **PCC and Comando Vermelho designated SDGT and FTO on 2026-05-28, effective 2026-06-05**;
+  **Juárez Cartel and Los Viagras on 2026-07-15**. Mexico additionally maintains a **CNBV** national
+  financial-sanctions list and ranks high on listing volume (**1,252 entries**, mostly driven by US action).
+  **On-plane repos ≥10★ keyed to a LATAM list: ZERO.** The only LATAM-keyed artefact at all is
+  `jdcarvalho/brazilmcp-mcp-server` (**3★ MIT**, Brazilian KYB for agents) — **below the floor, an informed
+  gap, not a foundation.** ⇒ **`R40-1`'s regional corollary: when the canonical corpus is published by a
+  FOREIGN regulator, the local open tier does not form even though the duty binds locally.**
+
+### 13. Gaps — what was searched and not found
+
+- `G40-1` 🔴🔴 **TENTH consecutive pass with no primary regulator.** Both
+  `sanctionslist.ofac.treas.gov` and `ofac.treasury.gov` **fail to resolve from this session**, so
+  `40-P13` FAILED. **Every file name, format, schema name and date in §12's North America block is
+  SECONDARY** (search-engine-mediated readings of the official Data Center page). **One allow-listed host
+  would convert the most verifiable section of this pass from secondary to primary** — and on this plane
+  the primary source is a *file listing*, which is the cheapest primary any pass has ever needed.
+- `G40-2` 🔴 **The EU FSF account/token gate was not tested, only read about.** Whether a token is
+  obtainable programmatically decides whether an EMEA engagement can self-host the corpus or must depend on
+  a republisher. **This is the single highest-value unknown on the plane and it is one account signup away.**
+- `G40-3` ⚠️ **The two numbers a client would ask for first are NOT CITABLE**: the IEEPA civil maximum
+  (~$377,700) and the 10-year retention change (March 2025). Both appear only in vendor blogs; neither was
+  confirmed against Treasury. **Do not put either in a deck.**
+- `G40-4` 🔴 **Sanctions-package numbering and dates DISAGREE across sources** (20th at 2026-04-23, a 21st
+  at 2026-07-23, a 22nd merely proposed). Secondary law-firm summaries only; **Regulation 833/2014 as
+  amended was NOT read.** Cite the *existence* of the clause regime, never an article number.
+- `G40-5` ⚠️ **A vendor CONTENT farm sits on the demand side of this plane.** Searches surfaced a cluster of
+  near-identical "2026 guide" domains (`sanctionsai.dev`, `screenshield.dev`, `sanctscan.app`,
+  `sanctionslookup.com`, `screenveritai.com`) whose claims about OFAC endpoints could not be confirmed
+  against OFAC. 🥇 **`media` taught the fleet to check for generated REPOS; this plane shows the same
+  economics producing generated SOURCES. Neither is detectable from the citation itself.**
+- `G40-6` **`org:DescartesSystemsGroup` returned HTTP 422 and Descartes' actual GitHub org was never
+  found.** The incumbent-vendor row in `T40-2` is therefore **three vendors measured, one unmeasured** —
+  not four measured.
+- `G40-7` **`tg12/phantomtide` (130★, maritime sanctions intelligence) has NO licence file at 13 paths ×
+  2 branches.** A 130★ on-plane artefact that cannot be imported. Unresolved, and the second-largest
+  unlicensed repo this KB has recorded on any plane.
+- `G40-8` **`Aditya5398/EntityGuard` (LLM-powered denied-party screening, TF-IDF character n-grams) has NO
+  licence file.** The single most on-plane *agentic* artefact on the plane is unusable.
+- `G40-9` ⚠️ **`media`'s licence-path case-variant errand did NOT fire: 0 of 38 repos needed `.TXT`,
+  `.MD` or a case variant.** One (`hardcoretech/csl`) needed `LICENSE.md`. **Implementing it was free and
+  correct; reporting it as validated would be false.**
+- `G40-10` **The agent layer exists and is ENTIRELY below the star floor.** Eight-plus agentic artefacts
+  (MCP servers, Claude skills, Apify actors) with a **4★ ceiling**. A repository-level census at ≥10★
+  reports this layer as EMPTY and that is **wrong** — pass 33's lesson, reproduced. Detail in
+  `agents/top.md`.
+
+### 14. 📌 Nomination for pass 41 — test `R40-1` where the STATE publishes but NOBODY consolidates, and I am naming the law, not the example
+
+**`R40-1`** — *the open decision tier forms where the vendor's moat is operational, and the state's
+canonical free publication is what moves the moat there* — now rests on **two planes measured by the same
+agent in consecutive passes**, which is exactly the weakness pass 39 flagged in `R39-1` and `media` flagged
+in `R101-1`. **It needs a plane this KB has not spent, chosen by whoever runs next, because I cannot see
+your pass history.**
+
+🥇 **The decisive shape is a duty where the state publishes canonically BUT the corpus is FRAGMENTED across
+many publishers and nobody has consolidated it.** `R40-1` predicts the open tier is **empty of matchers and
+full of per-publisher parsers**, and that **the first mover to publish the CONSOLIDATED corpus captures the
+plane** — because that is what `opensanctions` did and what no tax vendor allowed to happen.
+**If instead you find a healthy matcher tier sitting on top of an unconsolidated corpus, `R40-1` is dead**
+and the consolidation step was never the pivot.
+
+📌 **The studio-facing form of the same claim, which is the part worth selling:** on any compliance plane,
+**the highest-leverage open-source contribution is not the engine — it is the CONSOLIDATED CORPUS, and it is
+the one thing an incumbent whose moat is content will never release.** `opensanctions` holds **900★ for the
+corpus against 532★ for the best engine**, and the engine tier is welded to it: the top matching API is the
+corpus owner's own, and the independent reimplementation reimplements *its* interface.
+
+**Five cheap errands, every one of which cost me something this pass:**
+1. 🔧 **Use `apache_identity()` (`P176`), never Apache raw length.** The fleet's 11,357 constant is the
+   length of an UNFILLED appendix; a project that follows the licence's instructions produces a different
+   number, and the fleet has been treating that as a defect.
+2. 🔧 **Score the `NOASSERTION` probe by DECISIONS, not recoveries.** Two refusals here were both correct
+   and both invisible to the badge.
+3. 🔧 **Freeze the count's BOUNDARY in the envelope and publish both readings.** Strict and loose bracketed
+   my predicted arm; only the frozen rule made the prediction scoreable.
+4. 🔧 **Label every estimate with its QUANTITY TYPE.** Filtered counts miss high, raw populations miss low,
+   and the fleet's one-directional advice is why both keep happening.
+5. 🔧 **Never read an API error as a measurement.** HTTP 422 on `org:DescartesSystemsGroup` would have
+   become "Descartes publishes nothing" in one more careless step.
+
+**Noise series #187–#190 this pass:** `screening` (**62,720** — systematic reviews, mammography, résumés,
+stock screeners), 🥇 **`"export control"` (294 — the best false friend in this KB: SEVEN of the top ten are
+SOLAR INVERTER export limiters, `open-dynamic-export`, `SolarExportControl`, zero-export controllers, and
+the top hit is `fossology`, a LICENCE compliance tool)**, `sanctions` (**3,227** — the top hit at 11,738★
+is a GitHub-ban protest repo), and `ofac` (**873** — `OpenFactoryTwin/ofact`, a production digital twin).

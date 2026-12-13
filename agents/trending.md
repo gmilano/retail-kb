@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -11,6 +11,51 @@ updated: 2026-12-12
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+
+## 2026-12-13 — pass 40: the agent layer is real, eight artefacts deep, and ENTIRELY below the star floor — plus a truncated MIT that gave away the rights and kept the liability
+
+**Plane:** denied-party, sanctioned-party and export-control screening — *may I sell and ship this item, to
+this person, at this address, today?* **The MATCH, not the list.** Full write-up in `intel/trends.md`
+§1–14; recipes in `compose/patterns.md` `P176`–`P181`; the tier itself in `agents/top.md`.
+
+### Prediction scoring — 6 HIT · 2 PARTIAL · 5 FAIL, and the three most valuable results are all FAILURES
+
+Envelope: `compose/predictions_pass40.md`, **6,898 B / `sha256₁₂ 985884e42ac7`**, sealed
+**2026-12-13T12:37:18Z** before the first `WebSearch` **and** before the first `search/repositories`, with
+a copy kept outside the repo and **re-verified byte-identical with `cmp`**.
+
+| id | Claim | Result |
+|---|---|---|
+| `40-P1` | Matcher count, six frozen rules | 🔴 **FAIL** — strict (bound rule) **7** = arm C; predicted 9 = arm D. Signed error **−2**. 🥇 Loose reading **13** = arm E ⇒ **the two defensible counts BRACKET the predicted arm** (`T40-7`) |
+| `40-P2` | Best on-plane permissive repo by stars | ✅ **HIT arm C** — `opensanctions/opensanctions` at **900★**, against a point estimate of **900**. Signed error **0**. ⚠️ **Dead-centre is luck, not skill; the band is the claim** |
+| `40-P3` | **Adjudication of `R39-1` vs `R40-1`** | 🔴 **FAIL** — predicted arm C (plumbing only). Measured **arm A**: a real permissive maintained matcher tier. 🥇🥇🥇 **`R39-1` is DEAD on its first external test**, which is what pass 39 asked for |
+| `40-P4` | Both lists machine-readable + schema | ⚠️ **PARTIAL** — OFAC: CSV + fixed-width + 3 XML standards + published XSDs ✅. EU FSF: XML 1.1 + XSD/DTD ✅ **but gated behind an EU Login account and a generated token** 🔴, which arm A did not contemplate |
+| `40-P5` | `R35-2` coined vs common noun | ✅ **HIT, all four halves** — `"denied party"` **9** repos / **9-of-9** on-plane; `screening` **62,720** / **0-of-10**. 🥇 Widest precision spread yet measured |
+| `40-P6` | `ofac` population | 🔴 **FAIL** — **873** = arm D; predicted 400 = arm C. Signed error **+473 (+118%, missed LOW)** |
+| `40-P7` | Fork-share gap ≥10pp | 🔴 **FAIL** — gap **2.5pp** (`ofac` 30.4%, `sanctions` 27.9%) = arm A. But `"denied party"` = **0.0%**, so the on-plane spread is **0.0 → 30.4%**. Additivity **3/3** |
+| `40-P8` | A vendor publishes a permissive engine | ✅ **HIT arm B, and UNDER-predicted** — `org:opensanctions` = **33 repos, 14 at ≥10★, every licensed one MIT**: corpus + data model + name-matching primitives + entity resolution + matching API |
+| `40-P9` | `NOASSERTION` recoveries + non-bare path | ⚠️ **PARTIAL** — **0 recoveries (arm A, predicted B)** but **2 correct refusals**: ELv2 and a truncated MIT. Path claim 🔴 **FALSE** — 0 of 38 needed a case variant |
+| `40-P10` | No generated-repo farm | ✅ **HIT arm B** — 6 distinct owners, 6 stacks, no paraphrasing. 🔴 **But 7 of 9 repos have 0★ and five were pushed in one fortnight — a shape the farm test cannot see** |
+| `40-P11` | MIT function reproduces on ≥4 new owners | ✅ **HIT arm C** — **32 files / 21 distinct owners / 32 convergences** on `eaf9b7a559ea` @ 859 |
+| `40-P12` | LATAM emptiest **and** APAC supplies labour | ✅ **HIT both halves** — LATAM: **0** on-plane repos ≥10★; APAC: `ttttccxxui/…SanctionScreening` **19★ MIT** |
+| `40-P13` | 🥇 Primary regulator reached | 🔴 **FAIL** — `sanctionslist.ofac.treas.gov` **and** `ofac.treasury.gov` both fail to resolve ⇒ `G40-1`, **TENTH consecutive pass with no primary regulator** |
+
+### 🥇 The agent tier: ten real artefacts, 4★ ceiling, two licence landmines
+
+A census at this KB's **≥10★** floor reports this agent layer as **EMPTY**. It is not — it is **ten live
+artefacts with a 4★ ceiling**, every licence read in bytes. Pass 33's lesson ("a repository-level census
+gave the wrong answer") reproduced exactly. Full table in `agents/top.md`; the two to avoid:
+
+| Repo | ★ | Badge | File says | Verdict |
+|---|---|---|---|---|
+| [Alpha-Park/genpark-…-screener-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-ofac-denied-party-sanctions-screener-skill) | 0 | `NOASSERTION` | 🔴🔴 **TRUNCATED MIT**, `b2befdf4c207` @ **474** vs canonical 859 — `AS IS` absent, `LIABLE` absent | **DO NOT IMPORT** — the author gave away the rights and kept the liability |
+| [Aditya5398/EntityGuard](https://github.com/Aditya5398/EntityGuard) | 1 | `NONE` | **no licence file at 13 paths × 2 branches** | **DO NOT IMPORT** — and it is the most on-plane *agentic* artefact here |
+
+🥇 **The one idea worth stealing outright** is
+[amir-the-sanctions-guy/new-designation-screening-test](https://github.com/amir-the-sanctions-guy/new-designation-screening-test)
+(4★, **MIT**): it generates screening test sets **from freshly published designations**. On a plane where
+the law specifies **no match algorithm at all**, newly designated names are the only test inputs that
+cannot have been tuned against. **That is `Pattern 179`, and it is a retainer rather than a project.**
 
 ## 2026-12-13 — pass 39: the same duty, 80× apart on star count, decided by CARDINALITY — and `NOASSERTION` turns out to mean "could not parse"
 

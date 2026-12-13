@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -3093,3 +3093,56 @@ modules, and is calculation-only by design (no filing, no remittance). ⇒ **On 
 thing that creates open supply is neither a mandate nor a spec but a PUBLIC DATA RELEASE.** Cousin of
 `media`'s `R101-2` (where the repository *is* the compliance artefact); here the **dataset** is the
 enabling condition, and the engine is downstream of it.
+
+## Pass 40 (2026-12-13) — the denied-party screening plane: the agent layer is REAL, it is eight artefacts deep, and every one of them is below the star floor
+
+**Plane:** denied-party, sanctioned-party and export-control screening — *may I sell and ship this item, to
+this person, at this address, today?* Full write-up in `intel/trends.md` §1–14; recipes in
+`compose/patterns.md` `P176`–`P181`.
+
+🔴 **Report the floor failure first, because it is the finding.** A repository census at this KB's standing
+**≥10★** floor reports the agent layer on this plane as **EMPTY**. It is not empty: it is **eight or more
+live artefacts with a 4★ ceiling**. Pass 33 learned exactly this ("a repository-level census gave the wrong
+answer") and the lesson reproduces here. **Every row below is below the floor and is published as such.**
+
+### The agentic tier — all sub-floor, all verified ALIVE by `git ls-remote`, licences read in BYTES
+
+| Agent / artefact | ★ | Licence (read in bytes, not badge) | What it actually does |
+|---|---|---|---|
+| [cyanheads/sanctions-screening-mcp-server](https://github.com/cyanheads/sanctions-screening-mcp-server) | 4 | **Apache-2.0** — `a7c8f46f9b2f` @ 8,164 (raw **11,317 B**, see `T40-4`) | MCP server screening names against consolidated OFAC, EU, UK and UN lists |
+| [amir-the-sanctions-guy/new-designation-screening-test](https://github.com/amir-the-sanctions-guy/new-designation-screening-test) | 4 | **MIT** — `eaf9b7a559ea` @ 859 | Claude skill that generates screening **test sets** from fresh OFAC designations |
+| [pipeworx-io/mcp-sanctions-screening](https://github.com/pipeworx-io/mcp-sanctions-screening) | 0 | **MIT** — `eaf9b7a559ea` @ 859 | MCP server over the US Consolidated Screening List |
+| [paulieb89/uk-due-diligence-mcp](https://github.com/paulieb89/uk-due-diligence-mcp) | 3 | **MIT** — `eaf9b7a559ea` @ 859 | UK MCP server: Companies House + Charity Commission + sanctions |
+| [jdcarvalho/brazilmcp-mcp-server](https://github.com/jdcarvalho/brazilmcp-mcp-server) | 3 | **MIT** — `eaf9b7a559ea` @ 859 | 🥇 **the only LATAM-keyed artefact on the plane** — Brazilian KYB for agents |
+| [Mattbusel/apify-restricted-party-screen](https://github.com/Mattbusel/apify-restricted-party-screen) | 0 | **MIT** — `eaf9b7a559ea` @ 859 | Apify actor screening against DoD 1260H, Section 889, FCC lists |
+| [Mattbusel/hermes-counterparty](https://github.com/Mattbusel/hermes-counterparty) | 0 | **MIT** — `eaf9b7a559ea` @ 859 (raw 1,070 B) | 🥇 Screens **who your agent is about to pay** — the agentic-commerce framing of the duty |
+| [Mattbusel/us-restricted-parties](https://github.com/Mattbusel/us-restricted-parties) | 3 | **MIT** — `eaf9b7a559ea` @ 859 | Screens beyond the "easy lists" — DoD 1260H, Section 889, FCC covered-equipment |
+| [jam649/screening-tool](https://github.com/jam649/screening-tool) | 0 | **MIT** — `eaf9b7a559ea` @ 859 | Self-hosted CSL customer/vendor screening |
+| [dszp/csl-screen](https://github.com/dszp/csl-screen) | 0 | **MIT** — `eaf9b7a559ea` @ 859 | CLI screening against the US Consolidated Screening List |
+
+**Ten rows, ten real repositories, ten licences read by bytes, ten verified ALIVE.** Ceiling **4★**.
+
+### 🔴 Two agentic artefacts a studio must NOT import, and why the badge would not have told you
+
+| Repo | ★ | Badge | File read in bytes | Verdict |
+|---|---|---|---|---|
+| [Alpha-Park/genpark-…-screener-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-ofac-denied-party-sanctions-screener-skill) | 0 | `NOASSERTION` | 🔴🔴 **TRUNCATED MIT** — `b2befdf4c207` @ **474** (canonical 859); `AS IS` **absent**, `LIABLE` **absent** | **DO NOT IMPORT** — a grant with **no warranty disclaimer and no limitation of liability**. The author gave away the rights and kept the liability |
+| [Aditya5398/EntityGuard](https://github.com/Aditya5398/EntityGuard) | 1 | `NONE` | **NO licence file at 13 paths × 2 branches** | **DO NOT IMPORT** — and it is the most on-plane *agentic* artefact here (LLM-powered denied-party screening on TF-IDF character n-grams) |
+
+🥇 **`Pattern 169`'s identity function caught the truncation automatically** — the body hashes to 474 chars
+instead of 859. **No badge and no byte-count band could have.** This is the clearest demonstration in the
+KB of why the function exists.
+
+### What this means for an engagement
+
+📌 **Do not buy the agent layer on this plane; buy the SUBSTRATE and write the agent.** The substrate is
+excellent and permissive (see `repos/foundations.md` `P40`): a 900★ MIT corpus, a 532★ Apache-2.0 matching
+service, 276★ MIT entity resolution, and an independently reimplemented matching API. The agent tier is
+**nine prototypes with a 4★ ceiling and two licence landmines** — a week of work to replace, and the
+replacement is the deliverable a client will actually pay for.
+
+🥇 **The one genuinely novel idea in the sub-floor tier is worth stealing outright:**
+`amir-the-sanctions-guy/new-designation-screening-test` (4★ MIT) generates **test sets from fresh
+designations.** On a plane where the law specifies **no match algorithm at all** (`T40-3`), a continuously
+regenerated conformance suite is the only evidence a studio can produce that its threshold was reasonable.
+**That is `Pattern 179`, and it is the highest-margin thing on this plane.**

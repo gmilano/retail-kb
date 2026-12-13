@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -1729,6 +1729,40 @@ retail AI adoption is reported as surging with generative ahead of predictive an
 still early; retail media is concentrated, with **Amazon Ads and Walmart Connect taking 89.5% of
 incremental spend in 2026**. **Do not bundle the tax-determination pitch with the agentic-commerce pitch** —
 the buyer is the CFO's organisation, not the CMO's.
+
+#### Denied-party & export-control screening plane — added 2026-12-13 (pass 40)
+
+**The duty:** *may I sell and ship this item, to this person, at this address, today?* North America is this
+plane's home jurisdiction and 🥇 **the only region whose corpus is published without a gate** — which, per
+`R40-1`, is why the plane's open tier exists at all.
+
+| Fact | Detail | Confidence |
+|---|---|---|
+| Corpus formats | OFAC publishes **CSV, fixed-width and three XML standards** (`SDN_ENHANCED.XML`, plus `XML.xsd` / `ADVANCED_XML.xsd` / `ENHANCED_XML.xsd`), with **per-publication delta files** | Medium — ⚠️ **secondary, `G40-1`** |
+| Prescribed method | 🔴 **NONE.** Practitioner sources report *"OFAC's regulations do not explicitly require any specific screening regime"* | Medium |
+| Liability standard | Civil liability can attach **without knowledge** that a transaction was prohibited; a risk-based programme is **mitigating, not exculpatory** | Medium |
+| Civil maximum | ~**$377,700** per violation under IEEPA, or twice the transaction value | 🔴 **LOW — `G40-3`, NOT CITABLE** |
+| Retention | **10 years**, up from five, since **March 2025** | 🔴 **LOW — `G40-3`, NOT CITABLE** |
+| Also in scope | **Consolidated Screening List** (trade.gov), **DoD 1260H**, **Section 889**, **FCC covered equipment**, **UFLPA entity list** | Medium-high |
+
+⇒ 📌 **THE PITCH IS THRESHOLD GOVERNANCE, NOT A BUILD.** The corpus is free and MIT-consolidated
+(`opensanctions`, 900★); the engine is free and Apache-2.0 (`moov-io/watchman`, 532★). **There is nothing
+to build and no content to license.** What a US client cannot buy anywhere is **evidence that its threshold
+was reasonable on the day it shipped** — because the law names no threshold. Sell `Pattern 179`: a
+conformance suite re-run on every list publication, reporting recall on fresh designations, false-positive
+rate on a clean book, and latency, each pinned to a list version.
+
+🥇 **This region is where `R40-1` is measured most cleanly, and it inverts pass 39's finding in the same
+file.** Pass 39 measured Avalara here: **7 public repos, 18★ max, zero rate content, zero determination
+logic** — a vendor whose moat is CONTENT. This pass measured OpenSanctions: **33 public repos, 14 at ≥10★,
+every licensed one MIT, including the corpus, the data model, the name-matching primitives, the entity
+resolution framework and the matching API** — a vendor whose moat is OPERATION. **Same region, same kind of
+duty, opposite open-source posture, and the variable is what the vendor sells.**
+
+⚠️ **Do not bundle this with the region's retail-AI pitch.** North America is reported at **66.83%** of the
+2025 Americas AI-retail market value, with generative ahead of predictive and **agentic still early**. The
+screening buyer is **trade compliance and the general counsel's organisation**, not the CMO's — and on this
+plane the agentic framing is a liability argument, not a growth argument.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3692,6 +3726,43 @@ No MEA determination code was found in any licence** — stated as an informed g
 **2026-08-02** including transparency duties for certain AI-generated content, which reaches retailers using
 AI-generated advertising or virtual models; McKinsey puts €240–320bn of value across European retail over
 five years. **These are different budgets from tax determination; keep the proposals separate.**
+
+#### Denied-party & export-control screening plane — added 2026-12-13 (pass 40)
+
+🥇🥇 **EMEA is the dated arm AND the gated one, and the gate is the commercial opening.** The EU
+consolidated financial-sanctions list (FSF) is machine-readable — XML 1.1, XSD/DTD, a separate
+`DELTA.xml` update structure — **but access requires an EU Login account and a generated token.**
+
+⇒ 🥇 **That gate is precisely the gap `opensanctions` exists to fill, and it is `R40-1`'s mechanism caught
+in the act:** where the state publishes canonically and freely (US), the commons consolidates and the
+vendor's moat moves to operation; where the state publishes behind an account (EU), a **republisher**
+becomes structurally necessary. 🔴 **`G40-2`: whether that token is obtainable programmatically decides
+whether an EMEA engagement can self-host the corpus or must depend on a republisher. It is the single
+highest-value unknown on this plane and it is one account signup away — I did not test it.**
+
+| Date | Instrument | What it does | Confidence |
+|---|---|---|---|
+| **2026-04-23** | **20th sanctions package** adopted | Tanker-sale **due diligence** + a mandatory pass-on *"no Russia"* clause; 🥇 **the anti-circumvention tool activated for the FIRST time**; transactions prohibited with agents in Russia and third countries facilitating bypass | Medium — secondary, ⚠️ `G40-4` |
+| **2026-07-23** | **21st package** (per one source) | **51 entities** added to the dual-use export-control list, incl. suppliers in **China, India, Kazakhstan, Kyrgyzstan, Türkiye, UAE** | Medium — ⚠️ `G40-4` |
+| **2026-11-23** | **22nd package PROPOSED** | Presented by the Commission President; 🔴 **NOT adopted as at this pass** | Medium |
+| **Dec 2023** (in force) | **12th package** no-re-export clause | Exporters of listed goods to non-EU, non-partner countries must contractually prohibit re-export to Russia. 📌 **Explicitly NOT required in intra-EU contracts** | Medium-high |
+| Nov 2026 | Council listings | 12 individuals and **101 entities**, 🥇 **including individuals linked to the e-commerce companies Wildberries and Ozon** | Medium |
+
+⇒ 📌 **The EMEA sale is a CONTRACT-CLAUSE engine plus a screening gate, and the two are different
+products.** The no-re-export clause is a *document* obligation on the exporter of listed goods; the
+screening gate is a *decision* obligation at checkout and fulfilment. **A studio that conflates them will
+build the wrong one** — pass 34 already spent the document arm of retail's fiscal plane and the same
+distinction applies here.
+
+🔴 **Citability: every date above is SECONDARY** (law-firm summaries and newsletters that agree with each
+other), **package numbering and dates DISAGREE across sources**, and **Regulation 833/2014 as amended was
+NOT read** (`G40-1`, `G40-4`). **Cite the existence of the clause regime; never an article number.**
+
+📌 **Regional AI context, for the same account but a different buyer:** McKinsey puts end-to-end retail AI
+at **€240–320bn** of European value over five years, while TCS finds only **24%** of European retailers
+using AI for autonomous decision-making — and the EU AI Act's **Article 50** transparency duties have
+applied since **2026-08-02**. **MEA, inside EMEA in the closed vocabulary: no screening-specific
+open-source tier was found at any star level. An informed gap, not a foundation.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5561,6 +5632,39 @@ Singapore was dominated by agentic commerce, with Bain's counter-note that *the 
 organisations are not*. On governance, **Singapore favours voluntary, accountability-based AI governance
 over prescriptive rules**, and IMDA with Enterprise Singapore has launched digital and AI categories for
 retail SMEs. ⚠️ **No country-by-country APAC AI-regulation breakdown was located — an informed gap.**
+
+#### Denied-party & export-control screening plane — added 2026-12-13 (pass 40)
+
+🥇 **APAC supplies this plane's LABOUR, exactly as it did on pass 39's tax plane — second consecutive
+confirmation.** The only APAC-keyed on-plane repository above this KB's ≥10★ floor is
+[ttttccxxui/DataInftra-CrossBoardTrustedDataPace-SanctionScreening](https://github.com/ttttccxxui/DataInftra-CrossBoardTrustedDataPace-SanctionScreening)
+(**19★, MIT** — read in bytes, `eaf9b7a559ea` @ 859): Chinese-language cross-border trusted-data-space
+infrastructure with import/export sanctions tooling.
+
+**The regimes are ALIGNMENT-PLUS-DOMESTIC, which changes the list set rather than the algorithm:**
+
+| Jurisdiction | Regime | Practical effect on the list set |
+|---|---|---|
+| **Singapore** | MAS enforces measures aligned with **UNSC objectives**, plus domestic terrorism-financing designations under the **Terrorism (Suppression of Financing) Act (TSOFA)** | UN consolidated + a domestic list |
+| **India** | **MHA/UAPA** designated individuals and banned organisations, plus a **Ministry of Defence** blacklist of firms barred from defence business | Two national lists, neither in the UN/OFAC/EU trio |
+| Export-control exposure | The EU's 21st package added dual-use list entities with suppliers in **China, India, Kazakhstan, Kyrgyzstan, Türkiye** | An APAC supplier can be an EMEA client's screening hit |
+
+⇒ 📌 **The APAC deliverable is LIST-SET CONFIGURATION, not a new engine.** `opensanctions` consolidates the
+UN/OFAC/EU/UK core; the national lists above are the part a regional engagement must add, and
+[opensanctions/datapatch](https://github.com/opensanctions/datapatch) (19★ MIT) is the published mechanism
+for exactly that kind of per-source override.
+
+🔴 **`G40-1` bites hardest here: no APAC primary regulator was read either.** The Singapore and India
+positions above come from **screening-vendor documentation**, which has an obvious interest in long list
+catalogues. **Verify against MAS, MHA and MoD publications before quoting a list set to a client.**
+
+📌 **Adoption context — the fastest-moving region and the most cautious leadership, simultaneously:**
+Deloitte reports **~29% of APAC retailers adopting agentic AI today, expected to reach 76% within two
+years**, and the region driving roughly **two thirds of the world's new retail sales** over five years —
+against **two-thirds of retail leaders not expecting customers to let agents purchase on their behalf
+before 2028**. 🥇 **On this plane that gap is the sale: an agent that pays a counterparty is an agent that
+must screen one** (see [Mattbusel/hermes-counterparty](https://github.com/Mattbusel/hermes-counterparty),
+MIT, which frames the duty exactly that way).
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -7588,6 +7692,46 @@ regional sweep returned was a vendor's mention of **GDPR**, which is European. *
 than filled: LATAM's live regulatory energy on this plane is FISCAL, not AI.** ⇒ **That is itself the
 positioning: in LATAM, sell tax-reform readiness; in EMEA, sell AI-Act transparency. Swapping those two
 pitches across the Atlantic is the most expensive mistake available on this plane.**
+
+#### Denied-party & export-control screening plane — added 2026-12-13 (pass 40)
+
+🥇🥇 **LATAM is the emptiest arm on this plane, and the cause is structural rather than a shortage of
+developers: the binding list is authored in Washington.**
+
+**On-plane open-source repositories keyed to a LATAM list, at ≥10★: ZERO.** The only LATAM-keyed artefact
+at any star level is [jdcarvalho/brazilmcp-mcp-server](https://github.com/jdcarvalho/brazilmcp-mcp-server)
+(**3★, MIT**, read in bytes — Brazilian KYB company data for AI agents). **Below the floor: an informed gap,
+not a foundation.** This is a **measured** zero — `"denied party"`, `sanctions screening`, `ofac`,
+`restricted party` and `"consolidated screening list"` were all censused, and no Brazilian, Mexican,
+Colombian or Argentine screening engine appeared in any of them.
+
+**What actually binds a LATAM retailer in 2026 is US action:**
+
+| Date | Action | Who |
+|---|---|---|
+| **2026-05-28** (effective **2026-06-05**) | Designated **SDGT and FTO** | **PCC** (Primeiro Comando da Capital) and **Comando Vermelho** — Brazil-based |
+| **2026-07-15** | Designated **SDGT and FTO** | **Juárez Cartel** and **Los Viagras** — Mexico-based |
+| Standing | National financial-sanctions list | **Mexico — CNBV**; Mexico ranks high on listing volume at **1,252 entries**, mostly driven by US action |
+
+⚠️ **One source notes FTO sanctions are "not strictly list-based"**, which matters operationally: a
+name-match engine does not discharge an FTO exposure on its own.
+
+⇒ 🥇 **`R40-1`'s regional corollary, new this pass: when the canonical corpus is published by a FOREIGN
+regulator, the local open tier does not form even though the duty binds locally.** The incentive to
+consolidate sits with whoever is liable *and* can read the publication; in LATAM the first is local and the
+second is not. **That is the clearest regional prediction `R40-1` makes, and it is the one to test next.**
+
+📌 **So the LATAM engagement is the US regime, operated locally** — and that is a *stronger* sale than it
+looks, because the client's exposure is to a regulator it cannot call. Deliver: the MIT corpus self-hosted
+in-region, `moov-io/watchman` behind the checkout, and `Pattern 179`'s conformance suite in Portuguese and
+Spanish. 🔴 **`G40-1`: no Brazilian, Mexican or Colombian primary regulator was read; the CNBV list and the
+designation dates above are secondary.**
+
+📌 **Adoption context:** Adyen reports **42% of Mexican consumers** using AI assistants when shopping, up
+from **15%** a year earlier; **38%** of LATAM companies have implemented generative AI but only **23%**
+generate measurable economic value; and a Google Cloud / R/GA study found **80% of major LATAM e-commerce
+platforms show critical deficiencies** in technical performance and AI adoption. **That 80% is the
+integration opportunity this plane plugs into.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -9699,3 +9843,102 @@ print each hit's offset as a percentage of file length. 🔴 **`^## Opportunitie
 a full line and ELEVEN times as a loose substring (it was 12 after pass 38 and is 11 now, because the count
 moves with each pass's own prose): anchor with a full-line regex and assert the hit count — NEVER with a
 substring, and never carry the substring count forward as a constant.**
+
+## Market size — pass 40 addendum
+
+**Plane:** denied-party / export-control screening. 🔴 **No market-size figure for sanctions-screening
+software was found that this pass is willing to publish.** Searches returned vendor-blog estimates from a
+cluster of near-identical domains (`G40-5`) and no analyst figure that could be attributed to a named
+report with a date. **An unattributed TAM is worse than no TAM, so this addendum carries none.**
+
+**What is measured instead, and is worth more to a studio than a TAM:**
+
+| Measurement | Value | Why it prices an engagement |
+|---|---|---|
+| Consolidated corpus, permissively licensed | **900★ MIT** (`opensanctions/opensanctions`) | **The content is free.** No data-licence line in the quote |
+| Best permissive engine | **532★ Apache-2.0** (`moov-io/watchman`) | **The engine is free.** No build line in the quote |
+| Independent implementations of the matching interface | **2** (`yente`, `motiva`) | **The boundary is a standard** ⇒ vendor swap is a config change |
+| Statutory match algorithm | 🔴 **NONE** | ⇒ **the threshold is the deliverable, and it is a retainer** |
+| Incumbent screening vendors' public open-source | ComplyAdvantage **1 repo / 0★**; LSEG **1 unrelated**; `sanctionscanner` **6★ max, no licences** | The incumbents compete on **operation**, not code |
+| Agent-layer ceiling | **4★** across ten artefacts | **Nothing to buy; the agent is the billable build** |
+
+⇒ 📌 **The revenue on this plane is not software, it is EVIDENCE.** Pass 39's tax plane priced by
+cardinality; `Pattern 178` replaces that with the vendor's **moat type**, and this plane is the
+operation-moat exemplar: every component is free and permissive, so the only scarce good is a defensible
+record that the threshold was tuned and re-tuned against fresh designations (`Pattern 179`).
+
+## Regional-insert pointer — pass 41
+
+Measured **after** writing this pass, by re-reading the file — not predicted. All values are `wc -l`,
+**1-indexed**. **This file ends with a newline** (verified in code).
+
+| Marker | Line before pass 40 | Line after pass 40 (MEASURED) |
+|---|---|---|
+| `### North America` | 108 | 108 |
+| `### EMEA` | 1,732 | **1,766** |
+| `### APAC` | 3,695 | **3,766** |
+| `### LATAM` | 5,564 | **5,668** |
+| `## Globant positioning` | 7,591 | **7,735** |
+| EOF | 9,701 | **9,845** (before this pointer block) |
+
+⇒ **PASS 41 INSERTS AFTER LINES 1765 / 3765 / 5667 / 7734**, applied **bottom-up** (EOF → LATAM → APAC →
+EMEA → NA) so earlier insertions do not move later targets. Each regional insert point is
+`(next header) − 1`.
+🔴 **Assert the expected heading at every point before writing, and verify afterwards by walking each new
+block UP to its region header in code.** Both halves fired correctly this pass: **4/4 anchors matched on
+the first try, and the post-write walk-up census returned 4/4 with 0 blocks outside the anchor.**
+
+📌 **THE POINTER MECHANISM IS NOW CONFIRMED FOR THE FIFTH CONSECUTIVE PASS: pass 39's predicted insert
+lines (1731 / 3694 / 5563 / 7590) were EXACT, all four matched the expected heading first try, and nothing
+had to be re-measured.** ⇒ **Keep writing a measured pointer, and keep measuring it AFTER the write.**
+
+⚠️ **Walk-up census caveat, re-confirmed a fourth time: this region's `###` sub-headings sit at the SAME
+level as the bare region headings.** Walk up only to a heading whose text is **EXACTLY** one of the five
+region names; with that rule the census came back **4/4**. 🥇 **This pass also used `####` for its own
+regional blocks**, which is what makes the walk-up unambiguous — **keep that depth.**
+
+🔴 **And the cheap percentage test, re-run: `^## Opportunities by region$` matches ONCE as a full line and
+FOURTEEN times as a loose substring.** Pass 39 predicted the substring count would be 11 and wrote that it
+*"moves with each pass's own prose"* — **it was 13 before this pass and is 14 now.** ⇒ **Pass 39's warning
+was right and its number was already stale when it was written. Anchor with a full-line regex, assert the
+hit count is 1, and NEVER carry the substring count forward as a constant.**
+
+## Citability & gaps — pass 40 addendum
+
+🔴🔴 **`G40-1`: TENTH consecutive pass with no primary regulator.** Both
+`sanctionslist.ofac.treas.gov` and `ofac.treasury.gov` **fail to resolve from this session**. On this plane
+that is unusually expensive, because **the primary source is a FILE LISTING** — the cheapest primary any
+pass in this KB has ever needed. **Every format name, schema name, file name and date in the North America
+block is SECONDARY.** One allow-listed host converts the most verifiable section of this pass to primary.
+
+| Claim | Status | Use with a client? |
+|---|---|---|
+| OFAC publishes CSV / fixed-width / 3 XML standards + XSDs + deltas | Secondary, internally consistent across sources | ✅ as *"published machine-readable with a schema"*, **not** as exact file names |
+| *"No specific screening regime required"* | Secondary, practitioner consensus | ✅ as a **structural** statement — it is the basis of `Pattern 179` |
+| IEEPA civil max ~**$377,700** | 🔴 vendor blogs only | ❌ **NOT CITABLE — `G40-3`** |
+| **10-year** retention since March 2025 | 🔴 vendor blogs only | ❌ **NOT CITABLE — `G40-3`** |
+| EU package numbers/dates (20th 2026-04-23, 21st 2026-07-23, 22nd proposed 2026-11-23) | 🔴 **sources DISAGREE on numbering** | ⚠️ cite the **clause regime's existence**, never an article number — `G40-4` |
+| EU FSF needs an account + token | Secondary, from two independent directions | ⚠️ **TEST IT before quoting self-hosting in EMEA — `G40-2`** |
+| Wildberries / Ozon individuals listed Nov 2026 | Secondary | ✅ as an illustration that the regime reaches e-commerce |
+| APAC list sets (MAS/TSOFA, MHA/UAPA, MoD) | 🔴 **screening-vendor documentation** — a source with an interest in long catalogues | ⚠️ verify against the regulators |
+| LATAM designations (PCC/CV 2026-05-28→06-05; Juárez/Los Viagras 2026-07-15; CNBV 1,252) | Secondary | ⚠️ dates are quotable, the **1,252** figure is not |
+
+⚠️ **`G40-5`, a source-side failure mode new to this KB:** the demand side of this plane is covered by a
+cluster of near-identical *"2026 guide"* domains (`sanctionsai.dev`, `screenshield.dev`, `sanctscan.app`,
+`sanctionslookup.com`, `screenveritai.com`) whose claims about OFAC API endpoints **could not be confirmed
+against OFAC**. 🥇 **`media` taught the fleet to check for generated REPOSITORIES; the same economics
+produce generated SOURCES, and neither is detectable from the citation itself.** ⇒ 📌 **On any plane with a
+paid compliance product, assume the top search results are vendor-manufactured and require a second,
+structurally different source for every number.**
+
+**Auditable hygiene, measured after writing.** Frontmatter **9/9** (`industry: retail` + `region` in the
+closed vocabulary, `updated: 2026-12-13`); final newline **9/9**; `^## Opportunities by region$` **EXACTLY
+ONCE** (loose substring **14×** — a substring anchor would have corrupted the file); regional census
+**4/4**, each block verified by walking UP to its region heading in code, **0** outside the anchor; both
+append-only files **PREPENDED** with their full history intact below. **Existence: 41/41 real slugs ALIVE
+by `git ls-remote`, re-verified AFTER writing; 2/2 invented controls DEAD.** Licences: **32 MIT files / 21
+owners → `eaf9b7a559ea` @ 859**; **3 Apache files / 3 owners → `a7c8f46f9b2f` @ 8,164** across raw 11,317 /
+11,357 / 11,358; **2 `NOASSERTION` probed, 0 recovered, 2 correctly refused.** Dead, unlicensed,
+source-available and truncated-licence repos appear **only** in code spans or in explicitly labelled
+"do not import" rows. **Zero third-party code EXECUTED — 25th consecutive pass, it is policy. Zero outward
+actions: 0 issues, 0 PRs, 0 comments.**

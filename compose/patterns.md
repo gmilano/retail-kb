@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -6630,3 +6630,179 @@ CONTROLS = [
 
 **Result on 1.9 MB: `0 REAL / 974 inert`, 11 controls exercised.** ⚠️ **Never report the inert count as a
 quality metric** — it moved from 22 to 974 purely because `repo` entered the marker set.
+
+## Pass 40 (2026-12-13) — recipes for the denied-party & export-control screening plane (P176–P181)
+
+## Pattern 176 — `apache_identity()`: verify an Apache-2.0 licence without being fooled by the appendix
+
+🔴 **The fleet has published `Apache-2.0 = 11,357 B` as a constant across five industries. It is not a
+constant — it is the length of the licence with its APPENDIX PLACEHOLDERS UNFILLED.** The appendix's own
+*"How to apply the Apache License to your work"* section **instructs** the licensee to replace `[yyyy]` and
+`[name of copyright owner]`. A project that obeys produces a different length, and **the length varies with
+the length of the copyright holder's name.**
+
+**Measured this pass:** `cyanheads/sanctions-screening-mcp-server` read **11,317 B** — 40 bytes short, far
+outside pass 39's observed 11,357 / 11,358 / 11,360 spread — and is a **genuine, unmodified Apache-2.0.**
+The deficit decomposes exactly: **−6** (appendix filled in as instructed), **−33** (line-1 centring
+indentation removed), **−1** (no trailing newline) = **−40**, fully accounted.
+
+```python
+import hashlib, re
+
+def apache_identity(raw: str):
+    """Normalised identity of an Apache-2.0 body, IMMUNE to the appendix being filled in.
+    Truncate at the appendix copyright line; hash only the invariant legal text.
+    Returns (sha256_12, invariant_len) or None if this is not an Apache-2.0 with its appendix."""
+    s = re.sub(r"\s+", "", raw)
+    if "ApacheLicense" not in s or "APPENDIX:Howtoapply" not in s:
+        return None                      # not Apache-2.0, or the appendix was stripped
+    i = s.find("APPENDIX:Howtoapply")
+    j = s.find("Copyright", i)           # the first appendix copyright line
+    if j < 0:
+        return None
+    return hashlib.sha256(s[:j].encode()).hexdigest()[:12], len(s[:j])
+```
+
+**Verified 3/3 on three independent owners whose RAW lengths differ:**
+
+| Repo | Raw B | `apache_identity()` |
+|---|---|---|
+| [moov-io/watchman](https://github.com/moov-io/watchman) | 11,357 | **`a7c8f46f9b2f`** @ 8,164 |
+| [cyanheads/sanctions-screening-mcp-server](https://github.com/cyanheads/sanctions-screening-mcp-server) | 11,317 | **`a7c8f46f9b2f`** @ 8,164 |
+| [Mattbusel/ownership-gap](https://github.com/Mattbusel/ownership-gap) | 11,358 | **`a7c8f46f9b2f`** @ 8,164 |
+
+📌 **Keep the structural test (`APPENDIX` present, *How to apply* present) — it is what tells you the
+appendix was not stripped. Drop the length test entirely.** Publish the **function, the truncation point
+and the constant together**, which is the rule `Pattern 169` established and the reason this one is
+reproducible on sight.
+
+## Pattern 177 — The managed screening boundary: one pure decision call behind three call sites
+
+**Premise, measured.** The duty fires at **checkout**, at **fulfilment** and at **payout** — three
+subsystems — and the law specifies **no match algorithm, no threshold and no required list set** (`T40-3`),
+while civil liability attaches **without knowledge**. So the thing that must be swappable is not the
+platform and not the list; it is **the threshold**.
+
+**Wire it exactly like this:**
+
+1. **Corpus** — self-host [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions)
+   (900★, **MIT**). Pin the dataset build; **keep every build**, because the question a regulator asks is
+   *what did your list say on the day you shipped*, not what it says now.
+2. **Decision service** — [moov-io/watchman](https://github.com/moov-io/watchman) (532★, **Apache-2.0**) if
+   the client wants a batteries-included service that ingests lists itself; or
+   [opensanctions/yente](https://github.com/opensanctions/yente) (194★, **MIT**) if they want the corpus and
+   the matcher versioned separately. 🥇 **Either way the HTTP interface is a real standard — there are two
+   independent implementations of it** ([apognu/motiva](https://github.com/apognu/motiva), 16★ MIT) —
+   **so the swap is a config change, which is exactly what pass 39's tax plane could not give you.**
+3. **Primitives, for the inevitable custom pass** —
+   [opensanctions/rigour](https://github.com/opensanctions/rigour) (74★ MIT) for name/address/identifier
+   normalisation, [opensanctions/countrynames](https://github.com/opensanctions/countrynames) (72★ MIT) for
+   the ISO mapping every pipeline gets wrong, and
+   [opensanctions/datapatch](https://github.com/opensanctions/datapatch) (19★ MIT) for the manual overrides
+   every real deployment acquires in month two.
+4. **Call sites** — three thin adapters, one per subsystem, each returning `{decision, score, list_version,
+   matched_fields}` and **nothing else**. The platform stores the hold state and the audit record; it never
+   stores the logic.
+5. **Threshold governance** — `Pattern 179`. **This is the billable part.**
+
+🔴 **What NOT to build:** the corpus consolidation (it exists, MIT, 900★) and the matcher (it exists,
+Apache-2.0, 532★). **A studio proposing to build either is proposing to become OpenSanctions, four years
+late.**
+
+## Pattern 178 — Price the engagement by the vendor's MOAT TYPE, not by the regulation's name
+
+Pass 39's `Pattern 171` priced by the **cardinality** of the decision. 🔴 **That is now dead (`T40-1`):
+cardinality did not predict the open tier on this plane.** Replace it with the variable that did.
+
+**Ask one question before quoting: what does the incumbent actually sell?**
+
+| Moat | Diagnostic | Open tier | What to sell | Example |
+|---|---|---|---|---|
+| **CONTENT** — the vendor sells the answer | the reference data is privately consolidated; no canonical free corpus | 🔴 near-empty of decision logic | **the boundary**: one pure call, caching, audit trail, conformance suite. **Never the content** | tax determination (pass 39) — Avalara: 7 repos, 18★ max, zero rate content |
+| **OPERATION** — the vendor sells freshness and uptime | the state publishes canonically and free; a stale copy is worthless but a copy is obtainable | ✅ **full, permissive, including the engine** | **integration, threshold governance, evidence** — and *self-hosting* as a credible option | screening (pass 40) — OpenSanctions: 33 repos, all MIT, corpus + engine + primitives |
+
+📌 **The quote differs by more than the price; it differs by what is buildable at all.** On a CONTENT plane
+a fixed-price build is a trap, because the content is an annuity you do not own. On an OPERATION plane a
+fixed-price build is **the right shape**, because every component exists under a permissive licence and the
+only open variable is the client's risk appetite.
+
+🥇 **And the sales line for an OPERATION plane, which lands because it is true:** *"the engine is free and
+so is the data; what you are buying is the evidence that you tuned it correctly — and nobody sells that."*
+
+## Pattern 179 — The continuously regenerated conformance suite, for a duty with no statutory algorithm
+
+**This is the highest-margin artefact on this plane and it follows directly from `T40-3`.** The regulator
+publishes the corpus to the byte and specifies **no match procedure**. So the only defensible position is
+not *"we used threshold 0.85"* but *"here is the suite that shows what threshold 0.85 does, re-run on every
+publication of the list."*
+
+**Build it from what already exists:**
+
+- **The oracle** — [Divine16/Sanctions-screening-benchmark](https://github.com/Divine16/Sanctions-screening-benchmark)
+  (33★, **MIT**): a reproducible benchmark for name-screening effectiveness. Fork it; do not rewrite it.
+- **Fresh adversarial cases** —
+  [amir-the-sanctions-guy/new-designation-screening-test](https://github.com/amir-the-sanctions-guy/new-designation-screening-test)
+  (4★, **MIT**) generates test sets **from newly published designations**. 🥇 **New designations are the
+  only test inputs that cannot have been tuned against.**
+- **List provenance** — [dszp/csl-history](https://github.com/dszp/csl-history) (**MIT**): content-hash
+  history of the US Consolidated Screening List, so every suite run is pinned to a list version.
+- **Delta triggering** — OFAC publishes per-publication delta files; re-run the suite on each delta, not on
+  a cron.
+
+**The deliverable is three numbers per release — recall on known designations, false-positive rate on a
+clean book, and median latency — with the list version beside each.** That is what survives an audit, and
+it is a retainer rather than a project.
+
+## Pattern 180 — Read the licence as a DECISION, not as a rescue
+
+Pass 39 made *"probe `NOASSERTION` by bytes before excluding anything"* the fleet's highest-yield errand and
+scored it by **stars recovered** (713★). 🔴 **Two probes on this plane produced ZERO recoveries and TWO
+correct refusals**, and both refusals were invisible to the badge:
+
+| Repo | ★ | Badge | File, read in bytes | Decision |
+|---|---|---|---|---|
+| [checkmarble/marble](https://github.com/checkmarble/marble) | 637 | `NOASSERTION` | **Elastic License 2.0**, 3,862 B | **EXCLUDE** — source-available. The 2nd-largest repo on the plane cannot base a deliverable |
+| [Alpha-Park/genpark-…-screener-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-ofac-denied-party-sanctions-screener-skill) | 0 | `NOASSERTION` | 🔴🔴 **TRUNCATED MIT** — `b2befdf4c207` @ **474** vs canonical 859; `AS IS` **absent**, `LIABLE` **absent** | **EXCLUDE** — a grant with **no warranty disclaimer and no liability limitation** |
+
+🥇 **`Pattern 169`'s identity function caught the truncation automatically**, because the body hashes to 474
+instead of 859. **No badge, and no byte-count band, could have.**
+
+📌 **The restated errand:** run the probe on every `NOASSERTION`, and **score it by decisions made, not by
+stars recovered.** An instrument graded on how often it says *yes* is not an instrument. **It is still the
+cheapest high-yield check in the fleet — one `curl` per repo — and on this plane it saved a studio from
+basing a compliance deliverable on a 637★ source-available engine.**
+
+⚠️ **Two companion rules, both of which cost something this pass:**
+- **`LICENSE.md` happens: 1 of 38 repos** ([hardcoretech/csl](https://github.com/hardcoretech/csl)).
+  🔴 **`media` pass 101's case-variant errand (`.TXT`/`.MD`/`.Txt`) did NOT fire — 0 of 38.** Implementing
+  it was free and correct; **reporting it as validated would be false.**
+- **An API error is not a measurement.** `org:DescartesSystemsGroup` returned **HTTP 422** — an invalid
+  query. One careless step further and this KB would have published *"Descartes open-sources nothing."*
+
+## Pattern 181 — Retire a constant your own recipe cannot produce
+
+**This KB carries two MIT identity constants side by side: `fe2a9817987f` @ 1,020 B (56 occurrences) and
+`eaf9b7a559ea` @ 859 (91 occurrences).** `Mattbusel/us-restricted-parties` is recorded under pass 13 at
+`4e90aac25f48` → filtered **1,020 B / `fe2a9817987f`**; this pass read **the same 1,070 bytes** and got
+**`eaf9b7a559ea` @ 859**.
+
+**So implement the older recipe exactly as the KB documents it** — *strip the title and the single
+`^Copyright (c)` line, collapse whitespace* — **and run both on every file:**
+
+| Normaliser | Distinct results over 32 MIT files | Value |
+|---|---|---|
+| Pass 39 `Pattern 169` **function** | 1 | `eaf9b7a559ea` @ **859** |
+| Pass 36 **prose recipe**, as documented | 1 | 🥇 **`eaf9b7a559ea` @ 859 — identical** |
+| The published `1,020 B / fe2a9817987f` | — | 🔴 **never produced, on any file** |
+
+⇒ 🥇 **The two normalisers are mathematically equivalent** (stripping the title and copyright line leaves
+exactly the body beginning `Permission is hereby`, which is what the function isolates), **and the 1,020 B
+constant is the output of neither.** An earlier pass already recorded a failed reproduction of it
+(*"stripping the control's copyright line gives 1,023 B"*) — **three independent attempts, three different
+answers, none of them 1,020.**
+
+📌 **The rule, and it generalises past licences:** when two constants in one KB disagree, **do not pick the
+better-attested one — reimplement both recipes and run them on the same bytes.** The cost here was one
+function and thirty seconds, and it retired a constant carried in 56 rows. 🔴 **A digest exists only to be
+reproducible; one that cannot be reproduced from its own published recipe is decoration, however many rows
+cite it.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -11,6 +11,87 @@ updated: 2026-12-12
 > the two files were byte-identical and this distinction did not exist.
 
 
+
+## 2026-12-13 — pass 40: the Apache length constant is broken by the Apache licence's own instructions, and a 56-row MIT constant is retired by reimplementing its own recipe
+
+**Plane:** denied-party / export-control screening — the **match**, not the list. Foundations in
+`repos/foundations.md` (14 rows, four tiers); instruments in `compose/patterns.md` `P176`, `P180`, `P181`.
+
+### 🥇🥇🥇 `T40-4` Trending repos — and the Apache-2.0 byte constant is NOT a constant
+
+[cyanheads/sanctions-screening-mcp-server](https://github.com/cyanheads/sanctions-screening-mcp-server)
+(4★, badge `Apache-2.0`) read **11,317 B** — **40 bytes short** of the 11,357 this fleet has published as
+canonical across five industries, and far outside pass 39's 11,357 / 11,358 / 11,360 spread. **It is a
+genuine, unmodified Apache-2.0.** The deficit decomposes exactly:
+
+| Component | Δ | Cause |
+|---|---|---|
+| Appendix copyright line filled in | **−6** | `Copyright [yyyy] [name of copyright owner]` → `Copyright 2026 Casey Hand @cyanheads` |
+| Line-1 centring indentation removed | **−33** | cosmetic |
+| No trailing newline | **−1** | cosmetic |
+| **Total** | **−40** | ✅ fully accounted |
+
+🔴🔴 **The appendix *instructs* the licensee to make the first edit.** Apache raw length is therefore **a
+measure of how long the copyright holder's name is**, and any pass that flagged an Apache file for
+"non-canonical length" flagged compliance with the licence as a defect. **New instrument, `P176`:**
+`apache_identity()` → **`a7c8f46f9b2f` @ 8,164**, reproduced **3/3** across raw **11,317 / 11,357 /
+11,358**.
+
+### 🥇 Trending on the plane — read by bytes, verified ALIVE, newest first
+
+| Repo | ★ | Badge | File says (bytes) | Last push |
+|---|---|---|---|---|
+| [moov-io/watchman](https://github.com/moov-io/watchman) | 532 | `Apache-2.0` | **Apache-2.0** canonical, 11,357 → `a7c8f46f9b2f` | 2026-12-13 |
+| [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | 900 | `MIT` | **MIT** 1,208 → `eaf9b7a559ea` @ 859 | 2026-12-12 |
+| [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) | 276 | `MIT` | **MIT** 1,126 → `eaf9b7a559ea` @ 859 | 2026-11-24 |
+| [opensanctions/yente](https://github.com/opensanctions/yente) | 194 | `MIT` | **MIT** 1,092 → `eaf9b7a559ea` @ 859 | 2026-12-11 |
+| [opensanctions/rigour](https://github.com/opensanctions/rigour) | 74 | `MIT` | **MIT** 1,093 → `eaf9b7a559ea` @ 859 | 2026-12-10 |
+| [apognu/motiva](https://github.com/apognu/motiva) | 16 | `MIT` | **MIT** 1,073 → `eaf9b7a559ea` @ 859 | 2026-12-11 |
+| [AbgarSim/sieve-aml](https://github.com/AbgarSim/sieve-aml) | 16 | `MIT` | **MIT** 1,071 → `eaf9b7a559ea` @ 859 | 2026-12-13 |
+| [Mattbusel/us-restricted-parties](https://github.com/Mattbusel/us-restricted-parties) | 3 | `MIT` | **MIT** 1,070 → `eaf9b7a559ea` @ 859 | 2026-12-13 |
+| 🔴 [checkmarble/marble](https://github.com/checkmarble/marble) | 637 | `NOASSERTION` | 🔴 **Elastic License 2.0**, 3,862 B — **source-available, DO NOT IMPORT** | 2026-12-04 |
+| 🔴 [tg12/phantomtide](https://github.com/tg12/phantomtide) | 130 | `NONE` | 🔴 **no licence file at 13 paths × 2 branches** | 2026-12-09 |
+
+### 🥇🥇 `T40-5` / `P181` A 56-row MIT constant retired, by reimplementing this KB's own recipe
+
+This KB carries **two** MIT identities: **`fe2a9817987f` @ 1,020 B** (56 occurrences, pass 36's *prose*
+recipe) and **`eaf9b7a559ea` @ 859** (91 occurrences, pass 39's *function*).
+`Mattbusel/us-restricted-parties` is recorded under pass 13 at filtered **1,020 B / `fe2a9817987f`**; **this
+pass read the same 1,070 bytes and got `eaf9b7a559ea` @ 859.** So I implemented the prose recipe exactly as
+documented and ran both over all 32 MIT files:
+
+| Normaliser | Distinct results / 32 files | Value |
+|---|---|---|
+| `Pattern 169` function | 1 | `eaf9b7a559ea` @ **859** |
+| Pass 36 prose recipe, as written | 1 | 🥇 **`eaf9b7a559ea` @ 859 — identical** |
+| The published `1,020 B / fe2a9817987f` | — | 🔴 **never produced, on any file** |
+
+⇒ **The two documented normalisers are mathematically equivalent; the 1,020 B figure is the output of
+neither**, and an earlier pass had already failed to reproduce it (getting 1,023 B). **Three attempts,
+three answers, none of them 1,020.** 📌 **Retire `fe2a9817987f`.**
+
+🔴 **And the MIT raw floor is falsified for the second consecutive pass**:
+[kevintyll/ofac](https://github.com/kevintyll/ofac) is a genuine MIT at **1,054 B** (pass 38 said ≥1,064;
+pass 39 corrected to ≥1,055). Observed here: **1,054–1,208 B**. ⇒ **STOP PUBLISHING THE BAND — every pass
+that publishes a floor hands the next pass a free refutation.**
+
+### `T40-10` Fork identity — additivity 3/3, and `G39-9` stays open
+
+| Token | non-fork | `fork:only` | `fork:true` | Additivity | Share |
+|---|---|---|---|---|---|
+| `ofac` | 873 | 381 | 1,254 | ✅ | **30.4%** |
+| `sanctions` | 3,227 | 1,246 | 4,473 | ✅ | **27.9%** |
+| `"denied party"` | 9 | 0 | 9 | ✅ | 🥇 **0.0%** |
+
+`40-P7` predicted a ≥10pp gap between the first two; it is **2.5pp** ⇒ **FAIL**. The on-plane spread is
+nonetheless **0.0 → 30.4%**, confirming `media`'s per-token rule at greater amplitude. ⚠️ **The tempting
+law — "share scales with token popularity" — is contradicted by pass 39, where the RARER token carried the
+HIGHER share (60.0% vs 34.4%).** 🔴 **`G39-9` stays open: 5 data points, 2 planes, still no predictor. I am
+not coining a law from three numbers a previous pass already falsified.**
+
+**Invented negative controls: 2/2 correctly DEAD** (`globant-retail/this-repo-does-not-exist-control-a`,
+`opensanctions/invented-control-repo-b`). **Real slugs: 41/41 ALIVE** by `git ls-remote`, re-verified after
+writing. **Zero third-party code executed — 25th consecutive pass, it is policy.**
 
 ## 2026-12-13 — pass 39: `NOASSERTION` is a parser failure, the byte-count guard threw two false alarms, and the statutory phrase is forked more than it is written
 

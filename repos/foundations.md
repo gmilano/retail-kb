@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -4591,3 +4591,74 @@ candidates for the next pass's cheapest possible win.
   *vendor-neutral conformance fixtures for EU VAT treatment* — **the artefact is the test suite.** On a
   plane where no one will open-source the engine, **open-sourcing the ORACLE is the available move**
   (`Pattern 173`).
+
+## Pass 40 (2026-12-13) — foundations for the denied-party & export-control screening plane: sorted by position in the decision, because the LICENCE MODE FOLLOWS THE CORPUS and not the layer
+
+**Plane:** *may I sell and ship this item, to this person, at this address, today?* The **MATCH**, not the
+list. Write-up in `intel/trends.md` §1–14; recipes in `compose/patterns.md` `P176`–`P181`.
+
+🥇 **This is the healthiest foundation tier this KB has recorded on any compliance plane, and the reason is
+structural**: the state publishes the corpus canonically and for free, so no vendor can own the content,
+so the engine and the consolidation are open (`T40-2`, `R40-1`). Compare pass 39's tax-determination tier,
+which was effectively empty at the same cardinality.
+
+**Every row: licence READ IN BYTES (never the badge), liveness verified with `git ls-remote` AFTER
+writing, star counts as measured 2026-12-13.**
+
+### Tier 1 — the CORPUS (the thing an incumbent whose moat is content would never release)
+
+| Repo | ★ | Licence, read in bytes | What it is |
+|---|---|---|---|
+| [opensanctions/opensanctions](https://github.com/opensanctions/opensanctions) | **900** | **MIT** `eaf9b7a559ea` @ 859 (raw 1,208 B) | 🥇 **The consolidated corpus** — sanctions, PEPs and persons of interest, normalised across authorities. **The single largest repo on the plane, and the pivot `R40-1` turns on** |
+| [opensanctions/followthemoney](https://github.com/opensanctions/followthemoney) | 130 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,148 B) | The entity data model everything above is expressed in |
+| [0xB10C/ofac-sanctioned-digital-currency-addresses](https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses) | 181 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,063 B) | Extracts sanctioned crypto addresses from the SDN list |
+| [dszp/csl-history](https://github.com/dszp/csl-history) | 0 | **MIT** `eaf9b7a559ea` @ 859 | 🥇 **Unofficial content-hash HISTORY of the US Consolidated Screening List** — the audit artefact no vendor sells |
+
+### Tier 2 — the MATCHER (the decision itself; `R39-1` predicted this tier would be empty and it is not)
+
+| Repo | ★ | Licence, read in bytes | What it is |
+|---|---|---|---|
+| [moov-io/watchman](https://github.com/moov-io/watchman) | **532** | **Apache-2.0** `a7c8f46f9b2f` @ 8,164 (raw **11,357 B**, canonical) | 🥇 **The best permissive screening service on the plane.** AML/CTF/KYC/OFAC search over global watchlists; ingests the lists itself |
+| [opensanctions/nomenklatura](https://github.com/opensanctions/nomenklatura) | 276 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,126 B) | Entity resolution and integration framework — the deduplication half of matching |
+| [opensanctions/yente](https://github.com/opensanctions/yente) | 194 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,092 B) | The matching API: entity search + **bulk** matching. Self-hostable |
+| [apognu/motiva](https://github.com/apognu/motiva) | 16 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,073 B) | 🥇 **An INDEPENDENT reimplementation of the OpenSanctions scoring API** — the plane's de-facto interface has two implementations, which tax never got (`T40-3`) |
+| [AbgarSim/sieve-aml](https://github.com/AbgarSim/sieve-aml) | 16 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,071 B) | Sanctions/AML screening dashboard, rebuilt continuously |
+
+### Tier 3 — the MATCHING PRIMITIVES (reusable on any name-matching problem, not just this plane)
+
+| Repo | ★ | Licence, read in bytes | What it is |
+|---|---|---|---|
+| [opensanctions/fingerprints](https://github.com/opensanctions/fingerprints) | 149 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,193 B) | Name fingerprinting — the normalisation that makes fuzzy matching tractable. **Now folded into `rigour`** |
+| [opensanctions/rigour](https://github.com/opensanctions/rigour) | 74 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,093 B) | Cleaning/validation for names, languages, addresses, identifiers |
+| [opensanctions/countrynames](https://github.com/opensanctions/countrynames) | 72 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,137 B) | Country names → ISO two-letter codes. Dull, and the first thing every screening pipeline gets wrong |
+| [opensanctions/qarin](https://github.com/opensanctions/qarin) | 19 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,107 B) | 🥇 Explicit research repo: *"How can we improve name matching in screening tools?"* |
+| [opensanctions/datapatch](https://github.com/opensanctions/datapatch) | 19 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,137 B) | Rule-based overrides on messy source data — the manual-correction layer every real deployment needs |
+
+### Tier 4 — the ORACLE (what you show the regulator, on a plane where the law specifies no algorithm)
+
+| Repo | ★ | Licence, read in bytes | What it is |
+|---|---|---|---|
+| [Divine16/Sanctions-screening-benchmark](https://github.com/Divine16/Sanctions-screening-benchmark) | 33 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,069 B) | 🥇 **Reproducible benchmark for name-screening effectiveness.** On a plane with **no statutory match threshold**, this is the only artefact that can evidence a chosen threshold was reasonable |
+| [hardcoretech/csl](https://github.com/hardcoretech/csl) | 0 | **MIT** `eaf9b7a559ea` @ 859 — ⚠️ found at **`LICENSE.md`**, the only one of 38 repos not at bare `LICENSE` | CSL JSON API |
+| [moov-io/watchman-cache](https://github.com/moov-io/watchman-cache) | 2 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,061 B) | Reference caching layer for watchman downloads |
+
+**14 foundation rows across four tiers. 14 real repositories, 14 licences read by bytes, 14 verified ALIVE.**
+
+### 🔴 Do NOT import — three artefacts a studio would reach for by stars or by badge
+
+| Repo | ★ | Why not |
+|---|---|---|
+| [checkmarble/marble](https://github.com/checkmarble/marble) | 637 | Badge `NOASSERTION`; the file is **Elastic License 2.0** (3,862 B) — **source-available, not permissive.** The second-largest repo on the plane and it cannot be the base of a client deliverable |
+| [tg12/phantomtide](https://github.com/tg12/phantomtide) | 130 | **NO licence file at 13 paths × 2 branches.** Maritime sanctions intelligence — on-plane, substantial, unusable (`G40-7`) |
+| [opensanctions/zavod](https://github.com/opensanctions/zavod) · [opensanctions/fingerprints](https://github.com/opensanctions/fingerprints) | 10 · 149 | **MIT and perfectly usable, but both say "Now included in" another repo.** Permissive is not the same as current — **read the description before pinning a dependency** |
+
+### Two stale rows kept with their dates, so no later pass rediscovers them as new
+
+| Repo | ★ | Licence | Last push |
+|---|---|---|---|
+| [perchrh/sanction_list_search](https://github.com/perchrh/sanction_list_search) | 28 | **MIT** `eaf9b7a559ea` @ 859 (raw 1,077 B) | **2020-11-17** — fails the 24-month rule |
+| [kevintyll/ofac](https://github.com/kevintyll/ofac) | 27 | **MIT** `eaf9b7a559ea` @ 859 — 🥇 **raw 1,054 B, which FALSIFIES this KB's MIT floor for the second consecutive pass** (`T40-5`) | **2022-12-14** |
+
+🔴 **`kevintyll/ofac`'s GitHub description is the literal string `TODO`.** It is a genuine 27★ MIT library;
+the placeholder is in the *metadata*, not the code. 📌 **A placeholder gate that reads repository
+descriptions would flag this as a defect in this KB's data. It is a defect in GitHub's.**
