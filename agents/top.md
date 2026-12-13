@@ -3233,3 +3233,71 @@ keep publishing farms as supply.
    real, both are small, both are genuinely permissive — and neither decides anything.
 3. **Budget the corpus, not the engine.** `R41-1` (`intel/trends.md` §2) explains why there is no engine to
    budget for on a plane whose matching key is exact.
+
+## Pass 42 (2026-12-13) — the tariff-classification plane: the agent tier is real, it is permissive, and it is outranked 64× by a government that published its own engine
+
+**Plane:** *what customs code is this product, for this destination, today?* The **CODE**, not the rate.
+Chosen because pass 41 nominated a **shape** — an irreducibly fuzzy matching key over a state-published
+free corpus — and forbade substances, SDSs, sanctions, tax rates, recalls and EPR. Envelope
+`compose/predictions_pass42.md`, **9,106 B / `sha256₁₂ 7a9f14222248`**, sealed **2026-12-13T14:35:18Z**
+before the first `WebSearch` and the first `search/repositories`.
+
+### The agent tier, measured — every row verified ALIVE by `git ls-remote` after writing
+
+Licences marked **byte-verified** were read from `raw.githubusercontent.com` and adjudicated by the
+licence body's **first token** (`R41-3`), never by byte count.
+
+| Agent / tool | Repo | ★ | Licence | What it actually does |
+|---|---|---|---|---|
+| HSCode_identification | `github.com/wooseok-shin/HSCode_identification` | 22 | 🔴 **NONE at 14 paths** | The tier's ceiling. Word2Vec/fastText + FCN/LSTM/CNN on goods descriptions. **Predicts 2- and 4-digit only — its own README says 6-digit has too many classes for the data.** Last pushed **2020-01-19** |
+| hscode_predictor | `github.com/gattuzzo0/hscode_predictor` | 7 | 🔴 **NONE at 14 paths** | NLP description→HS code. 2024 |
+| mcp-hs-code-query | `github.com/qinxiushan/mcp-hs-code-query` | 7 | **MIT** byte-verified (1,074 B, `5ba5929939d7`) | MCP server for HS code queries. **The tier's only permissive MCP above 5★** |
+| hs_code_classification_api | `github.com/talha-opensource-dev/hs_code_classification_api_with_fast-flask` | 7 | 🔴 **NONE** | FastAPI+Flask serving logistic-regression and NN models, returns code + probability |
+| un-comtrade-mcp-server | `github.com/cyanheads/un-comtrade-mcp-server` | 6 | **Apache-2.0** | UN Comtrade trade-statistics MCP. Adjacent, not classification, but it is the live channel to the corpus the keystone dataset was built from |
+| ai-hs-code-finder | `github.com/jiswin634/ai-hs-code-finder` | 4 | 🔴 **NONE** | Natural-language description → ranked HS candidates with confidence scores |
+| HScode-Classification | `github.com/MrNobody07/HScode-Classification` | 4 | 🔴 **NONE** | SVM over HS descriptions. 2021 |
+| nomenclator | `github.com/talmago/nomenclator` | 3 | **MIT** byte-verified (1,042 B, `02131246725e`) | HS nomenclature search + classification + "customs reasoning" toolkit |
+| tariff-resolver | `github.com/opsloft/tariff-resolver` | 3 | **MIT** | MCP server: HTS codes, **Chapter 99** duties (Section 301 / IEEPA), MPF/HMF fees, landed cost |
+| guandun-agent (海关商品归类) | `github.com/dcd887/guandun-agent` | 2 | **MIT** | Customs classification agent with **evidence-chain hard constraints, multi-model fallback and 146 reproducible tests** — the most disciplined design in the tier |
+| hs-code-mcp-server | `github.com/dcd887/hs-code-mcp-server` | 2 | **MIT** | Classification + duty MCP over the **2026** Chinese tariff schedule; claims 8,972 tariff lines, 1,228 heading descriptions |
+| agente-classificacao-fiscal | `github.com/marcusolive/agente-classificacao-fiscal-produtos` | 1 | 🔴 **NONE** | LATAM. Suggests and audits **NCM** from invoices. 2026-11-12 |
+
+**Twelve real agents, twelve real URLs, 12/12 ALIVE.** No header row and no example row is data in this
+table.
+
+### 🥇🥇🥇 The finding that reorganises the whole tier — and the whole KB
+
+**The ceiling of this agent tier is 22★, and it is unlicensed and five years stale.** Meanwhile, on the
+immediately adjacent determination plane, **`ReceitaFederal/calculadora-rtc-regime-regular` holds 1,407★
+under a byte-verified MIT licence** — because **Brazil's federal tax authority published its own statutory
+calculation engine.**
+
+**1,407 ÷ 22 = 64×.** The state's own artefact outranks the entire community agent tier by **64×**, and it
+is the better engineering: a documented REST API, Swagger, official tables, per-item error observability,
+XML generation and XSD validation.
+
+⇒ **For an engagement, the agent tier on this plane is NOT the starting point.** The starting point is the
+regulator's repository. The agent tier is where you borrow *technique* — `dcd887/guandun-agent`'s
+evidence-chain constraint and 146-test harness is the single most transferable idea in the tier, and it is
+MIT.
+
+### ⚠️ Two farm-shaped owners are in these results, and one is a class this KB has not logged
+
+Three probes run per pass 41 errand 2 — description-cluster, `owner:` listing, README read.
+
+| Owner | Repos | Shape | Verdict |
+|---|---|---|---|
+| `AccioWork` | 10 | **8 of 10 pushed on the SAME DAY (2026-05-26)**; every description begins *"Free &lt;X&gt; calculator…"*; 8 of 10 **no licence**; 0–15★ | 🔴 **SEO lead-gen farm — a FOURTH farm class.** Built to rank in search, not to be imported. `AccioWork/hs-code-lookup` is one of these |
+| `Sathishkumarv024` | 3 | `AI-Compliance-Intelligence-Platform` and `…-Platform-Website1`: **near-identical descriptions, same day, both `NOASSERTION`** | ⚠️ **Duplicate-pair, farm-adjacent** |
+| `dcd887` | 10 | MIT, Oct–Nov 2026, but spans **customs classification, Minecraft MCP servers, a Godot RTS bridge, a DeepSeek-Harness evaluator and a privacy-policy host** | ✅ **NOT a farm — a prolific individual** |
+
+🥇 **`dcd887` gives this KB the negative discriminator it has been missing: a farm has ONE domain and ONE
+date; a prolific individual has MANY domains and spread dates.** Pass 41 could flag farms but had no way
+to clear an innocent high-volume owner, so it would have had to either smear `dcd887` or stay silent.
+**Domain spread is the test, and it is one `owner:` call.**
+
+### What this means for an engagement
+
+Do not start by training a classifier. **Start by asking whether the regulator published one** — on this
+plane two did (Brazil RFB, UK HMRC), and nobody in the market has noticed. Then borrow the
+evidence-chain + reproducible-test discipline from `guandun-agent` and put it over the state's engine.

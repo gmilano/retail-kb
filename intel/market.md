@@ -1797,6 +1797,43 @@ licence file at 15 paths × 2 branches.**
 🔴 **Citability warning (`G41-3`): Minnesota's reporting deadline is reported as BOTH 2026-07-01 and
 2026-09-15 across four sources. Do not put either in a deck.** Same for Connecticut's 2026-07-01
 advance-notification date, which rests on a single source.
+
+#### Added 2026-12-13 (pass 42) — tariff classification: the stakes went up and the open supply is the WEAKEST of the four regions
+
+**The clock.** US de minimis was **administratively suspended on 2026-06-24** by two CBP interim final
+rules under 19 U.S.C. § 1321; a statutory repeal is reported for **2027-07-01**. ⚠️ **Dates conflict across
+sources** (a postal carve-out expiry of **2026-02-28** also appears) — cite the regime, not the date
+(`G42-4`). The practical consequence is unambiguous and it is the whole opportunity: **every low-value
+parcel now needs a full 10-digit HTS classification**, where previously it needed none.
+
+**Measured open supply: the weakest of the four regions.**
+
+- 🔴 **No permissive repository ≥50★ carries a complete current-year 10-digit US HTS with duty rates.**
+  Best found: `checkdutyrates/us-tariff-data` (**1★**), `the-ai-entrepreneur-ai-hub/us-tariff-lookup`
+  (**ISC, 1★**), `cefuentes82/onemarket-commerce-intelligence` (**MIT, 2★**).
+- 🔴 **`"binding ruling"` = 4 repositories on all of GitHub**, while **CBP CROSS is public domain
+  (17 USC 105)** and has **no official bulk API**. The only consolidation is paid: Apify actors and
+  `adminglobalcostdata/us-cbp-customs-rulings` (2,456 records, "pay per record").
+- The commercial tier is **crowded and swarm-shaped**: Avalara (180+ countries, managed plans adding 260+
+  human classifiers), Thomson Reuters ONESOURCE (HS Validator + audit trail), Descartes CustomsInfo
+  (rulings + explanatory notes, 190+ countries), WiseTech CargoWise, MIC — plus `htsapi.dev`,
+  `ustradestack.ai`, `tariffclassify.ai`, `tariffcalculator2026.com`.
+
+**Opportunity, ranked:**
+
+1. 🥇 **Index the CROSS corpus.** Free, public-domain, legally dispositive reasoning that nobody has
+   consolidated openly. Recipe: `compose/patterns.md` **Pattern 190**.
+2. 🥇 **Sell the last four digits** (Pattern 191) — the 6-digit level is a free commodity; the 10-digit
+   line plus Chapter 99 (Section 301 / IEEPA) surcharges and MPF/HMF is where the value is.
+   `opsloft/tariff-resolver` (**MIT, 3★**) is the only permissive artefact found that models Chapter 99 at
+   all.
+3. **Audit-defence tooling.** ⚠️ **Do NOT quote a penalty figure** — sources give three incompatible
+   readings of 19 USC 1592 (`G42-4`).
+
+**Adoption context (secondary, vendor/consultancy):** generative AI is the most-used type among North
+American retailers and **agentic AI is still early**; Amazon, Walmart and Target anchor US retail AI, with
+Amazon Ads and Walmart Connect reported at **89.5%** of incremental retail-media spend in 2026. Regulatory
+drag is rated **mild** relative to talent shortages and legacy integration.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3832,6 +3869,52 @@ library.
 ⚠️ **Citability (`G41-2`, `G41-4`): the 34th update's date is contradictory (2026-01-21 vs 2026-02-04) —
 cite "253 entries, 34th update, early 2026" and no day. The REF-12 percentages come from a single vendor
 summary and were NOT confirmed against ECHA.**
+
+#### Added 2026-12-13 (pass 42) — tariff classification: the deepest PERMISSIVE ESTATE on earth, published by a tax authority, at ~58 stars
+
+🥇🥇 **The finding.** **HM Revenue & Customs publishes its production customs estate as Apache-2.0 and
+maintains it daily, and the market has not noticed.** Every repository below was pushed between
+**2026-11-16 and 2026-12-12**.
+
+| Role | Repo | ★ |
+|---|---|---|
+| Public ruling intake | `github.com/hmrc/binding-tariff-trader-frontend` | 6 |
+| 🥇 **Officer-side adjudication UI** | `github.com/hmrc/tariff-classification-frontend` | 2 |
+| Case-data backend | `github.com/hmrc/binding-tariff-classification` | 1 |
+| Evidence store | `github.com/hmrc/binding-tariff-filestore` | 2 |
+| Published rulings | `github.com/hmrc/binding-tariff-ruling-frontend` | 1 |
+| Declaration submission API | `github.com/hmrc/customs-declarations` | 9 |
+| Export declarations | `github.com/hmrc/customs-declare-exports` | 4 |
+| Trader data store | `github.com/hmrc/customs-data-store` | 4 |
+
+**≈ 58★ across 20+ repositories for a complete national customs platform.** Stack: Scala/SBT, MongoDB ≥6,
+Service Manager 2, Moto-faked S3 — the cost of admission; the information architecture is the prize
+(**Pattern 189**).
+
+**The clock.** **Regulation (EU) 2026/2108** — the new Union Customs Code — **entered into force
+2026-09-20** (Parliament adopted 2026-09-16; Council 2026-09-03). It creates the **EU Customs Authority in
+Lille**, the **Customs Data Hub** (phased, the central access point by **2034**, e-commerce consignments
+reported from **2028-07-01**), and a **Trust and Check** trader status alongside AEO. Already in force:
+**€3 duty on low-value parcels since 2026-07-01**; **a €2 Union handling fee and MANDATORY PRODUCT
+IDENTIFIERS from 2026-11-01** for B2C consignments ≤ €150 (merchant SKU, manufacturer part/model number,
+or GTIN/EAN/UPC).
+
+🥇 **The commercially decisive detail: the €2 fee is reported to be charged PER DISTINCT HS CODE**, so a
+parcel holding two t-shirts and a pair of shoes is two lines. **Classification now drives a per-line fee,
+not only a duty rate** — which turns classification accuracy into a direct, measurable cost line for every
+non-EU e-tailer. ⚠️ **Legal basis is contradictory across sources** (Art. 20 of Reg 2026/2108 vs Delegated
+Reg (EU) 2026/2152) — **cite the duty, not the article** (`G42-3`).
+
+**Other regional supply:** Odoo + OCA `intrastat-extrastat` (**AGPL-3.0**) is the only mainstream ERP with
+a real free HS data model, carrying HS codes in **NL/EN/FR/DE** and duty rates by country-of-origin × HS
+code; `AlexKorWeb/TNVED_BOT` (1★, no licence) suggests **EAEU TN VED** codes from the official reference
+base; `easytull/customs-declaration-sweden` documents Swedish declaration practice.
+
+**Opportunity:** **lift the HMRC architecture for any EU determination workflow** (it is Apache-2.0 and it
+is the artefact nobody specifies correctly), and build the **per-HS-line fee optimiser** the €2 rule just
+created. **Adoption context (secondary):** McKinsey puts end-to-end AI value in European retail at
+**€240–320bn** over five years; a TCS study reports only **24%** using AI for autonomous decision-making;
+EU AI Act transparency provisions bite from **2026-08-02**.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -5772,6 +5855,48 @@ the regulations but no repositories implementing them.**
 Eurofins, enviliance), not from SAMR/MEE/METI primary texts, which do not resolve from this session
 (`G41-1`).** The GB standard numbers and the 117-substance count are consistent across three independent
 secondary sources, which is the strongest corroboration available here.
+
+#### Added 2026-12-13 (pass 42) — tariff classification: the largest single on-plane repository is here, and it is copyleft
+
+**Measured supply — the biggest individual artefact on the plane outside the state tier:**
+
+| Repo | ★ | Licence | What it is |
+|---|---|---|---|
+| `github.com/julxxy/chinaport-data-signature` | **161** | 🔴 **GPL-3.0** | China E-Port `CEBXxxMessage` + **Customs 179** data signing. Real, maintained (2026-09-12) |
+| `github.com/chnjames/tradehot-skill` | **24** | 🔴 NONE | Chinese cross-border trade intelligence, nine report types incl. HS code and tariff lookup |
+| `github.com/dcd887/hs-code-mcp-server` | 2 | **MIT** | Classification + duty MCP over the **2026** Chinese schedule (claims 8,972 lines, 1,228 headings) |
+| `github.com/Soe-Moe/thai-customs-tariff-json` | 3 | 🔴 NONE | Thai Customs tariff → bilingual JSON with duty rates and FTA treatment |
+| `github.com/geongeorge/GST-HSN-Codes-Fetch` | 6 | **MIT** | Scrapes India **GST HSN** codes from the official site |
+
+🔴 **The region's largest artefact is GPL-3.0** — usable as a deployed service and as the reference for the
+signature format, **not as a Globant base layer.** That is the regional constraint in one line.
+
+**The clock (secondary sources; no primary regulator was reachable — `G42-2`).**
+
+- 🥇 **China GACC issued revised guidance on classifying goods that incorporate ARTIFICIAL INTELLIGENCE
+  components, requiring reclassification of affected product lines.** This is the only instance this KB has
+  measured where **AI in the product changes the product's own customs classification** — a direct, dated
+  intersection of AI and classification duty, and it lands on exactly the electronics catalogues APAC
+  retail exports.
+- GACC **strengthened its advance-ruling programme**, giving binding pre-arrival classification and
+  valuation decisions; a third party reports **3-year validity**. Guangdong is **piloting advance tax
+  rulings** for large enterprises.
+- **Digit depth is deepest here:** GACC uses **10 digits, extensible to 13** under sectoral control or
+  inspection requirements — against 10 in the US and 8 in India. **`R42-8` predicts, correctly, that no
+  open tier reaches any of these depths.**
+- 🔴 **India: searched and NOT FOUND.** No 2026 CBIC change to classification or advance rulings was
+  located. **An informed gap, not coverage** (`G42-6`).
+
+**Adoption context (secondary):** Deloitte expects APAC to drive about **two-thirds of new global retail
+sales** over five years and names **Alibaba, Lazada and Grab** as agentic-commerce leaders; KPMG reports
+loss prevention as a growing AI use case, notably in Singapore, and notes **Singapore favours voluntary,
+accountability-based AI governance** over prescriptive rules. Bain's read of NRF APAC 2026: the technology
+is ready, the organisations are not.
+
+**Opportunity:** the **AI-component reclassification** wave is a dated, specific, well-scoped engagement —
+re-classify an electronics catalogue against the revised GACC guidance and produce the evidence record.
+Pair `dcd887/guandun-agent`'s evidence-chain discipline (**MIT**) with a per-jurisdiction suffix table
+(**Pattern 191**).
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -7882,6 +8007,53 @@ regime was located at all** — only the three sector-specific changes above. Br
 date and three-year window come from **one** consultancy source and should be treated as directional.
 Sources also disagree on bill numbering for the pending labelling bill; **cite the existence of the regime,
 never an article number.**
+
+#### Added 2026-12-13 (pass 42) — tariff classification: LATAM is the STRONGEST region on this plane, and it inverts eleven passes of this KB's own precedent
+
+🥇🥇🥇 **The finding that reverses the fleet's regional hierarchy.** Every prior pass in this KB placed
+LATAM last for open supply. **On this plane it holds the largest permissive compliance artefact the KB has
+ever measured.**
+
+| Repo | ★ | Licence (byte-verified) | What it is |
+|---|---|---|---|
+| `github.com/ReceitaFederal/calculadora-rtc-regime-regular` | **1,407** | **MIT**, 1,081 B, `90d1c63b0150` | 🥇 **Brazil's federal tax authority's OWN engine** for CBS / IBS / Imposto Seletivo under **LC 214/2025** — REST + Swagger, official tables, per-item error observability, unified NF-e/NFC-e/NFS-e tax base, XML generation, **XSD validation**, CST and `cClassTrib` |
+| `github.com/ReceitaFederal/calculadora-rtc-simples-nacional` | **940** | **MIT**, same hash | The same engine for **Simples Nacional** |
+| `github.com/ReceitaFederal/calculadora-rtc-gerador-danfse` | **758** | **MIT**, same hash | Official **DANFSe** generator |
+
+**3,105★ of MIT state code.** For comparison, pass 41's entire restricted-substance **decision** tier
+topped out at **3★** — a ratio of ≈ **469×**. Publication was authorised by **Portaria Cotec nº 342/2026**
+⚠️ (dated **12/11/2026** by one source, announced **16/11/2026** by another — `G42-8`; **the repositories
+are first-hand and byte-verified, the Portaria is not**).
+
+**The community tail that the mandate produced — eight repositories, and only one is permissive:**
+`DaccioZilla/Tributa-es-por-NCM` (7★, none) · `Titus-System/Nexa` (2★, none) ·
+`marcusolive/agente-classificacao-fiscal-produtos` (1★, none — NCM from invoices) ·
+`clepta2/ncmfiscal-pro` (1★ — 🔴 **bytes say "todos os direitos reservados": PROPRIETARY**, `R42-5`) ·
+`Arlan-O/ncm-classifier-automation` · `leoheusi1803-ai/canton-scout` · `pedrodenadai29/ncm-auditor`
+(pushed **2026-12-13**) · `UiWill/calculadora-reforma-tributaria` (**MIT**, 1,080 B — a thin proxy over the
+RFB engine for multi-NCM queries). Also Colombia: `JuanJoseVelez26/Clasificode` (1★, none) and the
+Dominican Republic: `MarielyRoa/ImportCostPro` (2★, none).
+
+**The clock.** **NCM remains mandatory on every product NF-e** — and its role changed: it now **drives the
+IBS and CBS rates**, not merely classification. **`cClassTrib` is required per NF-e item** (**Nota Técnica
+2025.002**); **Ato Conjunto RFB/CGIBS nº 4/2026** made the fields mandatory for CRT-3 filers from
+**2026-08-03**, with **rejection deferred — the obligation was not**. **TIPI** was updated by **ADE RFB
+nº 1 of 2026-01-30**, and **extinct NCMs trigger Rejeição 778**. ⚠️ Start dates conflict (Jan 2026 test
+rates 0.9%/0.1% vs 2026-08-03 fields; Simples Nacional cited as 2027-03-01) — `G42-5`.
+
+🥇 **Why this region and not the others — `R42-7`.** Brazil has **both** factors: a state that published,
+**and** a hard-dated mandate over the entire Brazilian developer population. The UK published too and got
+**6★**, because its ruling service serves a few hundred people. **State publication creates the artefact;
+the deadline and the developer population create the attention.**
+
+**Opportunity — the sharpest on the plane, and the publisher has explicitly left it open:** the RFB states
+its calculator **does not replace enterprise systems** and is a **single reference** to reconcile against.
+⇒ 🥇 **Sell ERP-vs-official-engine reconciliation**: run a client's catalogue through
+`calculadora-rtc-regime-regular`, diff against their ERP, and deliver the dated evidence record.
+**Do not reimplement CBS/IBS** (**Pattern 188**). **Adoption context (secondary):** Adyen reports **42%** of
+Mexican consumers using AI assistants when shopping, up from 15% a year earlier; **38%** of LATAM companies
+have implemented generative AI but only **23%** report measurable value; a Google Cloud / R/GA study found
+**80%** of major LATAM e-commerce platforms show critical technical or AI-adoption deficiencies.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -10177,3 +10349,81 @@ cheapest environmental improvement available to this KB.**
 (read directly from `raw.githubusercontent.com`), every `total_count` in the token census, and the two
 repository farms — including `SynomosAI`'s **self-declared** placeholder status, quoted from its own README.
 **The code measurements are first-hand; the law is not.**
+
+## Market size — pass 42 addendum
+
+**All figures below are SECONDARY** (vendor, consultancy and trade-press), because **no primary regulator
+or statistical authority was reachable this pass — 7/7 DNS failures** (`G42-2`). Treat as directional.
+
+| Figure | Value | Source type | Confidence |
+|---|---|---|---|
+| America AI-retail market, 2026 | **USD 6.43bn** | market-research aggregator | ⚠️ Low — a second aggregator says **$5.90bn at 39.4% share**, and the two are incompatible |
+| European retail AI value, 5 yr | **€240–320bn** | McKinsey | 🟡 Medium, but a value-at-stake estimate, not a market size |
+| APAC share of new global retail sales, 5 yr | **≈ two-thirds** | Deloitte | 🟡 Medium |
+| LATAM GenAI implementation | **38%** implemented / **23%** with measurable value | consultancy | 🟡 Medium |
+| Mexican consumers using AI shopping assistants | **42%** (from **15%** a year earlier) | Adyen Retail Report 2026 | 🟡 Medium — a vendor's own survey |
+| US retail-media concentration | **89.5%** of incremental 2026 spend to Amazon Ads + Walmart Connect | eMarketer | 🟡 Medium |
+
+🔴 **No market-size figure was found for HS-classification software specifically.** Named vendors exist
+(Avalara, Thomson Reuters ONESOURCE, Descartes CustomsInfo, WiseTech CargoWise, MIC) but **no analyst
+report with shares was located** — the "2026 market reports" that surfaced are generic or unverified
+(`G42-11`). **Do not put an HS-classification market size in a deck.**
+
+🥇 **The number that IS first-hand and worth more than any of the above: 3,105 stars of MIT-licensed
+state-published determination code in one jurisdiction, against a 22-star community ceiling for the same
+decision.** That is measured, reproducible and citable.
+
+## Regional-insert pointer — pass 43
+
+The pass-42 regional opportunity blocks live **inside** `## Opportunities by region`, one `####` block at
+the **end** of each of the four `###` region sections:
+
+| region | block |
+|---|---|
+| North America | `#### Added 2026-12-13 (pass 42) — tariff classification: the stakes went up and the open supply is the WEAKEST…` |
+| EMEA | `#### Added 2026-12-13 (pass 42) — tariff classification: the deepest PERMISSIVE ESTATE on earth…` |
+| APAC | `#### Added 2026-12-13 (pass 42) — tariff classification: the largest single on-plane repository is here…` |
+| LATAM | `#### Added 2026-12-13 (pass 42) — tariff classification: LATAM is the STRONGEST region on this plane…` |
+
+🔧 **For pass 43:** `^## Opportunities by region$` must be anchored with `grep -nE` **and the `$`**. It
+occurs **exactly once**; the loose substring occurred **17 times** this pass, so a substring anchor would
+have corrupted the file. Insert **bottom-up** (LATAM first) so earlier line numbers stay valid, then
+**verify each block by walking UP to its `### ` region heading** rather than trusting the line you inserted
+at. That check is four lines of Python and it is the only thing between this file and a mis-filed region.
+**It was run this pass: 4/4 blocks confirmed under their claimed region, 0 outside the anchor.**
+
+## Citability & gaps — pass 42 addendum
+
+🔴🔴 **TWELFTH consecutive pass with no primary regulator reachable.** `hts.usitc.gov`, `rulings.cbp.gov`,
+`wcoomd.org`, `eur-lex.europa.eu`, `taxation-customs.ec.europa.eu`, `www.cbp.gov` and
+`portal.unico.siscomex.gov.br` **all fail DNS from this session** — confirmed twice, by `getent hosts` and
+again by `WebFetch`. **Every statutory date, fee, digit depth and penalty in this pass is SECONDARY.** On
+this plane that is unusually costly, because the finding *is* which code applies under which instrument on
+which date. 🥇 **One allow-listed host — EUR-Lex — would convert the entire EMEA block and the HS 2028
+section from secondary to primary, and it remains the single cheapest environmental improvement available
+to this KB.**
+
+**Do not put these in a deck:**
+
+| item | why |
+|---|---|
+| US de minimis **dates** | contradictory: administrative suspension **2026-06-24**, postal carve-out expiry **2026-02-28**, statutory repeal **2027-07-01** (`G42-4`). Cite the regime |
+| Any **19 USC 1592 penalty figure** | three incompatible readings across sources: 20–40% for negligence / 2–4× lost duties / lesser of \$10,000 or 20% of entered value (`G42-4`) |
+| The **€2 fee's legal basis** | Art. 20 of **Reg (EU) 2026/2108** vs **Delegated Reg (EU) 2026/2152** (`G42-3`). Cite the duty's existence and the 2026-11-01 date |
+| EU **Customs Data Hub** timeline | sources disagree (e-commerce from **2028-07-01**; full central access **2034**); EUCA start given as both "on entry into force" and **2027** |
+| Brazil **IBS/CBS start dates** | Jan 2026 test rates (0.9%/0.1%) vs fields required **2026-08-03** vs Simples Nacional **2027-03-01** (`G42-5`) |
+| **Portaria Cotec nº 342/2026** date | **12/11/2026** vs announced **16/11/2026** (`G42-8`). 🥇 **The three RFB repos ARE byte-verified; the Portaria is not** |
+| **China GACC** 3-year advance-ruling validity, 13-digit extension | third-party compliance sites only; GACC not reachable |
+| **India** CBIC 2026 classification change | 🔴 **searched, not located** (`G42-6`) — an informed gap, not coverage |
+| **CROSS total ruling count** | **2,456** is one vendor's 2026-07-27 snapshot, not CBP's total (`G42-9`) |
+| `dcd887`'s **8,972 lines / 1,228 headings / 146 tests** | the repo's own claims (`G42-10`). Its **MIT licence IS** byte-verified |
+| **`org:uktrade`** | returned nothing for tariff and trade queries; **no claim is made** (`G42-7`) |
+| Any **HS-classification market size** | none found (`G42-11`) |
+
+✅ **What IS primary and citable from this pass:** every repository URL (**41/41 verified ALIVE by
+`git ls-remote` AFTER writing; 2/2 invented controls DEAD**); every licence byte length and `sha256₁₂`,
+read directly from `raw.githubusercontent.com`; every `total_count` in the token census; the keystone
+dataset's **6,941 rows** and `level ≤ 6` and `version: 2022.0`, read from the file itself; the
+`ODC-PDDL-1.0` declaration in its `datapackage.json`; the three `ReceitaFederal` licence files
+(**1,081 B, `90d1c63b0150`, byte-identical**) and the regime-regular README's endpoint list; the HMRC
+READMEs naming the ATaR services. **The code measurements are first-hand; the law is not.**

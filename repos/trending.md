@@ -12,6 +12,100 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 42: both instruments call the keystone's licence absent and both are wrong, and `NOASSERTION` turns out to mean "all rights reserved"
+
+**Plane:** the customs **CODE**, not the rate. Foundations in `repos/foundations.md` (**Tier 0 is new: the
+state as publisher**); instruments in `compose/patterns.md` **Patterns 190, 192, 193**. Envelope
+`compose/predictions_pass42.md`, **9,106 B / `sha256₁₂ 7a9f14222248`**, sealed **2026-12-13T14:35:18Z**.
+**41 distinct slugs added, 41/41 ALIVE by `git ls-remote` after writing; 2/2 invented controls DEAD.**
+
+### 🥇🥇🥇 `T42-5` / `R42-2` The keystone is public-domain dedicated, and BOTH standard instruments report it as unlicensed
+
+`datasets/harmonized-system`, **204★**, the nomenclature spine of this entire plane:
+
+| Instrument | Verdict |
+|---|---|
+| GitHub API licence badge | **`NONE`** |
+| My own 14-path byte probe (incl. `.TXT`/`.MD`/case variants) | **ABSENT** |
+| 🥇 **`datapackage.json` + `README.md`** | **`ODC-PDDL-1.0` — Open Data Commons PUBLIC DOMAIN DEDICATION** |
+
+> **`R42-2`.** On a plane whose keystone is **DATA**, the licence lives in the **package descriptor**.
+> Both instruments read the same wrong location, so **they agree and are both wrong.** Media's guard — *a
+> disagreement between badge and probe is evidence about the probe* — **cannot fire, because there is no
+> disagreement.** 🔴 **Agreement is not corroboration when both instruments look in the same place.**
+
+🥇 **And the failure direction is the opposite of media's.** Media's false absence failed **permissive**;
+this one fails **restrictive** — the most permissive status that exists was reported as *do not import*.
+**Both directions are now on record.** 🔧 **Extend the probe to `datapackage.json`, `croissant`, `dcat`,
+CKAN and HuggingFace YAML.**
+
+### 🥇 `T42-6` / `R42-5` `NOASSERTION` read 2/2 as the OPPOSITE of pass 41's expectation
+
+| Repo | Badge | What the bytes actually say |
+|---|---|---|
+| `clepta2/ncmfiscal-pro` | `NOASSERTION` | 🔴 **"Copyright (c) 2026 clepta2. Todos os direitos reservados."** — 803 B, `a51898a42b25`. **Proprietary** |
+| `samtools/htslib` | `NOASSERTION` | **3,539 B** custom multi-licence, scoped per subdirectory (`ea725666036d`) |
+
+> **`R42-5`.** `R41-4`'s **method** is right — always read the bytes — and its **expectation** is wrong.
+> `NOASSERTION` means *the parser could not reduce this to one SPDX id*, which a **proprietary** or a
+> **complex** licence does as readily as a formatting quirk. 🔴 **A pass assuming `NOASSERTION ≈ MIT` would
+> have published a proprietary repo as importable.**
+
+### Licence metrology, free
+
+**MIT raw length is not a constant — and this pass explains WHY the fleet keeps rediscovering that.**
+Eight MIT files read: **1,042** (`nomenclator`) · **1,062** (`GST-HSN-Codes-Fetch`) · **1,068**
+(`harmonized_system`) · **1,074** (`mcp-hs-code-query`) · **1,080** (`calculadora-reforma-tributaria`) ·
+**1,081 ×3** (all three `ReceitaFederal` repos, `90d1c63b0150`, byte-identical) · **1,087** (positive
+control `facebook/react`).
+
+🥇 **Seven distinct lengths across eight files, and the three identical ones share one publisher. The
+variable is the copyright line.** ⇒ **MIT length is constant WITHIN an owner and variable ACROSS owners** —
+a sharper statement than "not a constant", and it retires the question.
+
+**`42-P11` HIT:** `harvard-growth-lab/comtrade-downloader` Apache-2.0 = **10,788 B**, not 11,357 ⇒ **sixth
+industry confirming raw length is not a licence test.** Also **GPL-3.0** on `julxxy/chinaport-data-signature`
+(**161★**, APAC's largest on-plane repo — 🔴 copyleft, read it, do not vendor it) and **MIT-0** on
+`AccioWork/agent-skills` (15★), a family new to this KB.
+
+**`R41-3` (first-token adjudication) held 100%** on every file read, with the positive control asserted
+**before** the corpus. No HTML-page-at-a-plausible-length failure appeared this pass ⇒ **the instrument was
+redundant here, not wrong.** 🔴 **But it would not have caught `R42-2`, because a metadata-declared licence
+has no body to tokenise.**
+
+### 🥇 `T42-7` The placeholder gate found 0 real markers — and a defect in ITS OWN TOKEN LIST
+
+Run per `media` headline 6: **structural adjudication by POSITION**, with the positive control asserted
+**before** the corpus scan (4/4 controls matched, so the gate was proven live rather than vacuous), and the
+`\b…:\b` bug avoided — no alternative terminates in `:` inside word boundaries.
+
+**Result: 0 real placeholders / 119 inert, across 691 tables and 3,865 data rows (0 headers-as-data,
+0 empty rows, 0 tables without data).** Six matches needed eye adjudication and **all six were legitimate
+data**:
+
+| match | where | adjudication |
+|---|---|---|
+| `n/a` | `agents/top.md` textile-labelling and toy-safety rows; `intel/market.md` Nutri-Score row | 🥇 **"Not applicable" is an ANSWER** — the duty is label-only and no register exists. An assertion, not an unfilled slot |
+| `NA` | `intel/trends.md` dormancy-clock row | 🥇 **"NA" is NORTH AMERICA** — this KB's own region abbreviation |
+| `Nombre` / `Licencia` / `Descripción` | `agents/trending.md` + `repos/trending.md`, preserved 2026-07-02 history | 🥇 **Header ROWS, followed by `|---|` separators with real data beneath** (`indmshopbot` MIT 29★, `mall4j` AGPL-3.0 5.1k) |
+
+🔴 **So the gate's vocabulary is itself defective on this KB:** `N/?A` matches the region abbreviation
+**NA** and the legitimate answer **n/a**, and `nombre` matches a Spanish column header doing its job.
+⚠️ **And the fix is NOT to widen an inert-class list** — `media` headline 6 showed that converges on a
+regex matching nothing. **The fix is token selection plus the positional test the TABLE checker already
+does right: a header row is the one followed by a separator, and only a header-shaped row in the DATA
+position is a defect.** Pass 41's warning about `nombre` was correct about the *failure*; it was the
+*position*, never the word.
+
+### 🔴 The free corpus nobody harvested, and someone selling it back
+
+`"binding ruling"` = **4 repositories on all of GitHub.** CBP CROSS is **public domain (17 USC 105)**; **no
+official bulk API was found**; the consolidators are paid Apify actors and
+`adminglobalcostdata/us-cbp-customs-rulings` — **2,456 records, "pay per record", 100-record free sample**,
+over data it correctly labels a US Government work. **Recipe in `compose/patterns.md` Pattern 190.**
+
+---
+
 ## 2026-12-13 — pass 41: the licence probe failed OPEN at exactly the fleet's BSD-3-Clause byte length, and four acronyms return 101,613 repos with zero on-plane
 
 **Plane:** restricted-substance / chemical compliance — the **substance**, not the product. Foundations in

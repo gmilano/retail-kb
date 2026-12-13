@@ -6962,3 +6962,145 @@ compliance plane this KB has measured.** The Verdantix 2025 Green Quadrant calle
 commoditized"* across six leaders (3E, Assent, Benchmark Gensuite, SAP, Sphera, UL Solutions) — and
 consolidation continued through 2026 (⚠️ Assent/iPoint and 3E/Yordas, both vendor-sourced, `G41-8`).
 **Commoditised content + a trivial engine = the buyer is paying for list maintenance. Price against that.**
+
+## Pattern 188 — Start from the regulator's repository, not from a model
+
+**When:** any determination duty — classify, rate, screen, disclose, notify — in a jurisdiction you have
+not yet checked.
+
+**The recipe, in order, because the order is the whole point:**
+
+1. `gh api -X GET search/repositories -f q='org:<regulator>'` — **before any keyword census.** Try the
+   authority's own name: `ReceitaFederal`, `hmrc`, `cisagov`, `GSA`.
+2. Repeat the census **in the jurisdiction's language** (`NCM classificacao fiscal`, not `tax
+   classification`).
+3. Only if both return nothing, conclude the open tier is empty.
+
+**Concrete wiring, LATAM tax + classification:**
+
+- **Engine:** `github.com/ReceitaFederal/calculadora-rtc-regime-regular` (**MIT**, 1,407★) — run it as the
+  REST determination service. `POST /regime-geral` for strict calculation; **`POST /observabilidade/regime-geral`
+  to get per-item errors without failing the whole operation** (this is the endpoint that makes it usable
+  for bulk catalogue work); `GET /observabilidade/erros?codigo=REG-011` to explain a code to a user.
+- **Validation:** `POST /xml/validate?tipo=nfe&subtipo=grupo` against the official XSD, and
+  `POST /xml/generate?tipo=nfe` to emit the tax group.
+- **Simples Nacional tenants:** swap in `calculadora-rtc-simples-nacional` (**MIT**, 940★) — same shape.
+- **Service invoices:** `calculadora-rtc-gerador-danfse` (**MIT**, 758★).
+- **Your layer:** NCM/`cClassTrib` suggestion, catalogue reconciliation, and the diff report between the
+  client's ERP output and the state engine's output. 🥇 **The RFB states the tool does not replace
+  enterprise systems — so "reconcile my ERP against the official engine" is a service the publisher has
+  explicitly left open, and it is the sellable deliverable.**
+
+**Do not** reimplement CBS/IBS. **Do not** quote the Portaria date (`G42-8`).
+
+## Pattern 189 — Lift the officer-side case manager, because that is the artefact nobody specifies correctly
+
+**When:** any engagement that needs a statutory ruling, exemption, appeal, licence or determination
+workflow — in any industry, not only customs.
+
+**Wire these five Apache-2.0 HMRC repos as a reference architecture, not as a dependency:**
+
+| Role | Repo |
+|---|---|
+| Public intake — applicant submits and tracks | `github.com/hmrc/binding-tariff-trader-frontend` (6★) |
+| 🥇 **Officer adjudication UI — review, assign, answer** | `github.com/hmrc/tariff-classification-frontend` (2★) |
+| Case-data backend | `github.com/hmrc/binding-tariff-classification` (1★) |
+| Evidence/attachment store | `github.com/hmrc/binding-tariff-filestore` (2★) |
+| Published-decision front end | `github.com/hmrc/binding-tariff-ruling-frontend` (1★) |
+| Load tests, already written | `github.com/hmrc/digital-tariffs-ruling-performance-tests` (0★) |
+
+**Stack reality check before you promise it:** Scala + SBT, MongoDB ≥ 6.0, Service Manager 2, and an
+S3 bucket faked with **Moto** — stated in each README. **That stack is the cost of admission; the
+information architecture is the prize.**
+
+🥇 **Why this generalises:** every determination plane this KB has measured (SDS, sanctions, substances,
+tax rates, net quantity, now tariffs) needs exactly this: intake → triage → officer review with evidence →
+decision with reasons → publication. **Six repos, Apache-2.0, maintained this month, ~12★ total. The market
+has not noticed.**
+
+## Pattern 190 — Harvest a public-domain ruling corpus that is currently only available behind a paywall
+
+**When:** the client's real question is *why* a code applies, not *which* code — audit defence, binding-ruling
+applications, classification QA.
+
+**The gap, measured:** `"binding ruling"` returns **4 repositories on all of GitHub**. CBP CROSS is
+**public domain (17 USC 105)**. **No official bulk API was found.** The only consolidators are paid Apify
+actors and `adminglobalcostdata/us-cbp-customs-rulings` (2,456 records, "pay per record").
+
+**Recipe:**
+
+1. Corpus: CROSS rulings, cited by ruling number and date. ⚠️ **Do not quote a total count — 2,456 is one
+   vendor's snapshot, not CBP's total (`G42-9`).**
+2. Nomenclature spine: `github.com/datasets/harmonized-system` (**204★**, 🥇 **`ODC-PDDL-1.0` — public
+   domain, declared in `datapackage.json`, NOT in a LICENSE file; both GitHub's badge and a file probe
+   report it as unlicensed, and both are wrong**). 6,941 rows, `level ≤ 6`.
+3. Retrieval + citation layer of your own, **MIT**.
+4. Reasoning discipline borrowed from `github.com/dcd887/guandun-agent` (**MIT**): **evidence-chain hard
+   constraints, multi-model fallback, 146 reproducible tests.**
+5. Consistency invariant from `github.com/PerryLink/dsh-hs-classify`: assert chapter/heading/subheading
+   agree before returning anything.
+
+**The pitch:** *the legal reasoning is free and nobody has indexed it.*
+
+## Pattern 191 — Sell the last four digits, because that is where the moat actually is
+
+**When:** scoping a classification product and deciding what to build vs. buy.
+
+**The measured boundary (`R42-8`):**
+
+- **6-digit international HS → FREE, open, complete.** `datasets/harmonized-system`, ODC-PDDL, 6,941 rows.
+- 🔴 **8/10/13-digit national lines → NO permissive repo ≥50★ carries a current-year schedule with duty
+  rates.** US = 10 digits; **China = 10, extensible to 13 under sectoral controls**; India = 8.
+
+⇒ **Never build at the 6-digit level — it is a commodity and a swarm of micro-SaaS sites already gives it
+away free** (`treayo`, `hscodelab`, `tariffpilot`, `tariffclassify.ai`, `htsapi.dev`, `hscodedb.com`, …).
+**Build, licence or buy the national suffix and the duty rates, per jurisdiction, with a dated
+provenance record** (Pattern 184's dated-list evidence record applies directly).
+
+**And the two-year fuse:** **HS 2028** was accepted **2026-01-21** (**299 amendment sets; 1,229 headings;
+5,852 subheadings**) and enters force **2028-01-01**; the WCO is publishing **HS 2022 → 2028 correlation
+tables**. **The keystone open dataset's `version` field still reads `2022.0` and no open HS 2028 dataset
+exists.** Publishing one — ODC-PDDL, derived from the correlation tables — is a small, dated, citable
+contribution that would make Globant the reference publisher on this plane.
+
+## Pattern 192 — The four-arm exclusive set, because three arms can still share a premise
+
+**When:** predicting the shape of an open tier before measuring it.
+
+Pass 101 (`media`) established that an exclusive **pair** returns two failures and zero information when
+both arms presuppose the tier exists, and made a **third arm** standard. **This pass shows three is still
+not enough.** My arms were:
+
+- **A** — an engine tier forms (`R41-1` lives)
+- **B** — only mirrors and parsers form (`R42-1`)
+- **C** — the engine tier is generic, not domain-specific
+
+**All three are market-side.** The answer was **D: a publisher outside the market supplied it** — the
+regulator, at 1,407★ MIT.
+
+**The fix, as a checklist item:** every exclusive set carries an arm reading **"the artefact was supplied by
+a non-market actor (state, IGO, standards body, academic consortium)."** 🥇 **The test for a shared premise
+is to ask what all your arms assume about WHO BUILDS THINGS, and then write the arm that denies it.**
+
+## Pattern 193 — Two factors, not one: existence and attention are different purchases
+
+**When:** forecasting whether an open tier will appear on a plane, or explaining to a client why a
+well-specified duty has no tooling.
+
+**The model (`R42-4` + `R42-7`), measured on two states on one plane:**
+
+| Factor | What it buys | Evidence |
+|---|---|---|
+| **The regulator published its own implementation** | 🥇 **EXISTENCE** of a permissive artefact | Brazil RFB **and** UK HMRC both published; both artefacts exist and are maintained |
+| **A hard-dated mandate over a large developer population** | 🥇 **ATTENTION** (stars, forks, community tail) | Brazil: LC 214/2025, live Jan 2026, every Brazilian ERP ⇒ **1,407★** + 8 community repos. UK: standing low-volume service ⇒ **6★**, no community tail |
+
+**Use it two ways:**
+
+1. **Diagnosing an empty plane:** ask which factor is missing. No state publication ⇒ build from scratch.
+   State publication but no deadline ⇒ **the code exists and is unstarred — go find it**, which is the
+   single highest-yield move this pass discovered.
+2. **Pitching:** *"your duty has a hard date and a big developer base, and your regulator has published the
+   engine — the build is integration and reconciliation, not invention."*
+
+🔴 **The corollary that should make the fleet uncomfortable:** a plane reported as having "no open tier"
+may simply have an **unstarred** one. Star ceilings measure attention. **They have been read as supply.**

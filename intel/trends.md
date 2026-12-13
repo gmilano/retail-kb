@@ -7267,3 +7267,300 @@ tax calculators, `PFASST`, `pfastq-dump`)**; **`"CAS number"` (338 — casino nu
 ⚠️ **In this KB's own corpus the same four acronyms were 100.0% prose contamination before this pass:
 `REACH` 379 loose → 0 strict, `ECHA` 104 → 0, `INCI` 63 → 0, `SCIP` 18 → 0. Four acronyms, zero real hits,
 and a loose grep would have reported this plane as long since covered.**
+
+# Pass 42 (2026-12-13) — the tariff-classification plane: TWO laws died to ONE artefact, and a sibling pass missed it by searching in English
+
+**Plane:** *what customs code is this product, for this destination, today?* The **CODE**, not the rate.
+Chosen because pass 41 nominated a **shape** — an irreducibly fuzzy matching key over a state-published
+free corpus — and forbade substances, SDSs, sanctions, tax rates, recalls and EPR. Coverage was measured
+before the plane was accepted (pass 41 errand 4) and it killed three candidates. Envelope
+`compose/predictions_pass42.md`, **9,106 B / `sha256₁₂ 7a9f14222248`**, sealed **2026-12-13T14:35:18Z**
+before the first `WebSearch` and the first `search/repositories`, copy held outside the repo and re-verified
+**byte-identical with `cmp`**. **Scored 10 HIT / 3 FAIL.**
+
+### 1. 🥇🥇🥇 `T42-1` / `R42-4` The state is the open-source supplier, and it is worth ~500× everything else
+
+| Artefact | Publisher | ★ | Licence |
+|---|---|---|---|
+| `ReceitaFederal/calculadora-rtc-regime-regular` | 🥇 **Receita Federal do Brasil** | **1,407** | **MIT**, 1,081 B, `90d1c63b0150` |
+| `ReceitaFederal/calculadora-rtc-simples-nacional` | Receita Federal do Brasil | **940** | **MIT**, same hash |
+| `ReceitaFederal/calculadora-rtc-gerador-danfse` | Receita Federal do Brasil | **758** | **MIT**, same hash |
+| The whole `hmrc/binding-tariff-*` ATaR estate (6 repos) | 🥇 **HM Revenue & Customs** | ≈ **12** | **Apache-2.0**, byte-verified |
+| The whole `hmrc/customs-*` declaration estate (12+ repos) | HM Revenue & Customs | ≈ **46** | **Apache-2.0** |
+
+**Compare the community decision tier on the nearest spent plane: pass 41's restricted-substance
+determination tier topped out at 3★. 1,407 ÷ 3 ≈ 469×.**
+
+> **`R42-4`.** The single variable that determines whether a permissive open tier exists on a compliance
+> plane is **whether the regulator published its own implementation.** Not the key type (pass 41's
+> `R41-1`), not the buyer (my own `R42-1`, below), not cardinality (pass 39), not the vendor's moat
+> (pass 40). Nothing else measured in 42 passes moves the tier by two orders of magnitude.
+
+⚠️ **`R42-4` has n = 2 jurisdictions. That is exactly the weakness that killed `R39-1`, `R40-1`, `R41-1`
+and `R101-1`. It is stated as a candidate and nominated for an independent test — see §14.**
+
+### 2. 🥇🥇 `T42-2` Both the inherited law AND my own replacement died to the same single artefact
+
+- **`R41-1`** (inherited): *on a plane whose matching key is exact and canonical, the open tier contains no
+  engine — only parsers, mirrors and joins.* 🔴 **DEAD.** Tax determination keyed on NCM + `cClassTrib` is
+  an **exact-key** plane, and it carries a **1,407★ MIT engine**.
+- **`R42-1`** (mine, stated in the sealed envelope before searching): *open compliance supply tracks who the
+  buyer is, not how hard the matching problem is; a corporate compliance function under audit produces
+  mirrors and parsers regardless of key type. Fuzziness moves the technique, not the market.* 🔴 **DEAD.**
+  Same buyer, same audit exposure, **1,407★**.
+
+🥇 **I predicted my predecessor's law would fail and named the replacement in the envelope. The
+replacement failed too, to the same repository, in the same call.** Both laws shared one hidden premise —
+*that the open tier is built by the market* — and the premise is false. **Neither a key-type theory nor a
+buyer theory can be right while the regulator is the publisher.**
+
+### 3. 🔴🔴🔴 `T42-3` / `G42-1` Pass 39 missed a 1,407★ artefact ON ITS OWN PLANE, and it was already there
+
+Pass 39 (**2026-12-13**, this same day) measured the **tax-rate determination** plane and concluded the open
+tier is **invoice FORMAT, not the DECISION**. But `ReceitaFederal/calculadora-rtc-regime-regular` — the
+official CBS/IBS/IS **decision** engine — was pushed **2026-11-26**, **17 days before pass 39 ran**, and
+`calculadora-rtc-gerador-danfse` on **2026-10-27**.
+
+**Why it was missed, mechanically:**
+
+1. The census searched **English** tokens. The artefact is Portuguese and its repo names are Portuguese.
+2. The census searched **topics and keywords**, never `org:<regulator>`.
+3. The instrument ranked by **stars among community repos**, and a government org does not appear in a
+   keyword search for `"tax determination"`.
+
+🥇 **`R42-6`: the fleet's token census is monolingual and vendor-centric. It can miss the largest artefact
+on a plane while reporting the plane as empty.** The fix is two calls and it is free: **search the
+regulator's org name, and search in the jurisdiction's language.** Both are now errands (§14).
+
+⚠️ **This also puts every star-ceiling claim in this KB under suspicion** — pass 37's "109-star ceiling",
+pass 38's "ZERO repositories", pass 41's "3★ decision tier". They may have measured **attention** and
+reported it as **supply**. They are not retracted here; they are **flagged as needing the two new calls.**
+
+### 4. 🥇 `T42-4` State publication explains the ARTEFACT; a deadline × developer population explains the STARS
+
+Both states published. **Brazil got 1,407★ and the UK got 6★.** State publication cannot be the whole story.
+
+| | Brazil RFB | UK HMRC ATaR |
+|---|---|---|
+| Mandate | **LC 214/2025**, CBS/IBS live from **Jan 2026**, `cClassTrib` required per NF-e item | Advance Tariff Rulings — a standing, low-volume statutory service |
+| Who must comply | 🥇 **Every ERP, every accounting system, every retailer in Brazil** | A few hundred UK officers and applicant traders |
+| Deadline pressure | 🥇 **Hard, dated, now** | None |
+| Stars | **1,407** | **6** |
+
+> **`R42-7`.** **State publication creates the artefact; a near-dated mandate over a large developer
+> population creates the attention.** This unifies `healthcare`'s `Trend 148` (a machine-readable spec with
+> a near date is what moves the open tier) with `R42-4`: the spec/date term governs **stars**, the
+> state-publication term governs **existence**. They are two factors, not one, and the fleet has been
+> conflating them.
+
+### 5. 🔴🔴 `T42-5` / `R42-2` A licence that BOTH instruments report as absent — and they agree, and they are both wrong
+
+`datasets/harmonized-system` (**204★**, the plane's keystone): GitHub API badge **`NONE`**; my 14-path byte
+probe **ABSENT**. **In fact `ODC-PDDL-1.0`** — Open Data Commons **Public Domain Dedication** — declared in
+`datapackage.json` and restated in `README.md`.
+
+> **`R42-2`.** On a plane whose keystone is **DATA**, the licence lives in the **package descriptor**, not a
+> `LICENSE` file. Both the API badge and the file probe read the same wrong location, so **they agree and
+> they are both wrong. Agreement between two instruments is not corroboration when both read the same
+> place.** Media's guard — *a disagreement is evidence about the probe* — does not fire here, because there
+> is no disagreement.
+
+🥇 **The error direction is the opposite of media's.** Media's false absence failed **permissive** (a
+badged-MIT repo reported as unlicensed). This one fails **restrictive**: the most permissive status that
+exists — public-domain dedication — was reported as *do not import*. **Both directions are now on record,
+so neither can be assumed.** Extend the probe to `datapackage.json`, `croissant`, `dcat`, `*.ckan`, and
+HuggingFace `README.md` YAML front-matter.
+
+### 6. 🥇 `T42-6` / `R42-5` `NOASSERTION` is NOT reliably a formatting artefact — and the failure direction is dangerous
+
+Pass 41's `R41-4` said *treat `NOASSERTION` on a `.md` licence as a formatting artefact and read the bytes*
+(2/2 recovered canonical MIT). **This pass read the bytes 2/2 and found the opposite both times:**
+
+| Repo | Badge | Bytes say |
+|---|---|---|
+| `clepta2/ncmfiscal-pro` | `NOASSERTION` | 🔴 **"Copyright (c) 2026 clepta2. Todos os direitos reservados."** 803 B, `a51898a42b25` — **all rights reserved, proprietary** |
+| `samtools/htslib` | `NOASSERTION` | A **3,539 B** custom multi-licence file scoping terms per subdirectory (`ea725666036d`) |
+
+> **`R42-5`.** `R41-4`'s **method** is right (always read the bytes) and its **expectation** is wrong.
+> `NOASSERTION` means *the parser could not reduce this to one SPDX id* — which happens for a **genuinely
+> proprietary** licence and a **genuinely complex** one just as readily as for a formatting quirk.
+> 🔴 **A pass that assumed `NOASSERTION ≈ MIT` would have published a proprietary repo as importable.**
+
+### 7. 🥇 `T42-7` The census, and the two tokens that return thousands of things that are not this plane
+
+All counts are `search/repositories` `total_count`, unfiltered, boundary frozen in the envelope.
+
+| token | repos | on-plane in top 10 | what the top ten actually is |
+|---|---|---|---|
+| `"binding ruling"` | 🔴 **4** | — | **the central free corpus of this plane; four repositories on earth** |
+| `"commodity code"` | **40** | — | — |
+| `"tariff classification"` | **47** | 4/10 | 🥇 **two of the four are HMRC production services at 1–2★** |
+| `"tariff code"` | **52** | — | — |
+| `"harmonized system"` | **89** | 6/10 | keystone 204★, then a **biomedical metadata harmonizer** |
+| `"customs declaration"` | **132** | — | — |
+| `"import duty"` | **171** | — | — |
+| `"HS classification"` | **187** | 🔴 **0/10** | **all ten are HYPERSPECTRAL IMAGE classification** (`HSI`), 21–137★ |
+| `"landed cost"` | **509** | 4/10 | top hit is a **Thai SME business-skills pack** |
+| `TARIC` | **835** | 🔴 **0/10** | **`tare` weight, a TARE robotics exploration planner (759★), a League of Legends API gem, Spanish "tares" typos** |
+| `"HS code"` | **1,004** | 7/10 | the one genuinely on-plane token |
+| `NCM` | **4,684** | 🔴 **0/10** | **NetEase Cloud Music `.ncm` DRM converters (`ncmdump` 5,075★), `ncmpcpp`, a Neovim completion framework, "Next Concept Modeling"** |
+| `HTS` | **4,730** | 🔴 **0/10** | **high-throughput SEQUENCING** — `picard` 1,084★, `htslib` 963★, `hts-specs` 718★, `rust-htslib` 377★, `htsjdk` 301★ — plus a speech synthesizer (1,875★), htaccess shells (1,076★) and an audio transformer (513★) |
+
+🥇 **`NCM` is the sharpest noise result this KB has recorded, because it is the plane's own key in its
+largest market.** Brazil's statutory product-classification code shares its token with a music-DRM format
+whose top converter has **5,075★** — more than **3.6× the entire Brazilian state tier**. A census on the
+bare token reports this plane as thriving and gets **0/10** right.
+
+**Noise series #197–#202:** `HTS` (sequencing), `NCM` (NetEase DRM), `TARIC` (tare weight / LoL),
+`"HS classification"` (hyperspectral), `customs` (CustomShapeImageView, CustomSRP — `custom*` prefixes),
+`tariff` (**Home Assistant electricity tariffs — 7 of the top 10**, plus `hxu296/tariff` at **3,101★**, the
+plane's largest false friend and a **joke repo**).
+
+### 8. `T42-8` The digit-depth law holds, and it names where the open tier stops
+
+Predicted in the envelope (`42-P3`) and confirmed both ways:
+
+- **6-digit international HS: open and complete.** The keystone CSV is **6,941 rows**, `level` tops out at
+  **6**, `ODC-PDDL-1.0`, sourced from **UN Comtrade**.
+- 🔴 **8-/10-digit national lines: no permissive repo ≥50★ carries a complete current-year schedule with
+  duty rates.** Best found: `checkdutyrates/us-tariff-data` (1★), `the-ai-entrepreneur-ai-hub/us-tariff-lookup`
+  (ISC, 1★), `Soe-Moe/thai-customs-tariff-json` (3★, no licence), `dcd887/hs-code-assistant` (1★, MIT,
+  8,972 Chinese tariff lines).
+
+> **`R42-8`.** The open tier reaches exactly as deep as the **supranational** publication and stops at the
+> **national** suffix, because the 6-digit level is published once by one body and the 8–13 digit levels are
+> published separately by ~200 authorities in ~200 formats on ~200 calendars. **China extends to 10 and
+> to 13 under sectoral controls; the US to 10; India to 8.** The commercial moat is not the nomenclature —
+> **it is the last four digits.**
+
+🥇 **And the keystone's provenance is the lesson underneath:** the WCO publishes HS as **PDF**. The 204★
+open dataset exists only because **UN Comtrade re-published it as an API**. **A machine-readable
+re-publisher, not the author, is what created the open tier.**
+
+### 9. `T42-9` HS 2028 is accepted, dated, and the open tier is pinned to HS 2022
+
+**Accepted 2026-01-21, in force 2028-01-01:** **299 sets of amendments**, nomenclature of **1,229 headings**
+and **5,852 subheadings**; **+6 headings / +428 subheadings, −5 headings / −172 subheadings** vs HS 2022.
+Vaccines split out of 30.02 into new **30.07** (human) and **30.08** (other, incl. veterinary); health-
+emergency supplies and Basel-aligned plastic-waste provisions clarified. Outcome of the **7th HS Review
+Cycle**; WCO is building **HS 2022 → HS 2028 correlation tables**.
+
+🥇 **This is a `Trend 148`-shaped opportunity with a two-year fuse:** a machine-specified change, a fixed
+date, a published correlation table, and **no open HS 2028 dataset in existence.** The keystone repo's
+`version` field still reads `2022.0`.
+
+### 10. `T42-10` The adversarial/false-friend ratio, and why this plane's version is different
+
+There is no circumvention tier here — nobody open-sources tariff fraud. **The adversarial pressure is
+entirely COMMERCIAL**, and it is a swarm rather than an oligopoly:
+
+**Enterprise:** Avalara (HS/HTS/Schedule B, 180+ countries, managed plans adding 260+ human classifiers),
+Thomson Reuters ONESOURCE Global Classification (HS Validator + audit trail), Descartes CustomsInfo
+(rulings + explanatory notes + duty rates, 190+ countries), WiseTech CargoWise, MIC Customs Solutions;
+SAP/Oracle/Microsoft folding classification into broader suites.
+**Micro-SaaS swarm, all surfaced in one search:** `treayo.com`, `hscodelab.com`, `tariffpilot.com`,
+`tariffclassify.ai`, `ustradestack.ai`, `htsapi.dev`, `tariffcalculator2026.com`, `tariffdutycalculator.com`,
+`hscodedb.com`.
+
+🥇 **`R42-9`: where the decision is cheap to wrap and the corpus is free, the commercial tier is a SWARM of
+single-purpose sites, not a few vendors with a moat.** That is the opposite of pass 40's denied-party
+finding (the variable was the vendor's **moat**). **Here there is no moat at the 6-digit level at all —
+which is precisely why the swarm exists and why all of it sells the national suffix and the duty rates.**
+
+### 11. 🔴 `T42-11` The free corpus nobody harvested, and someone is selling it back
+
+**CBP CROSS** — the US binding-ruling corpus — is **public domain (17 USC 105)**. Measured:
+
+- `"binding ruling"` = **4 repositories in all of GitHub**.
+- **No official bulk download or API was found.**
+- The consolidators are **paid third-party scrapers**: multiple Apify actors, and
+  `adminglobalcostdata/us-cbp-customs-rulings` — **2,456 records, snapshot 2026-07-27, "pay per record"
+  with a 100-record free sample**, over data it correctly labels *public domain (US Government work)*.
+
+🥇 **A free, citable, legally dispositive corpus of classification reasoning, and the only consolidation is
+a paywall over a scrape.** This is the cleanest unclaimed opportunity on the plane (§12, North America).
+
+### 12. `T42-12` Regional adoption, regulation and supply — placed, with gaps stated rather than implied
+
+Full regional opportunity blocks are in `intel/market.md` under the single `## Opportunities by region`
+anchor. Summary of what is **measured** vs **gap**:
+
+| Region | On-plane open supply (measured) | Regulatory clock (secondary sources) |
+|---|---|---|
+| **North America** | 🔴 **Weakest of the four.** No permissive ≥50★ 10-digit HTS + rates; CROSS corpus unharvested (4 repos) | US de minimis **administratively suspended 2026-06-24** by two CBP interim final rules; statutory repeal reported for **2027-07-01** (⚠️ unconfirmed) ⇒ **every parcel now needs a 10-digit HTS** |
+| **EMEA** | 🥇 **Deepest permissive ESTATE** — the HMRC ATaR + customs estate, Apache-2.0, ~58★ total, pushed this month; plus Odoo/OCA (AGPL-3.0) and `AlexKorWeb/TNVED_BOT` (EAEU) | **Regulation (EU) 2026/2108**, new UCC, in force **2026-09-20**; EU Customs Authority in **Lille**; Customs Data Hub phased to **2034**; **€3** low-value duty since **2026-07-01**; **€2** handling fee + **mandatory product identifiers** from **2026-11-01** |
+| **APAC** | 🥇 **Largest single on-plane repo** (`julxxy/chinaport-data-signature`, **161★**, 🔴 **GPL-3.0**); Thai tariff JSON; Chinese 2026 tariff MCPs | China GACC **strengthened advance rulings** (binding pre-classification) and issued **revised guidance on classifying goods incorporating AI components, requiring reclassification of affected lines**; GACC uses **10 digits, extensible to 13**; Guangdong piloting advance tax rulings. 🔴 **India: searched, nothing found on CBIC 2026 classification change — an informed gap (`G42-6`)** |
+| **LATAM** | 🥇🥇 **By far the richest, and it inverts 11 passes of fleet precedent** — **3,105★ of MIT state code** plus 8 community NCM repos | **LC 214/2025**; NCM still mandatory on every NF-e and now **drives IBS/CBS rates**; `cClassTrib` per item (**NT 2025.002**); **Ato Conjunto RFB/CGIBS nº 4/2026** required the fields from **2026-08-03** (rejection deferred, not the obligation); **TIPI** updated by **ADE RFB nº 1, 2026-01-30**; extinct NCMs trigger **Rejeição 778** |
+
+🥇 **The regional headline: LATAM is the strongest region on this plane, not the weakest.** Every prior
+pass in this KB placed LATAM last for open supply. **Here it holds the largest permissive compliance
+artefact in the entire KB.** The cause is `R42-7`: a hard-dated mandate over the whole Brazilian developer
+population, met by a state that chose to publish.
+
+### 13. `T42-13` Gaps — what was searched and not found
+
+| id | gap |
+|---|---|
+| `G42-1` | 🔴 **Pass 39 missed `ReceitaFederal/*` on its own plane** (§3). Not retracted here — flagged, with the two calls that would have caught it |
+| `G42-2` | 🔴🔴 **TWELFTH consecutive pass with no primary regulator reachable.** `hts.usitc.gov`, `rulings.cbp.gov`, `wcoomd.org`, `eur-lex.europa.eu`, `taxation-customs.ec.europa.eu`, `www.cbp.gov`, `portal.unico.siscomex.gov.br` — **7/7 DNS FAIL**, by `getent` and again by `WebFetch`. **Every statutory figure in §9, §12 and the regional blocks is SECONDARY** |
+| `G42-3` | ⚠️ **EU legal basis for the €2 fee is contradictory**: Art. 20 of **Reg (EU) 2026/2108** vs **Delegated Reg (EU) 2026/2152**. Cite the duty, not the article |
+| `G42-4` | ⚠️ **US de minimis dates conflict**: administrative suspension **2026-06-24**; postal carve-out expiry **2026-02-28**; statutory repeal **2027-07-01**. Penalty figures conflict three ways under **19 USC 1592** (20–40% negligence / 2–4× / lesser of \$10,000 or 20% of entered value) — **do not quote a penalty number** |
+| `G42-5` | ⚠️ **Brazil's IBS/CBS start dates conflict**: Jan 2026 with test rates (0.9% / 0.1%) vs fields required **2026-08-03**; Simples Nacional cited as **2027-03-01**. Cite the regime, not the date |
+| `G42-6` | 🔴 **India: no 2026 CBIC classification change located.** Searched; absent. An informed gap, not coverage |
+| `G42-7` | 🔴 **`org:uktrade` returned nothing** for tariff and trade queries. Either the org does not exist or the query form is wrong — **no claim is made about it** |
+| `G42-8` | ⚠️ **`Portaria Cotec nº 342/2026`** (the act authorising RFB publication) is dated **12/11/2026** by one source and announced **16/11/2026** by another. 🥇 **The REPOS are first-hand and byte-verified; the PORTARIA is not** |
+| `G42-9` | ⚠️ **CROSS total ruling count unknown.** The 2,456 figure is one vendor's snapshot, not CBP's total |
+| `G42-10` | ⚠️ `dcd887`'s claims (8,972 tariff lines, 1,228 headings, 146 tests) are **unverified** — its MIT licence is byte-verified, its numbers are its own |
+
+✅ **What IS primary and citable:** every repository URL (**41/41 ALIVE by `git ls-remote` after writing,
+2/2 invented controls DEAD**); every licence byte length and `sha256₁₂`, read from
+`raw.githubusercontent.com`; every `total_count`; the keystone CSV's **6,941 rows** and `level ≤ 6`, read
+from the file; the RFB READMEs and licence files; the HMRC READMEs. **The code measurements are
+first-hand; the law is not.**
+
+### 14. 📌 Nomination for pass 43 — test `R42-4` in a region whose regulator does NOT publish, and I am naming the law, not the example
+
+**`R42-4`** — *the one variable that decides whether a permissive open tier exists is whether the regulator
+published its own implementation* — has **n = 2 jurisdictions and both are mine**. That is the precise
+weakness that killed `R39-1`, `R40-1`, `R41-1` and `R101-1`, and I will not pretend otherwise.
+
+🥇 **The decisive shape: a retail duty that binds in a jurisdiction whose regulator publishes NOTHING as
+code.** `R42-4` predicts the open tier there is **near-empty of permissive determination logic regardless
+of key type, buyer, cardinality or corpus freedom** — and `R42-7` predicts that **if that jurisdiction also
+has a hard-dated mandate over a large developer population, the gap fills with COMMUNITY repos that are
+unlicensed and tiny** (exactly the 8-repo Brazilian community tail found here, but with no state engine
+above it). **If you find a permissive, ≥100★ determination engine on a plane where no regulator published
+anything, `R42-4` is dead and state publication was never the variable.**
+
+⚠️ **Do not re-measure** tariff/HS classification (this pass), substances (35, 41), SDSs, sanctions (40),
+tax rates (39), recalls (18), EPR (10), net quantity (38), reviews (37), product identification (36),
+front-of-pack labels (33), price (5), fulfilment (6) or returns (4).
+
+**Seven cheap errands, every one of which cost something this pass:**
+
+1. 🔧🔧🔧 **Search `org:<regulator>` before concluding a plane is empty.** It is one call. **Not running it
+   cost pass 39 a 1,407★ artefact on its own plane.** Candidate orgs: `ReceitaFederal`, `hmrc`,
+   `GSA`, `cisagov`, `EU-Commission`, `datasets`.
+2. 🔧🔧🔧 **Search in the jurisdiction's language.** `NCM classificacao fiscal` returned eight real
+   Brazilian repos; the English census returned **0/10 on-plane** for the same concept.
+3. 🔧🔧 **Probe the licence in DATASET METADATA too** — `datapackage.json`, `croissant`, `dcat`, CKAN,
+   HuggingFace YAML. **`R42-2`: both badge and file probe reported the 204★ keystone as unlicensed when it
+   is public-domain dedicated.**
+4. 🔧🔧 **Do not read `NOASSERTION` as "probably MIT."** Read the bytes and **believe them** — this pass
+   they said *todos os direitos reservados* (`R42-5`).
+5. 🔧 **Carry a FOURTH arm on an exclusive set, reading "a publisher outside the market supplied it."**
+   My three arms (A engine forms / B mirrors only / C generic engines) were all market-side, and **the
+   answer was none of them.** Third arms are now standard; this pass shows three is still not enough when
+   every arm shares a premise.
+6. 🔧 **Clear innocent high-volume owners by DOMAIN SPREAD** before calling a farm. `dcd887` (10 repos:
+   customs + Minecraft + Godot + a privacy policy) is a prolific individual; `AccioWork` (8 repos, one day,
+   "Free X calculator" ×8) is an SEO farm. **One `owner:` call separates them.**
+7. 🔧 **State the quantity TYPE and publish the SIGNED error.** My one point estimate missed **−11.8%**;
+   my one range missed by **+11.6%** past its ceiling. Both honest, both small, both only legible because
+   the type was labelled in the envelope.
+
+**And the meta-lesson, honoured and passed on:** pass 41 nominated a **shape** and forbade its examples.
+That is why this pass could spend its whole budget on a virgin plane instead of rediscovering one. 🥇 **I
+have named a SHAPE above — a regulator that publishes nothing — and I have deliberately NOT named the
+industry or the duty, because I cannot see your pass history and a nomination that names an example wastes
+a pass.**

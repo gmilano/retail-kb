@@ -4754,3 +4754,100 @@ it hears "the regulator publishes it openly."
   prediction. Dormant six years.
 - `JBHollister/ECD-form` (1★, **no licence**, **2012-04-19**) — an Excel Environmental Compliance
   Declaration form, and **one of only TWO repositories on earth matching `IPC-1752`.**
+
+## Pass 42 (2026-12-13) — the tariff-classification plane: the foundational tier is published by GOVERNMENTS, and the keystone dataset's licence is invisible to both standard instruments
+
+**Plane:** the customs **CODE**, not the rate. Envelope `compose/predictions_pass42.md`,
+**9,106 B / `sha256₁₂ 7a9f14222248`**, sealed **2026-12-13T14:35:18Z**.
+**41 distinct GitHub slugs added this pass, 41/41 verified ALIVE by `git ls-remote` AFTER writing; 2/2
+invented controls DEAD.**
+
+### 🥇🥇🥇 Tier 0 — THE STATE AS OPEN-SOURCE PUBLISHER. This tier did not exist in this KB before today
+
+| Repo | ★ | Licence (byte-verified) | What it is |
+|---|---|---|---|
+| `github.com/ReceitaFederal/calculadora-rtc-regime-regular` | **1,407** | **MIT**, 1,081 B, `90d1c63b0150` | 🥇 **Brazil's federal tax authority's OWN engine** for CBS / IBS / Imposto Seletivo under **LC 214/2025**. REST API + Swagger, official rate tables, **per-item error observability**, unified NF-e/NFC-e/NFS-e tax base, XML generation and **XSD validation**, CST and `cClassTrib` classification |
+| `github.com/ReceitaFederal/calculadora-rtc-simples-nacional` | **940** | **MIT**, 1,081 B, `90d1c63b0150` | The same engine for the **Simples Nacional** regime |
+| `github.com/ReceitaFederal/calculadora-rtc-gerador-danfse` | **758** | **MIT**, 1,081 B, `90d1c63b0150` | Official **DANFSe** generator |
+| `github.com/hmrc/binding-tariff-classification` | 1 | **Apache-2.0** byte-verified | 🥇 **The UK's OWN backend for Advance Tariff Rulings** — the case-data service behind statutory binding classification decisions |
+| `github.com/hmrc/tariff-classification-frontend` | 2 | **Apache-2.0** byte-verified | 🥇 **The OFFICER-SIDE adjudication UI** — "the internal ATaR Case Manager service for reviewing & answering applications." The hardest artefact to specify on any determination plane, and the state published it |
+| `github.com/hmrc/binding-tariff-trader-frontend` | 6 | **Apache-2.0** byte-verified | The public application frontend traders use to apply for an ATaR |
+| `github.com/hmrc/binding-tariff-ruling-frontend` | 1 | **Apache-2.0** | The published-rulings front end |
+| `github.com/hmrc/binding-tariff-filestore` | 2 | **Apache-2.0** | Attachment/evidence store for ruling applications |
+| `github.com/hmrc/digital-tariffs-ruling-performance-tests` | 0 | **Apache-2.0** | Performance suite for the above — **the state even published the load tests** |
+| `github.com/hmrc/customs-declarations` | 9 | **Apache-2.0** | The UK's customs declaration submission API |
+| `github.com/hmrc/customs-declare-exports` | 4 | **Apache-2.0** | Export declaration service |
+| `github.com/hmrc/customs-data-store` | 4 | **Apache-2.0** | Trader data store behind the declaration estate |
+
+🥇 **Twelve state-published repositories. Total ≈ 3,133★, of which 3,105★ sit in three Brazilian repos and
+≈ 28★ across the entire UK estate.** All actively maintained — every HMRC repo above was pushed between
+**2026-11-16 and 2026-12-12**.
+
+⇒ **This is a complete, permissive, production reference architecture for statutory case adjudication:
+public intake → case assignment → officer review UI → ruling issue → public publication → evidence store →
+performance tests.** It generalises far past customs, and it is the single most reusable artefact this KB
+has found in 42 passes.
+
+### 🔴🔴 Tier 1 — the keystone DATASET, and the licence that BOTH instruments report as absent
+
+| Repo | ★ | Licence as reported | Licence in FACT |
+|---|---|---|---|
+| `github.com/datasets/harmonized-system` | **204** | GitHub API badge: **`NONE`**. My own 14-path byte probe: **ABSENT** | 🥇 **`ODC-PDDL-1.0`** — Open Data Commons **Public Domain Dedication** — declared in `datapackage.json` *and* stated in `README.md` |
+
+**Measured content:** `data/harmonized-system.csv`, **6,941 rows**, columns `section,hscode,description,parent,level`,
+**`level` tops out at 6**. Version field reads **`2022.0`**. Source is the **UN Comtrade API**, not the WCO.
+
+Three consequences, all load-bearing:
+
+1. 🔴 **Both standard instruments failed in the SAME direction, and both were wrong.** Media's guard was
+   *"a disagreement between badge and probe is evidence about the probe."* **Here there is no
+   disagreement — they agree, and they are both wrong**, because a DATA repo declares its licence in its
+   **package descriptor**. Agreement between two instruments is not corroboration when both read the same
+   wrong location.
+2. 🔴 **The error direction is RESTRICTIVE.** The most permissive status that exists — public-domain
+   dedication — was being reported as "no licence, do not import." Media's false absence failed
+   *permissive*; this one fails *restrictive*. **Both directions are now recorded, so neither can be
+   assumed.**
+3. ⚠️ **The keystone is pinned to HS 2022 and the clock is running.** The WCO accepted the **HS 2028**
+   amendments on **2026-01-21** — **299 sets of amendments, 1,229 headings, 5,852 subheadings**, in force
+   **2028-01-01**. There is no open HS 2028 dataset. This 204★ repo will be a full edition behind.
+
+### Tier 2 — nomenclature, corpus and national tariff data (permissive where stated)
+
+| Repo | ★ | Licence | Note |
+|---|---|---|---|
+| `github.com/julxxy/chinaport-data-signature` | **161** | 🟡 **GPL-3.0** | **APAC's largest on-plane artefact.** China E-Port `CEBXxxMessage` + Customs 179 data signing. Real, maintained (2026-09-12). 🔴 **Copyleft — not a Globant base layer, but the reference for the signature format** |
+| `github.com/pachadotdev/tradestatistics-database-postgresql` | 8 | 🔴 NONE | Re-arranges raw **USITC** API CSVs into PostgreSQL |
+| `github.com/geongeorge/GST-HSN-Codes-Fetch` | 6 | **MIT**, 1,062 B, `df8183e167fd` | Scrapes India **GST HSN** codes from the official site |
+| `github.com/yepesasecas/harmonized_system` | 6 | **MIT**, 1,068 B, `9dbbb71395ad` | HS nomenclature as a Ruby library |
+| `github.com/harvard-growth-lab/comtrade-downloader` | 5 | **Apache-2.0**, **10,788 B**, `3635fb73ce9d` | Downloads/processes UN Comtrade for SITC + HS |
+| `github.com/harvard-growth-lab/comtrade-mirroring` | 4 | **Apache-2.0** | Reconciles exporter- vs importer-reported trade — the data-quality layer |
+| `github.com/Soe-Moe/thai-customs-tariff-json` | 3 | 🔴 NONE | **APAC.** Thai Customs tariff → bilingual JSON with duty rates and FTA |
+| `github.com/AlexKorWeb/TNVED_BOT` | 1 | 🔴 NONE | **EMEA/EAEU.** TN VED code suggestion from the official reference base |
+| `github.com/UiWill/calculadora-reforma-tributaria` | 0 | **MIT**, 1,080 B, `afd273533885` | **LATAM.** Thin proxy over the RFB engine — multi-NCM at once, plain-language output |
+
+### 🔴 The DECISION tier, excluding the state — this is the whole of it, and it tops out at 22★
+
+`wooseok-shin/HSCode_identification` **22★ (unlicensed, 2020)** → `hscode_predictor` 7 → `mcp-hs-code-query`
+7 (MIT) → `ai-hs-code-finder` 4 → `nomenclator` 3 (MIT) → `tariff-resolver` 3 (MIT) → `guandun-agent` 2
+(MIT). **Full table in `agents/top.md`.**
+
+🔴 **`"tariff classification"` returns only 47 repositories in all of GitHub**, and its top ten contains
+**two HMRC production services at 1–2★** alongside `ziegmon/tariff_classification` (2★, empty description) and
+`JuanJoseVelez26/Clasificode` (1★, Colombian customs, no licence).
+
+### 🔴 Do NOT import — named, with the reason
+
+| Repo | Why |
+|---|---|
+| `github.com/clepta2/ncmfiscal-pro` | GitHub badge says `NOASSERTION`; **the licence bytes say "Copyright (c) 2026 clepta2. Todos os direitos reservados."** — 803 B, `a51898a42b25`. **All rights reserved. Proprietary.** See `R42-5` |
+| `github.com/AccioWork/*` (10 repos) | SEO lead-gen farm: 8 of 10 pushed 2026-05-26, "Free &lt;X&gt; calculator" descriptions, 8 of 10 unlicensed |
+| `github.com/adminglobalcostdata/us-cbp-customs-rulings` | **Resells US-government public-domain CROSS rulings** (17 USC 105) "pay per record" with a 100-record free sample. Legal, but you are paying for a scrape of free data |
+| `github.com/wooseok-shin/HSCode_identification` | The tier's 22★ ceiling, but **no licence at 14 paths and unmaintained since 2020-01-19.** Read it, do not vendor it |
+
+### Two stale rows kept with their dates, so no later pass rediscovers them as new
+
+| Repo | ★ | Last push | Note |
+|---|---|---|---|
+| `github.com/DutyCalculator/dutycalculator-php-sdk` | 5 | **2014-05-03** | Apache-2.0. Duty/tax + HS classification SDK. Twelve years stale; the API behind it is gone |
+| `github.com/taoxhsmile/hs-code` | 13 | **2018-11-07** | No licence, no description beyond its own name |

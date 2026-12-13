@@ -2316,3 +2316,43 @@ live where the **bill of materials** lives, not where the storefront lives. Conc
 - [`ToxMCP/toxmcp`](https://github.com/ToxMCP/toxmcp) — **Apache-2.0** (10,772 B): toxicology MCP suite,
   **32★ and the highest-starred permissive agentic artefact anywhere near this plane** — but it serves
   hazard science, not legality.
+
+## Pass 42 (2026-12-13) — platforms that can carry a tariff-classification layer, and the platform question this plane answers differently from every previous pass
+
+**Plane:** the customs **CODE**, not the rate.
+
+### The platform layer, measured
+
+| Platform | Licence | Classification capability as it actually ships | Verdict for a studio |
+|---|---|---|---|
+| **Odoo** + OCA `intrastat-extrastat` | 🟡 **AGPL-3.0** (OCA modules) | `product_harmonized_system` adds HS code objects to products; `intrastat_product_hscodes_import` loads HS codes with Intrastat codes, **data present in NL/EN/FR/DE**; `product_harmonized_system_tax_rate` holds import-duty rates by **country of origin × HS code** (18.0 marked **Beta**) | ✅ **The only mainstream ERP with a real, free HS data model.** 🔴 **AGPL-3.0 — copyleft. Fine as a deployed system; not a library to embed in a Globant product** |
+| **Odoo Enterprise** `account_intrastat` | Proprietary | The OCA docs state `product_harmonized_system` is **not compatible** with it | ⚠️ **A real fork in the road, documented upstream — decide before the architecture review** |
+| **Apache OFBiz** | ✅ **Apache-2.0** | Full ERP/CRM: catalog, order, promotion & pricing, e-commerce. **No HS/tariff determination module found** | ✅ Permissive host for a classification service you build; it will not classify anything for you |
+| **ERPNext** | GPL-3.0 | 🔴 **Searched; no HS-code or tariff module surfaced in this pass's results.** An informed gap, not a finding of absence | ⚠️ Unverified — do not assert either way |
+| **HMRC customs estate** (`hmrc/customs-declarations`, `customs-declare-exports`, `customs-data-store`, …) | ✅ **Apache-2.0** | 🥇 **A whole national declaration platform** — submission API, export declarations, movements, inventory linking, authorities management, notification, plus a **declarations stub** for testing | 🥇🥇 **The find of this pass. Not an ERP, but it IS a customs platform, it is permissive, and it was pushed this month** |
+| **ReceitaFederal `calculadora-rtc-*`** | ✅ **MIT** (byte-verified 1,081 B) | 🥇 A documented REST **determination engine** with Swagger, official tables, per-item observability and XSD validation | 🥇🥇 **Embeddable. MIT. The state's own engine.** For any LATAM retail engagement this is the tax layer |
+
+### 🥇 The platform decision that actually matters on this plane
+
+Every previous pass asked *which ERP can carry this duty?* **On this plane that is the wrong question**,
+because the two best platforms are not ERPs — they are **government services published as open source**.
+
+**The decision:**
+
+- **LATAM engagement →** embed `ReceitaFederal/calculadora-rtc-regime-regular` (MIT) as the determination
+  engine and treat the ERP as the caller. **Do not reimplement CBS/IBS.** The RFB itself says the tool does
+  not replace enterprise systems — it is the **single reference** to reconcile an ERP's logic against,
+  which is exactly the role a studio needs.
+- **UK / EU engagement →** lift the **architecture** of `hmrc/binding-tariff-*` (Apache-2.0) for any ruling
+  or determination workflow. You get the officer-side case manager, which is the artefact nobody ever
+  specifies correctly.
+- **Anything needing an HS data model inside an ERP →** Odoo + OCA, **and accept AGPL-3.0**, or budget to
+  rebuild the model on OFBiz.
+
+### Platform-adjacent, verified this pass
+
+| Item | Licence | Note |
+|---|---|---|
+| `github.com/AccioWork/agent-skills` | **MIT-0** | 15★. "Free AI agent skills for cross-border ecommerce." 🔴 **Same owner as this pass's SEO farm — the licence is unusually clean (MIT-0, no attribution) but the surrounding estate is lead-gen.** Read, do not depend |
+| `github.com/chnjames/tradehot-skill` | 🔴 NONE | 24★. Chinese cross-border trade intelligence producing nine report types incl. HS code and tariff lookup. **Highest-starred non-state artefact on this plane after the keystone dataset** |
+| `github.com/PerryLink/dsh-hs-classify` | 🔴 NONE | 3★. Validates that HS chapter/heading/subheading levels are mutually consistent — **a cheap, genuinely useful invariant**, and the only pure validator found |

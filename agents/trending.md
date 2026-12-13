@@ -12,6 +12,54 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 42: a government outranks the entire community agent tier by 64×, and a fourth farm class turns up with a free discriminator
+
+**Plane:** the tariff / customs **classification** decision — *what customs code is this product, for this
+destination, today?* Full write-up in `intel/trends.md` §1–§14; the tier itself in `agents/top.md`; recipes
+in `compose/patterns.md` **Patterns 188–193**. Envelope `compose/predictions_pass42.md`,
+**9,106 B / `sha256₁₂ 7a9f14222248`**, sealed **2026-12-13T14:35:18Z**. **Scored 10 HIT / 3 FAIL.**
+
+### 🥇🥇🥇 `T42-1` The agent tier's ceiling is 22★, unlicensed and stale. The state's engine is 1,407★ and MIT
+
+| Artefact | Who published it | ★ | Licence |
+|---|---|---|---|
+| `ReceitaFederal/calculadora-rtc-regime-regular` | 🥇 **Receita Federal do Brasil** | **1,407** | **MIT**, byte-verified 1,081 B / `90d1c63b0150` |
+| `wooseok-shin/HSCode_identification` — best community engine | an individual, 2020 | **22** | 🔴 **NONE at 14 paths** |
+
+**1,407 ÷ 22 = 64×.** The community engine predicts **2- and 4-digit codes only** — its own README says the
+6-digit level has too many classes for the available data. The state's artefact is a documented REST API
+with Swagger, official tables, per-item error observability and XSD validation.
+
+⇒ **The agent tier is not the starting point on this plane. The regulator's repository is.** Borrow
+*technique* from the agent tier — `dcd887/guandun-agent` (**MIT**, 2★) is the one to read: **evidence-chain
+hard constraints, multi-model fallback, 146 reproducible tests.**
+
+### 🔴 `T42-5` A fourth farm class, and the discriminator that clears innocent owners
+
+Three probes run per pass 41 errand 2 — description-cluster, `owner:` listing, README read. `42-P7`
+predicted **no farm** and is a **FAIL**:
+
+| Owner | Repos | Shape | Verdict |
+|---|---|---|---|
+| `AccioWork` | 10 | **8 of 10 pushed 2026-05-26**; every description opens *"Free &lt;X&gt; calculator…"*; 8 of 10 unlicensed | 🔴 **SEO lead-gen farm — a FOURTH class.** Built to rank, not to be imported |
+| `Sathishkumarv024` | 3 | two near-identical repos, same day, both `NOASSERTION` | ⚠️ **Duplicate-pair, farm-adjacent** |
+| `dcd887` | 10 | MIT, but spans **customs + Minecraft MCP + a Godot RTS bridge + a DeepSeek-Harness evaluator + a privacy-policy host** | ✅ **NOT a farm — a prolific individual** |
+
+🥇 **The discriminator this KB was missing: a farm has ONE domain and ONE date; a prolific individual has
+MANY domains and spread dates.** Pass 41 could flag a farm but had no way to *clear* a high-volume owner,
+so it would have had to smear `dcd887` or say nothing. **Domain spread is the test and it is one `owner:`
+call.**
+
+### The agent tier in one line each
+
+`mcp-hs-code-query` **7★ MIT** (1,074 B) · `hs_code_classification_api…` 7★ none · `un-comtrade-mcp-server`
+**6★ Apache-2.0** · `ai-hs-code-finder` 4★ none · `nomenclator` **3★ MIT** (1,042 B) · `opsloft/tariff-resolver`
+**3★ MIT** (Chapter 99 / Section 301 / IEEPA, MPF+HMF) · `guandun-agent` **2★ MIT** · `dcd887/hs-code-mcp-server`
+**2★ MIT** (2026 Chinese schedule) · `marcusolive/agente-classificacao-fiscal-produtos` 1★ none (**LATAM, NCM
+from invoices**). **`42-P12` HIT: the entire agentic/MCP tier is below 50★ — the maximum is 7.**
+
+---
+
 ## 2026-12-13 — pass 41: two manufactured agent farms totalling 151 repositories, one per fleet industry, and one of them says so in its own README
 
 **Plane:** the restricted-substance / chemical-compliance decision — *may I sell this SKU, with this bill of
