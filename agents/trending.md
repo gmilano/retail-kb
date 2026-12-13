@@ -12,6 +12,48 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 48: the only MCP server on the cosmetic-safety plane is MIT and one star, and the world's entire margin-of-safety agent population is one pharmacy cohort's coursework
+
+**Plane:** cosmetic product safety (pass 48) — the ingredient declaration, the restricted-ingredient annexes,
+and the signed safety assessment, chosen to answer pass 47's nomination under internal control.
+
+**What is genuinely new this week.**
+[han-tagg/Korean-cosmetic-ingredients-api](https://github.com/han-tagg/Korean-cosmetic-ingredients-api) (5★,
+🔴 **no licence**) was **pushed 2026-12-12 — yesterday**: a REST API over Korean and EU ingredient data.
+[DarkyoHu/melasyl-skin-brightening-index](https://github.com/DarkyoHu/melasyl-skin-brightening-index)
+(**MIT**, 1,102 B / 927 / `a56b77584c36`) was **created 2026-12-01**: a cross-jurisdiction actives dataset
+referencing three regulators at once.
+[INCIDB/cosmetics-skincare-inci-database](https://github.com/INCIDB/cosmetics-skincare-inci-database) (14★,
+**NOASSERTION**) was pushed **2026-12-10** and is now the largest corpus on the plane at 19,846 products and
+43,097 canonical ingredients — **and it is still not licensed for use.**
+
+🥇🥇 **The agent-shaped artefact of the week, and of the plane:**
+[rootsbymenda/roots-mcp-server](https://github.com/rootsbymenda/roots-mcp-server) — **MIT**, **1 star**, an
+**MCP server** serving 30k+ ingredients, 46k+ NOAEL studies and 55+ jurisdictions. It is the only thing on
+this plane already shaped for composition rather than for a screen, and it sits on exactly the right side of
+the human boundary: it serves the **inputs** to a safety judgement and attempts **no** judgement. One star.
+
+🔴 **The agent census on the judgement limb is four repositories, none licensed, and three of them belong to
+two accounts from one Indonesian pharmacy cohort** — `vitacimin1202-faui/MOSTIKA-Agent-AI` (created
+2026-10-30), `vitacimin1202-faui/MOS-Cosmetic` (2026-09-24), `vitafitria12/CosmeticMoS-AI-Toxicologist`
+(2026-10-06), one of them carrying a student number in its name. **This is a coursework cluster, not a
+generated farm** — five weeks apart, distinct descriptions, genuine work — and it is a class this fleet had
+not named. **On a plane this thin, one university assignment is 75% of the world's visible supply.**
+
+⚠️ **Two agent-shaped artefacts you will want and cannot have:**
+[aishasartaj1/AishIngAnalyzer](https://github.com/aishasartaj1/AishIngAnalyzer) — 16★, Top-12 of 11,000 in a
+major AI-agents capstone, **10 forks, no licence**; and
+[voix-sys/cire-api](https://github.com/voix-sys/cire-api) — "deterministic INCI safety scoring API **for AI
+agents**", 2★, **no licence**. **Ten people have already forked the first one. Do not be the eleventh.**
+
+**Trend read, placed against the general agent market.** The broad 2026 picture is agentic commerce
+consolidating around two overlapping Apache-2.0 protocols
+([ACP](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol),
+[AP2](https://github.com/google-agentic-commerce/AP2)) while verticals stay empty. **This plane is the extreme
+case: 16 permissive repositories on the two public limbs, zero on the confidential one, and the single
+composable artefact among them has one star.** The gap is not capability — it is that nobody can read the
+output, so nobody builds for it (`R48-1`).
+
 ## 2026-12-13 — pass 47: the allergen agents were all built in 2026 for deadlines set in 2006, 2014 and 2016 — and the two best ones were built in the week a Californian statute took effect
 
 **Plane:** the **allergen-DECLARATION duty** (pass 47) — the enumerated allergen set, emphasis inside the

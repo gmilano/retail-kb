@@ -2573,3 +2573,49 @@ search summaries and should be treated as a market map, not a specification** (`
 1,228★ — under AGPL-3.0.** ⇒ **The constraint is not price, it is the licence regime that DATA attracts.**
 A determination that ships as a dataset lands under AGPL / ODbL / CC-BY-SA far more often than code does, so
 the permissive tier is ~0 whether the dataset is sold or donated (`R47-3`, `intel/trends.md` §6).
+
+## Added 2026-12-13 (pass 48) — the vertical layer on the cosmetic-safety plane: a product-information platform is an ERP problem, and the open ERP tier already holds the data model
+
+**The finding that matters for a vertical build:** the three limbs of the plane need three different kinds of
+system, and only two of them can be bought open.
+
+| Limb | System it belongs in | Open platform that already models it |
+|---|---|---|
+| Label (ingredient declaration) | **PIM / product-information management** | [Apache OFBiz](https://github.com/apache/ofbiz) (**Apache-2.0**) — catalog + product-feature model; [Odoo](https://github.com/odoo/odoo) product templates and attributes |
+| Annex (restricted-ingredient lookup) | **Rule engine over a published table** | [antoinedelplace/regulation-check](https://github.com/antoinedelplace/regulation-check) (MIT) over [shenjiayi692-maker/makeup-eu](https://github.com/shenjiayi692-maker/makeup-eu) (MIT) as the table |
+| Assessment (safety report) | **Document and dossier management, with a named signatory** | 🔴 **nothing open, in any region** — see below |
+
+### Why no open platform covers the assessment limb, and what to do about it
+
+The assessment limb is discharged by **an accredited person signing a confidential document**. There is no
+artefact to standardise on, no register to publish to, and no third-party reader to serve — so the open tier
+is empty in all four regions simultaneously (`48-P8`). 🥇 **The correct vertical posture is therefore not to
+build an assessment engine. It is to build the EVIDENCE PIPELINE that a qualified assessor signs off**:
+ingredient identity, concentration, exposure parameters and the toxicological references behind each one,
+assembled, versioned and traceable. The signature stays human; everything underneath it is software.
+
+That pipeline **can** be assembled from permissive parts today:
+
+- [rootsbymenda/roots-mcp-server](https://github.com/rootsbymenda/roots-mcp-server) (**MIT**) for the
+  toxicological reference layer — 46k+ NOAEL studies, 55+ jurisdictions, already speaking MCP.
+- [beauteeru/cosmetic-ingredients-dataset](https://github.com/beauteeru/cosmetic-ingredients-dataset)
+  (**MIT**) for identity resolution across INCI / CAS / EINECS / PubChem.
+- [mhamdanhontor/CosFunc-HO](https://github.com/mhamdanhontor/CosFunc-HO) (**Apache-2.0**) for ingredient
+  function, which is what drives the exposure model.
+- [apache/ofbiz](https://github.com/apache/ofbiz) (**Apache-2.0**) as the product master and the place
+  formulation versions live.
+
+### Platform notes carried forward and corrected
+
+| Platform | Licence reality | Retail relevance |
+|---|---|---|
+| **Apache OFBiz** | Apache-2.0, unambiguous | Strongest open ERP match for retail: catalog, promotion & pricing, order management, e-commerce |
+| **Odoo** | 🔴 **Two editions — the licence depends on which one.** Verify per edition before quoting | Widest module coverage incl. POS; the usual LATAM mid-market default |
+| **Opentaps** | **GPLv2** — not in Globant's permissive target | Covers POS, inventory, MRP, ledger; copyleft rules it out for embedded delivery |
+| **Open Mercato** | MIT per directory listing | CRM / quote automation; **no retail-specific feature depth found** — do not sell it as retail-ready |
+| **EspoCRM / Dolibarr** | ⚠️ licence **not stated** in the sources read this pass | Treat as unverified until the repository is read |
+
+⚠️ **The ERP/CRM directory sources this pass read are blog and aggregator pages that disagree with each other
+on licences and star counts.** Every licence above that is marked unambiguous was confirmed against the
+repository; every one marked unverified was not. **Do not let a directory page be the authority for a licence
+in a client deck.**

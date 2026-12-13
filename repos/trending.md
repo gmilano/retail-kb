@@ -12,6 +12,49 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 48: a 50,287-repository token with ZERO on-plane rows, and the licence fingerprint four industries have published turns out to be unpublishable
+
+**Plane:** cosmetic product safety (pass 48). **33 URLs probed by exit code — 31 alive, 1 alive-but-EMPTY, 2
+invented controls dead. 17 licences read by bytes, 0 false absences.**
+
+🔴🔴 **The token trap of the week, and it is the largest this KB has recorded.** `INCI` — the ingredient
+nomenclature that the EU, Brazil and China all mandate on a cosmetic label — returns **50,287 repositories**,
+and the top ten is **10/10 INCIDENT RESPONSE**: `meirwah/awesome-incident-response` (9,657★),
+`austinsonger/Incident-Playbook` (1,610★), `aws-samples/aws-incident-response-playbooks` (1,132★),
+`cyb3rfox/Aurora-Incident-Response` (1,091★), `PagerDuty/incident-response-docs` (1,054★)… **GitHub is
+substring-matching `INCI` inside `incident`.** 🥇 **Adding a FUNCTION noun does not help — `INCI parser` is
+still 111 repositories and still 0/10 on-plane. Adding the DOMAIN noun fixes it completely — `INCI cosmetic`
+is 56 repositories and 10/10 clean.** A buyer who searches the mandated term alone finds the security
+industry and concludes the plane is enormous.
+
+⚠️ Second trap, same pass, different mechanism: `NOAEL` returns 19 repositories, of which **four are people
+named Noa El-** (`noaelsingh`, `noaelbaz`, `noaelram`, `NoaElharar`), plus a greeting penguin
+(`mashe08/NOAelPinguino`). **Substring collision and given-name collision, measured in one pass.**
+
+🥇🥇🥇 **The repo-metrology headline: the MIT licence fingerprint cannot be a constant, and this pass proves
+it at n = 13.** Four industries have published one — healthcare `783d6159681f`, financial `fe2a9817987f`,
+media `ff77843f5056` (claimed 6/6 then 11/11), retail's own `1,074 B` at pass 47 — and all four disagree.
+Reading **13 MIT files off 13 independent owners** returned **13 distinct hashes and 12 distinct normalised
+lengths, including two files of equal length with different content.** The cause is in the licence text:
+`Copyright (c) <year> <copyright holders>`. **Stripping whitespace does not strip a name.**
+
+✅ **Apache-2.0, by contrast, reproduced EXACTLY on 3/3 independent owners — 11,356 B raw / 8,641 B
+normalised / `ddacef491153`** (`mustafaozhan/CosmeticScan`, `mhamdanhontor/CosFunc-HO`,
+`yimmun/open-cosmetics-core`), because its text has no owner field. A fourth Apache specimen
+(`snktd/cosmreg-gym`) came in at **9,674 B — the appendix truncated**, and the API reports it NOASSERTION.
+**Short means modified, not variant.** Full procedure: `compose/patterns.md` → `P55`.
+
+**Trending repos on the plane, by limb.** Annex limb (deterministic rule engines over published tables) is
+the live area: [antoinedelplace/regulation-check](https://github.com/antoinedelplace/regulation-check) (MIT),
+[shenjiayi692-maker/makeup-eu](https://github.com/shenjiayi692-maker/makeup-eu) (MIT, annexes → SQLite/CSV),
+[yimmun/open-cosmetics-core](https://github.com/yimmun/open-cosmetics-core) (Apache-2.0),
+[2488show/p4-cosmetics-eu](https://github.com/2488show/p4-cosmetics-eu) (MIT, a benchmark pitting a bare
+model against annex-grounded and deterministic engines). **All four created in 2026. All four at 0–1 stars.**
+The judgement limb has **zero permissive repositories in four regions**, and
+[CosJincongLi/china-cosmetics-regulation](https://github.com/CosJincongLi/china-cosmetics-regulation) —
+advertising 安全评估 in its own description — 🔴 **exists and is empty (`git ls-remote` exit 2)**. Second
+consecutive pass to find a named-but-empty regulatory repository, now in a second jurisdiction.
+
 ## 2026-12-13 — pass 47: a tier of 51 repositories whose maximum star count is 7, on a duty mandatory since 2014 — the star filter is not hiding this tier, there is nothing to hide
 
 **Plane:** the **allergen-DECLARATION duty** (pass 47).

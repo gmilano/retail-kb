@@ -2027,6 +2027,46 @@ is a genuinely novel compliance-ops angle; (3) the **multi-state divergence** (n
 prominence rules in New Jersey, safe harbours that may or may not survive) makes a **per-state rule router**
 the durable asset rather than any one implementation. ⚠️ **Price the safe-harbour risk explicitly:** if the
 NJ-style "ask an associate" carve-out spreads, the labelling product collapses into a training product.
+
+#### Pass 48 — cosmetic safety: the only judgement limb on earth with NO clock, and its own statutory phrase is unclaimed
+
+**Region: North America.** The same two-limb shape as EMEA, under a different statute: a
+**facility-registration and product-listing** limb (emit prescribed records) and a **safety-substantiation**
+limb (form an assessment).
+
+**Measured state of the open tier: 0 permissive on-plane repositories on the judgement limb.** The statute's
+own phrase, `"safety substantiation"`, returns **exactly one repository in all of GitHub — and it is
+aerospace** (Markov analysis for ARP4761A/ED-135, GPL-3.0). The short name of the statute returns **71
+repositories**, of which **zero** are on-plane: the top row is a video-restoration method from an AAAI 2027
+paper, the rest are Ruby training courses, a 3D device-mockup tool and a French-language politics repo. 🔴 **A
+buyer searching the statute's name finds a +14.2× overcount of pure noise.**
+
+**Why this region is the sharpest case for `R46-1` and `R48-1` together.** Registration and listing have
+hard mechanics — enforcement since **2024-07-01**, biennial facility renewal on each facility's own
+anniversary, annual listing updates, 60 days to register a new facility, 120 days to list a new product.
+The substantiation duty has **no filing, no format and no deadline**: the expectation is simply that adequate
+substantiation exists. And the manufacturing-practice rule that would have added mechanics is **overdue**.
+🥇 **No artefact, no reader, no clock — and therefore no code. North America is the control that shows the
+emptiness is not a European artefact.**
+
+**Opportunity, stated as what can actually be sold here.**
+
+1. 🥇 **Substantiation readiness as an evidence problem, not a filing problem.** Because nothing is filed,
+   the client's exposure is entirely *what they can produce when asked*. Sell dossier assembly, versioning
+   and citation integrity (`Pattern 216`) — the deliverable is an audit trail, and the buying trigger is an
+   enforcement letter, not a deadline.
+2. **Registration/listing lifecycle automation** is the clocked, unglamorous, sellable half: anniversary-based
+   renewals across a portfolio of facilities and an annual listing refresh are exactly the work that falls
+   through the cracks of a PIM.
+3. ⚠️ **Do not sell an "automated safety assessment" into this region.** The duty names adequacy, not a
+   method; a tool that outputs a conclusion creates the liability it claims to reduce.
+
+**Wider regional context for the same engagement.** North America leads AI-retail spend (one estimate puts
+the regional AI-retail market at **USD 5.9–6.4 bn in 2026**, ~39% share; another projects AI platforms at
+**1.5% of US retail e-commerce, USD 20.9 bn**), and ad spend is concentrated — two retail-media platforms
+captured **89.5% of incremental spend in 2026**. ⚠️ **Regulatory picture is fragmented and moving at state
+level**, with federal AI legislation and executive action in flux; data-privacy and AI-audit rules are
+already cited as a growth restraint. **Treat the AI-governance layer as per-state, not national.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4340,6 +4380,55 @@ of emphasis** — proving a typeset was applied on every SKU in every market, wh
 evidence-of-display gap pass 46 found on guarantee notices and which **none** of the twelve repositories
 addresses; (3) **Art. 44 non-prepacked**, where digital delivery *is* permitted and therefore where an AI
 menu layer is lawful rather than merely convenient. ⚠️ **Do not sell "QR-replaces-label" in EMEA.**
+
+#### Pass 48 — cosmetic safety: three limbs on one Regulation, and only the confidential one is empty
+
+**Region: EMEA.** This is the plane's reference jurisdiction and the pass's internal control: **one
+Regulation, one product, one clock, one jurisdiction, three limbs.**
+
+| Limb | Readable by | Permissive on-plane repos |
+|---|---|---|
+| Ingredient declaration in INCI nomenclature, descending order of weight | **anyone holding the package** | **12** |
+| Restricted / prohibited ingredient annexes | **anyone — the annexes are published** | **4** |
+| Safety assessment + safety report, signed by a qualified assessor | **authorities only — confidential product file** | **0** |
+
+🥇 **The regional finding: the empty limb is not the vaguest or the newest or the least important. It is the
+one nobody outside the regulator may read** (`R48-1`). And its specification is of the **assessor** — a
+diploma in pharmacy, toxicology, medicine or similar — not of the assessment. **You cannot ship a library
+that is a qualified toxicologist.**
+
+**The clock.** An annex amendment on carcinogenic/mutagenic/reprotoxic substances (**Commission Regulation
+(EU) 2026/78**, OJ January 2026) **applied from 2026-05-01**, adding 18 substances and requiring affected
+products off the market by that date; a further tranche was notified to the WTO in July 2026 with a reported
+**2027-02-01** application. ⚠️ **A broader reform package is in progress and its adoption is NOT confirmed
+(`G48-4`).** 🥇 **Note the compliance mechanic that matters commercially: an annex amendment forces BOTH
+public limbs to be re-executed — relabel the pack AND re-run the annex check — and obliges the confidential
+limb to be revisited. One amendment, three re-executions, and only two of them have tooling.**
+
+**Opportunity.**
+
+1. 🥇 **The annex limb is the live, permissive, under-starred area and the right place to enter.** Four
+   deterministic rule engines and annex-extraction datasets were all **created in 2026** and all sit at
+   **0–1 stars**: [antoinedelplace/regulation-check](https://github.com/antoinedelplace/regulation-check)
+   (MIT), [shenjiayi692-maker/makeup-eu](https://github.com/shenjiayi692-maker/makeup-eu) (MIT),
+   [yimmun/open-cosmetics-core](https://github.com/yimmun/open-cosmetics-core) (Apache-2.0),
+   [2488show/p4-cosmetics-eu](https://github.com/2488show/p4-cosmetics-eu) (MIT). **A client-grade engine
+   here is weeks of work on top of existing permissive parts, not a build.**
+2. **Annex-amendment impact sweeps as a recurring service.** Each amendment is a dated, enumerable delta
+   against a portfolio — the one genuinely clocked, genuinely repeatable revenue line on this plane.
+3. ⚠️ **The EU AI Act's transparency obligations bite from August 2026** and reach retailers using virtual
+   models, AI-generated advertising and customer-facing assistants — including UK retailers serving EU
+   customers. **A cosmetics engagement that adds an AI advisory layer inherits that duty; scope it in.**
+
+**Wider regional context.** A June 2026 study with the European retail trade body frames **scaling** as the
+bottleneck and sizes the opportunity at **€240–320 bn**, while finding most retailers have yet to convert
+adoption into measurable financial impact; one survey puts retailers using AI for autonomous decision-making
+at **24%**. **Large retailers with real data infrastructure are pulling away from the rest.**
+
+🔴 **`G48-1`: no primary regulator host resolves from this environment (`eur-lex.europa.eu` and the
+Commission's health domain both fail DNS), for the NINTH consecutive pass across the fleet.** Every statutory
+wording in this section is secondary. **On this plane that is the most expensive it has been, because the
+finding IS the wording.**
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6545,6 +6634,57 @@ open implementation of it anywhere**; a quantitative PAL calculator is a small, 
 unoccupied build. ⚠️ **But price it as a risk-assessment tool with a named expert in the loop, never as a
 compliance guarantee** — the regulator disagreement on ED05 is live, and the Dutch position shows a buyer can
 be told their threshold is unfounded.
+
+#### Pass 48 — cosmetic safety: the region with the strictest filed assessment on earth, and a repository named for it that is EMPTY
+
+**Region: APAC.** The only region that requires the safety assessment to be **filed with the regulator**
+rather than merely held — and it is still the region with **zero permissive on-plane judgement-limb code**.
+
+**The clock.** China's full-version cosmetic safety assessment report has been **mandatory since
+2025-05-01** (the simplified report was phased out after a transition extension), filed through the national
+intelligent review system under published technical guidance. ⚠️ **`G48-3`: a 2026-03 draft reportedly
+widening exemptions to special cosmetics and products with new ingredients is single-sourced to a
+consultancy and could not be verified against the regulator — treat as consultation, not law.** Korea is
+phasing a safety-assessment duty in across **2028–2031**.
+
+**Measured state of the open tier.** The national regulator's acronym plus "cosmetic" returns **5
+repositories in total**. On-plane permissive: **1, and it is a dataset** at 0 stars
+([DarkyoHu/melasyl-skin-brightening-index](https://github.com/DarkyoHu/melasyl-skin-brightening-index), MIT,
+created 2026-12-01, cross-referencing three regulators). The rest are a notice scraper, an update channel for
+a viewer app, a compliance handbook and —
+
+🔴🔴 **[CosJincongLi/china-cosmetics-regulation](https://github.com/CosJincongLi/china-cosmetics-regulation),
+whose own description advertises 安全评估 (safety assessment), 标签合规 (label compliance) and
+全成分多语言转换 (multilingual full-ingredient conversion) — EXISTS AND IS EMPTY.** `git ls-remote` returns
+**exit 2**. A binary existence test would have silently dropped it; a credulous reader would have counted it
+as supply. **Somebody registered the name of a national cosmetics regulatory knowledge base and wrote
+nothing in it.** Pass 47 found the identical shape on an EU food-labelling library. 🥇 **Two consecutive
+passes, two jurisdictions: on a thin plane a tier is thinner than its own count.**
+
+🥇 **The regional paradox, and it is the strongest single argument for `R48-1`:** APAC **files** the
+assessment with the state, which is the closest any region comes to making it an artefact — and it still
+produces no code, because filing it with the regulator does not make it **readable by anyone else**.
+**Publication, not formalisation, is the variable.**
+
+**Opportunity.**
+
+1. 🥇 **Filing-pipeline engineering, sold as throughput rather than judgement.** A filed report is a document
+   with a schema, a submission channel and a rejection loop — the one region where dossier assembly has a
+   machine-checkable acceptance criterion. **Build to the filing, not to the conclusion.**
+2. **Multilingual full-ingredient conversion** is a concrete, repeatedly-advertised regional need (the empty
+   repository above names it, and so does the Korean/EU API). INCI → local-language ingredient naming across
+   CN/JP/KR is a bounded, buildable deliverable with no permissive incumbent.
+3. ⚠️ **Korea's 2028–2031 phase-in is a pipeline item, not a 2026 engagement.** The repository already named
+   for it ([yeogreenji/korea-cosmetics-regulation](https://github.com/yeogreenji/korea-cosmetics-regulation),
+   0★, no licence, created 2026-11-30) is a plain-English guide, not tooling. **Do not quote a future clock
+   as present demand.**
+
+**Wider regional context.** APAC is the fastest-moving region for agentic commerce: agentic-AI adoption
+reported at **~29% today rising to 76% within two years**, consumer AI-shopping use at **38%** with **59%**
+open to buying through AI. Governance is **light-touch and accountability-based** rather than prescriptive in
+the region's lead market, with gaps in regulation, infrastructure and digital access named as the brake.
+⚠️ **Regulatory coverage beyond one or two markets was NOT found this pass — treat APAC AI governance as
+unmeasured rather than absent (`G48-6` applies here too).**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -8933,6 +9073,64 @@ genuinely trivial code and therefore should be bundled, never quoted; (3) the **
 Alergênicos**, which is where the actual money is — Brazil requires a documented control process behind every
 "pode conter", and that is a workflow-and-evidence system, not a label. ⚠️ **Quote LATAM as an audit-led
 engagement; the renderer alone is a week of work and no buyer will pay for it.**
+
+#### Pass 48 — cosmetic safety: the region has a real permissive regulator ecosystem, it is 100% medicines, and that is the cleanest proof `R48-1` has
+
+**Region: LATAM.** LATAM looked empty on this plane and **is not** — and the reason it looks empty is the
+pass's most tightly controlled finding.
+
+**Measured, and measured fairly before being written down.** Three cosmetic-specific queries, two of them in
+Portuguese, returned **zero**: `ANVISA cosmeticos` = **0**, `cosmeticos rotulagem ingredientes` = **0**,
+`cosmetic regulatory compliance brazil` = **0**.
+
+**Then the control.** The bare regulator token `ANVISA` returns **364 repositories**, with a genuinely healthy
+permissive top tier:
+
+| Repo | Stars | Licence | Subject |
+|---|---|---|---|
+| [iuryLandin/bulario-api](https://github.com/iuryLandin/bulario-api) | 101 | MIT | API over the regulator's **medicine package-insert** database |
+| [hevertonfreitas/bulario](https://github.com/hevertonfreitas/bulario) | 21 | MIT | Library for searching package inserts |
+| [andfranca/ciencia-de-dados-anvisa](https://github.com/andfranca/ciencia-de-dados-anvisa) | 17 | MIT | Regulator-data science corpus |
+
+🥇🥇🥇 **One agency. Two product classes. Opposite outcomes. Brazilian developers are willing and able to
+build permissive, well-starred tooling on this regulator's data — and have built NONE for cosmetics.** The
+difference is not capability, language, market size or regulatory interest. It is that the agency
+**publishes the medicine package-insert database openly** and does **not** publish cosmetic safety dossiers.
+**Every confound except publication is held constant, which makes this the cleanest confirmation of `R48-1`
+in the pass** — better than the three-limb comparison, because here even the regulator is the same.
+
+**The clock, and it is the most recent in the fleet.** Artisanal-production rules for cosmetics, perfumes
+and personal-hygiene products — dispensing with registration/notification but **mandating a label carrying
+the ingredient list and an explicit artisanal marking** — are reported in force from **2026-12-04, nine days
+before this pass**. The 2026 restricted- and prohibited-substance lists were internalised from the regional
+bloc's resolutions during 2026, with an **18-month adequacy window** for already-regularised products, and a
+further public consultation open on the second part of the restricted list. **INCI remains mandatory on the
+label**, and the agency publishes an **INCI translation panel** — 🥇 **a published, official artefact, and
+therefore exactly the kind of thing `R48-1` predicts code will appear around. None exists yet.**
+
+⚠️ **`G48-2`: sources conflict on the publication dates of the 2026 substance-list resolutions (11 June vs
+3 July 2026), and the in-force date above is reported by a secondary source. DO NOT CITE RESOLUTION OR
+ARTICLE NUMBERS FOR THIS REGION FROM THIS PASS** — confirm against the official gazette first.
+
+**Opportunity.**
+
+1. 🥇🥇 **The highest-confidence build on this plane in any region: an open, permissive client over the
+   agency's published INCI translation panel.** The precedent is proven at **101 stars with an MIT licence**
+   in the same agency's medicines domain, the artefact is official and public, and the cosmetics equivalent
+   is **empty**. This is a template that has already worked, pointed at a gap that has already been
+   measured.
+2. **Artisanal-producer compliance tooling**, newly in force and aimed at exactly the long-tail SMB segment
+   that has no compliance vendor: label generation with mandatory ingredient list and artisanal marking.
+3. **Bloc-harmonisation delta tracking** — the substance lists arrive as regional resolutions internalised
+   nationally with an adequacy window, so portfolio impact sweeps have a defined deadline to sell against.
+
+**Wider regional context.** Mexico shows the sharpest consumer shift: **42% of consumers now use AI
+assistants when shopping, up from 15% a year earlier**. Regionally, **38% of companies have implemented
+generative AI but only 23% report measurable economic value**, and one study found **80% of major regional
+e-commerce platforms show critical deficiencies** in technical performance and AI adoption. 🔴 **Regulation
+is the measured gap: this pass found essentially nothing on AI-specific rules for retail in the region
+beyond general data-protection alignment. That is an informed gap, not coverage — a national-AI-law sweep
+across Brazil, Mexico, Chile and Colombia is the single highest-value missing input for a LATAM engagement.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -11651,3 +11849,79 @@ statute from memory as **"AB 1799"**. 🔴 **It is SB 68.** The search returned 
 source mentioned AB 1799 — but had the wrong number returned a plausible-looking result, it would have been
 published. **Never search a statute by a number recalled from memory; search the duty and let the corpus name
 the instrument** (`R47-5`).
+
+## Market size — pass 48 addendum
+
+Figures gathered this pass, with provenance and reliability marked. ⚠️ **None is a primary statistic; all are
+consultancy, trade-press or aggregator numbers, and several disagree with each other.**
+
+| Figure | Value | Region | Reliability |
+|---|---|---|---|
+| AI-retail market | **USD 6.43 bn (2026)** | North America | market-research vendor |
+| AI-retail market, alternative | **USD 5.90 bn (2026), 39.4% share** | North America | 🔴 lower-quality aggregator — treat cautiously |
+| AI platforms as share of retail e-commerce | **1.5% / USD 20.9 bn (2026)** | North America (US) | research firm |
+| Retail-media concentration | **89.5% of incremental 2026 spend** on two platforms | North America | research firm |
+| AI opportunity for European retailers | **€240–320 bn** | EMEA | consultancy + trade body, June 2026 |
+| Retailers using AI for autonomous decision-making | **24%** | Global/EMEA | single survey |
+| Agentic-AI adoption now → within two years | **~29% → 76%** | APAC | consultancy, March 2026 |
+| Consumers using AI to shop / open to buying via AI | **38% / 59%** | APAC | consultancy slide |
+| Consumers using AI assistants when shopping | **42% (from 15% a year earlier)** | LATAM (Mexico) | payments-vendor retail report |
+| Companies implementing GenAI → reporting measurable value | **38% → 23%** | LATAM | regional press citing vendor study |
+| Major e-commerce platforms with critical technical/AI deficiencies | **80%** | LATAM | cloud-vendor + agency study |
+| Retailers using AI/GenAI for demand planning | **38%** | Global | consultancy outlook |
+| Enterprise applications including task-specific AI agents by end-2026 | **40%** | Global | analyst projection |
+
+🔴 **Reliability note carried forward from the general-market searches: sources disagree on basic figures by
+wide margins** (one agent framework was reported at both 155.3k and 110k stars in the same search).
+**Never quote a star count or a market size from a listicle in a client deck without resolving it against
+the primary source.**
+
+## Regional-insert pointer — pass 48
+
+The pass-48 regional analysis of the **cosmetic-safety plane** lives inside
+`^## Opportunities by region$`, one block per region, appended at the end of each:
+
+- **North America** — the only judgement limb on earth with no clock; its statutory phrase returns one
+  aerospace repository; the statute's short name is a +14.2× noise overcount.
+- **EMEA** — three limbs on one Regulation; the empty one is the confidential one; annex amendment applied
+  2026-05-01 forces all three to be re-executed.
+- **APAC** — the only region that **files** the assessment, still zero permissive code; and a repository
+  named for the national regulatory KB that **exists and is empty**.
+- **LATAM** — 🥇 the cleanest `R48-1` confirmation in the pass: one agency, 364 repositories, 101★ MIT, and
+  **100% medicines / 0% cosmetics**, because one database is published and the other is not.
+
+**Cross-regional result (`48-P8`, HIT): the judgement limb is empty in all four regions simultaneously** —
+including the region with the most recent binding deadline and the region that requires the report to be
+filed with the state.
+
+## Citability & gaps — pass 48 addendum
+
+**Citable without reservation** (verified in this pass by exit code and/or by reading licence bytes):
+
+- The 16 permissive on-plane repositories, their stars, licences and dates — all existence-verified
+  (31 × exit 0), licences read by bytes over a 13–17 path list, **0 false absences**.
+- **Apache-2.0 canonical blob: 11,356 B raw / 8,641 B normalised / `sha256₁₂ ddacef491153`**, exact on
+  **3/3 independent owners**.
+- **MIT is NOT citable as a hash**: 13 specimens, 13 distinct hashes (`R48-2`). Cite SPDX id + specimen
+  length + source repository only.
+- The token censuses and their contamination rates: `INCI` 50,287 at **0/10 on-plane**; `INCI parser` 111 at
+  **0/10**; `INCI cosmetic` 56 at **10/10**; `NOAEL` 19 with 4/10 given-name collisions.
+- `ANVISA` = 364 repositories, permissive top tier, **zero cosmetics**.
+- `"safety substantiation"` = 1 repository, aerospace. Three invented controls = 0.
+
+**NOT citable — gaps, with what was searched:**
+
+- 🔴 **`G48-1`** No primary regulator text. `eur-lex.europa.eu` and the Commission's health domain **do not
+  resolve** from this environment — ninth consecutive pass. **All statutory wording in pass 48 is
+  secondary.**
+- ⚠️ **`G48-2`** LATAM resolution dates conflict (11 June vs 3 July 2026); one in-force date is
+  secondary-sourced. **Do not cite resolution or article numbers for this region.**
+- ⚠️ **`G48-3`** The APAC 2026-03 exemption draft is single-sourced and unverified against the regulator.
+- ⚠️ **`G48-4`** The broader EU cosmetics reform package's adoption status is unconfirmed.
+- 🔴 **`G48-5`** **The margin-of-safety acceptance threshold of 100 is a practitioner convention and does NOT
+  appear in the Regulation's text.** Do not present it as a legal requirement.
+- 🔴 **`G48-6`** Regional regulation coverage is uneven by measurement, not by assumption: **LATAM
+  AI-specific retail rules — essentially nothing found** beyond general data-protection alignment; **APAC
+  AI governance — found for one or two markets only**; **North America — fragmented and state-level, with
+  federal action in flux**. A national-AI-law sweep for LATAM (Brazil, Mexico, Chile, Colombia) is the
+  single highest-value missing input.

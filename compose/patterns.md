@@ -7869,3 +7869,112 @@ judgement a buyer will not outsource to software.
    the acronym.  FALCPA returns an ATARI FALCON palette demo.
    Two traps, two hemispheres, one duty.
 ```
+
+## Pattern 216 — The evidence pipeline for a signed safety dossier: wire the public layers, stop at the credential
+
+**When to use it.** A consumer-goods client must place products on a market whose law requires a safety
+assessment signed by a qualified person. `R48-1` and `T48-4` say there is no open code for the assessment
+itself and there never will be, because the duty specifies the **assessor**, not the assessment. The
+buildable product is everything underneath the signature.
+
+**Concrete wiring, all permissive, all existence-verified this pass:**
+
+```
+                 ┌─ identity ────────────────────────────────────────────────┐
+  formulation ──▶│ beauteeru/cosmetic-ingredients-dataset  (MIT)             │
+  (per batch)    │   INCI ↔ CAS ↔ EINECS ↔ PubChem ↔ CosIng ID               │
+                 └─────────────┬────────────────────────────────────────────┘
+                               ▼
+                 ┌─ permissibility (annex limb) ─────────────────────────────┐
+                 │ antoinedelplace/regulation-check  (MIT)   rule engine     │
+                 │   over shenjiayi692-maker/makeup-eu (MIT) annexes→SQLite  │
+                 └─────────────┬────────────────────────────────────────────┘
+                               ▼
+                 ┌─ function → exposure model ───────────────────────────────┐
+                 │ mhamdanhontor/CosFunc-HO  (Apache-2.0)                    │
+                 └─────────────┬────────────────────────────────────────────┘
+                               ▼
+                 ┌─ toxicological reference (MCP) ───────────────────────────┐
+                 │ rootsbymenda/roots-mcp-server  (MIT)                      │
+                 │   46k+ NOAEL studies · 55+ jurisdictions · speaks MCP     │
+                 └─────────────┬────────────────────────────────────────────┘
+                               ▼
+                 ┌─ product master / versioning ─────────────────────────────┐
+                 │ apache/ofbiz  (Apache-2.0)                                │
+                 └─────────────┬────────────────────────────────────────────┘
+                               ▼
+                      ▓▓ HUMAN BOUNDARY ▓▓
+                 qualified assessor reads, judges, SIGNS
+                 (pharmacy / toxicology / medicine credential)
+                               ▼
+                 confidential product file — NOT a deliverable
+```
+
+**Why the boundary is drawn there and not one box further.** Every box above the boundary consumes a
+**public** artefact: a published ingredient nomenclature, published annexes, published toxicology. Every one
+of them has permissive code. The box below consumes the same inputs and produces a **confidential**
+conclusion, and it has **zero** permissive code in **four regions simultaneously**. 🥇 **Selling an
+"automated safety assessment" is selling across that boundary, and the regulator's requirement is a person,
+not a pipeline. Sell the dossier assembly and the audit trail; let the client's assessor sign.**
+
+**The agent-shaped upgrade.** `roots-mcp-server` is already an MCP server, so an assessment-support agent is a
+thin orchestration over it: resolve identity → check annexes deterministically → retrieve NOAEL evidence per
+ingredient → compute candidate exposure and margin figures → **present them to the assessor with every
+citation**, and never emit a conclusion of its own. ⚠️ **Keep the annex check DETERMINISTIC.** The plane's own
+benchmark ([2488show/p4-cosmetics-eu](https://github.com/2488show/p4-cosmetics-eu), MIT) exists precisely to
+compare a bare model against a model with annex text against a deterministic engine — **use that comparison
+as the acceptance test, not as a research curiosity.**
+
+**What not to reuse.** [aishasartaj1/AishIngAnalyzer](https://github.com/aishasartaj1/AishIngAnalyzer)
+(16★, **10 forks, no licence**) and
+[INCIDB/cosmetics-skincare-inci-database](https://github.com/INCIDB/cosmetics-skincare-inci-database)
+(14★, **NOASSERTION**, the largest corpus on the plane) are the two most tempting assets here and **neither is
+licensed for use.** [snktd/cosmreg-gym](https://github.com/snktd/cosmreg-gym) ships a **truncated** Apache
+file (9,674 B against the canonical 11,356 B) and resolves to NOASSERTION — ask the owner before touching it.
+
+---
+
+### `P55` — The licence-hashability test, which replaces every MIT fingerprint this fleet has published
+
+**The defect.** Four industries have published a "canonical MIT" byte length and normalised hash as if it
+were a constant, and all four disagree: healthcare `1,021 B / 783d6159681f`, financial
+`1,020 B / fe2a9817987f`, media `1,087 B / 859 B / ff77843f5056` ("6/6 on six owners, 11/11 over two
+passes"), retail `1,074 B` at pass 47. Pass 48 read **13 MIT files off 13 independent owners: 13 distinct
+hashes, 12 distinct normalised lengths, including two files of EQUAL length with DIFFERENT content.**
+
+**The cause, and it is structural.** The canonical MIT text contains:
+
+```
+Copyright (c) <year> <copyright holders>
+```
+
+Whitespace normalisation does not remove a name. **An MIT hash is owner-dependent by construction.** Media's
+6/6 reproduction across "six owners it had never seen" is only possible if those six files carried identical
+copyright lines — i.e. they were copies of one file, not six independent specimens.
+
+**The procedure.**
+
+1. Read the licence body by bytes from `raw.githubusercontent.com` over a path list that includes **case
+   variants** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENSE.TXT`, `LICENSE.MD`, `License*`, `license*`,
+   `LICENCE*`, `COPYING*`) across `main` **and** `master`. The 404 body is exactly **14 bytes**; require
+   `> 50 B` before believing a hit.
+2. Identify the licence **family** from the body's own title line, not from the API badge.
+3. **Then branch on hashability:**
+
+| Family | Owner-substituted field? | Hashable | Canonical value measured here |
+|---|---|---|---|
+| **Apache-2.0** | no | ✅ **yes** | **11,356 B raw / 8,641 B norm / `ddacef491153`** — 3/3 exact, independent owners |
+| GPL-3.0 / AGPL-3.0 | no | ✅ yes | use the fleet's existing figures |
+| **MIT** | 🔴 **yes — copyright line** | ❌ **NO** | 13/13 distinct; publish the SPDX id + specimen length only |
+| **BSD-2/3-Clause, ISC** | 🔴 **yes — copyright line** | ❌ **NO** | same rule |
+
+4. For a non-hashable family, publish **SPDX id + specimen byte length + the repository it came from**, and
+   **never compare it to another repository's figure**. A mismatch is expected and means nothing.
+5. For a hashable family, a **shorter** file is a **truncated copy**, not a variant — `snktd/cosmreg-gym`
+   returned Apache text at 9,674 B with the appendix missing, and the API reported NOASSERTION. **Short means
+   ask the owner.**
+
+✅ **Cost of this procedure in pass 48: 17 repositories probed, 17 licences resolved, ZERO false absences.**
+The extended case-variant list that `media` pass 101 paid for with a published false absence **cost nothing
+here and found nothing** — one file sat at `LICENSE.txt`, none required an uppercase extension. 🥇 **Keep the
+extended list anyway: it is free, and the failure it prevents is published-grade.**

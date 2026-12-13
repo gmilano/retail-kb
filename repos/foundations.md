@@ -5172,3 +5172,52 @@ proteins* — computational biology, not labelling; [bieniu/ha-zadnego-ale](http
 (**Apache-2.0**, 15★) is a Home Assistant integration for **airborne pollen concentration**;
 [Trustii-team/AllergenChip](https://github.com/Trustii-team/AllergenChip) (**MIT**, 8★) is a **clinical
 allergy-diagnostics** data challenge. All three are real, maintained and completely off-plane.
+
+## Added 2026-12-13 (pass 48) — foundational repos on the cosmetic-safety plane, and the licence rule this pass settled
+
+**Selection rule:** existence verified by **exit code** (`R47-7`), licence read **by bytes** off
+`raw.githubusercontent.com` over a 13–17 path list including case variants, and limb adjudicated before
+counting (`R47-1`). 33 URLs probed; **31 exit 0, 1 exit 2 (exists, empty), 2 invented controls exit 128.**
+
+### Permissive foundations — safe to build on
+
+| Repo | Stars | Licence | Licence bytes (raw / norm / `sha256₁₂`) | Why it is foundational |
+|---|---|---|---|---|
+| [mustafaozhan/CosmeticScan](https://github.com/mustafaozhan/CosmeticScan) | 38 | Apache-2.0 | 11,356 / 8,641 / `ddacef491153` | The plane's star leader; camera → ingredient list → health effect. **Created 2017, last pushed 2019 — dormant** |
+| [beauteeru/cosmetic-ingredients-dataset](https://github.com/beauteeru/cosmetic-ingredients-dataset) | 17 | MIT | 1,063 / 892 / `2e41a0e94378` | The join table the whole plane needs: INCI ↔ CAS ↔ EINECS ↔ PubChem ↔ CosIng ID |
+| [normangalt/Cosmetics-Check](https://github.com/normangalt/Cosmetics-Check) | 9 | MIT | 1,061 / 890 / `9cef7ab61b3d` | Reference implementation of a conversational safety lookup |
+| [haynaou/coscheck](https://github.com/haynaou/coscheck) | 7 | MIT | 1,068 / 896 / `98f23a042d81` | Product-level hazard-concern classifier |
+| [costajob/inci_score](https://github.com/costajob/inci_score) | 5 | MIT | 1,070 / 898 / `b69e91dedc6e` | Scores a whole INCI list; the only one with a decade of history (2016 → 2023) |
+| [mhamdanhontor/CosFunc-HO](https://github.com/mhamdanhontor/CosFunc-HO) | 4 | Apache-2.0 | 11,356 / 8,641 / `ddacef491153` | Hierarchical ingredient-**function** ontology + an LLM evaluation harness |
+| [antoinedelplace/regulation-check](https://github.com/antoinedelplace/regulation-check) | 1 | MIT | 1,072 / 900 / `7385619503f2` | **Deterministic** annex rule engine — the annex limb's cleanest starting point |
+| [rootsbymenda/roots-mcp-server](https://github.com/rootsbymenda/roots-mcp-server) | 1 | MIT | 1,072 / 899 / `cba7e211d926` | **MCP server**: 30k+ ingredients, 46k+ NOAEL studies, 55+ jurisdictions |
+| [usathyan/send-noael-prediction](https://github.com/usathyan/send-noael-prediction) | 1 | MIT | — | NOAEL prediction over standardised toxicology study datasets |
+| [yimmun/open-cosmetics-core](https://github.com/yimmun/open-cosmetics-core) | 0 | Apache-2.0 | 11,356 / 8,641 / `ddacef491153` | Declares itself the open data kernel + regulatory engine for formulation |
+| [shenjiayi692-maker/makeup-eu](https://github.com/shenjiayi692-maker/makeup-eu) | 0 | MIT | 1,065 / 894 / `d2b928618d36` | The annexes as **SQLite/CSV** — the artefact every rule engine needs underneath it |
+| [DarkyoHu/melasyl-skin-brightening-index](https://github.com/DarkyoHu/melasyl-skin-brightening-index) | 0 | MIT | 1,102 / 927 / `a56b77584c36` | Cross-jurisdiction actives dataset, created **2026-12-01** |
+
+🥇 **Three of these carry byte-identical Apache-2.0 files across three unrelated owners
+(`ddacef491153`, 3/3 exact).** 🔴 **The nine MIT files carry NINE DIFFERENT HASHES, and that is not a defect
+in them — the MIT text names the copyright holder, so a normalised MIT hash is owner-dependent by
+construction (`R48-2`). The hashes above are specimen identifiers, NOT a licence test.** Verify MIT by
+reading the file, never by comparing it to another repository's hash.
+
+### On-plane but NOT permissive — read, do not import
+
+| Repo | Stars | Licence | Note |
+|---|---|---|---|
+| [INCIDB/cosmetics-skincare-inci-database](https://github.com/INCIDB/cosmetics-skincare-inci-database) | 14 | **NOASSERTION** | 19,846 products / 43,097 canonical ingredients — the largest corpus on the plane, and its terms are unresolved |
+| [aishasartaj1/AishIngAnalyzer](https://github.com/aishasartaj1/AishIngAnalyzer) | 16 | **none** | Top-12 of 11,000 in a major AI-agents capstone; **10 forks, no licence** |
+| [biobricks-ai/cosing-kg](https://github.com/biobricks-ai/cosing-kg) | 9 | **none** | Knowledge graph over the EU Commission's own ingredient database; maintained to 2026-08 |
+| [isaacvarg/inci-to-unii](https://github.com/isaacvarg/inci-to-unii) | 5 | **none** | INCI → regulatory substance identifier crosswalk |
+| [han-tagg/Korean-cosmetic-ingredients-api](https://github.com/han-tagg/Korean-cosmetic-ingredients-api) | 5 | **none** | Korean + EU ingredient REST API, pushed **2026-12-12 — yesterday** |
+| [snktd/cosmreg-gym](https://github.com/snktd/cosmreg-gym) | 1 | **NOASSERTION** (Apache text, 9,674 B — truncated) | A compliance **benchmark and RL gym** spanning EU and US regimes |
+| [voix-sys/cire-api](https://github.com/voix-sys/cire-api) | 2 | **none** | "Deterministic INCI safety scoring API **for AI agents**" |
+
+🔴 **`aishasartaj1/AishIngAnalyzer` is the plane's cautionary tale: a competition-winning agent with ten forks
+and no licence at all.** Ten people have already copied code they have no right to use. **Globant must not be
+the eleventh.**
+
+⚠️ **`snktd/cosmreg-gym` carries an Apache-2.0 body at 9,674 B — 1,682 bytes shorter than canonical.** Its
+appendix is missing, so the API reports NOASSERTION. **A truncated licence is a licence question, not a
+licence. Treat as unlicensed until the owner is asked.**

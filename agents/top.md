@@ -3626,3 +3626,86 @@ commercial tier does not market separately, and the cleanest composition seam on
 Sommarhack 2024"*. **The US allergen statute's acronym collides with Atari Falcon palette tooling** — a new
 false friend, and the second acronym trap recorded on this plane after pass 30's `PEAL` ⊂ *repeal* / *appeal*.
 **Do not search this duty by its acronym in either hemisphere.**
+
+## Added 2026-12-13 (pass 48) — the cosmetic-safety plane: one statute, THREE limbs, and the only one with no code is the only one nobody else is allowed to read
+
+**Plane:** cosmetic product safety, chosen to answer pass 47's nomination — *one instrument with a limb
+discharged by emitting a prescribed artefact and a limb discharged by forming an assessment*, so that
+`R47-2` is tested under internal control rather than across planes.
+
+| Limb | Duty | Discharged by | Who may read the result |
+|---|---|---|---|
+| **Label** | Ingredient list in INCI nomenclature, descending order of weight | emitting a prescribed artefact | **anyone holding the package** |
+| **Annex** | Ingredient permitted / restricted / prohibited at this concentration for this category | looking up a published table | **anyone, the table is published** |
+| **Assessment** | Safety assessment + safety report, incl. a margin-of-safety discussion, signed by a qualified assessor | forming a judgement | **the authorities only — it lives in the confidential product file** |
+
+🥇🥇🥇 **The envelope predicted two limbs. The statute has three, and the third one obeys the same rule** —
+which is an under-prediction that strengthens the result rather than weakening it. Permissive, on-plane,
+existence-verified agent-shaped artefacts, by limb: **label 12 · annex 4 · assessment 0.**
+
+### Agent-shaped artefacts on the label limb — verified alive, licence read by bytes
+
+| Agent / repo | Stars | Licence | What it does | Audience |
+|---|---|---|---|---|
+| [mustafaozhan/CosmeticScan](https://github.com/mustafaozhan/CosmeticScan) | 38 | Apache-2.0 | Scans a cosmetic ingredient list with the phone camera and describes health effects | consumer |
+| [beauteeru/cosmetic-ingredients-dataset](https://github.com/beauteeru/cosmetic-ingredients-dataset) | 17 | MIT | Ingredient dataset joining INCI, CAS, EINECS, PubChem and CosIng ID | data |
+| [normangalt/Cosmetics-Check](https://github.com/normangalt/Cosmetics-Check) | 9 | MIT | Telegram bot reporting how safe a cosmetic product is | consumer |
+| [haynaou/coscheck](https://github.com/haynaou/coscheck) | 7 | MIT | Classifies cosmetic products by ingredient hazard-concern level | consumer |
+| [costajob/inci_score](https://github.com/costajob/inci_score) | 5 | MIT | Computes a component hazard score for a cosmetic product from its INCI list | consumer |
+| [mhamdanhontor/CosFunc-HO](https://github.com/mhamdanhontor/CosFunc-HO) | 4 | Apache-2.0 | Hierarchical ingredient-function dataset + LLM multi-label evaluation framework | data |
+| [riman-org/www-riman-win](https://github.com/riman-org/www-riman-win) | 2 | MIT | Formulation-science hub: full-ingredient INCI lineage, clinical assessment, SOPs | brand |
+| [papitosu/cosmetic-inci-bot](https://github.com/papitosu/cosmetic-inci-bot) | 1 | MIT | Telegram bot analysing INCI compositions from text, photo OCR or product search | consumer |
+| [rootsbymenda/roots-mcp-server](https://github.com/rootsbymenda/roots-mcp-server) | 1 | MIT | **MCP server** for cosmetic & chemical regulatory intelligence: 30k+ ingredients, 46k+ NOAEL studies, 55+ jurisdictions | brand |
+| [OmarAj1/Purely](https://github.com/OmarAj1/Purely) | 1 | MIT | Offline-first Android camera app translating chemical names on cosmetic labels | consumer |
+| [DevayaniKhadse/AI-Cosmetic-Ingredient-Analyzer](https://github.com/DevayaniKhadse/AI-Cosmetic-Ingredient-Analyzer) | 1 | MIT | Streamlit + OCR + LangChain + Qdrant ingredient analyser | consumer |
+| [DarkyoHu/melasyl-skin-brightening-index](https://github.com/DarkyoHu/melasyl-skin-brightening-index) | 0 | MIT | Open-access 2026 dataset of brightening actives with pH compatibility, cross-referenced to NMPA / EU / SCCS | data |
+
+🥇 **The one row Globant should care about most is `roots-mcp-server`**: it is **MIT**, it is an **MCP server**,
+and it is the only artefact on the whole plane that is already shaped for composition rather than for a UI.
+It serves the *inputs* to the judgement limb — 46k NOAEL studies across 55 jurisdictions — without attempting
+the judgement. That division is the entire finding of this pass.
+
+### Agent-shaped artefacts on the annex limb — a real, permissive, deterministic-rule-engine tier
+
+| Agent / repo | Stars | Licence | What it does |
+|---|---|---|---|
+| [antoinedelplace/regulation-check](https://github.com/antoinedelplace/regulation-check) | 1 | MIT | Deterministic rule engine evaluating cosmetic ingredient compliance against the EU annexes |
+| [shenjiayi692-maker/makeup-eu](https://github.com/shenjiayi692-maker/makeup-eu) | 0 | MIT | EU cosmetics annexes extracted from the consolidated official PDF into SQLite/CSV |
+| [yimmun/open-cosmetics-core](https://github.com/yimmun/open-cosmetics-core) | 0 | Apache-2.0 | Open data kernel and regulatory engine for cosmetic formulation |
+| [2488show/p4-cosmetics-eu](https://github.com/2488show/p4-cosmetics-eu) | 0 | MIT | Ingredient compliance benchmark: LLM alone vs. LLM + annex text vs. deterministic engine |
+
+⚠️ **Declared as overlap, not as novelty.** This KB measured *restricted substances* at passes 35 and 41, and
+the annex limb **is** a restricted-substance lookup. It is reported here because it is the pass's decisive
+third data point, **not** as a new plane. Any reading of this section as a fresh restricted-substance census
+is a misreading of it.
+
+### The assessment limb — zero permissive artefacts, and the visible population is one student's coursework
+
+| Repo | Stars | Licence | Note |
+|---|---|---|---|
+| [vitacimin1202-faui/MOSTIKA-Agent-AI](https://github.com/vitacimin1202-faui/MOSTIKA-Agent-AI) | 0 | **none** | "Margin of Safety Tool for Ingredients & Cosmetic Assessment" web-app design, created 2026-10-30 |
+| [vitafitria12/CosmeticMoS-AI-Toxicologist](https://github.com/vitafitria12/CosmeticMoS-AI-Toxicologist) | 0 | **none** | Margin-of-safety automation for formula safety dossiers, created 2026-10-06 |
+| [jesuisjace/CPSR_dMatrix](https://github.com/jesuisjace/CPSR_dMatrix) | 0 | **none** | Safety-report decision matrix — the **only** repository on earth matching the report's own name |
+| [CosJincongLi/china-cosmetics-regulation](https://github.com/CosJincongLi/china-cosmetics-regulation) | 0 | **none** | Chinese regulatory KB naming 安全评估 (safety assessment) — 🔴 **exists and is EMPTY** (`git ls-remote` exit 2) |
+
+🔴 **Do not import any row in this table.** Four repositories, **zero licences**, zero stars, and one of them
+contains no code at all. They are listed as *evidence of absence*, which is information, and as a warning
+against mistaking a named repository for an available one.
+
+🥇 **Three of the four rows in the world's entire visible margin-of-safety census trace to two accounts from
+one Indonesian pharmacy cohort, created between 2026-09-24 and 2026-10-30** — one repository name even carries
+the student number. This is **not** a generated farm of the kind passes 41 and 47 hunted for: the dates span
+five weeks, the descriptions are not paraphrases of one another, and the work is genuine. It is a **coursework
+cluster**, a class of manufactured-looking supply this fleet had not previously named, and on a plane this
+thin **a single university assignment is the entire visible population**.
+
+### Verified general commerce-agent foundations, re-resolved this pass
+
+| Repo | Licence | Role | Status |
+|---|---|---|---|
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | Apache-2.0 | Merchant-side checkout protocol for agent purchases | alive |
+| [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | Apache-2.0 | Agent Payments Protocol: mandates, authorization and liability for agent transactions | alive |
+
+⚠️ Sources disagree on ACP's authorship (Stripe's own docs say Stripe + OpenAI + Meta; Vercel's page says
+OpenAI + Stripe) and a third standard (UCP) overlaps both. **The protocol layer is still the least settled
+part of the agentic-commerce stack — do not quote a single-vendor attribution as settled fact.**
