@@ -12,6 +12,48 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 46: the only agents on the plane attack the limb that needs an OPINION, and the limb that needs a STRING produced plugins instead
+
+**Plane:** the **consumer warranty-TERMS duty** — designation, enumerated disclosures, prescribed wording,
+pre-sale availability. The shape pass 45 nominated: **old, uncontested, enforced, no clock.** Full write-up
+`intel/trends.md` §1–§14; tier `agents/top.md` §46.1; recipes `compose/patterns.md` **Patterns 208–211** and
+**`P53`**. Envelope **10,352 B / `sha256₁₂ 5eb0258ac21b`**, sealed **2026-12-13T18:36Z** before the first
+search. **6 HIT / 3 FAIL / 2 HALF.**
+
+**🥇 The agent finding, which is a negative with a mechanism.** There is **no warranty-terms agent**, and
+the reason is structural rather than accidental. Directive (EU) 2024/825 has two limbs, and this pass
+measured both:
+
+- **The green-claims limb needs a JUDGEMENT** over free marketing text — *is "eco-friendly" substantiated?*
+  — and it has **11 repositories**, nearly all **MIT**, including two **Claude Code skills**
+  (`bonnflow-53/empco-check` ★7 MIT, EN+DE; `0lucamarangon-qhse/green-claims-it`) and a browser extension.
+- **The warranty limb needs a STRING** — the Commission's harmonised notice, which a trader **may not
+  reword, recolour or crop** — and it produced **zero agents and eleven platform plugins**
+  (`repos/foundations.md` §46.1).
+
+🥇 **`R46-8`, and it is reusable across every industry in this fleet: a duty produces AGENTS when compliance
+requires an opinion, and PLUGINS when compliance requires a string.** Before scoping an agent for a
+compliance duty, ask which limb it is. Scoping an agent onto a prescribed-string duty builds a very
+expensive renderer.
+
+**🔴 The farm gate fired on the most tempting row of the pass, and it fired before praise.**
+`NoorFatima323/Warranty_Vault` (★2, MIT) is the **sole GitHub match for `magnuson-moss warranty`** and reads
+like the exact North American artefact this plane needs. Its owner holds **13 repositories** announcing
+autonomous AI platforms across **six unrelated domains** plus a LeetCode dump. ⛔ **DO NOT IMPORT.** It is
+the only thing standing between the US warranty duty and a measured zero.
+
+**⚠️ Two acquittals worth as much as the conviction.** `BK-Modules` (4 PrestaShop modules, two pushed
+**today**) and `fernandotellado` (35 repos, a known Spanish WordPress developer who shipped
+**Dir. (EU) 2023/2673** withdrawal compliance in May and **Reg. (EU) 2025/1960** in September) are **genuine
+specialist vendors.** 🥇 **The open tier for dated EU retail mandates is produced by a handful of people who
+do this repeatedly — a better sourcing target than any search for "retail compliance."**
+
+**⚠️ Correction carried into `agents/top.md`:** `anthropics/commerce-agents` (**Apache-2.0, ★3,591, pushed
+2026-12-11**) is now the most active and most-starred commerce-agent artefact, ahead of **AP2** (★3,298) and
+**ACP** (★1,617, still unpushed since 2026-07-18). A studio that standardised on ACP in Q3 should re-check
+that before quoting.
+
+
 ## 2026-12-13 — pass 45: the duty's own term of art survives on GitHub only as a metaphor, and the plane's best agent is farm output with an unbacked MIT badge
 
 **Plane:** **precious-metal hallmarking and fineness marking** — *who certifies that this ring is 18 karat,

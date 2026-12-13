@@ -1950,6 +1950,40 @@ motion.
 3. ⚠️ **Do not sell a hallmarking compliance product here.** There is no mandate to comply with; a studio
    that pitches one is pitching against the regime. Sell truth-of-claim and cross-border readiness —
    **the same catalogue that is lawful unmarked in the US is unsellable in a covered Indian district.**
+
+### Pass 46 — warranty terms: the region with a closed two-value vocabulary, two thresholds that are not the same number, and a measured zero
+
+**The duty (secondary — no primary source readable, `G46-7`).** The Magnuson-Moss Warranty Act,
+**15 U.S.C. §§ 2301–2312**, 1975. **§ 2303** requires a written warranty on a consumer product costing more
+than **$10** to be **designated `Full` or `Limited`** — 🥇 **a closed two-value statutory vocabulary, the
+cleanest field definition on this plane.** *Full* means the warranty meets the federal minimum standards of
+**§ 2304**. Separately, **16 CFR 701.3** requires a warrantor on a product costing more than **$15** to
+disclose enumerated terms *"clearly and conspicuously… in a single document in simple terms."*
+🔴 **$10 and $15 come from different provisions and must never be merged** (`compose/patterns.md`
+**Pattern 210**).
+
+**Enforced, actively, and the disclosure rule is part of it.** FTC and DOJ enforce; private and class
+actions follow. The **June 2022** actions against **Harley-Davidson** and **MWE Investments** (Westinghouse
+generators), and the **July 2022** action against **Weber**, were finalised in **October 2022** and turned
+on the **§ 2302(c) anti-tying** prohibition. 🥇 **Harley-Davidson also drew a Disclosure Rule violation for
+scattering warranty terms across several documents rather than one** — i.e. 701.3's *single document*
+requirement is independently enforced. The final orders **prescribed corrective wording**, to the effect
+that *using third-party parts will not void this warranty*. On **2026-07-03** the FTC warned eight further
+companies, three of them over *"warranty void if removed"* stickers.
+
+**🔴 And the open tier is a measured zero dressed as a one.** `magnuson-moss warranty` returns **exactly
+one repository in all of GitHub** — and the farm gate disqualified it (`intel/trends.md` §9). `magnuson
+moss` returns **4**, of which **three are NFL roster files**, because Magnuson and Moss are surnames
+(`R46-3`). **Fifty-one years of an enforced, uncontested, precisely specified disclosure duty has produced
+no open implementation.**
+
+**🥇 The opportunity, and it is a cross-sell rather than a compliance sale.** The duty has **no clock**, so
+nobody is buying compliance for its own sake. What *does* have a clock is **right to repair**: the state
+patchwork grew from **7 to 13 enacted statutes** by July 2026, with Washington effective **2026-01-01**,
+Connecticut **2026-07-01** and Texas **2026-09-01** (devices ≥ **$50** net wholesale). Counsel advises that
+denying a claim without demonstrable damage from an unauthorised part creates **Magnuson-Moss exposure**.
+⇒ 🥇 **Sell the warranty-text audit as the compliance deliverable of a right-to-repair engagement.** The
+clocked duty pays for the clockless one — which is `R46-1` turned into a sales motion.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4163,6 +4197,51 @@ puts autonomous decision-making at **24%**.
 3. ⚠️ **Never build to "the EU hallmarking rules".** They do not exist. A single-regime design is the
    fastest way to lose this engagement — and it is the identical error to the one the Convention's own
    CJEU opinion warns against.
+
+### Pass 46 — warranty terms: the region acquired a prescribed, unalterable notice 77 days ago, and it is the only region on this plane with an open tier
+
+**🥇🥇🥇 The finding of the pass, and this KB had never recorded the instrument.** **Commission
+Implementing Regulation (EU) 2025/1960** of **25 September 2025** sets the design and content of the
+**harmonised notice on the legal guarantee of conformity** (**Annex I — mandatory**) and the **harmonised
+label for the commercial guarantee of durability** (**Annex II — the GARAN label, voluntary**). Published
+in the OJ on **2025-10-02**, in force **2025-10-22**, 🥇 **applicable from 27 September
+2026 — 77 days before this pass.** It implements Directive **(EU) 2024/825** (*EmpCo*), whose transposition
+date is the same day. All figures **secondary**.
+
+**What is fixed, and therefore what cannot be designed around:**
+
+- The **design is fully harmonised**; a trader may not use its own wording or variations. The title, the
+  visual reminder, the **QR code** (resolving to the *Your Europe* portal) and the **calendar symbol**
+  cannot be changed.
+- For distance contracts via an online interface the notice must be **in colour (RGB)**.
+- It applies to **existing stock**, not only newly placed goods.
+- **24 official languages.**
+- The underlying legal guarantee is **Art. 10 of Directive (EU) 2019/771** — a minimum of **two years**,
+  which Member States may extend. **Art. 17** separately governs commercial-guarantee statements: durable
+  medium at the latest at delivery, plain intelligible language, enumerated content — and 🥇 **failure to
+  meet those formal requirements does NOT void the guarantee; it remains binding on the guarantor.** A
+  formal-defect duty with no invalidation remedy.
+- **GARAN eligibility is a three-condition conjunction**: whole product, no extra cost, **strictly more
+  than 24 months** (`compose/patterns.md` **Pattern 209**).
+
+⚠️ **`G46-1`: four secondary commentaries give three different duty-holders** — *trader*, *producer*,
+*seller*. **Do not quote one to a client from this KB.**
+
+**🥇 The open tier, which exists only here.** Eleven repositories address this duty, **eight of them platform
+implementations across six platforms**, all pushed **2026-08 → 2026-12-13**, one **on the day of this
+pass** — and **all of them at 0–2★** (`repos/foundations.md` §46.1). **Three are MIT and badged
+`NOASSERTION`**, because each honestly appends the carve-out that the Commission's artwork is not MIT and
+**"must never be recoloured, cropped or altered."** 🔴 **A `license:mit` filter shows one Magento
+implementation and hides three.**
+
+**🥇 The opportunity, stated as the constraint that decides it.** You **cannot** deliver a fully-permissive
+implementation: the mandatory artefact is the Commission's own artwork, redistributable unaltered and not
+relicensable. The deliverable is **MIT code plus a carried-through carve-out**. ⇒ **Start from Magento or
+Shopware, never WooCommerce** (GPL inheritance, `R46-7`), and **treat the Magento trio as one upstream with
+three distributions** — `magenxcommerce` carries CopeX's paragraph byte-identically and names CopeX twice in
+its own licence (`R46-6`). 🥇 **The highest-value service is not the renderer: it is proving the notice was
+displayed, in colour, in the right language, on existing stock, from 2026-09-27 onward.** None of the eleven
+repositories does that.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -6279,6 +6358,40 @@ regulatory analysis located for China, Japan, India or Australia.**
    the pitch is premium assurance and provenance, sold to the brand rather than to compliance.
 4. ⚠️ **Never port an Indian design to China or vice versa.** India's artefact is a register key; China's
    is a vocabulary with no register. The field sets overlap by one column.
+
+### Pass 46 — warranty terms: the region with a verbatim statutory string, fourteen years of enforcement, and zero repositories
+
+**🥇 The hardest artefact on this plane and the emptiest tier.** Australia's **Competition and Consumer
+Regulations 2010 (Cth), reg 90** prescribes the **mandatory text** that must appear in any document
+detailing a **warranty against defects**. For goods, reg 90(2) prescribes — **secondary, and a paraphrase
+would be worthless on a duty whose whole content is a string (`G46-7`)** — wording to the effect that
+*our goods come with guarantees that cannot be excluded under the Australian Consumer Law*. The goods
+wording has applied **since 2012**; **reg 90(3)** (services) and **90(4)** (goods and services) were added in
+**June 2019** — ⚠️ **two secondary sources give 8 June and 9 June (`G46-6`).** **Reg 90(1)** additionally
+requires the document to be **transparent** and to state the **warrantor's identity and contact details
+prominently**. Suppliers may add explanatory material but **may not limit or negate the mandatory text**.
+
+**🔴🔴 `"warranty against defects"` returns 0 repositories in all of GitHub.** Not one, in any language,
+under any licence, at any star level — including 0★, with no star filter applied. **A mandatory verbatim
+string, enforced by the ACCC for fourteen years, with a closed and published form of words, has produced
+nothing.** 🥇 **This zero is the control arm that refutes `R45-1` as an explanation** (`intel/trends.md`
+§1): a star filter cannot hide what was never written, and the only difference between this arm and EMEA's
+eleven-repository arm is that **EMEA had a deadline**.
+
+**Regional context, placed.** Deloitte (March 2026) expects APAC to drive **~two thirds** of new global
+retail sales over five years, with agentic-AI adoption moving **29% → 76% within two years**; KPMG puts APAC
+consumers open to purchasing via AI at **59%**, against **53%** of consumers globally very or extremely
+concerned about privacy. 🔴 **`G46-4`: the mandated regional search returned no 2026-specific APAC AI-retail
+regulation** beyond Singapore's explicitly voluntary, accountability-based posture (IMDA / Enterprise
+Singapore's Advanced Digital Solutions categories for retail SMEs). **That is an informed gap, not
+coverage.**
+
+**🥇 The opportunity, and it is unusually clean.** The artefact is **fixed, published and tiny** — a
+string, a transparency requirement and a warrantor identity block. There is **no competitor, open or
+commercial, visible on GitHub**. A studio building the EMEA notice engine (Pattern 208) gets the Australian
+arm for **marginal cost**: the same document model, the same placement and evidence-of-display problem, a
+different fixed string. ⇒ **Quote APAC as an add-on to an EMEA guarantee engagement, never as a standalone
+compliance sale** — because with no clock, nothing forces the buyer's hand.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -8573,6 +8686,49 @@ standard, plus Visa's Trusted Agent Protocol on the payments side.
 4. ⚠️ **Do not assume the EMEA or India designs transfer.** Neither Mexican nor (as far as can be
    established) Brazilian law requires a struck mark or a per-item identifier. **A product built around a
    HUID field has nothing to sell here.**
+
+### Pass 46 — warranty terms: the region with the most completely specified data structure on the plane, and one repository to show for thirty years of it
+
+**🥇 LATAM is not a gap on this plane — it holds the second-oldest mandate on it, and the most enumerated
+one.** Mexico's **LFPC art. 78** requires the *póliza de garantía* to be issued **in writing, clearly and
+precisely**, stating **at least six things**: *alcance, duración, condiciones, mecanismos para hacerlas
+efectivas, domicilio para reclamaciones, establecimientos o talleres de servicio* — and to be **delivered at
+the moment the good or service is received**. **Art. 77** sets a floor of **60 days**. **Art. 79** makes the
+guarantee enforceable against the *proveedor*, the *productor* **or** the *importador* alike, and puts the
+cost of any displacement on the supplier. Brazil's **CDC (Lei 8.078/1990)** **art. 50** names the document —
+the ***termo de garantia*** — and requires it in writing with its terms, period, place and form of use;
+**art. 26** sets the legal guarantee at **30 days** (non-durable) and **90 days** (durable). All
+**secondary**.
+
+🥇 **Six enumerated statutory fields is a more completely specified data structure than anything North
+America requires** — and it has existed for three decades.
+
+**🔴 The supply.** `"termo de garantia"` returns **3 repositories**, all on-plane, **two at 0★**, and all
+three are *companies publishing their own warranty document* rather than implementations
+(`casacontente/termo-garantia`, `calmeidaclimatizacao-ctrl/garantia`, plus
+`gabrifgaraujo/app-controle-garantia` ★4, a React consumer app for filing one's own receipts).
+`"poliza de garantia"` returns **1**: `kartegen/autowarranty`, ★0, no licence, last pushed **2022**.
+**Thirty years, six statutory fields, one abandoned repository.**
+
+**⚠️ Two instabilities a studio must not hard-code.** **`G46-2`** — Brazil's combination rule has **three
+readings in circulation**: that art. 26's 30/90 days begins only *after* the contractual term expires (an
+MPCE reading citing STJ reasoning), that the two are *added together* (a Jusbrasil reading), or a flat 90
+days for everything (a Procon-ES page that contradicts every other source). **`G46-3`** — a Mexican Senate
+initiative would amend **LFPC arts. 77, 78, 79 and 81**, e.g. to require the póliza to state a repair
+deadline; **it is an initiative, not law.** ⇒ 🥇 **`R46-2`: build the schema, configure the arithmetic.**
+
+**Regional context, placed.** Adyen's Retail Report 2026 finds **42%** of Mexican consumers now use AI
+assistants when shopping, up from **15%** a year earlier; a Google Cloud / R/GA study finds **80%** of major
+LatAm e-commerce platforms deficient in technical performance and AI adoption. 🔴 **`G46-5`: the mandated
+regional search returned NO national AI regulation at all** for Brazil, Mexico, Chile or Colombia — only a
+passing reference to GDPR-style privacy norms. **Written down rather than implied.**
+
+**🥇 The opportunity.** The enumerated-field model is **already specified by statute** — the rarest
+precondition in this KB, because the client's lawyers cannot argue about the schema. And the **80% technical
+deficiency finding is the lever**: the same engagement that fixes a LatAm storefront's performance can carry
+the *termo de garantia* / *póliza* generator as a low-cost, legally grounded module. ⚠️ **But price it as a
+module, never as a compliance-driven sale: no clock exists in either country**, and this pass's central
+result is that **without a clock nobody buys** (`R46-1`).
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -11146,3 +11302,71 @@ district counts are all quoted from trade press, law-firm notes and compliance v
 named in `intel/trends.md` §13 with what was searched for each.** 🔴 **Three figures must not be quoted to
 a client without primary confirmation: India's district count (380/385/392), the US tolerance (3‰/7‰ vs
 0.5 karat), and whether Indian silver hallmarking became mandatory in October 2026.**
+
+## Market size — pass 46 addendum
+
+**Figures gathered under the four mandated regional searches, each attributed, none cross-checked against a
+second methodology. Treat consultancy forecasts as predictions, not measurements.**
+
+| Region | Figure | Source as given |
+|---|---|---|
+| North America | AI platforms reach **1.5% of US retail e-commerce sales in 2026 — $20.9bn** | EMARKETER |
+| North America | **74%** of consumer & retail CEOs rank AI a top investment priority | KPMG |
+| North America | Amazon Ads + Walmart Connect take **89.5%** of incremental retail-media spend, 2026 | cited in regional search |
+| North America | America AI-retail market **$6.43bn** (2026) — ⚠️ a second aggregator says **$5.90bn at 39.4% share**; **the two conflict** | Mordor / second aggregator |
+| EMEA | AI past experimentation; **scaling** is the binding constraint | McKinsey & EuroCommerce, June 2026 |
+| Global | Only **24%** of retailers use AI for autonomous decision-making | TCS |
+| APAC | Region to drive **~two thirds** of new global retail sales over five years | Deloitte, March 2026 |
+| APAC | Agentic-AI adoption **29% → 76% within two years**; **59%** of consumers open to AI purchasing | Deloitte / KPMG |
+| LATAM | **42%** of Mexican consumers use AI assistants when shopping, up from **15%** | Adyen Retail Report 2026 |
+| LATAM | **80%** of major LatAm e-commerce platforms deficient in performance and AI adoption | Google Cloud / R/GA |
+| Global | **38%** of retailers use AI/GenAI for demand planning and forecasting | Deloitte, via Shopify |
+| Global | By end-2026, **40%** of enterprise applications will include task-specific AI agents | Gartner, via NRF |
+
+⚠️ **The two North American market-size figures are irreconcilable as published** and are recorded here as
+a conflict rather than averaged. Averaging two aggregators with undisclosed methodologies produces a third
+number with no provenance at all.
+
+## Regional-insert pointer — pass 46
+
+Four regional blocks were inserted **inside the single `## Opportunities by region` anchor**, one at the end
+of each region, bottom-up. **The anchor matches exactly once as a whole line; the loose substring
+"Opportunities by region" matches 25 times, so a substring anchor would have corrupted this file.**
+
+| Region | Pass 46 block | Core claim |
+|---|---|---|
+| North America | MMWA designation, two thresholds, measured zero | Sell the warranty audit inside a **right-to-repair** engagement — the clocked duty pays for the clockless one |
+| EMEA | Reg. (EU) 2025/1960, applicable 77 days | The **only** region with an open tier; **eleven repos, 0–2★, three MIT hidden by `NOASSERTION`** |
+| APAC | ACL reg 90 verbatim string, 14 years | **Zero repositories.** The control arm that refutes `R45-1` as an explanation |
+| LATAM | Six enumerated statutory fields since 1990/1992 | Most specified schema on the plane; **one abandoned repository** |
+
+## Citability & gaps — pass 46 addendum
+
+**🔴 No primary regulator text was readable, for the 16th consecutive pass.** `classic.austlii.edu.au`,
+`www.legislation.gov.uk` and `www.ecfr.gov` all fail DNS (`ENOTFOUND`); `www.compliancegate.com` and
+`www.noerr.com` likewise. 🔴 **In this session `WebFetch` reached no host at all — only `WebSearch`
+resolved** — so **every statutory number, threshold, date and article reference in the pass 46 blocks is
+SECONDARY.**
+
+🥇 **On this plane that is more expensive than on any previous one, and the envelope said so before the
+fact (`46-P10`).** The pass's central findings are **two prescribed verbatim strings** — Australia's
+reg 90 text and the Commission's Annex I notice. **This KB can tell a studio that an unalterable string
+exists, that it may not be reworded, recoloured or cropped, and where the implementations are. It cannot
+tell the studio what the string is.** One allow-listed host — `eur-lex.europa.eu` or
+`legislation.gov.au` — would convert the entire EMEA and APAC analysis from secondary to primary.
+
+**Citable without reservation** (measured directly this pass, not read from a source): every repository
+slug, star count, push date and licence byte-length/hash in `repos/foundations.md` §46.1 and
+`agents/top.md` §46.1; the token counts in `intel/trends.md` §1, §5 and §6; the root-tree contents and
+licence-blob fingerprints in §7; the farm census in §9.
+
+| id | gap |
+|---|---|
+| `G46-1` | Duty-holder under Reg. 2025/1960: trader, producer or seller — three answers across four commentaries |
+| `G46-2` | Brazil: whether art. 26's 30/90 days follows or is added to the contractual term — three readings |
+| `G46-3` | Mexico: status of the initiative amending LFPC arts. 77–81 |
+| `G46-4` | APAC AI-retail regulation, 2026-specific — regional search returned adoption only |
+| `G46-5` | LATAM AI regulation — regional search returned no instrument at all |
+| `G46-6` | Australia reg 90: services wording effective 8 or 9 June 2019 |
+| `G46-7` | The verbatim Annex I and reg 90 strings — **primary text, unreachable** |
+| `G46-8` | Whether the `awesome-agentic-commerce` clone cluster is a farm — probe returned 0, not resolved, not claimed |

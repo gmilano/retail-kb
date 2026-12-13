@@ -5059,3 +5059,61 @@ from `raw.githubusercontent.com`; every URL re-verified with `git ls-remote` aft
 **14 foundation rows, all alive, all licences read rather than inferred.** 🔴 **The structural reading: the
 protocol layer has consolidated around UCP (Apache-2.0, shipping weekly) while ACP has not been pushed
 since July — and a studio that standardised on ACP in Q3 should re-check that assumption before quoting.**
+
+## 46.1 — Pass 46: the EU guarantee-notice tier, by platform, with licences read from the object store
+
+**The finding this table encodes:** Reg. (EU) 2025/1960 became applicable **27 September 2026** — **77 days
+before this pass** — and within those 77 days **every major open-source commerce platform acquired at least
+one implementation**. Australia has mandated the same *kind* of artefact since **2012** and
+`"warranty against defects"` returns **0 repositories** (`intel/trends.md` §1). **All 11 rows resolved
+ALIVE by `git ls-remote` after writing.**
+
+| Platform | Repo | API badge | **Licence actually read** | bytes / `sha256₁₂` | ★ | Pushed |
+|---|---|---|---|---|---|---|
+| Magento 2 | `github.com/konstantins90/garan` | MIT | **MIT** | 1,075 / `8f3901a92835` | 0 | 2026-09-19 |
+| Magento 2 | `github.com/DegrizNet/m2_euguarantee` | 🔴 NOASSERTION | **MIT + asset carve-out** | 1,261 / `0f522f0d9dac` | 0 | 2026-11-22 |
+| Magento 2 | `github.com/CopeX/magento-warranty-label` | 🔴 NOASSERTION | **MIT + asset carve-out** | 1,904 / `479d329e9d38` | 0 | 2026-09-24 |
+| Magento 2 (headless/GraphQL) | `github.com/magenxcommerce/module-garan-graph-ql` | 🔴 NOASSERTION | **MIT + asset carve-out** | 1,978 / `ad73c012c7ef` | 2 | 2026-12-07 |
+| Shopware 6.7 | `github.com/webappswiz/shopproof-shopware` | MIT | **MIT** | 1,083 / `54cccc2982e4` | 0 | 2026-12-09 |
+| WooCommerce | `github.com/fernandotellado/garan` | GPL-2.0 | **GPL-2.0** | 17,984 / `edaef632cbb6` | 2 | 2026-09-22 |
+| WordPress | `github.com/WPPlugins/apg-legal-guarantee-notice` | none | 🔴 **no licence file in root tree** | — | 0 | 2026-12-01 |
+| PrestaShop | `github.com/BK-Modules/bkguarantee` | none | 🔴 **no licence file in root tree** | — | 0 | **2026-12-13** |
+| Commission asset mirror | `github.com/xian0310567/tutela-assets` | none | 🔴 **no licence file in root tree** | — | 0 | 2026-08-23 |
+| Auditor (both limbs) | `github.com/manea/empcokit` | MIT | **MIT** | 1,072 / `558cd2f2034c` | 0 | 2026-11-24 |
+| Adjacent EU duty, same author | `github.com/fernandotellado/eu-withdrawal-compliance` | GPL-2.0 | GPL-2.0 | — | 10 | 2026-05-15 |
+
+🥇🥇 **Read the badge column against the licence column.** Three repositories report `NOASSERTION` and are
+**MIT**. The parser gives up because each appends an honest carve-out stating that the **European
+Commission's official notice and GARAN artwork is not MIT and "must never be recoloured, cropped or
+altered"** (plus Inter 4.1 under SIL OFL 1.1). **A `license:mit` filter shows a studio ONE Magento
+implementation and hides THREE** — and the three it hides are the ones that did their attribution properly
+(`intel/trends.md` §7).
+
+🔴 **The structural constraint on this entire tier, and the thing to tell a client first: you cannot ship a
+fully-permissive implementation of this duty.** The mandatory artefact is the Commission's own artwork,
+redistributable only unaltered and not relicensable. **Every honest implementation here is MIT code wrapped
+around a non-MIT asset.**
+
+🥇 **Sourcing guidance that follows directly:** for an EMEA engagement, **start from Magento or Shopware,
+never from WooCommerce** — not on quality, but because WordPress's GPL inheritance puts that arm outside a
+permissive-only filter (`R46-7`). And note `magenxcommerce/module-garan-graph-ql` carries CopeX's carve-out
+paragraph **byte-identically and names "CopeX" twice in its own licence** (`R46-6`): treat the Magento trio
+as **one upstream with three distributions**, not three independent options.
+
+### Platform layer, re-resolved this pass
+
+| Platform | Repo | Licence | ★ | Pushed |
+|---|---|---|---|---|
+| ERPNext | `github.com/frappe/erpnext` | GPL-3.0 | 42,126 | 2026-12-13 |
+| Medusa | `github.com/medusajs/medusa` | NOASSERTION — **unresolved** | 37,707 | 2026-12-13 |
+| Saleor | `github.com/saleor/saleor` | BSD-3-Clause | 23,660 | 2026-12-11 |
+| Magento 2 | `github.com/magento/magento2` | OSL-3.0 | 12,249 | 2026-12-11 |
+| WooCommerce | `github.com/woocommerce/woocommerce` | GPL-2.0 | 10,633 | 2026-12-13 |
+| PrestaShop | `github.com/PrestaShop/PrestaShop` | NOASSERTION — **unresolved** | 9,283 | 2026-12-12 |
+| Shopware 6 | `github.com/shopware/shopware` | **MIT** | 3,487 | 2026-12-13 |
+
+🔴 **Hygiene correction, measured:** `github.com/apache/ofbiz` (Apache-2.0, ★804) was **last pushed
+2020-04-27** and its own description says *"Main development has moved to the ofbiz-frameworks
+repository."* **Any prior pass in this KB citing `apache/ofbiz` as the live OFBiz repository is citing a
+redirect notice.** `vendure-ecommerce/vendure` resolved **ALIVE** by `git ls-remote` but did not return in
+the batched `repo:` query, so **its stars and licence are deliberately omitted rather than guessed.**

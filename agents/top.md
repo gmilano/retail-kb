@@ -3540,3 +3540,47 @@ nor licence but **retrieval** — six real artefacts exist and no plausible sear
 that works is the two-token conjunction `hallmark HUID` (6 repos, 3 on-plane), and a studio that does not
 know it will conclude the tier is empty.** That is `R45-1`: the emptiness is manufactured by the
 instrument, not by the market (`intel/trends.md` §1).
+
+## 46.1 — Pass 46: the warranty-terms plane, and the only agent-shaped artefacts on it
+
+**Plane:** the consumer warranty-TERMS duty (designation, enumerated disclosures, prescribed wording,
+pre-sale availability). Full write-up `intel/trends.md` §1–§14. **Every row below was resolved by
+`git ls-remote` after writing, and every licence was read as a blob from the git object store at a path the
+repository's own root tree named — not from the API badge, which is wrong on three of these rows.**
+
+### Agent-shaped artefacts that address this duty
+
+| Agent / tool | Repo | Licence (read) | ★ | Pushed | What it actually does |
+|---|---|---|---|---|---|
+| EmpCo green-claims checker | `github.com/bonnflow-53/empco-check` | MIT (1,068 B / `be073709e7a6`) | 7 | 2026-11-19 | **A Claude Code skill** that checks marketing copy against Directive (EU) 2024/825, EN + DE. The highest-starred compliance artefact on the whole plane |
+| EmpCo + GARAN auditor | `github.com/manea/empcokit` | MIT (1,072 B / `558cd2f2034c`) | 0 | 2026-11-24 | Bilingual EN/AR auditor covering **both** limbs: greenwashing under 2024/825 and the **GARAN durability label** under Reg. (EU) 2025/1960 |
+| Green-claims skill (IT) | `github.com/0lucamarangon-qhse/green-claims-it` | NOASSERTION — **unresolved, do not assume** | 0 | 2026-11-27 | Claude skill for Dir. 2005/29/CE as amended by 2024/825 plus the Codice del consumo |
+| Greenwashing browser extension | `github.com/freddy-schuetz/empco-lupe` | MIT **(badge only — blob not read)** | 0 | 2026-05-20 | Browser extension checking pages against EmpCo + German UWG |
+| Directive scanner | `github.com/erikmil/eu-2024-825-scanner` | 🔴 **none (badge)** | 0 | 2026-04-11 | Crawls a domain and flags unsubstantiated environmental claims |
+
+⛔ **One row excluded from this table on purpose, and named so no later pass re-adds it.**
+`NoorFatima323/Warranty_Vault` (★2, MIT, 2026-10-26) is the **only repository in all of GitHub** matching
+`magnuson-moss warranty`, and describes itself as a statutory RMA claim engine with receipt OCR. **The farm
+gate fired on it before it could be praised**: the owner holds 13 repositories announcing autonomous AI
+platforms across six unrelated domains alongside a LeetCode dump (`intel/trends.md` §9). **DO NOT IMPORT,
+and do not cite it as evidence that the US warranty duty has an open tier.**
+
+🔴 **The honest shape of this table: there is no warranty-terms agent.** Every agent-shaped artefact on the
+plane attacks the **green-claims** limb of the same Directive, because that limb is a *judgement* over free
+text and therefore agent-shaped. **The warranty limb is a prescribed notice** — a rendering and
+localisation problem with a fixed answer, which is why it produced plugins (`repos/foundations.md` §46.1)
+and not agents. 🥇 **That distinction is reusable: a duty produces agents when compliance requires an
+opinion, and plugins when compliance requires a string.**
+
+### Verified general commerce-agent foundations, re-resolved this pass
+
+| Agent framework | Repo | Licence | ★ | Pushed |
+|---|---|---|---|---|
+| Claude commerce agents | `github.com/anthropics/commerce-agents` | Apache-2.0 | 3,591 | 2026-12-11 |
+| Agent Payments Protocol (AP2) | `github.com/google-agentic-commerce/AP2` | Apache-2.0 | 3,298 | 2026-06-17 |
+| Agentic Commerce Protocol (ACP) | `github.com/agentic-commerce-protocol/agentic-commerce-protocol` | Apache-2.0 | 1,617 | 2026-07-18 |
+
+⚠️ **Correction to pass 45's reading, measured rather than assumed:** pass 45 recorded ACP as "not pushed
+since July." That is still true at **2026-07-18**, and `anthropics/commerce-agents` (**3,591★**, pushed
+**2026-12-11**) is now the most active and most-starred agent artefact in this table. **A studio that
+standardised on ACP in Q3 should re-check that assumption before quoting.**

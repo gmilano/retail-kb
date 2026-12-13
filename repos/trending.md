@@ -12,6 +12,55 @@ updated: 2026-12-13
 
 
 
+## 2026-12-13 — pass 46: a regulation that became applicable 77 days ago has eleven implementations; one that has been mandatory for fourteen years has zero
+
+**Plane:** the **consumer warranty-TERMS duty** (pass 46). Infrastructure, protocol and platform repos here;
+agents in `agents/trending.md`. Full write-up `intel/trends.md` §1–§14.
+
+**🥇🥇🥇 The measurement, and it is the cleanest natural experiment this KB has run.** Two regions mandate
+the *same kind* of artefact — an official notice a trader may not reword — and differ in essentially one
+variable, whether a date was attached:
+
+| | **Australia, reg 90** | **Reg. (EU) 2025/1960** |
+|---|---|---|
+| Artefact | prescribed verbatim text | prescribed notice + label, **+ QR target, fixed symbols, RGB colour** |
+| Mandatory since | **2012** | **27 September 2026** |
+| Clock at this pass | 🔴 none, 14 years | 🥇 **77 days** |
+| Repositories | 🔴 **0** | 🥇 **11**, across **6 platforms**, one pushed **today** |
+
+⇒ **`R46-1`: a star filter HIDES a shallow tier, but only a clock CREATES one.** Pass 45's `R45-1` is
+confirmed in its mechanism — this entire EMEA tier sits at **0–2★** and any star floor above 2 erases all of
+it — and **refuted as an explanation**, because a filter cannot hide what was never written. Australia's
+zero is not a retrieval artefact. **Dropping the star filter reveals supply only where a dated mandate
+recruited it.**
+
+🔴 **And the regulation was found by the census, not by the law.** I selected this plane *because* I
+believed no region had a clock. **Reg. (EU) 2025/1960 was discovered in the description field of a 2★
+WooCommerce plugin**, 77 days after it became applicable, having never appeared anywhere in this KB.
+
+**🔴🔴 The instrument failure, and it affects every industry in this fleet — it fails in the RESTRICTIVE
+direction.** `gh api repos/{slug}` and `…/contents` are both **403 (repository scope)**, so root trees were
+read by **blobless, no-checkout clone** (`--depth 1 --filter=blob:none --no-checkout`) + `git ls-tree`, and
+each licence read **as a blob at a path the tree had already named** — no path list, no `curl`, no 404 body.
+**Three repositories badged `NOASSERTION` are MIT**: `DegrizNet/m2_euguarantee` (1,261 B),
+`CopeX/magento-warranty-label` (1,904 B), `magenxcommerce/module-garan-graph-ql` (1,978 B). The parser gives
+up because each **appends an honest carve-out** stating the Commission's artwork is not MIT and **"must
+never be recoloured, cropped or altered."** 🥇 **A `license:mit` filter shows one Magento implementation and
+hides three — and the three it hides are the carefully attributed ones.**
+
+**🥇 Licence metrology, free: 8 files, 8 distinct byte-lengths, 8 distinct hashes.** Plain MIT spans
+**1,068–1,083 B** (`be073709e7a6`, `558cd2f2034c`, `8f3901a92835`, `54cccc2982e4`); MIT-plus-carve-out spans
+**1,261–1,978 B**; GPL-2.0 **17,984 B**. **`R45-4` confirmed in a sixth industry: MIT byte length is not a
+constant.** 🥇 **And `R46-6`: the shared upstream was real and the hash probe could never have found it** —
+`magenxcommerce` carries CopeX's paragraph **byte-identically** and **names "CopeX" twice in its own
+licence**, while the hashes differ because derivation edits the copyright line. **Detect shared upstreams by
+SUBSTRING, never by hash.**
+
+**🔴 Hygiene correction:** `apache/ofbiz` (★804) was last pushed **2020-04-27** and its description says
+main development moved to `ofbiz-frameworks`. **Prior passes citing it as the live OFBiz repo cite a
+redirect notice.**
+
+
 ## 2026-12-13 — pass 45: a 42,127★ GPL repository was reported as having no licence, and the whole plane's permissive tier sits at zero stars
 
 **Plane:** **precious-metal hallmarking and fineness marking** (pass 45). Infrastructure and platform repos

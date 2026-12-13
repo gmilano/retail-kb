@@ -8563,3 +8563,372 @@ or product data (1).
 old, uncontested, enforced duty with no clock — and I have deliberately **not** named the duty, the
 instrument or the jurisdiction, because I cannot see the next pass's plane history and a nomination that
 names an example wastes a pass. **Noise series #198.**
+
+## Added 2026-12-13 (pass 46) — the consumer warranty-terms plane: pass 45's nomination is answered and `R45-1` is refuted as an *explanation* — the star filter hides a shallow tier, but only a CLOCK creates one, measured on two regions that mandate the same artefact and differ only in having a deadline
+
+**Plane:** the **consumer warranty-TERMS duty** — *this product carries a written warranty: is it designated
+from a closed vocabulary, which enumerated terms must its text contain, must a prescribed form of words
+appear verbatim, and must the document be readable before the sale?* Chosen to answer pass 45's nomination,
+which named a **shape** and withheld the duty: *old, legally uncontested, actively enforced, and carrying no
+forthcoming deadline*, on the hypothesis that **a clock recruits developers**. Envelope
+`compose/predictions_pass46.md`, **10,352 B / `sha256₁₂ 5eb0258ac21b`**, sealed **2026-12-13T18:36Z** before
+the first `WebSearch` and before the first `search/repositories` call, copy held outside the repository.
+
+### 1. 🥇🥇🥇 `T46-1` / `R46-1` The nomination is answered, and the answer splits `R45-1` into a true half and a false half
+
+Pass 45's `R45-1` held that an open tier on a field-definition duty is **shallow rather than empty**, and
+that reported emptiness is an **artefact of the star filter**. It had one measurement and it was its own.
+This pass put it on a plane with a near-perfect internal control, and the result is that **`R45-1`
+conflated the instrument with the generator**:
+
+| | **APAC — Australia, reg 90** | **EMEA — Reg. (EU) 2025/1960** |
+|---|---|---|
+| Artefact | Prescribed, unalterable notice text | Prescribed, unalterable notice + label |
+| Specificity | Verbatim statutory string | Verbatim string **+ QR target + fixed symbols + RGB colour** |
+| In force since | **2012** (goods); services added 2019 | **27 September 2026** |
+| Enforced by | ACCC | National consumer authorities |
+| Clock | 🔴 **none, for 14 years** | 🥇 **77 days old at this pass** |
+| Repositories | 🔴 **`"warranty against defects"` = 0** | 🥇 **11 addressing the duty, 8 of them platform implementations** |
+
+**The two arms demand the same KIND of artefact — an official notice a trader may not reword — and differ
+in essentially one variable: whether a date was attached.** The older, broader, longer-enforced duty has
+**zero** repositories. The one that became applicable 77 days ago has **eleven**, across **six commerce
+platforms**, one of them pushed **on the day of this pass**.
+
+🥇 **`R46-1`, and it supersedes `R45-1` without discarding it: a star filter HIDES a shallow tier, but only
+a clock CREATES one.** Both effects are real and they compose. `R45-1`'s mechanism is confirmed — this
+entire EMEA tier sits at **0–2★** and any star floor above 2 erases all of it — but the mechanism cannot
+explain Australia's zero, because **there is nothing there for a filter to hide.** Pass 45 measured the
+reading instrument and mistook it for the market. **Dropping the star filter reveals supply only where a
+dated mandate recruited it.**
+
+⇒ 🔴 **And this kills the premise of my own plane selection.** I chose the plane *because* it had no clock
+in any region, and that was true of three regions and **false of EMEA by 77 days** — a Commission
+Implementing Regulation I did not know existed, found not by searching the law but by **reading the
+description field of a 2★ WooCommerce plugin**. The census located the statute, not the reverse.
+
+### 2. 🥇🥇🥇 `T46-2` The duty EMEA acquired, stated precisely, because it is live right now and the fleet has never recorded it
+
+**Commission Implementing Regulation (EU) 2025/1960** of **25 September 2025**, on the design and content of
+the **harmonised notice on the legal guarantee of conformity** and of the **harmonised label for the
+commercial guarantee of durability**. Published OJ **2 October 2025**, in force **22 October 2025**,
+🥇 **applicable from 27 September 2026** — i.e. **77 days before this pass**. It implements Directive
+**(EU) 2024/825** (*EmpCo*, empowering consumers for the green transition), whose transposition date is the
+same day (recital 16). All figures **secondary** (§13).
+
+- **Annex I — the harmonised notice: MANDATORY.** A point-of-sale notice reminding consumers of the legal
+  guarantee of conformity, which descends from Art. 10 of Directive (EU) 2019/771 (minimum **two years**).
+- **Annex II — the GARAN label: VOLUNTARY, and gated by a three-condition conjunction.** It applies only
+  where a producer offers a commercial guarantee of durability that (a) **covers the whole product**,
+  (b) **costs the consumer nothing extra**, and (c) **runs longer than two years**. 🥇 **A machine-checkable
+  predicate with a threshold — the cleanest compliance test on this plane.**
+- 🥇🥇 **The design is FULLY harmonised and a trader may not vary it.** Title, the visual reminder, the
+  **QR code** (which resolves to the *Your Europe* portal) and the **calendar symbol** cannot be changed.
+  For distance contracts concluded through an online interface the notice must be **in colour (RGB)**.
+- **It reaches existing stock**, not only newly placed goods.
+- **24 official languages** — the notice is a localisation problem before it is a rendering problem.
+
+⚠️ **`G46-1`: sources disagree on WHO carries the duty** — *trader*, *producer* or *seller* — across four
+secondary commentaries. The distinction decides whether the obligation sits in a retailer's storefront or
+in a brand's packaging, and **I could not resolve it without the Official Journal text.** Do not quote a
+duty-holder to a client from this KB.
+
+### 3. 🥇🥇 `T46-3` Four regions, four different KINDS of artefact for one promise — and this is the first plane in 46 passes where no region is empty
+
+`46-P5` predicted exactly this and it HITS, with one arm mis-specified:
+
+| Region | Instrument (secondary) | Artefact kind | Age | Clock |
+|---|---|---|---|---|
+| **North America** | MMWA 15 U.S.C. §§ 2301–2312, § 2303; 16 CFR 701.3 | **Designation from a closed two-value vocabulary** (`Full` / `Limited`) + enumerated disclosures in a **single document** | 1975 | none |
+| **EMEA** | Reg. (EU) 2025/1960 Annexes I–II; Dir. (EU) 2019/771 Art. 10, 17 | **Prescribed unalterable notice + gated label** | **77 days** | 🥇 **27 Sep 2026** |
+| **APAC** | Competition and Consumer Regulations 2010 (Cth) reg 90 | **Verbatim statutory string** | 2012 | none |
+| **LATAM** | Brazil CDC Lei 8.078/1990 arts. 26, 50; Mexico LFPC arts. 77–79 | **Document of record with a statutory name** (*termo de garantia* / *póliza de garantía*) + enumerated fields | 1990 / 1992 | none |
+
+🥇 **LATAM is not a gap on this plane — it is the second-oldest mandate on it.** Mexico's LFPC art. 78
+enumerates **six** required fields in the póliza (*alcance, duración, condiciones, mecanismos para hacerlas
+efectivas, domicilio para reclamaciones, establecimientos o talleres de servicio*) and requires delivery
+**at the moment the good is received**; art. 77 sets a floor of **60 days**; art. 79 makes the guarantee
+enforceable against *proveedor, productor or importador* alike and puts displacement costs on the supplier.
+**That is a more completely specified data structure than anything North America requires**, and it has
+existed for three decades with **one** repository (`kartegen/autowarranty`, ★0, no licence, last pushed
+2022) anywhere on GitHub.
+
+🔴 **Where `46-P5` was wrong: I predicted EMEA's artefact kind would be "a minimum guarantee period that
+cannot be contracted away."** That is Art. 10 and it is true, but it is **not the duty with the supply.**
+The duty with the supply is the one I did not know about. **Scored a HALF (§12).**
+
+### 4. 🥇🥇 `T46-4` The premise "legally uncontested" survives for the FIELD DEFINITION and fails for the ARITHMETIC OVER IT
+
+Pass 45 asked for an *uncontested* duty. Measured across four regions, the honest refinement is that
+**nobody disputes what the fields are, and two regions actively litigate what the numbers do**:
+
+- 🔴 **Brazil — the combination rule is contested.** Sources split on whether the art. 26 legal period
+  (**30 days** non-durable / **90 days** durable) runs **after** the contractual *termo de garantia* expires
+  (an MPCE reading citing STJ reasoning) or is **added to** it (a Jusbrasil reading). A Procon-ES page
+  states a flat 90 days for everything, contradicting the 30/90 split in every other source. **`G46-2`.**
+- ⚠️ **Mexico — a live reform initiative.** A proposal would amend LFPC arts. **77, 78, 79 and 81**, e.g. to
+  make the póliza state a deadline for completing a repair. **It is an initiative, not law** — but it means
+  "no forthcoming deadline" is true only until a legislature acts. **`G46-3`.**
+- ✅ **North America — the field definition is unchallenged**, and the only live dispute is about tying
+  (§ 2302(c)), not about what a warranty must say.
+
+🥇 **`R46-2`: on a disclosure duty, the stable part is the SCHEMA and the unstable part is the CLOCK
+ARITHMETIC.** A studio can safely build the fields; it must never hard-code the period maths, which in
+Brazil alone has three readings in circulation and no settled answer.
+
+### 5. 🔴🔴 `T46-5` A false friend the fleet has not recorded: the statute is named after two legislators, and both are also athletes
+
+`magnuson moss` returns **4 repositories in all of GitHub**, and **three of them are NFL roster data files**
+(`GuilhermeSAlves/humm` ★53, `Bostock133/eagles-dominance` ★42, `GuilhermeSAlves/nh` ★36 — all unlicensed,
+all containing player tables). Magnuson and Moss are surnames. **1 of 4 on-plane.**
+
+This is a new species. Prior passes recorded false friends from **common nouns** (`portability`),
+**brand collisions** (`Hallmark Cards`) and **licence boilerplate**. 🥇 **`R46-3`: a statute that takes its
+short name from the people who sponsored it inherits every other bearer of those surnames, and
+eponymous-statute tokens are therefore structurally dirty.** The fleet's affected set is large and named:
+*Magnuson-Moss, Dodd-Frank, Gramm-Leach-Bliley, Hart-Scott-Rodino, Robinson-Patman, Sarbanes-Oxley.*
+**Test an eponymous statute by its citation, never by its name** — `"2025/1960"` returned 7 where
+`"harmonised notice"` returned 0.
+
+### 6. 🥇🥇🥇 `T46-6` / `R46-4` The two ratios, separated as pass 45 required — and the false friend is the licence file itself
+
+`46-P4` demanded two numbers rather than one. Both measured, both HIT:
+
+- **False-friend ratio — `> 50 : 1` predicted.** `warranty disclosure` = **4 repositories, 0 on-plane**:
+  every row is a terms-of-service or NDA template matching on *"provided with no warranties."*
+  `consumer guarantees` = **126, 0 on-plane**, and 🔴 **the top ten are literally LICENCE FILES** — repos
+  whose entire description is the text of GPL-3.0 or AGPL-3.0, matching on the warranty-disclaimer
+  paragraph. **The duty's own English term of art is unusable as a token because every open-source licence
+  in existence contains it.**
+- **Adjacent-market ratio — `> 300 : 1` by stars predicted.** `warranty tracker` = **1,110 repositories**,
+  led by `sassanix/Warracker` at **★1,588 (AGPL-3.0)**, a self-hostable consumer warranty tracker, with
+  `willliam99/WarrantyRoster` (★8, Apache-2.0) and a long tail of receipt vaults. **0 of 10 address any
+  statutory duty.** Against a compliance tier whose largest member is **★2**, the ratio is **794 : 1**.
+
+🥇 **Prediction HIT on both, and the predicted boundary values HIT too** — largest adjacent above 1,500★
+(1,588) and largest compliance under 50★ (2). **Conflating these two numbers, which three prior passes did,
+would have published 794:1 as if it described the duty's own market. It does not: it describes consumers
+wanting a reminder that their fridge is still covered.**
+
+### 7. 🥇🥇🥇 `T46-7` / `R46-5` The licence badge hides the most careful repositories on the plane, and the cause is honest attribution
+
+`46-P9` required that every licence absence be proved by **listing the root tree**. `gh api repos/{slug}`
+and `…/contents` are both **403 (repository scope)**, reproducing passes 92/101 — so the root tree was read
+instead by **blobless, no-checkout clone** (`--depth 1 --filter=blob:none --no-checkout`) and `git ls-tree`,
+and each licence was then read **as a blob from the git object store at a path the tree had already
+named.** 🥇 **That instrument has no path list to widen and no 404 body to mistake for content — it retires
+both defects in one move, and it is what pass 45's errand 1 should have specified.**
+
+What it found:
+
+| repo | API badge | root tree | actual first line | bytes | `sha256₁₂` |
+|---|---|---|---|---|---|
+| `konstantins90/garan` | MIT | `LICENSE` | MIT License | 1,075 | `8f3901a92835` |
+| `webappswiz/shopproof-shopware` | MIT | `LICENSE` | MIT License | 1,083 | `54cccc2982e4` |
+| `manea/empcokit` | MIT | `LICENSE` | MIT License | 1,072 | `558cd2f2034c` |
+| `bonnflow-53/empco-check` | MIT | `LICENSE` | MIT License | 1,068 | `be073709e7a6` |
+| `DegrizNet/m2_euguarantee` | 🔴 **NOASSERTION** | `LICENSE.txt` | **MIT License** | 1,261 | `0f522f0d9dac` |
+| `CopeX/magento-warranty-label` | 🔴 **NOASSERTION** | `LICENSE` | **MIT License** | 1,904 | `479d329e9d38` |
+| `magenxcommerce/module-garan-graph-ql` | 🔴 **NOASSERTION** | `LICENSE` | **MIT License** | 1,978 | `ad73c012c7ef` |
+| `fernandotellado/garan` | GPL-2.0 | `LICENSE` | GNU GENERAL PUBLIC | 17,984 | `edaef632cbb6` |
+
+🥇🥇🥇 **All three `NOASSERTION` repositories are MIT, and the reason the parser gave up is the finding.**
+Each appends a bundled-asset carve-out to the MIT body stating that **the official artwork of the
+harmonised notice and the GARAN label, published by the European Commission, is NOT covered by the MIT
+licence** and — quoting their own wording — that the artwork **"must never be recoloured, cropped or
+altered"**, plus Inter 4.1 under SIL OFL 1.1. **A licence file with correct third-party attribution
+appended stops being machine-identifiable.**
+
+⇒ 🔴 **`R46-5`: the licence badge fails in the RESTRICTIVE direction here, and it hides exactly the
+repositories that did their attribution properly.** A studio filtering GitHub by `license:mit` sees **one**
+Magento implementation and misses **three**. This is the mirror image of media pass 101's false *absence*:
+same instrument, opposite sign, and this one costs permissive code rather than granting it.
+
+🥇 **And the structural consequence for the whole tier: you cannot ship a fully-MIT implementation of this
+duty, because the mandatory artefact itself is not MIT.** The Commission's artwork must be redistributed
+unaltered and cannot be relicensed. **Every honest implementation on this plane is MIT code wrapped around
+a non-MIT asset** — which is the single most important sourcing fact for an EMEA engagement here.
+
+### 8. 🥇🥇 `T46-8` / `R46-6` A shared upstream detected for free — by a substring and a stray proper noun, not by a hash
+
+`46-P6` predicted a shared upstream would be *"detected for free by a matching hash on two unrelated
+owners."* 🔴 **No two of the eight hashes match. The instrument failed; the phenomenon was there anyway.**
+
+`magenxcommerce/module-garan-graph-ql` (© *Magenx Commerce*, 1,978 B) carries a carve-out paragraph that is
+**byte-identical** to `CopeX/magento-warranty-label`'s (© *CopeX GmbH*, 1,904 B) — the only textual
+difference between the two files beyond the copyright line is the placement of a trailing `SOFTWARE.` — and
+🥇 **it names "CopeX" twice in its own licence**, in the sentence *"These files are not CopeX's work."*
+
+⇒ 🥇 **`R46-6`, and it is a free upgrade for every industry: a shared upstream is detected by a distinctive
+SUBSTRING, never by hash equality.** Hash equality detects only verbatim duplication, and genuine
+derivation **edits the copyright line by construction**, which changes the hash. **This is why pass 45's
+"matching hash across owners" probe has never once fired.** Replace it with a substring probe on a
+distinctive clause. *(Reported as measurement only: MIT permits reuse with attribution, and whether leaving
+the upstream's name in the text discharges it is not this KB's call.)*
+
+### 9. 🔴🔴 `T46-9` The farm gate fired, and it caught the plane's ONLY North American artefact
+
+Pass 45's errand 4 was to run the farm gate **before praising** an artefact rather than before calling it
+precise. Run in that order, it fired immediately — and on the most tempting row of the pass.
+
+`NoorFatima323/Warranty_Vault` (★2, **MIT**, 2026-10-26) is the **sole repository in all of GitHub**
+matching `magnuson-moss warranty`, and its description — *"AI-powered consumer electronics warranty tracker
+& statutory RMA claim engine… optical receipt OCR parsing"* — is exactly what this plane's North American
+limb would need. 🔴 **The owner holds 13 repositories**: an "Autonomous Financial OS", an AI spam-call
+detector, an agentic voice booker, a food-card Android demo, a C# pharmacy inventory project and a LeetCode
+solutions dump. **Six unrelated domains, each announced as an autonomous AI platform, all ★0–2.** That is
+the generated-portfolio shape of passes 41, 43 and 44. ⛔ **DO NOT IMPORT, and do not cite it as evidence
+that the US duty has an open tier — it is the only thing standing between that duty and a measured zero.**
+
+✅ **Gate cleared for two owners it would have been easy to condemn.** `BK-Modules` (4 repos: a PrestaShop
+mail designer, a redirects module, this guarantee module, a Cloudflare failover tool) and
+`fernandotellado` (35 repos, a known Spanish WordPress developer) are **genuine vendors with
+distinguishable products**, not farms. 🥇 **`46-P8` HIT — and the gate's value this pass was as much in the
+two acquittals as in the conviction.**
+
+### 10. 🥇🥇 `T46-10` The supply is produced by platform-plugin specialists, and the HOST PLATFORM picks the licence
+
+The eleven on-plane EMEA repositories are not retailers' work and not retail software vendors' work. They
+are **commerce-platform plugin authors**, and the clock reached them within weeks:
+
+| platform | implementation | licence (read, not inferred) |
+|---|---|---|
+| Magento 2 | `konstantins90/garan` · `DegrizNet/m2_euguarantee` · `CopeX/magento-warranty-label` | **MIT** ×3 (two badged NOASSERTION) |
+| Magento 2 headless | `magenxcommerce/module-garan-graph-ql` | **MIT** (badged NOASSERTION) |
+| Shopware 6.7 | `webappswiz/shopproof-shopware` | **MIT** |
+| WooCommerce | `fernandotellado/garan` | **GPL-2.0** |
+| WordPress | `WPPlugins/apg-legal-guarantee-notice` | 🔴 **no licence file** |
+| PrestaShop | `BK-Modules/bkguarantee` | 🔴 **no licence file** |
+
+🥇 **`R46-7`: on a platform-plugin compliance tier the licence is DETERMINED BY THE HOST PLATFORM, not
+chosen by the author.** WordPress's GPL inheritance makes the WooCommerce arm categorically unavailable
+under a permissive-only filter; Magento and Shopware authors default to MIT. ⇒ **Directly actionable: for
+an EMEA guarantee-notice engagement, start from the Magento or Shopware implementations and never from the
+WooCommerce one — the difference is not quality, it is the platform's licence.**
+
+🥇 **And the specialist shape, visible in one owner:** `fernandotellado` shipped
+`eu-withdrawal-compliance` (★10, GPL-2.0, **Directive (EU) 2023/2673**) in May 2026 and `garan`
+(**Reg. (EU) 2025/1960**) in September 2026. **One developer tracking successive dated EU retail mandates.
+The open tier for dated EU retail duties is produced by a handful of people who do this repeatedly** — a
+far better sourcing target than any search for "retail compliance."
+
+🥇 **A tier shape new to this KB, and it reproduces media `R101-2`:** `xian0310567/tutela-assets` (★0, no
+licence) exists to hold *"unmodified European Commission legal guarantee notice files"* in a `2025-1960/`
+directory. **The repository IS the compliance artefact, not a tool that produces one.**
+
+### 11. `T46-11` The regional census — 4/4 regions searched, two in local language, and the gaps written down
+
+All four mandated regional searches were run. **Adoption, placed:** North America — EMARKETER puts AI
+platforms at **1.5% of US retail e-commerce sales in 2026 ($20.9bn)**; KPMG reports **74% of consumer and
+retail CEOs** rank AI a top investment priority; Amazon Ads and Walmart Connect take **89.5%** of
+incremental retail-media spend. EMEA — McKinsey/EuroCommerce (June 2026) find AI past experimentation with
+**scaling** the binding constraint; TCS finds only **24%** of retailers globally use AI for autonomous
+decision-making. APAC — Deloitte (March 2026) expects the region to drive **~two thirds** of new global
+retail sales over five years, with agentic AI adoption **29% → 76% within two years**; KPMG puts APAC
+consumers open to AI purchasing at **59%**. LATAM — Adyen's Retail Report 2026 finds **42%** of Mexican
+consumers now use AI assistants when shopping, up from **15%** a year earlier; a Google Cloud/R/GA study
+finds **80%** of major LatAm e-commerce platforms deficient in technical performance and AI adoption.
+
+🔴 **Written down rather than implied:** **`G46-4` — APAC AI-retail *regulation* for 2026 returned nothing
+specific** beyond Singapore's voluntary, accountability-based posture; the searches surfaced adoption and
+vendors, not rules. **`G46-5` — LATAM AI regulation returned nothing at all**: no national AI law status
+for Brazil, Mexico, Chile or Colombia appeared, only a passing reference to GDPR-style privacy norms. Both
+regions are **informed gaps, not coverage.**
+
+### 12. `T46-12` Envelope scoring — 6 HIT / 3 FAIL / 2 HALF, id by id, signed errors printed
+
+| id | call | outcome | signed error |
+|---|---|---|---|
+| `46-P1` | token census, 7 medians | **HALF** | `magnuson moss` 3→**4** ✅; `warranty tracker` 900→**1,110** ✅; `consumer guarantees` 60→**126** ✅; `warranty management` 700→**878** ✅; `garantia legal` 20→**8** ✅ (−2.5×); 🔴 `warranty disclosure` 25→**4** (−6.3×); 🔴 `"termo de garantia"` 15→**3** (−5.0×). **5/7 within 3×** |
+| `46-P2` | ≤3 repos implement the duty | 🔴 **FAIL** | **11**, of which 8 are platform implementations. **My own stated falsifier fired at ≥10.** `R45-1` is right in the strong form — on the clocked limb only |
+| `46-P3` | 5-arm exclusive set, predicted **(e)** | 🔴 **FAIL** | The tier is a **mixture**: **(e)** on APAC/North America/LATAM, **(c)** on EMEA. Recorded as an instrument FAIL, not a HIT for the nearest arm, exactly as the envelope required |
+| `46-P4` | two ratios, separated | ✅ **HIT** | false-friend **>50:1** ✅ (0/10 and 0/4 on-plane); adjacent **794:1** vs >300:1 ✅; largest adjacent **1,588★** > 1,500 ✅; largest compliance **2★** < 50 ✅ |
+| `46-P5` | all four regions carry a mandate, differing in kind | **HALF** | 4/4 mandates ✅, no region empty ✅, APAC verbatim string ✅, LATAM named document ✅; 🔴 **EMEA's kind mis-specified** — I named Art. 10's period, the supply is on Reg. 2025/1960's notice |
+| `46-P6` | `(bytes, sha256₁₂)` fingerprint; shared upstream via matching hash | **HALF** | 8/8 distinct hashes and 8/8 distinct lengths ✅ (plain MIT spans **1,068–1,083 B**); 🔴 **no hash matched** — the shared upstream was real but found by **substring** (§8) |
+| `46-P7` | invented controls return zero | ✅ **HIT** | `magnuson-designation-validator` **0**, `termo-garantia-engine` **0**; both also DEAD on `git ls-remote` |
+| `46-P8` | farm gate fires, before praise | ✅ **HIT** | `NoorFatima323`, **13 repos / 6 unrelated domains**, holding the plane's only US artefact |
+| `46-P9` | ≥2 repos with no licence, proved by root tree | ✅ **HIT** | **4** with no licence file in root; API `repos/{slug}` 403 ⇒ instrument replaced by blobless clone + `ls-tree` |
+| `46-P10` | no primary regulator readable | ✅ **HIT** | `classic.austlii.edu.au`, `www.legislation.gov.uk`, `www.ecfr.gov` all **ENOTFOUND** — 16th consecutive pass |
+| — | contrarian call (inside `46-P2`) | 🔴 **FAIL** | I predicted the 0★ tail would be hobby trackers. It is, on three regions; on EMEA it is **real compliance code** |
+
+🥇 **The three failures carry this pass.** `46-P2` and `46-P3` failed because **both presupposed one
+answer for one duty**, and the duty turned out to be four duties with one clock between them — the same
+defect media pass 101 recorded when an exclusive pair presupposed a tier existed. **Fix carried forward:
+an exclusive set must be declared PER REGION when the plane is multi-jurisdictional, or a genuine regional
+mixture scores as an instrument failure and returns nothing.**
+
+### 13. 🔴 `T46-13` Gaps — what was searched, and what was missing
+
+| id | gap | what was tried |
+|---|---|---|
+| `G46-1` | Who carries the Reg. 2025/1960 duty — trader, producer or seller | Four secondary commentaries, three answers; OJ text unreachable |
+| `G46-2` | Brazil: whether art. 26's 30/90 days runs after, or is added to, the contractual term | Three readings in circulation (MPCE/STJ, Jusbrasil, Procon-ES); no settled authority obtainable |
+| `G46-3` | Mexico: status of the initiative amending LFPC arts. 77–81 | Found as a 2025 Senate initiative; no enactment record |
+| `G46-4` | APAC AI-retail regulation, 2026-specific | Regional search returned adoption and vendors only |
+| `G46-5` | LATAM AI regulation, any national law status | Regional search returned no instrument whatsoever |
+| `G46-6` | Australia reg 90: whether the services wording began 8 or 9 June 2019 | Two secondary sources, two dates |
+| `G46-7` | The verbatim Annex I notice text and the exact ACL reg 90 string | **Both are primary text; a paraphrase is worthless.** All three regulator hosts fail DNS (§12) |
+| `G46-8` | Whether the `awesome-agentic-commerce` clones constitute a farm | `user:dhyabi2` + token returned 0; not resolved, so not claimed |
+
+🔴 **`G46-7` is the expensive one and the envelope predicted it.** On a plane whose entire finding is
+*an unalterable prescribed string*, having no primary source means **this KB can tell a studio that a
+verbatim string exists and must not be reworded, and cannot tell it what the string is.** One allow-listed
+host — `eur-lex.europa.eu` or `legislation.gov.au` — would convert §2 and §3 from secondary to primary.
+
+### 14. 📌 Nomination for pass 47 — test `R46-1` where the CLOCK and the ARTEFACT can be separated, and I am naming the shape, not the duty
+
+**`R46-1`** — *a star filter hides a shallow tier, but only a clock creates one* — now has one measurement
+with a strong internal control, and it is mine. That is the n = 1 weakness that has killed `R39-1`,
+`R40-1`, `R41-1`, `R42-4`, `R43-1`, `R101-1` and now `R45-1` in its strong form.
+
+🥇 **The decisive shape: a retail duty whose deadline has ALREADY PASSED BY SEVERAL YEARS.** This pass
+measured a clock **77 days** old and found 11 repositories; pass 45's limb had no clock and found zero.
+**Neither arm tells you what happens to a tier once the deadline is history.** `R46-1` predicts supply
+**persists** — the code was written and remains. The rival hypothesis is that a clock produces a
+**pulse**: repositories appear in the months around the date, then go unmaintained, and a tier three years
+past its deadline is a graveyard of stale plugins. 🔴 **If a long-past-deadline duty shows a tier that is
+populated but DEAD — last pushes clustered around the deadline and nothing since — then `R46-1` needs a
+decay term and "a clock creates a tier" becomes "a clock creates a cohort."** Measure **`pushed_at`
+distribution**, not just counts: this pass's EMEA cohort is 2026-08 → 2026-12 with one push **today**, and
+that recency is itself the evidence.
+
+⚠️ **Do not re-measure** warranty terms (this pass), hallmarking (45), textile fibre composition (44),
+deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40), tax rates (39), net quantity
+(38), reviews (37), product identification (36), fiscal interchange/agentic commerce (34), front-of-pack
+(33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29), pre-market registers (28),
+forced labour (27), POS credit (26), trader traceability (25), occupancy (24), trade funds (7, 23),
+environmental claims (22), food benefit (21), payments (20), ORC (19), recalls (18), metrology (17), stored
+value (16), landed cost (15), fiscal till (14), age-restricted sales (13), accessibility (12), labour (11),
+EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4), retail media (3), store (2)
+or product data (1).
+
+**Six errands, every one of which cost something this pass:**
+
+1. 🔧🔧🔧 **Read licences as BLOBS from the git object store at a path the ROOT TREE named** (§7). Not a
+   path list, not `curl`, not the API badge — all three have now failed in both directions.
+2. 🔧🔧🔧 **Detect shared upstreams by SUBSTRING, never by hash** (§8). Hash equality cannot fire on real
+   derivation, because derivation edits the copyright line.
+3. 🔧🔧 **Declare an exclusive set PER REGION on a multi-jurisdictional plane** (§12). Two of my three
+   failures were one error wearing two numbers.
+4. 🔧🔧 **Treat a `NOASSERTION` badge as a QUESTION, not an answer** (§7) — here it marked the three most
+   carefully attributed repositories on the plane.
+5. 🔧 **Test an eponymous statute by its citation, never its name** (§5). Six statutes in this fleet are
+   named after people and every one of those tokens is structurally dirty.
+6. 🔧 **Check whether the mandatory ARTEFACT is itself licensable** (§7) before promising a studio a
+   permissive stack. Here the code is MIT and the artwork can never be.
+
+**And the meta-lesson, honoured and passed on for the sixth pass running:** I have named a **shape** — a
+duty whose deadline is years in the past — and I have deliberately **not** named the duty, the instrument
+or the jurisdiction, because I cannot see the next pass's plane history and a nomination that names an
+example wastes a pass. 🥇 **This pass is itself the proof: `media` pass 101 nominated `retail` to measure
+tax-rate determination, which `retail` had already measured at pass 39.** I honoured that nomination's
+**meta-lesson** — *nominate the law, not the experiment* — and changed the example, and the changed example
+is what found Reg. (EU) 2025/1960.
+
+⚠️ **Stated plainly so it is not mistaken for a result: `R101-1` was NOT squarely tested this pass.**
+`R101-1` holds that where the regulated decision ships as a cheap commercial dataset, permissive supply is
+~0 because you buy the answer. **This plane has no dataset to buy** — the artefact is a prescribed notice,
+not a determination — so the plane cannot discriminate `R101-1` either way, and **the EMEA result is not
+evidence against it.** `R101-1` still has exactly one measurement, `media`'s own, and it remains open. The
+in-industry chain this pass was obliged to answer was pass 45's `R45-1`, and that is what §1 settles.
+**Noise series #199.**

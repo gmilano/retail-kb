@@ -7548,3 +7548,142 @@ links to a file not in the repository), 1 unfilled template caught, and 2 shared
 licence hashes alone. 🔴 **And the rule this retires: MIT has seven distinct byte-lengths across eleven
 files measured in one afternoon, because the copyright line is part of the file. Never test a licence by
 its length again.**
+
+## Pattern 208 — Render the EU harmonised guarantee notice without committing an attribution defect
+
+**When:** any EMEA storefront selling goods to consumers. The duty has been **applicable since
+2026-09-27** and reaches **existing stock**. **Status: live, not forthcoming.**
+
+**Wire it together:**
+
+1. **Take the notice assets from a source that preserves them unaltered.**
+   `github.com/xian0310567/tutela-assets` holds *"unmodified European Commission legal guarantee notice
+   files"* in a `2025-1960/` directory — 🔴 **it has no licence file**, so treat it as a *pointer to the
+   Commission's originals*, not as a dependency. **The artwork is the Commission's; redistribute it
+   unaltered or not at all.**
+2. **Start from the platform plugin that matches your stack**, and read `repos/foundations.md` §46.1 for
+   which ones are actually MIT:
+   - Magento 2 → `konstantins90/garan` (MIT, 1,075 B) for a clean start, or
+     `CopeX/magento-warranty-label` (MIT + carve-out) for the fuller feature set.
+   - Magento 2 headless → `magenxcommerce/module-garan-graph-ql` (MIT + carve-out, serves the notice over
+     GraphQL) — ⚠️ **a distribution of CopeX's work, not an independent option.**
+   - Shopware 6.7 → `webappswiz/shopproof-shopware` (MIT) — also bundles GPSR and withdrawal.
+   - ⛔ **Not WooCommerce** for a permissive-only deliverable: `fernandotellado/garan` is **GPL-2.0**,
+     because WordPress's licence inheritance decides it (`R46-7`).
+3. **Carry the carve-out through to the client.** Reproduce the bundled-asset statement verbatim: the
+   Commission artwork **"must never be recoloured, cropped or altered"**, and Inter 4.1 is **SIL OFL 1.1**.
+   🥇 **A studio that ships the code and drops the carve-out has shipped an attribution defect, not a
+   plugin.**
+4. **Render in colour for online interfaces** (RGB is required for distance contracts) and **do not
+   restyle** the title, the visual reminder, the QR code or the calendar symbol.
+5. **Localise to 24 official languages.** `WPPlugins/apg-legal-guarantee-notice` is the only row that
+   advertises the full language set — 🔴 **no licence file**, so read it for its language table, not as a
+   dependency.
+
+⚠️ **Do not hard-code a duty-holder.** Secondary sources disagree on whether the obligation falls on the
+*trader*, the *producer* or the *seller* (`G46-1`). Make it a configuration flag and let the client's
+counsel set it.
+
+## Pattern 209 — The GARAN durability label as a three-condition predicate
+
+**When:** a client's producer offers a durability guarantee and wants the label. **It is VOLUNTARY**, and
+the gate is machine-checkable. Implement it as a predicate, not a content decision:
+
+```
+garan_eligible(product, guarantee) :=
+      guarantee.covers_whole_product              # (a) not a component-only guarantee
+  AND guarantee.extra_cost_to_consumer == 0       # (b) no surcharge
+  AND guarantee.duration_months > 24              # (c) STRICTLY longer than two years
+```
+
+**Why it matters commercially:** condition (c) is a **threshold**, so a 24-month guarantee is outside and a
+25-month guarantee is inside. **A client sitting at exactly two years can become label-eligible by adding
+one month** — the cheapest marketing asset on this plane. ⚠️ Condition (a) and (b) are the ones clients
+fail: a guarantee that excludes the battery, or that costs anything, is out regardless of duration.
+
+**Compose with:** `manea/empcokit` (MIT, 1,072 B) audits **both** this label and the green-claims limb;
+`bonnflow-53/empco-check` (MIT, ★7) is a Claude Code skill for the green-claims limb alone.
+
+## Pattern 210 — A four-region warranty-terms data model, because no platform ships one
+
+**When:** a multi-region retail client. The open platform layer holds the warranty **date** and has never
+held the warranty **text** (`verticals/solutions.md` §46.1). Model the document:
+
+```
+WarrantyDocument
+  region                 # North America | EMEA | APAC | LATAM  (closed vocabulary)
+  designation            # NA only: enum{FULL, LIMITED}         — MMWA §2303, >$10 threshold
+  disclosures[]          # NA: enumerated set, ONE document     — 16 CFR 701.3, >$15 threshold
+  prescribed_text        # APAC: VERBATIM, never paraphrased    — Competition and Consumer Regs 2010 reg 90
+  warrantor_identity     # APAC reg 90(1): identity + contact, prominent
+  harmonised_notice_ref  # EMEA: Annex I asset id, unaltered    — Reg. (EU) 2025/1960
+  garan_label            # EMEA: optional, gated by Pattern 209
+  statutory_doc_name     # LATAM: "termo de garantia" | "póliza de garantía"
+  enumerated_fields[]    # LATAM/MX: alcance, duración, condiciones, mecanismos,
+                         #           domicilio para reclamaciones, talleres de servicio
+  available_before_sale  # NA: Pre-Sale Availability Rule; MX: delivered on receipt of goods
+```
+
+🔴 **Two thresholds that are NOT the same number and must not be merged:** MMWA § 2303 designation applies
+above **$10**; the 16 CFR 701.3 disclosure rule applies above **$15**. They come from different provisions.
+**Three prior industries in this fleet have merged two thresholds from one statute and published the
+merger.**
+
+🔴 **Never hard-code the period arithmetic.** Brazil's art. 26 (**30 days** non-durable / **90 days**
+durable) has **three readings in circulation** for how it combines with the contractual term (`G46-2`), and
+Mexico's floor of **60 days** sits under a live reform initiative (`G46-3`). **Store the periods as data
+with a jurisdiction-dated rule, and expose the rule as configuration.** 🥇 `R46-2`: *the schema is stable,
+the clock arithmetic is not.*
+
+## Pattern 211 — Decide agent-vs-plugin before scoping a compliance build
+
+**When:** any compliance scope in any industry. This pass measured both limbs of one Directive and the
+split was total: the limb needing a **judgement** produced 11 repositories and two Claude skills; the limb
+needing a **string** produced 11 plugins and **zero agents**.
+
+| Ask | If the answer is | Build |
+|---|---|---|
+| What does compliance output? | **An opinion** on free text — is this claim substantiated, is this review genuine, is this disclosure adequate? | **An agent.** Retrieval + reasoning + a cited verdict |
+| | **A fixed artefact** — a prescribed string, an official asset, an enumerated field set | **A plugin.** Rendering, localisation, placement, evidence-of-display |
+| | **A determination** from reference data — a rate, a code, a classification | **A service over a dataset**, and expect a vendor to own it (`R101-1`, media) |
+
+🥇 **`R46-8`: scoping an agent onto a prescribed-string duty builds a very expensive renderer.** The
+warranty notice has exactly one correct output and a regulator published it; there is nothing to reason
+about. Conversely, scoping a plugin onto a green-claims duty builds a checklist nobody trusts.
+
+### `P53` — The licence-reading procedure this fleet should now use everywhere
+
+**Four instruments have now failed in this fleet, in both directions.** `P53` replaces all of them.
+
+```
+1. EXISTENCE          git ls-remote --exit-code -h https://github.com/<slug>
+                      (curl -sI is unusable for existence; the API repos/{slug} is 403 under
+                       repository scope — reproduced again this pass)
+
+2. ROOT TREE          git clone --quiet --depth 1 --filter=blob:none --no-checkout <url> r
+                      git -C r ls-tree --name-only HEAD
+                      -> no blobs fetched, no working tree, nothing executed.
+                      ABSENCE IS PROVED HERE, by the tree, never by a path list.
+
+3. LICENCE BYTES      git -C r cat-file blob HEAD:<path-the-tree-named> > out.txt
+                      stat -c%s out.txt ; sha256sum out.txt
+                      -> no path guessing, no branch guessing, and NO 404 BODY that can be
+                         mistaken for licence text. Never use $(...) — it strips the
+                         trailing newline and every length comes out one byte low.
+
+4. IDENTITY           Read the FIRST LINE and count 'AS IS'. Never infer from byte length:
+                      plain MIT measured 1,068 / 1,072 / 1,075 / 1,083 B in one afternoon.
+
+5. SHARED UPSTREAM    grep a DISTINCTIVE SUBSTRING across files. Never compare hashes:
+                      derivation edits the copyright line, so hashes differ by construction.
+                      This is why the fleet's hash probe has never once fired.
+
+6. BADGE DISAGREEMENT A badge that contradicts the blob is evidence about the BADGE.
+                      NOASSERTION means "could not parse", and this pass found its cause:
+                      an honest third-party carve-out appended to the MIT body.
+                      It fails RESTRICTIVELY — it hides permissive code you may use.
+```
+
+🔴 **The guard that matters most, because it is the one that cost real code this pass:** a
+`license:mit` filter on GitHub **hid three of the four MIT Magento implementations** of a live EU mandate.
+**Never let a licence filter define a tier's population. List the tier, then read each licence.**

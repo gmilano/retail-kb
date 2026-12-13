@@ -2511,3 +2511,30 @@ regimes measured this pass need exactly those five fields in a different arrange
 (`intel/market.md`). The work is days, not months; the reason nobody sells it is that the people who
 already built it never licensed it — the same conclusion pass 44 reached on a different plane, now
 reproduced on a second (`R44-1`).
+
+## 46.1 — Pass 46: where the warranty document actually lives in a customisable platform
+
+**The duty:** a warranty document with designated terms (North America), a prescribed unalterable notice
+(EMEA, since 2026-09-27), a verbatim statutory string (APAC, since 2012) or a named document of record with
+enumerated fields (LATAM, since 1990). **The platform question: which of these can an off-the-shelf open
+platform already express?**
+
+| Platform | What it has today | What this duty needs that it lacks |
+|---|---|---|
+| **ERPNext** (GPL-3.0, ★42,126) | `Warranty Claim` doctype under Support, linked to Serial No, Issue and Maintenance Visit; **warranty period in days on the Item Master** | A warranty period is a **number**. The duty needs a **document**: designation, enumerated terms, prescribed strings, and proof it was available **before** the sale |
+| **Odoo** | 🔴 **No core warranty module.** The practical route is the paid third-party `sr_warranty_management` (Sitaram Solutions), listed **OPL-1** — *not* an open licence | Everything. An OPL-1 add-on cannot be the base of a client deliverable under a permissive-only filter |
+| **Magento 2 / Shopware 6** | No native warranty document — but **the only MIT implementations of the EMEA notice exist as plugins here** (`repos/foundations.md` §46.1) | The plugins render the notice; none models the **US designation vocabulary** or the **LATAM enumerated póliza** |
+| **WooCommerce / WordPress** | Notice plugins exist, **GPL-2.0 or unlicensed** | Licence, for a permissive-only engagement |
+| **Saleor / Medusa / Vendure** | Order lines and returns; no warranty document at all | The whole artefact |
+
+🥇 **The reusable reading, and it is the same conclusion pass 29 reached from the repair side, now
+reproduced from the document side:** *the platform layer holds the warranty **date** and has never held the
+warranty **text**.* ERPNext stores a period and a claim; nothing in the open platform layer stores a
+designation, an enumerated disclosure set, or evidence of pre-sale availability. **That is a customisation
+brief with a known shape, not a product gap to be discovered on an engagement.**
+
+🔴 **And the constraint that decides build-vs-buy here:** the EMEA notice's artwork is the European
+Commission's, redistributable **only unaltered** and **not relicensable** — so the deliverable is never a
+clean permissive package. It is permissive code **plus** a carve-out that must be carried through to the
+client, exactly as the three MIT Magento modules do (`intel/trends.md` §7). **A studio that does not
+reproduce that carve-out is shipping an attribution defect, not a plugin.**
