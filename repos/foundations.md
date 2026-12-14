@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -5434,3 +5434,56 @@ Singapore police media releases). There is no standard for it, so the layer is g
    included"*. **A licence file that nests another licence cannot be identified by any substring.**
 3. **MIT raw length is not a licence test.** Eleven distinct lengths this pass, span **60 bytes** (1,057 →
    1,117), every one of them genuine MIT. Use `Pattern 226`.
+
+## Pass 52 — the layer the breach-notification plane actually sits on: nobody consolidated it, so the open tier never got past ETL
+
+🥇 **The shape of this layer IS the pass's finding (`R52-1`).** On the **fine** register one donor consolidated
+the table and the open tier starts at *analysis*. On the **breach** register nobody did, and the open tier is
+**still at acquisition** after eight years of the duty existing.
+
+### Arm A — breach-notification register READERS: collections, ETL, one state at a time
+
+| Repo | Licence (verified by bytes) | ★ | Layer it is stuck at |
+|---|---|---|---|
+| [kgrindal/state-breach-notifications](https://github.com/kgrindal/state-breach-notifications) | ⛔ **no licence** at 15 paths × 3 branches | 1 | **ETL** of US state AG filings — the plane's most ambitious repo and it is unlicensed |
+| [eth0izzle/data-breach-notifications](https://github.com/eth0izzle/data-breach-notifications) | ⛔ **no licence** at 15 paths × 3 branches | 5 | **a collection** — acquisition only |
+| [donmarcolaureano/washington_state_data_breaches](https://github.com/donmarcolaureano/washington_state_data_breaches) | **GPL-3.0** (**35,128 B**) | 0 | **one state** |
+| [claudinec/oaic-data-breach-statistics](https://github.com/claudinec/oaic-data-breach-statistics) | **CC-BY-SA-4.0** (**20,138 B**) | 0 | **manually collated** OAIC summaries — APAC, and hand-typed |
+| [Akesari12/Data-Breach-Notification-Laws](https://github.com/Akesari12/Data-Breach-Notification-Laws) | ⛔ **no licence** | 0 | the **statutes** as data, for a research paper |
+| [hosseinfani/security_incident_ontology](https://github.com/hosseinfani/security_incident_ontology) | ⛔ **no licence** | 1 | machine-readable incident ontology (last pushed **2020**) |
+
+🔴 **4 of 6 carry no licence at all, and the two that do are copyleft or a content licence. There is no
+permissive foundation for reading this register.**
+
+### Arm B — fine-register READERS: analysis, dashboards, a prediction model
+
+| Repo | Licence (verified by bytes) | ★ | Layer it reached |
+|---|---|---|---|
+| [RMHogervorst/scrape_gdpr_fines](https://github.com/RMHogervorst/scrape_gdpr_fines) | **MIT** (1,071 B) | 2 | scraper — "All the fines, all the companies" |
+| [dpfines/dpfines-app](https://github.com/dpfines/dpfines-app) | **GPL-3.0** (**35,148 B**) | 2 | global DP-fines database **+ analytics** |
+| [RUB-SysSec/GDPR-fines](https://github.com/RUB-SysSec/GDPR-fines) | **GPL-3.0** (**35,148 B**) | 2 | PETS 2022 paper supplement |
+| [busera/mads__analyze_gdpr_fines](https://github.com/busera/mads__analyze_gdpr_fines) | **MIT** (1,062 B) | 1 | analysis across DPAs |
+| [clearviewconsulting/GDPR_Fines](https://github.com/clearviewconsulting/GDPR_Fines) | **MIT** (1,076 B) | 0 | analysis |
+| [AlexHartmann00/GDPR-Fine-Prediction](https://github.com/AlexHartmann00/GDPR-Fine-Prediction) | ⛔ **no licence** | 0 | 🥇 **a prediction model** — the furthest-downstream artefact on either arm |
+| [Traiectum/gdpr-fines](https://github.com/Traiectum/gdpr-fines) | ⛔ **no licence** at 15 paths | 0 | **daily** tracker, financial sector, source named as `enforcementtracker.com` |
+| [sandykramb/GDPR-fines-Dataset](https://github.com/sandykramb/GDPR-fines-Dataset) | ⛔ **no licence** | 1 | dataset 2018–2021 |
+| [jhjanicki/GDPR](https://github.com/jhjanicki/GDPR) | ⛔ **no licence** | 1 | visualisation from the tracker |
+
+⛔ **`damicoXXII/gdpr-fines-pet` is `NOASSERTION` — cite, do not import** (pass 49: `NOASSERTION` means a
+carve-out exists, not "unknown").
+
+### Arm C — the consumer-facing mirror, and the only healthy permissive tier here
+
+| Repo | Licence (verified) | ★ |
+|---|---|---|
+| [interplains/Zero-Breach-Toolkit](https://github.com/interplains/Zero-Breach-Toolkit) | **Apache-2.0** (11,357 B) | **5,516** |
+| [andrew-schofield/keepass2-haveibeenpwned](https://github.com/andrew-schofield/keepass2-haveibeenpwned) | **MIT** (1,077 B) | 441 |
+| [valorin/pwned-validator](https://github.com/valorin/pwned-validator) | **MIT** (1,075 B) | 389 |
+| [wKovacs64/pwned](https://github.com/wKovacs64/pwned) | **MIT** (1,080 B, at **`LICENSE.txt`**) | 246 |
+| [breach-tw/breach.tw](https://github.com/breach-tw/breach.tw) | **MIT** (1,088 B) | 164 |
+
+⛔ **Do not import** `khast3x/h8mail` (5,429★, **NOASSERTION**) or `hmaverickadams/breach-parse` (2,170★, **no
+licence**) — listed only to size the tier.
+
+🥇 **`breach.tw` is the template worth stealing: a national HIBP, MIT, for one jurisdiction.** It is what an Arm
+A consolidator would look like if anyone built one.

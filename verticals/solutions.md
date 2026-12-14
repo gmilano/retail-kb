@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -2751,3 +2751,39 @@ that reader does not exist in open source, in any region, under any token (five 
   platform; `verticals/` had no candidate to add, so none was invented.
 - Star counts for the three platform rows were **not re-measured this pass** and are deliberately omitted
   rather than carried forward from an earlier cycle — the licence bytes and hashes above *were* measured today.
+
+## Pass 52 — the systems that already hold the breach-relevant record, and two platform licences the press has WRONG
+
+**Every licence below read by bytes, not from a badge or a blog.** Two widely-repeated claims are false.
+
+| Platform | Repo | Licence — **read by bytes** | What the secondary press says | Verdict |
+|---|---|---|---|---|
+| **Odoo** (ERP/POS/CRM) | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL** (43,529 B: *"Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE"*) | "open source ERP", licence unstated | 🔴 **copyleft — constrains linking** |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (**11,905 B** — the standard 11,357 **+ 548 B** of appended third-party notices) | Apache-2.0 ✅ | ✅ correct, and the **cleanest** base here |
+| **Medusa** | [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT** (1,074 B, *"The MIT License (MIT)"*) | MIT ✅ | ✅ correct |
+| **Saleor** | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** (1,561 B) | BSD-3 ✅ | ✅ correct |
+| **Spree** | [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** (1,627 B) | — | ✅ permissive |
+| **Sylius** | [sylius/Sylius](https://github.com/sylius/Sylius) | **MIT** (1,068 B) 🔴 **with NO TITLE LINE** | MIT | ✅ MIT, but see `trends.md` §5 |
+| **Bagisto** | [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT** (1,077 B) | — | ✅ permissive |
+| **Vendure** | [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | 🔴 **DUAL: GPLv3 (Community Edition) OR Vendure Commercial Licence** — GPLv3 is the default | "MIT-licensed core" / "GPLv3" (sources conflict) | 🔴 **NOT MIT.** §7 exception in `plugin-exception.txt` lets **plugins** ship under another licence |
+| **EspoCRM** | [espocrm/espocrm](https://github.com/espocrm/espocrm) | **AGPL-3.0** (**34,522 B**, at `LICENSE.txt`) | "open source CRM" | 🔴 **AGPL — network copyleft** |
+| **Grocy** | [grocy/grocy](https://github.com/grocy/grocy) | **MIT** (1,095 B) | — | ✅ permissive |
+
+🥇 **The adoptable set for a breach-register engagement is narrow and it is not where you would look.** The
+register logic must NOT live in the vertical platform: Odoo is LGPL, EspoCRM is AGPL, Vendure defaults to
+GPLv3. ⇒ **Put the determination in a separate permissive service and integrate over an API** — which is also
+what Vendure's own plugin exception is designed for, and the only reading of that exception that keeps a
+studio's own code proprietary.
+
+### Where the breach-relevant record already lives in a retail estate
+
+| System of record | Holds | Why it matters to the clock |
+|---|---|---|
+| **POS / payment** (Odoo POS, OFBiz order) | card tokens, transaction PII | the historical POS-compromise path; still the first place counsel asks about |
+| **Loyalty / CRM** (EspoCRM, platform-native) | identity graph, contact details | 🥇 **the modern retail breach surface — loyalty data is the largest PII store a retailer owns and it is rarely tokenised** |
+| **E-commerce accounts** (Saleor, Medusa, Spree) | credentials, addresses, order history | credential-stuffing target; Thales's 2026 retail survey puts **credential theft at 71%** of named risks |
+| **Third-party/vendor integrations** | everything, via someone else | Verizon's 2026 retail breach-claim work puts **third-party attacks at 15%**; Thales puts third-party vulnerability concern at **66%** |
+
+⚠️ **None of these systems knows what the notification deadline is, and none of them should.** The clock is a
+function of (jurisdiction of the data subject × record count × data categories × discovery date) — not of the
+platform. That is `Pattern 230`.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -2329,6 +2329,9 @@ because the evidence must outlive the platform.
 4. **Duty model** — the decision semantics come from
    [jeffersongoncalves/laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children)
    (MIT) for member-state consent ages, or the ECA Digital sibling for Brazil.
+   ⚠️ **Pass 52 annotation:** this repository is a cell of a generated `{duty} × {stack}` farm from an
+   owner holding **910 repositories** (`compose/patterns.md` `Pattern 233`, `R52-2`). The MIT licence and the
+   duty model are real and still usable as a **reference**; it is **not** evidence of a permissive ecosystem.
 5. **The platform calls out over HTTP** and stores only a decision reference. Nothing identity-shaped
    enters the commerce database.
 
@@ -8445,3 +8448,141 @@ per regulator and keep them separate:
 **What this pattern is worth, stated honestly.** The plane it serves has a **16★ ceiling** and the whole
 adverse limb is empty. **This is not a product; it is the smallest honest deliverable for a client who already
 has to do it** — and the asymmetry (limb A free and daily, limb B nonexistent) is the part worth selling.
+
+## Pattern 230 — One determination call behind N jurisdictional clock adapters (the shape the farm proves is buildable)
+
+**Problem.** A retailer discovers one incident. The duty is not one duty: it is a **different clock per
+jurisdiction of the affected data subject**, and the deadlines do not merely differ in length — they differ in
+**unit** and in **trigger**.
+
+**The measured clocks** (secondary-sourced — see `G52-1`; do not cite article numbers for India, `G52-2`):
+
+| Region | Clock | Unit | Trigger |
+|---|---|---|---|
+| EMEA | GDPR Art. 33 — **72 hours** to the supervisory authority | clock hours | awareness |
+| North America | California **SB 446**, in force **2026-01-01** — **30 calendar days** from discovery, **+15 days** to copy the AG at **≥500** residents | calendar days | discovery |
+| LATAM | Brazil **Res. CD/ANPD nº 15/2024** — **3 BUSINESS days**, **+20 business days** for complementary information, **DOUBLED** for small agents | **business** days | awareness that personal data was affected |
+| APAC | India DPDP Rules — preliminary notice *"without delay"*, detailed report **72 h** (commencement ~**May 2027**); Australia NDB — assessment then notify | mixed | varies |
+
+🥇 **Three different units — clock hours, calendar days, business days — and one region whose threshold is a
+HEADCOUNT (≥500) while another's is DOUBLED BY FIRM SIZE.** A single `deadline_days` integer field cannot
+represent this, and that is the design error to avoid.
+
+**Recipe.**
+
+1. **One pure determination call.** Input: `{discovery_ts, awareness_ts, subject_jurisdictions[],
+   record_counts_by_jurisdiction, data_categories[], filer_size}`. Output: a **list** of obligations, each with
+   `{authority, due_ts, unit, basis, individual_notice_required}`. **Never a single date.**
+2. **One adapter per clock**, each owning its own calendar: business-day adapters need the jurisdiction's
+   holiday table, which is why "3 business days" cannot be computed centrally. The generated farm in
+   `agents/top.md` is one adapter per clock and **no determination call** — which is why it is a shape, not a
+   solution.
+3. **Determination from** [Felix-Artemis/global-data-breach-notification](https://github.com/Felix-Artemis/global-data-breach-notification)
+   — ⛔ **unlicensed, so read it for the rule set and reimplement.** It is the only pure deadline agent found.
+4. **Filing adapters, permissive, per region:** EMEA
+   [NicklawAI/edpb-breach-notification-assistant](https://github.com/NicklawAI/edpb-breach-notification-assistant)
+   (Apache-2.0); LATAM [ManoelVictorD/comunica-anpd](https://github.com/ManoelVictorD/comunica-anpd) (MIT);
+   US-health [offsetsecurity/offset-abide](https://github.com/offsetsecurity/offset-abide) (Apache-2.0);
+   APAC-Korea [pipeworx-io/mcp-kr-pipc-actions](https://github.com/pipeworx-io/mcp-kr-pipc-actions) (MIT, MCP).
+5. **Wire the retail estate as inputs, not as logic:** loyalty/CRM for the identity graph, e-commerce accounts
+   for credentials, POS for payment tokens, vendor registry for third-party scope (`verticals/solutions.md`).
+6. ⛔ **Do not sell this as "automated compliance".** `RadarFirst` sells the determination with a maintained law
+   library and keeps counsel in the loop by design; a studio build competes with a maintained legal corpus, not
+   with code. **Scope it as the router and the evidence trail, and buy or defer the corpus.**
+
+**Why this pattern and not a compliance product:** the determination is the part that is **sold** (`R101-1`
+confirmed, `trends.md` §2). The part nobody sells is **the evidence that you asked correctly, on time, with the
+inputs you had at the time** — which is what a studio should build.
+
+## Pattern 231 — Never treat a self-filed public register as an authenticated fact
+
+**Maine's public breach database was taken offline on 2026-06-12** after fraudulent notices were filed naming
+**Discord** (claiming 10 m affected) and **VRChat** (claiming 2.4 m). The office confirmed **anyone could submit
+a notice and have it published without verification**; submissions went straight to the public database. Filing
+still works; **the public list remains offline** (`G52-7`).
+
+**Rule.** When ingesting any self-filed public register — breach notices, licence applications, self-certified
+declarations — **carry the filer's identity and verification state as first-class fields**, and never render a
+row as a fact about the named party without them.
+
+```
+record = {
+  subject_org,            # WHO THE ROW IS ABOUT  — not verified by the register
+  filer_identity,         # WHO SUBMITTED IT      — often also unverified
+  verification_state,     # enum: regulator_verified | self_filed | unknown
+  source_register, retrieved_at, source_url
+}
+```
+
+⛔ **If `verification_state` cannot be established, the row is a CLAIM, not a record.** Any Arm A reader built
+before 2026-06-12 ingested fabricated rows about two real companies with no way to tell (`trends.md` §10).
+
+🥇 **And the general form: a register's downstream utility is capped by its WRITE path, not its read path.** The
+easiest register in the US to scrape was the one that auto-published unauthenticated claims about third parties.
+
+## Pattern 232 — `P142`: the licence probe, repaired to adjudicate by the OPERATIVE GRANT CLAUSE
+
+Pass 51 replaced a substring probe with "first title line + the Version line under it". **That is better and
+still wrong**: `sylius/Sylius` (8,580★, badge **MIT**) has a `LICENSE` with **no title line at all** — first
+non-blank line is the copyright, second is `Permission is hereby granted, free of charge, to a…`.
+
+**`P142`, the version that resolved all 30 files in this pass:**
+
+1. Fetch over `raw.githubusercontent.com` across `main`, `master`, `develop`.
+2. **15 filename variants**, case included: `LICENSE LICENSE.md LICENSE.txt LICENSE.TXT LICENSE.MD LICENSE.Txt
+   LICENCE LICENCE.md COPYING COPYING.txt license license.md LICENSE-MIT LICENSE.rst`.
+   🔧 **The case variants are not paranoia** — `media` pass 101 published a false absence on a 564★ repo because
+   `LICENSE.txt` 404'd while `LICENSE.TXT` held 1,077 B of MIT; **this pass found `wKovacs64/pwned` at
+   `LICENSE.txt`**.
+3. **Byte floor:** the 404 body is exactly **14 B**. Require **> 60 B**. ✅ Held 30/30.
+4. 🥇 **Adjudicate by the OPERATIVE GRANT CLAUSE, not the title:**
+   - `Permission is hereby granted, free of charge` ⇒ **MIT family** (titles seen: `MIT License`, `The MIT
+     License (MIT)`, **and none at all**)
+   - a GNU/Apache **title line** immediately followed by `Version N, <date>` ⇒ that licence, that version
+   - neither ⇒ **UNRESOLVED**, and go read it (this is how Vendure's dual licence and Odoo's LGPL were caught)
+5. **Record `bytes` + `sha256₁₂`, and NEVER treat either as a licence test.** GPL-3.0 came back **35,128** and
+   **35,148** in the same batch; MIT spans **13 lengths** (1,062–1,095).
+6. 🥇 **If the badge and the probe disagree, the PROBE is the suspect** (`media` pass 101, now 3/3).
+
+## Pattern 233 — `R52-2`: detect a generated repo farm by FACTORING ITS NAMES
+
+Two farm detectors already exist and **both miss the farm found this pass**: `media` pass 101's (many owners, one
+paraphrased description, same push date) and pass 51's `R51-2` platform cohort (shared downstream target). The
+farm here has **ONE owner, 910 repositories, no shared target, and individually accurate descriptions citing real
+statutory hooks.**
+
+**The test, one query and one factorisation:**
+
+1. Take the token's result names. **Try to factor them as {set A} × {set B}** — here `{gdpr, ccpa}` ×
+   `{laravel, filament, laravel-go, laravel-rust}`.
+2. **If all or nearly all cells are present, it is generated.** 8 of 8 here.
+3. Confirm with `user:<owner>` — **910 repos**, and `created_at` clustering (4 cells on 2026-11-17, 4 on
+   2026-12-07).
+4. ⚠️ **Then recount the token without the farm.** `"breach register"` = 7 rows, **3 from the farm (43%), and
+   the entire top 3 by stars.** On a niche token a farm can dominate or constitute the visible population.
+
+⛔ **Do not cite a farm cell as evidence that a permissive ecosystem exists.** 🔴🔴 **This KB already did THREE
+TIMES before the detector existed** — in `compose/patterns.md`, in `intel/market.md` prose, and 🔴 **as an
+entire five-row table** in `intel/market.md` that factors as
+`{lgpd-minors, gdpr-children, us-privacy-minors, ccpa-minors} × {laravel, filament}`. **Five rows, one owner,
+presented as five suppliers.** All three sites are annotated in place.
+
+## Pattern 234 — Diagnose a FAILED CONTROL before you believe it
+
+Pass 51's obligation was to put a known-licence repository in every probe batch as a positive control. **Mine
+returned `TOTAL=0` on a repo this KB already cites**, and the defect was in the **control**, not the instrument.
+
+| Query form | Result | Lesson |
+|---|---|---|
+| `laravel-gdpr-children jeffersongoncalves` | 🔴 **0** | 🔴 **adding the OWNER LOGIN as free text silently zeroes the query** — it is not in the searchable corpus |
+| `laravel-gdpr-children` | ✅ 4 | the name alone is searchable |
+| `repo:owner/name` (single, no `OR`) | ✅ 1 | **this is the existence check** |
+
+🥇 **A control reading zero has two causes needing OPPOSITE responses: a broken instrument (discard the
+measurements) or a broken control (discard the control). The one-call separator is to re-run the control in
+qualifier form.** Pass 51 taught that a disagreement between two instruments is evidence about the weaker one;
+**this pass adds that the control can be the weaker one.**
+
+🔧 **And the correction to pass 51's own advice: the HTTP 422 was caused by `OR`-batching, NOT by the `repo:`
+qualifier.** `repo:` used singly works. Its replacement ("add the repository name as a free-text term") fails in
+the **zero** direction, which manufactures false absences — the dangerous direction.

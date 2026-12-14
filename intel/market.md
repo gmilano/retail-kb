@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2179,6 +2179,41 @@ open code anywhere reads a US liquor-licensing penalty register, while the licen
 **⚠️ Gaps in this region, stated.** `G51-6`: **Canada and Mexico's own regulators (AGCO Ontario, BC LDB) were
 not measured**, so "North America" here means the **United States plus a gap**. `G51-4`: the 68-repository arm
 was licence-sampled at the **top ten only**.
+### Pass 52 addendum — North America: the determination is SOLD, the registers are SCATTERED, and one of them was withdrawn
+
+**Measured on the breach-notification plane** (secondary-sourced — `G52-1`, no primary regulator read).
+
+**The clock changed this year.** California **SB 446** took effect **2026-01-01**: it replaced an open-ended
+standard with a **hard 30 calendar days from discovery**, plus **15 further days** to send the Attorney General
+a copy of the notice when **≥500** California residents are affected. Texas requires AG notice at **≥250**
+residents on a published form, with a statutory public listing. Massachusetts requires notice to **both** the
+AG and the Director of Consumer Affairs **with no threshold at all**. ⚠️ About **36 states** require some AG
+notification; only **~21 publish** what they receive (`G52-5`, single-sourced).
+
+🔴 **And the most convenient of those lists is gone.** **Maine took its public breach database offline on
+2026-06-12** after fraudulent notices were filed naming **Discord** (claiming 10 m affected) and **VRChat**
+(claiming 2.4 m). The office confirmed **anyone could submit a notice and have it published without
+verification**. Filing still works; the public list remains offline (`G52-7`).
+
+**The opportunity, and its ceiling.** `RadarFirst` / Radar Privacy sells precisely the decision a retailer
+needs — a *Breach Guidance Engine* mapping notification law to **each US state plus federal and international
+rules**, with a law library maintained "prior to the enforcement date", priced by quote. ⇒ **`R101-1`
+confirmed: do not pitch the determination.** The open tier here is **ETL only** —
+`kgrindal/state-breach-notifications` (⛔ unlicensed) and one-state scrapers.
+
+🥇 **What a North American engagement should actually buy from a studio:** the **evidence trail** — that the
+right inputs were gathered, the right clock selected, and the filing made on time, with the filer's identity
+and verification state carried per row (`Pattern 231`). **Nobody sells that, because it is specific to the
+retailer's own estate.** Retail's exposure is real and rising: IBM puts the **retail** breach average at
+**$3.54 m** against a **$4.44 m** global average, and retail is one of the few sectors where the figure **rose**
+year over year; Sophos puts mean retail ransomware recovery at **$1.76 m** (up from $1.65 m) with **62%** of
+attacks successfully encrypting data (up from 48%); Verizon's 2026 DBIR counts **806** confirmed retail
+breaches, with system intrusion + basic web application attacks + social engineering at a combined **95%**.
+
+⚠️ **`G52-6`: no source gives a RETAIL row in any breach register.** Retail's share of the register itself is
+unmeasured in this region.
+
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -3193,6 +3228,9 @@ digital-consent age at 16 but permits member states to lower it to 13, and they 
 only located artefact that models this as **data rather than a constant** is
 [jeffersongoncalves/laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children)
 (MIT, 2★, pushed 2026-12-01). A single hardcoded `16` is a defect in 27 jurisdictions.
+⚠️ **Pass 52 annotation:** this repository is a cell of a generated `{duty} × {stack}` farm from an owner
+holding **910 repositories** (`R52-2`, `compose/patterns.md` `Pattern 233`). Cite it as a reference for the
+duty model; do **not** cite it as evidence that a permissive tier exists.
 
 **Honest statement of this region's limits.** Every regulatory date above is secondary. The Recommendation
 2026/1035 deadline, the pilot list and the KIDS Act proposal were **not** read from EUR-Lex or the
@@ -4663,6 +4701,46 @@ one allow-listed host settles it in a single fetch.
 **Opportunity.** Per-authority, not national: a reader built for one council's register generalises poorly, so
 the sale is a **template plus an onboarding cost per authority**, and the honest pitch is that the
 fragmentation is permanent until a central database is made.
+### Pass 52 addendum — EMEA: the one region where consolidation was DONATED, and it is why the open tier here reached analysis
+
+**Measured on the breach-notification plane.** EMEA is the **positive arm** of `R52-1` and the reason the rule
+exists.
+
+**The clock.** GDPR **Art. 33** — **72 hours** to the supervisory authority. Unchanged, eight years old,
+uncontested.
+
+🥇🥇 **The structural fact.** `enforcementtracker.com` — maintained by **CMS**, the international law firm, its
+imprint naming the Berlin office — publishes the consolidated fine register publicly, updated hourly, with an
+annual *GDPR Enforcement Tracker Report* now in its **7th edition**. ⇒ **One party paid the consolidation cost
+once, as marketing.** The result is the deepest open tier on the whole plane: **9 of 10** on-plane rows, and
+they are **analyses, dashboards, datasets and a prediction model** rather than scrapers — at least three name
+the tracker as their source outright.
+
+⚠️ **Fine totals conflict and should not be quoted as fact** (`G52-4`): one secondary source cites **€7.59 bn
+across 3,409 fines** as of **2026-11-02**; the tracker's own homepage shows **3,195** actions. Individual
+decisions also move: the Dutch AP's **€824.99 m** Uber fine (**2026-08-21**) is reported under appeal; the Irish
+DPC's **€403 m** Google Ireland fine (**2026-09-21**) is reported as unconfirmed; Luxembourg's **€746 m** Amazon
+fine was **annulled on procedural grounds in March 2026**. ⇒ **Cite the register, never the aggregate.**
+
+🔴 **The asymmetry inside the same region.** EMEA's **fine** register is consolidated; its **breach** register is
+not. There is no EU-wide published breach list, and the Spanish-language probe for an AEPD sanctions corpus
+(`"sanciones" AEPD proteccion datos`) returned **0**. So even in the donated region, the duty that *predicts
+risk* has no reader tier — **which is the evidence that forward-looking utility was never the generator.**
+
+**The overlapping clock a retailer must now hold.** The **EU AI Act Art. 50** transparency obligations became
+applicable and enforceable on **2026-08-02**, with existing generative-AI providers given until **2026-12-02**
+for content-marking; penalties reach **€15 m or 3% of worldwide turnover**. Commission guidelines were published
+**2026-07-20**, and the Digital Omnibus moved high-risk systems embedded in regulated products to **2028-08-02**.
+⇒ **An EMEA retail engagement in 2026 carries a 72-hour breach clock AND a live AI-transparency duty on the
+same customer-facing chatbot.** Market context: McKinsey with EuroCommerce size the European retail AI
+opportunity at **€240–320 bn**, while a TCS study puts retailers using AI for autonomous decision-making at
+only **24%**.
+
+**Permissive starting points measured here:** `NicklawAI/edpb-breach-notification-assistant` (Apache-2.0
+11,357 B), `mr-tanta/ndpr-toolkit` (**MIT** 1,089 B — Nigeria NDPA 2023, the **largest repo on the duty plane
+at 11★**), `bx1mdhz/breach-notification-checker` (MIT 1,069 B, Morocco), `enternovate/gavaza` (MIT, POPIA).
+
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7046,6 +7124,43 @@ not present either as exhaustive.
 code coexist — but all five rows above are **unlicensed or `NOASSERTION`**, so none can be imported. ⇒ **The
 work is a clean-room permissive rewrite of a scraper that already demonstrably works**, which is a days-long
 engagement with a known-good reference, and the most tractable item on the whole plane.
+### Pass 52 addendum — APAC: the region with the clearest duty and the thinnest code, and its biggest clock is not in force yet
+
+**Measured on the breach-notification plane.**
+
+**The clocks, and the conflict.** India's **DPDP Rules** carry a **two-stage** duty: a preliminary notice to the
+Data Protection Board **"without delay"**, then a **detailed report within 72 hours**, with **no materiality
+threshold** — *every* personal data breach is reportable — and penalties cited up to **₹200 crore**.
+⚠️ **Two cautions:** sources place commencement at approximately **May 2027**, so it is **not yet enforceable**
+(`G52-3`); and they **disagree on the rule number, 7 versus 8** ⇒ 🔴 **do not cite the article number**
+(`G52-2`), the same defect shape as `media`'s Brazilian bill-number conflict.
+
+**Australia is the region's only mature published register.** The OAIC's Notifiable Data Breaches scheme
+received **1,205** notifications in **calendar 2025**, and **667** in **January–June 2026** (⚠️ one source says
+**670**), up 1% on the 662 of the prior half-year, with breaches affecting **>100,000** people rising to **13**.
+Its own figures on timeliness are the striking part: only **39%** reached the OAIC within **10 days**, **43%**
+took more than **20 days**, and **19%** took more than **30 days**. Health is its largest sector (**225** in
+CY2025); 🔴 **no source gives a retail row** (`G52-6`). The FY2025-26 annual report records **1,327**
+notifications, the most in the scheme's history.
+
+🥇 **The code census is the thinnest of any region, and the coined token proves it is a real thinness and not a
+search artefact.** `"notifiable data breaches"` — **Australia's own statutory scheme name** — returns **2**
+repositories, and **both are on-plane**: `claudinec/oaic-data-breach-statistics` (**CC-BY-SA-4.0**, 20,138 B,
+and the summaries are **manually collated** — the register is published as reports, not as data) and
+`shohrabniaz/privacy-act-ndb-readiness`. **A 100% on-plane rate on a population of two.**
+
+**The one agent-protocol row on the entire plane is APAC's:**
+`pipeworx-io/mcp-kr-pipc-actions` (**MIT**, pushed 2026-11-19) — an **MCP server** over the Korean **PIPC**'s
+enforcement actions. 🥇 **It is also the only Arm B artefact outside Europe**, which suggests the donated-table
+mechanism can be replicated by a third party wherever a regulator publishes press releases rather than data.
+
+**Market context.** Deloitte puts APAC retailers adopting agentic AI at **~29%** today, expecting **76%** within
+two years, while two-thirds of retail leaders do not expect customers to let agents buy on their behalf before
+**2028**. KPMG puts APAC consumers using AI for shopping help at **38%**, with **59%** open to buying through AI.
+Singapore favours voluntary, accountability-based AI governance over prescriptive rules. ⇒ **An APAC engagement
+prepares for India's clock and complies with Australia's today.**
+
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -8096,6 +8211,13 @@ Digital (BR)**, **GDPR Art. 8 (EU)**, **CCPA/CPRA minors (US-CA)**, **US state p
 | [laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children) | GDPR Art. 8, **member-state consent ages as data** | 2★ |
 | [laravel-us-privacy-minors](https://github.com/jeffersongoncalves/laravel-us-privacy-minors) | US state privacy law | 1★ |
 | [laravel-ccpa-minors](https://github.com/jeffersongoncalves/laravel-ccpa-minors) | CCPA/CPRA: no sale/share under 16 without opt-in | 1★ |
+
+🔴 **Pass 52 annotation — THIS WHOLE TABLE IS ONE GENERATED FARM.** All five rows belong to
+`jeffersongoncalves`, an owner holding **910 repositories**, and the names factor as
+`{lgpd-minors, gdpr-children, us-privacy-minors, ccpa-minors} × {laravel, filament}` — the Cartesian-product
+signature of `R52-2` (`compose/patterns.md` `Pattern 233`). The statutory hooks in each description are
+**correct**, which is precisely why description-similarity farm detection misses it. ⛔ **Read these for the
+duty model; do NOT present them as a permissive ecosystem, and do not count them as distinct suppliers.**
 | [laravel-quebec-minors](https://github.com/jeffersongoncalves/laravel-quebec-minors) | Quebec Law 25, ss. 4.1 and 14 | 1★ |
 
 **Note the design choice in the descriptions: "age assurance *results*", "age checks as results only".**
@@ -9622,6 +9744,44 @@ in **Spanish and Portuguese** (which is how the municipal structure above was es
 `search/repositories` on `licencia de alcoholes`, `alvará` or `padrón de licencias`. **Pass 50 nearly
 published "APAC = 0" the same way. This is an informed gap, not a measured absence, and it must not be quoted
 as "LATAM has no code".**
+### Pass 52 addendum — LATAM: the hardest clock on earth, no public register to read, and one MIT repository that only exists in Portuguese
+
+**Measured on the breach-notification plane, with BOTH census halves run in the region's own languages**
+(pass 51's `G51-5` obligation — pass 51 ran only the `WebSearch` half and published an English-token zero).
+
+🥇 **Brazil has the most demanding notification clock measured in this pass.** **Resolução CD/ANPD nº 15/2024**
+sets **3 BUSINESS days**, counted not from the attack but from the controller's awareness that **personal data
+were affected**; complementary information may follow within **20 business days**; **small-scale agents get
+double the time**. ⚠️ Most sources also apply a 3-business-day window to notifying data subjects where there is
+relevant risk or damage, **but one source says five** — a conflict, so the data-subject figure is not citable.
+
+🔴🔴 **And the structural finding: there is NO public register to read.** All incidents must be **recorded and
+retained for five years**, but that register is **INTERNAL to the controller**. No result in either language
+describes an ANPD public incident list. ⇒ **There can be no reader tier in LATAM because there is nothing
+published to read.** **An absent register is a harder emptiness than an unconsolidated one** — North America's
+is scattered, EMEA's fine register is donated, and Brazil's simply does not face outward.
+
+🥇 **LATAM is NOT zero, and the obligation paid for itself in a single query.**
+[ManoelVictorD/comunica-anpd](https://github.com/ManoelVictorD/comunica-anpd) — **MIT**, pushed **2026-12-13**,
+one day before this pass — *"Monta a comunicação de incidente de segurança à ANPD (LGPD art. 48, Res. CD/ANPD
+nº 15/2024)"*. It is a **filer-side** tool, which is the only shape the region's structure permits, and it is
+**invisible to every English token on this plane.** The Spanish probes
+(`"notificacion de brechas" datos personales`, `LGPD ANPD incidente dados pessoais`) returned **0**, so the
+honest reading is: **one repository, in Portuguese, for Brazil only — a measured thin region, not an unsearched
+one.**
+
+**The opportunity.** Brazil's clock is the one most likely to be **missed** by a retailer running a global
+playbook, because **business days** cannot be computed from a central `deadline_days` field — a business-day
+adapter needs the national holiday table (`Pattern 230`). 🥇 **That is a concrete, saleable integration for a
+LATAM engagement, and the MIT repo above is a legitimate starting point rather than a farm cell.**
+
+**Market context.** Adyen's Retail Report 2026 puts Mexican shoppers using AI assistants at **42%**, up from
+**15%** a year earlier; **38%** of Latin American companies have implemented generative AI but only **23%**
+report measurable economic value; a Google Cloud / R/GA study found critical technical and AI-adoption gaps at
+**80%** of major LATAM e-commerce platforms. ⚠️ **The regional searches returned no LATAM-specific AI retail
+regulation at all** — the gap is in AI rules, not in privacy rules, where Brazil is ahead of its neighbours.
+
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -12635,3 +12795,76 @@ lengths**, span 60 B; GPL-2.0 = **15,139 B**, GPL-3.0 = **35,149 B**, LGPL-3.0 =
    `search/repositories` census was run.
 4. **`G51-7`** 🔴 The FSIS matched-reading-cost control was **void by construction** — PDF adverse limb against
    a structured positive limb. **The reading-cost confound pass 50 asked to be removed is still not removed.**
+
+## Market size — pass 52 addendum: this plane is sized by the CONSUMER-NOTIFICATION market, because the duty tiers are rounding errors against it
+
+🥇 **The third arm settled the sizing, and it is 393×.** Carried because `media` pass 101's exclusive pair both
+failed by presupposing a tier existed:
+
+| Arm | Token | Repos |
+|---|---|---|
+| **C — commodity / consumer-facing** | `breach` | **15,738** |
+| **C** | `"have i been pwned"` | **797** (9 of top 10 **MIT**) |
+| **A + B — both regulatory duties, matched tokens** | `"data breach notification"` + `"gdpr fine"` | **40** |
+
+**C ÷ (A + B) ≈ 393×.** ⚠️ **The `breach` figure is contaminated and must be labelled as such**: 2 of its top
+10 are `spolu/breach_core` (5,359★, **a web browser written in JS**) and `aweary/react-perimeter` (1,040★, **a
+React UI library**). A buyer sizing this plane off the word `breach` is wrong by three orders of magnitude.
+
+🥇 **The commercial read.** The money is in **telling a consumer their data leaked**, not in telling a
+regulator. And unlike `media`'s plane — where the large arm **defeated** the mandate — **here the large arm
+serves the data subject the mandate was written for.** That is a different and friendlier shape: the commodity
+tier is the duty's consumer-facing mirror, not its adversary.
+
+**Retail's own exposure, for the pitch** (all secondary — `G52-1`; and 🔴 **no breach register anywhere
+publishes a retail row**, `G52-6`):
+
+| Figure | Source | Note |
+|---|---|---|
+| **$3.54 m** average retail breach cost vs **$4.44 m** global | IBM Cost of a Data Breach 2025 | retail is one of the few sectors where the figure **rose** YoY |
+| **$1.76 m** mean retail ransomware recovery (from $1.65 m); **62%** of attacks encrypted data (from 48%) | Sophos, State of Ransomware in Retail 2026 | excludes any ransom paid |
+| **806** confirmed retail breaches; system intrusion + web-app attacks + social engineering = **95%** | Verizon 2026 DBIR | |
+| **56** retail breach events, ~**300,000** exposures, Jan–Jun 2026 | Privacy Rights Clearinghouse | |
+| credential theft **71%**, third-party vulnerabilities **66%**, AI ecosystem change **72%** | Thales 2026 Data Threat Report, retail/e-commerce edition, n=426 | |
+
+⚠️ **Do not quote GDPR fine aggregates**: one source gives **€7.59 bn / 3,409 fines** (2026-11-02) while the
+CMS tracker's own homepage shows **3,195** actions (`G52-4`). **Cite the register, not the total.**
+
+## Regional-insert pointer — pass 52
+
+The four regional addenda for this pass sit **inside** `## Opportunities by region`, at the end of each
+region's own block: `### Pass 52 addendum — North America`, `— EMEA`, `— APAC`, `— LATAM`. **4/4 regions
+searched; each block's region verified by walking up to its region heading.**
+
+🥇 **The regional story this pass is a single variable — who paid to consolidate the register — and it predicts
+all four outcomes:**
+
+| Region | Who consolidated | Open tier reached |
+|---|---|---|
+| **EMEA** | 🥇 a **law firm**, free, hourly (CMS) | **analysis, dashboards, a prediction model** |
+| **North America** | 🔴 **nobody** (~21 state portals; one withdrawn 2026-06-12) | **ETL and one-state scrapers** |
+| **APAC** | ⚠️ the regulator, as **reports not data** (OAIC) | **manually collated** summaries |
+| **LATAM** | 🔴 **nobody — the register is INTERNAL** (Brazil, 5-year retention) | **one filer-side tool**, MIT, Portuguese only |
+
+## Citability & gaps — pass 52 addendum
+
+🔴 **`G52-1`: NINTH consecutive pass with no primary regulator read.** `eur-lex.europa.eu` does not resolve; I
+did not reach `oag.ca.gov`, `gov.br/anpd` or `oaic.gov.au` either. **Every statutory clock published above is
+secondary-sourced**, each carried by multiple independent secondary sources but **none read in primary form**.
+On this plane that is expensive, because the finding partly *is* the clock's unit.
+
+| id | Gap | What it blocks |
+|---|---|---|
+| `G52-2` | India's DPDP rule number conflicts (**7 vs 8**) | ⛔ do not cite the article number |
+| `G52-3` | India's 72-hour duty commences ~**May 2027** | an APAC engagement **prepares**, it does not comply |
+| `G52-4` | fine totals disagree (**€7.59 bn / 3,409** vs the tracker's **3,195**) | ⛔ cite the register, not the aggregate |
+| `G52-5` | "**~21 states** publish" is **single-sourced** | the direction (scattered ≫ one table) is safe; the count is not citable |
+| `G52-6` | 🔴 **no retail row in any breach register, in any region** | retail's share of the duty is **unmeasured** |
+| `G52-7` | Maine's post-2026-06-12 status unconfirmed | treat the register as offline |
+| `G52-8` | `enforcementtracker.com` free access **inferred**, not read off a pricing page; older pages mis-credit **Baker McKenzie** | the donation mechanism is well-supported; the word "free" is an inference |
+
+**Verification performed for this pass:** 49/49 published GitHub URLs confirmed **ALIVE** with
+`git ls-remote` after writing; **2/2 invented control repositories confirmed DEAD**; 30 licence files read **by
+bytes** over `raw.githubusercontent.com` across 15 filename variants and 3 branches. ⛔ **Unlicensed,
+`NOASSERTION` and generated-farm repositories appear only in code spans or in explicitly-labelled "do not
+import" rows.**

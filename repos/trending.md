@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -10,6 +10,47 @@ updated: 2026-12-13
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+
+
+## 2026-12-14 — pass 52: the open tier on one register starts at ETL and on the other at ANALYSIS, and the only difference is that a law firm donated the table
+
+**Append-only. Newest section on top; everything below is history.**
+
+**The week's measurement, and it is a mechanism, not a count.** I read every on-plane description in both arms.
+🥇 **They are not the same kind of software.**
+
+- **Breach-notification register readers** are **collections, ETL and per-jurisdiction scrapers** —
+  `kgrindal/state-breach-notifications` ("ETL pipline collecting US state AG … filings", ⛔ **unlicensed**),
+  `eth0izzle/data-breach-notifications` ("a collection", ⛔ unlicensed), `washington_state_data_breaches`
+  (**one** state, GPL-3.0 **35,128 B**), `breach-notification-checker` (**Morocco** only, MIT 1,069 B).
+  🔴 **4 of 6 have no licence. The tier never got past acquisition.**
+- **Fine-register readers** are **analyses, dashboards, datasets and a prediction model** —
+  `scrape_gdpr_fines` (MIT 1,071 B), `dpfines/dpfines-app` ("global database … analytics", GPL-3.0),
+  `busera/mads__analyze_gdpr_fines` (MIT 1,062 B), `AlexHartmann00/GDPR-Fine-Prediction`.
+  **Acquisition was already solved for them.**
+
+**Why.** `enforcementtracker.com` is maintained by **CMS**, the international law firm (imprint: Berlin
+office), publicly accessible, updated hourly, with an annual report in its 7th edition — **and at least three
+repos name it as their source.** The breach notices have no equivalent: **~21 publishing US states**,
+incompatible formats, one regime per country, and 🔴 **Maine's list taken offline 2026-06-12** after fake
+notices naming **Discord** and **VRChat** were auto-published without verification.
+
+🥇🥇 **`R52-1`: the depth of an open tier is set by WHO PAYS FOR CONSOLIDATION. Sold ⇒ it stalls at ETL
+forever. Donated ⇒ it skips ETL and starts at analysis.** `media`'s `R101-1` splits cleanly in two on this one
+plane: the **determination** is sold (RadarFirst, quote-priced, per-state law library) and open supply for it
+is ~0 — **confirmed**; the **consolidation** is donated and open supply blooms — **inverted**.
+
+**Sizing, with the third arm carried.** `breach` = **15,738** repos (⚠️ 2 of the top 10 are a **web browser**
+and a **React UI library**); `"have i been pwned"` = **797**, **9 of top 10 MIT**. **C ÷ (A+B) ≈ 393×.**
+🥇 **The money is in telling a consumer their data leaked, not in telling a regulator** — and
+`breach-tw/breach.tw` (MIT, 164★, a national HIBP for Taiwan) is what an Arm A consolidator would look like if
+anyone built one.
+
+**Licence metrology, free.** MIT spans **13 distinct byte lengths** (1,062–1,095) and two titles, plus
+`sylius/Sylius` (8,580★) with **no title line at all**. 🔴 **GPL-3.0 came back 35,128 and 35,148 in one batch
+against the fleet's published 35,149** — sixth industry confirming **raw length is not a licence test**. And
+two platform licences the press has wrong: **Vendure is GPLv3-or-commercial, not "MIT core"**, and **Odoo is
+LGPL**.
 
 
 ## 2026-12-13 — pass 51: `fsis` is a 1,079-repository acronym collision, a six-word query returns 0 where `open data` returns 97,217, and the plane's real layer is a 433★ MIT client library

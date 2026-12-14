@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -3911,3 +3911,49 @@ starting points for a municipal engagement, not a market.
   plus the version line under it (`Pattern 226`), never by substring.
 - 🔴 **`NOASSERTION` does not mean "no licence"** — it means GitHub could not parse the file. Two of this
   pass's `NOASSERTION`/unparsed cases resolved cleanly when read by bytes (`intel/trends.md` pass 51 §7).
+
+## Pass 52 — the breach-notification plane: the agent-facing population is a per-jurisdiction DEADLINE ROUTER, and 8 of its best-looking cells are one owner's generated matrix
+
+**All rows below: licence read by bytes from `raw.githubusercontent.com` (15 filename variants incl. `.TXT`),
+URL re-verified ALIVE with `git ls-remote` after writing. 49/49 alive, 2/2 invented controls dead.**
+
+### The agent-facing tier that reads or files against a breach register
+
+| Agent / tool | Repo | Licence (verified) | ★ | What it actually does |
+|---|---|---|---|---|
+| NDPR/NDPA toolkit | [mr-tanta/ndpr-toolkit](https://github.com/mr-tanta/ndpr-toolkit) | **MIT** (1,089 B) | 11 | Nigeria Data Protection Act 2023: consent, DSR, breach duties. **Largest repo on the whole duty plane** |
+| Breach gazette | [slicedearth/breachgazette](https://github.com/slicedearth/breachgazette) | **MIT** (1,067 B) | 3 | "Public breach notification and regulatory record observatory" — the closest thing on the plane to a consolidator |
+| EDPB assistant | [NicklawAI/edpb-breach-notification-assistant](https://github.com/NicklawAI/edpb-breach-notification-assistant) | **Apache-2.0** (11,357 B) | 1 | EMEA Art. 33 notification assistant |
+| HIPAA GRC | [offsetsecurity/offset-abide](https://github.com/offsetsecurity/offset-abide) | **Apache-2.0** (11,357 B) | 2 | On-prem GRC for the HIPAA Security **and Breach Notification** Rules |
+| Morocco checker | [bx1mdhz/breach-notification-checker](https://github.com/bx1mdhz/breach-notification-checker) | **MIT** (1,069 B) | 1 | Checks whether a company domain appears in public breaches — **Morocco only** |
+| Korea PIPC actions | [pipeworx-io/mcp-kr-pipc-actions](https://github.com/pipeworx-io/mcp-kr-pipc-actions) | **MIT** | 0 | **MCP server** over the Korean PIPC's enforcement press releases — the only agent-protocol row on the plane |
+| ANPD filing (LATAM) | [ManoelVictorD/comunica-anpd](https://github.com/ManoelVictorD/comunica-anpd) | **MIT** | 0 | Builds the ANPD incident notice (LGPD art. 48, Res. CD/ANPD nº 15/2024). **Invisible to every English token** |
+| POPIA desk | [ElvisMonama/breachdesk](https://github.com/ElvisMonama/breachdesk) | ⛔ **none** | 0 | Breach register + response checklist on POPIA s.22 duties |
+| POPIA toolkit | [enternovate/gavaza](https://github.com/enternovate/gavaza) | **MIT** | 0 | Eight POPIA conditions, PAIA manual |
+| India DPDP SaaS | [asj07/rakshadpdp](https://github.com/asj07/rakshadpdp) | ⛔ **none** | 0 | DPDP Act 2023: consent, rights, breach register, audit evidence |
+| Multi-jurisdiction skill | [Felix-Artemis/global-data-breach-notification](https://github.com/Felix-Artemis/global-data-breach-notification) | ⛔ **none** | 0 | Assesses **deadlines** and individual-notice duties outside Mainland China. **The only pure determination agent — and it is unlicensed** |
+| SEC 8-K | [pemblabs/edgar-mod](https://github.com/pemblabs/edgar-mod) | ⛔ **none** | 3 | SEC breach notification off EDGAR |
+
+### 🔴 The eight rows that look like the plane's best tier and are a GENERATED MATRIX
+
+⚠️ **Do not import these as evidence of a permissive ecosystem.** They are **8 cells of a
+`{duty} × {stack}` Cartesian product** from one owner holding **910 repositories** — four created 2026-11-17, four
+on 2026-12-07. Each description cites a correct statutory hook, which is exactly why description-similarity
+farm detection fails on them (`R52-2`, `intel/trends.md` §3).
+
+| Cell | Repo | Licence | ★ | Clock it encodes |
+|---|---|---|---|---|
+| `laravel` × GDPR | [jeffersongoncalves/laravel-gdpr-breaches](https://github.com/jeffersongoncalves/laravel-gdpr-breaches) | MIT | 2 | **72 h** to the supervisory authority |
+| `filament` × GDPR | [jeffersongoncalves/filament-gdpr-breaches](https://github.com/jeffersongoncalves/filament-gdpr-breaches) | MIT | 3 | panel UI over the same register |
+| `laravel` × CCPA | [jeffersongoncalves/laravel-ccpa-breaches](https://github.com/jeffersongoncalves/laravel-ccpa-breaches) | MIT | 1 | California **§1798.82**, "without unreasonable delay" |
+| + 5 more | `filament-ccpa-`, `laravel-go-gdpr-`, `laravel-rust-gdpr-`, `laravel-go-ccpa-`, `laravel-rust-ccpa-` | MIT | 1 each | the remaining cells |
+
+🥇 **What is genuinely useful here is the IDEA, not the code: one adapter per jurisdictional clock behind one
+determination call.** That is `Pattern 230`. The farm proves the shape is buildable; it does not prove anyone
+has built it well.
+
+### 🔴 The agent-facing row that is NOT code
+
+`"breach notification" attorney general` returns exactly **1** repository and it is
+`kingfish2020/What-is-HIPAA-Compliance` — **a prose explainer with an external link, not software.** ⛔ **A 100%
+contamination rate on the token that reads like the plane's centre.** Cited here as a measurement, not as a tool.

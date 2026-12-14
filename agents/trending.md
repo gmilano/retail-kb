@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -10,6 +10,40 @@ updated: 2026-12-13
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+
+
+## 2026-12-14 — pass 52: the administrative register beats the risk-predicting one 9-on-plane to 7, a coined token beats a common noun by 137,922×, and 8 of the best-looking agent rows are one owner's generated matrix
+
+**Append-only. Newest section on top; everything below is history.**
+
+**The week's measurement.** Two adverse registers, consequence held constant. The **breach-notification**
+register (risk-predicting) returns **23** repos on its matched token with **7 of 10** on-plane. The
+**data-protection fine** register (purely administrative history) returns **17** with 🥇 **9 of 10** on-plane.
+**Ratio 1.35×, where `R51-1` predicted ≥5× in the other direction.** ⇒ **`R51-1` is REFUTED on its first
+independent test.**
+
+**What the agent-facing rows actually are.** Not one of them determines a deadline and files a notice
+end-to-end. The population splits into **filing adapters** (EMEA `edpb-breach-notification-assistant`
+Apache-2.0; LATAM `comunica-anpd` MIT, pushed **2026-12-13**, one day before this pass; Korea
+`mcp-kr-pipc-actions` MIT — **the only MCP server on the plane**) and **one unlicensed determination agent**
+(`Felix-Artemis/global-data-breach-notification`, which assesses deadlines across jurisdictions and ⛔ **has no
+licence**).
+
+🔴 **The warning of the week.** `"breach register"` returns **7** rows. Its entire **top 3**, and **3 of 7**,
+belong to one owner holding **910 repositories**, whose breach packages factor perfectly as
+`{gdpr, ccpa} × {laravel, filament, laravel-go, laravel-rust}` — **8 cells, 8 present**, four created
+2026-11-17 and four on 2026-12-07. Each description cites a correct statutory hook (GDPR Art. 33's 72 hours,
+CCPA §1798.82), which is exactly why description-similarity farm detection fails on it. **New detector:
+factor the NAMES** (`R52-2`).
+
+🥇 **The agent-shaped opportunity.** Three units of time in four regions — **72 clock hours** (EMEA),
+**30 calendar days + 15** (California SB 446, in force 2026-01-01), **3 BUSINESS days** doubled for small firms
+(Brazil Res. CD/ANPD 15/2024), **"without delay" + 72 h** (India, commencing ~May 2027). A single
+`deadline_days` field cannot represent it. `Pattern 230`.
+
+🔴 **And the token trap.** `"notifiable data breaches"` (Australia's own scheme name) = **2 repos, 2 of 2
+on-plane**. `notification` = **275,843 repos, 0 of 10 on-plane** — `ntfy`, `react-toastify`, `libevent`,
+`fsnotify`. **137,922×, with the on-plane density perfectly inverted.**
 
 
 ## 2026-12-13 — pass 51: five adverse tokens return five zeros, the whole agent population reads the PERMISSION, and the one repo that reads the PENALTY counts arrests per 10,000

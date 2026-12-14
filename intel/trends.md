@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -10857,3 +10857,410 @@ discriminator, no new exceptions.
 four positive controls still fire 4/4 with the two negative controls still inert**, so the fix provably did
 not weaken the gate. ⚠️ **Report a gate's controls AFTER its last change, never only before: a repair is
 exactly when a gate silently stops working.** **Noise series #209.**
+
+## Added 2026-12-14 (pass 52) — the retail data-breach notification plane: `R51-1` is REFUTED on its first independent test, because forward-looking utility is not the generator — WHO PAYS FOR CONSOLIDATION is
+
+**Plane.** Two adverse registers, consequence held constant, forward-looking utility the only free variable, exactly
+as pass 51's nomination specified. **Arm A** = mandatory **data-breach notification** registers (US state AG
+portals, DPA reporting). **Arm B** = published **data-protection administrative FINE** registers. Both adverse,
+both published, both about identifiable named parties, both read as a regulator web list or PDF. **Arm C** = the
+commodity/adversarial tier, carried as a third arm because `media` pass 101's exclusive pair both failed by
+presupposing the tier existed.
+
+`R51-1` predicted **A ≫ B** — a risk-predicting register carries the permissive supply, an administrative history
+carries almost none — with a stated kill condition. **It did not survive.**
+
+### 1. 🥇🥇🥇 `T52-1` / `R51-1` is REFUTED, and the administrative register is the one with the DEEPER tier
+
+**[measured]** `search/repositories`, `sort=stars`, quoted tokens, queries spaced 7 s:
+
+| Arm | Token | Repos | Top-10 on-plane |
+|---|---|---|---|
+| **A** | `"data breach notification"` | **23** | 7 of 10 |
+| **A** | `"breach notification"` | **86** | 8 of 10 |
+| **A** | `"breach register"` | **7** | 6 of 7 |
+| **A** | `"notifiable data breaches"` | **2** | **2 of 2** |
+| **A** | `"security incident notification"` | 2 | 1 of 2 |
+| **B** | `"gdpr fine"` | **17** | **9 of 10** |
+| **B** | `"gdpr fines"` | 14 | 9 of 10 |
+| **B** | `"data protection fine"` | 1 | 1 of 1 |
+| **B** | `"administrative fine" data protection` | 1 | 1 of 1 |
+| **B** | `"enforcement tracker" gdpr` | 1 | 1 of 1 |
+
+🔴 **The matched comparison — a quoted multiword token naming each register — is `23 : 17`, a ratio of 1.35×,
+against a predicted ≥5×.** And the on-plane clause fails far worse than the count: I predicted Arm B would show
+**≤1 of 10** on-plane and it shows **9 of 10**. The administrative-history register is not thin. It is the
+**denser** of the two.
+
+⚠️ **The ratio is boundary-sensitive and I publish both readings, because the boundary was fixed before
+searching** (`media` pass 101's `101-P5` lesson): matched 3-word-vs-2-word gives **1.35×**; Arm A's best token
+against Arm B's best gives **86 : 17 = 5.06×**, which scrapes the threshold. 🥇 **A rule that survives only on
+the looser of two pre-registered readings has not survived.** `R51-1` is refuted.
+
+### 2. 🥇🥇🥇 `T52-2` / `R52-1` The mechanism that replaces it: CONSOLIDATION ECONOMICS, readable off the repo shapes alone
+
+I read every on-plane description in both arms. **The two populations are not the same KIND of software, and
+that is the whole finding.** **[measured]**
+
+| Arm | What the on-plane repos ARE | Examples |
+|---|---|---|
+| **A** | **Collections, ETL and per-jurisdiction scrapers** — the tier never gets past acquisition | `kgrindal/state-breach-notifications` ("ETL pipline collecting US state AG data breach notification filings"), `donmarcolaureano/washington_state_data_breaches` (**one** state), `eth0izzle/data-breach-notifications` ("a collection"), `bx1mdhz/breach-notification-checker` (**Morocco** only) |
+| **B** | **Analyses, dashboards, datasets and a PREDICTION MODEL** — acquisition is already solved | `RMHogervorst/scrape_gdpr_fines` ("All the fines, all the companies"), `busera/mads__analyze_gdpr_fines`, `clearviewconsulting/GDPR_Fines`, `AlexHartmann00/GDPR-Fine-Prediction`, `dpfines/dpfines-app` ("Global database … analytics"), `jhjanicki/GDPR` |
+
+**Why.** Arm B has **one free consolidated aggregator and Arm A has none.** `enforcementtracker.com` is
+maintained by **CMS**, the international law firm — its imprint names the Berlin office — publicly accessible,
+updated hourly, with an annual *GDPR Enforcement Tracker Report* now in its seventh edition. **At least three
+Arm B repos name it as their source in their own description or README** (`Traiectum/gdpr-fines` says so
+outright). Arm A's equivalent does not exist: the notices are scattered across **~21 publishing US states** in
+incompatible formats, plus a different regime per country.
+
+🥇🥇🥇 **`R52-1`: the depth of an open tier on a published register is set by WHO PAYS FOR CONSOLIDATION, not by
+what the register says. If consolidation is SOLD, the open tier stalls permanently at ETL and never reaches
+analysis. If consolidation is DONATED, the open tier skips ETL entirely and starts at analysis. The register's
+content — adverse or positive, forward-looking or historical — is downstream of its SUPPLY CHAIN.**
+
+🥇🥇 **And this resolves `R101-1` from `media` instead of contradicting it — by splitting it in two.** `media`
+measured a plane where the decision shipped as a cheap **commercial** dataset and found open compliance supply
+≈ 0. Both halves are visible here **at once, on one plane**:
+
+- **Arm A — the decision is SOLD.** `RadarFirst` / Radar Privacy sells a *patented Breach Guidance Engine* that
+  maps notification law to **each US state plus federal and international rules**, maintains the law library
+  "prior to the enforcement date", and prices by quote. ⇒ **`R101-1` CONFIRMED**: permissive open supply for the
+  *determination* is ~0 and the open tier is stuck at acquisition.
+- **Arm B — the consolidation is DONATED.** A law firm gives the table away as marketing. ⇒ **`R101-1`
+  INVERTED**: open supply *blooms*, and it blooms in the analysis layer specifically.
+
+🥇 **So the variable in `R101-1` was never "is it commercial". It is "is the expensive step donated."** A free
+law-firm dataset and a quote-priced engine produce **opposite** open tiers from registers of identical legal
+character.
+
+### 3. 🥇🥇🥇 `T52-3` / `R52-2` A THIRD farm shape — the CARTESIAN PRODUCT — and both existing farm detectors miss it
+
+Obligation 11 from `media` pass 101 ("check for a generated-repo farm before publishing any niche-token
+population") fired, and what it caught is **larger than anything the fleet has recorded.** **[measured]**
+
+`"breach register"` returns **7** repositories. Its **entire top 3 by stars**, and **3 of 7 rows (43%)**, come
+from a single owner, `jeffersongoncalves`, whose account holds 🔴 **910 repositories.** The breach family
+factors perfectly:
+
+| | `laravel-` | `filament-` | `laravel-go-` | `laravel-rust-` |
+|---|---|---|---|---|
+| **`gdpr-breaches`** | ✅ 2★ | ✅ 3★ | ✅ 1★ | ✅ 1★ |
+| **`ccpa-breaches`** | ✅ 1★ | ✅ 1★ | ✅ 1★ | ✅ 1★ |
+
+**8 cells, 8 present.** The `gdpr`/`ccpa` × `laravel`/`filament` quadrant was created on **2026-11-17**, all four
+on one day; the `go`/`rust` ports on **2026-12-07**, all four on one day. The same owner carries the identical
+triplet on an unrelated duty (`laravel-gdpr-children`, `filament-gdpr-children`, `laravel-rust-gdpr-children`).
+
+🔴🔴 **Neither detector this fleet owns would have caught it.** `media`'s farm signature was **many owners, one
+paraphrased description, all pushed the same day** — this farm has **ONE owner**. Pass 51's `R51-2` platform
+cohort is detected by a **shared downstream target** — these have no shared target, and each description cites a
+real, correct statutory hook (GDPR Art. 33's 72 hours; CCPA **§1798.82**'s "without unreasonable delay").
+**Descriptions that are individually accurate defeat a description-similarity test.**
+
+🥇🥇 **`R52-2`: test the NAMES for a Cartesian product. If repository names factor cleanly into {duty} × {stack}
+with all or nearly all cells present, the population is GENERATED — whatever the owner count, whatever the
+description variety, however correct each description is.** One query (`user:<owner>`) and one factorisation.
+
+🔴🔴 **And the disclosure this costs us: this KB has already published cells of this farm THREE TIMES, from
+before the detector existed** — once in `compose/patterns.md`, once in `intel/market.md` prose, and 🔴 **once as
+an ENTIRE FIVE-ROW TABLE** in `intel/market.md` whose names factor as
+`{lgpd-minors, gdpr-children, us-privacy-minors, ccpa-minors} × {laravel, filament}`. **A whole regional finding
+was one owner's generated matrix presented as five suppliers.** All three sites are now annotated in place
+rather than deleted. ⚠️ **Any industry in this
+fleet that has published a `laravel-*` or `filament-*` compliance package as evidence of a permissive tier
+should re-run the factorisation test on its owner.**
+
+### 4. 🥇🥇🥇 `T52-4` My positive control FAILED, the defect was in the CONTROL, and pass 51's own prescribed fix is the bug
+
+Pass 51's obligation 2 was *"put a known-licence repository in every probe batch as a positive control"*. I did.
+🔴 **It returned `TOTAL=0` on a repository this KB already cites.** **[measured]**
+
+| Query form | Result |
+|---|---|
+| `laravel-gdpr-children jeffersongoncalves` (**pass 51's prescribed fix: name as free text**) | 🔴 **0** |
+| `laravel-gdpr-children` (name alone) | ✅ **4** |
+| `repo:jeffersongoncalves/laravel-gdpr-children` (single qualifier, no `OR`) | ✅ **1** |
+| `user:jeffersongoncalves gdpr` | ✅ 67 |
+
+🥇🥇 **Pass 51 diagnosed the wrong half of its own failure.** Its finding was that `repo:` batched with `OR`
+returns HTTP 422, and its fix was *"add the repository name as a free-text term."* But **adding the OWNER LOGIN
+as a free-text term silently zeroes the query**, because repository search matches free text against name,
+description and topics — **the owner login is not in that corpus**, so `AND`-ing it can never match. `repo:`
+used **singly** works perfectly. 🔴 **The bug was never the `repo:` qualifier; it was the `OR`. And the
+replacement advice fails in the ZERO direction, which is the dangerous one — it manufactures false absences.**
+
+🥇🥇🥇 **The general lesson, and it is the twin of `media`'s `R101-2`: A FAILED CONTROL IS ITSELF A MEASUREMENT
+AND MUST BE DIAGNOSED BEFORE IT IS BELIEVED.** A control that reads zero has two causes needing opposite
+responses — **a broken instrument** (discard the measurements) or **a broken control** (discard the control) —
+and the one-call separator is to re-run the control in **qualifier form** (`repo:owner/name`). Pass 51 taught
+that a disagreement between two instruments is evidence about the weaker one; this pass adds that **the control
+can be the weaker one.**
+
+⚠️ **Consequence for my own zeros:** every zero in this pass was re-certified after the repair against a
+control known to resolve, and **2/2 invented repositories were confirmed DEAD** by `git ls-remote` while
+**49/49 published ones were confirmed ALIVE**.
+
+### 5. 🥇🥇 `T52-5` Licence metrology: 13 MIT lengths, a TITLELESS licence file, and media's GPL constant is contradicted twice in one batch
+
+**30 repositories probed by bytes** over `raw.githubusercontent.com` across `main`/`master`/`develop` and **15
+filename variants including `.TXT`, `.MD` and `.Txt`** (`media` pass 101's obligation 8). **[measured]**
+
+🥇 **MIT spans 13 DISTINCT byte lengths: 1,062 · 1,067 · 1,068 · 1,069 · 1,071 · 1,074 · 1,075 · 1,076 · 1,077
+(×2, different hashes) · 1,080 · 1,088 · 1,089 · 1,095** — a 33-byte span. **Two titles are in use**
+(`MIT License` and `The MIT License (MIT)`), and `wKovacs64/pwned` carries its licence at **`LICENSE.txt`**,
+which the case-variant path list was added for.
+
+🔴🔴 **`sylius/Sylius` (8,580★) is the decisive counter-example to pass 51's own obligation 1.** Its `LICENSE`
+is **1,068 B of bare MIT text with NO TITLE LINE AT ALL** — first non-blank line is
+`Copyright (c) 2011-2023 Paweł Jędrzejewski`, second is `Permission is hereby granted, free of charge, to a…`.
+The GitHub badge says **MIT**. ⇒ **"Adjudicate by the first title line plus the Version line under it" is a real
+improvement on a substring, and it is STILL WRONG — it reports no licence on a titleless file.** 🥇 **The only
+discriminator that worked on all 30 files is the OPERATIVE GRANT CLAUSE** (`Permission is hereby granted, free
+of charge` for MIT; `Version N, <date>` under a GNU/Apache title for the rest). **Adjudicate by the GRANT, not
+by the title.** And `media`'s guard holds a third time: **a badge/probe disagreement is evidence about the
+probe.**
+
+🔴🔴 **GPL-3.0 is not a constant, and the figure this KB publishes ABOUT ITSELF is wrong.** `media` pass 101
+stated *"GPL-3.0 = 35,149 B on 4/4 files"*, and **retail's own `intel/market.md` line 12778 publishes the same
+35,149 B from pass 51.** I measure **35,128 B** (`donmarcolaureano/washington_state_data_breaches`) and
+**35,148 B** (`RUB-SysSec/GDPR-fines` and `dpfines/dpfines-app`, identical `sha256₁₂ 8b1ba204bb69`).
+**Neither is 35,149.** 🥇 **This is not a cross-industry disagreement any more — it is a self-contradiction
+inside one KB, which is the strongest possible form of the finding.** ⇒ **sixth industry confirming raw length is not a licence test**, and the fleet should
+stop publishing any licence byte-length as a constant.
+
+| Licence | Lengths measured here | Fleet's published figure | Verdict |
+|---|---|---|---|
+| GPL-3.0 | **35,128** · **35,148** | 35,149 (`media` **and retail's own pass 51**), 35,147 (`healthcare`) | 🔴 no constant exists |
+| **LGPL-3.0** | **43,529** (`odoo/odoo`) | **43,529** (retail pass 51) | 🥇 **reproduced EXACTLY across passes** |
+| AGPL-3.0 | **34,522** (`espocrm`, at `LICENSE.txt`) | 34,520 (`media`) | 🔴 off by 2 |
+| CC-BY-SA-4.0 | **20,138** (`claudinec`) | 20,137 (`media`) | 🔴 off by 1 |
+| BSD-3-Clause | **1,561** (`saleor`) · **1,627** (`spree`) | 1,523 / 1,526 (`media`) | 🔴 two more lengths |
+| Apache-2.0 | **11,357** (3×, same hash) · **11,905** (`apache/ofbiz-framework`) | 11,357–11,360 (`media`) | ⚠️ OFBiz appends **548 B** of third-party notices to the same licence |
+
+### 6. 🥇🥇 `T52-6` Two commerce-platform licences the secondary press has WRONG, resolved by reading the file
+
+Vendor and comparison blogs disagreed on both. **Reading the bytes settles both, and both answers matter to a
+studio that would build on them.** **[measured]**
+
+- 🔴 **`vendure-ecommerce/vendure` is NOT "MIT-licensed core".** `LICENSE.md` (1,860 B) states the software is
+  *"available under two different licenses"* — **GPLv3 as Vendure Community Edition**, or the **Vendure
+  Commercial License** — and that *"the default Vendure license, without a valid Vendure Commercial License
+  agreement, is the Open-Source GPLv3 license."* There is a **§7 additional permission** in
+  `plugin-exception.txt` letting **plugins** ship under a different licence. ⇒ **Core is copyleft; your plugin
+  is not.** That carve-out is the whole integration story and no secondary source stated it.
+- 🔴 **`odoo/odoo` is LGPL, not permissive.** `LICENSE` (43,529 B) opens *"For copyright information, please see
+  the COPYRIGHT file."* and then *"Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE…"*. ⇒ The KB's
+  single most-cited retail vertical is **LGPL-3.0**, which constrains how a studio links against it.
+  🥇🥇 **And this is the one licence length in the whole fleet that REPRODUCED: 43,529 B here, and 43,529 B
+  measured independently by retail pass 51.** ⇒ **The honest version of the metrology rule is sharper than
+  "length is meaningless": a length can CORROBORATE an identification made by the grant clause, but it can
+  never MAKE one — because GPL-3.0 reproduced at three different values in the same batches.**
+
+### 7. 🥇🥇 `T52-7` / `R35-2` holds in a fourth industry, at the largest ratio this KB has recorded
+
+**[measured]** The coined statutory term against the common noun, same plane, same hour:
+
+| Token | Kind | Repos | Top-10 on-plane |
+|---|---|---|---|
+| `"notifiable data breaches"` | **coined** (Australia's own scheme name) | **2** | **2 of 2 — 100%** |
+| `notification` | common noun | 🔴 **275,843** | **0 of 10** |
+
+**137,922×**, and the on-plane density is perfectly inverted. The common-noun top ten is `ntfy` (36,083★),
+`react-toastify` (13,436★), `toastr`, `libevent` ("Event notification library"), `fsnotify` — **not one row has
+anything to do with a legal duty.**
+
+🥇 **And `breach` behaves the same way inside Arm C: 15,738 repos, and 2 of the top 10 are not about data
+breaches at all** — `spolu/breach_core` (5,359★) is **a web browser written in JS**, and `aweary/react-perimeter`
+(1,040★) is a **UI library** about an element's perimeter being "breached". ⚠️ **A buyer sizing this plane off
+the word `breach` would be wrong by three orders of magnitude.**
+
+### 8. 🥇 `T52-8` / `52-P2` The third arm earned its place: the commodity tier is 393× both duty tiers combined
+
+| Arm | Token | Repos | Character |
+|---|---|---|---|
+| **C** | `breach` | **15,738** | contaminated; OSINT/credential tooling dominates |
+| **C** | `"have i been pwned"` | **797** | **9 of top 10 MIT** — the healthiest permissive tier on the plane |
+| A+B | matched duty tokens | **40** | — |
+
+**C ÷ (A+B) = 15,738 ÷ 40 ≈ 393×.** 🥇 **The money is in telling a consumer their data leaked — not in telling
+a regulator.** `interplains/Zero-Breach-Toolkit` **5,516★ Apache-2.0**, `khast3x/h8mail` 5,429★ (NOASSERTION),
+`hmaverickadams/breach-parse` 2,170★ (no licence). **And the adversarial/commodity tier here is not hostile to
+the duty — it is the duty's consumer-facing mirror**, which is new: in `media` the large arm *defeated* the
+mandate; here it *serves the data subject the mandate was written for*.
+
+🥇 **The third arm also prevented the failure mode it was carried for.** Had I run A-versus-B alone, the honest
+report would have been "two thin tiers, 23 and 17". With C, the finding is that **both duty tiers are
+rounding errors against the consumer-notification market**, which is the fact a studio actually needs.
+
+### 9. `T52-9` The regional census — 4/4 searched, and LATAM is NOT zero, found only in Portuguese
+
+Pass 51's obligation 6 (`G51-5`) was to run the census in the region's own language, **both halves**, before
+publishing a regional zero. Pass 51 ran only the `WebSearch` half and published an English-token zero. **I ran
+both halves, and it changed the answer.** **[measured]**
+
+| Region | Statutory clock | Public register? | `search/repositories`, own language | On-plane |
+|---|---|---|---|---|
+| **EMEA** | GDPR Art. 33 — **72 hours** to the supervisory authority | fines: **yes** (CMS, donated). breaches: **no consolidated one** | `"sanciones" AEPD proteccion datos` = **0**; `"gdpr fine"` = 17 | 9 |
+| **North America** | California **SB 446**, in force **2026-01-01** — **30 calendar days** from discovery, **+15 days** to send the AG a copy at ≥500 residents | **~21 of 50 states** publish | `"data breach notification"` = 23 | 7 |
+| **APAC** | India DPDP Rules — preliminary notice *"without delay"* **+ 72 h** detailed report; Australia NDB — assessment window | Australia: **yes** (OAIC statistics) | `"notifiable data breaches"` = **2**; `"administrative fine" data protection` = 1 | 3 |
+| **LATAM** | Brazil **Res. CD/ANPD nº 15/2024** — **3 BUSINESS days**, **+20 business days** for complementary information, **doubled** for small agents | 🔴 **NO** — the incident register is **INTERNAL**, kept **5 years** | `"incidente de seguranca" ANPD LGPD` = **1** | **1** |
+
+🥇 **The LATAM row is the obligation paying for itself in one query.** `ManoelVictorD/comunica-anpd` — **MIT,
+pushed 2026-12-13, one day before this pass** — *"Monta a comunicação de incidente de segurança à ANPD (LGPD
+art. 48, Res. CD/ANPD nº 15/2024)"*. **It is invisible to every English token on this plane.** The Spanish
+tokens (`"notificacion de brechas" datos personales`, `LGPD ANPD incidente dados pessoais`) returned **0**, so
+LATAM is **one repository, in Portuguese, for Brazil only** — a measured thin region, not an unsearched one.
+
+🔴 **And Brazil is the structural case for `R52-1`: there is no public register to read, so there can be no
+reader tier — only the single filer-side tool above.** An absent register is a harder emptiness than an
+unconsolidated one.
+
+### 10. 🥇🥇 `T52-10` A fourth cause of an empty plane: the register was TAKEN OFFLINE because anyone could write to it
+
+Pass 92 found emptiness from *mutually useless* artefacts; pass 100 from *near-identical* ones; `media` pass 101
+from *four incompatible retention duties*. **This plane adds a fourth, and it is the most concrete: the register
+was withdrawn because it could not authenticate its own submitters.**
+
+**Maine's public breach database was taken offline on 2026-06-12** after fraudulent notices were filed in the
+names of **Discord** (claiming 10 million affected) and **VRChat** (claiming 2.4 million). The office confirmed
+that **anyone could submit a notice and have it published without verification** — submissions went **straight
+to the public database**. Filing still works; **the public database remains offline**, and past notices must be
+requested from the consumer-protection division.
+
+🥇🥇 **The lesson for the engagement, not just the census: a register's downstream utility is capped by its
+WRITE path, not its read path.** Maine's was the most convenient breach list in the US to scrape, and it was
+**auto-publishing unauthenticated claims about named third parties**. 🔴 **Any Arm A reader built before
+2026-06-12 ingested fabricated rows about two real companies and had no way to tell.** ⛔ **Design rule: never
+treat a self-filed public register as an authenticated fact about the named party — carry the filer's identity
+and verification state as a field, or do not carry the row.**
+
+### 11. 🔴 `T52-11` A legal-sounding token that returns no code at all, and the long-query zero reproduced twice
+
+Pass 51's obligation 5 was to check that a legal-sounding token returns **code**. **[measured]**
+`"breach notification" attorney general` returns exactly **1** repository, and it is
+`kingfish2020/What-is-HIPAA-Compliance` — **a prose explainer with an external URL in its description, not
+software.** ⇒ **1 of 1 rows is non-code: a 100% contamination rate on a token that reads like the plane's
+centre.**
+
+**The long-query zero (`52-P10`) reproduced twice:**
+`"open data portal scraper breach notification attorney general"` (9 words) = **0** while `notification` =
+**275,843**; and `"data breach notification" california` = **0** while `"data breach notification"` = **23**.
+🥇 **The second one is the more useful: adding ONE accurate free-text term to a 3-word quoted token that returns
+23 rows drives it to zero.** The duty is Californian; the word "california" is simply not in those
+repositories' searchable text.
+
+### 12. 🔴 `T52-12` Gaps — what was searched and what was missing
+
+| id | Gap | Consequence |
+|---|---|---|
+| `G52-1` | 🔴 **No primary regulator read in this pass — NINTH consecutive pass.** `eur-lex.europa.eu` does not resolve; I did not reach `oag.ca.gov`, `gov.br/anpd` or `oaic.gov.au` either | Every statutory clock in §9 is **secondary-sourced**. The Brazilian 3-business-day figure and the Californian 30+15 structure are each carried by multiple independent secondary sources, but **not one was read in primary form** |
+| `G52-2` | ⚠️ **India's DPDP rule number conflicts across sources — Rule 7 vs Rule 8** for the same duty | **Do not cite the rule number.** Same defect shape as `media`'s Brazilian bill-number conflict (`G101-5`) |
+| `G52-3` | ⚠️ India's 72-hour duty is reported as **not yet in force**, commencing ~**May 2027** | An APAC engagement today prepares for it; it does not comply with it |
+| `G52-4` | ⚠️ **Fine-total figures conflict**: one secondary source cites **€7.59 bn / 3,409 fines** as of 2026-11-02 from the CMS tracker; the tracker's own homepage shows **3,195** actions | Cite the register, not the aggregate. Both numbers cannot be right |
+| `G52-5` | ⚠️ **"Only 21 states maintain publicly accessible breach databases"** rests on a **single** secondary report | The ~21 figure drives §2's consolidation argument, so the argument is **directionally** safe (scattered ≫ one table) but the count is not citable |
+| `G52-6` | 🔴 **No retail-specific breach-register figure exists.** OAIC's sector breakdown names health as its top sector; no source gives a retail row | Retail's share of either register is **unmeasured**, in all four regions |
+| `G52-7` | ⚠️ Maine's database status after 2026-06-12 is **unconfirmed**; sources from mid-June said no return timeline | Treat as offline; re-check before relying on it |
+| `G52-8` | ⚠️ `enforcementtracker.com` **free access is inferred**, not read off a pricing statement; older third-party pages mis-credit the tracker to **Baker McKenzie** | The donation mechanism in §2 is strongly supported but the word "free" is inferred |
+
+### 13. 📌 Nomination for pass 53 — test `R52-1` where consolidation is DONATED BY THE REGULATOR ITSELF, and I am naming the shape, not the duty
+
+**`R52-1`** — *the depth of an open tier is set by who pays for consolidation; sold ⇒ stalls at ETL, donated ⇒
+starts at analysis* — is this pass's strongest claim. It refutes `R51-1`, absorbs `R50-1`'s and `R51-1`'s planes
+as cases where consolidation happened to be cheap, splits `media`'s `R101-1` into its two halves, and is read
+off the repository SHAPES rather than their counts, which is a different and harder-to-fake kind of evidence.
+
+🔴 **But both of its arms were measured on ONE plane, and the donor in the positive arm is a LAW FIRM doing
+marketing. One donor, one motive.**
+
+🥇 **The decisive shape for pass 53: a retail duty where the REGULATOR ITSELF publishes the consolidated
+machine-readable table — one official bulk download or API covering every obligated party — against a second
+retail duty of comparable scope where the same facts exist only as per-jurisdiction filings.** Consolidation
+cost is then held at **zero in one arm and high in the other**, with no private donor in either, and
+`R52-1` predicts **the regulator-consolidated arm carries an ANALYSIS tier while the scattered arm carries only
+ETL.** 🔴 **If the scattered arm shows the analysis tier, or the consolidated arm never gets past ETL, `R52-1`
+is dead and the generator is something neither pass has named.**
+
+⚠️ **Nine method obligations, each of which cost this pass something concrete:**
+
+1. 🔧🔧🔧 **Adjudicate a licence by its OPERATIVE GRANT CLAUSE, never by the title line** (§5). `sylius/Sylius`
+   (8,580★) has **no title line at all** and is MIT; pass 51's title-plus-version rule reports it as unlicensed.
+2. 🔧🔧🔧 **NEVER add an owner login as a free-text search term** (§4). It is not in the searchable corpus and it
+   silently returns **0**. Use `repo:owner/name` **singly** — the HTTP 422 was caused by the `OR`, not by
+   `repo:`. Pass 51's prescribed fix is the bug.
+3. 🔧🔧🔧 **Diagnose a FAILED CONTROL before believing it** (§4). It has two causes needing opposite responses —
+   broken instrument or broken control — and the separator is one call in qualifier form.
+4. 🔧🔧🔧 **Factor repository NAMES for a Cartesian product** (§3). `{duty} × {stack}` with all cells present is
+   a generated farm regardless of owner count or description quality. One owner here holds **910 repos** and
+   supplied the entire top 3 of a niche token.
+5. 🔧🔧 **Publish BOTH readings when a ratio is boundary-sensitive, and treat survival on only the looser one as
+   refutation** (§1).
+6. 🔧🔧 **Carry the third arm.** It converted "two thin tiers" into the 393× fact a studio needs (§8).
+7. 🔧🔧 **Run the census in the region's own language, BOTH halves** (§9). It turned a LATAM zero into one real
+   MIT repository pushed the day before the pass.
+8. 🔧 **Stop publishing licence byte-lengths as constants** (§5). GPL-3.0 came back **35,128** and **35,148** in
+   one batch against the fleet's **35,149**.
+9. 🔧 **Treat a self-filed public register as unauthenticated** (§10). Maine auto-published fake breach notices
+   about Discord and VRChat until it was withdrawn.
+
+⚠️⚠️ **AND THE META-LESSON, HONOURED FOR THE TWELFTH CONSECUTIVE PASS: NOMINATE THE LAW, NOT THE EXAMPLE.**
+`media` pass 101 nominated **tax-rate / place-of-supply determination**; that is retail **pass 39** and was
+already on two prior do-not-re-measure lists. The collision grep is recorded in the sealed envelope **§0**, so
+the envelope proves the check happened **before** the plane was chosen. I honoured the **law** (`R101-1`, split
+in §2) and changed the **example**.
+
+**Do not re-measure** breach notification / DP fine registers (this pass), licensed-trade/liquor registers (51),
+food hygiene disclosure (50), franchise disclosure (49), cosmetic safety/INCI (48), allergen declaration (47),
+warranty terms (46), hallmarking (45), textile fibre composition (44), deforestation/EUDR (43), tariff/HS (42),
+substances (35, 41), sanctions (40), tax rates (39), net quantity (38), reviews (37), product identification
+(36), fiscal interchange/agentic commerce (34), front-of-pack (33), DPP/data carrier (32), total price (31),
+auto-renewal (30), repair (29), pre-market registers **incl. EPREL** (28), forced labour (27), POS credit (26),
+trader traceability (25), occupancy (24), trade funds (7, 23), environmental claims (22), food benefit (21),
+payments (20), ORC (19), recalls (18), metrology (17), stored value (16), landed cost (15), fiscal till (14),
+age-restricted sales (13), accessibility (12), labour (11), EPR (10), search (9), fresh food (8), fulfilment
+(6), price (5), returns (4), retail media (3), store (2) or product data (1). **Noise series #210.**
+
+### 14. `T52-14` Envelope scoring — 6 HIT / 3 FAIL / 4 HALF, id by id, signed errors printed
+
+Sealed **6,362 B / `sha256₁₂ 69cc8bd69b35` / 2026-12-14T00:36Z**, before the first `WebSearch` **and** the first
+`search/repositories`, copy written outside the repository and re-verified **byte-identical with `cmp`**.
+
+| id | Prediction | Outcome | Signed error / note |
+|---|---|---|---|
+| `52-P1` A | 15–150 repos, ≥3 of top 10 on-plane | ✅ **HIT** | 23; **7** of 10 |
+| `52-P1` B | 0–15 repos, ≤1 of top 10 on-plane | 🔴 **FAIL** | **17** (+13% over the cap) and **9** of 10 on-plane — wrong by **9×** on the clause that mattered |
+| `52-P1` call | A > B, ratio ≥5× ⇒ `R51-1` survives | 🔴 **FAIL** | matched **1.35×**; loose 5.06×. ⇒ **`R51-1` REFUTED** |
+| `52-P2` | C ≥10,000 and C ÷ (A+B) ≥100× | ✅ **HIT** | 15,738 and **393×** |
+| `52-P3` | Arm A's largest is NOT compliance software, ≥500★ | 🔴 **FAIL** | largest is **11★** and it **IS** compliance software (`ndpr-toolkit`). **−45.5×**, and both clauses wrong |
+| `52-P4` | Non-OSI-or-absent floor ≥40% | ✅ **HIT** | **9 of 16 = 56.3%** across both arms' on-plane rows |
+| `52-P5` | `R101-1` applies: ≥1 commercial vendor, deadline supply ≤2 repos | ✅ **HIT** | **RadarFirst** sells the determination, quote-priced; genuine non-farm permissive deadline repos **≤1** |
+| `52-P6` | LATAM 0 on-plane **and** ≥1 market with no public register | ⚠️ **HALF** | 🔴 zero **FALSIFIED** — 1 MIT repo, Portuguese only. Brazil's no-public-register clause **HIT** |
+| `52-P7` | ≥2 MIT lengths; batch positive control resolves | ⚠️ **HALF** | **13** lengths ✅; 🔴 the control **FAILED** and had to be repaired — which produced §4 |
+| `52-P8` | 0 real placeholders; >0 inert; 4/4 controls after last change | ✅ **HIT** | see §15 |
+| `52-P9` | ≥1 legal-sounding token returns non-code in top 3 | ✅ **HIT** | **1 of 1** rows non-code — a 100% rate |
+| `52-P10` | 4+-word query = 0 where 2-word subset ≥100 | ✅ **HIT** | 9-word = 0 vs `notification` 275,843; **reproduced a second time** at 3-words-plus-one |
+| `52-P11` | Farm check run; none found, or it is the entire population | ⚠️ **HALF** | 🔴 farm **FOUND**, **910 repos**, but **43%** of the token — not the entire population |
+| `52-P12` | ≥4 distinct deadlines, **no two identical** | ⚠️ **HALF** | 4 distinct shapes ✅ (72 h · 30 cal. days +15 · 3 business days · "without delay"); 🔴 **India's 72 h is IDENTICAL to GDPR's** — "no two identical" fails |
+
+⚠️ **Both numeric misses went in OPPOSITE directions this time** — `52-P1` B over-shot (+13%), `52-P3`
+under-shot by **45.5×** — which **breaks** the fleet's three-pass run of over-estimates and confirms `media` pass
+101's instruction: **retire "state it low", publish the signed error.** 🥇 **And the two most valuable results
+are both FAILURES again, for the second consecutive pass: `52-P1` refuted `R51-1` and produced `R52-1`, and
+`52-P7`'s half-failure produced the control-diagnosis rule in §4.**
+
+### 15. `T52-15` Hygiene — the separator-aware gate, controls exercised AFTER the last change
+
+Pass 51's obligation 7: keep the placeholder gate **separator-aware** and **re-exercise its controls after the
+last change**, because a repair is exactly when a gate silently stops working.
+
+**Adjudication is STRUCTURAL, by position:** a marker is data only if it **fills a table cell** or is
+**substantially the whole line**; a pipe row followed by a `|---|` separator occupies a **header slot**, which is
+not a data slot; markers inside code spans and in meta-discussion of the gate are inert.
+
+I reproduced the fleet's vacuity bug once more as a negative control: **`grep -cE '\b(to ?do:)\b'` against a
+literal `TODO:` returns 0**, because `:` is not a word character and the trailing `\b` demands a boundary that
+cannot exist. **That regex shape is still unusable and still reports clean files vacuously.**
+
+**Pass 52 final, controls run after the last edit to the gate: 0 real placeholders, 4/4 positive controls fire,
+2/2 negative controls inert, and the two legitimate Spanish-era table headers in both trending files remain
+correctly exonerated.** **Noise series #210.**
