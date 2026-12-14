@@ -12,6 +12,68 @@ updated: 2026-12-14
 
 
 
+## 2026-12-14 — pass 53: a `main`/`master`-only licence probe returns FALSE ABSENCE on Odoo, Bagisto, WooCommerce and ERPNext, because their default branch is `20.0`, `2.5`, `trunk` and `develop`
+
+**Append-only. Newest section on top; everything below is history.**
+
+**The week's measurement is an instrument repair, and it is worth more than the repository census.** Pass 52's
+`P52` retired path-guessing in favour of **root-tree listing** — correctly. This pass ran `P52` against 30
+repositories and found that the recipe is right in principle and **defective in four specific places**, each of
+which changed a published licence verdict.
+
+🔴 **1. The branch axis, which no prior pass named.** `P52` resolves a path but assumes a ref. **8 of ~30
+repositories in this pass have a default branch that is neither `main` nor `master`:**
+
+| Repo | ★ | Default ref | Verdict under a `main`/`master` probe |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | 56,481 | 🔴 **`20.0`** | false absence → actual **LGPL**, 43,529 B |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 42,132 | `develop` | false absence → actual **GPL**, 35,149 B |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,707 | `develop` | false absence → actual 🥇 **MIT**, 1,402 B |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | 28,538 | 🔴 **`2.5`** | false absence → actual **MIT**, 1,078 B |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | 10,633 | `trunk` | false absence → actual **GPL**, 19,288 B |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | 9,283 | `develop` | false absence → **still unresolved**, 383 B stub |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1,183 | `trunk` | false absence → actual **Apache-2.0**, 11,906 B |
+| [openfoodfacts/openfoodfacts-python](https://github.com/openfoodfacts/openfoodfacts-python) | 480 | `develop` | false absence → **MIT by `pyproject.toml` only** |
+
+🔧 **The one-call fix: `git ls-remote --symref <url> HEAD` before any path or tree probe.**
+
+🔴 **2. `grep -iE 'lic'` matches `public`.** `P52` step 1 greps tree names for `lic|copy|legal`; the substring
+`lic` is inside **pub·lic**. On `ptc123456/OrganicScope` the root tree's only "match" was the `public/`
+**directory**, which the probe then fetched as a licence and scored as a 14 B stub. Three more repos
+(`bagisto`, `Norsninja/dog-food-nutrition-calculator`, `SirAllap/pawcook`) listed `public` alongside a real
+`LICENSE`. 🔧 **Anchor on licence-shaped basenames; exclude directories.**
+
+🔴 **3. Reading the FIRST tree match picks the wrong file, and once it is dangerous.** Alphabetical order gave:
+**`ENTERPRISE-LICENSE.md` over `LICENSE`** on Medusa 🔴 (a studio would conclude a 37,707★ MIT platform is
+enterprise-licensed), `COPYRIGHT` over `LICENSE` on Odoo and Open Food Facts server, `TRADEMARK_POLICY.md` over
+`license.txt` on ERPNext, and `.header-stamp-osl3-license.txt` over `LICENSE.md` on PrestaShop. 🔧 **Rank
+candidates; treat `ENTERPRISE-*`, `TRADEMARK*`, `*-3rd-party*`, `*-DATA.md` and dotfiles as non-canonical.**
+
+🔴 **4. `P52` step 3's identity grep matches inside ordinary words.** The token `ISC` occurs in **disclose**, so
+`DickinsonCollege/FarmData2` — whose grant is **Creative Commons**, not an OSI software licence — was reported
+as **ISC**. 🔧 **Identity comes from the operative grant clause, never a short token.**
+
+✅ **And `P52`'s own warning reproduced 17 times out of 17.** It said `$(curl …)` strips the trailing newline and
+reads one byte low. Every length my first probe produced was **exactly 1 B low** — except
+`openfoodfacts/openfoodfacts-dart`, whose file ends in `.` with **no trailing newline** and measured exact.
+🥇 **So the defect is CONDITIONAL on a trailing newline, which means you cannot repair old numbers by adding
+one. Re-measure or publish nothing.**
+
+**Licence metrology, this pass, all by `curl -o` + `stat -c%s`:** **12 distinct MIT lengths** (1,056 · 1,064 ·
+1,065 · 1,066 · 1,068 · 1,069 · 1,072 · 1,076 · 1,078 · 1,080 · 1,131 · 1,402); **5 distinct Apache-2.0**
+lengths spanning 561 B (11,345 · 11,357 · 11,414 · 11,431 · 11,906); AGPL **34,523** and **35,673**; GPL-2
+**19,288**; GPL-3 **35,149**; LGPL **43,529**; BSD **1,562** and **1,628**; CC0 **7,048**; CC-BY **2,709**.
+
+🥇 **The fingerprint rule, tightened.** `Tlayem/us-organic-certification-panel` and
+`Tlayem/organic-churn-explorer` are **byte-identical** (1,080 B / `730e2d3ab1ed`) ⇒ shared upstream, exactly as
+`P52` step 5 predicts. 🔴 **But the two AGPL files are both 34,523 B with DIFFERENT hashes** — so a length
+collision proves nothing. **The hash is the fingerprint; the length never was.**
+
+⚠️ **One secondary-source number wrong by ~2,000×.** An aggregator lists "Open Mercato" as an MIT ERP/CRM at
+**~1,964★**. `repo:openmercato/openmercato` → **HTTP 422, does not exist**; the only real `open-mercato`
+repositories have **0★**. **No aggregator star count is published in this KB again.**
+
+
 ## 2026-12-14 — pass 52: the open tier on one register starts at ETL and on the other at ANALYSIS, and the only difference is that a law firm donated the table
 
 **Append-only. Newest section on top; everything below is history.**

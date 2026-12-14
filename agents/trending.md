@@ -12,6 +12,57 @@ updated: 2026-12-14
 
 
 
+## 2026-12-14 — pass 53: the only agent on earth that reads a 51-state retail filing duty was built two days ago by a six-repo farm, and the duty's own name returns zero
+
+**Append-only. Newest section on top; everything below is history.**
+
+**The week's measurement.** Pass 52 nominated a shape: *a regulator-consolidated register against a
+per-jurisdiction-filing duty of comparable scope.* Arm A = **organic certification** (USDA Organic INTEGRITY —
+official monthly snapshots **plus a keyed REST API**). Arm B = **US state-by-state feed and pet food
+registration** (~50 filings, no national table).
+
+🥇 **Arm A carries four ANALYSIS-tier agents.** A 2017–2026 operation-spell **panel dataset** (MIT), an
+**enforcement analysis**, a **choropleth map** of currently-certified farms, and an **R package** for tidying
+the operations data. That is not ETL — it is research built on top of a donated format.
+
+🔴 **Arm B carries ZERO, and the way it reaches zero is the finding.** The duty's own name,
+`"pet food registration"`, returns **0 repositories**. The token `AAFCO` returns **14**, and:
+
+- **8 of the top 10 read the AAFCO NUTRIENT PROFILE** — a single published table — not the registration duty.
+- 🔴 **2 of the top 10 are the wrong AAFCO entirely:** `markreidvfx/aafcompare` (MIT) and `kakarotbpo/aafconform`
+  compare **AAF files** — *Advanced Authoring Format*, video post-production.
+- 🔴🔴 **Exactly ONE repository touches the 51-state registration duty, and it is MANUFACTURED.**
+  `gjsdly1-star/pet-food-aafco-compliance-kit` (MIT, 0★, pushed **2026-12-12**) advertises a "51-state
+  registration snapshot". Its owner holds **6 repositories, all pushed the same day, all MIT, all "Free {X}
+  calculator"** — Section 179 depreciation, countertop slab layout, final pay deadlines, import landed cost,
+  craft-fair booth pricing. 🥇 **The "all 51 US jurisdictions" phrasing is reused verbatim in the PAYROLL repo.
+  It is a farm template, not a researched consolidation.**
+
+🥇 **So the open tier on the scattered arm does not stall at ETL as `R52-1` predicted — it NEVER STARTS.**
+`R52-1` survives on its mechanism and **fails on its count proxy**, and that failure is worth more: the raw
+counts said 3 (Arm A) against 14 (Arm B), i.e. the *wrong direction by 4.7×*, purely because an acronym
+collision and a different limb of the same standard inflated Arm B. ⚠️ **A repository count is not a measure of
+tier depth. Read the descriptions or publish the wrong sign.**
+
+**The agent-facing row actually worth having**, and it reads the profile rather than the register:
+`openanimalnutrition/animal-nutrition-ig` (**CC0-1.0**, 7,048 B) — a **FHIR R5 Implementation Guide** verifying
+animal-diet adequacy against **NRC, AAFCO and FEDIAF** on a common basis. A standards artefact in a tier that
+otherwise contains calculators.
+
+🔴 **And a farm on the OTHER arm too, which supplied the top of a loose token.** `dungnotnull` holds **660
+repositories** on the `{topic}-agent-skill` template, spanning beekeeping, patent FTO, construction PM, tycoon
+game economies, PCB review and perfume formulation. Its two organic rows (5★ and 4★) were the **top two
+non-spam results** of `usda organic`. ⚠️ **Two farms in one pass, on both arms.**
+
+🥇 **But the farm heuristic itself needed fixing, and the counter-example is in the same census.** `Tlayem`
+holds 8 repositories that are *also* a Cartesian product — `{USDA administrative dataset} × {spell-panel
+method}` — and is **not a farm**: it is a genuine agricultural-economics researcher with a working paper and a
+replication package. 🔴 **Pass 52's obligation 4 ("`{duty} × {stack}` with all cells present is a farm
+regardless of owner count") would have FALSELY condemned the best artefact on the plane.** The discriminator is
+**domain coherence**: a farm spans *unrelated domains with one template*; a specialist spans *one domain with
+many methods*. See `Pattern 236`.
+
+
 ## 2026-12-14 — pass 52: the administrative register beats the risk-predicting one 9-on-plane to 7, a coined token beats a common noun by 137,922×, and 8 of the best-looking agent rows are one owner's generated matrix
 
 **Append-only. Newest section on top; everything below is history.**

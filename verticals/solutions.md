@@ -2787,3 +2787,48 @@ studio's own code proprietary.
 ⚠️ **None of these systems knows what the notification deadline is, and none of them should.** The clock is a
 function of (jurisdiction of the data subject × record count × data categories × discovery date) — not of the
 platform. That is `Pattern 230`.
+
+## Pass 53 — verticals: the platforms that can carry a product-authorisation layer, and the register each one would have to read
+
+**The customisable systems a Globant engagement would actually extend**, with the licence read rather than
+badged (full metrology in `repos/foundations.md`):
+
+| Platform | Role | Licence — READ | Default ref ⚠️ | Where a register layer attaches |
+|---|---|---|---|---|
+| **Odoo** — [odoo/odoo](https://github.com/odoo/odoo) | ERP + CRM + POS, the retail reference suite | 🔴 LGPL, 43,529 B | 🔴 **`20.0`**, not `main` | Product master: an organic/feed authorisation field per product × per jurisdiction |
+| **ERPNext** — [frappe/erpnext](https://github.com/frappe/erpnext) | Full ERP, strong in distribution | 🔴 GPL, 35,149 B | 🔴 **`develop`** | Item master + a per-state registration renewal calendar |
+| **Medusa** — [medusajs/medusa](https://github.com/medusajs/medusa) | Headless commerce built for agents | 🥇 **MIT**, 1,402 B | 🔴 **`develop`** | 🥇 **The best permissive host for a sellability check at cart time** |
+| **Bagisto** — [bagisto/bagisto](https://github.com/bagisto/bagisto) | Laravel storefront + multi-vendor | **MIT**, 1,078 B | 🔴 **`2.5`** | Vendor onboarding: require a certificate id before a vendor may list "organic" |
+| **Saleor** — [saleor/saleor](https://github.com/saleor/saleor) | Headless GraphQL commerce API | **BSD-3-Clause**, 1,562 B | `main` | Product-type attribute + GraphQL resolver that blocks an unauthorised claim |
+| **Apache OFBiz** — [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Complete Apache-2.0 ERP | **Apache-2.0**, 11,906 B | 🔴 **`trunk`** | The only fully permissive complete-ERP base located |
+| **ModernWMS** — [fjykTec/ModernWMS](https://github.com/fjykTec/ModernWMS) | Warehouse management | **Apache-2.0**, 11,357 B | `master` | Lot-level hold on stock whose certificate lapsed |
+| **Open Food Facts** — [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | The open food product commons | 🔴 AGPL, 34,523 B | `main` | Consume via the **Apache-2.0** Dart or MIT Laravel wrappers; do not embed the server |
+| **POSNext** — [BrainWise-DEV/POSNext](https://github.com/BrainWise-DEV/POSNext) | Offline-capable POS for ERPNext | 🔴 AGPL (badge) | — | Till-side block on a product whose state registration lapsed |
+
+⚠️ **A secondary-source star count that is wrong by roughly three orders of magnitude.** An aggregator lists
+**"Open Mercato"** as an MIT ERP/CRM at **~1,964★, v0.10.0**, and it was the only MIT ERP/CRM candidate the
+web search surfaced. 🔴 **`repo:openmercato/openmercato` returns HTTP 422 (does not exist), and the only GitHub
+repositories actually named `open-mercato` are [ctomall/open-mercato](https://github.com/ctomall/open-mercato)
+(MIT, 0★) and `raclawski/open-mercato` (0★).** The platform may well be real; **the star count is not, and no
+aggregator star count is published in this KB again.** Recorded as `G53-6`.
+
+### The authorisation layer itself — what none of these platforms has
+
+🔴 **Not one of the nine systems above models a PRODUCT AUTHORISATION that varies by jurisdiction and expires.**
+They model price, stock, tax and category. The duty measured in pass 53 is none of those: it is
+*"may this SKU be offered to a buyer in this jurisdiction today, given a certificate or registration held by a
+third party on a clock I do not control?"*
+
+That is deliberately outside the platform, and correctly so — the same argument `Pattern 230` makes for breach
+deadlines. The register is the regulator's; the clock is per-jurisdiction; the platform should hold only the
+**resolved boolean and its expiry**. The recipe is `Pattern 235`.
+
+**What the four regions force on that design, measured this pass:**
+
+| Region | Register | Published as | What the adapter must do |
+|---|---|---|---|
+| North America (organic) | USDA Organic INTEGRITY | monthly snapshot **+ keyed REST API** | Diff snapshots; ⚠️ **handle the EU/Canada/Japan equivalence EXCLUSION** |
+| North America (feed) | 🔴 **none — ~50 state filings** | per-state portals, fees and renewal cliffs | Maintain a **renewal calendar**, not a lookup |
+| EMEA | TRACES NT (Reg. (EU) 2018/848 Art. 35) | 🔴 **viewer only, 5-year window, no bulk export** | **Scrape and diff** — the ceiling, not a choice |
+| APAC | Japan MAFF JAS lists | 🔴 **split static PDFs** | **PDF extraction with per-row scope parsing** ("Overseas (excluding China)") |
+| LATAM | Brazil MAPA **CNPO** | **open-data spreadsheet, no API** | **Resolve the fresher of two federal portals**; one mirror is 4+ years stale |

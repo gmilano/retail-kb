@@ -8586,3 +8586,158 @@ qualifier form.** Pass 51 taught that a disagreement between two instruments is 
 🔧 **And the correction to pass 51's own advice: the HTTP 422 was caused by `OR`-batching, NOT by the `repo:`
 qualifier.** `repo:` used singly works. Its replacement ("add the repository name as a free-text term") fails in
 the **zero** direction, which manufactures false absences — the dangerous direction.
+
+## Pattern 235 — Resolve "may I sell this SKU here today?" against a register you do not own
+
+**When:** any retail client whose product makes a claim a regulator authorises — organic, and by the same shape
+any certified claim whose authorisation lives in a third-party register on a clock the client does not control.
+
+**The decision, stated so it can be unit-tested:** *given (SKU, claim, buyer jurisdiction, date), is the claim
+authorised, and when does that authorisation expire?* Everything else is plumbing.
+
+**Wire it like this.** Four adapters behind one pure function, because the register's **publication format**
+differs by region far more than the duty does.
+
+```
+                 ┌───────────────────────────────────────────┐
+  (sku, claim,   │  authorise(sku, claim, jurisdiction, date) │ → {authorised: bool,
+   jurisdiction, │        ONE pure call, no I/O               │    expires_on: date,
+   date)         └────────────────┬──────────────────────────┘    evidence_uri: str}
+                                  │
+       ┌──────────────┬───────────┴────────┬──────────────────┐
+   NA adapter     EMEA adapter        APAC adapter       LATAM adapter
+   snapshot+API    scrape+diff         PDF extract        portal vintage
+```
+
+| Adapter | Source | Concrete build | The trap that will bite |
+|---|---|---|---|
+| **NA** | USDA **Organic INTEGRITY** — monthly full snapshot + keyed `api.data.gov` REST API | Ingest the monthly snapshot; diff against last month to get gains and losses | 🔴 **Equivalence-arrangement (EU, Canada, Japan) operations are EXCLUDED from the snapshot AND the API.** An import-heavy client will see false negatives |
+| **EMEA** | **TRACES NT**, Reg. (EU) 2018/848 Art. 35; essential info public **5 years** (C(2025)4892); Art. 34(6) single website per Member State | Start from [Rel8ble/eu-organic-operators-scraper](https://github.com/Rel8ble/eu-organic-operators-scraper) (**MIT**, 1,064 B) — one row per certificate | 🔴 **No bulk export exists**, so scraping is the ceiling, not a shortcut. Build change-detection, which the regulator's viewer cannot do |
+| **APAC** | Japan **MAFF** JAS certification-body and importer lists | PDF → table extraction | 🔴 **Split static PDFs**, and **scope is per row** — one Bureau Veritas Japan entry reads *"Overseas (excluding China)"*. Treating a certifier as globally scoped is wrong on specific rows |
+| **LATAM** | Brazil **MAPA CNPO** open data — producers *and* certifying bodies, keyed by município, UF, CNPJ, registration number | Read the monthly spreadsheet; expose the join keys | 🔴 **Two federal portals serve it at different vintages** — `dados.agricultura.gov.br` showed 2026-07-02 against the `dados.gov.br` mirror's **2022-06-04**. Resolve the fresher and **fail loudly when they disagree** |
+
+**Return the boolean and the expiry into the platform; keep the register outside it.** Attach at
+[medusajs/medusa](https://github.com/medusajs/medusa) (**MIT**, 1,402 B @ `develop`) for a cart-time check, or
+at [saleor/saleor](https://github.com/saleor/saleor) (**BSD-3-Clause**) as a product-type attribute plus a
+GraphQL resolver. ⛔ **Do not extend [crbnos/carbon](https://github.com/crbnos/carbon) (AGPL) or embed
+[openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) (AGPL) for this** —
+consume Open Food Facts through the **Apache-2.0** Dart wrapper instead.
+
+🔴 **Do not start from the only repo that advertises the 51-state feed registration duty.**
+`gjsdly1-star/pet-food-aafco-compliance-kit` is a six-repo same-day farm row (§2, `intel/trends.md`). For the
+feed arm the deliverable is **a renewal calendar, not a lookup**: ~50 filings, per-product fees (NY **$100/yr**,
+ND **$100 out-of-state / $50 in-state**, DE **$23**, IA **$50** ≤10 lb) and 🔴 **North Dakota's hard cliff —
+not renewed by 31 January ⇒ cancelled, re-registration required.** AAFCO's own warning is the scope: selling on
+the internet **may be distribution in every state**.
+
+## Pattern 236 — Tell a repository FARM from a prolific SPECIALIST before you discard the best artefact on the plane
+
+**Why this exists:** pass 52's obligation 4 says *"`{duty} × {stack}` with all cells present is a farm
+regardless of owner count or description quality."* 🔴 **Applied literally in pass 53, that rule condemns the
+single most valuable repository on the plane.**
+
+| Owner | Repos | Product structure | Verdict | Evidence |
+|---|---|---|---|---|
+| `dungnotnull` | **660** | `{topic}-agent-skill` | 🔴 **FARM** | Spans beekeeping, patent FTO, construction PM, tycoon-game economies, PCB review, urban lighting, perfume formulation. **One template, unrelated domains** |
+| `gjsdly1-star` | **6** | `Free {X} calculator` | 🔴 **FARM** | All pushed **2026-12-12**, all MIT; pet food, depreciation, countertops, payroll, customs, craft fairs. The **"all 51 US jurisdictions"** phrasing is shared between the pet-food and payroll repos |
+| `Tlayem` | **8** | `{USDA administrative dataset} × {spell-panel method}` | ✅ **SPECIALIST — DO NOT DISCARD** | SNAP retailer spell panel, retailer-churn **working paper + replication package**, Farm Credit territory crosswalk, cooperative-award panel, organic certification panel. **One domain, many methods** |
+
+🥇 **The discriminator is DOMAIN COHERENCE, not product structure.** Both shapes are Cartesian products; only
+one crosses unrelated domains.
+
+```bash
+# 1. Enumerate the owner — as a QUALIFIER. Never put the login in free text (pass 52 §4).
+gh api -X GET search/repositories --raw-field q='user:<login>' -f sort=stars -f per_page=10
+```
+
+Then apply, in order: **(a)** do the repo names share one template? **(b)** do their *subjects* belong to one
+field a human could plausibly specialise in? **(c)** was everything pushed on one day? **(d)** does any repo
+carry research apparatus — a paper, a replication package, a methods note, a data dictionary?
+
+**(a) yes + (b) no** ⇒ farm. **(a) yes + (b) yes + (d) yes** ⇒ specialist. **(c) alone is decisive for a small
+owner:** six unrelated MIT repos in one day is manufactured, whatever the descriptions say.
+
+⚠️ **And the stakes are asymmetric.** Mistaking a specialist for a farm costs you the best artefact on the
+plane and is invisible in the output. Mistaking a farm for a specialist publishes a fabricated row. **Run the
+check; do not run the 2026-12-12 heuristic alone.**
+
+## Pattern 237 — Adjudicate a licence: the four `P52` repairs, and the three causes of a badge/probe disagreement
+
+`P52` replaced path-guessing with root-tree listing. Keep that. **Add the ref, rank the candidates, anchor the
+grep, and tighten the template gate** — each cost this pass a published-grade verdict.
+
+```bash
+# 0. REF — the axis P52 omitted. 8 of ~30 repos default to neither main nor master
+#    (odoo=20.0, bagisto=2.5, erpnext/medusa/prestashop/off-python=develop, ofbiz/woocommerce=trunk).
+BR=$(git ls-remote --symref "https://github.com/$SLUG" HEAD | awk '/^ref:/{sub("refs/heads/","",$2);print $2}')
+
+# 1. TREE — blobless, no checkout, nothing executed.
+git clone -q --filter=blob:none --no-checkout --depth 1 "https://github.com/$SLUG" d
+#    ANCHOR the pattern: 'lic' alone matches pub*lic* and fetched a DIRECTORY in pass 53.
+git -C d ls-tree HEAD --name-only | grep -iE '^(licen[cs]e|copying|copyright|notice)([._-]|$)'
+
+# 2. RANK — never take the first match alphabetically. P52's order chose
+#    ENTERPRISE-LICENSE.md over LICENSE on medusa (MIT), COPYRIGHT over LICENSE on odoo,
+#    TRADEMARK_POLICY.md over license.txt on erpnext, .header-stamp-* over LICENSE.md on prestashop.
+#    Canonical first: LICENSE, LICENCE, license.txt, COPYING. Non-canonical: ENTERPRISE-*,
+#    TRADEMARK*, *-3rd-party*, *-DATA.md, dotfiles.
+
+# 3. BYTES — curl -o, never $(curl …). The substitution strips a trailing newline: 17 of 17
+#    lengths were exactly 1 B low in pass 53, and the ONE exception had no trailing newline,
+#    so the defect is CONDITIONAL and old numbers CANNOT be repaired by adding one.
+curl -s -o blob "https://raw.githubusercontent.com/$SLUG/$BR/$CANONICAL"; stat -c%s blob; sha256sum blob | cut -c1-12
+
+# 4. IDENTITY — operative GRANT CLAUSE only. Short tokens match inside words:
+#    'ISC' is inside "disclose" and mislabelled a Creative Commons file as ISC.
+grep -q "Permission is hereby granted, free of charge" blob   # MIT
+grep -q "Redistribution and use in source and binary forms" blob  # BSD
+grep -q "GNU AFFERO GENERAL PUBLIC LICENSE" blob              # AGPL (test BEFORE plain GPL)
+grep -q "GNU LESSER GENERAL PUBLIC LICENSE" blob              # LGPL (test BEFORE plain GPL)
+
+# 5. STUB / TEMPLATE gate — tightened. P52 looked for [fullname] and COPYRIGHT HOLDER:,
+#    and MISSED the commonest real case: a filled year beside an EMPTY holder.
+grep -qE '^Copyright \(c\) [0-9]{4}[[:space:]]*$' blob && echo "NO GRANTOR NAMED — a form, not a licence"
+[ "$(stat -c%s blob)" -lt 400 ] && echo "STUB"
+```
+
+**The three causes of a badge/probe disagreement, which need different responses:**
+
+1. **The probe is wrong** — wrong ref, unanchored grep, or wrong candidate ranked first. ⇒ Repair the probe.
+   *(`media` pass 101's guard, and the commonest cause: 8 repos this pass.)*
+2. **The file is a stub or template** — `PrestaShop/PrestaShop` `LICENSE.md` = **383 B**;
+   `openfoodfacts/openfoodfacts-python` `LICENSE` = **16 B**. ⇒ **Publish no verdict.**
+3. 🥇 **The grant lives in PACKAGE METADATA and there is no licence file at all** — new to this fleet.
+   `openfoodfacts/openfoodfacts-python` (480★) declares `license = "MIT"` in `pyproject.toml` @ `develop`;
+   `woocommerce/woocommerce` declares `GPL-2.0-or-later` in `package.json`. ⇒ **Read `pyproject.toml`,
+   `package.json`, `setup.cfg`, `*.gemspec`, `Cargo.toml` BEFORE declaring absence.** No path list or branch
+   list can ever find this, and the failure direction is **restrictive** — you discard a usable MIT dependency.
+
+🔴 **Absence is PROVEN only by a clean root-tree listing on the resolved ref plus a clean metadata read.**
+Five repositories in pass 53 are genuinely unlicensed on that standard —
+`jamolaff-bot/organic-search`, `liza-wood/usdaoRganic`, `bubalis/map_USDA_organic`, `ptc123456/OrganicScope`
+and `luizantoniont/dashboard-organicos` — and **four of the five are the analysis layer on the plane.**
+
+### P53 — Measure a register-reading tier's ALTITUDE, not its population
+
+**Why:** pass 53's repository counts pointed the **wrong way by 4.7×**. Arm A (donated register) returned **3**
+repositories; Arm B (scattered filings) returned **14**. The mechanism was the opposite: Arm A held four
+analysis artefacts and Arm B held none. 🔴 **`TOTAL=` measured an acronym collision and a different limb of a
+standard, not a tier.**
+
+**Classify every on-plane row into one of four altitudes, then compare the MAXIMUM, not the count:**
+
+| Altitude | What the repo does | Pass 53 examples |
+|---|---|---|
+| 0 — **absent** | nothing reads the register | APAC organic: **0 rows, every token** |
+| 1 — **ETL** | fetches, scrapes or re-exports | `Rel8ble/eu-organic-operators-scraper`; `Niraj1321/usda-organic-data-automation` |
+| 2 — **application** | a UI or lookup over the data | `jamolaff-bot/organic-search`; `bartzdev/organicos` |
+| 3 — 🥇 **analysis** | panels, churn, enforcement, geospatial, research apparatus | `Tlayem/us-organic-certification-panel`; `bubalis/map_USDA_organic`; `luizantoniont/dashboard-organicos` |
+
+```bash
+# One call per arm; then READ the descriptions. The count is the cheap part and it is the misleading part.
+gh api -X GET search/repositories --raw-field q='<token>' -f sort=stars -f per_page=10 \
+  --jq '.items[]|"\(.stargazers_count)★ \(.full_name) :: \(.description)"'
+```
+
+**Then subtract manufactured supply before reporting altitude** (`Pattern 236`). On Arm B that step took the
+plane from "altitude 1, one row" to **altitude 0, zero rows** — which is the pass's actual result.

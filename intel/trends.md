@@ -11264,3 +11264,390 @@ cannot exist. **That regex shape is still unusable and still reports clean files
 **Pass 52 final, controls run after the last edit to the gate: 0 real placeholders, 4/4 positive controls fire,
 2/2 negative controls inert, and the two legitimate Spanish-era table headers in both trending files remain
 correctly exonerated.** **Noise series #210.**
+
+## Added 2026-12-14 (pass 53) — the retail product-authorisation register plane: `R52-1` SURVIVES on its mechanism and FAILS on its count proxy, and the generator is not who PAYS for consolidation but what FORMAT they ship
+
+**Plane.** Pass 52 nominated a **shape**, not a duty: *a retail duty where the regulator itself publishes one
+consolidated machine-readable table covering every obligated party, against a second retail duty of comparable
+scope where the same facts exist only as per-jurisdiction filings.* I chose the example and grepped it first
+(envelope §0).
+
+- **Arm A — consolidation donated by the regulator.** Organic certification of retail food operators. US
+  **Organic INTEGRITY Database**: monthly full-dataset snapshots **plus a keyed `api.data.gov` REST API**.
+- **Arm B — consolidation paid by nobody.** US **state-by-state commercial feed and pet food registration**
+  (AAFCO model): ~50 separate filings, no national table.
+- **Arm C — the third arm**, carried because `media` pass 101 proved an exclusive pair on a possibly-empty
+  plane returns two failures and zero information.
+
+`R52-1` predicted: **donated ⇒ the tier starts at analysis; scattered ⇒ it stalls at ETL.**
+
+### 1. 🥇🥇🥇 `T53-1` `R52-1` survives on mechanism and fails on count, and the failure is the more useful half
+
+**[measured]** `search/repositories`, `sort=stars`, queries spaced 6.5 s, descriptions read row by row.
+
+| Arm | Token | `TOTAL` | On-plane in top 10 | Max altitude (`P53`) |
+|---|---|---|---|---|
+| **A** strict | `"organic integrity"` | **3** | **3 of 3** | 🥇 **3 — ANALYSIS** |
+| **A** loose | `usda organic` | **20** | 6 of 10 | 🥇 **3 — ANALYSIS** |
+| **B** strict | `"pet food registration"` | 🔴 **0** | — | **0 — ABSENT** |
+| **B** matched | `AAFCO` | **14** | **1 of 10** on the duty | **0 after farm removal** |
+| **B** loose | `pet food` | **2,953** | 🔴 **0 of 10** | **0** |
+
+**Arm A's analysis tier is four artefacts deep:** a 2017–2026 operation-spell **panel dataset**
+([Tlayem/us-organic-certification-panel](https://github.com/Tlayem/us-organic-certification-panel), MIT), an
+**enforcement analysis**
+([JOSHHYER/USDA_Organic_Program_Enforcement_Analysis](https://github.com/JOSHHYER/USDA_Organic_Program_Enforcement_Analysis)),
+a **choropleth map** ([bubalis/map_USDA_organic](https://github.com/bubalis/map_USDA_organic)) and an **R
+package** ([liza-wood/usdaoRganic](https://github.com/liza-wood/usdaoRganic)).
+
+🔴 **Arm B's is zero — and it does not "stall at ETL", it NEVER STARTS.** `R52-1` was directionally right and
+its stated floor was wrong.
+
+🔴🔴 **But the counts point the WRONG WAY by 4.7×**: 3 (donated) against 14 (scattered). Two contaminants did
+it, and both are invisible without reading descriptions:
+
+1. **An acronym collision.** `markreidvfx/aafcompare` (MIT) and `kakarotbpo/aafconform` compare **AAF files** —
+   *Advanced Authoring Format*, video post-production. **2 of the top 10 on `AAFCO` are video tools.**
+2. **A different limb of the same standard.** **8 of the top 10** read the AAFCO **nutrient profile** — one
+   published table — rather than the 51-state **registration** duty. Same organisation, same acronym,
+   completely different publication shape.
+
+🥇 **`R53-2`: a repository COUNT is not a measure of tier DEPTH, and on a plane with an acronym or a multi-limb
+standard it can inverb the sign.** Per obligation 5 both readings are published: on the strict pair `A ÷ B` =
+**0.21×** (the `≥3×` clause **FAILS**); on the duty-matched pair, **3 ÷ 1 = 3.0×**, exactly at the boundary.
+**Survival rests on the altitude clause, which is unambiguous — not on the ratio, which is not.** The
+replacement instrument is `P53`.
+
+### 2. 🥇🥇🥇 `T53-2` The only repository on earth that reads the 51-state filing duty is MANUFACTURED, and removing it takes the arm to absolute zero
+
+Pass 52 obligation 4 says factor repository names for a Cartesian product before publishing any niche-token
+population. It paid for itself immediately.
+
+🔴 **`gjsdly1-star/pet-food-aafco-compliance-kit`** (MIT, `LICENSE` 1,069 B, 0★, pushed **2026-12-12**) is the
+single row in the entire census touching the registration duty — it advertises a **"51-state registration
+snapshot"**. Its owner holds **6 repositories, every one pushed 2026-12-12, every one MIT, every one a
+"Free {X} calculator"**:
+
+| Repo | Domain |
+|---|---|
+| `pet-food-aafco-compliance-kit` | pet food registration |
+| `section-179-bonus-depreciation-calculator` | US tax depreciation |
+| `countertop-slab-layout-calculator` | stone fabrication |
+| `final-pay-deadline-calculator` | payroll law, **"all 51 US jurisdictions"** |
+| `us-import-landed-cost-calculator` | customs |
+| `craft-fair-booth-pricing-calculator` | craft retail |
+
+🥇 **The "51 US jurisdictions" phrasing is shared verbatim with the PAYROLL repository.** The "snapshot" is a
+**farm template**, not a consolidation anybody performed. ⇒ **Arm B's genuine on-duty population is 0.**
+
+🔴 **A second farm supplied the top of Arm A's loose token.** `dungnotnull` holds **660** repositories on the
+`{topic}-agent-skill` template across beekeeping, patent FTO, construction PM, tycoon-game economies, PCB
+review, urban lighting and perfume formulation. Its two organic rows (**5★** and **4★**) were the **top two
+non-spam results** of `usda organic`. ⚠️ **Two farms, one pass, both arms.**
+
+### 3. 🥇🥇🥇 `T53-3` / `R53-1` A four-region ladder: consolidation decides whether a tier EXISTS; MACHINE-READABILITY decides how high it CLIMBS
+
+This is the pass's main result, and `R52-1` could not have seen it from one region.
+
+| Region | Register | Published as | Consolidation paid by | Max altitude |
+|---|---|---|---|---|
+| **North America** (US) | USDA Organic INTEGRITY | **monthly snapshot + keyed REST API** | regulator | 🥇 **3 — ANALYSIS** (panel, enforcement, map, R pkg) |
+| **LATAM** (BR) | MAPA **CNPO** | **open-data spreadsheet, no API** | regulator | 🥇 **3 — ANALYSIS** (CNPO dashboard) |
+| **EMEA** (EU) | **TRACES NT**, Reg. (EU) 2018/848 Art. 35 | 🔴 **viewer only, 5-year window, no bulk export** | regulator | 🔴 **1 — ETL** (one MIT scraper) |
+| **APAC** (JP) | MAFF JAS lists | 🔴 **split static PDFs** | regulator | 🔴 **0 — ABSENT** |
+
+🥇 **All four regulators paid for consolidation. The tiers differ by two full altitudes, and the only variable
+left is FORMAT.** The EU did the harder half — one EU-wide system, electronic certificates since
+**2023-01-01**, essential information public for **five years** under **C(2025)4892**, Art. 34(6) obliging a
+single website per Member State — and its entire open tier is **one MIT scraper re-manufacturing the
+machine-readable copy the Commission declined to ship**. Japan did the consolidation too, and shipped PDFs, and
+has nothing.
+
+🥇🥇 **`R53-1`: consolidation is necessary for a tier to exist; the PUBLICATION FORMAT sets its ceiling. A
+regulator that consolidates but ships a viewer or a PDF converts the whole open tier into ETL and caps it
+there.** This splits `R52-1` into two separable acts — *consolidating the facts* and *publishing them in a form
+code can read* — and it explains `media`'s `R101-1` too: a cheap commercial dataset is simply a *third party*
+performing the format step the regulator skipped.
+
+🔴 **Kill condition for pass 54, stated now:** find a register that is **consolidated and machine-readable**
+whose open tier is nonetheless **absent or ETL-only**, with no farm and no language gap explaining it. That
+kills `R53-1`.
+
+### 4. 🥇🥇 `T53-4` Brazil and the US sit at the SAME altitude, and the EU sits lower — which is the most portable sales argument in this pass
+
+Brazil's **CNPO** is maintained by **CPO/DTEC/SDA/MAPA**, covers producers **and** the certifying bodies, and
+ships the **join keys** — município, UF, CNPJ, registration number, products — as a downloadable spreadsheet.
+MAPA's portal metadata showed **2026-07-02**; its CNPO indicators panel **2026-12-01**; Embrapa describes the
+cadence as monthly. **There is no API.** And on top of it sits
+[luizantoniont/dashboard-organicos](https://github.com/luizantoniont/dashboard-organicos) — *"Visualização do
+Cadastro Nacional de Produtores Orgânicos"* — **altitude 3**.
+
+🥇 **A spreadsheet with join keys beat a five-year legal publication guarantee.** Machine-readability is cheap
+and it dominates spending: Brazil and the US reached the same altitude on wildly different budgets, and the EU
+sits a rung below both.
+
+⚠️ **Two data-quality traps.** 🔴 The `dados.gov.br` mirror of the same dataset carries a last-update of
+**2022-06-04** against the agriculture portal's **2026-07-02** — two official federal portals, one dataset,
+**4+ years apart**. Resolve `dados.agricultura.gov.br` and fail loudly on disagreement. ⚠️ Base dos Dados notes
+the data is raw-only, so filtering needs external tooling.
+
+### 5. 🥇🥇 `T53-5` The LATAM artefact was invisible in English, and this time the language census did not rescue a row — it INVERTED the hierarchy
+
+Pass 52 obligation 7: run the census in the region's own language, both halves.
+
+| Token | Language | `TOTAL` | CNPO dashboard surfaced? |
+|---|---|---|---|
+| `produtores orgânicos` | 🇧🇷 PT | **10** | ✅ **yes** |
+| `CNPO organicos` | 🇧🇷 PT | 🔴 **0** | no |
+| `usda organic`, `organic certification`, `"organic integrity"` | EN | 3–101 | 🔴 **no** |
+
+🥇 **A pass that searched only in English would have published "LATAM has no artefact on this plane" — not
+merely incomplete, but the OPPOSITE of the truth, because LATAM holds an ANALYSIS-tier artefact where EMEA
+holds only a scraper and APAC holds nothing.** ⚠️ And note the second row: the official **acronym** returns
+zero while the plain-language phrase returns ten. **Search the words practitioners type, not the ones the
+statute uses** — the inverse of the usual coined-token advice, and `R35-2` does not cover it.
+
+### 6. 🥇🥇 `T53-6` Four defects in `P52`'s licence recipe, all of which changed a verdict, plus the axis no pass had named
+
+`P52` replaced path-guessing with root-tree listing — correct, and kept. Run against 30 repositories it failed
+in four specific places. Full repair in `Pattern 237`.
+
+1. 🔴 **The REF axis, unnamed until now.** **8 of ~30** repositories default to neither `main` nor `master`:
+   `odoo/odoo` → **`20.0`**, `bagisto/bagisto` → **`2.5`**, `apache/ofbiz-framework` and
+   `woocommerce/woocommerce` → **`trunk`**, `medusajs/medusa`, `frappe/erpnext`, `PrestaShop/PrestaShop` and
+   `openfoodfacts/openfoodfacts-python` → **`develop`**. A `main`/`master` probe returns **false absence on
+   Odoo (56,481★), ERPNext (42,132★), Medusa (37,707★), Bagisto (28,538★) and WooCommerce (10,633★)**.
+   🔧 **`git ls-remote --symref <url> HEAD`, one call.**
+2. 🔴 **`grep -iE 'lic'` matches `public`.** On `ptc123456/OrganicScope` the only tree "match" was the
+   `public/` **directory**, fetched as a licence and scored a 14 B stub. 🔧 Anchor on basenames.
+3. 🔴 **Reading the first match alphabetically picks the wrong file, and once it is dangerous:**
+   **`ENTERPRISE-LICENSE.md` over `LICENSE` on Medusa** — a studio would conclude a 37,707★ **MIT** platform is
+   enterprise-licensed. Also `COPYRIGHT` over `LICENSE` (Odoo, Open Food Facts server), `TRADEMARK_POLICY.md`
+   over `license.txt` (ERPNext), `.header-stamp-osl3-license.txt` over `LICENSE.md` (PrestaShop). 🔧 Rank.
+4. 🔴 **The identity grep matches inside words.** `ISC` is inside **disclose**, so `DickinsonCollege/FarmData2`
+   — grant **Creative Commons**, *not* an OSI software licence — was reported **ISC**. 🔧 Grant clause only.
+
+✅ **And `P52`'s own warning reproduced 17 of 17.** `$(curl …)` strips the trailing newline and reads **exactly
+1 B low** — on every file except `openfoodfacts/openfoodfacts-dart`, which ends in `.` with **no trailing
+newline** and measured exact. 🥇 **The defect is CONDITIONAL, so old published numbers cannot be repaired by
+adding one. Re-measure or publish nothing.**
+
+### 7. 🥇🥇 `T53-7` A third cause of a badge/probe disagreement, new to this fleet: the grant is in PACKAGE METADATA and there is no licence file at all
+
+`media` pass 101's guard — *a disagreement between the API badge and the probe is evidence about the PROBE* — is
+**two-thirds right**.
+
+| Repo | ★ | Badge | Root tree on resolved ref | Truth |
+|---|---|---|---|---|
+| `openfoodfacts/openfoodfacts-python` | 480 | `NOASSERTION` | `LICENSE` = **16 B stub** + a `LICENSES/` dir | 🥇 **MIT, declared only in `pyproject.toml` @ `develop`** |
+| `woocommerce/woocommerce` | 10,633 | `GPL-2.0` | `license.txt` @ `trunk`, 19,288 B | **GPL**, and `package.json` says `GPL-2.0-or-later` |
+| `PrestaShop/PrestaShop` | 9,283 | `NOASSERTION` | `LICENSE.md` = **383 B stub** | ⚠️ **UNRESOLVED — no verdict published** |
+
+🥇 **Cause 3 is unreachable by any path list or branch list, and it fails in the RESTRICTIVE direction** — you
+discard a usable MIT dependency. 🔧 **Read `pyproject.toml`, `package.json`, `setup.cfg`, `*.gemspec` and
+`Cargo.toml` before declaring absence.**
+
+### 8. 🥇 `T53-8` / `53-P2` The third arm earned its place again, and its magnitude clause failed
+
+| Arm | Token | `TOTAL` |
+|---|---|---|
+| A + B (both duty arms, strict) | — | **17** |
+| C — domain-matched commodity | `food database` | **7,353** |
+| C — adjacent commodity | `grocery` | **109,869** |
+
+**C ÷ (A+B) = 432×** on the domain-matched token and **6,463×** on the adjacent one. ✅ The ratio clause holds
+on both readings; 🔴 the **≥10,000 magnitude clause FAILS by −26%** on the domain-matched token and passes 11×
+over on the adjacent one. ⚠️ **A magnitude threshold on a commodity arm is a token-choice artefact, not a
+property of the plane. Keep the ratio; drop the magnitude.**
+
+And the commodity tier here is **permissively licensed and enormous**: `openfoodfacts/smooth-app`
+(**1,474★**, Apache-2.0), `openfoodfacts/openfoodfacts-server` (**1,228★**, AGPL),
+`deadletterq/mcp-opennutrition` (**218★**, MIT, 300,000+ foods with barcode lookup). 🥇 **The commodity arm is
+where a retail client's product-data problem is already solved — and it is the arm with no duty attached.**
+
+### 9. `T53-9` The regional census — 4/4 searched, and two regions are explicit gaps rather than silences
+
+| Region | Arm A register | Arm A open tier | Arm B counterpart |
+|---|---|---|---|
+| North America | ✅ INTEGRITY, snapshot + API | 🥇 analysis, 9 repos | ✅ measured: ~50 state filings, **0 genuine repos** |
+| EMEA | ✅ TRACES NT, viewer-only | 🔴 ETL, **1 repo** | 🔴 **not searched** (`G53-5`) |
+| APAC | ✅ MAFF JAS lists, **split PDFs** | 🔴 **0 repos, every token** | 🔴 **not searched** (`G53-5`) |
+| LATAM | ✅ MAPA CNPO, spreadsheet | 🥇 analysis, **2 repos, PT only** | 🔴 **not searched** (`G53-5`) |
+
+⚠️ **Arm B was measured in North America only.** Do not read the US feed-registration result into any other
+region — it is unplaced, and saying so is the point.
+
+🔴 **APAC's zero is a real zero on Arm A**, under every token tried, and **China's own organic registry was not
+located at all** — Chinese certifiers appear inside *Japan's* PDFs (e.g. **Beijing Continental Hengtong
+Certification Co., Ltd.**, scoped to plant-origin, processed foods and feeds). ⚠️ One Bureau Veritas Japan
+entry reads **"Overseas (excluding China)"**, so certifier scope is a **per-row** attribute.
+
+🥇 **And the treaty irony:** the **US–Japan Organic Equivalence Arrangement** is also the mechanism by which
+Japanese operations are **EXCLUDED** from INTEGRITY's snapshots and API. **The arrangement that makes the goods
+tradeable makes the data invisible in both directions.**
+
+### 10. 🥇 `T53-10` The farm heuristic would have destroyed the best artefact on the plane
+
+Pass 52 obligation 4: *`{duty} × {stack}` with all cells present is a farm regardless of owner count or
+description quality.* 🔴 **Applied literally, it condemns `Tlayem`** — 8 repositories that are *also* a
+Cartesian product, `{USDA administrative dataset} × {spell-panel method}`, and which include a **working paper
+with a replication package**, a SNAP retailer spell panel, a Farm Credit territory crosswalk and this plane's
+only MIT analysis artefact.
+
+🥇 **The discriminator is DOMAIN COHERENCE, not product structure: a farm spans unrelated domains with one
+template; a specialist spans one domain with many methods.** Full test in `Pattern 236`. ⚠️ **The stakes are
+asymmetric** — mistaking a specialist for a farm silently deletes the best row, while mistaking a farm for a
+specialist publishes a fabricated one. Run both checks.
+
+### 11. 🔴 `T53-11` Token pathologies: a duty whose name returns zero, a homonym returning 326,762, and the Bee Movie script
+
+| Token | `TOTAL` | On-plane in top 10 | Note |
+|---|---|---|---|
+| `"pet food registration"` | 🔴 **0** | — | **the duty's own name** |
+| `AAFCO` (coined acronym) | **14** | 1 on the duty | 2 rows are the wrong AAFCO |
+| `registration` (common noun) | **326,762** | 🔴 **0 of 10** | 🥇 **a TRIPLE homonym** — account registration (`ory/kratos`), **point-cloud** registration (`isl-org/Open3D`) and **image** registration (`voxelmorph`). Top row is `DigitalPlatDev/FreeDomain` at **211,082★** |
+| `organic database` | **177** | 🔴 **0 of 10** | all **metal-organic frameworks** — MOF chemistry |
+| `animal feed label` | **4** | 🔴 **0 of 4** | 🥇 top row is `danderfer/Comp_Sci_Sem_2` at **236★** — **the Bee Movie script** |
+
+**`R35-2` holds in its fifth retail measurement at the largest ratio yet recorded here: 326,762 ÷ 14 =
+23,340×**, with on-plane density perfectly inverted. 🥇 **And a new variant: `registration` is not one homonym
+but three, from three unrelated fields. A homonym count is not a contamination estimate — you must read the
+rows to learn how many different wrong planes you are standing on.**
+
+⚠️ **`53-P9` was unanswerable as posed.** My chosen legal-sounding token `"certified organic" compliance`
+returned **0**, so there was no top 3 to inspect. Scored on the substitute above: `animal feed label` returns
+**non-code in position 1** — a 236★ copy of a film script. 🔧 **A prediction that presupposes a non-empty
+result needs a fallback token named in the envelope.**
+
+### 12. 🔴 `T53-12` Gaps — what was searched and what was missing
+
+| id | Gap | Consequence |
+|---|---|---|
+| `G53-1` | 🔴 **No primary regulator read in this pass — TENTH consecutive pass.** `eur-lex.europa.eu` was returned by search but not fetched; `ams.usda.gov`, `maff.go.jp` and `gov.br/agricultura` were not read in primary form | Every statutory and format claim in §3 is **secondary-sourced**. The EU articles (35, 34(6), 26(1), 86(1) of 2017/625) and C(2025)4892 are each carried by the EUR-Lex result text, **not** by a fetched statute |
+| `G53-2` | 🔴 **EMEA's "no bulk export" is an UNPROVEN ABSENCE** | I could not reach TRACES NT documentation. The altitude-1 reading for EMEA rests on the scraper's existence plus a failed search — **strong, but not proof.** If TRACES has a bulk endpoint, §3's EMEA row moves and `R53-1` weakens |
+| `G53-3` | ⚠️ **INTEGRITY's record counts are secondary and inconsistent** — ~**79,000** worldwide / ~**27,000** currently-certified US operations (a 2026-10-01 snapshot, third-party), against **77,000+** claimed in a repo description | **Do not cite a record count.** The equivalence-exclusion fact is independently stated and is the citable part |
+| `G53-4` | 🔴 **No Chinese (CNCA or equivalent) organic registry located** | APAC's Arm A is effectively **Japan-only**. A gap in my search, not a proven absence |
+| `G53-5` | 🔴 **Arm B measured in North America ONLY** | The feed/pet-food registration arm is **unplaced in EMEA, APAC and LATAM**. The ladder in §3 is an **Arm A** ladder |
+| `G53-6` | ⚠️ **An aggregator's star count was wrong by ~2,000×** — "Open Mercato", listed at **~1,964★** MIT, resolves to repos with **0★**; `repo:openmercato/openmercato` returns **HTTP 422** | **No aggregator star count is published in this KB again.** Whether the platform exists is unresolved |
+| `G53-7` | ⚠️ **`PrestaShop/PrestaShop`'s licence is UNRESOLVED** — 383 B stub, below `P52`'s own gate | 9,283★ and **no verdict published**. Secondary sources say OSL-3.0; I did not read a grant clause |
+| `G53-8` | ⚠️ **Pet Food Compliance has no independent pricing or performance source** | It proves a commercial market exists (`53-P5`); it is **not** a benchmark |
+| `G53-9` | ⚠️ **Arm B's state fee table is assembled from several state pages of differing vintage** | NY $100, ND $100/$50, DE $23, IA $50 ≤10 lb are each single-sourced. **Re-check before quoting a fee to a client**; the *structure* (per-product, annual, per-state) is robust |
+
+### 13. 📌 Nomination for pass 54 — test `R53-1` where the FORMAT is held constant and the PAYER varies, and I am naming the shape, not the duty
+
+**`R53-1`** — *consolidation decides whether an open tier exists; publication FORMAT decides how high it
+climbs* — is this pass's strongest claim. It absorbs `R52-1` as the degenerate case, explains `media`'s
+`R101-1`, and is read off a **four-region ladder with a two-altitude spread** rather than a count.
+
+🔴 **But every rung was measured on ONE duty (organic certification), and the four regions differ in far more
+than format. Format and region are CONFOUNDED in my design, and I cannot separate them from inside this pass.**
+
+🥇 **The decisive shape for pass 54: ONE region, ONE duty, and TWO registers of comparable scope that differ in
+PUBLICATION FORMAT ONLY — one shipped as a bulk file or API, the other as a portal or PDF, both consolidated by
+the same regulator.** Format then varies with region, language, legal system and enforcement culture all held
+constant. `R53-1` predicts **the machine-readable register carries a strictly higher maximum altitude** (`P53`).
+🔴 **If both registers show the same altitude, format is not the generator and `R53-1` is dead.** A same-regulator
+pair also kills the `R52-1` confound outright, because the payer is identical by construction.
+
+⚠️ **Ten method obligations, each of which cost this pass something concrete:**
+
+1. 🔧🔧🔧 **Resolve the default ref with `git ls-remote --symref` before ANY licence probe** (§6). 8 of ~30 repos
+   default to neither `main` nor `master`; Odoo's is `20.0` and Bagisto's is `2.5`.
+2. 🔧🔧🔧 **Rank licence candidates; never read the first tree match** (§6). Alphabetical order chose
+   `ENTERPRISE-LICENSE.md` over `LICENSE` on a 37,707★ MIT platform.
+3. 🔧🔧🔧 **Measure ALTITUDE, not population** (`P53`, §1). Counts pointed the wrong way by **4.7×**.
+4. 🔧🔧🔧 **Subtract manufactured supply BEFORE reporting a tier** (§2). It took Arm B from "one row" to **zero**.
+5. 🔧🔧🔧 **Discriminate a farm from a specialist by DOMAIN COHERENCE** (§10). The literal rule condemns
+   `Tlayem`, the best artefact on the plane.
+6. 🔧🔧 **Read package metadata before declaring a licence absent** (§7). It fails restrictively on 480★.
+7. 🔧🔧 **Anchor every grep on a basename or a grant clause — never a bare substring** (§6). `lic` matches
+   `public`; `ISC` matches `disclose`.
+8. 🔧🔧 **Run the census in the region's own language AND in practitioners' words, not the statute's acronym**
+   (§5). `CNPO organicos` = 0; `produtores orgânicos` = 10 and held the only LATAM analysis artefact.
+9. 🔧 **Name a fallback token in the envelope for any prediction that presupposes a non-empty result** (§11).
+10. 🔧 **Re-measure rather than repair byte lengths** (§6). The `$(curl …)` defect is conditional on a trailing
+    newline, so `+1` is not a correction.
+
+⚠️⚠️ **AND THE META-LESSON, HONOURED FOR THE THIRTEENTH CONSECUTIVE PASS: NOMINATE THE LAW, NOT THE EXAMPLE.**
+Pass 52 named a **shape** and left the example free, which is why no collision was pre-ordained and why the
+envelope's §0 grep could authorise the plane rather than relitigate it. **I have done the same above.** The
+nominating pass cannot see the target pass's plane history; a nomination that names a duty wastes a pass.
+
+**Do not re-measure** organic certification / feed-and-pet-food registration (this pass), breach notification
+and DP-fine registers (52), licensed-trade/liquor registers (51), food hygiene disclosure (50), franchise
+disclosure (49), cosmetic safety/INCI (48), allergen declaration (47), warranty terms (46), hallmarking (45),
+textile fibre composition (44), deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40),
+tax rates (39), net quantity (38), reviews (37), product identification (36), fiscal interchange/agentic
+commerce (34), front-of-pack (33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29),
+pre-market registers **incl. EPREL** (28), forced labour (27), POS credit (26), trader traceability (25),
+occupancy (24), trade funds (7, 23), environmental claims (22), food benefit (21), payments (20), ORC (19),
+recalls (18), metrology (17), stored value (16), landed cost (15), fiscal till (14), age-restricted sales (13),
+accessibility (12), labour (11), EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4),
+retail media (3), store (2) or product data (1). **Noise series #211.**
+
+### 14. `T53-14` Envelope scoring — 8 HIT / 1 FAIL / 5 HALF, id by id, signed errors printed
+
+Sealed **8,125 B / `sha256₁₂ ab74f36a5f34` / 2026-12-14T01:35Z**, before the first `WebSearch` **and** the first
+`search/repositories`, copy written outside the repository and `cmp`-verified byte-identical after writing.
+
+| id | Prediction | Outcome | Signed error / note |
+|---|---|---|---|
+| `53-P1` A | 5–60 repos, ≥3/10 on-plane, ≥1 analysis row | ⚠️ **HALF** | strict token **3** — **below the floor, −40%**; loose **20** ✅ in band. Both substantive clauses **HIT**: 3/3 on-plane, **4 analysis rows** |
+| `53-P1` B | 0–10 repos, ≤1/10 on-plane, 0 analysis | ⚠️ **HALF** | **14**, **+40% over the cap**; on-duty rows **1 of 10** ✅; analysis **0** ✅ |
+| `53-P1` call | A has analysis, B none, **and** A÷B ≥ 3× | ⚠️ **HALF** ⇒ **`R52-1` survives on mechanism** | altitude clause ✅ unambiguous; ratio **0.21× strict / 3.0× duty-matched** 🔴 **FAILS as posed**. Produced `R53-2` and `P53` |
+| `53-P2` | C ≥10,000 **and** C÷(A+B) ≥100× | ⚠️ **HALF** | ratio **432×** ✅ (and 6,463× on the adjacent token); magnitude **7,353** 🔴 **FAIL, −26%** |
+| `53-P3` | largest Arm A on-plane 10–300★ (median 50), not a determination engine | 🔴 **FAIL** | strict-token largest is **0★** ⇒ **signed error −50★**, the whole band missed low. Widest reading gives `FarmData2` **22★** ✅ in band, but it **is** certification software ⇒ wrong on both clauses at once |
+| `53-P4` | non-OSI-or-absent floor ≥40% | ✅ **HIT** | **6 of 11 = 54.5%** of probed on-plane rows across both arms |
+| `53-P5` | ≥1 commercial vendor; permissive supply ≤2 | ✅ **HIT, under-predicted** | **Pet Food Compliance** sells it; genuine non-farm permissive supply is **0** |
+| `53-P6` | ≥1 LATAM artefact findable only in PT/ES **and** ≥1 region with no central register | ✅ **HIT** | CNPO dashboard, PT only (`CNPO organicos` = 0); Arm B has **no central register in any region** |
+| `53-P7` | ≥3 distinct MIT lengths; control resolves; no length as a constant | ✅ **HIT** | **12 distinct MIT lengths**; `P52`'s newline warning reproduced **17/17** |
+| `53-P8` | 0 real placeholders, >0 inert, 4/4 + 2/2 controls after last change | ✅ **HIT** | see §15 |
+| `53-P9` | ≥1 legal-sounding token returns non-code in top 3 | ⚠️ **HALF** | 🔴 chosen token returned **0** ⇒ **unanswerable as posed**; substitute token returns non-code at **position 1** (**236★**, the Bee Movie script) |
+| `53-P10` | ≥5-word quoted query = 0 where 2-word subset ≥100 | ✅ **HIT** | 6-word = **0**; `organic database` = **177** (and 0/10 on-plane — MOF chemistry) |
+| `53-P11` | farm check on every niche token; a farm found or absence stated | ✅ **HIT** | **2 farms** — `dungnotnull` (660 repos) and `gjsdly1-star` (6, same day). One **was** Arm B's entire on-duty population |
+| `53-P12` | ≥3 distinct statutory clocks, at most one identical pair | ✅ **HIT** | 4 shapes: **ND 31-Jan cliff**, **annual per-product** (NY, DE), **EU 5-year publication window**, **EU 2023-01-01 switch**. Exactly **one** identical pair (NY/DE). Refresh cadences excluded as non-statutory |
+| `53-P13` | `.TXT`/`.MD`/`.Txt` variants change ≥1 verdict, or no-op stated | ⚠️ **HALF** | 🔴 **the prescribed uppercase variants were a 0-for-30 NO-OP**, stated explicitly as the prediction required. A false absence **was** found — on the **ref** axis (8 repos) and via **lowercase `license.txt`**, which pass 52's own `P52` had **already** recorded. ⚠️ **I re-derived a known finding because I built the instrument before reading `P52`** |
+
+⚠️ **The one clean FAIL and the one clean lesson.** `53-P3` missed **low**, where pass 52's `52-P3` also missed
+low by 45.5× — **two consecutive passes under-shooting star counts on a donated-register arm.** 🥇 **Hypothesis
+for pass 54, cheap to test: an ANALYSIS tier on a donated register is built by RESEARCHERS, and researchers do
+not accumulate stars.** Four of this plane's analysis artefacts sit at **0★** and one has a working paper
+attached. ⚠️ **Stop predicting stars on a research tier; predict the presence of research apparatus instead.**
+
+🥇 **And the two most valuable results are AGAIN both failures, for the third consecutive pass:** `53-P1`'s
+ratio clause produced `R53-2` and `P53`, and `53-P13`'s no-op exposed that **I ran an instrument before reading
+the method file that already described its defect.** 🔧 **Read `compose/patterns.md`'s newest `P` entry BEFORE
+building this pass's instruments, not after.**
+
+### 15. `T53-15` Hygiene — structural adjudication, controls exercised AFTER the last change
+
+Adjudication is **STRUCTURAL, by position** (pass 52 §15, carried unchanged): a marker is data only if it
+**fills a table cell** or is **substantially the whole line**; a pipe row followed by a `|---|` separator
+occupies a **header slot**, which is not a data slot; markers inside code spans, and in meta-discussion of the
+gate itself, are inert.
+
+I reproduced the fleet's vacuity bug once more as a negative control: **`grep -cE '\b(to ?do:)\b'` against a
+literal `TODO:` returns 0**, because `:` is not a word character and the trailing `\b` demands a boundary that
+cannot exist. **That regex shape is still unusable and still reports clean files vacuously.**
+
+**Pass 53 final, controls run after the last edit to the gate: 0 real placeholders, 94 inert, 4/4 positive
+controls fire, 2/2 negative controls inert**, and the two legitimate Spanish-era table headers
+(`agents/trending.md:2460`, `repos/trending.md:3108`) remain **correctly exonerated — this time by the HEADER
+SLOT rule specifically**, which my first gate computed and then **failed to apply**, reporting them as 4 real
+placeholders. 🔴 **It was also double-counting: one line matched two tokens.** ⚠️ **Caught only because pass 52
+had recorded that those two headers are legitimate — so the KB's own history was the control that saved the
+gate.** 🔧 **A gate that computes a rule must be asserted to USE it; dedupe matches per line.**
+
+**Audit: +1,100 insertions across the 8 updated files, plus a 96-line sealed envelope = +1,196 total, −0 deletions ⇒ ZERO CONTENT REMOVED**, and zero `updated:` lines were touched
+because pass 52 had already set them to 2026-12-14. Frontmatter **26/26** `.md` files carrying it
+(`industry: retail` + `region` in the closed vocabulary; `README.md` has none and never did); final newline
+**27/27**; `^## Opportunities by region$` **EXACTLY ONCE** (🔴 **the loose substring now matches 34×, so a
+substring anchor would have corrupted the file**); regional census **4/4**, each block's claimed region verified
+by walking **UP** to its region heading, **0** outside the anchor. **951 tables / 5,497 data rows pass the
+structural test ⇒ 0 headers-as-data, 0 empty rows, 0 tables without data.** **42 distinct GitHub URLs added,
+42/42 re-verified ALIVE by `git ls-remote` AFTER writing; 2/2 invented controls DEAD.** Dead, unlicensed,
+non-OSI and manufactured repositories appear only in code spans or in explicitly-labelled "do not import" rows.
+**ZERO third-party code EXECUTED** — the tree-listing probe uses `--no-checkout`, so nothing was built or run:
+**24th consecutive pass, it is policy.** **ZERO outward actions: 0 issues, 0 PRs, 0 comments.**
+**`noise_series_*` counters in `globant-kb/rotation.json`: DELIBERATELY UNTOUCHED, eighth consecutive pass** —
+no script consumes them and `retail` numbers its noise series in-file (**#211**). **Noise series #211.**

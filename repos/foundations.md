@@ -5487,3 +5487,59 @@ licence**) — listed only to size the tier.
 
 🥇 **`breach.tw` is the template worth stealing: a national HIBP, MIT, for one jurisdiction.** It is what an Arm
 A consolidator would look like if anyone built one.
+
+## Pass 53 — foundations: the commerce platforms a studio actually builds on, re-licensed by reading the GRANT CLAUSE on the RESOLVED DEFAULT REF
+
+🔴🔴 **This section exists because the API badge was wrong or unusable on 7 of the platforms below, and because
+a `main`/`master`-only licence probe returns FALSE ABSENCE on 8 of the repositories in this pass.** Odoo's
+default ref is **`20.0`**. Bagisto's is **`2.5`**. Medusa's, ERPNext's, PrestaShop's and Open Food Facts
+Python's are **`develop`**. Apache OFBiz's and WooCommerce's are **`trunk`**. Every row was read with
+`git ls-remote --symref` → root-tree listing → `curl -o` + `stat -c%s` → grant clause.
+
+### Commerce and ERP foundations
+
+| Repo | Licence — READ, by grant clause | ★ | Pushed | Why it matters | Globant build-on verdict |
+|---|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 🥇 **MIT** — `LICENSE` @ `develop`, 1,402 B, `sha256₁₂ cf67cc556c17` | 37,707 | 2026-12-13 | "Commerce platform for agents and developers" — headless, agent-oriented | ✅ **BUILD ON.** 🔴 Badge reads `NOASSERTION` and an `ENTERPRISE-LICENSE.md` sits beside the MIT file — **the single most misleading licence layout in this pass** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | **MIT** — `LICENSE` @ `2.5`, 1,078 B, `sha256₁₂ a76aa4a4405c` | 28,538 | 2026-12-12 | Laravel e-commerce and multi-vendor marketplace | ✅ **BUILD ON** |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** — `LICENSE` @ `main`, 1,562 B, `sha256₁₂ 70e2aa445120` | 23,660 | 2026-12-13 | Composable headless commerce API, GraphQL-first | ✅ **BUILD ON** |
+| [spree/spree](https://github.com/spree/spree) | **BSD** — `LICENSE` @ `main`, 1,628 B, `sha256₁₂ 01cd1df0e8d9` | 15,890 | 2026-12-13 | DTC, B2B, marketplace and omnichannel; REST APIs and TS SDKs | ✅ **BUILD ON** |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** — `LICENSE` @ `trunk`, 11,906 B, `sha256₁₂ cbac9a0fde05` | 1,183 | 2026-12-12 | Full ERP: accounting, orders, purchasing, inventory | ✅ **BUILD ON** — the most permissively-licensed complete ERP located |
+| [fjykTec/ModernWMS](https://github.com/fjykTec/ModernWMS) | **Apache-2.0** — `LICENSE` @ `master`, 11,357 B, `sha256₁₂ c71d239df917` | 1,832 | 2025-06-22 | Complete warehouse management system | ✅ **BUILD ON** |
+| [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **LGPL** — `LICENSE` @ **`20.0`**, 43,529 B, `sha256₁₂ abc09dad5f84` | 56,481 | 2026-12-14 | The reference open ERP/CRM/POS suite | ⚠️ **COPYLEFT.** Badge says `NOASSERTION`; the grant is LGPL. Fine for deployment and modules, **not** a permissive base |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴 **GPL** — `license.txt` @ `develop`, **35,149 B**, `sha256₁₂ 3972dc9744f6` | 42,132 | 2026-12-13 | Full open ERP | ⚠️ **COPYLEFT.** 🔎 **35,149 B reproduces `media` pass 101's GPL-3.0 figure EXACTLY, while retail pass 52 measured 35,128 and 35,148 on other files** |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | 🔴 **GPL** (`package.json`: `GPL-2.0-or-later`) — `license.txt` @ `trunk`, 19,288 B, `sha256₁₂ 7d63e5136cbf` | 10,633 | 2026-12-14 | WordPress commerce; the largest SMB retail install base | ⚠️ **COPYLEFT** |
+| [crbnos/carbon](https://github.com/crbnos/carbon) | 🔴 **AGPL** — `LICENSE` @ `main`, 35,673 B, `sha256₁₂ 61b657112cf5` | 2,896 | 2026-12-13 | Manufacturing ERP/MES/QMS with lot/serial traceability | ⛔ **AGPL — do not embed.** Badge said `NOASSERTION` |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | ⚠️ **UNRESOLVED** — `LICENSE.md` @ `develop` is **383 B**, a **STUB** under P52's <400 B gate; the root tree's other candidate is `.header-stamp-osl3-license.txt` (153 B) | 9,283 | 2026-12-13 | Universal open e-commerce platform | ⚠️ **NO VERDICT PUBLISHED.** Secondary sources say OSL-3.0; **I did not read a grant clause, so I do not state one** |
+
+### Food and product-data foundations
+
+| Repo | Licence — READ, by grant clause | ★ | Pushed | Why it matters |
+|---|---|---|---|---|
+| [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | 🔴 **AGPL** — `LICENSE` @ `main`, 34,523 B, `sha256₁₂ 0d96a4ff68ad` | 1,228 | 2026-12-13 | The open food product database, API server and web interface — the largest open retail product commons |
+| [openfoodfacts/openfoodfacts-dart](https://github.com/openfoodfacts/openfoodfacts-dart) | **Apache-2.0** — `LICENSE` @ `master`, 11,345 B, `sha256₁₂ 4ae4ca3576b2` | 233 | 2026-12-11 | Official Dart/Flutter API wrapper — the permissive way to consume an AGPL commons |
+| [openfoodfacts/openfoodfacts-python](https://github.com/openfoodfacts/openfoodfacts-python) | ⚠️ **MIT by PACKAGE METADATA ONLY** — `pyproject.toml` @ `develop` declares `license = "MIT"`; the repo's `LICENSE` is a **16 B STUB** | 480 | 2026-12-06 | Official Python package | 🥇 **A third cause of badge/probe disagreement, new to this fleet** — see `Pattern 237` |
+| [nutritionix/nutrition-label](https://github.com/nutritionix/nutrition-label) | **MIT** — `LICENSE` @ `master`, 1,131 B, `sha256₁₂ 80714ba5cc30` | 190 | 2024-06-03 | Renders an FDA-style nutrition label from any data source |
+| [TomBursch/kitchenowl](https://github.com/TomBursch/kitchenowl) | 🔴 **AGPL** — `LICENSE` @ `main`, 34,523 B, `sha256₁₂ 8486a10c4393` | 3,929 | 2026-11-30 | Self-hosted grocery list and recipe manager |
+
+🥇 **The two AGPL files above are BOTH 34,523 B and their hashes DIFFER** (`0d96a4ff68ad` vs `8486a10c4393`).
+⇒ **A length collision does NOT imply shared upstream. The HASH is the fingerprint; the length never was.**
+This tightens P52 step 5, which treated an equal *pair* as the signal without saying which coordinate carries it.
+
+### Register-reading foundations on this pass's plane
+
+🔴 **The honest shape of this tier: 5 of the 9 North American Arm A repositories have NO LICENCE FILE, and the
+absence is PROVEN by root-tree listing rather than guessed from a path list.** They are
+[jamolaff-bot/organic-search](https://github.com/jamolaff-bot/organic-search),
+[liza-wood/usdaoRganic](https://github.com/liza-wood/usdaoRganic),
+[bubalis/map_USDA_organic](https://github.com/bubalis/map_USDA_organic),
+[ptc123456/OrganicScope](https://github.com/ptc123456/OrganicScope) and, in LATAM,
+[luizantoniont/dashboard-organicos](https://github.com/luizantoniont/dashboard-organicos). **The analysis layer
+on this plane is real, it is the deepest open tier the plane has, and most of it is legally unusable.**
+
+⚠️ **And one row that looks like a foundation and is not.**
+[DickinsonCollege/FarmData2](https://github.com/DickinsonCollege/FarmData2) (22★, 2026-01-10) supports the
+operation and certification requirements of small organic farms — the most-starred organic-certification repo
+located. Its licence is **`LICENSE.md` @ `main`, 2,709 B, `sha256₁₂ c0800e81f8a9`, and the grant is CREATIVE
+COMMONS (CC-BY family), not an OSI software licence.** ⛔ **Do not import as code.** 🔴 P52's identity grep
+reported it as **ISC**, because the token `ISC` matches inside the word *disclose*. Adjudicate by grant clause.

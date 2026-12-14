@@ -2214,6 +2214,57 @@ breaches, with system intrusion + basic web application attacks + social enginee
 unmeasured in this region.
 
 
+
+### Pass 53 addendum — North America: the regulator donated a consolidated API, and it is the only region on this plane whose open tier reached ANALYSIS
+
+**Region: North America.** This region supplies **both arms** of pass 53's plane, which is why it is the
+cleanest test `R52-1` has had: the same country, the same kind of fact (*who may lawfully sell what at retail*),
+and the only free variable is **who paid to consolidate it**.
+
+**Arm A — the regulator pays. `USDA Organic INTEGRITY Database`.** One official table covering **every**
+certified organic operation worldwide that sells into the US, published as **monthly full-dataset snapshots**
+plus a **keyed `api.data.gov` REST API**. Historical annual lists and monthly snapshots are distributed through
+USDA's **Ag Data Commons**. Consolidation cost to a studio: **zero**.
+
+⚠️ **Two limits on the donation, both material to an engagement:**
+
+- 🔴 **Equivalence-arrangement (Trade Partner) operations — the EU, Canada and Japan among them — are EXCLUDED
+  from both the snapshots and the API.** A client who believes INTEGRITY is a global organic census is wrong in
+  exactly the direction that matters for imports.
+- ⚠️ A 2023 migration moved the distribution portal, so **older download links rot**; resolve the Ag Data
+  Commons record rather than a cached URL.
+
+**Arm B — nobody pays. US state-by-state commercial feed and pet food registration.** Same class of fact,
+opposite publication shape. AAFCO's own guidance is the finding: registration **is managed at the state level**
+and a manufacturer must **contact each state to determine their requirements**. Some states register the
+**label**, some license the **firm**, some do **both** (Texas). There is **no consolidated national table**.
+
+| Jurisdiction | What is filed | Fee / clock |
+|---|---|---|
+| New York | every pet food and treat of nutritional value must be registered | **$100 per product, annually** |
+| North Dakota | per-product registration | **$100 out-of-state / $50 in-state**; 🔴 **cancelled if not renewed by 31 January**, then re-registration is required |
+| Delaware | per-product registration | **$23 per product**, one year |
+| Iowa | per-product registration | **$50** for packages of **10 lb or less** |
+| Washington | **labels must be registered by WSDA before any distribution** | WSDA may issue a **stop sale** if registration is refused |
+
+🥇 **And the e-commerce trap that makes this a retail duty rather than a manufacturing one.** AAFCO warns that
+**offering and/or selling your products on the internet may be considered distributing your products in every
+state**. A single storefront can therefore owe **~50 separate filings**, each with its own fee and renewal clock.
+
+**`R101-1` holds, and the vendor is named.** The determination is **sold**: **Pet Food Compliance** offers a
+one-stop shop for product registration, licence renewals, tonnage reporting and packaging/label auditing — a
+spinoff of **Global Registration Services** and **American Law Label**. ⚠️ No independent pricing or
+performance review was located, so the vendor is evidence that a market exists, not a benchmark.
+
+**The measured consequence, and it is the whole point of the pass.** Arm A carries **four analysis-tier
+artefacts** — a 2017–2026 operation-spell **panel dataset** (MIT), an **enforcement analysis**, a **choropleth
+map** of currently-certified farms, and an **R package** for tidying the operations data. 🔴 **Arm B carries
+ZERO artefacts of any tier once manufactured supply is removed** (§2 of `intel/trends.md`). The one repository
+that touched the 51-state registration duty belongs to a **six-repo, same-day, single-template farm**.
+
+**Sales line for a North American engagement.** Do not offer to build the organic register — USDA already did,
+and better. Offer the thing the donation does **not** include: the **import-side equivalence gap**, and on the
+feed side, the **~50-filing renewal calendar** that no public artefact models and one vendor currently rents.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4741,6 +4792,49 @@ only **24%**.
 at 11★**), `bx1mdhz/breach-notification-checker` (MIT 1,069 B, Morocco), `enternovate/gavaza` (MIT, POPIA).
 
 
+
+### Pass 53 addendum — EMEA: the register IS consolidated and the open tier still stalled at ETL, which is the finding that splits `R52-1` in two
+
+**Region: EMEA.** The EU is the case that `R52-1` did not anticipate, and it is worth more than either arm that
+confirmed it. **Consolidation here was paid for by the regulator — and the open tier still never reached
+analysis.**
+
+**The duty.** Under **Regulation (EU) 2018/848**, organic operator certificates are the gateway to selling
+organic at retail. The register is genuinely centralised:
+
+- 🥇 **Since 1 January 2023, Article 35 certificates are issued ELECTRONICALLY in TRACES** (the Commission's
+  Trade Control and Expert System). This is a single EU-wide system, not 27 national ones.
+- **Essential certificate information remains PUBLICLY available in TRACES for five years** from issuance,
+  under Commission implementing act **C(2025)4892**.
+- **Article 34(6)** obliges Member States to publish the names and addresses of notified operators — and of
+  those exempted from certification — **through links to a single internet website**.
+- The certificate is an **official certificate** within the meaning of **Article 86(1) of Regulation (EU)
+  2017/625**, so its legal weight is not in doubt.
+
+🔴 **And yet: no machine-readable export, no bulk download and no public API was located for any of it.** The
+information is *viewable*. It is not *fetchable*. ⚠️ Recorded as a gap (`G53-2`), not as a proven absence — the
+TRACES portal documentation was not reachable from this environment.
+
+**What the open tier therefore looks like, and it is exactly one repository.**
+
+| Repo | Licence (by grant clause) | What it does | Tier |
+|---|---|---|---|
+| [Rel8ble/eu-organic-operators-scraper](https://github.com/Rel8ble/eu-organic-operators-scraper) | MIT | **EU organic operators scraper and API (TRACES NT)** — one row per organic certificate of a supplier, importer, exporter or producer | 🔴 **ETL** |
+
+🥇 **Read that row against North America's.** The US regulator published a *format*, and the community built a
+panel dataset, an enforcement analysis and a map. The EU regulator published a *system*, and the community
+built **a scraper that re-exports what the regulator already holds**. The entire open-source effort in this
+region is spent re-manufacturing the machine-readable copy that EMEA declined to ship.
+
+**This is why `R52-1` needed splitting.** "Who pays for consolidation" conflates two separable acts:
+**consolidating the facts**, and **publishing them in a form code can read**. EMEA did the first and withheld
+the second, and the tier stopped at ETL. See `R53-1` in `intel/trends.md` §3.
+
+**Sales line for an EMEA engagement.** The buyer's problem is not finding the certificate — TRACES has it. The
+problem is that **a five-year public window with no bulk export cannot be audited, diffed or monitored**. The
+deliverable is a *change-detection* layer over TRACES NT: who gained a certificate, who lost one, and when —
+which is precisely the question the regulator's own viewer cannot answer, and the reason the single MIT
+repository on this plane exists at all.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7161,6 +7255,47 @@ Singapore favours voluntary, accountability-based AI governance over prescriptiv
 prepares for India's clock and complies with Australia's today.**
 
 
+
+### Pass 53 addendum — APAC: the register is consolidated, official, and shipped as SPLIT PDFs — and the open tier is empty
+
+**Region: APAC.** This region is the floor of the ladder in `R53-1`, and it is the cleanest demonstration in the
+pass that **format, not effort, sets the ceiling.**
+
+**Japan — the measured case.** Japan's **MAFF** maintains the **List of Organic JAS Certification Bodies and
+Importers** alongside the revised JAS standards. The consolidation work is genuinely done: the lists are
+official, current and cover the whole accreditation population.
+
+🔴 **They are published as separate static PDFs.** There is **no single searchable register**, no bulk file and
+no API. Two consequences showed up immediately in the data:
+
+- **Chinese certifiers sit inside Japan's PDFs** — e.g. **Beijing Continental Hengtong Certification Co., Ltd.**,
+  listed with its Beijing address and a scope covering organic products of plant origin, organic processed
+  foods and organic feeds. A buyer looking for a *Chinese* register finds it, if at all, inside a *Japanese* one.
+- ⚠️ **Scope must be read entry by entry.** One Bureau Veritas Japan entry is listed for **"Overseas (excluding
+  China)"**, so certifier coverage is a per-row attribute, not a per-body one. Any code that treats a certifier
+  as globally scoped will be wrong on specific rows.
+
+**What was NOT found, stated explicitly because an informed gap is information and silence looks like coverage:**
+
+- 🔴 **No APAC-wide organic register of any kind.**
+- 🔴 **No Chinese government (CNCA or equivalent) organic registry was located.** Searched; not found. This is
+  `G53-4`, and it is a gap in my search, not a proven absence.
+- 🔴 **No open-source artefact reading the Japanese, Chinese or any other APAC organic register — zero
+  repositories, under every token tried.** The region's open tier on this plane is **empty**.
+
+**The one structure that does exist** is bilateral rather than regional: the **US–Japan Organic Equivalence
+Arrangement**, which is also the mechanism by which Japanese operations are **excluded** from USDA INTEGRITY's
+snapshots and API (see the North America addendum). 🥇 **So the two regions' registers are joined by a treaty
+and separated by their file formats — the arrangement that makes the goods tradeable makes the data invisible
+in both directions.**
+
+**Arm B in this region: not measured.** No APAC counterpart to US state feed registration was searched, so the
+feed/pet-food arm is **unplaced in APAC** (`G53-5`). Do not read the North American result into this region.
+
+**Sales line for an APAC engagement.** The deliverable is the one nobody has built: a **PDF-to-table extractor
+with per-row scope parsing** over the MAFF lists, which converts a static accreditation list into something a
+supplier-onboarding flow can query. It is low-glamour and it is the entire missing layer — and note that the
+same client cannot buy it from a vendor either, because the commodity tier here is empty too.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -9782,6 +9917,55 @@ report measurable economic value; a Google Cloud / R/GA study found critical tec
 regulation at all** — the gap is in AI rules, not in privacy rules, where Brazil is ahead of its neighbours.
 
 
+
+### Pass 53 addendum — LATAM: the region OUTRANKS both EMEA and APAC on this plane, and the proof was invisible in English
+
+**Region: LATAM.** Pass 52's obligation 7 — *run the census in the region's own language, both halves* — is the
+only reason this section is not a zero, and this time it did not merely rescue a row. 🥇 **It inverted the
+regional hierarchy.**
+
+**Brazil's register is a genuine open-data donation.** The **Cadastro Nacional de Produtores Orgânicos (CNPO)**
+is maintained by **CPO/DTEC/SDA/MAPA** and published on MAPA's own open-data portal as the *"Relação de
+Produtores Orgânicos de todo o Brasil e de países que exportam para o Brasil"*. It is **more** machine-readable
+than EMEA's and APAC's equivalents:
+
+- Downloadable **spreadsheet / CSV**, not a viewer and not a PDF.
+- Covers **producers AND the control and certification bodies** authorised to certify for sale.
+- Characterises each unit by **município, UF, CNPJ, registration number and products** — i.e. it ships the join
+  keys, which is the part most registers omit.
+- Portal metadata shows a last update of **2026-07-02**; MAPA's indicators panel for the CNPO shows
+  **2026-12-01**. An Embrapa observatory describes the release cadence as **monthly**.
+
+⚠️ **Two data-quality traps, both of which would burn an engagement:**
+
+- 🔴 **The `dados.gov.br` mirror of the same dataset carries a last-update of 2022-06-04 — more than four years
+  stale.** Two official-looking federal portals serve the same dataset at different vintages. **Resolve
+  `dados.agricultura.gov.br`, not the central mirror.**
+- ⚠️ **There is no API.** Base dos Dados notes the data is available in raw form only, and that filtering by
+  region or period requires processing it in external tools.
+
+**And the artefact, which exists only in Portuguese.**
+
+| Repo | Licence | What it does | Tier |
+|---|---|---|---|
+| [luizantoniont/dashboard-organicos](https://github.com/luizantoniont/dashboard-organicos) | 🔴 **no licence file — absence proven by root-tree listing** | *"Visualização do Cadastro Nacional de Produtores Orgânicos"* — a dashboard over the CNPO itself | 🥇 **ANALYSIS** |
+| [bartzdev/organicos](https://github.com/bartzdev/organicos) | 🔴 **no licence file** | App for *cadastro e pesquisa* of organic and agroecological producers so consumers can find them | Application |
+
+🥇 **The token evidence, and it is stark.** `produtores orgânicos` returns **10** repositories and surfaces the
+CNPO dashboard. 🔴 **`CNPO organicos` returns 0, and no English-language token in this pass surfaced it at
+all.** A pass that searched only in English would have published "LATAM has no artefact on this plane" — which
+is not merely incomplete, it is the **opposite** of the truth, because LATAM has an **analysis-tier** artefact
+where EMEA has only a scraper and APAC has nothing.
+
+**Why this matters beyond LATAM.** Brazil and the US sit at the **same altitude** on `R53-1`'s ladder despite
+enormous differences in budget, because both shipped a **file**. The EU, with far greater resources, sits a rung
+lower because it shipped a **viewer**. 🥇 **Machine-readability is cheap and it dominates spending.** That is
+the single most portable argument in this pass, and it is a LATAM finding.
+
+**Sales line for a LATAM engagement.** Two concrete deliverables: a **vintage-resolver** that always reads the
+fresher of MAPA's two portals and fails loudly when they disagree, and the **API that MAPA does not publish** —
+a thin read API over the monthly CNPO drop, with the município/UF/CNPJ join keys exposed. The dashboard that
+already exists proves the demand; its missing licence proves nobody can legally build on it yet.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -12868,3 +13052,99 @@ On this plane that is expensive, because the finding partly *is* the clock's uni
 bytes** over `raw.githubusercontent.com` across 15 filename variants and 3 branches. ⛔ **Unlicensed,
 `NOASSERTION` and generated-farm repositories appear only in code spans or in explicitly-labelled "do not
 import" rows.**
+
+## Market size — pass 53 addendum
+
+⚠️ **Every figure below is a vendor or consultancy forecast, not a measured outcome, and several conflict with
+each other. They are recorded with their disagreements intact, because a studio quoting one of them in a pitch
+needs to know the other exists.**
+
+**Global / cross-region.** Gartner projects **40% of enterprise applications will include task-specific AI
+agents by end-2026**. Deloitte's 2026 retail outlook found **38% of retailers** use AI or generative AI for
+demand planning and forecasting. Capgemini frames 2026 as the shift from **AI as a feature to AI as an
+operating layer**; Gartner's February 2026 note attributes the gap between pilots and scale to **fragmented
+legacy architectures and siloed data**.
+
+**North America.** 🔴 **Two market sizings for the same thing disagree by 9%**: one source puts the region at
+**39.4% share, $5.90 bn in 2026**; another values the America AI-retail market at **$6.43 bn in 2026**.
+EMARKETER projects **AI platforms will account for 1.5% of US retail e-commerce sales in 2026 — $20.9 bn**. On
+retail media, **Amazon Ads and Walmart Connect capture 89.5% of incremental spending in 2026**. One aggregator
+reports **89% using or testing AI / 58% in active deployment**; ⚠️ those two figures conflict with the other
+surveys here and the page is an aggregator — **do not quote them**.
+
+**EMEA.** McKinsey, with EuroCommerce, estimates end-to-end AI transformation could unlock **€240–320 bn**
+across European retail over five years. Retail Economics reports **~95% of European retailers using or testing
+AI** in marketing and e-commerce but **only ~5% reporting scalable returns**, with **roughly one in four** at
+that maturity level. Deloitte's European consumer survey reports **56% have used AI to shop at least once**,
+with the **highest penetration (60%+) in Spain, Poland, Hungary and Italy** — i.e. **Southern and Eastern
+Europe lead, not the north**. 🥇 **The regulatory clock that actually lands in-period: the EU AI Act's
+transparency obligations for AI-generated or AI-manipulated content apply from August 2026**, reaching
+retailers using virtual models, AI-generated advertising and customer-facing AI.
+
+**APAC.** Deloitte reports **~29% adopting agentic AI today, expected to reach 76% within two years** — the
+steepest claimed curve in any region. KPMG finds **38% of APAC consumers use AI to help them shop** and **59%
+are open to purchasing via AI**. Bain's NRF APAC 2026 verdict: **the technology is ready, the organisations are
+not**. Regulatory posture is thinly sourced: KPMG describes **Singapore's voluntary, accountability-based AI
+governance** in preference to prescriptive rules, and Deloitte notes gaps in **regulation, physical
+infrastructure and digital access** as brakes. Named platforms: **Alibaba, Lazada, Grab**; **IMDA with
+Enterprise Singapore** funds retail-SME adoption through the Advanced Digital Solutions initiative.
+
+**LATAM.** Adyen's Retail Report 2026 reports **42% of Mexican consumers now use AI assistants when shopping,
+up from 15% a year earlier** — a **2.8× year-on-year** jump and the sharpest consumer-side move in any region.
+But value capture lags: **38% of Latin American companies have implemented generative AI while only 23%
+generate measurable economic value**. 🔴 **Google Cloud and R/GA's Retail Garage 2026 study finds 80% of major
+LATAM e-commerce platforms have critical deficiencies in technical performance and AI adoption.** Players:
+**Walmart (via its OpenAI partnership)** and **Alibaba** launched AI-first shopping modes, pushing Mexican
+merchants toward generative engine optimisation; **VTEX**, **Adyen** and **Stripe** are the named commerce and
+payments voices. ⚠️ **Regulation is nearly absent from LATAM coverage** — only a passing reference to
+GDPR-style privacy standards. A country-level search of Brazil's and Mexico's AI and data-protection rules is
+**not** covered by this pass.
+
+🥇 **The one cross-region asymmetry worth a slide.** Consumer-side AI shopping adoption is **highest where
+retailer-side maturity is lowest**: Mexico at 42% consumer use against 80% of its platforms flagged technically
+deficient, and Southern/Eastern Europe leading EMEA's consumer penetration while EMEA overall reports ~5%
+scalable returns. **The demand is arriving before the capability, in both regions — which is exactly the gap a
+studio engagement fills.**
+
+## Regional-insert pointer — pass 53
+
+The pass-53 regional findings are **inside** the single `## Opportunities by region` anchor, one block appended
+at the end of each region:
+
+| Region | Block | Headline |
+|---|---|---|
+| North America | `### Pass 53 addendum — North America` | Supplies **both arms**; the donated register is the only one on the plane whose open tier reached **analysis**, and the scattered arm's single artefact is **manufactured** |
+| EMEA | `### Pass 53 addendum — EMEA` | The register **is** consolidated and the tier **still** stalled at ETL — the finding that splits `R52-1` into consolidation vs. format |
+| APAC | `### Pass 53 addendum — APAC` | Consolidated, official, shipped as **split PDFs** — and the open tier is **empty** |
+| LATAM | `### Pass 53 addendum — LATAM` | 🥇 **Outranks EMEA and APAC**, and the proof was **invisible in English** |
+
+**Opportunity, by region, in one line each:** **NA** — the import-side **equivalence gap** INTEGRITY excludes,
+and the ~50-filing **renewal calendar** one vendor currently rents. **EMEA** — **change detection** over TRACES
+NT, which the regulator's own viewer cannot do. **APAC** — a **PDF-to-table extractor with per-row scope
+parsing**, a layer no vendor sells either. **LATAM** — a **portal vintage-resolver** plus **the read API MAPA
+does not publish**.
+
+## Citability & gaps — pass 53 addendum
+
+🔴 **Tenth consecutive pass with no primary regulator read.** `eur-lex.europa.eu` appeared in search results but
+was not fetched; `ams.usda.gov`, `maff.go.jp` and `gov.br/agricultura` were not read in primary form either.
+
+**What that costs on THIS plane, specifically.** The pass's central claim is about **publication format**, and
+format is a property of the primary source. So:
+
+| Claim | Status |
+|---|---|
+| EU Art. 35 certificates electronic in TRACES since **2023-01-01**; essential info public **5 years** (**C(2025)4892**); Art. 34(6) single website; official certificate under Art. 86(1) of **Reg. (EU) 2017/625** | ⚠️ **secondary** — carried by EUR-Lex result text, not a fetched statute. Article numbers are reported consistently across results, so they are **safer than a bill number**, but still not primary |
+| USDA INTEGRITY ships **monthly snapshots + a keyed `api.data.gov` API**, and **EXCLUDES equivalence-arrangement (EU/Canada/Japan) operations** | ⚠️ **secondary**, and the exclusion is the **most load-bearing** fact in `Pattern 235`. 🔧 **Verify against Ag Data Commons before an import-side engagement** |
+| Japan MAFF publishes JAS lists as **split static PDFs** | ⚠️ secondary, but **structurally corroborated**: the search returned ~12 separate PDF URLs under one index |
+| Brazil CNPO is open data with **no API**, and two federal portals disagree by **4+ years** | ⚠️ secondary; the **vintage disagreement is directly observable** in the two portals' own metadata and is the citable part |
+| EMEA has **no bulk export** | 🔴 **UNPROVEN ABSENCE** (`G53-2`). The strongest single threat to `R53-1` |
+
+⚠️ **Do not cite:** any INTEGRITY **record count** (`G53-3`: ~79,000 / ~27,000 / 77,000+ all appear, from
+different vintages and sources); **any aggregator star count** (`G53-6`: wrong by ~2,000× this pass); **any
+Arm B state fee** without re-checking that state's own page (`G53-9`); **`PrestaShop`'s licence** (`G53-7`:
+unresolved, 383 B stub). 🔴 **And Arm B is measured in North America only** (`G53-5`) — the regional ladder in
+`intel/trends.md` §3 is an **Arm A** ladder, and reading the US feed result into another region is unsupported.
+
+🥇 **One allow-listed primary host — `eur-lex.europa.eu` or `ams.usda.gov` — would convert the majority of this
+pass from secondary to primary, and would settle `G53-2` outright.** The request is now ten passes old.

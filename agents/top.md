@@ -3957,3 +3957,67 @@ has built it well.
 `"breach notification" attorney general` returns exactly **1** repository and it is
 `kingfish2020/What-is-HIPAA-Compliance` — **a prose explainer with an external link, not software.** ⛔ **A 100%
 contamination rate on the token that reads like the plane's centre.** Cited here as a measurement, not as a tool.
+
+## Pass 53 — the retail product-authorisation register plane: agents that read a REGISTER, and the one that reads a 51-state filing duty is manufactured
+
+**Plane.** Pass 52 nominated the shape *regulator-consolidated register vs. per-jurisdiction filings*. Arm A is
+**organic certification** (USDA Organic INTEGRITY — official monthly snapshots plus a keyed `api.data.gov`
+REST API). Arm B is **US state-by-state commercial feed and pet food registration** (AAFCO model, ~50 separate
+filings, no national table). Arm C is the commodity food-data tier, carried as a third arm.
+
+**Every licence below was read from the repository's root tree on its resolved default ref, measured with
+`curl -o` + `stat -c%s`, and adjudicated by its OPERATIVE GRANT CLAUSE — never a badge, never a title line,
+never a byte length.** Lengths are **fingerprints, not constants**.
+
+### Arm A — agents and tools that read the donated register (North America)
+
+| Agent / tool | Repo | Licence — read by grant clause | ★ | Pushed | What it does | Tier |
+|---|---|---|---|---|---|---|
+| US organic certification panel | [Tlayem/us-organic-certification-panel](https://github.com/Tlayem/us-organic-certification-panel) | **MIT** — `LICENSE` @ `main`, 1,080 B, `sha256₁₂ 730e2d3ab1ed` | 0 | 2026-10-04 | Operation-spell **panel dataset** of USDA organic certification, 2017–2026, reconstructed from the Organic INTEGRITY Database | 🥇 **ANALYSIS** |
+| Organic churn explorer | [Tlayem/organic-churn-explorer](https://github.com/Tlayem/organic-churn-explorer) | **MIT** — `LICENSE` @ `main`, 1,080 B, `sha256₁₂ 730e2d3ab1ed` 🔎 **byte-identical to the row above ⇒ shared upstream** | 0 | 2026-11-18 | Entry/exit churn explorer over the same certification population | 🥇 **ANALYSIS** |
+| USDA organic operations R package | [liza-wood/usdaoRganic](https://github.com/liza-wood/usdaoRganic) | 🔴 **NO LICENCE — absence PROVEN by root-tree listing on `master`** | 0 | 2026-10-26 | R package for gathering, tidying and sharing USDA Organic Operations data | ETL → analysis |
+| Certified-organic farm map | [bubalis/map_USDA_organic](https://github.com/bubalis/map_USDA_organic) | 🔴 **NO LICENCE — absence PROVEN by root-tree listing** | 0 | 2022-03-16 | Script and data mapping currently-certified organic farms in the US | 🥇 **ANALYSIS (geospatial)** |
+| Organic enforcement analysis | [JOSHHYER/USDA_Organic_Program_Enforcement_Analysis](https://github.com/JOSHHYER/USDA_Organic_Program_Enforcement_Analysis) | 🔴 no licence field; not probed | 0 | 2025-03-04 | Analysis of USDA National Organic Program enforcement | 🥇 **ANALYSIS** |
+| INTEGRITY search UI | [jamolaff-bot/organic-search](https://github.com/jamolaff-bot/organic-search) | 🔴 **NO LICENCE — absence PROVEN by root-tree listing** | 0 | 2026-06-29 | Ingredient/product search across the **77,000+** certified operations in the INTEGRITY database | Application |
+| Organic claim evidence agent | [ptc123456/OrganicScope](https://github.com/ptc123456/OrganicScope) | 🔴 **NO LICENCE — absence PROVEN (root tree holds only a `public/` directory)** | 0 | 2026-08-27 | Evidence assessment for public organic product claims against INTEGRITY records | Verification |
+| INTEGRITY extraction automation | [Niraj1321/usda-organic-data-automation](https://github.com/Niraj1321/usda-organic-data-automation) | 🔴 no licence field; not probed | 0 | 2026-04-18 | Playwright extraction of USDA organic product data, Excel→CSV, dataset merge | ETL |
+| Operation verification tool | [franklinjsmith-create/usda-verification-tool](https://github.com/franklinjsmith-create/usda-verification-tool) | 🔴 no licence field; not probed | 0 | 2025-10-23 | Checks certification of an organic operation and its associated products | Verification |
+
+### Arm A — EMEA and LATAM
+
+| Agent / tool | Repo | Licence — read by grant clause | ★ | Pushed | What it does | Tier |
+|---|---|---|---|---|---|---|
+| EU organic operators scraper | [Rel8ble/eu-organic-operators-scraper](https://github.com/Rel8ble/eu-organic-operators-scraper) | **MIT** — `LICENSE` @ `main`, 1,064 B, `sha256₁₂ 6c7161ac99eb` | 0 | 2026-12-02 | Scraper **and API** over **TRACES NT**: one row per organic certificate of a supplier, importer, exporter or producer | 🔴 **ETL — the ceiling EMEA's format imposes** |
+| CNPO dashboard (Brazil) | [luizantoniont/dashboard-organicos](https://github.com/luizantoniont/dashboard-organicos) | 🔴 **NO LICENCE — absence PROVEN by root-tree listing** | 0 | 2025-04-17 | *"Visualização do Cadastro Nacional de Produtores Orgânicos"* — dashboard over MAPA's national organic producer register | 🥇 **ANALYSIS** |
+| Organic producer directory (Brazil) | [bartzdev/organicos](https://github.com/bartzdev/organicos) | 🔴 no licence field; not probed | 4 | 2022-02-18 | App for *cadastro e pesquisa* of organic and agroecological producers | Application |
+
+### Arm B — the 51-state feed/pet-food registration duty, and why its only row must not be imported
+
+🔴🔴 **The duty's own name returns NOTHING.** `"pet food registration"` = **0 repositories**. `"commercial feed"`
+= 3, none on the duty. The token `AAFCO` returns 14, and **8 of the top 10 read the AAFCO NUTRIENT PROFILE — a
+single published table — while exactly one touches the 51-state registration duty.**
+
+| Agent / tool | Repo | Licence — read by grant clause | ★ | Pushed | Verdict |
+|---|---|---|---|---|---|
+| AAFCO compliance kit | [gjsdly1-star/pet-food-aafco-compliance-kit](https://github.com/gjsdly1-star/pet-food-aafco-compliance-kit) | **MIT** — `LICENSE` @ `main`, 1,069 B, `sha256₁₂ b664e7d1f4a9` | 0 | 2026-12-12 | ⛔ **DO NOT IMPORT — MANUFACTURED SUPPLY.** The owner holds **6 repos, all pushed 2026-12-12, all MIT, all "Free {X} calculator"** across unrelated duties (Section 179 depreciation, countertop slab layout, final pay deadlines, import landed cost, craft-fair pricing). Its "51-state registration snapshot" reuses the same **"all 51 US jurisdictions"** template as the payroll repo. Listed as the pass's central measurement, not as a tool |
+| Animal nutrition adequacy IG | [openanimalnutrition/animal-nutrition-ig](https://github.com/openanimalnutrition/animal-nutrition-ig) | **CC0-1.0** — `LICENSE` @ `main`, 7,048 B, `sha256₁₂ a2010f343487` | 0 | 2026-12-01 | ✅ Real and genuinely useful: **FHIR R5 Implementation Guide** verifying animal-diet nutritional adequacy against **NRC, AAFCO and FEDIAF** on a common basis. Reads the **profile**, not the register |
+| Cat food quality agent | [Pantsoffski/CatFoodAdvisor](https://github.com/Pantsoffski/CatFoodAdvisor) | **MIT** — `LICENSE` @ `main`, 1,068 B, `sha256₁₂ ea9f863bd71c` | 1 | 2026-03-06 | ✅ Streamlit **ReAct** agent scoring cat food quality; reads the nutrient profile |
+| Home-cooked pet diet planner | [SirAllap/pawcook](https://github.com/SirAllap/pawcook) | **MIT** — `LICENSE` @ `main`, 1,065 B, `sha256₁₂ 029a11542b99` | 0 | 2026-05-30 | ✅ Multi-pet nutrition planning against AAFCO / NRC / FEDIAF |
+| Dog nutrition calculator | [Norsninja/dog-food-nutrition-calculator](https://github.com/Norsninja/dog-food-nutrition-calculator) | **MIT** — `LICENSE` @ `main`, 1,066 B, `sha256₁₂ 6385defc7ade` | 0 | 2024-06-25 | ✅ Recipe tool built on AAFCO nutritional requirements for dogs |
+| ⛔ Acronym collision | [markreidvfx/aafcompare](https://github.com/markreidvfx/aafcompare) | **MIT** — `LICENSE` @ `master`, 1,076 B, `sha256₁₂ aad41c29fe93` | 2 | 2013-10-08 | ⛔ **NOT ON PLANE.** Compares **AAF files** — *Advanced Authoring Format*, video post-production. `kakarotbpo/aafconform` is the same collision. **2 of the top 10 rows on the token `AAFCO` are video-editing tools** |
+
+### Retail agents worth composing with, independent of this plane
+
+| Agent | Repo | Licence — read by grant clause | ★ | Pushed | What it does |
+|---|---|---|---|---|---|
+| NVIDIA retail shopping assistant | [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | **Apache-2.0** — `LICENSE` @ `main`, 11,431 B, `sha256₁₂ d07c0367e286` | 112 | 2026-12-11 | Reference blueprint for an intelligent shopping assistant — the strongest permissive retail-agent starting point located |
+| Agentic retail foundations | [gradient-divergence/agentic-retail-foundations](https://github.com/gradient-divergence/agentic-retail-foundations) | **MIT** — `LICENSE` @ `main`, 1,076 B, `sha256₁₂ f3d25ef5a430` | 26 | 2026-10-27 | Companion code for *Foundations of Agentic AI for Retail* (3rd ed., 2026): agent architectures and decision frameworks |
+| TimeGPT / Nixtla | [Nixtla/nixtla](https://github.com/Nixtla/nixtla) | **Apache-2.0** — `LICENSE` @ `main`, 11,414 B, `sha256₁₂ 902ce49eba66` | 4,061 | 2026-12-14 | Pre-trained time-series foundation model for forecasting and anomaly detection — demand planning without training a model |
+| OpenNutrition MCP server | [deadletterq/mcp-opennutrition](https://github.com/deadletterq/mcp-opennutrition) | **MIT** — `LICENSE` @ `main`, 1,056 B, `sha256₁₂ 1126322e2cc8` ⚠️ **names no grantor** | 218 | 2026-11-02 | MCP server over 300,000+ food items with nutrition data and barcode lookup — the cleanest agent-facing food-data tool |
+| Sales conversation agent | [jackfsuia/ShampooSalesAgent](https://github.com/jackfsuia/ShampooSalesAgent) | **MIT** — `LICENSE` @ `main`, 1,065 B, `sha256₁₂ 5fb9f5753ecc` | 20 | 2024-09-06 | Minimal LLM sales-agent framework with a benchmark |
+
+⚠️⚠️ **Two MIT files in this pass name NO COPYRIGHT HOLDER.** `deadletterq/mcp-opennutrition` and
+`Alif1642/retail-demand-forecasting-inventory` are **byte-identical** — 1,056 B, `sha256₁₂ 1126322e2cc8` — and
+both read `Copyright (c) 2026` with the holder left blank. 🔴 **P52's template gate does not catch this**, because
+it looks for `[fullname]` and `COPYRIGHT HOLDER:`, not a filled year beside an empty name. **A grant naming no
+grantor is a form, not a licence** — legal review before either is shipped to a client. See `Pattern 237`.
