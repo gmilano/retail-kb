@@ -4021,3 +4021,68 @@ single published table — while exactly one touches the 51-state registration d
 both read `Copyright (c) 2026` with the holder left blank. 🔴 **P52's template gate does not catch this**, because
 it looks for `[fullname]` and `COPYRIGHT HOLDER:`, not a filled year beside an empty name. **A grant naming no
 grantor is a form, not a licence** — legal review before either is shipped to a client. See `Pattern 237`.
+
+
+## Pass 54 — the nicotine pre-market notification plane: the whole open tier is ONE crypto plug-in for a proprietary platform, and the duty's own acronym belongs to bulk email
+
+**Plane:** pre-market **notification / authorisation of nicotine products** — the duty a manufacturer or importer
+discharges *before a retailer may stock the SKU*. Distinct from pass 13 (age-restricted **sale**: different
+obligor, different moment). Authorised by grep on the pass-53 tree: `e-cigarette` **0**, `nicotine` **0**,
+`TPD` **0**, `EU-CEG` **0**, `PMTA` **0** occurrences in 53 passes.
+
+**Every row below was measured this pass with the `P53` + `Pattern 237` procedure** — ref resolved by
+`git ls-remote --symref`, root tree listed blobless with `--no-checkout` (nothing executed), candidates
+**ranked** rather than taken alphabetically, bytes read with `git cat-file` into a file (never `$(…)`), identity
+by **operative grant clause**. Star counts and licence badges are from `search/repositories` on 2026-12-14.
+
+### The genuine on-plane population, after subtraction — 2 repositories, 0★ combined
+
+| Agent / tool | Repo | Licence (measured) | ★ | Altitude | What it actually does |
+|---|---|---|---|---|---|
+| EU-CEG AS4 payload encryption plug-in | [AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption) | **GPL-3.0** — 35,149 B `3972dc9744f6` @ `main` ⛔ copyleft | 0 | **1 — ETL** | Encrypts/decrypts **AS4 payloads** for the EU Common Entry Gate using AES + public/private key pairs. The owner's `omni-toolkit` is an **Appian** plugin and this is described as "the plug-in" ⇒ a primitive for a **proprietary low-code platform**, not a compliance tool |
+| UK MHRA e-cigarette register reader (MCP) | [syin31437-collab/eu-uk-compliance-mcp](https://github.com/syin31437-collab/eu-uk-compliance-mcp) | **MIT** — 1,074 B `0fc0dbc2f2d9` @ `main` | 0 | **1 — ETL** | MCP server exposing the **MHRA e-cigarette** register plus EU Flavourings (FIP) and Cosmetics (CosIng), **scraped via Apify**. The only reader of the 51,339-row portal that exists |
+
+🥇 **That is the entire permissive-and-copyleft supply for a six-month, EU-wide, format-specified pre-market
+duty: one cryptographic primitive for a commercial iBPM platform, and one scraper written by a generalist with
+no stake in the domain.** 🔴 **Neither is a determination engine, and the copyleft one cannot be linked into a
+proprietary deliverable.** This is `R101-1`'s shape — *you buy the answer; what is open is the bit the vendor
+did not ship* — surviving its first test outside `media`, on a duty `media` did not choose.
+
+### The adjacent, UN-mandated arm — where the people actually are (altitude 2, no analysis tier)
+
+`eliquid` **80** · `e-liquid calculator` **48** · `eliquid recipe` **6**, and **10 of 10** top rows are on-plane.
+These compute a mixing ratio nobody mandates, and they outnumber the mandated tier **40:1**.
+
+| Tool | Repo | Licence (measured) | ★ | Note |
+|---|---|---|---|---|
+| DIY e-liquid / flavour / vendor manager | [Schneppi/Liquid-Database](https://github.com/Schneppi/Liquid-Database) | **MIT** — 1,065 B `205ef1e7a933` @ `main` | 3 | Xojo desktop app; the most complete artefact in the arm |
+| Base-component yield calculator | [JakeSidSmith/e-liquid-calculator](https://github.com/JakeSidSmith/e-liquid-calculator) | **MIT** — 1,118 B `281faf1be717` @ `master` | 2 | The longest MIT file measured this pass |
+| Composition library (JS/TS) | [anacromaniac/eliquid](https://github.com/anacromaniac/eliquid) | **MIT** — 1,071 B `e80fdb6d1409` @ `main` | 1 | A library rather than an app — the only reusable unit in the arm |
+| Freebase nicotine strength calculator | [NicotineCalc/nicotinecalc.github.io](https://github.com/NicotineCalc/nicotinecalc.github.io) | **MIT** — 1,061 B `394595af0253` @ `master` | 1 | Static site |
+| Recipe manager | [nerdyvaper/recipe-manager](https://github.com/nerdyvaper/recipe-manager) | **GPL-3.0** — 35,121 B `e1c0ad728983` @ `master` ⛔ | 0 | 🔴 A **third** GPL-3.0 length (see `intel/trends.md` §6) |
+
+⛔ **Do not import, and the reason is a measurement, not a guess:**
+
+| Repo | Badge | What the blob says | Verdict |
+|---|---|---|---|
+| [Albabit/MixMyCloud](https://github.com/Albabit/MixMyCloud) | NOASSERTION | `LICENSE` = **528 B**: *"Copyright © 2026 MixMyCloud. All rights reserved."* | 🔴 **PROPRIETARY, in a file named `LICENSE`.** A fourth cause of badge/probe disagreement, and the first that fails **restrictively** |
+| [VaperNinja/DIY_eJuice_calculator](https://github.com/VaperNinja/DIY_eJuice_calculator) | MIT | 1,067 B `852bcc033a46`, filled year, **empty copyright holder** | ⚠️ **A form, not a licence — publish no verdict** (`Pattern 237` step 7) |
+| [NetIRC/eliquid-calculator-pro](https://github.com/NetIRC/eliquid-calculator-pro) | MIT | 1,056 B `06dcddbb6908`, filled year, **empty copyright holder** | ⚠️ **A form, not a licence — publish no verdict** |
+| `europuff-b2b/europuff-b2b.github.io`, `europuff-b2b/eu-b2b-compliance-docs`, `europuff-b2b/.github` | MIT / none | MkDocs source for `europuffb2b.com`, "verified multilingual endpoints", a landed-cost calculator | 🔴 **MARKETING COLLATERAL — 3 of the 5 `EU-CEG` hits on GitHub.** Built to **rank**, not to run (`Pattern 238`) |
+
+### Tokens that return the wrong industry entirely
+
+| Token | Total | On-plane in top 10 | What it actually returns |
+|---|---|---|---|
+| `PMTA` | **274** | **0** | 🥇 **PowerMTA — bulk email infrastructure.** `SparkPost/bouncy-sink` 19★ Apache-2.0, `postmastery/pmtaemailapi` 18★, `vsyour/PMTA-oempro-` 14★, plus pharmacometrics tables and an iOS tab-bar controller. **The US duty's acronym is owned by email** |
+| `MHRA` | **256** | **0** | Username prefixes (`mhrastegari`, `mhrafin`, `mhranmm`), an iOS radial progress view **76★**, a BibLaTeX citation style |
+| `nicotine` | **810** | **0** | `nicotine-plus/nicotine-plus` **3,289★ GPL-3.0 — a Soulseek P2P client**; positions 2, 4, 7, 10 are **the Bee Movie script** (236★/99★/54★/41★), the same artefact pass 53 hit |
+| `tobacco products directive` | **0** | — | 🔴 **The EU directive's own name returns zero repositories** |
+| `"e-cigarette notification"` | **0** | — | Zero |
+| `notified tobacco products` | **0** | — | Zero — and this is the **machine-readable** register (§1, `intel/trends.md`) |
+| `herbal products smoking` | **0** | — | Zero |
+| `therapeutic goods administration` | **1** | **0** | An open-source **ventilator** evaluation framework |
+| `EU-CEG` | **5** | **1** | 3 marketing rows + 1 collision on `eu-cegudo` (Portuguese) + **1 genuine** |
+
+⚠️ **A buyer searching this plane's four most obvious tokens reaches email software, a stranger's username, a
+file-sharing client, and nothing at all.** Quote this table before a client quotes a market-scan deck.

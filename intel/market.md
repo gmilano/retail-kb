@@ -2265,6 +2265,49 @@ that touched the 51-state registration duty belongs to a **six-repo, same-day, s
 **Sales line for a North American engagement.** Do not offer to build the organic register — USDA already did,
 and better. Offer the thing the donation does **not** include: the **import-side equivalence gap**, and on the
 feed side, the **~50-filing renewal calendar** that no public artefact models and one vendor currently rents.
+
+### Pass 54 addendum — North America: authorisation, not notification, and the list is SHORT ENOUGH THAT CODE IS THE WRONG ANSWER
+
+**Mode: AUTHORISATION.** The US requires a **premarket tobacco product application (PMTA)** and an affirmative
+**marketing granted order** before a new tobacco product — including e-cigarettes and nicotine pouches — may be
+legally marketed. FDA publishes a **Searchable Tobacco Products Database**; the older *Tobacco Products
+Marketing Orders* listing **has not been updated since 2024-03-28** and now points at that database.
+
+🥇 **The number is the finding.** Secondary trackers put authorised vapour products at roughly **45–48**, with
+about **30 nicotine pouches**, against a US market containing tens of thousands of SKUs actually on shelves.
+⚠️ `G54-3`: **those counts conflict (45 vs 48) and the primary database was unreachable (`G54-1`) — quote the
+order of magnitude, never the figure.** Recent orders continue to land: **JUUL Labs (JUUL2) on 2026-08-28** and
+a **Modoral Brands** order on **2026-10-30**.
+
+**Code census: altitude 0, and the token is the reason nobody finds that out.** `PMTA` returns **274
+repositories** and **zero of the top ten are on-plane** — the acronym belongs to **PowerMTA, bulk email
+infrastructure** (`SparkPost/bouncy-sink` 19★ Apache-2.0, `postmastery/pmtaemailapi` 18★,
+`vsyour/PMTA-oempro-` 14★), with pharmacometrics tables and an iOS tab-bar controller filling the rest.
+🥇 **A market scan run on this duty's own acronym returns email software and reports a healthy ecosystem.**
+
+**Opportunities, placed in this region:**
+
+1. 🥇 **The honest recommendation is to NOT build.** A ~45–48 row authoritative list, changing a few times a
+   year, is a **spreadsheet and a change alert** — not an integration. A studio that proposes a register
+   pipeline here is selling the client the wrong artefact, and saying so is the differentiator.
+2. 🥇 **The real exposure is the INVERSE list, and it is the engagement.** Because almost nothing is authorised,
+   the commercially dangerous question is not *"is this SKU authorised?"* but *"how much of my assortment is
+   unauthorised?"* — a **catalogue-wide reconciliation** against a short allowlist, where the default answer is
+   *no* and the output is a delisting workstream with evidence per SKU. **That is a data-quality and
+   merchandising problem a studio is well placed to run, and it has a deadline the moment FDA or a state AG
+   writes.**
+3. **State-level divergence sits on top of the federal regime** — several states operate their own directories
+   of products eligible for sale, which a federal-only model will get wrong. 🔴 **Unmeasured this pass; stated
+   as a gap rather than asserted.**
+4. **Biometrics, not AI rules, is the region's live retail-AI risk.** No US federal AI statute for retail was
+   located; what binds is **state biometric privacy law** plus consumer data-privacy regimes, and that is the
+   most immediate compliance exposure for US retail AI deployments.
+
+**The regulatory-mode contrast that sells across the Atlantic, and it is one sentence:** 🥇 **Great Britain
+publishes 51,339 notified e-cigarette products; the United States has authorised roughly 45.** Same product
+category, same multinational brands, **three orders of magnitude** between the two registers — because one
+regime is *notify and publish* and the other is *apply and wait*. **Any client selling into both needs two
+different catalogue states for the same SKU, and no PIM ships that field.**
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4835,6 +4878,62 @@ problem is that **a five-year public window with no bulk export cannot be audite
 deliverable is a *change-detection* layer over TRACES NT: who gained a certificate, who lost one, and when —
 which is precisely the question the regulator's own viewer cannot answer, and the reason the single MIT
 repository on this plane exists at all.
+
+### Pass 54 addendum — EMEA: one statute publishes two registers in two formats, and the MACHINE-READABLE one is the one with no code
+
+**Mode: NOTIFICATION, with publication.** The EU duty sits in **Articles 5(5) and 20(13) of the Tobacco
+Products Directive (2014/40/EU)**, discharged through the **EU Common Entry Gate (EU-CEG)**, with the common
+electronic formats set by **Commission Implementing Decision (EU) 2015/2186** (tobacco products) and
+**(EU) 2015/2183** (e-cigarettes and refill containers). Manufacturers and importers need a **Submitter ID**,
+and e-cigarette submissions must be made **6 months before** the product is placed on the market. The UK
+transposition is the **Tobacco and Related Products Regulations 2016** — **reg. 31** (notify) and **reg. 34**
+(make public) — with notification direct to **OHID** for Great Britain since **2021-01-01**.
+
+🥇🥇🥇 **This region supplied the exact experiment pass 53 nominated: one statute, one publication duty on one
+legal person, two registers of the same product family, differing in publication format.**
+
+| | **Register A — e-cigarettes & refill containers** | **Register B — tobacco & herbal products for smoking** |
+|---|---|---|
+| Delivery unit | **MHRA** | **OHID** |
+| Format | 🔴 **PORTAL ONLY** — paginated, filterable by ECID / submitter / brand / brand sub-type / product type; **no bulk export located** | ✅ **BULK FILE** — *"List of notified tobacco and herbal products: Great Britain"*, **OpenDocument `.ods`, ~82.9 KB**, plus a Northern Ireland file |
+| Scope | **51,339 rows**, plus separate NI, pre-2021 and **withdrawn** lists | GB + NI; 🔴 **withdrawn products deleted, no history kept** |
+| Open-source readers | **1** | 🔴 **0** |
+| Max altitude | **1 — ETL** | 🔴 **0 — absent** |
+
+**`R53-1` — *format decides how high the tier climbs* — is REFUTED, in the direction nobody predicted.** The
+sole reader is [syin31437-collab/eu-uk-compliance-mcp](https://github.com/syin31437-collab/eu-uk-compliance-mcp)
+(**MIT**, 1,074 B, **0★**), which **scrapes the portal via Apify**. `notified tobacco products` → **0**;
+`herbal products smoking` → **0**.
+
+🥇 **The mechanism: a repository is a READING-COST artefact.** An 82.9 KB spreadsheet imposes no cost — you open
+it. A 51,339-row paginated portal imposes a large one — so someone wrote a scraper. **Machine-readability does
+not raise the tier; it removes the reason for the tier to exist.**
+
+**Opportunities, placed in this region:**
+
+1. 🥇 **The highest-value build on the plane, and it is a DIFF SERVICE, not a lookup.** The e-cigarette portal
+   keeps a withdrawn list; the tobacco/herbal ODS **deletes withdrawn rows with no history**. So *"has this SKU
+   ever been notified?"* is answerable for e-cigarettes and **permanently unanswerable** for tobacco products
+   unless someone snapshots. **Whoever snapshots first owns the only time series that exists.**
+2. **A submission-side gap with a real buyer.** EU-CEG submission runs on a **6-month clock** and a prescribed
+   XML format, and the only open artefact is an **AS4 crypto primitive** under **GPL-3.0**
+   ([AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption), 0★) that a studio cannot
+   link into proprietary code. **Format validation ahead of submission is unbuilt in open source.**
+3. **Northern Ireland is a second jurisdiction inside the same client.** Both registers carry separate GB and NI
+   lists post-Windsor. A UK retailer's catalogue needs **two answers per SKU**, and no vendor schema models it.
+4. 🔴 **The retail-side artefact that exists is for the sale gate, not the notification:**
+   [tashfinn/VaporHub](https://github.com/tashfinn/VaporHub) — a WooCommerce theme for a **Dubai** vape shop
+   with a UAE checkout and an age gate (**0★, no licence**). It is the region's only storefront artefact and it
+   is **not importable**.
+
+**Wider EMEA AI-retail context for the same deck, with its contradictions flagged rather than resolved:**
+⚠️ `G54-6` — secondary sources disagree on **EU AI Act** retail timing (full application **2026-08-02** vs
+Annex III high-risk from **2027-12-02** under a "Digital Omnibus" adopted June 2026) **and on substance**: one
+source classes dynamic pricing as **minimal risk**, another as **high risk**; one says emotion inference is
+**prohibited** in consumer contexts, another that it carries **transparency obligations**. 🔴 **Do not pitch an
+AI Act risk classification for retail pricing off secondary sources — the primary texts were unreachable
+(`G54-1`).** What is consistent: in-store **facial recognition** for loss prevention is restricted, and Oracle
+and SAP spent 2026 marketing "compliant AI" suites into this exact anxiety.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7296,6 +7395,45 @@ feed/pet-food arm is **unplaced in APAC** (`G53-5`). Do not read the North Ameri
 with per-row scope parsing** over the MAFF lists, which converts a static accreditation list into something a
 supplier-onboarding flow can query. It is low-glamour and it is the entire missing layer — and note that the
 same client cannot buy it from a vendor either, because the commodity tier here is empty too.
+
+### Pass 54 addendum — APAC: the region that moved the product OUT of retail, so the retail integration has no subject
+
+**Mode: MEDICALISATION.** Australia moved nicotine for vaping to **Schedule 4 (prescription-only)** of the
+Poisons Standard on **2021-10-01**, and subsequent reform routed supply through **pharmacies** rather than
+general retail. ⚠️ `G54-4`: **beyond the 2021 Schedule 4 date, every source reached was a vape-retailer blog,
+and they contradict each other** — the disposables measure is given as a July 2024 import ban by one and a
+2024-10-01 sale ban by another, and one asserts a 2026-01-01 prescription rule that contradicts the 2021 date
+outright. **No TGA primary source was reachable (`G54-1`). Do not cite an Australian 2026 date to a client.**
+
+**Code census: zero.** `therapeutic goods administration` returns **1 repository**, and it is an open-source
+**emergency ventilator** evaluation framework. There is no reader, no validator and no catalogue tool for this
+duty anywhere in the region.
+
+🥇 **The structural point, which generalises past nicotine:** medicalisation does not reduce the open tier, it
+**relocates the obligation into a different statute with a different obligor.** Once a product is Schedule 4,
+the compliance question stops being *"is this SKU notified for sale?"* and becomes *"is this dispensing event
+lawful?"* — a pharmacy-systems question, not a retail-catalogue one. ⚠️ **A studio that scopes an APAC
+"vaping compliance" engagement off a retail brief has scoped the wrong system.**
+
+**Opportunity, honestly bounded:**
+
+1. **Channel-shift modelling for multi-region brands** — the same SKU is a notified consumer good in Great
+   Britain, a prescription medicine in Australia and contraband in Brazil. The deliverable is a
+   **regulatory-mode router** (`verticals/solutions.md`, this pass), and APAC is the rung that proves a
+   `compliant: bool` field cannot work.
+2. **Age-restricted-sale tooling remains the region's real retail demand** (pass 13 recorded Japan, South Korea
+   and the wider region) — and remains **unserved by open source**: `point of sale age restricted alcohol
+   tobacco` → **0**, reproduced again this pass.
+3. 🔴 **Do not propose a register integration.** There is no register. Say so in the first meeting.
+
+**Wider APAC AI-retail context, for the same deck:** governance across the region is **mostly voluntary and
+diverging** — Japan's **AI Promotion Act** (in force June 2025) carries **no penalties**; Singapore relies on
+the **Model AI Governance Framework** (now with an agentic-AI edition) and **AI Verify**, with MAS consulting on
+AI risk-management guidance; India has **no AI statute** but notified amendments in 2026 bringing AI-generated
+content into the intermediary framework; **South Korea's AI Basic Act took effect 2026-01-22** and is the
+region's one binding comprehensive law. ⚠️ **In practice the binding instruments for APAC retail are the data
+protection laws — APPI, PDPA, DPDP — not AI-specific rules.** 🔴 **No source reached gave AI adoption rates or
+named retail players for Japan, India or Singapore: that is an explicit gap, not coverage.**
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -9966,6 +10104,48 @@ the single most portable argument in this pass, and it is a LATAM finding.
 fresher of MAPA's two portals and fails loudly when they disagree, and the **API that MAPA does not publish** —
 a thin read API over the monthly CNPO drop, with the município/UF/CNPJ join keys exposed. The dashboard that
 already exists proves the demand; its missing licence proves nobody can legally build on it yet.
+
+### Pass 54 addendum — LATAM: the region where the deliverable is BLOCKING the SKU, proved by a control inside one agency
+
+**Mode: PROHIBITION.** Brazil's **ANVISA RDC 855/2024**, in force **2024-05-02**, prohibits manufacture,
+import, sale, distribution, storage, transport and advertising of electronic smoking devices (**DEF**) across
+the national territory, including devices in travellers' accompanied baggage. The ban itself dates to **2009**;
+the 2024 resolution re-affirmed it after a public-health review. Enforcement escalated through 2026: ANVISA and
+the **MPF** signed a cooperation agreement in **February 2026**, and *Operação Rede de Fumaça* with the Receita
+Federal seized **more than 25,000 products** nationwide in **June 2026**.
+
+🥇🥇 **The control that belongs in every LATAM deck, because it refutes the usual excuse from inside Brazil.**
+`ANVISA` returns **364 repositories**. **Zero of the top ten touch this plane.** Every one is the *bulário* or
+medicine pricing: `iuryLandin/bulario-api` **101★ MIT**, `guilhermelirio/flutter_med_anvisa` **42★**,
+`iuryLandin/bulario` **38★**, `hevertonfreitas/bulario` **21★ MIT**, `andfranca/ciencia-de-dados-anvisa`
+**17★ MIT**, `yagoluiz/meuremedio-extracao` **13★**, `bhfsilva/api-medicamentos-bulario` **8★**,
+`aleckyann/bulario` **7★**, `breno12321/medAnvisaPrice` **7★ MIT**.
+
+**The same agency. The same country. The same open-data culture. A 101★ reader population on its medicines
+register and ZERO on its e-cigarette rule.** ⇒ 🥇 **Not a capacity gap, not a language gap, not a tooling gap:
+a prohibition has no register to read, by construction.** This is the cleanest control in the pass because it
+varies only the duty, and it kills the "LATAM lacks open-source capacity" line with Brazilian evidence.
+
+**Opportunity, stated as what a studio can actually sell here:**
+
+1. 🥇 **A prohibited-SKU blocklist with provenance** — the deliverable is *refusal*, not lookup: block at
+   catalogue ingest, at search, at cart and at fulfilment, with the resolution reason and `RDC 855/2024` cited
+   in the audit trail. For a marketplace, this is a **seller-onboarding** control, not a product control.
+2. **Cross-border leakage detection** — the ban covers import and accompanied baggage, so a regional retailer
+   with one compliant storefront still carries exposure via marketplace sellers and cross-border fulfilment.
+3. **The non-nicotine adjacency that is genuinely open for business:** the *bulário* population above is real,
+   permissive and maintained. A LATAM health-retail engagement starts from `bulario-api` (**MIT, 101★**) and
+   inherits a working register reader on day one.
+
+🔴 **Searched in Portuguese per obligation 8** (`cigarro eletrônico`, `dispositivos eletrônicos para fumar`,
+`RDC 855/2024`): the regulatory material is rich and PT-only, and the **code population is empty** — the
+artefact that would exist elsewhere cannot exist where the duty is a ban. ⚠️ `G54-5`: a bill to replace the ban
+with a registration regime is before Congress; **status unconfirmed — do not forecast it to a client.**
+
+**The agentic-commerce gap that is LATAM-specific and is NOT about nicotine:** an April 2026 scan of **75 LATAM
+e-commerce sites** found that AI agents can browse LATAM stores but **cannot buy from them**, with checkout
+friction concentrated in local tax identifiers — Brazil's **CPF** and Mexico's **RFC**. 🥇 **That is a placed,
+dated, regionally-specific integration gap, and it is worth more to a studio than this whole plane.**
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
@@ -13148,3 +13328,74 @@ unresolved, 383 B stub). 🔴 **And Arm B is measured in North America only** (`
 
 🥇 **One allow-listed primary host — `eur-lex.europa.eu` or `ams.usda.gov` — would convert the majority of this
 pass from secondary to primary, and would settle `G53-2` outright.** The request is now ten passes old.
+
+## Market size — pass 54 addendum: this plane has no compliance market, and the money is in the three adjacent ones
+
+🔴 **Stated plainly: pre-market nicotine notification does not support a software market, and no amount of
+framing changes that.** The measurable supply is **2 repositories and 0 stars combined**; the measurable demand
+signal is that the duty's own tokens return **0** (`tobacco products directive`, `"e-cigarette notification"`,
+`notified tobacco products`, `herbal products smoking`). Sizing it would be inventing a number.
+
+**What IS sized, and where a studio should look instead — the three markets touching the same SKU:**
+
+| Adjacent market | Evidence this pass | Why it is bigger than the duty |
+|---|---|---|
+| 🥇 **Product data / PIM** | [unopim/unopim](https://github.com/unopim/unopim) **11,248★ MIT**, `akeneo/pim-community-dev` 1,054★, `product information management` **1,796 repos** | The notification attribute set is a PIM problem with a predicate attached. **The platform exists; the schema is the deliverable** |
+| 🥇 **Device teardown / battery recovery** | **1,186★ in one top ten** (`repos/trending.md`, this date) | The only substantial open engagement with these products — and it answers **EPR and battery law (pass 10)**, not notification law |
+| **Age-restricted sale at POS** | `point of sale age restricted alcohol tobacco` → **0**, reproduced from pass 13 | Real retail demand, **still zero open supply**, and the duty actually sits on the retailer rather than the importer |
+
+**The one number from this plane worth putting in a deck, because it is a ratio and not a forecast:**
+🥇 **Great Britain publishes 51,339 notified e-cigarette products; the United States has authorised roughly 45
+(⚠️ `G54-3`: 45 vs 48 across secondary sources).** Three orders of magnitude, same products, same brands —
+*notify and publish* against *apply and wait*.
+
+**Wider retail-AI context, for the deck this plane will be a slide inside.** Agentic commerce moved toward
+mainstream in 2026 while remaining mostly pre-checkout: Google introduced the **Universal Commerce Protocol
+(UCP)** in **January 2026**; Mastercard **Agent Pay** and Visa **Intelligent Commerce** are building for it;
+Adobe reported AI-referred traffic to US retail sites up **393% YoY in Q1 2026** and AI-referred visitors
+converting **60% better** in July 2026, with a holiday-2026 forecast of **+130%**. ⚠️ **Counterweight, and it
+belongs on the same slide:** Forrester's mid-2026 read is that most "agentic" experiences are still
+**conversational**, with humans driving decisions and checkout in the vast majority of cases, and Bain finds
+most shoppers still unwilling to let an agent transact. Long-range projections (**Bain $300–500bn / 15–25% of
+US e-commerce by 2030**; Morgan Stanley high case **20%**) are **projections, not measurements**. ⚠️ Most of
+these figures come from vendor or consultancy publications and are **not independently verified**.
+
+## Regional-insert pointer — pass 54
+
+The four regional blocks for this pass sit inside the single `## Opportunities by region` anchor, one per
+region, each at the END of its own region section:
+
+| Region | Heading | Mode measured this pass |
+|---|---|---|
+| North America | `### Pass 54 addendum — North America: authorisation, not notification…` | **AUTHORISATION** — ~45–48 products authorised; `PMTA` collides with PowerMTA |
+| EMEA | `### Pass 54 addendum — EMEA: one statute publishes two registers in two formats…` | **NOTIFICATION** — 51,339 rows in a portal with 1 reader; an 82.9 KB ODS file with 0 |
+| APAC | `### Pass 54 addendum — APAC: the region that moved the product OUT of retail…` | **MEDICALISATION** — Schedule 4 since 2021-10-01; code census 0 |
+| LATAM | `### Pass 54 addendum — LATAM: the region where the deliverable is BLOCKING the SKU…` | **PROHIBITION** — RDC 855/2024; 0 on plane against 101★ on the same agency's medicines register |
+
+🔧 **Anchor hygiene, reproduced from pass 53 because it still matters:** `^## Opportunities by region$` matches
+**exactly once**, while the loose substring `Opportunities by region` now matches **37 times** — a substring
+anchor would corrupt this file.
+
+## Citability & gaps — pass 54 addendum
+
+🔴 **`G54-1` — NINTH CONSECUTIVE PASS WITH NO PRIMARY REGULATOR, and on this plane it is the most expensive it
+has been.** Seven hosts tested, **zero resolve**: `www.gov.uk`, `cms.mhra.gov.uk`, `www.fda.gov`, `www.sik.dk`,
+`health.ec.europa.eu`, `ec.europa.eu`, `eur-lex.europa.eu`. 🥇 **The pass's central measurement IS a publication
+format** — the ODS file's ~82.9 KB and the portal's 51,339 rows are both read from **search snippets**, not from
+the registers themselves. **One allow-listed host would convert this entire finding from secondary to primary.**
+
+| id | Gap | Consequence for a client deck |
+|---|---|---|
+| `G54-2` | The GB tobacco/herbal **ODS row count** is unknown — only its **~82.9 KB** size is | The altitude comparison rests on format, not on a matched population size. **State the confound** |
+| `G54-3` | FDA authorised-product counts conflict (**45 vs 48**) across secondary trackers | Quote the **order of magnitude**, never the figure |
+| `G54-4` | Australia beyond **2021-10-01 Schedule 4** is sourced **only to vape-retailer blogs**, which contradict each other on the disposables date and on a claimed 2026-01-01 rule | 🔴 **Do not cite an Australian 2026 date** |
+| `G54-5` | Brazil's bill to replace the ban with a registration regime — **status unconfirmed** | Do not forecast it |
+| `G54-6` | **EU AI Act** retail timing *and substance* contradicted across secondary sources (2026-08-02 vs 2027-12-02; dynamic pricing minimal-risk vs high-risk; emotion inference banned vs transparency-only) | 🔴 **Do not pitch an AI Act risk classification for retail pricing** |
+| `G54-7` | **US state-level** eligible-product directories sitting on top of PMTA — not measured | Named as a gap; a federal-only model will get it wrong |
+| `G54-8` | A Liechtenstein EEA page gives an e-cigarette transition — made before **2026-09-11**, sellable to **2027-03-11** — **uncorroborated** | Secondary, single-source |
+| `G54-9` | **No APAC retail AI adoption rates or named players** for Japan, India or Singapore were found | An explicit gap, not coverage |
+
+⚠️ **One citability note that is itself evidence.** A LATAM AI-adoption source consulted for this pass **ships
+an unresolved placeholder where its headline spending-growth figure should be**. 🥇 **The failure mode this KB
+gates its own files against is live in the published market-research literature — which is the best argument
+for the structural placeholder gate in `intel/trends.md` §14.**

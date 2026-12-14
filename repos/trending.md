@@ -12,6 +12,76 @@ updated: 2026-12-14
 
 
 
+## 2026-12-14 — pass 54: the fleet's licence HASH PROBE fires for the first time, and the cause is that GPL-3.0 has no name field while MIT does
+
+`P53` step 5 states the fleet's shared-upstream hash probe *"has never once fired"*, because derivation edits
+the copyright line so hashes differ by construction. **It fired this pass:**
+
+| Repo | Licence | Bytes | `sha256₁₂` |
+|---|---|---|---|
+| [AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption) | GPL-3.0 | **35,149** | **`3972dc9744f6`** |
+| [Lennart1978/eLiquid](https://github.com/Lennart1978/eLiquid) | GPL-3.0 | **35,149** | **`3972dc9744f6`** |
+
+Two unrelated projects — an EU-CEG AS4 crypto plug-in and *"a tiny tool for e cigarettes liquid preparation"* —
+ship a **byte-identical** licence blob.
+
+🥇 **The cause is structural, and it settles the question `media`'s `P55` and `healthcare`'s `R35-3` were
+circling: a licence is hashable if and only if its canonical template contains NO per-project field.**
+GPL-3.0's text carries **no copyright-holder line inside it** — the holder goes in each source file's header —
+so every faithful copy is the same bytes. **MIT carries the holder's name and year inside the file**, so it can
+never hash-match across owners. **Hashability is a property of the TEMPLATE, not of the projects.**
+
+🔴 **And in the same breath, GPL-3.0 is NOT a constant.** Four files, **three lengths**: **35,149** (×2),
+**35,146** ([TBXin/NFirmwareEditor](https://github.com/TBXin/NFirmwareEditor), 288★), **35,121**
+([nerdyvaper/recipe-manager](https://github.com/nerdyvaper/recipe-manager)). `media` pass 101 published
+*"GPL-3.0 = 35,149 B on 4/4 files"* and called `healthcare`'s 35,147 **"the OUTLIER"**. 🥇 **35,149 was an
+INSTANCE.** Same error shape as the fork-share "constant" and the MIT fingerprints before it. 🔧 **Stop
+promoting any measured licence length to a constant — including every length on this page.**
+
+### Ten distinct MIT lengths in one pass, including a same-length / different-hash pair
+
+**1,056 · 1,061 · 1,065 · 1,067 · 1,069 · 1,071 · 1,073 · 1,074 · 1,078 · 1,118 B.**
+
+🥇 **The decisive rows, because they defeat length as even a WEAK identity:**
+`syin31437-collab/eu-uk-compliance-mcp` = **1,074 B `0fc0dbc2f2d9`** and
+[ImoverEngineering/Vaporware](https://github.com/ImoverEngineering/Vaporware) = **1,074 B `445fe5178c31`** —
+**identical length, different content.** 🥇 **And it reaches ACROSS passes:** `NetIRC/eliquid-calculator-pro` =
+**1,056 B `06dcddbb6908`**, while pass 53 measured a **1,056 B `1126322e2cc8`** pair. **Four files, two lengths,
+four hashes — and three of the four are empty-holder forms.**
+
+🔧 **Third non-`main`/`master` default branch, after `odoo`=`20.0` and `bagisto`=`2.5`:**
+[unopim/unopim](https://github.com/unopim/unopim) (**11,248★**, the largest open PIM) defaults to **`3.x`**.
+Obligation 1 — *resolve the ref with `git ls-remote --symref` before any licence probe* — paid for itself again.
+
+### 🥇🥇 The largest population on this plane is TEARDOWN, and it is answering a different statute
+
+`vape` = **7,870 repositories**, and **0 of the top 10 are compliance**. What is actually there is **hardware
+reverse engineering and battery salvage of the very SKUs the notification duty regulates**:
+
+| Repo | ★ | Licence (measured) | What it does |
+|---|---|---|---|
+| [TBXin/NFirmwareEditor](https://github.com/TBXin/NFirmwareEditor) | **288** | GPL-3.0 — 35,146 B `c53a65c2fd56` @ `master` ⛔ | Firmware editor for Joyetech / Wismec / Eleaf devices |
+| [ginbot86/ColorLCDVape-RE](https://github.com/ginbot86/ColorLCDVape-RE) | **248** | 🔴 **none** | Reverse-engineering disposables with colour TFT LCDs |
+| [ImoverEngineering/Vaporware](https://github.com/ImoverEngineering/Vaporware) | **164** | **MIT** — 1,074 B `445fe5178c31` @ `main` | **SDK for flashing custom firmware to vapes** |
+| [schlae/VapeRE](https://github.com/schlae/VapeRE) | **143** | 🔴 **none** | Reverse-engineered disposable boards |
+| [chrisdoelcreates/vape-power-bank](https://github.com/chrisdoelcreates/vape-power-bank) | **133** | **MIT** — 1,073 B `3f6cfa25cbea` @ `main` | A power bank built from **35 discarded disposable-vape cells** |
+| [grahamwhaley/py32c642_vape](https://github.com/grahamwhaley/py32c642_vape) | **123** | **BSD-3-Clause** — 1,486 B `53c95c192532` @ `master` (🔴 **empty first line**) | RE of a Puya PY32C642F15 vape board |
+| [sm2013-vapehack/geekbar_pulse_x_screen_reuse](https://github.com/sm2013-vapehack/geekbar_pulse_x_screen_reuse) | **87** | 🔴 **none** | Reuses SPI LED displays from disposables rather than landfilling them |
+
+**Compliance tier: 2 repositories, 0★ combined. Teardown tier: 1,186★ in the top ten alone.** The ratio is
+🔴 **∞ — denominator zero**, the third consecutive fleet measurement to divide by zero (`media` pass 101 ∞,
+pass 99 65:1, pass 89 13.4:1).
+
+🥇 **But the real finding is that this tier is not adversarial to the notification duty at all — it is
+answering a DIFFERENT regulator.** These repositories treat a notified consumer product as **e-waste and a
+lithium cell**, which is EPR and battery law (pass 10), not notification law. ⚠️ **So a large opposed tier can
+be evidence about a neighbouring statute, which weakens the adversarial-ratio instrument further than `media`
+already weakened it: the ratio proves an ARTEFACT exists, not which duty it opposes.**
+
+⚠️ **Token hygiene for anyone reusing `vape`:** three of its biggest rows are pure collisions —
+`dantaki/vapeplot` **599★** (vaporwave `matplotlib` palettes), `20c/vaping` **543★** (*"a healthy alternative to
+SmokePing"*), `RedShyGuy/Vapecord-ACNL-Plugin` **185★** (an **Animal Crossing** mod). **Noise series #212.**
+
 ## 2026-12-14 — pass 53: a `main`/`master`-only licence probe returns FALSE ABSENCE on Odoo, Bagisto, WooCommerce and ERPNext, because their default branch is `20.0`, `2.5`, `trunk` and `develop`
 
 **Append-only. Newest section on top; everything below is history.**

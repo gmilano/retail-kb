@@ -2832,3 +2832,54 @@ deadlines. The register is the regulator's; the clock is per-jurisdiction; the p
 | EMEA | TRACES NT (Reg. (EU) 2018/848 Art. 35) | 🔴 **viewer only, 5-year window, no bulk export** | **Scrape and diff** — the ceiling, not a choice |
 | APAC | Japan MAFF JAS lists | 🔴 **split static PDFs** | **PDF extraction with per-row scope parsing** ("Overseas (excluding China)") |
 | LATAM | Brazil MAPA **CNPO** | **open-data spreadsheet, no API** | **Resolve the fresher of two federal portals**; one mirror is 4+ years stale |
+
+## Pass 54 — the notified-product attribute set, and the four platforms that can carry it
+
+**The customisable systems that matter on this plane are not compliance systems — there are none — they are
+PIM and commerce platforms that can carry a notification attribute set with a jurisdiction and a date.**
+
+| Platform | What it is | Licence | ★ | Fit for a notified-SKU attribute set |
+|---|---|---|---|---|
+| [unopim/unopim](https://github.com/unopim/unopim) | Open PIM + DAM on Laravel | **MIT** 1,078 B `4bf47dc29d75` @ **`3.x`** | **11,248** | ✅ **Best permissive fit.** Attribute families and per-locale values map onto *(SKU × jurisdiction × notified attribute)* with no core changes |
+| [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) | The incumbent enterprise PIM | ⚠️ **NOASSERTION** | 1,054 | ⚠️ Strong product model; **licence unverified by bytes** — resolve before any client commitment |
+| [atrocore/atropim](https://github.com/atrocore/atropim) | Modular PIM on AtroCore | **GPL-3.0** ⛔ | 215 | ⚠️ Deployable as a system; **not linkable** into proprietary code |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | Headless commerce (Node/TS) | **MIT** @ `develop` | ~36,500 | ✅ Carries the **cart-time** predicate: *may this SKU ship to this address today?* |
+
+**The attribute set itself — the actual deliverable, and it is a schema, not a feature:**
+
+```
+notified_product(
+  sku, jurisdiction, register_id,        -- ECID (UK e-cig) | submitter ID (EU-CEG) | PMTA order no. (US)
+  regulatory_mode,                       -- notification | authorisation | prescription | prohibited
+  notified_on, publishable_from,         -- EU-CEG: submission + 6 months BEFORE placing on market
+  status,                                -- notified | withdrawn | refused | never_eligible
+  evidence_uri
+)
+sellable(sku, jurisdiction, as_of) -> bool    -- ONE pure call. No I/O. Unit-testable.
+```
+
+🔴 **`regulatory_mode` is the field every vendor schema omits, and it is the one that decides the answer.** A
+product is not "compliant or not"; **the four regions ask four structurally different questions** (see
+`intel/market.md`, this pass). A schema with a `compliant: bool` cannot express *"legal to sell in Great
+Britain, needs a prescription in Australia, and is contraband in Brazil."*
+
+🔴 **`status` must include `withdrawn`, and you must keep your own history, because the regulator does not.**
+The GB tobacco/herbal ODS list **deletes withdrawn products with no separate withdrawn list**, while the MHRA
+e-cigarette portal **does** keep a withdrawn list. 🥇 **Two registers under one statute, opposite retention
+behaviour — so "has this SKU ever been notified?" is answerable for e-cigarettes and unanswerable for tobacco
+products.** Snapshot-and-diff on ingest, or the question is lost permanently.
+
+### What to actually wire, per region, with the honest ceiling
+
+| Region | Source | Build | Ceiling |
+|---|---|---|---|
+| **EMEA (UK)** | MHRA e-cigarette portal, **51,339 rows**, no bulk export | Scrape + diff. [syin31437-collab/eu-uk-compliance-mcp](https://github.com/syin31437-collab/eu-uk-compliance-mcp) (**MIT**) is the only prior art — **0★, treat as a reference, not a dependency** | 🔴 Scraping is the ceiling, not a shortcut |
+| **EMEA (UK)** | OHID GB + NI **`.ods`, ~82.9 KB** | Read the spreadsheet directly — **no repository needed, and none exists** | 🔴 Withdrawn rows are deleted; keep your own history |
+| **EMEA (EU)** | EU-CEG, Art. 5(5) & 20(13) TPD; formats by Implementing Decisions **(EU) 2015/2186** (tobacco) and **(EU) 2015/2183** (e-cigs) | Submission is via the Commission gateway with a **Submitter ID**; [AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption) covers **AS4 payload crypto only** ⛔ **GPL-3.0** | 🔴 Member States publish separately; **no central public product list** was located |
+| **North America** | FDA Searchable Tobacco Products Database | Portal read; the marketing-granted-orders page is **frozen since 2024-03-28** | 🔴 **~45–48 authorised products** — short enough that a spreadsheet beats a build |
+| **APAC (AU)** | Schedule 4 / pharmacy channel | **Nothing to read.** The product left retail for the pharmacy | 🔴 A different statute; a retail integration is out of scope |
+| **LATAM (BR)** | **RDC 855/2024** | **Nothing to build.** Sale, import, storage, transport and advertising are prohibited | 🔴 **Blocking the SKU is the deliverable** |
+
+⛔ **Do not customise [Albabit/MixMyCloud](https://github.com/Albabit/MixMyCloud)** despite its NOASSERTION
+badge and plausible description: its `LICENSE` is **528 B** reading *"Copyright © 2026 MixMyCloud. All rights
+reserved."* — **proprietary, in a file named `LICENSE`.**

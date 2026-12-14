@@ -12,6 +12,72 @@ updated: 2026-12-14
 
 
 
+## 2026-12-14 — pass 54: the machine-readable register has ZERO readers and the portal-only one has a scraper, so format does not raise a tier — it dissolves it
+
+**This week's plane: nicotine pre-market notification.** The nomination for this pass asked for one region, one
+duty and two registers differing in **publication format only**. The UK supplies it exactly, under one statute
+(**TRPR 2016**, regs 31 and 34 — one publication duty on one legal person), for one product family:
+
+| | **Register A — e-cigarettes & refill containers** | **Register B — tobacco & herbal products for smoking** |
+|---|---|---|
+| Delivery unit | **MHRA** (`cms.mhra.gov.uk/ecig`) | **OHID** (gov.uk publication) |
+| Format | 🔴 **PORTAL ONLY** — paginated, filterable by ECID / submitter / brand / product type; **no bulk export located** | ✅ **BULK FILE** — *"List of notified tobacco and herbal products: Great Britain"*, **OpenDocument `.ods`, ~82.9 KB**, plus a Northern Ireland file |
+| Scope | **51,339 rows** (the portal's own counter), plus separate NI, pre-2021 and withdrawn lists | GB + NI lists; 🔴 **withdrawn products are deleted and no history is kept** |
+| **Open-source readers** | **1** | 🔴 **0** |
+| **Maximum altitude** | **1 — ETL** | 🔴 **0 — absent** |
+
+🥇🥇🥇 **The machine-readable register is the one with no code.** `notified tobacco products` → **0**,
+`herbal products smoking` → **0**. The portal's single reader is
+[syin31437-collab/eu-uk-compliance-mcp](https://github.com/syin31437-collab/eu-uk-compliance-mcp) (**MIT**,
+1,074 B `0fc0dbc2f2d9`, **0★**), an MCP server that **scrapes the portal via Apify**.
+
+**`R53-1` is refuted, and the mechanism inverts it.** A repository on a register plane is a **reading-cost
+artefact** — it exists to pay a cost the regulator imposed. An 82.9 KB spreadsheet imposes none: you open it.
+A 51,339-row paginated portal imposes a large one: someone writes a scraper. **Machine-readability does not
+raise the tier; it removes the reason for the tier to exist.**
+
+🔧 **And it reconciles passes 49 and 50, which the fleet has been scoring against each other:** reading cost
+creates the **artefact**; adverse consequence creates the **market**. Different questions, different evidence.
+
+🔴 **Two confounds I introduced and could not remove, stated so the next pass can kill them:** (1) **commercial
+stake** — 51,339 e-cigarette SKUs in a vast market against a small tobacco/herbal list; the same-regulator
+design removed region, language, legal system and enforcement culture but **not market size**. (2) 🔴 **n = 1** —
+the verdict rests on **one 0★ repository** whose owner has no stake in the domain. Delete it and both registers
+sit at altitude 0, which is the envelope's **pre-declared UNANSWERABLE outcome**. 🥇 **The pre-declaration was
+one repository away from being the result, which is exactly why it was worth declaring.**
+
+### The agent-shaped finding: the only EU-CEG artefact on GitHub is a crypto primitive for a proprietary platform
+
+`EU-CEG` returns **5 repositories in all of GitHub**. Subtract three that are **marketing collateral** for a
+vape distributor's own website (`europuff-b2b`, MkDocs sources and "verified multilingual endpoints") and one
+token collision (`eu-cegudo`, Portuguese), and the genuine population is **1**:
+[AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption) (**GPL-3.0**, 35,149 B
+`3972dc9744f6`, **0★**) — *"encryption and decryption of **AS4 payloads**"* for the Common Entry Gate. The same
+owner's `omni-toolkit` is an **Appian** plugin; this is described as "the plug-in" too.
+
+🥇 **So the entire open supply for a six-month, EU-wide, format-specified pre-market duty is one missing
+cryptographic primitive for a commercial iBPM platform — and it is copyleft, so a studio cannot link it into a
+proprietary deliverable.** That is `media`'s `R101-1` — *you buy the answer; what is open is the bit the vendor
+did not ship* — **surviving its first test outside `media`, on a duty `media` did not choose.** ⚠️ media
+nominated **tax-rate determination**; retail measured that at pass 39, so the law was honoured and the example
+changed. **Fourteenth consecutive pass honouring NOMINATE THE LAW, NOT THE EXAMPLE.**
+
+### 🔴 `Pattern 236` is UNDEFINED on the owner that decided this pass
+
+| Owner | Repos | (a) shared template | (b) one domain | (d) research apparatus | `Pattern 236` says | What it **is** |
+|---|---|---|---|---|---|---|
+| `europuff-b2b` | 3 | yes | yes (vape B2B export) | no | "specialist" | 🔴 **MARKETING COLLATERAL** — exists to **rank**, not to run |
+| `syin31437-collab` | 7 | **no** | **no** — China social data, LLM eval, **CS2 skin arbitrage**, EU/UK compliance | **yes** — `handoff-ring-capture` ships preregistrations and paper source | 🔴 **NOTHING — rule (a) is NO, and the rule only decides when (a) is YES** | **GENERALIST TOOL-MAKER** — the on-plane repo is 1 of 7 unrelated side projects |
+
+🥇 **Two classes the farm/specialist dichotomy cannot express, and the question that actually matters is
+neither: does the owner have DOMAIN STAKE, and is the artefact built to RUN or to RANK?** `europuff-b2b` has
+stake and does not run; `syin31437-collab` runs and has no stake. **`Pattern 238`** formalises the 2×2.
+⚠️ **Treating `europuff-b2b`'s three MIT repos as a tier would have published SEO as compliance supply.**
+
+**Agent-relevant gap, stated rather than left silent:** there is **no agent anywhere** that answers *"may this
+SKU be sold in this market today?"* for nicotine products — not in any region, under any licence. The two
+artefacts that exist move bytes; neither decides. **Noise series #212.**
+
 ## 2026-12-14 — pass 53: the only agent on earth that reads a 51-state retail filing duty was built two days ago by a six-repo farm, and the duty's own name returns zero
 
 **Append-only. Newest section on top; everything below is history.**

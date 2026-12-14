@@ -8741,3 +8741,169 @@ gh api -X GET search/repositories --raw-field q='<token>' -f sort=stars -f per_p
 
 **Then subtract manufactured supply before reporting altitude** (`Pattern 236`). On Arm B that step took the
 plane from "altitude 1, one row" to **altitude 0, zero rows** — which is the pass's actual result.
+
+## Pattern 238 — Decide whether a repository is SUPPLY, using two axes instead of farm-vs-specialist
+
+**Why this exists:** `Pattern 236` adjudicates by *(a) shared name template*, and **every branch of its rule
+presupposes (a) is YES**. Pass 54's decisive owner answers **NO**, so the pattern returns nothing — and the
+other owner on the same token would have been classed a **specialist** while being pure marketing collateral.
+
+**Replace the dichotomy with two independent axes.**
+
+```
+                        built to RUN                      built to RANK
+  has DOMAIN STAKE      ✅ REAL SUPPLY                     🔴 MARKETING COLLATERAL
+                           cite it, import it                 cite the OWNER as a market
+                                                              signal; never as a tier row
+  no DOMAIN STAKE       ⚠️ INCIDENTAL TOOLING               🔴 FARM
+                           usable, but may vanish —            discard, and subtract from
+                           never a dependency                  the token's population
+```
+
+| | Probe | Pass-54 evidence |
+|---|---|---|
+| **Domain stake** | Does the owner's *other* work, bio or linked site sit in this industry? Does a commercial entity stand behind it? | `europuff-b2b` = a vape B2B distributor ⇒ **stake**. `syin31437-collab` = China social data, LLM eval, **CS2 skin arbitrage** ⇒ **no stake** |
+| **Purpose: run or rank** | Is the repo a **program**, or is it **documentation, a landing page or a keyword surface**? Look for MkDocs/Jekyll-only trees, `.github` profile repos, "endpoints"/"verified"/domain names in the description | `europuff-b2b/eu-b2b-compliance-docs` = *"MkDocs / Read the Docs source for europuffb2b.com"* ⇒ **RANK**. `eu-uk-compliance-mcp` = an MCP server ⇒ **RUN** |
+
+```bash
+# One call. Never put the login in free text — it must be a QUALIFIER (pass 52 §4).
+gh api -X GET search/repositories --raw-field q='user:<login>' -f sort=stars -f per_page=10 \
+  --jq '.items[]|"\(.stargazers_count)★ \(.name) :: \(.description)"'
+```
+
+🔴 **Both red cells publish as supply and are not supply.** 🥇 **And the ⚠️ cell is the dangerous one for a
+client commitment: real, working, permissively-licensed code that nobody's livelihood depends on.** Pass 54's
+entire `R53-1` verdict rests on a single ⚠️ artefact at **0★** — so the finding was reported **with its n=1
+fragility stated**, which is the only honest way to use that cell.
+
+🔧 **On a token with fewer than ten hits, run this on EVERY row.** Three of the five `EU-CEG` repositories in
+all of GitHub were marketing collateral — **60% of the population by count** — and the token is small enough
+that mistaking them for a tier would have been the headline.
+
+## Pattern 239 — Ship "may I sell this SKU here today?" across FOUR REGULATORY MODES, not four data sources
+
+**When:** any retail or marketplace client whose assortment crosses regions in a category where the *mode* of
+regulation changes, not merely the paperwork — nicotine is the clean case, and the shape recurs wherever a
+product is notified in one region, authorised in another, medicalised in a third and banned in a fourth.
+
+🔴 **The mistake this pattern exists to prevent:** modelling compliance as `compliant: bool` with a per-region
+data source behind it. **That schema cannot express *"legal to sell in Great Britain, needs a prescription in
+Australia, and is contraband in Brazil"*** — and it silently returns `false` for all three, which collapses a
+sellable 51,339-product catalogue into the same bucket as a criminal offence.
+
+**Model the MODE first. It is a closed vocabulary and it decides which question is even being asked.**
+
+```
+sellable(sku, jurisdiction, as_of) -> {mode, answer, evidence_uri, expires_on}
+
+mode ∈ { notification,    -- EMEA: is it ON the published list?        -> list lookup
+         authorisation,   -- NA:   is it on a SHORT allowlist?          -> allowlist, default NO
+         prescription,    -- APAC: is this DISPENSING event lawful?     -> not a catalogue question
+         prohibited }     -- LATAM: refuse, and log the refusal         -> blocklist + audit
+```
+
+🥇 **Each mode needs a different default and a different owner.** `notification` defaults to *yes* once
+published; `authorisation` defaults to **no**; `prescription` is out of scope for a retail catalogue entirely;
+`prohibited` must **refuse and record why**.
+
+**Wire it like this, with the honest ceiling per adapter.**
+
+```
+                 ┌────────────────────────────────────────────────┐
+  (sku,          │  sellable(sku, jurisdiction, as_of)            │ → {mode, answer,
+   jurisdiction, │       ONE pure call, no I/O                    │    evidence_uri,
+   as_of)        └───────────────────┬────────────────────────────┘    expires_on}
+                                     │
+      ┌──────────────┬───────────────┴──────┬──────────────────┐
+  NA adapter     EMEA adapter          APAC adapter       LATAM adapter
+  short allowlist  portal scrape + ODS read   OUT OF SCOPE      blocklist + refusal log
+```
+
+| Adapter | Source | Concrete build | 🔴 The trap that will bite |
+|---|---|---|---|
+| **EMEA — e-cigs** | MHRA register, **51,339 rows**, portal only, **no bulk export** | Scrape + **snapshot-diff**. [syin31437-collab/eu-uk-compliance-mcp](https://github.com/syin31437-collab/eu-uk-compliance-mcp) (**MIT**, 1,074 B `0fc0dbc2f2d9`, **0★**) is the only prior art — **reference it, do not depend on it** (`Pattern 238` ⚠️ cell) | 🔴 **Separate GB, NI, pre-2021 and withdrawn lists.** A UK client needs **two answers per SKU** post-Windsor |
+| **EMEA — tobacco/herbal** | OHID GB + NI **`.ods`, ~82.9 KB** | **Read the spreadsheet. Write no code** — the file is small enough that a repository would be the wrong artefact, which is why none exists | 🔴 **Withdrawn rows are DELETED and no history is kept.** *"Was this SKU ever notified?"* is **permanently unanswerable** unless you snapshot. **Whoever snapshots first owns the only time series that exists** |
+| **EMEA — submission** | EU-CEG; TPD Art. 5(5) & 20(13); formats by Implementing Decisions **(EU) 2015/2186** and **(EU) 2015/2183**; Submitter ID; **6 months pre-market** | Validate the XML **before** submission — unbuilt in open source. [AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption) covers **AS4 payload crypto only** | ⛔ **GPL-3.0 (35,149 B `3972dc9744f6`) — cannot be linked into a proprietary deliverable.** Reimplement or buy |
+| **North America** | FDA Searchable Tobacco Products Database; orders page **frozen 2024-03-28** | 🥇 **Invert the question.** With only **~45–48** authorised products, build **catalogue-wide reconciliation against a short allowlist** — the output is a **delisting workstream with evidence per SKU**, not a lookup | 🔴 **`PMTA` as a search term returns PowerMTA, bulk email software** (274 repos, 0 on-plane). ⚠️ Counts conflict 45 vs 48 — **quote the order of magnitude**. `G54-7`: **state directories sit on top of the federal regime and are unmeasured** |
+| **APAC** | AU **Schedule 4** since **2021-10-01**, pharmacy channel | **Nothing to integrate.** Say so in the first meeting | 🔴 **Beyond the 2021 date, no citable source** — `G54-4`. **Do not put an Australian 2026 date in a deck** |
+| **LATAM** | **ANVISA RDC 855/2024**, in force **2024-05-02** | Block at **catalogue ingest, search, cart and fulfilment**, citing the resolution in the audit trail. For a marketplace this is a **seller-onboarding** control | 🔴 The ban reaches **import, storage, transport and advertising** — a compliant storefront still carries exposure through third-party sellers |
+
+**Attach the predicate, keep the registers outside the platform.** Carry the attribute set in
+[unopim/unopim](https://github.com/unopim/unopim) (**MIT**, 1,078 B `4bf47dc29d75` @ 🔴 **`3.x`**) as an
+attribute family, or at [medusajs/medusa](https://github.com/medusajs/medusa) (**MIT** @ `develop`) for the
+cart-time call. ⛔ **Do not build on [atrocore/atropim](https://github.com/atrocore/atropim) or
+[atrocore/atrocore](https://github.com/atrocore/atrocore) (both GPL-3.0) for a proprietary deliverable**, and
+⛔ **do not import [Albabit/MixMyCloud](https://github.com/Albabit/MixMyCloud)** — its `LICENSE` is **528 B** of
+*"All rights reserved."*
+
+🥇 **The cross-Atlantic sales line, in one sentence: Great Britain publishes 51,339 notified e-cigarette
+products and the United States has authorised roughly 45 — three orders of magnitude on the same SKUs, because
+one regime is *notify and publish* and the other is *apply and wait*. Any client selling into both needs two
+catalogue states per SKU, and no PIM ships that field.**
+
+### `P56` — Measure a tier when the altitude scale saturates, and the three things pass 54 got wrong with it
+
+**Why:** `P53` classifies on-plane rows into altitude **0 absent / 1 ETL / 2 application / 3 analysis** and says
+to compare the **maximum**. 🔴 **Pass 54's `54-P1 Z` failed because both arms maximised at 1 — a mandated arm of
+**2 repositories** and an un-mandated arm of **80** scored identically.** The scale saturated and reported *no
+difference* where the difference was **40×**.
+
+```
+When max(A) == max(B), the altitude comparison is UNDECIDED, not EQUAL. Report BOTH:
+
+   altitude   — the ceiling: what is the most sophisticated thing anyone built?   (P53)
+   thickness  — the count of GENUINE on-plane rows AFTER subtraction (Pattern 238)
+   weight     — total ★ across those rows
+
+Pass 54:  Arm A  altitude 1 · thickness 2 · weight 0★      <- a duty with no supply
+          Arm B  altitude 1 · thickness 80 · weight ~10★    <- a hobby with no duty
+          Teardown altitude 2 · thickness 7+ · weight 1,186★ <- a DIFFERENT statute
+```
+
+🥇 **Three readings, three different conclusions, and only the triple is honest.** Altitude alone says the arms
+are equal; thickness alone says the hobby wins 40:1; weight alone hands the plane to a neighbouring regulator.
+
+**The three method errors this pass made, recorded so they are not repeated:**
+
+1. 🔴 **An unfalsifiable prediction about an abandoned instrument.** `54-P7` predicted `P53`'s `$(curl …)`
+   trailing-newline defect would reproduce — **while the pass had already adopted `git cat-file > file`, which
+   cannot exhibit it.** 🔧 **Check the envelope against the newest `P` entry BEFORE sealing.** Pass 53 recorded
+   the mirror-image error (*building an instrument before reading the method file*); **this is the same mistake
+   with the order reversed, so the fix is a single rule: the envelope and the method file must be read against
+   each other, in both directions, before the seal.**
+2. 🔴 **A pre-declared UNANSWERABLE branch that was one repository from firing.** `54-P4` declared in advance
+   that *both registers at altitude 0* must be reported as unanswerable rather than as a refutation. It did not
+   fire — but only because exactly one 0★ scraper exists. 🔧 **Keep declaring it. A verdict that rests on n=1
+   must say so in the same sentence as the verdict.**
+3. 🔴 **A ratio quoted without naming the statute each arm answers.** The 1,186★ "adversarial" tier answers
+   **battery and e-waste law**, not the notification duty. 🔧 **`media`'s weakening of the adversarial ratio
+   goes one step further: the ratio does not establish WHICH duty the opposed tier opposes.**
+
+**Licence rules this pass settled, each with its evidence:**
+
+```
+HASHABILITY  A licence is hashable iff its canonical template has NO per-project field.
+             GPL-3.0 -> no holder line inside the text -> 35,149 B / 3972dc9744f6 on TWO
+             unrelated repos (the fleet's hash probe firing for the FIRST time).
+             MIT -> holder name + year INSIDE the file -> can never match across owners.
+             => Hashability is a property of the TEMPLATE. Stop pointing the probe at MIT.
+
+NOT-A-CONSTANT  GPL-3.0 measured 35,149 (x2) / 35,146 / 35,121 across 4 genuine files.
+             media pass 101 published "35,149 on 4/4" and called healthcare's 35,147 the
+             outlier. It was an INSTANCE. FOURTH time this fleet promoted a length to a
+             constant and was wrong. Treat every length — including these — as an instance.
+
+LENGTH != ID  1,074 B appears with hashes 0fc0dbc2f2d9 AND 445fe5178c31 (same pass).
+             1,056 B appears with 06dcddbb6908 (pass 54) AND 1126322e2cc8 (pass 53).
+             => Same length, different content, twice, within and across passes.
+
+NOASSERTION  TWO causes needing OPPOSITE responses:
+             (a) permissive body + third-party carve-out  -> USABLE   (media pass 101)
+             (b) a PROPRIETARY NOTICE in a file named LICENSE -> UNUSABLE
+                 Albabit/MixMyCloud: 528 B, "Copyright (c) 2026 ... All rights reserved."
+             => Read the blob. Never infer from the badge in EITHER direction.
+             This is Pattern 237's FOURTH cause and the first that fails restrictively.
+
+REF          unopim/unopim defaults to 3.x — a THIRD non-main/master default after
+             odoo=20.0 and bagisto=2.5. Always: git ls-remote --symref <url> HEAD
+```

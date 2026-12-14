@@ -5543,3 +5543,63 @@ operation and certification requirements of small organic farms — the most-sta
 located. Its licence is **`LICENSE.md` @ `main`, 2,709 B, `sha256₁₂ c0800e81f8a9`, and the grant is CREATIVE
 COMMONS (CC-BY family), not an OSI software licence.** ⛔ **Do not import as code.** 🔴 P52's identity grep
 reported it as **ISC**, because the token `ISC` matches inside the word *disclose*. Adjudicate by grant clause.
+
+## Pass 54 — foundations for the nicotine notification plane: there are none on the duty, so the foundation is the PIM underneath it
+
+🔴 **State the absence first, because it is the finding.** Across `EU-CEG` (**5**, one genuine),
+`"e-cigarette notification"` (**0**), `tobacco products directive` (**0**), `notified tobacco products` (**0**),
+`herbal products smoking` (**0**), `PMTA` (**274**, zero on-plane), `MHRA` (**256**, zero on-plane) and
+`therapeutic goods administration` (**1**, a ventilator framework): **there is no foundational repository for
+pre-market nicotine-product notification in any region, under any licence.** The minimum-five floor is not met
+because the population does not exist, and padding it would manufacture the data this KB exists to avoid.
+
+**So the foundation a studio actually builds on here is the product-data layer the notified attributes live
+in.** A notification submission is, structurally, a **per-SKU attribute set with a jurisdiction and a
+commencement date** — which is a PIM problem with a compliance predicate attached, not a bespoke build.
+
+| Repo | Licence (measured this pass) | ★ | Why it is the foundation here |
+|---|---|---|---|
+| [unopim/unopim](https://github.com/unopim/unopim) | **MIT** — 1,078 B `4bf47dc29d75` @ 🔴 **`3.x`** | **11,248** | The largest permissive PIM/DAM. Laravel; custom attribute families map directly onto a notification schema. 🔧 **Default branch is `3.x` — a `main`/`master` probe returns a false absence** |
+| [akeneo/pim-community-dev](https://github.com/akeneo/pim-community-dev) | ⚠️ **NOASSERTION** — read the blob before relying on it | 1,054 | The incumbent enterprise PIM. ⚠️ Badge is unresolved; treat the licence as **unverified** until read by bytes |
+| [atrocore/atropim](https://github.com/atrocore/atropim) | **GPL-3.0** ⛔ | 215 | Modular PIM on AtroCore. ⛔ Copyleft — usable as a deployed system, **not** linkable into a proprietary deliverable |
+| [atrocore/atrocore](https://github.com/atrocore/atrocore) | **GPL-3.0** ⛔ | 251 | The data-management platform beneath AtroPIM |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT** (1,402 B @ `develop`, pass 53) | ~36,500 | Commerce layer for the cart-time *"may I sell this SKU here?"* check. 🔧 **Default branch `develop`** |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** | — | Product-type attributes + a GraphQL resolver for the same predicate |
+
+⚠️ **The licence filter trap, restated because it cost `media` three MIT implementations:** a `license:mit`
+filter would have hidden `atropim`, `atrocore` and `akeneo` from this table — and two of those are the ones a
+studio most needs to *know about in order to avoid*. **List the tier, then read each licence.**
+
+### The foundational artefacts that exist on the plane, and what they are not
+
+| Repo | Licence | Altitude | What it is **not** |
+|---|---|---|---|
+| [AndreaCossio/euceg-encryption](https://github.com/AndreaCossio/euceg-encryption) | **GPL-3.0** 35,149 B `3972dc9744f6` ⛔ | 1 — ETL | 🔴 Not a submission client, not a validator, not a determination engine. **An AES/AS4 crypto primitive for what is almost certainly an Appian plugin** |
+| [syin31437-collab/eu-uk-compliance-mcp](https://github.com/syin31437-collab/eu-uk-compliance-mcp) | **MIT** 1,074 B `0fc0dbc2f2d9` | 1 — ETL | 🔴 Not a register. **An Apify scrape of the MHRA portal**, 0★, by an owner whose other six repos are China social data, LLM evaluation and CS2 skin arbitrage |
+
+🥇 **The honest sentence for a client deck: on the EU/UK side the open ecosystem supplies ONE cryptographic
+primitive and ONE scraper; on the US, APAC and LATAM sides it supplies nothing at all.** Anything a studio
+delivers here is new code over a PIM, and the schema — not the code — is the deliverable.
+
+### 🔴 The foundation that does exist, in a neighbouring statute, and is 1,186★ strong
+
+The **teardown** population (`repos/trending.md`, this date) is the only substantial open engagement with these
+products: firmware editors, board reverse-engineering, and lithium-cell salvage from disposables. ⚠️ **It is
+foundational for an EPR / battery-recovery engagement (pass 10) and actively hostile to a notification one** —
+[ImoverEngineering/Vaporware](https://github.com/ImoverEngineering/Vaporware) (**MIT**, 164★) flashes custom
+firmware onto a device whose notified characteristics are precisely what the firmware defines. **Reflashing a
+notified product voids the basis of its notification.** Name that boundary before a client finds it.
+
+### The within-regulator control that should be in every LATAM deck
+
+`ANVISA` returns **364 repositories** and **0 of the top 10 touch this plane** — they are the *bulário*
+(medicine leaflets) and medicine prices: [iuryLandin/bulario-api](https://github.com/iuryLandin/bulario-api)
+**101★ MIT**, [hevertonfreitas/bulario](https://github.com/hevertonfreitas/bulario) **21★ MIT**,
+[yagoluiz/meuremedio-extracao](https://github.com/yagoluiz/meuremedio-extracao) **13★**,
+[breno12321/medAnvisaPrice](https://github.com/breno12321/medAnvisaPrice) **7★ MIT**.
+
+🥇🥇 **The same agency, in the same country, with the same open-data culture, has a 101★ reader population on
+its medicines register and ZERO on its e-cigarette rule.** Not a capacity gap, not a language gap, not a
+tooling gap: **RDC 855/2024 is a prohibition, and a prohibition has no register to read.** This is the
+strongest control in the pass because it varies only the duty — and it kills the "LATAM lacks open-source
+capacity" line outright, with Brazilian evidence.
