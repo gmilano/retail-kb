@@ -4163,3 +4163,66 @@ every counting.
 
 🥇 **The agency's own 5-letter coinage is 47% pure, and the dominant contaminant is a genus of bacteria.**
 ⚠️ Quote the **on-plane fraction**, never the 230.
+
+---
+
+## Pass 56 — the downloadable-but-unprojectable adverse-event registers: four registers, identical publication regime, tiers differing 92× by WEIGHT
+
+**Plane:** FDA **CAERS** (CFSAN Adverse Event Reporting System — foods, dietary supplements, cosmetics), with
+FDA **FAERS** (drugs) as a within-regulator control, PMDA **JADER** (Japan) and EMA **EudraVigilance** as
+regional arms, and pass 55's **NEISS** cited and **not re-measured**. Every row below was verified on
+**2026-12-16**: existence through the `repo:` gate, licence by **reading the blob** (never the badge), default
+ref by `git ls-remote --symref` before any licence probe.
+
+🥇 **The headline is a refutation of this KB's own two most recent laws.** `R54-1` and `R55-1` both bet that
+the open tier is governed by a property of the **publication regime** (what fraction is published; whether it
+is projectable). **CAERS, FAERS and JADER are byte-for-byte identical on every clause of both laws** — bulk
+quarterly case-level files, no sampling frame, no weights, same spontaneous-reporting architecture — **and
+their tiers differ by up to 92×.** The regime explains almost none of the variance.
+
+| Register | Regulator | Subject | Bulk case-level files | Frame · weights | Docs language | altitude · thickness · weight |
+|---|---|---|---|---|---|---|
+| **CAERS** | FDA (US) | **foods, dietary supplements, cosmetics — RETAIL assortment** | yes | none · none | EN | **3 · 13 · 4★** |
+| **FAERS** | FDA (US) | drugs, therapeutic biologics | yes | none · none | EN | **3 · ~449 · 368★** |
+| **JADER** | PMDA (JP) | drugs | yes | none · none | **JA** | **3 · 6 · 1★** |
+| **EudraVigilance** | EMA (EU) | drugs | **no — browser automation and MANUAL extraction** | none · none | EN | **3 · 7 · 8★** |
+| **NEISS** — pass 55, **CITED, NOT re-measured** | CPSC (US) | consumer products | yes | **yes · yes** | EN | 3 · ~5 · ~148★ |
+
+🔴 **Altitude ties at 3 on all five rungs ⇒ per `P56` the altitude comparison is UNDECIDED, NOT EQUAL.** This
+is the **third** consecutive pass in which the altitude scale saturated, and the triple is the only honest
+reading. **Read the thickness and weight columns, never the altitude column alone.**
+
+📌 **The two contrasts that carry the finding, each holding everything constant but one variable:**
+
+- **FAERS vs CAERS — same agency, same statute family, same file format, same language. Only the SUBJECT
+  differs.** Thickness **~449 vs 13** (≈ 35×), weight **368★ vs 4★** (**92×**). ⇒ **stakes, not regime.**
+- **FAERS vs JADER — same subject (drugs), same regime, same unprojectability. Only the JURISDICTION and the
+  DOCUMENTATION LANGUAGE differ.** Thickness **~449 vs 6** (≈ 75×). ⇒ **language reach, not regime.**
+
+## The verified artefacts
+
+| Artefact | Repo | Licence — **read as bytes** | ★ | Last push | Rung | What it is |
+|---|---|---|---|---|---|---|
+| faers (R) | [WangLabCSU/faers](https://github.com/WangLabCSU/faers) | **MIT**, declared in `DESCRIPTION` as `License: MIT + file LICENSE`; the `LICENSE` file is a **43 B stub** (`125a8a958e22`). API badge: `NOASSERTION` | 57 | 2026-11-12 | FAERS | R interface to the FAERS quarterly extracts. ⚠️ **Default ref is `devel`** |
+| faersdbstats | [ltscomputingllc/faersdbstats](https://github.com/ltscomputingllc/faersdbstats) | **Apache-2.0** (11,358 B · `c6596eb7be85`), ref `master` | 54 | 2024-06-15 | FAERS | Generates safety-signal statistics from the raw dump. The most deployable thing on the plane |
+| FAERS-data-toolkit | [Judenpech/FAERS-data-toolkit](https://github.com/Judenpech/FAERS-data-toolkit) | **MIT** (1,064 B · `9b67af44b880`), ref `master` | 41 | 2019-04-04 | FAERS | Download, preprocess, merge, standardise. The canonical ETL |
+| openfda-faers | [neksa/openfda-faers](https://github.com/neksa/openfda-faers) | **MIT** (1,883 B · `0593cd84d83a`) — API badge `NOASSERTION`. 🔴 **Carries an explicit MedDRA carve-out, see below** | 20 | 2026-10-22 | FAERS | FAERS + openFDA pipeline with a dataset card |
+| mlbernauer/FAERS | [mlbernauer/FAERS](https://github.com/mlbernauer/FAERS) | **no licence file** (5 names probed) | 17 | 2026-04-09 | FAERS | Download, process, analyse. Read for method, do **not** import |
+| faers-data | [djm-35/faers-data](https://github.com/djm-35/faers-data) | **MIT** (1,074 B · `300661ae2dde`, in `LICENSE.md`), ref `master` | 14 | 2015-08-01 | FAERS | Data plus basic scrubbing |
+| FAERS-NLP | [xingsixue123/FAERS-NLP](https://github.com/xingsixue123/FAERS-NLP) | **MIT** (1,067 B · `1efe52d62682`) | 4 | 2025-10-03 | FAERS | NLP filtering and retrieval over processed FAERS |
+| **CAERS-Supplement-Signalling** | [hayden-farquhar/CAERS-Supplement-Signalling](https://github.com/hayden-farquhar/CAERS-Supplement-Signalling) | **MIT** (1,072 B · `b262f799f7c7`) | 1 | 2026-05-28 | **CAERS** | 🥇 **The only permissively-licensed CAERS artefact in existence.** Disproportionality analysis of dietary-supplement adverse events, shipped as a reproducibility repository |
+| EMADB-Autopilot | [CTCycle/EMADB-Autopilot](https://github.com/CTCycle/EMADB-Autopilot) | **MIT** (1,070 B · `8c427dc93224`) | 6 | 2026-10-27 | **EMEA** | Drives a **browser** to pull adverse-reaction reports out of the EMA database |
+| jader-seasonality-analysis | [htanaka1213/jader-seasonality-analysis](https://github.com/htanaka1213/jader-seasonality-analysis) | **MIT** | 0 | 2026-11-29 | **APAC** | Time-series seasonality analysis over JADER |
+| Jader-mysql-docker | [haRimi-epi/Jader-mysql-docker](https://github.com/haRimi-epi/Jader-mysql-docker) | **no licence file** | 1 | 2022-03-21 | **APAC** | MySQL + Docker loader for JADER, self-described **UNOFFICIAL** |
+| ⚠️ caers-public — **OFF-PLANE** | [USEPA/caers-public](https://github.com/USEPA/caers-public) | **MIT** (1,093 B · `69bb99985f14`) | 2 | 2025-08-12 | — | **EPA's Combined Air Emissions Reporting System.** Same acronym, different federal agency. **It is the top `CAERS` result by stars and it is not this plane** |
+
+🔴 **The commercial finding of the pass, and it is a licence finding, not a data finding.**
+`neksa/openfda-faers` publishes what every other row leaves implicit: the register is free, **the dictionary
+that makes it queryable is not.** Its licence file grants MIT over the code, then states that FDA extracts are
+US-federal public domain, derived tables are CC BY 4.0, RxNorm is public domain — **and that reaction terms are
+MedDRA Preferred Terms owned by IFPMA and maintained by the MSSO, that "a licence granted here cannot and does
+not extend to them", and that MedDRA subscriptions are free only for non-profit, non-commercial and academic
+use.** 📌 **Every adverse-event register on this plane codes its reactions in MedDRA. A retailer productising
+this inherits a commercial terminology licence that no badge, no SPDX field and no API response mentions. The
+first week of such an engagement is legal triage, not engineering** — and the only reason this KB knows it is
+that one maintainer wrote it down by hand.

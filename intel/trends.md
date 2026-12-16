@@ -12333,3 +12333,274 @@ their full history below the new block. **ZERO third-party code EXECUTED** — e
 pass, it is policy.** **ZERO outward actions: 0 issues, 0 PRs, 0 comments** — the ten unlicensed owners and the
 one proprietary-licence owner all have someone to notify, which is a real action requiring a person's approval,
 and **nobody is watching live, so it is declared and NOT taken.** **Noise series #213.**
+
+---
+
+# Pass 56 — 2026-12-16 — the publication regime explains almost none of the tier, and two variables it never named explain most of it
+
+**Plane: FDA CAERS (foods, dietary supplements, cosmetics), with FAERS, JADER and EudraVigilance as controls
+and pass 55's NEISS cited, not re-measured.** Envelope sealed at `compose/predictions_pass56.md`
+(`5bacf5f10ceebcfb`), copied outside the repository and `cmp`-verified byte-identical before the first
+`search/repositories` call.
+
+## 1. `T56-1` The result — `R54-1` and `R55-1` both refuted as sufficient accounts, by a four-arm control
+
+Both laws locate the open tier's size in a property of the **publication regime**. **Three of these four
+registers are identical on every clause of both laws.**
+
+| Register | Regulator | Subject | Bulk case-level | Frame · weights | Docs lang | altitude | thickness | weight |
+|---|---|---|---|---|---|---|---|---|
+| CAERS | FDA | **retail assortment** | yes | none · none | EN | 3 | **13** | **4★** |
+| FAERS | FDA | drugs | yes | none · none | EN | 3 | **~449** | **368★** |
+| JADER | PMDA (JP) | drugs | yes | none · none | **JA** | 3 | **6** | **1★** |
+| EudraVigilance | EMA | drugs | **no** | none · none | EN | 3 | **7** | **8★** |
+| NEISS — **CITED, pass 55** | CPSC | consumer products | yes | **yes · yes** | EN | 3 | ~5 | ~148★ |
+
+🔴 **Altitude = 3 on all five ⇒ UNDECIDED, NOT EQUAL (`P56`). Third consecutive pass in which the altitude
+scale saturated.** The triple is the only honest reading and the altitude column is worthless here.
+
+**Two contrasts, each holding everything constant but one variable:**
+
+1. **FAERS vs CAERS** — same agency, statute family, file format, language, frame-and-weights status. **Only
+   the subject differs.** Thickness **~449 : 13 ≈ 35×**; weight **368★ : 4★ = 92×**.
+2. **FAERS vs JADER** — same subject, same regime, same unprojectability, same unauthenticated bulk files.
+   **Only jurisdiction and documentation language differ.** Thickness **~449 : 6 ≈ 75×**.
+
+⇒ 🥇 **`R56-1`, coined with its `n` on its face: on a register plane, tier thickness is governed by SUBJECT
+STAKES and LANGUAGE REACH, and the publication regime — the variable `R54-1` and `R55-1` both bet on — is
+near-silent.** **`n=4` registers, one plane, one pass.** ⚠️ **Declared weakness: subject and language are not
+orthogonal to funding, and this pass did not measure funding. The claim is that regime is NOT sufficient, which
+the controls establish; the claim that stakes and language are THE causes is at `n=4` and unreplicated.**
+
+🔴 **And `R55-1` fails on necessity too, independently.** It predicted no analysis tier forms on an
+unprojectable dump. **CAERS reaches altitude 3 with two analysis rows** — `hayden-farquhar/CAERS-Supplement-Signalling`
+(MIT, disproportionality analysis shipped as a reproducibility package) and `pso52-coder/fda-caers-adverse-event-analysis`
+(Korean, 720 KB, reproduction and metric-definition audit of 90,000 reports). ⇒ **Projectability is NOT
+necessary for the CEILING. What pass 55 actually observed was thickness, and it called it projectability.**
+
+## 2. `T56-2` 🥇 You can read a register's publication regime off the SHAPE OF ITS CLIENT CODE
+
+**Not predicted; the most transferable output of the pass.** North American artefacts *download, extract and
+generate SQL*. The EMEA artefacts *drive a browser* and, in one case, perform *"a manual extraction"*. The
+Japanese artefacts *load into MySQL and run time-series*. 📌 **Downloaders ⇒ the register publishes files.
+Browser drivers and manual extractions ⇒ it publishes a page.** 🔴 **It detects what a documentation review
+cannot: EudraVigilance is active, central and publicly fronted, so every regulatory reading scores it
+"published". The client code says it is not published in any form a pipeline can consume.** **Published as an
+OBSERVATION with its plane named, `n=3` regions. No second `R` number coined this pass.**
+
+## 3. `T56-3` The licence layer — and the finding is that the data is free and the VOCABULARY is not
+
+**Six distinct MIT instance lengths** (1,064 · 1,067 · 1,070 · 1,072 · 1,074 · 1,093 B), **zero hash matches**,
+**no hash probe pointed at MIT** per `P56`'s hashability rule. **Every length published as an INSTANCE.**
+
+**Three `NOASSERTION` badges read as bytes, resolving in THREE DIFFERENT directions:**
+
+- 🥇 **`neksa/openfda-faers` → USABLE with a carve-out no badge can express.** MIT (1,883 B · `0593cd84d83a`),
+  then an 810 B appendix: FDA extracts public domain; derived tables CC BY 4.0; RxNorm public domain; **MedDRA
+  reaction terms owned by IFPMA, maintained by the MSSO, explicitly outside the grant, free only for
+  non-profit, non-commercial and academic use.** 📌 **`P56` cause (a) extended: the carve-out is a third-party
+  CONTROLLED VOCABULARY, not third-party code — and every register on this plane depends on it.** 🔴 **This is
+  the single most commercially consequential line in the pass and it exists only because one maintainer chose
+  to write it down.**
+- **`DSimoens/FAERS_PHARMACOVIGILANCE_ANALYSIS` → UNUSABLE.** 1,310 B: *"For research and academic use."*
+  `P56` cause (b), firing restrictively for the second consecutive pass.
+- **`WangLabCSU/faers` → USABLE; `P56` cause 5 at `n=2`.** 43 B `LICENSE` stub (`125a8a958e22`) carrying only
+  `YEAR`/`COPYRIGHT HOLDER`, with the grant in `DESCRIPTION` as `License: MIT + file LICENSE`. Pass 55 found
+  this convention at `n=1` with a **45 B** stub. 🔴 **43 B and 45 B: a CONVENTION with a variable length. Fifth
+  temptation to promote a length to a constant, refused.**
+
+🔴 **A FOURTH non-main/master default ref, extending `P56`'s `REF` rule:** `WangLabCSU/faers` → **`devel`**
+(after `odoo=20.0`, `bagisto=2.5`, `unopim=3.x`). **A probe against `main` returns 404 and the row publishes as
+"no licence file" — the exact error the rule exists to prevent. `ls-remote --symref` ran before every licence
+probe this pass.**
+
+## 4. `T56-4` 🥇🥇 The worst homograph this fleet has measured, and it is an order of magnitude worse than the record
+
+**`JADER` → 8,599 repositories; `JADER in:name` → 994; the top 8 by stars are ALL the `Jade`/`Pug` template
+engine** (`docpad` 3,045★, `html2jade` 1,168★, `amber` 917★, `vim-pug` 815★, `jade4j` 707★, `pyjade` 692★).
+**True thickness 6. True weight 1★.** Disambiguated: `JADER PMDA` **1** · `JADER 副作用` **1** ·
+`JADER adverse` **5** · `JADER pharmacovigilance` **7**.
+
+📌 **Previous record: `media` pass 114's `cenc`, 92.3 % of 6,730 hits being the word "licence". This is worse
+in KIND: `cenc` was a substring of a common word, catchable by spelling care; `JADER` is matched by STEMMING to
+an unrelated product, and no spelling discipline reaches it.** ⇒ **`R102-2` confirmed in a FOURTH industry.
+The only defence that worked is pass 55's standing obligation to census in the practitioners' words: not one
+genuine JADER repository was reachable from the acronym alone within the top 30.**
+
+**Controls, declared before reading.** Negative, invented: `zzqxcaers-not-a-register-frob` → **0**;
+`xyzzy-faers-nonexistent-quux` → **0**. Positive: `pharmacovigilance` **1,993** · `adverse event` **1,753** ·
+`FAERS` **1,022**. 🔴 **The zeros are legible only because the positives fired.**
+
+## 5. `T56-5` A collision class new to this KB: TWO FEDERAL REGULATORS, ONE ACRONYM
+
+`CAERS` is **both** FDA's *CFSAN Adverse Event Reporting System* **and** EPA's *Combined Air Emissions
+Reporting System*. The EPA sense **holds the top star slot** (`USEPA/caers-public`, MIT 1,093 B ·
+`69bb99985f14`) with real state-government downstreams (`AZDEQ/CAERSClientPublic` MIT; `gaepdit/caers-api`
+**Unlicense**, 1,211 B · `6b0382b16279`). 🔴 **It survives every hygiene rule this KB owns: government-published,
+correctly licensed, actively maintained, genuinely named for the acronym. Only reading the EXPANSION separates
+them.**
+
+**Mechanism census, `CAERS in:name` top 30:** substring/misspelling **~12** · adoptable-as-a-NAME (the
+Dutch/Flemish surname *Caers*) **5** · second regulator **3** · genuinely on-plane **4–7** (automated
+description-regex **4/30**; manual read **7/30** — ⚠️ **both countings published; the regex undercounts rows
+whose description is empty**).
+
+🔴 **Third test, third defeat for `healthcare`'s `R35-2` as a DOMINANT rule.** The surname mechanism is
+**present** (5/30, so the rule holds as *a* mechanism) and is beaten **12:5** by plain substring noise — as
+`55-P6` was beaten 8:2 by a taxonomic prefix. 📌 **Two industries, three tests, never once dominant. Cite it as
+one cause among several, never as an explanation.**
+
+## 6. `T56-6` `Pattern 238` stake/run — run on every token under 10 hits, as sealed
+
+- **`pharmacovigilance europe` (5).** 🔴 **One artefact built to RANK, not RUN:**
+  `mehek-builds/Drug-Safety-and-Pharmacovigilance-Jobs` — a **jobs board**, 2★, no licence. Subtracted.
+  The same token surfaced the pass's EMEA arm (`CTCycle/EMADB-Autopilot`), so the check paid twice.
+- **`reacao adversa` (1).** `Christ1anGall/nivea-reacao-adversa` — 0★, no licence, no description, 2024-11-18.
+  A cosmetics brand plus "adverse reaction" in Portuguese: **on-plane by subject, abandoned by activity.**
+- **`"cfsan adverse event reporting system"` (5).** 🔴 **Three of the five share a near-identical description
+  template** (*"The primary objective of analyzing the CFSAN Adverse Event Reporting System (CAERS) dataset
+  is…"*) — `yash-rewalia/Power_BI_Dashbaord`, `Mohan1-2/Power_bi_dashboards`, `Kanikasr/adverse-event-trend-analysis`.
+  **An assignment population from one brief, counted as three rows by any naive census.** ⚠️ **Both countings
+  published: thickness 13 raw, 11 after collapsing the triplet to one.**
+- **Two 0 KB EMPTY SHELLS subtracted:** `leilaaval/CAERS` and `Serg257257/caers` — created and pushed the same
+  day, no description, **size 0**. 📌 **Second consecutive pass to find an empty repository inside a plane's
+  apparent tier.**
+- **One portfolio artefact FLAGGED, NOT EXCLUDED** (pass 103 convention):
+  `firdausicopywriter-crypto/caers-supplement-cosmetic-adverse-events` — genuine on-plane content (SQL and
+  Python over supplement and cosmetic reports), but 89 KB, 0★, no licence, created and pushed the same day, on
+  a handle advertising copywriting. **Counted, marked.**
+
+## 7. `T56-7` `sort=updated` — fifteenth run of the fleet errand, and the tail is a different population
+
+Of the **20 most-recently-pushed** `CAERS in:name` repositories: **18/20 no licence file** · **20/20 at 0
+forks** · **18/20 at 0★**. 🥇 **The entire non-anglophone population lives in that tail** — the Korean
+brand-analysis repository (`pso52-coder`, 2026-08-08) and the Japanese `yukikokubo/JADER_ML` (2026-12-11)
+appear in **no** star-ordered listing at any depth searched this pass. **The errand has now paid out on
+fifteen consecutive runs and should stop being described as an errand.**
+
+## 8. `T56-8` Envelope scoring — 7 HIT · 4 FAIL · 1 branch declared and not fired, id by id with signed errors
+
+| id | Verdict | Measured |
+|---|---|---|
+| `56-P1` | 🥇 **HIT** | Thickness ratio **≈35×**, weight ratio **92×** — predicted ≥5×. `R55-1`'s clause is **not sufficient** |
+| `56-P2` | 🔴 **FAIL** | Predicted altitude ≤1 and **0** analysis rows; measured **altitude 3 with 2 analysis rows**. ⇒ **projectability is not NECESSARY for the ceiling** — a more useful result than the prediction would have been |
+| `56-P3` | 🔴 **FAIL (2 of 3 clauses)** | `"adverse event"` ≥200 bare ✓ (**1,388**). But on-plane fraction predicted **<0.15**, measured **28/30 = 0.93** — I sealed a LOW fraction for the token that IS the subject. And `FAERS` predicted 20–150, measured **~449**. ⚠️ **`CAERS` is UNSCORABLE as sealed: 33 `in:name` × 0.233 = 7.7 (inside 0–15) but 208 bare × 0.233 = 48.5 (outside). I failed to name WHICH token the fraction multiplies — pass 55's §2 lesson obeyed in letter and broken in spirit** |
+| `56-P4` Z | **Declared, did not fire** | CAERS thickness **13 ≠ 0**, so the ratio is defined. 🔴 **But the altitude arm DID fire: all five rungs tie at 3 and are reported UNDECIDED, not EQUAL** |
+| `56-P5` | 🥇 **HIT** | **6** distinct MIT lengths; **0** hash matches; no hash probe at MIT; **3** badges adjudicated by blob in **3 different directions** |
+| `56-P6` | **HIT (both clauses)** | Surname collisions **present** (5/30) ✓ **and not dominant** ✓ — beaten 12:5 by substring noise |
+| `56-P7` | 🔴 **FAIL** | `"cfsan adverse event reporting system"` returned **5**, not 0; the 2-word subset returned **1,388** ✓. 📌 **The long-query-returns-zero heuristic is DEAD on any plane whose register has a long official name that people paste into descriptions** |
+| `56-P8` | 🔴 **FAIL, and it is the pass's most productive failure** | **Japan's PMDA publishes bulk case-level micro-data via JADER.** The prediction treated the regime as North American; it is not. **The failure is what converted a regional observation into the four-arm control that produced `R56-1`** |
+| `56-P9` | 🥇 **HIT** | Stake/run run on **all** sub-10 tokens; found a jobs board, an assignment triplet, two empty shells and a portfolio handle |
+| `56-P10` | **HIT** | 2 invented controls dead (**0** both); **28/28** published repositories re-verified present **after** writing (the one apparent failure was my own extractor — §10(b)) |
+| `56-P11` | **HIT** | `sort=updated` run; the tail differs in licence-file presence **18/20 vs the star head**, and holds the entire non-anglophone population |
+| `56-P12` | **HIT** | 🔧 **No `updated:` bump was required — pass 55 set all eight files to `2026-12-16` earlier today.** All **20** sealed envelopes (`pass36`–`pass55`) verified **byte-unchanged** after writing. **Pass 55's defect (a) cannot recur in a pass that writes no date** |
+
+🔴 **The four failures are worth more than the seven hits, and three of them kill an instrument rather than
+adding a row.** `P2` and `P8` both failed by **inferring a property instead of measuring it** — the same error
+class pass 55 recorded twice and told pass 56 to stop making; **I made it twice more, and only the measurement
+saved the pass.** `P3` failed because I obeyed the letter of pass 55's band rule and broke its spirit. `P7`
+retires a heuristic that has been carried for five passes.
+
+## 9. 📌 Nomination for pass 57 — hold STAKES constant and vary LANGUAGE alone, and I am naming the shape, not the duty
+
+**`R56-1`** says thickness is governed by **subject stakes** and **language reach**. 🔴 **This pass could not
+separate them: FAERS/CAERS varies stakes with language held constant, and FAERS/JADER varies language with
+stakes held constant — but the two arms have different absolute sizes, so I cannot say which variable is
+larger, only that regime is smaller than both.**
+
+🥇 **The decisive shape for pass 57: ONE register, ONE subject, ONE regime, published in TWO LANGUAGES — or
+two registers of EQUAL retail stake in different language markets.** Candidates whose virginity must be
+**grepped before being believed** (this pass paid that bill and pass 55 paid it twice):
+a bilingual national register (Canada's Canada Vigilance, EN/FR — **and it is already a declared gap above**),
+or a same-subject pair such as food-hygiene disclosure in two language markets. ⚠️ **`food hygiene disclosure`
+is on the do-not-re-measure list (50). Grep first.**
+
+- **`R56-1` predicts** the bilingual arm shows **no thickness penalty** for the non-English language, because
+  the English documentation is present.
+- 🔴 **If the bilingual register is ALSO thin, language reach is not the mechanism and SUBJECT STAKES carries
+  the whole law** — which would simplify `R56-1` and retire half of it in one pass.
+
+⚠️ **Method obligations, each of which cost this pass something concrete:**
+
+1. 🔧🔧🔧 **MEASURE the publication regime; never infer it from the regulator's region** (`56-P8`). I assumed
+   bulk case-level publication was a US peculiarity. Japan does it identically. **Same error class as trusting
+   a licence badge, and the same fix: read the instrument.**
+2. 🔧🔧🔧 **Name WHICH token a band's on-plane fraction multiplies** (`56-P3`). Pass 55 said never seal a band
+   on a bare token; I sealed one on an **ambiguous** token and made the prediction unscorable. **The rule needs
+   the denominator, not just the fraction.**
+3. 🔧🔧 **Retire the long-query-zero heuristic** (`56-P7`). Any register with a long official name has that name
+   pasted into descriptions. **Five passes of carrying it; it is now retired, not re-predicted.**
+4. 🔧🔧 **Disambiguate every acronym probe against the practitioners' phrase BEFORE reporting any count**
+   (§4). `JADER` would have published a 994-repository Japanese tier that does not exist.
+5. 🔧 **Read the EXPANSION, not the acronym, when a government is the owner** (§5). Two federal agencies share
+   `CAERS` and the off-plane one is better maintained.
+6. 🔧 **Report both countings whenever an automated and a manual census disagree, in the same sentence**
+   (§5, §6).
+7. 🔧 **Check for 0 KB repositories before counting a tier** (§6). Two of fifteen apparent rows were empty.
+
+⚠️⚠️ **AND THE META-LESSON, HONOURED FOR THE SIXTEENTH CONSECUTIVE PASS: NOMINATE THE LAW, NOT THE EXAMPLE.**
+Pass 55 named a shape and left the duty free, which let this pass authorise an **unmeasured register inside an
+agency this KB had already touched seven times** through `openFDA` — a plane that a nomination naming an
+example would have ruled out. **I have named a shape above.**
+
+**Do not re-measure** the FDA adverse-event registers CAERS and FAERS, JADER or EudraVigilance (**this pass**),
+the CPSC injury/incident registers and NEISS (55), nicotine pre-market notification (54), organic certification
+and feed registration (53), breach notification and DP-fine registers (52), licensed-trade/liquor registers
+(51), food hygiene disclosure (50), franchise disclosure (49), cosmetic safety/INCI (48), allergen declaration
+(47), warranty terms (46), hallmarking (45), textile fibre composition (44), deforestation/EUDR (43), tariff/HS
+(42), substances (35, 41), sanctions (40), tax rates (39), net quantity (38), reviews (37), product
+identification (36), fiscal interchange/agentic commerce (34), front-of-pack (33), DPP/data carrier (32), total
+price (31), auto-renewal (30), repair (29), pre-market registers **incl. EPREL** (28), forced labour (27), POS
+credit (26), trader traceability (25), occupancy (24), trade funds (7, 23), environmental claims (22), food
+benefit (21), payments (20), ORC (19), recalls (18), metrology (17), stored value (16), landed cost (15), fiscal
+till (14), age-restricted **sale** (13), accessibility (12), labour (11), EPR (10), search (9), fresh food (8),
+fulfilment (6), price (5), returns (4), retail media (3), store (2) or product data (1). **Noise series #214.**
+
+## 10. `T56-10` Hygiene — controls exercised AFTER the last change, and the emptiness test rebuilt
+
+Adjudication is **STRUCTURAL, by position** (pass 52 §15, carried through 53, 54, 55): a marker is data only if
+it **fills a table cell** or is **substantially the whole line**; a pipe row followed by a `|---|` separator
+occupies a **header slot**, which is not a data slot; markers inside code spans and in meta-discussion of the
+gate are inert. 🔧 **Pass 55's defect (b) is fixed in the committed auditor, not in prose: the EMPTINESS test no
+longer reuses the MARKER test's stripped text**, so a cell holding only `` `b262f799f7c7` `` reads as FULL,
+which it is.
+
+🔴 **No `updated:` rewrite was performed.** Pass 55 set all eight pass files to `2026-12-16` earlier today, so
+this pass changed no frontmatter at all. **The 20 sealed envelopes were nonetheless verified byte-unchanged
+after writing** — the exclusion list `56-P12` demanded, asserted as code rather than trusted.
+
+### 🔴🔴 Three defects this pass, and ALL THREE were in my instruments, not in the corpus
+
+**(a) 🥇 The gate's SEPARATOR regex was swallowing every empty data row, and the gate's own control caught it.**
+The inherited pattern `r'\|[\s:\-|]+\|'` **also matches `|  |  |`** — a row of nothing but pipes and spaces —
+so an empty data row was classified as a **separator** and could never be reported. 🔴 **The gate has reported
+"0 empty data rows" for several passes while being structurally incapable of reporting anything else.**
+Corrected to require a dash (`r'\|[\s:\-|]*-[\s:\-|]*\|$'`) and **committed as code** at
+`compose/pass56_tablegate.py`, not described in prose. 📌 **It was caught only because `P56` requires the
+positive controls to be asserted BEFORE the corpus scan: `POS2` failed the moment it ran. A gate whose
+controls run afterwards, or not at all, would have published the same reassuring zero.** **Fourth consecutive
+pass in which the defect was in the MEASURER.**
+
+**(b) My URL re-verifier reported a LIVE repository as DEAD.** The extractor strips a trailing `.` from
+captured URLs, and `Anuj-P07/Pharmacovigilance-Data-Analysis-Reported-Adverse-Events-of-Metformin-HCL-in-the-EU-2022-to-24.`
+**genuinely ends in a dot**. The `repo:` gate returned 422 for the stripped form and **1** for the true name.
+⇒ **28/28 published repositories re-verified present; the single failure was the instrument's.** 📌 **A
+sentence-ending period and a repository-name character are the same byte, and a regex that assumes otherwise
+will keep reporting healthy links as rot.**
+
+**(c) ⚠️ My table counts are NOT comparable with pass 55's, and are published as a discontinuity rather than a
+trend.** This pass reads **5,835 data rows · 1,008 headers · 1,008 separators**; pass 55 read **6,738 data rows
+· 995 separators**. **Data rows cannot FALL in an insertions-only pass**, so the difference is the corrected
+gate (separator and header-slot adjudication), not the corpus. 🔴 **Headers and separators now pair exactly
+1,008 : 1,008, which the old gate could not achieve because it was counting some empty rows as separators.
+Anyone comparing these figures across passes is comparing two instruments, and this pass says so rather than
+letting the numbers imply continuity.**
+
+**Insertions only; zero deletions. ZERO third-party code EXECUTED — no clone of any censused repository was
+checked out and nothing was built or run; every licence was read as raw bytes over HTTPS: 27th consecutive
+pass, it is policy. ZERO outward actions: 0 issues, 0 pull requests, 0 comments, 0 contacts** — the eighteen
+unlicensed owners in the `sort=updated` tail, the owner of the non-commercial `LICENSE`, and the maintainer of
+`neksa/openfda-faers` (who is the only person on this plane to have documented the MedDRA obligation and
+deserves to be told it is load-bearing) **all have someone worth notifying. That is a real outward action
+requiring a person's approval, and nobody is watching live, so it is declared and NOT taken — seventeenth
+consecutive pass in this fleet.** **Noise series #214.**

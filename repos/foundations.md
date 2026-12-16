@@ -5643,3 +5643,44 @@ them is producing a number about ~100 hospitals and labelling it the United Stat
 `repo:cpsc/saferproducts-official-api` → **HTTP 422, does not exist.** 🥇 **The second is the informative one:
 there is no official CPSC GitHub organisation serving this register. The closest thing on the platform is one
 individual's account whose handle ends in `-cpsc`, and its `saferproducts` repository is empty.**
+
+---
+
+## Pass 56 — foundational repos for the adverse-event register plane
+
+**Every row verified 2026-12-16**: existence through the `repo:` gate, licence by **blob read**, default ref by
+`git ls-remote --symref` **before** the licence probe. Rows are ordered by what a studio would actually build
+on, not by stars.
+
+| Repo | Licence — bytes, not badge | ★ | Last push | Default ref | Why it is foundational |
+|---|---|---|---|---|---|
+| [ltscomputingllc/faersdbstats](https://github.com/ltscomputingllc/faersdbstats) | **Apache-2.0** (11,358 B · `c6596eb7be85`) | 54 | 2024-06-15 | `master` | The only **deployable system** on the plane: ingests the raw quarterly dump and emits disproportionality/safety-signal statistics. Apache-2.0 means a studio can ship a derivative |
+| [Judenpech/FAERS-data-toolkit](https://github.com/Judenpech/FAERS-data-toolkit) | **MIT** (1,064 B · `9b67af44b880`) | 41 | 2019-04-04 | `master` | The canonical ETL: download → preprocess → merge → standardise. Stalled since 2019 but the quarterly file layout it targets has not changed |
+| [WangLabCSU/faers](https://github.com/WangLabCSU/faers) | **MIT** via `DESCRIPTION`; 43 B `LICENSE` stub (`125a8a958e22`); badge `NOASSERTION` | 57 | 2026-11-12 | ⚠️ **`devel`** | The most-starred and most-recently-maintained artefact. R interface; also mirrored into Bioconductor as `bioc/faers` |
+| [neksa/openfda-faers](https://github.com/neksa/openfda-faers) | **MIT** (1,883 B · `0593cd84d83a`); badge `NOASSERTION` | 20 | 2026-10-22 | `master` | The only artefact that **documents the rights stack** — and the only place the MedDRA obligation is written down. Read its licence before costing any engagement on this plane |
+| [opentargets-archive/platform-etl-openfda-faers](https://github.com/opentargets-archive/platform-etl-openfda-faers) | **Apache-2.0** | 11 | 2024-05-09 | — | Production-grade ETL from a funded genomics platform. **Archived**, so read it as a reference architecture, not a dependency |
+| [hayden-farquhar/CAERS-Supplement-Signalling](https://github.com/hayden-farquhar/CAERS-Supplement-Signalling) | **MIT** (1,072 B · `b262f799f7c7`) | 1 | 2026-05-28 | `main` | 🥇 **The entire permissively-licensed CAERS tier, in one repository.** Disproportionality analysis of dietary-supplement adverse events, shipped as a reproducibility package |
+| [xingsixue123/FAERS-NLP](https://github.com/xingsixue123/FAERS-NLP) | **MIT** (1,067 B · `1efe52d62682`) | 4 | 2025-10-03 | `main` | The narrative layer: NLP filtering and retrieval over processed reports |
+| [CTCycle/EMADB-Autopilot](https://github.com/CTCycle/EMADB-Autopilot) | **MIT** (1,070 B · `8c427dc93224`) | 6 | 2026-10-27 | `main` | **The EMEA arm.** Also the pass's best evidence about EMEA's publication regime — see below |
+| [haRimi-epi/Jader-mysql-docker](https://github.com/haRimi-epi/Jader-mysql-docker) | **no licence file** (5 names probed) | 1 | 2022-03-21 | — | **The APAC arm's loader.** Self-described *UNOFFICIAL*. Read for the schema, do not import |
+| [htanaka1213/jader-seasonality-analysis](https://github.com/htanaka1213/jader-seasonality-analysis) | **MIT** | 0 | 2026-11-29 | `main` | The APAC arm's only permissively-licensed analysis |
+| [DrWoodWood/faricimab-pv](https://github.com/DrWoodWood/faricimab-pv) | **MIT** | 0 | **2026-12-15** | `main` | 🥇 **The only artefact anywhere on this plane that joins ALL THREE registers** — `Faricimab_FAERS_JADER_EudraVigilance`. Pushed the day before this pass. The cross-register join is the hard part and someone has started it |
+
+### 🥇 You can read a register's publication regime off the SHAPE OF ITS CLIENT CODE, without reading one line of regulation
+
+**This is the pass's most transferable finding and it was not predicted.** The three regions' artefacts are
+built in three different shapes, and each shape is forced by how its regulator publishes:
+
+| Region | Register | What the client code DOES | What that proves about the regime |
+|---|---|---|---|
+| **North America** | FAERS / CAERS | *"download, preprocess, merge, standardise"*; `fda_faers_dl_extract` *"downloads and extracts … generates a sql script"* | **Bulk files exist and are fetchable unauthenticated** |
+| **EMEA** | EudraVigilance | `EMADB-Autopilot` = *"**automated browser** to download…"*; `CODE-FOR-BIO/COVID-19-Vaccine-Adverse-Event` = *"a **manual extraction**"*; `Anuj-P07/…Metformin…` = one product, one date range | 🔴 **No bulk endpoint. Access is a web UI, so the tooling is a robot with a mouse and, in one case, a human with a spreadsheet** |
+| **APAC** | JADER | `Jader-mysql-docker` = *"MySQL-Docker for … database"*; ML and seasonality analyses straight off the files | **Bulk files exist** — you cannot load a scraped UI into MySQL and run time-series on it |
+
+📌 **The diagnostic is cheap, language-independent and needs no legal research: if the top artefacts are
+downloaders, the register publishes files; if they are browser drivers and manual extractions, it publishes a
+page.** 🔴 **And it detects the thing a regulation reader would miss — EudraVigilance is a real, active,
+centralised EU register with a public website, so a documentation review scores it as "published". The client
+code says it is not published in any form a pipeline can consume.**
+
+**Noise series #214.**

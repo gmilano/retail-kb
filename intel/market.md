@@ -2347,6 +2347,44 @@ reports from §6(b)'s notice requirement**, and the §6(b) notice attaches to wh
 Canada records alongside CPSC and SaferProducts, which establishes the feed exists; **this pass did not census
 Health Canada's register and does not claim it.** 🔴 **An explicit gap.**
 
+### Pass 56 addendum — North America: the register that names the BRAND is the one nobody has built on
+
+**Measured 2026-12-16.** The US is the only jurisdiction on this plane that publishes **bulk, case-level,
+unauthenticated adverse-event micro-data for products bought at retail** — FDA's **CAERS** covers foods,
+dietary supplements and cosmetics, with quarterly files and no sampling frame and no weights.
+
+🥇 **The opportunity is a 92× gap inside one agency.** FDA publishes CAERS and FAERS in the same shape. The
+drug register carries **~449 on-plane repositories and 368★**; the retail register carries **13 and 4★**, of
+which exactly **one** is permissively licensed
+([`hayden-farquhar/CAERS-Supplement-Signalling`](https://github.com/hayden-farquhar/CAERS-Supplement-Signalling),
+MIT, 1★). ⇒ **The engineering is solved on the adjacent register and unspent on this one.**
+
+📌 **And CAERS answers a question pass 55 established that NEISS cannot.** NEISS codes product **category**,
+never **brand**, which is why `Pattern 239` had to specify a narrative-extraction layer. **CAERS carries the
+brand.** For a retailer asking *"is anything in my assortment hurting people"*, the brand field is the whole
+question. **Revised recommendation: NEISS for projectable national estimates; CAERS for assortment-level
+exposure.** Both are North American and neither has a counterpart in any other region.
+
+🔴 **The cost the pitch must carry, and it is not in any badge.** Every register on this plane codes reactions
+in **MedDRA**, owned by IFPMA and maintained by the MSSO. `neksa/openfda-faers` states in its licence file that
+the grant *"cannot and does not extend to them"* and that MedDRA subscriptions are free only for **non-profit,
+non-commercial and academic** use. **The data is public domain; the vocabulary that makes it queryable is
+commercially licensed.** Scope the terminology licence in week one or the pilot is unshippable.
+
+**Market and policy context for the region — GIVEN, and the figures CONFLICT, which is itself the finding.**
+Mordor Intelligence puts the America AI-retail market at **USD 6.43 bn in 2026** with North America at
+**66.83 %** of 2025 value; a second aggregator puts North America at **39.4 %** and **USD 5.90 bn in 2026**.
+⚠️ **Two aggregators, same region, same year, shares differing by 27 points — published as a discrepancy, NOT
+averaged.** A BRG survey finds adoption surging while retailers **overestimate meaningful impact**; generative
+AI leads, **agentic AI is still early**, and **marketing is the most common use at 70 %**. Policy to watch: the
+**Great American Artificial Intelligence Act**, executive action under **America's AI Action Plan**, and
+**state-level bills**. Named players: **Amazon Ads** and **Walmart Connect** dominating retail media;
+**Salesforce Agentforce** on the vendor side.
+
+🔴 **Canada: NOT CENSUSED on this plane.** Health Canada operates the Canada Vigilance Adverse Reaction
+database, which this pass did **not** probe. **This is a declared gap, not a measured zero** — the distinction
+pass 55 §8 made a standing obligation.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5010,6 +5048,39 @@ retailers' AI investment in the commercial domain and only ~30% reporting advanc
 🔴 **Secondary sources; the AI Act timing for retail remains contradicted across them and this KB already
 carries `G54-6` telling you not to pitch a retail AI Act risk classification.**
 
+### Pass 56 addendum — EMEA: the register is real, centralised and active, and a pipeline still cannot read it
+
+**Measured 2026-12-16.** EMA's **EudraVigilance** is the EU's central adverse-reaction register. It is
+**active**, **consolidated** and **publicly fronted** at a reporting website — and on every documentation
+review it scores as *published*. 🔴 **The client code says otherwise, and the client code is the measurement.**
+
+**All seven `eudravigilance` repositories, and the shape is unanimous:**
+
+| Artefact | Licence | What it does | What that reveals |
+|---|---|---|---|
+| [CTCycle/EMADB-Autopilot](https://github.com/CTCycle/EMADB-Autopilot) | **MIT** (1,070 B · `8c427dc93224`) | *"**Automated browser** to download drug adverse reaction reports"* | Access is a **web UI**, so the tool is a robot with a mouse |
+| [CODE-FOR-BIO/COVID-19-Vaccine-Adverse-Event](https://github.com/CODE-FOR-BIO/COVID-19-Vaccine-Adverse-Event) | **MIT** | *"a **manual extraction** of the suspected adverse event…"* | 🔴 **A human with a spreadsheet. In 2022, against the EU's central register** |
+| [Anuj-P07/Pharmacovigilance-Data-Analysis-…-Metformin-HCL-in-the-EU-2022-to-24](https://github.com/Anuj-P07/Pharmacovigilance-Data-Analysis-Reported-Adverse-Events-of-Metformin-HCL-in-the-EU-2022-to-24.) | **none** | One molecule, one date range | **Line listings per product**, not a corpus |
+| [AMBRISH10/EV-HODDI](https://github.com/AMBRISH10/EV-HODDI) | `NOASSERTION` | Higher-order drug–adverse-event modelling | The analysis tier exists and is **one person deep** |
+| [arkadiusz-adamiszak/Sertraline_EudraVigilance_ML_Analysis](https://github.com/arkadiusz-adamiszak/Sertraline_EudraVigilance_ML_Analysis) | **GPL-3.0** | One molecule, ML | Same per-product shape |
+| [v1ct0rp3r4/SAS-demonstration](https://github.com/v1ct0rp3r4/SAS-demonstration) | **MIT** | SAS-reproduced tables | Reproduction, not ingestion |
+| [DrWoodWood/faricimab-pv](https://github.com/DrWoodWood/faricimab-pv) | **MIT** | `Faricimab_FAERS_JADER_EudraVigilance` | The **only** three-register join in existence |
+
+**EMEA tier: altitude 3 · thickness 7 · weight 8★.** 🥇 **The region has a better register than Japan and a
+thinner tier than the United States, and the reason is neither law nor language: it is that the register
+cannot be fetched.** 📌 **Sellable consequence: in EMEA the first deliverable is an ACCESS instrument, not an
+analysis. A studio that builds a sanctioned bulk path — or negotiates Level-2 access — creates the corpus
+before it creates any model, and nobody has done it.**
+
+**Policy context — GIVEN, and the dates are contested.** The **EU AI Act** imposes transparency duties on
+AI-generated and AI-manipulated content from **August 2026**. One source reports the EU agreed in **May** to
+move high-risk obligations from **August 2026 to December 2027**. ⚠️ **This pass could NOT confirm that
+timeline against the Official Journal, and `media` pass 114 recorded the same shift (Digital Omnibus on AI)
+with different article numbers. Treat as UNVERIFIED and contrast against the Official Journal before putting
+it in a contract.** Market: McKinsey with EuroCommerce (June 2026) sizes **€240–320 bn** of retail value over
+five years and calls **scaling** the defining challenge; Deloitte reports **56 % of European consumers** have
+used AI to shop at least once.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7538,6 +7609,54 @@ detail, **Singapore relies on its Model AI Governance Framework for Agentic AI r
 and **Australia is cited as requiring privacy-policy disclosure of substantially automated decisions from
 10 December 2026**. 🔴 **All secondary, all trade press or law-firm summaries; dates to be confirmed against
 primary gazettes before entering a contract.**
+
+### Pass 56 addendum — APAC: Japan publishes exactly what the US publishes, and has 1/75th the code
+
+**Measured 2026-12-16, and it FALSIFIES this pass's own regional prediction.** `56-P8` predicted that no
+non-North-American regulator publishes bulk case-level adverse-event micro-data. **Japan's PMDA does.**
+**JADER** — the Japanese Adverse Drug Event Report database — ships downloadable case-level files with **no
+sampling frame and no weights**: the same regime as FAERS, in a different hemisphere.
+
+🥇 **Which turns the pass's finding from a regional observation into a controlled result.** JADER and FAERS
+share **subject** (drugs), **regime** (bulk, case-level, unprojectable) and **unauthenticated access**. They
+differ in **jurisdiction and documentation language**. **Thickness ~449 vs 6. Weight 368★ vs 1★.**
+⇒ **Publication regime explains none of that difference. Language reach explains it.**
+
+**The genuine JADER tier, found only after disambiguating the acronym:**
+
+| Repo | Licence | ★ | Push | Rung |
+|---|---|---|---|---|
+| [htanaka1213/jader-seasonality-analysis](https://github.com/htanaka1213/jader-seasonality-analysis) | **MIT** | 0 | 2026-11-29 | analysis |
+| [statnixlab/pan-cancer-irae-reporting](https://github.com/statnixlab/pan-cancer-irae-reporting) | **MIT** | 0 | 2026-10-19 | analysis |
+| [wangshiyu1910/miniature-succotash](https://github.com/wangshiyu1910/miniature-succotash) | **MIT** | 0 | 2026-11-09 | analysis ⚠️ **repository still carries GitHub's auto-suggested name** |
+| [haRimi-epi/Jader-mysql-docker](https://github.com/haRimi-epi/Jader-mysql-docker) | **none** | 1 | 2022-03-21 | ETL, self-described *UNOFFICIAL* |
+| [yukikokubo/JADER_ML](https://github.com/yukikokubo/JADER_ML) | **none** | 0 | 2026-12-11 | ML sample — 🔴 **jurisdiction-bearing: names PMDA in Japanese** |
+| [dceoy/jader-phv-adhoc](https://github.com/dceoy/jader-phv-adhoc) | **none** | 0 | 2017-09-26 | stalled |
+
+🔴 **The acronym is unusable as a probe. `JADER` returns 8,599 repositories and the top 8 are all the `Jade`
+template engine** — see `repos/trending.md` for the full homograph record. **Every genuine row above was
+reached through `JADER adverse` or `JADER pharmacovigilance`, and none through `JADER` alone.**
+
+🔴 **China, India, Australia, Korea: CENSUSED AND EMPTY on the register plane, by a named probe set, not by
+silence.** The Japanese-language probe `有害事象` returned **15** repositories and **0/6** of the top were
+on-plane — all were CJK prose collisions inside unrelated repositories (a 27,400★ book list, an x86 tutorial,
+political-archive repositories). **No national adverse-event register for China, India or Australia surfaced
+any permissively-licensed, maintained artefact.** ⚠️ **Korea is the asymmetric case and it cuts the other way:
+the only brand-level analysis of the *US* CAERS register is documented in Korean
+([`pso52-coder/fda-caers-adverse-event-analysis`](https://github.com/pso52-coder/fda-caers-adverse-event-analysis)).
+Korean-speaking capability is on this plane — pointed at America's register, not Korea's.**
+
+**Policy and market context — GIVEN.** **China** has the most binding instrument: the algorithmic-recommendation
+provisions in force since **March 2022** (opt-out of personalised recommendation; explanation where an algorithm
+significantly affects user interests), covering **e-commerce recommendation engines and search ranking**, plus a
+**Cybersecurity Law amendment effective 1 January 2026** adding the first statutory AI article. ⚠️ **Sources
+conflict on whether filing is post-launch within 30 days or pre-launch approval — published as a conflict.**
+**India**: AI Governance Guidelines (**5 Nov 2025**) are **non-binding**; the binding piece is **mandatory
+AI-content labelling from 20 February 2026**. **Australia**: no AI Act; **Privacy Act automated-decision
+transparency duties from 10 December 2026**. **Singapore**: voluntary, accountability-based governance; IMDA
+and Enterprise Singapore funding SME retail AI adoption through **Advanced Digital Solutions**. Market: Deloitte
+expects APAC to drive **~two thirds of the world's new retail sales** over five years, naming **Alibaba**,
+**Lazada** and **Grab**.
 
 ### LATAM
 
@@ -10278,6 +10397,51 @@ Luiza; hyperscaler expansion in Brazil and Mexico with an AWS region planned for
 and most countries lacking a clear framework.** 🔴 **And one source consulted for LATAM adoption states plainly
 that it found NO firm-level adoption data for any Latin American country — which is itself the most honest
 figure in the regional literature.**
+
+### Pass 56 addendum — LATAM: one repository, in Portuguese, naming a cosmetics brand — and that is the entire plane
+
+**Measured 2026-12-16, with the probe set named before the count, per pass 55 §8.** Probes:
+`farmacovigilancia` → **70**; `reacao adversa` → **1**; `pharmacovigilance europe` → 5 (for contrast);
+plus the English register tokens.
+
+🔴 **The Portuguese probe returned exactly one repository, and it is worth naming because of what it is, not
+what it does:** [`Christ1anGall/nivea-reacao-adversa`](https://github.com/Christ1anGall/nivea-reacao-adversa)
+— **0★, no licence file, no description, last pushed 2024-11-18.** 📌 **A cosmetics brand name plus "adverse
+reaction" in Portuguese: the exact retail question this plane answers, asked once, in the region's own
+language, and abandoned.**
+
+**`farmacovigilancia` = 70 is NOT a LATAM tier.** The token is shared across Spanish and Portuguese and the
+population is dominated by coursework and Spain-based academic work; **no ANVISA, COFEPRIS or ANMAT register
+artefact with a permissive licence and recent maintenance surfaced.** ⚠️ **Published as *censused and empty*,
+not as a bare absence.**
+
+🥇 **The structural finding for the region, and it is an opportunity rather than a complaint.** Brazil's
+**ANVISA** operates VigiMed/Notivisa and Mexico's **COFEPRIS** a national pharmacovigilance centre; both feed
+**WHO's VigiBase** (`vigibase` → **7** repositories, `vigiaccess` → **5**, neither a LATAM artefact).
+**No LATAM regulator publishes bulk case-level micro-data, and no LATAM-authored artefact consumes any register
+at all.** ⇒ **Every finding on this plane is importable but nothing is inheritable: a LATAM engagement starts
+from the US register's tooling and localises, because there is no local tier to extend.**
+
+📌 **And the brand field is the reason the region is worth the effort.** LATAM retail is
+**private-label-dense**, so an assortment-exposure product has more to say where the retailer owns the brand.
+**CAERS carries brand; NEISS does not; no LATAM register carries anything.** The buildable asset is a
+brand-keyed harm index over the **US** register, mapped onto a LATAM assortment — which is a data-matching
+engagement, not a regulatory one, and therefore does not wait on any legislature.
+
+**Policy and market context — GIVEN, and the regulatory picture is genuinely THIN rather than under-reported.**
+**Brazil's PL 2338/2023 is NOT law**: approved by the Senate in December 2024, and as of **22 October 2026**
+awaiting the rapporteur's report in the Chamber's special committee, with the floor vote slipped past the
+elections; if the Chamber amends it, it returns to the Senate. Under the Senate text the **ANPD** would be
+coordinating authority working with **Anvisa**, **Anatel** and **Bacen**, with penalties to **BRL 50 m or 2 % of
+Brazilian turnover**. Today the ANPD acts through the **LGPD** only — **Lei 15.352 of 25 February 2026**
+(converting MP 1.317/2025) **does not mention AI and grants no new AI powers** — though the ANPD has already
+suspended platform features that used personal data for AI training without a lawful basis. ⚠️ **Mexico and
+Chile: NO AI instrument located. Declared NOT FOUND, not reported as absent.** Market: Adyen puts Mexican
+consumers using AI shopping assistants at **42 %, up from 15 %** a year earlier; **38 % of LATAM companies have
+implemented generative AI and only 23 % report measurable value**; a Google Cloud / R-GA study reports **80 % of
+major LATAM e-commerce platforms show critical deficiencies** in technical performance and AI adoption. Named
+actors: **VTEX**, **Stripe**, **NielsenIQ**, **Mercado Libre**'s ecosystem, with **Walmart–OpenAI** and
+**Alibaba** pushing AI-first shopping modes into the region.
 
 ## Globant positioning
 

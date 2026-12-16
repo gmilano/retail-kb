@@ -10,6 +10,44 @@ updated: 2026-12-16
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-16 — pass 56: the retail-relevant adverse-event register is the thinnest-served of four with the IDENTICAL publication regime
+
+**This week's plane: FDA CAERS — foods, dietary supplements and cosmetics — benchmarked against FAERS (same
+agency, drugs), JADER (Japan's PMDA, drugs) and EudraVigilance (EMA, drugs).** Pass 55's nomination asked for
+*one register whose case-level micro-data IS freely downloadable but which ships NO sampling frame and NO
+weights*. CAERS is exactly that, and so are FAERS and JADER — which is what made the comparison possible.
+
+🥇 **The result refutes both of this KB's two newest laws at once.** `R54-1` (the tier scales with the
+published part) and `R55-1` (the tier forms on a projectable instrument) both locate the cause in the
+**publication regime**. Three of the four registers are **identical on every clause of both laws** and their
+tiers differ by **up to 92× in weight**. What moves instead:
+
+- **Subject stakes.** FAERS vs CAERS — same agency, same quarterly file format, same language, same absence of
+  frame and weights. **Thickness ~449 vs 13, weight 368★ vs 4★.** The only difference is drugs vs groceries.
+- **Language reach.** FAERS vs JADER — same subject, same regime. **Thickness ~449 vs 6.** The only difference
+  is that JADER's documentation is Japanese.
+
+📌 **For a retail studio this is the whole pitch in one line: the ETL is already written, on the wrong
+register.** FAERS ships seven maintained loaders, an Apache-2.0 signal-statistics engine and an R package;
+CAERS ships the same quarterly-file shape and **one** permissively-licensed artefact at 1★. Porting a mature
+FAERS pipeline onto CAERS is a format exercise, not a research project.
+
+🥇 **And CAERS answers the question NEISS cannot.** Pass 55's `Pattern 239` recommended building on NEISS and
+recorded that **NEISS codes product CATEGORY, never BRAND**, forcing a narrative-extraction layer to recover
+brand. **CAERS carries the brand name natively.** ⇒ **For "is anything in MY assortment hurting people",
+pass 55's recommendation inverts: NEISS for projectable national estimates, CAERS for brand-level assortment
+questions.** The one artefact that already does brand-level work on CAERS
+([`pso52-coder/fda-caers-adverse-event-analysis`](https://github.com/pso52-coder/fda-caers-adverse-event-analysis),
+720 KB, no licence) documents itself **in Korean** — *"FDA 식품 이상사례 신고 9만 건 재현·검증 — 지표 정의 감사와
+브랜드 사례 분석"*, a reproduction and audit of 90,000 food adverse-event reports with brand case analysis.
+🔴 **An English-only census would have scored this plane's most commercially relevant artefact as absent.**
+
+**Scorecard: 7 HIT · 4 FAIL · 1 pre-declared branch that did not fire.** 🔴 **The four failures are worth more
+than the seven hits, because three of them kill an instrument rather than adding a row** — see
+`intel/trends.md` §11 for the id-by-id table with signed errors.
+
+**Noise series #214.**
+
 
 
 ## 2026-12-16 — pass 55: the tier formed on the rung that publishes a SAMPLE OF ~100 HOSPITALS, not on the rung that publishes every eligible report

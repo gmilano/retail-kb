@@ -2917,3 +2917,33 @@ the control: the tier forms on a projectable instrument you can download, and ne
 documentation, nor institutional health substitutes for that.** 🔴 **A client who asks "does Europe have this
 data?" should be told yes — and that budgeting a European build as if the US tooling transfers is wrong by the
 entire tier.**
+
+---
+
+## Pass 56 — the customisable systems on the adverse-event plane, and the one that is a real platform
+
+**Measured 2026-12-16.** The brief for this file is *real systems that can be customised with AI on top* —
+the Odoo / OpenMRS / Moodle class. **On this plane exactly one artefact qualifies, and the honest finding is
+that the other ten are pipelines and papers, not platforms.**
+
+| System | Repo | Licence — bytes | ★ | Platform? | Customisation surface |
+|---|---|---|---|---|---|
+| **FAERS DB Stats** | [ltscomputingllc/faersdbstats](https://github.com/ltscomputingllc/faersdbstats) | **Apache-2.0** (11,358 B · `c6596eb7be85`) | 54 | ✅ **yes** | A schema, a loader and a statistics engine over PostgreSQL. **The only thing here a studio can fork, extend and ship**: add the CAERS file layout beside the FAERS one and the signal maths is unchanged |
+| **faers (R package)** | [WangLabCSU/faers](https://github.com/WangLabCSU/faers) | **MIT** via `DESCRIPTION` (43 B stub `LICENSE`) | 57 | ⚠️ library | An R API, not a system. Extend by writing R, not by configuring |
+| **Open Targets FAERS ETL** | [opentargets-archive/platform-etl-openfda-faers](https://github.com/opentargets-archive/platform-etl-openfda-faers) | **Apache-2.0** | 11 | ⚠️ archived | Reference architecture for the pipeline tier. **Archived — read, do not depend** |
+| **FAERS Shiny review app** | [stomioka/FAERS](https://github.com/stomioka/FAERS) | **GPL-3.0** | 7 | ⚠️ app | A reviewer UI in R/Shiny. 🔴 **GPL-3.0: a derivative ships as GPL-3.0. Fine for internal use, a decision for a product** |
+| **EMADB-Autopilot** | [CTCycle/EMADB-Autopilot](https://github.com/CTCycle/EMADB-Autopilot) | **MIT** (1,070 B · `8c427dc93224`) | 6 | ⚠️ collector | The EMEA collector. A platform would not need to drive a browser |
+
+🔴 **Declared negative result, stated rather than padded.** There is **no** Odoo-class, configurable,
+multi-tenant product-safety platform in open source — not on this plane, not at any licence, not in any
+region. **Five rows above are everything that exists, and only one of them is a system.** 📌 **The neighbouring
+planes this KB has already measured do have such platforms (`verticals/solutions.md` above: Open Food Network,
+openfoodfacts-server, grocy). Product-harm surveillance has none, and the reason is visible in the licence
+column: the people who build on these registers are pharmacovigilance researchers publishing reproducibility
+repositories, not vendors building products.**
+
+📌 **Which is the opportunity, stated plainly: `faersdbstats` is Apache-2.0, has the schema and the signal
+maths, and has not been pushed since June 2024. The CAERS quarterly files have the same shape as the FAERS
+ones. A studio that adds the retail register to that engine owns the only deployable product-harm platform in
+open source, and the legal work is bounded and known — the MedDRA terminology licence documented in
+`neksa/openfda-faers`.**

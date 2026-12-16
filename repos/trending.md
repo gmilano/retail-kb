@@ -10,6 +10,102 @@ updated: 2026-12-16
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-16 — pass 56: a register acronym returned 8,599 repositories and essentially all of them were a template engine
+
+🥇🥇 **The worst homograph this fleet has ever measured, and it beats the previous record holder by an order of
+magnitude.** Probing **`JADER`** — the acronym of Japan's PMDA adverse-event register — returns **8,599**
+repositories, **994** of them `in:name`. **The entire top 8 by stars is the `Jade` / `Pug` JavaScript template
+engine**: `docpad/docpad` (3,045★), `donpark/html2jade` (1,168★), `eknkc/amber` (917★, *"inspired by Jade"*),
+`digitaltoad/vim-pug` (815★, *"formerly Jade"*), `neuland/jade4j` (707★), `syrusakbary/pyjade` (692★).
+
+🔴 **A pass that trusted the count would have published "Japan has a thriving JADER tier of 994 repositories."
+The true thickness is 6, and the weight is 1★.** The real tier only appears once the token is disambiguated:
+`JADER PMDA` → **1**, `JADER 副作用` → **1**, `JADER adverse` → **5**, `JADER pharmacovigilance` → **7**.
+
+📌 **Previous record: `media` pass 114's `cenc` probe, where 92.3 % of 6,730 hits were the word "licence".
+This is worse in kind, not just degree — `cenc` was a substring of a common word, whereas `JADER` is matched
+by stemming to an unrelated product name, so no amount of spelling care would have caught it.** ⇒ **`R102-2`
+confirmed in a fourth industry: a bare token estimates the TOKEN, never the PLANE.** The only defence that
+worked was the one pass 55 made a standing obligation — **census in the practitioners' words, not the
+acronym**: every genuine JADER repository was reachable from `JADER adverse` or `JADER pharmacovigilance`, and
+**none of them was reachable from `JADER` alone within the top 30.**
+
+### A second collision class, new to this KB: TWO FEDERAL REGULATORS SHARING ONE ACRONYM
+
+`CAERS` is **both** FDA's *CFSAN Adverse Event Reporting System* **and** EPA's *Combined Air Emissions
+Reporting System*. The EPA sense holds the **top star slot** ([`USEPA/caers-public`](https://github.com/USEPA/caers-public),
+MIT, 1,093 B · `69bb99985f14`) and has **state-government downstreams** —
+[`AZDEQ/CAERSClientPublic`](https://github.com/AZDEQ/CAERSClientPublic) (Arizona DEQ, MIT) and
+[`gaepdit/caers-api`](https://github.com/gaepdit/caers-api) (Georgia EPD, **Unlicense**, 1,211 B ·
+`6b0382b16279`). 🔴 **This is not a surname, not a typo and not a product: it is a second REGULATOR, and its
+artefacts are better licensed and better maintained than the plane's own.** 📌 **The mechanism matters because
+it is the one collision class that survives every hygiene rule this KB has: the colliding repos are
+government-published, correctly licensed, actively maintained and genuinely named after the acronym. Nothing
+but reading the expansion separates them.**
+
+### Mechanism census of the `CAERS in:name` top 30 — the demoted name-rule loses again
+
+| mechanism | count / 30 | examples |
+|---|---|---|
+| **substring / misspelling** | **~12** | `caersweetdreamer2`, `caersun`, `caersword`, `caerstudios-portfolio`, `Caersar`, `Caersar-2.0`, `Little-Caersars-BPM-Project` (Little Caesars), `woocomerse_caersport_template`, `static-web-caersidi-net` (Caer-Sidi), `caerscripts` (the CAER emotion dataset), `caers-bot`, `Claude_Caersultancy` |
+| **adoptable as a NAME** (Dutch/Flemish surname *Caers*) | **5** | `JonasCaers/do_ex1_CaersJonas`, `JonasCaers/do_ex2_CaersJonas`, `BramCaers/BramCaers`, `sten-caers/test`, `B1GY05H1/Bert-Caers-Portfolio` |
+| **second regulator** (EPA air emissions) | **3** | `USEPA/caers-public`, `AZDEQ/CAERSClientPublic`, `gaepdit/caers-api` |
+| **genuinely on-plane** | **4–7** | see `agents/top.md` |
+
+🔴 **Third consecutive test, third defeat for `healthcare`'s `R35-2` as a DOMINANT rule.** `Caers` *is* a real
+surname and the surname mechanism *is* present (5/30, so the rule holds as **a** mechanism) — but it is beaten
+**12:5** by plain substring noise, exactly as `55-P6` was beaten 8:2 by a taxonomic prefix. 📌 **Two industries,
+three tests, and the name-rule has never once been the dominant mechanism. It should be cited as one cause
+among several and never as an explanation.**
+
+### Licences — six distinct MIT lengths, zero hash matches, and a THIRD resolution of `NOASSERTION`
+
+Per `P56`, **no hash probe was pointed at MIT** (the holder field makes it unhashable across owners) and
+**every length below is published as an INSTANCE, never as a constant**:
+
+| bytes | digest | holder line |
+|---|---|---|
+| 1,064 | `9b67af44b880` | Copyright (c) 2019 Jing Li |
+| 1,067 | `1efe52d62682` | Copyright (c) 2025 Sixue Xing |
+| 1,070 | `8c427dc93224` | Copyright (c) 2023 Thomas Virdis |
+| 1,072 | `b262f799f7c7` | Copyright (c) 2025 Hayden Farquhar |
+| 1,074 | `300661ae2dde` | The MIT License (MIT) / Copyright (c) 2015 wizzl35 |
+| 1,093 | `69bb99985f14` | Copyright (c) 2025 U.S. Environmental Protection Agency |
+| 1,883 | `0593cd84d83a` | Copyright (c) 2026 Alexander Goncearenco — **plus an 810 B rights appendix** |
+
+**Three `NOASSERTION` badges, read as bytes, resolving in THREE DIFFERENT directions** — which is the clearest
+demonstration yet that the badge carries no information in either direction:
+
+1. 🥇 **`neksa/openfda-faers` → USABLE, with a carve-out no badge could express.** MIT over the code, then an
+   explicit appendix: FDA extracts public domain, derived tables CC BY 4.0, RxNorm public domain, **and MedDRA
+   reaction terms owned by IFPMA/MSSO, outside the grant, free only for non-commercial and academic use.**
+   📌 **`P56`'s cause (a) — permissive body plus third-party carve-out — extended: the carve-out here is not
+   third-party CODE but a third-party CONTROLLED VOCABULARY, and it is the one every register on this plane
+   depends on.**
+2. **`DSimoens/FAERS_PHARMACOVIGILANCE_ANALYSIS` → UNUSABLE.** 1,310 B reading *"For research and academic use.
+   Use at your own risk. No warranties provided."* — `P56`'s cause (b), a non-commercial grant in a file named
+   `LICENSE`, firing restrictively for the second pass running.
+3. **`WangLabCSU/faers` → USABLE, and it is `P56` cause 5 at `n=2`.** A **43 B** `LICENSE` reading only
+   `YEAR: 2023 / COPYRIGHT HOLDER: faers authors`, with the grant itself in `DESCRIPTION` as
+   `License: MIT + file LICENSE` — R's packaging convention, which pass 55 discovered at `n=1` with a **45 B**
+   stub. 🔴 **Two instances, 43 B and 45 B: the half-licence is a CONVENTION with a variable length, not a
+   constant. Fifth time this fleet has been tempted to promote a length and the second time on this very
+   file.**
+
+🔴 **A FOURTH non-main/master default branch, extending `P56`'s `REF` rule.** `WangLabCSU/faers` defaults to
+**`devel`**, after `odoo=20.0`, `bagisto=2.5` and `unopim=3.x`. **Every licence probe in this pass ran
+`git ls-remote --symref` first; on this repository a probe against `main` would have returned 404 and the row
+would have been published as "no licence file" — which is precisely the error `P56` §6 exists to prevent.**
+
+### `sort=updated` — fifteenth run of the fleet errand, and the tail is a different population
+
+Of the **20 most-recently-pushed** `CAERS in:name` repositories: **18/20 carry no licence file** (against the
+star head, whose top row is MIT), **20/20 sit at 0 forks**, **18/20 at 0★**, and the tail is where the
+**entire non-anglophone population lives** — the Korean brand-analysis repository and the Japanese JADER work
+appear in no star-ordered listing at any depth this pass searched.
+
+**Noise series #214.**
+
 
 
 ## 2026-12-16 — pass 55: a FIFTH cause of badge disagreement, and the most-starred artefact on the plane is CC0 with no licence file

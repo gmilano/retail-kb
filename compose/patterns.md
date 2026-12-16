@@ -9030,3 +9030,87 @@ EMPTY REPO   asalomon-cpsc/saferproducts: git ls-remote --symref resolves NO ref
              => EXISTENCE IN THE INDEX IS NOT EXISTENCE OF CODE. Resolve the ref
                 before counting a row into a tier.
 ```
+
+## Pattern 240 — Assortment harm exposure, built by porting a mature pipeline sideways onto the register that names the brand
+
+**Problem it solves.** A retailer wants to know *"is anything in my assortment hurting people, and is it
+trending?"* **Pass 55 answered that question from NEISS and recorded its limit in the same breath: NEISS codes
+product CATEGORY, never BRAND.** Pattern 239 therefore had to specify a narrative-extraction layer whose whole
+job was to guess the brand back out of free text.
+
+🥇 **Pass 56's correction: a register that carries the brand natively already exists, in the same country,
+published by a different agency, in the same bulk quarterly shape — FDA's CAERS.** It covers **foods, dietary
+supplements and cosmetics**, which is retail assortment rather than hardware, and it is the **thinnest-served**
+register of the four measured: **13 on-plane repositories, 4★, one permissive licence.**
+
+**The port, not the build.** The expensive part — load, normalise, deduplicate, compute disproportionality —
+is already written and permissively licensed **on the adjacent register**. CAERS ships the same file shape.
+
+```
+   FDA CAERS quarterly files        FDA FAERS quarterly files
+   (foods / supplements /            (drugs)  <-- where ALL the tooling lives
+    cosmetics; BRAND NAMED)
+            |                                 |
+            |  same shape, different subject  |
+            +------------------+--------------+
+                               v
+     ltscomputingllc/faersdbstats   (Apache-2.0, 11,358 B, 54*)   <-- ENGINE
+       schema + loader + disproportionality/safety-signal statistics
+       |  Apache-2.0 => a studio may ship a derivative
+       |  last push 2024-06-15 => unattended, not abandoned
+       v
+     Judenpech/FAERS-data-toolkit   (MIT 1,064 B, 41*)            <-- ETL reference
+       download / preprocess / merge / standardise
+       |
+       v
+     hayden-farquhar/CAERS-Supplement-Signalling (MIT 1,072 B, 1*) <-- THE ONLY
+       disproportionality analysis ALREADY POINTED AT CAERS,          CAERS PRIOR ART
+       shipped as a reproducibility package
+       |
+       +-- xingsixue123/FAERS-NLP (MIT 1,067 B) ---- narrative / free-text layer
+       |
+       +-- WangLabCSU/faers (MIT via DESCRIPTION; ref = devel) ---- R analysis surface
+       |
+       v
+     BRAND-KEYED ASSORTMENT INDEX   <-- the deliverable; no open artefact does this
+       join CAERS brand strings to the client's own SKU/brand master
+```
+
+**Wiring it, concretely.**
+
+1. **Fork `faersdbstats`** (Apache-2.0 — the only licence here that permits shipping a derivative) and add the
+   CAERS quarterly layout beside the FAERS one. The signal maths is subject-independent.
+2. **Lift the ETL contract from `Judenpech/FAERS-data-toolkit`**, not the code — it has not been pushed since
+   2019, and the value is its normalisation order, which still matches the published file layout.
+3. **Start from `hayden-farquhar/CAERS-Supplement-Signalling` for the statistics**, because it is the only
+   artefact in existence that has already aimed disproportionality analysis at this register, and it ships as a
+   reproducibility package, so its method is auditable.
+4. **Add `FAERS-NLP` only for the free-text residue.** 🔴 **Do not rebuild Pattern 239's narrative brand
+   extractor — CAERS gives you the brand. That layer existed solely to compensate for NEISS.**
+5. **Join on the client's brand master**, which is the part no open artefact does and the part the client is
+   actually paying for.
+
+🔴 **The gate that must be cleared in week one, before any modelling.** Every register on this plane codes
+reactions in **MedDRA**, owned by IFPMA and maintained by the MSSO. `neksa/openfda-faers` states in its own
+licence file that an MIT grant *"cannot and does not extend to them"* and that MedDRA subscriptions are free
+only for **non-profit, non-commercial and academic** use. 📌 **The reports are public domain and the reaction
+vocabulary is commercially licensed. No SPDX field, no API response and no badge discloses this. Price the
+terminology licence before the engineering.**
+
+**What NOT to build, with the measurement behind each refusal.**
+
+- **Do not build the EMEA arm as a pipeline.** EudraVigilance publishes a page, not files — proven by the fact
+  that its only tooling is a **browser driver** (`CTCycle/EMADB-Autopilot`, MIT) and, in one case, *"a manual
+  extraction"*. **In EMEA the first deliverable is an ACCESS instrument.**
+- **Do not build on JADER for a Western client.** Japan publishes the same bulk, case-level, unprojectable
+  files as the FDA, and the tier is **6 repositories, 1★** — the shortfall is language reach, not data.
+- **Do not expect a platform to fork.** There is **no Odoo-class product-safety platform in open source** at
+  any licence in any region. `faersdbstats` is the only system; everything else is a pipeline or a paper.
+- **Do not trust the acronym.** `CAERS` is also **EPA's Combined Air Emissions Reporting System**, whose
+  repositories are better licensed and better maintained than this plane's. `JADER` returns 8,599 repositories
+  that are almost entirely the `Jade` template engine.
+
+**Altitude · thickness · weight for the tier this pattern builds on (`P56` triple):** engine tier
+**2 · 1 · 54★** (Apache-2.0, portable) · CAERS prior art **3 · 13 · 4★** (one permissive licence) · FAERS
+reference tier **3 · ~449 · 368★**. 🔴 **Read the triple, not the altitude: all four registers measured this
+pass tie at altitude 3, which makes the altitude column worthless and the thickness column the whole story.**
