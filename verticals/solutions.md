@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -2883,3 +2883,37 @@ products.** Snapshot-and-diff on ingest, or the question is lost permanently.
 ⛔ **Do not customise [Albabit/MixMyCloud](https://github.com/Albabit/MixMyCloud)** despite its NOASSERTION
 badge and plausible description: its `LICENSE` is **528 B** reading *"Copyright © 2026 MixMyCloud. All rights
 reserved."* — **proprietary, in a file named `LICENSE`.**
+
+## Pass 55 — the injury-register layer: what is customisable, and the one platform question that decides it
+
+There is **no vertical platform** for consumer-product injury surveillance — no Odoo, no OpenMRS, no Moodle
+equivalent. What exists is a **statistical data product** (NEISS) plus a **report-intake portal**
+(SaferProducts.gov) that cannot be self-hosted. The customisation question is therefore not *which platform*,
+but *which layer of someone else's data you stand on*.
+
+| Rung | Source | What a studio can actually build | Ceiling |
+|---|---|---|---|
+| **North America** | **NEISS** — probability sample, goal **100 hospitals**, weights + coding manual + published instability rules | 🥇 **Sit directly on [hadley/neiss](https://github.com/hadley/neiss) (CC0) + [epinotes/injurymatrix](https://github.com/epinotes/injurymatrix) (MIT).** Add narrative mining for the absent brand field | ✅ **The only rung with a real foundation.** ⚠️ Estimates, never counts |
+| **North America** | **SaferProducts.gov** Reports of Harm | 🔴 Build from zero. The agency-adjacent repository is **empty**; the only working code is unlicensed | 🔴 Reading cost is low, **reusable supply is nil** |
+| **North America** | Unpublished reports | **Nothing to build.** §6(b) notice-and-comment governs this set | ⛔ Out of scope |
+| **EMEA** | **EU-IDB** (European Injury Database) — ED injury cases across the EU + EFTA, standardised, active, with an operating manual and a dashboard | 🔴 **`EU-IDB` returns ONE repository on GitHub and it is a Comcast `idbroker` login URL. Zero on-plane.** `"injury database"` returns 17 and the top six are **sports injuries** (MLB, NBA, NFL) and **cetaceans** | 🔴 **Maintained, documented, and with an open tier of exactly nothing** |
+| **APAC / LATAM** | — | **Not located.** No regional consumer-product injury surveillance register with public micro-data was found | 🔴 Declared gap, not coverage |
+
+### 🥇🥇 The EMEA control is the strongest evidence in the pass, and it REFUTES my own prediction
+
+I predicted EU-IDB would be **published worse** than NEISS — discontinued, frozen or aggregate-only. **It is
+not.** It is active, standardised across the EU and EFTA, has an operating manual, feeds a published dashboard,
+and supports current research (occupational-injury analyses over 2018–2022). ⚠️ **Its own network states it
+"cannot ensure systematic, comprehensive injury surveillance in all countries or at EU level" — a coverage
+limitation, not a closure.**
+
+🥇 **And its open tier is ZERO — altitude 0, thickness 0, weight 0★ — against NEISS's 3 · 14 · ~77★.** Two
+registers of the same subject matter, both maintained, both documented, both institutionally alive, and one has
+fourteen readers while the other has none.
+
+📌 **The difference is not publication. It is DOWNLOADABLE MICRO-DATA.** NEISS ships annual case-level files
+anyone can fetch; EU-IDB's case-level data reaches researchers through access arrangements. **`R55-1` survives
+the control: the tier forms on a projectable instrument you can download, and neither publicity, nor
+documentation, nor institutional health substitutes for that.** 🔴 **A client who asks "does Europe have this
+data?" should be told yes — and that budgeting a European build as if the US tooling transfers is wrong by the
+entire tier.**

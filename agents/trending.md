@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -11,6 +11,87 @@ updated: 2026-12-14
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+
+## 2026-12-16 — pass 55: the tier formed on the rung that publishes a SAMPLE OF ~100 HOSPITALS, not on the rung that publishes every eligible report
+
+**This week's plane: the US CPSC's consumer-product injury information, published by one agency under one
+statute at FOUR completenesses.** Pass 54's nomination asked for *one region, one duty, population LARGE and
+CHANGING but publication PARTIAL*, and said to vary **only** how much of the population reaches the public. Four
+regions could not supply that; **one agency can**, and the plane was authorised by grep rather than by clinical
+or legal plausibility (`compose/predictions_pass55.md` §0) — 🔴 **necessary, because `CPSC` already returns 45
+hits in this KB and all 45 are pass 18's recall plane.**
+
+### 🥇🥇🥇 `R54-1` is REFUTED as written, and the replacement is sharper
+
+`R54-1` said *the open tier scales with the **published** part, not the maintained part.* Measured as the `P56`
+triple:
+
+| Rung | What is published | altitude | thickness | weight |
+|---|---|---|---|---|
+| **1 — recalls (FULL)** | every recall notice, keyless API | 2 | 3 | **~148★** *(pass 18, cited)* |
+| **2 — Reports of Harm (PARTIAL BY ELIGIBILITY)** | individual reports meeting §6A criteria, **as received** | **1** | **2** | **0★** |
+| **3 — NEISS (PARTIAL BY SAMPLING)** | a **probability sample against a goal of 100 hospitals** | 🥇 **3** | **14** | **~77★** |
+| **4 — unpublished (WITHHELD)** | nothing | 0 | 0 | 0★ |
+
+🥇 **The rung publishing the SMALLEST share of the event universe carries the HIGHEST altitude, the most rows
+and all of the star mass.** `R54-1` predicted the opposite ordering between rungs 2 and 3.
+
+📌 **`R55-1` replaces it: an open tier forms where the publication is a PROJECTABLE INSTRUMENT — a sampling
+frame, survey weights, a coding manual and downloadable micro-data — and not where the publication is merely
+LARGE or merely CLOSE TO A CENSUS.** A ~100-hospital sample with weights beat a report census without them by
+**altitude 3 vs 1** and **77★ vs 0★**. **A census published as a search surface carries ETL at best; a sample
+published as a statistical instrument carries analysis.**
+
+### 🔴🔴 I NAMED THE WRONG MECHANISM IN MY OWN SEALED ENVELOPE, AND THE STATUTE SAYS SO
+
+The envelope called rung 2 *"partial by FIELD — §6(b) removes manufacturer-identifying information from the
+published reports."* **That is backwards.** **CPSA §6A(f)(1) EXCLUDES reports published on SaferProducts.gov
+from §6(b)'s notice requirement**, and CPSC has stated it will give firms the §6(b) notice **for reports it has
+NOT published**. So:
+
+- publication **relieves** the §6(b) constraint; it does not impose a redaction;
+- rung 2's partiality is by **ELIGIBILITY** (which reports get posted at all), not by field;
+- §6(b) governs **rung 4**, the withheld set.
+
+⇒ 🥇 **The corrected design is CLEANER than the sealed one, not weaker: rungs 2 and 3 are both partial by
+ENTITY — eligibility versus sampling — and NO rung of this register is partial by field at all.** 📌 **The
+lesson is the fleet's own, turned on its author: I inferred a statutory mechanism from the shape of the
+artefact instead of reading the statute, which is the same error as inferring a licence from a badge.**
+
+### 🥇🥇 The §6(b) workaround exists, and it is a whole sub-tier
+
+What NEISS actually lacks is **brand and manufacturer** — it codes products by category, not by maker. The tier
+works around it by mining the free-text **narrative**: `NEISS narrative` returns **8**, and six are genuine —
+[vantg-actuary/neiss-narrative-surveillance](https://github.com/vantg-actuary/neiss-narrative-surveillance)
+(**MIT**, 1067 B · `ef96e5fe8276`, ships a **hazard reference set** and analysis outputs for a named study),
+[gmcirco/neiss-injury-classifier](https://github.com/gmcirco/neiss-injury-classifier) (LLM narrative
+classification), [DevJGraham/neiss_pedestrian_accounts](https://github.com/DevJGraham/neiss_pedestrian_accounts)
+(BERT), [minliang327/Unsupervised-Topic-Modeling-of-Older-Adult-Fall-Narratives](https://github.com/minliang327/Unsupervised-Topic-Modeling-of-Older-Adult-Fall-Narratives)
+(**MIT**, 1065 B), [rspraneethk2076/NEISS-2025-injury-narrative-coding](https://github.com/rspraneethk2076/NEISS-2025-injury-narrative-coding),
+and [subash28kumar/neiss-ai](https://github.com/subash28kumar/neiss-ai) (**MIT**, 1068 B · `2a45e40b2033`,
+**pushed 2026-12-15**). 🥇 **The prediction hit the artefact and missed the rung: the workaround is for the
+SAMPLE's missing brand field, not for a §6(b) redaction that does not exist.**
+
+### 🔴 `Pattern 238`'s 2×2 now has the REGULATOR in it, and the cell is empty
+
+The `saferproducts` token returns **2**. Owner check on both, per obligation:
+
+- **`asalomon-cpsc`** — 12 repos, **every one** recall/product-safety infrastructure; handle ends `-cpsc`.
+  **STAKE = YES. BUILT TO RUN = YES.** 🔴🔴 **And `asalomon-cpsc/saferproducts` is an EMPTY REPOSITORY:
+  `git ls-remote --symref` resolves no ref and the tree lists ZERO files.**
+- **`mayankgoel214`** — 17 repos across quantum experiments, ASL translation, a World Cup Monte Carlo and
+  student marketplaces. **STAKE = NO, RUN = YES** — the generalist tool-maker class pass 54 opened with
+  `syin31437-collab` — and it holds **2 of the 3** rung-2 rows.
+
+🥇 **So the open tier for a live national report-intake register is: one empty repository from the account
+closest to the agency, plus two repos from a student's portfolio, at 0★ combined.** ⚠️ **`Pattern 238` scored
+the agency account stake+run — its best cell — and that cell still produced nothing. The 2×2 predicts
+INTENT, never OUTPUT.**
+
+**Agent-relevant gap, stated rather than left silent:** there is **no agent anywhere** that answers *"has this
+product category been hurting people, and is it getting worse?"* against the injury register. The tier is
+researchers' replication code; **nothing in it is wired to a retail decision**, and 10 of the 17 on-plane
+artefacts carry **no licence at all**. **Noise series #213.**
 
 ## 2026-12-14 — pass 54: the machine-readable register has ZERO readers and the portal-only one has a scraper, so format does not raise a tier — it dissolves it
 

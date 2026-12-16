@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -5603,3 +5603,43 @@ its medicines register and ZERO on its e-cigarette rule.** Not a capacity gap, n
 tooling gap: **RDC 855/2024 is a prohibition, and a prohibition has no register to read.** This is the
 strongest control in the pass because it varies only the duty — and it kills the "LATAM lacks open-source
 capacity" line outright, with Brazilian evidence.
+
+## Pass 55 — the injury-register layer: what you sit on when the question is "is this product hurting people?"
+
+Pass 18 established the **recall** layer (keyless CPSC API, an Apache-2.0 MCP server already built). This pass
+establishes the layer **underneath** it: the injury and incident registers that exist **before** anything is
+recalled. For a retail client the distinction is the whole value proposition — a recall tells you what already
+went wrong, an injury register is the only open signal that something is **going** wrong.
+
+### The four rungs, as build surfaces
+
+| Rung | Register | What you can actually build on it | Ceiling |
+|---|---|---|---|
+| **1 — FULL** | CPSC recalls | Keyless API; [cyanheads/cpsc-recalls-mcp-server](https://github.com/cyanheads/cpsc-recalls-mcp-server) **Apache-2.0** is production-shaped (146 files) | ✅ Solved layer — do not rebuild it |
+| **2 — PARTIAL BY ELIGIBILITY** | SaferProducts.gov Reports of Harm | 🔴 **Nothing reusable.** The only stake-holding repository is **empty**; the only working code is a student's dbt warehouse with **no licence** | 🔴 Build from scratch, or buy |
+| **3 — PARTIAL BY SAMPLING** | NEISS | 🥇 **A real foundation**: [hadley/neiss](https://github.com/hadley/neiss) (**CC0**, 58★) for the data, [epinotes/injurymatrix](https://github.com/epinotes/injurymatrix) (**MIT**) for ICD-10-CM coding, and six narrative-mining repos for the free text | ✅ **The layer to sit on** |
+| **4 — WITHHELD** | unpublished reports | Nothing. §6(b) notice-and-comment attaches here | ⛔ Out of scope at any price |
+
+### 🥇 Why a ~100-hospital sample is a better foundation than a national report feed
+
+NEISS ships the three things that make a dataset *projectable*: a **sampling frame** (hospitals with ≥6 beds
+and an ED, stratified by ED size with a children's-hospital stratum, **sample goal 100**), **weights** (the
+inverse of each case's selection probability, adjusted for hospital non-response and for annual changes in ED
+visit counts), and **published instability rules** (an estimate is flagged unstable when it is **<1,200**, when
+cases number **<20**, or when the **CV exceeds 33%**).
+
+📌 **That last item is the one a studio should copy outright.** A regulator that publishes *the conditions under
+which its own numbers must not be used* hands you a ready-made abstention rule. **Wire the CV>33% / n<20 /
+estimate<1,200 test into any dashboard built on this data and the client inherits a defensible "we don't know"
+instead of a confident wrong answer.**
+
+⚠️ **And the counterpart warning: raw NEISS case counts must not be compared across categories or years.** The
+weights exist precisely because the sample is not self-weighting. A repository that sums rows without applying
+them is producing a number about ~100 hospitals and labelling it the United States.
+
+### Negative controls, run so the existence checks are legible
+
+`repo:gmilano/neiss-kb-does-not-exist` → **HTTP 422, does not exist.**
+`repo:cpsc/saferproducts-official-api` → **HTTP 422, does not exist.** 🥇 **The second is the informative one:
+there is no official CPSC GitHub organisation serving this register. The closest thing on the platform is one
+individual's account whose handle ends in `-cpsc`, and its `saferproducts` repository is empty.**

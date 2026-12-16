@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -8906,4 +8906,127 @@ NOASSERTION  TWO causes needing OPPOSITE responses:
 
 REF          unopim/unopim defaults to 3.x — a THIRD non-main/master default after
              odoo=20.0 and bagisto=2.5. Always: git ls-remote --symref <url> HEAD
+```
+
+## Pattern 239 — Product-harm early warning, built on a sample rather than a feed
+
+**Problem it solves.** A retailer finds out a product is dangerous when it is recalled — which is after the
+harm, after the press, and after the liability. The question they actually want answered is *"is anything in my
+assortment hurting people, and is it trending?"* **Pass 55 measured where that question can be answered from
+open data: exactly one rung of one agency's register, in one region.**
+
+**Do not build on the report feed.** The SaferProducts.gov rung has **altitude 1 · thickness 2 · weight 0★**;
+the one repository on the account closest to the agency is **empty**. **Build on NEISS**, which has the frame,
+the weights, the coding manual and downloadable case-level files.
+
+```
+                NEISS public case-level files  (probability sample, ~100-hospital goal)
+                              |
+                              v
+   hadley/neiss  (CC0, 58*)  ------------------- data layer
+       |  NOTE: CC0 is declared in DESCRIPTION; there is NO licence file in the tree
+       v
+   epinotes/injurymatrix  (MIT, LICENSE 45 B + LICENSE.md 1093 B)  --- ICD-10-CM coding layer
+       |
+       v
+   NARRATIVE LAYER  (NEISS codes product CATEGORY, never BRAND)
+       |-- vantg-actuary/neiss-narrative-surveillance  (MIT 1067 B) -- hazard reference set + paper
+       |-- gmcirco/neiss-injury-classifier             (NO LICENCE) -- read for method, do NOT import
+       +-- subash28kumar/neiss-ai                      (MIT 1068 B) -- national estimates FROM WEIGHTS
+       |
+       v
+   ABSTENTION GATE  <-- copy the regulator's own rule, free:
+       suppress the estimate when  estimate < 1,200  OR  cases < 20  OR  CV > 33%
+       |
+       v
+   JOIN TO ASSORTMENT  (category-level; brand only via narrative extraction, with confidence)
+       |
+       v
+   RECALL LAYER, already solved by pass 18 -- do not rebuild:
+       cyanheads/cpsc-recalls-mcp-server  (Apache-2.0, 146 files)
+```
+
+**Wiring notes that decide whether this works.**
+
+1. 🔴 **Never sum raw NEISS rows.** The sample is not self-weighting; an unweighted count describes ~100
+   hospitals and will be read as describing the United States. Every number leaving this pipeline is an
+   **estimate**, and must be labelled one.
+2. 🥇 **The abstention gate is the deliverable, not the model.** CPSC publishes the conditions under which its
+   own estimates are unusable. Wiring that test in costs one `if` and buys a defensible *"we don't know"* —
+   the thing no vendor dashboard offers, because it reduces apparent coverage.
+3. 🔴 **The brand field does not exist.** Any claim about a *manufacturer* out of this pipeline came from
+   free-text extraction and carries extraction error. Report it with a confidence, or do not report it.
+4. ⛔ **Do not import `sachindaluja/neiss-analyze`** despite its `NOASSERTION` badge and its plausible
+   description: its `LICENSE` is **447 B** reading *"Copyright (c) 2026 Sachin Daluja. All Rights Reserved."*
+5. ⛔ **Ten of the seventeen on-plane artefacts carry NO licence** — including `mak791/NEISS`, which calls
+   itself a replication package. **Read them for method; import none of them.**
+6. 🔴 **This pattern does not port to Europe.** EU-IDB is alive and documented but ships no downloadable
+   case-level files, so **altitude 0 · thickness 0 · weight 0★**. Budget a European build as a data-access
+   negotiation, not as a port.
+
+---
+
+### `P57` — Separate DATA ACCESS from STATISTICAL VALIDITY, because pass 55 merged them
+
+**Why:** `R55-1` names four clauses — frame, weights, codebook, downloadable micro-data — and **all four
+co-vary in the only two registers measured.** `P56` fixed the altitude scale's saturation; this fixes a
+different defect, which is a **conjunctive rule stated as if it were a single variable.**
+
+```
+When a rule has N clauses and every observed case has all-N or none, the rule is
+UNDECOMPOSED, not CONFIRMED. Publish it with the co-variation stated, and nominate
+the design that breaks it.
+
+  NEISS      frame Y  weights Y  codebook Y  downloadable Y   -> altitude 3
+  EU-IDB     frame Y  weights ?  codebook Y  downloadable N   -> altitude 0
+  rung 2     frame N  weights N  codebook N  downloadable ~   -> altitude 1
+
+  => "downloadable" and "projectable" are confounded. The discriminating case is a
+     register that is DOWNLOADABLE and NOT PROJECTABLE: a bulk dump with no frame
+     and no weights. Nominated for pass 56.
+```
+
+**And the three errors this pass made, recorded so they are not repeated:**
+
+1. 🔴 **A statutory mechanism asserted from the artefact's shape.** The envelope said §6(b) redacts fields from
+   the published reports; **§6A(f)(1) excludes published reports from §6(b) entirely.** 🔧 **Read the statute
+   before sealing a claim about it — the same rule as reading the blob before trusting a badge. The fleet has
+   now made this error on licences, on metadata and on legislation, and it is one error.**
+2. 🔴 **A numeric band sealed on a BARE token.** `NEISS` came in at 230 against a sealed 20–200 — **failed
+   high** — and the on-plane correction (230 × 0.47 ≈ 108) lands inside the band. 🔧 **Seal bands on
+   token × on-plane fraction. `media`'s `R102-2`, now confirmed in a third industry.**
+3. 🔴 **"Thickness" used in the envelope to mean "weight."** `55-P10` predicted rung-2 thickness strictly below
+   the recall tier's; by **weight** it is (0★ vs ~148★), by **row count** it is not (3 vs 3). 🔧 **`P56`'s
+   vocabulary binds the envelope too.**
+
+**Licence rules this pass settled, each with its evidence:**
+
+```
+CAUSE 5      THE SPLIT LICENCE, by language convention and not by error.
+             epinotes/injurymatrix: LICENSE = 45 B "YEAR: 2020" (holder/year only)
+             + LICENSE.md = 1093 B (the MIT terms) + DESCRIPTION "MIT + file LICENSE".
+             The API reads the 45 B half and returns NOASSERTION.
+             => A 45-byte LICENSE is HALF A VALID GRANT, not a stub. Both the
+                restrictive and the permissive single-file reads are WRONG.
+
+METADATA     hadley/neiss: clean 27-file tree, NO licence file, DESCRIPTION: CC0.
+             The plane's most-starred asset (58*) is public domain and the badge
+             says "none". => COUNT THE FILES **AND** READ THE METADATA before
+             writing "unlicensed". Absence of a FILE is not absence of a GRANT...
+             ...and juliasilge/neissapp (8*, clean 5-file tree, NO metadata) proves
+             the converse still happens: sometimes it really is unlicensed.
+
+MIT LENGTHS  1065 / 1067 / 1068 / 1069 / 1093 B, five distinct hashes, zero matches.
+             The 1093 B instance differs by a markdown heading alone.
+             => LENGTH IS NOT AN ID, sixth industry running. No probe was pointed
+                at MIT, per P56's hashability rule.
+
+PROPRIETARY  sachindaluja/neiss-analyze: 447 B, "All Rights Reserved", in a file
+             named LICENSE, badged NOASSERTION. Pattern 237 cause 4, SECOND
+             instance in this KB after Albabit/MixMyCloud (528 B).
+
+EMPTY REPO   asalomon-cpsc/saferproducts: git ls-remote --symref resolves NO ref;
+             tree lists ZERO files. The search API still returns it as a result.
+             => EXISTENCE IN THE INDEX IS NOT EXISTENCE OF CODE. Resolve the ref
+                before counting a row into a tier.
 ```

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2308,6 +2308,45 @@ publishes 51,339 notified e-cigarette products; the United States has authorised
 category, same multinational brands, **three orders of magnitude** between the two registers — because one
 regime is *notify and publish* and the other is *apply and wait*. **Any client selling into both needs two
 different catalogue states for the same SKU, and no PIM ships that field.**
+#### Added 2026-12-16 (pass 55) — the injury-register plane: the region holds the only projectable instrument on earth, and its own agency publishes nothing on GitHub
+
+**The opportunity, stated plainly: North America is the only region where a retailer can ask "is this product
+category hurting people, and is it getting worse?" against open, case-level, weighted public data.** The
+instrument is **NEISS**, run by the CPSC: a probability sample of hospitals with ≥6 beds and an ED, stratified
+by ED size with a separate children's-hospital stratum, against a **sample goal of 100 hospitals** (the
+all-injury programme stood at **78 in 2021, up from 56**).
+
+| Rung | Register | altitude · thickness · weight | What it means commercially |
+|---|---|---|---|
+| **FULL** | Recalls | 2 · 3 · ~148★ *(pass 18)* | ✅ Solved. An Apache-2.0 MCP server already exists |
+| **PARTIAL BY ELIGIBILITY** | SaferProducts.gov Reports of Harm | **1 · 2 · 0★** | 🔴 **Greenfield.** No reusable supply at all |
+| **PARTIAL BY SAMPLING** | NEISS | 🥇 **3 · 14 · ~77★** | ✅ **Sit here.** CC0 data package + MIT coding package |
+| **WITHHELD** | Unpublished reports | 0 · 0 · 0★ | ⛔ §6(b) governs; out of scope |
+
+🥇 **Three things to sell, in order of defensibility:**
+
+1. **The abstention rule, free from the regulator.** CPSC publishes the conditions under which its own
+   estimates are unusable — **estimate <1,200, cases <20, or CV >33%**. Wiring that test into a client
+   dashboard buys a defensible *"we don't know"* for the cost of an `if`. **No vendor deck offers this because
+   it reduces the apparent coverage of the product.**
+2. **Narrative mining for the missing brand field.** NEISS codes products by **category, not maker**. Six
+   repositories already mine the free-text narrative; **two ship MIT licences and one ships a hazard reference
+   set with its paper.** This is the cheapest credible differentiator on the plane.
+3. **The eligibility rung as greenfield.** The report-intake register has **no reusable open supply** and the
+   account closest to the agency holds an **empty repository**. A client wanting early-warning from reports of
+   harm is buying a build, and should be told so before a vendor tells them otherwise.
+
+🔴 **Two warnings that belong in any proposal.** **(a)** Raw NEISS counts must never be compared across
+categories or years — the weights exist because the sample is not self-weighting, and a repository that sums
+rows is describing ~100 hospitals while labelling it the United States. **(b)** **§6A(f)(1) excludes published
+reports from §6(b)'s notice requirement**, and the §6(b) notice attaches to what is **not** published — so
+"§6(b) redacts the public database" is **false**, however often it is repeated. The public constraint is
+*which reports get posted*, not *which fields survive*.
+
+⚠️ **Canada is adjacent and only partly measured:** `mayankgoel214/hindsight-warehouse` aggregates Health
+Canada records alongside CPSC and SaferProducts, which establishes the feed exists; **this pass did not census
+Health Canada's register and does not claim it.** 🔴 **An explicit gap.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -4934,6 +4973,43 @@ source classes dynamic pricing as **minimal risk**, another as **high risk**; on
 AI Act risk classification for retail pricing off secondary sources — the primary texts were unreachable
 (`G54-1`).** What is consistent: in-store **facial recognition** for loss prevention is restricted, and Oracle
 and SAP spent 2026 marketing "compliant AI" suites into this exact anxiety.
+#### Added 2026-12-16 (pass 55) — the injury-register plane: the register is ALIVE, documented and dashboarded, and its open tier is exactly ZERO
+
+**EMEA has the register. It does not have the tier, and the gap is instructive rather than embarrassing.** The
+**EU Injury Database (EU-IDB)** carries standardised, cross-national, emergency-department injury data across
+the EU and EFTA; it has an operating manual, an interactive dashboard, and live research output (occupational
+injuries analysed over 2018–2022). Its own network states it **"cannot ensure systematic, comprehensive injury
+surveillance in all countries or at EU level"** — a coverage limitation, explicitly not a closure.
+
+🥇🥇 **And the measured open tier is nothing at all:**
+
+| Token | Repos | On-plane | What actually comes back |
+|---|---|---|---|
+| `EU-IDB` | **1** | **0** | A Comcast `idbroker` login URL (`nishanshill115/https-login-helm-eu.idbroker.comcast.com`) |
+| `"injury database"` | **17** | **0 of top 6** | **Sports injuries** — MLB, NBA, NFL — plus `morganwahl/Cetacean-Injuries-Database` |
+| `eurosafe` | **8** | **0** | `EuroSafeAI/EuroSafeGuard` (7★, Apache-2.0) — an **AI-safety** organisation, unrelated |
+
+**altitude 0 · thickness 0 · weight 0★** against North America's **3 · 14 · ~77★** for the same subject matter.
+
+📌 **This REFUTES the sealed prediction `55-P9`, which said EMEA's register would be published WORSE —
+discontinued, frozen or aggregate-only. It is none of those things.** 🥇 **And the refutation strengthens
+`R55-1` rather than weakening it: publicity, documentation and institutional health are all present here and
+the tier is still empty, so none of them is the generator. The generator is DOWNLOADABLE CASE-LEVEL
+MICRO-DATA.** NEISS ships annual public files; EU-IDB's case-level data reaches researchers through access
+arrangements.
+
+🔴 **The commercial consequence, and it is expensive to get wrong: a European engagement cannot reuse the US
+tooling, because the US tooling is built on files that have no European equivalent you can simply download.**
+Budget the European version as a data-access negotiation plus a build, not as a port. **A client told "the EU
+has an injury database too" will under-budget by the entire tier.**
+
+⚠️ **On the wider EMEA retail-AI picture this pass touched only in passing:** European retail AI adoption is
+reported broad and shallow — **Retail Economics putting 95% of European retailers using or testing AI in
+marketing and e-commerce against only ~5% reporting scalable ROI**, and **McKinsey (March 2026) finding ~15% of
+retailers' AI investment in the commercial domain and only ~30% reporting advanced AI governance capability.**
+🔴 **Secondary sources; the AI Act timing for retail remains contradicted across them and this KB already
+carries `G54-6` telling you not to pitch a retail AI Act risk classification.**
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7434,6 +7510,35 @@ content into the intermediary framework; **South Korea's AI Basic Act took effec
 region's one binding comprehensive law. ⚠️ **In practice the binding instruments for APAC retail are the data
 protection laws — APPI, PDPA, DPDP — not AI-specific rules.** 🔴 **No source reached gave AI adoption rates or
 named retail players for Japan, India or Singapore: that is an explicit gap, not coverage.**
+#### Added 2026-12-16 (pass 55) — the injury-register plane: an explicit ZERO, and the honest answer is that it was not found
+
+🔴 **No APAC consumer-product injury surveillance register with public case-level micro-data was located this
+pass.** The census tokens (`EU-IDB`, `"injury database"`, `injury surveillance`, `NEISS`) returned nothing
+APAC-affiliated on-plane; the one APAC-adjacent artefact reached was **`Quist/injury-surveillance-dhis2`** (0★,
+2015, **no licence**, a DHIS2 injury data-collection app, not a register and not APAC-attributed).
+
+⚠️ **This is a DECLARED GAP, not a finding of absence.** Australia's ACCC product-safety register and Japan's
+NITE and consumer-affairs channels were **not censused this pass**; pass 18 reached the ACCC on the *recall*
+channel only. **Do not quote this section as evidence that APAC has no injury register — quote it as evidence
+that this KB has not measured one.**
+
+🥇 **What the pass DOES establish for an APAC engagement** is the shape of the problem rather than its answer:
+the plane's whole value rests on **downloadable case-level micro-data with weights**, so the first question in
+any APAC scoping call is *"does the regulator publish case-level files, or only a portal?"* — and on the
+evidence of two regions measured properly, the honest prior is **portal**.
+
+**On the broader APAC retail-AI picture, which this pass touched only through the mandated regional query:**
+agentic commerce is moving faster here than the injury-data layer by a wide margin — **Grab launched a Shopping
+Agent in April 2026**; **Lazada's agent pilot is reported at +42% orders**; **Mastercard completed a first live
+authenticated agentic transaction in Singapore with DBS and UOB in March 2026**; **FairPrice Group runs
+Gemini-based conversational assistants on smart carts**; and **CP Axtra is moving Thailand's My Lotus's
+(20M+ members) to an AI personalisation platform**. On regulation, **South Korea's AI Basic Act is cited as in
+force from 22 January 2026**, **Vietnam's Decree 142/2026 (issued 30 April 2026)** supplies first implementing
+detail, **Singapore relies on its Model AI Governance Framework for Agentic AI rather than a binding statute**,
+and **Australia is cited as requiring privacy-policy disclosure of substantially automated decisions from
+10 December 2026**. 🔴 **All secondary, all trade press or law-firm summaries; dates to be confirmed against
+primary gazettes before entering a contract.**
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -10146,6 +10251,34 @@ with a registration regime is before Congress; **status unconfirmed — do not f
 e-commerce sites** found that AI agents can browse LATAM stores but **cannot buy from them**, with checkout
 friction concentrated in local tax identifiers — Brazil's **CPF** and Mexico's **RFC**. 🥇 **That is a placed,
 dated, regionally-specific integration gap, and it is worth more to a studio than this whole plane.**
+#### Added 2026-12-16 (pass 55) — the injury-register plane: the region is a declared ZERO on the register and ACTIVE on the algorithm
+
+🔴 **No LATAM consumer-product injury surveillance register with public case-level micro-data was located, and
+the PT/ES census is declared rather than implied:** no Portuguese- or Spanish-language injury-register artefact
+surfaced on-plane. Brazil's **Senacon** was reached by pass 18 on the *recall* channel; **its injury-data side
+was not censused this pass and is not claimed.**
+
+🥇 **But LATAM is NOT quiet on the thing adjacent to this plane — algorithmic conduct in retail — and that is
+where the regional opportunity actually sits.** **Brazil's CADE opened an investigation (late 2024) into
+algorithmic pricing software in FUEL RETAIL**, on the theory that a shared pricing algorithm can produce
+coordinated outcomes resembling a cartel. 📌 **That is the mirror image of this pass's plane: the injury
+register asks whether a PRODUCT is harming consumers; CADE asks whether an ALGORITHM is. A studio selling
+dynamic pricing into Brazil needs an evidence file for the second question whether or not the client asks for
+one.**
+
+**Regulatory state, as reported and to be verified:** **Peru** is cited as having enacted the region's first AI
+law with implementing regulations in force; **Brazil's PL 2338/2023 remains stalled** awaiting a rapporteur's
+opinion in a Chamber special committee; **Mexico's 2026 amendments** are described by a law firm as the first
+binding obligations with direct compliance implications there; **Uruguay** has signed the Council of Europe AI
+convention. 🔴 **Law-firm and tracker sources, not official gazettes.**
+
+**Players named across sources:** MercadoLibre (dynamic pricing, search, customer service), Falabella, Magazine
+Luiza; hyperscaler expansion in Brazil and Mexico with an AWS region planned for Chile by end-2026.
+⚠️ **Barriers cited: USD-priced AI tooling against devalued currencies, talent concentrated in a few cities,
+and most countries lacking a clear framework.** 🔴 **And one source consulted for LATAM adoption states plainly
+that it found NO firm-level adoption data for any Latin American country — which is itself the most honest
+figure in the regional literature.**
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and

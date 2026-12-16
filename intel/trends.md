@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -12082,3 +12082,254 @@ region heading, **0** outside the anchor. **ZERO third-party code EXECUTED** —
 pass, it is policy.** **ZERO outward actions: 0 issues, 0 PRs, 0 comments.** **`noise_series_*` counters in
 `globant-kb/rotation.json`: DELIBERATELY UNTOUCHED, ninth consecutive pass** — no script consumes them and
 `retail` numbers its noise series in-file (**#212**). **Noise series #212.**
+
+### 1. 🥇🥇🥇 `T55-1` / `R55-1` `R54-1` is REFUTED, and the tier sits on the rung publishing the SMALLEST share of the population
+
+`R54-1` held that *an open tier scales with the **published** part, not the maintained part.* Pass 54 could not
+isolate which of *large*, *changing* and *published* was doing the work, because all three co-varied across its
+four regions. **One agency separates them.** The US CPSC publishes consumer-product injury information under
+one statute at four completenesses, holding region, regulator, language and market constant:
+
+| Rung | Partiality mechanism | altitude | thickness | weight |
+|---|---|---|---|---|
+| **1 — recalls** | none (FULL) | 2 | 3 | **~148★** *(pass 18, cited not re-measured)* |
+| **2 — Reports of Harm** | **ELIGIBILITY** — only reports meeting §6A criteria are posted | **1** | **2** | **0★** |
+| **3 — NEISS** | **SAMPLING** — a probability sample, goal **100 hospitals** | 🥇 **3** | **14** | **~77★** |
+| **4 — unpublished** | **WITHHELD** — §6(b) notice attaches here | 0 | 0 | 0★ |
+
+🥇 **Rung 3 publishes the smallest share of the event universe and carries the highest altitude, the most rows
+and effectively all of the star mass.** `R54-1` predicted the opposite ordering for rungs 2 and 3.
+
+📌 **`R55-1`** — *an open tier forms where the publication is a **projectable instrument** (sampling frame +
+weights + coding manual + **downloadable case-level micro-data**), and not where it is merely large or merely
+close to a census.* **A census published as a search surface carries ETL at best; a sample published as a
+statistical instrument carries analysis.**
+
+### 2. 🥇🥇🥇 `T55-2` I named the wrong statutory mechanism in my own sealed envelope, and the correction improves the design
+
+The envelope called rung 2 *"partial by FIELD — §6(b) removes manufacturer-identifying information."* **The
+statute is the other way round.** **CPSA §6A(f)(1) excludes reports published on SaferProducts.gov from §6(b)'s
+notice requirement**, and CPSC has stated it will provide firms the §6(b) notice **for reports it has not
+published**. Publication **relieves** the constraint rather than imposing a redaction.
+
+⇒ Rung 2's partiality is **eligibility**, not field redaction; §6(b) governs **rung 4**. 🥇 **Both non-withheld
+rungs turn out to be partial by ENTITY — eligibility versus sampling — and NO rung of this register is partial
+by field at all, which makes the comparison cleaner than the one I sealed.** 📌 **The error is the fleet's own
+signature mistake pointed at a statute instead of a licence: I inferred the mechanism from the SHAPE of the
+artefact rather than reading the instrument. "Read the blob" and "read the statute" are the same rule.**
+
+### 3. 🥇🥇 `T55-3` The EMEA control: a register that is alive, documented, dashboarded — and has ZERO readers
+
+The **EU Injury Database (EU-IDB)** is active, standardised across the EU and EFTA, carries an operating manual
+and a dashboard, and supports current research. Its own network states it *"cannot ensure systematic,
+comprehensive injury surveillance in all countries or at EU level"* — a coverage limit, **not** a closure.
+**[measured]** `EU-IDB` → **1 repo, 0 on-plane** (a Comcast `idbroker` login URL); `"injury database"` → **17,
+0 of the top 6 on-plane** (MLB, NBA, NFL and cetaceans); `eurosafe` → **8, 0 on-plane** (the top hit is an
+unrelated AI-safety org).
+
+**altitude 0 · thickness 0 · weight 0★.** 🥇 **Two registers of the same subject matter, both maintained and
+both documented; one has fourteen readers and the other has none. Publicity, documentation and institutional
+health are therefore NOT the generator — `R55-1`'s downloadable micro-data clause is.**
+
+### 4. 🥇🥇 `T55-4` `Pattern 238` now contains the REGULATOR, scores it in the best cell, and the cell is empty
+
+`saferproducts` returns **2**. Owner check on **both**, per obligation:
+
+| Owner | Repos | Domain stake | Built to RUN or RANK | What it produced |
+|---|---|---|---|---|
+| `asalomon-cpsc` | 12, **all** recall/product-safety infrastructure; handle ends `-cpsc` | 🥇 **YES** | **RUN** | 🔴🔴 **`asalomon-cpsc/saferproducts` is an EMPTY REPOSITORY — no ref resolves, the tree lists ZERO files** |
+| `mayankgoel214` | 17 — quantum experiments, ASL translation, a World Cup Monte Carlo, student marketplaces | **NO** | **RUN** | **2 of the 3 rung-2 rows**, unlicensed, 0★ |
+
+🥇 **`Pattern 238` predicts INTENT, never OUTPUT.** The account closest to the agency scores stake **and** run —
+the 2×2's best cell — and ships nothing. **The entire open tier for a live national report-intake register is
+one empty repository plus a student's portfolio.**
+
+### 5. 🥇 `T55-5` The missing field is BRAND, and a six-repo sub-tier works around it
+
+NEISS codes products by **category, not maker**. `NEISS narrative` → **8, six genuine**: a hazard reference set
+shipped with its paper (`vantg-actuary`, MIT), LLM narrative classification (`gmcirco`), BERT (`DevJGraham`),
+topic modelling (`minliang327`, MIT), narrative coding (`rspraneethk2076`), and national e-bike/e-scooter
+estimates pushed **2026-12-15** (`subash28kumar`, MIT). **[measured]** ⚠️ **The sealed prediction hit the
+artefact and missed the rung: this works around the SAMPLE's absent brand field, not a §6(b) redaction that
+does not exist.**
+
+### 6. 🥇 `T55-6` A FIFTH cause of badge disagreement, and it is a language CONVENTION rather than an error
+
+`P56` settled four causes. **Cause 5: the licence split across two files by R's packaging convention.**
+`epinotes/injurymatrix` carries `LICENSE` at **45 B · `efe002ceef60`** containing only `YEAR: 2020`, with the
+terms in `LICENSE.md` (**1093 B · `2cba67153e13`**), and `DESCRIPTION` reading `License: MIT + file LICENSE`.
+🥇 **A 45-byte `LICENSE` is not a stub — it is half of a valid MIT grant.** 📌 **"Read the blob in both
+directions" is insufficient: the restrictive read (45 B = template = unusable) and the permissive read (MIT)
+are each wrong alone. Read the blob AND the metadata AND count the files.**
+
+### 7. 🥇 `T55-7` Obligation 6 pays for itself on the most important row: the plane's best asset is CC0 and the badge says `none`
+
+`hadley/neiss` is the most-starred artefact on the plane (**58★**), its tree contains **no licence file** (clean
+27-file listing), and its `DESCRIPTION` declares **`License: CC0`**. 🥇 **A census trusting the badge publishes
+it as unlicensed; a census trusting the clean tree listing does the same; only the metadata read gets it
+right.** ⚠️ **Read as declared intent, not as an instrument — there is no licence document in the repository to
+hand to a client's counsel.** By contrast `juliasilge/neissapp` (**8★**) has a clean 5-file tree **and** no
+metadata ⇒ **genuinely unlicensed.** And `sachindaluja/neiss-analyze` reads `NOASSERTION` while its `LICENSE`
+is **447 B · `0ac1914c8933`**: *"All Rights Reserved"* ⇒ **⛔ proprietary, second instance in this KB after
+`Albabit/MixMyCloud`.**
+
+**MIT lengths — five distinct, five distinct hashes, zero matches:** 1065 · 1067 · 1068 · 1069 · 1093 B. 🔧 **No
+hash probe was pointed at MIT, because `P56` settled that MIT is unhashable across owners by construction.**
+**Sixth industry in which no length was promoted to a constant.**
+
+### 8. 🔴 `T55-8` Token pathologies: a quarter of the agency's own acronym is a BACTERIUM
+
+`NEISS` → **230**, and on the top 30 by ★ the on-plane fraction is **14/30 = 47%**. **[measured]** Collision
+classes: 🥇 **`Neisseria`, a bacterial genus — 8 of 30 (26.7%), entering by TAXONOMIC PREFIX (`Neiss` ⊂
+`Neisseria`), a class new to this fleet** (incl. `CDCgov/neissflow`, **10★ Apache-2.0**, gonorrhoeae genomics);
+Korean **`NEIS`** education system 3/30; **`NEISSproject`**, a German research project sharing the acronym,
+2/30 **by OWNER NAME**; `Neissa` 2/30; a personal handle 1/30.
+
+🔴 **And the legal-sounding token behaves as this KB has now seen ten times:** `consumer product safety` → 135,
+whose **#1 at 289★ is `Sfedfcv/redesigned-pancake`, a repository whose description is a scraped GitHub docs
+navigation bar**, and whose #3 is **SAP Business One SEO collateral**. **Two non-code rows in the top 3.**
+
+### 9. `T55-9` The regional census — 4/4 searched, and two regions are explicit ZEROES rather than silences
+
+**North America** holds the instrument (NEISS: frame, weights, coding manual, downloadable files) and the whole
+tier. **EMEA** holds a live register with a **zero** tier (§3). **APAC: no consumer-product injury register
+with public case-level micro-data located** — the one adjacent artefact, `Quist/injury-surveillance-dhis2`
+(0★, 2015, no licence), is a DHIS2 collection app, not a register; 🔴 **Australia's ACCC and Japan's NITE were
+NOT censused and are a declared gap, not an absence.** **LATAM: an explicit zero on the register, including a
+declared PT/ES census that surfaced nothing on-plane**; Brazil's Senacon was reached by pass 18 on the *recall*
+channel only. 🥇 **But LATAM is active on the ADJACENT question: CADE is investigating algorithmic pricing in
+fuel retail on a tacit-collusion theory** — the mirror image of this plane, asking whether the *algorithm* harms
+consumers rather than whether the *product* does.
+
+### 10. 🔴 `T55-10` Gaps — what was searched and what was missing
+
+| id | Gap | Handling |
+|---|---|---|
+| `G55-1` | **Health Canada's injury register** not censused; its existence is inferred only from a third party aggregating its records | Named as a gap; **not claimed** |
+| `G55-2` | **ACCC (AU) and NITE (JP)** injury channels not censused | Declared gap, **not** an absence |
+| `G55-3` | **Senacon (BR)** injury side not censused | Declared gap |
+| `G55-4` | NEISS **annual published case volume** not verified this pass — only the SAMPLE design was | Quote the design (goal 100 hospitals), never a case count |
+| `G55-5` | CPSC §6(b) material sourced to the **2023 Federal Register rulemaking**; no 2026 status located | 🔴 **Confirm against CPSC before contracting** |
+| `G55-6` | EU-IDB micro-data **access terms** not read; "access arrangements" is an inference from the absence of public files | Stated as inference |
+| `G55-7` | Retail AI adoption figures (NVIDIA 58%, Retail Economics 95%/5%, Deloitte 68%) are **secondary and mutually inconsistent** | Directional only |
+| `G55-8` | LATAM/APAC AI-law dates from law-firm and tracker sources, **no official gazettes** | 🔴 Verify before contracting |
+
+### 11. `T55-11` Envelope scoring — 8 HIT / 1 FAIL / 4 HALF, id by id, signed errors printed
+
+| id | Verdict | Detail |
+|---|---|---|
+| `55-P1` | 🥇 **HIT** | `R54-1` refuted; rung 3 altitude **3** vs rung 2 altitude **1** |
+| `55-P2` | 🥇 **HIT** (both clauses) | Research apparatus present (`mak791/NEISS` replication package; `vantg-actuary` hazard reference set + paper); rung 2 analysis rows = **0** |
+| `55-P3` | **HALF** | `saferproducts` **2** ✓ (band 0–10); `"reports of harm"` **0** ✓ (band 0–5); 🔴 **`NEISS` 230 vs band 20–200 — FAILED HIGH.** ⇒ **Corrected by on-plane fraction: 230 × 0.47 ≈ 108, inside the band.** 🥇 **`media`'s `R102-2` confirmed in a THIRD industry: a bare token estimates the TOKEN, never the PLANE — the probe was wrong, not the forecast** |
+| `55-P4` Z | **HIT** | Rung-2 thickness **2 distinct projects** (3 rows, 1 owner with stake and that repo is **empty**). ⚠️ **Both countings printed.** UNANSWERABLE branch **did not fire** — rung 3 is decidably higher |
+| `55-P5` | **HALF** | Workaround tier found (6 repos) ✓, but 🔴 **attributed to the wrong rung in the envelope** — §6A(f)(1) means no §6(b) field redaction exists (§2) |
+| `55-P6` | **HALF** | Handle collision present ✓ (`NEISSproject`, 2/30) — but 🔴 **the mechanism I named (adoptable-as-surname) is NOT the dominant one; `Neisseria`, a taxonomic prefix, is, at 8/30.** The healthcare rule holds as *a* mechanism, not *the* mechanism |
+| `55-P7` | 🥇 **HIT** | **5** distinct MIT lengths; no MIT hash probe; 2 `NOASSERTION` read in **opposite** directions + a **fifth cause** discovered |
+| `55-P8` | **HIT** | `"national electronic injury surveillance system weights"` → **0**; `"surveillance system"` → **6,557** |
+| `55-P9` | 🔴 **FAIL** | EU-IDB is **active**, not discontinued/frozen/aggregate-only. **The prediction's mechanism is wrong and the measurement is more useful than the prediction would have been (§3)** |
+| `55-P10` | **HALF** | By **weight** yes (0★ vs ~148★); by **raw row count** no (3 vs 3). 🔴 **The prediction said "thickness", and on thickness it fails** |
+| `55-P11` | **HIT** | `consumer product safety` top 3 holds a 289★ scraped-docs repo **and** SAP SEO collateral |
+| `55-P12` | 🥇 **HIT** | Stake/run run on **both** owners of the 2-hit token; found the regulator-adjacent account **and its empty repository** |
+| `55-P13` | **HIT** | 2 invented controls dead (**HTTP 422** both); every added URL re-verified after writing (§13) |
+
+🔴 **The three HALFs and the FAIL are worth more than the HITs, because all four correct an INSTRUMENT or a
+PREMISE rather than adding a row:** `P3` re-confirms that bare-token counts measure tokens; `P5` and the FAIL
+both come from **inferring a mechanism instead of reading the instrument**; `P6` demotes a rule this fleet had
+been treating as general; `P10` catches me using "thickness" to mean "weight".
+
+### 12. 📌 Nomination for pass 56 — test `R55-1` where MICRO-DATA IS DOWNLOADABLE BUT NOT PROJECTABLE, and I am naming the shape, not the duty
+
+**`R55-1`** — *the tier forms on a projectable instrument: frame + weights + codebook + downloadable
+case-level micro-data* — is this pass's strongest claim, and 🔴 **its four clauses CO-VARY exactly as `R54-1`'s
+three did.** NEISS has all four; EU-IDB has frame and codebook but not downloadable files; rung 2 has
+downloadable-ish records but no frame and no weights. **I cannot say which clause is load-bearing.**
+
+🥇 **The decisive shape for pass 56: ONE register whose case-level micro-data IS freely downloadable but which
+ships NO sampling frame and NO weights** — a bulk dump that cannot be projected to a population. Hold region,
+regulator and downloadability constant; vary **only** projectability.
+
+- **`R55-1` predicts** a downloadable-but-unprojectable dump carries **ETL altitude (1) and no analysis tier**,
+  because there is nothing to generalise from.
+- 🔴 **If a rich analysis tier forms on an unprojectable dump, the load-bearing clause is DOWNLOADABILITY
+  ALONE**, and frame/weights/codebook are decoration — which would also simplify `R54-1`'s corpse into
+  "publish files, get readers."
+- 🥇 **And it is the one design that separates STATISTICAL VALIDITY from DATA ACCESS**, which this pass merged.
+
+⚠️ **Method obligations, each of which cost this pass something concrete:**
+
+1. 🔧🔧🔧 **Read the STATUTE before naming a statutory mechanism in the envelope** (§2). I asserted a §6(b)
+   field redaction that §6A(f)(1) excludes. **Same error class as trusting a licence badge; the fix is the same
+   rule — read the instrument.**
+2. 🔧🔧🔧 **Never seal a numeric band on a BARE token** (§11, `55-P3`). Seal the band on the **token × on-plane
+   fraction**, or seal the fraction separately. Third industry, same lesson.
+3. 🔧🔧 **Use "thickness" and "weight" with `P56`'s meanings, including inside the envelope** (`55-P10`). I
+   predicted one and tested the other.
+4. 🔧🔧 **Pair every regional zero with a within-regulator or within-subject control** (§3). The EU-IDB control
+   killed three competing explanations for North America's tier for the cost of three queries.
+5. 🔧🔧 **Demote a rule to "a mechanism" the moment a second mechanism outscores it** (`55-P6`). The
+   adoptable-as-name rule was beaten 8:2 by a taxonomic prefix on its own test.
+6. 🔧 **Count the files AND read the metadata before writing "no licence"** (§6, §7) — the 45 B half-licence and
+   the CC0-by-`DESCRIPTION` row are the same lesson from opposite ends.
+7. 🔧 **Report both countings when they disagree, in the same sentence** (`55-P4`).
+8. 🔧 **Name a regional ZERO as "not censused" or as "censused and empty" — never as a bare absence** (§9, §10).
+
+⚠️⚠️ **AND THE META-LESSON, HONOURED FOR THE FIFTEENTH CONSECUTIVE PASS: NOMINATE THE LAW, NOT THE EXAMPLE.**
+Pass 54 named a shape and left the duty free, which let this pass authorise a genuinely unmeasured register
+**inside an agency this KB has already covered 45 times** — a plane that a nomination naming an example would
+have ruled out. **I have named a shape above.**
+
+**Do not re-measure** the CPSC injury/incident registers and NEISS (**this pass**), nicotine pre-market
+notification (54), organic certification and feed registration (53), breach notification and DP-fine registers
+(52), licensed-trade/liquor registers (51), food hygiene disclosure (50), franchise disclosure (49), cosmetic
+safety/INCI (48), allergen declaration (47), warranty terms (46), hallmarking (45), textile fibre composition
+(44), deforestation/EUDR (43), tariff/HS (42), substances (35, 41), sanctions (40), tax rates (39), net
+quantity (38), reviews (37), product identification (36), fiscal interchange/agentic commerce (34),
+front-of-pack (33), DPP/data carrier (32), total price (31), auto-renewal (30), repair (29), pre-market
+registers **incl. EPREL** (28), forced labour (27), POS credit (26), trader traceability (25), occupancy (24),
+trade funds (7, 23), environmental claims (22), food benefit (21), payments (20), ORC (19), **recalls (18)**,
+metrology (17), stored value (16), landed cost (15), fiscal till (14), age-restricted **sale** (13),
+accessibility (12), labour (11), EPR (10), search (9), fresh food (8), fulfilment (6), price (5), returns (4),
+retail media (3), store (2) or product data (1). **Noise series #213.**
+
+### 13. `T55-13` Hygiene — structural adjudication, controls exercised AFTER the last change
+
+Adjudication is **STRUCTURAL, by position** (pass 52 §15, carried through 53 and 54): a marker is data only if
+it **fills a table cell** or is **substantially the whole line**; a pipe row followed by a `|---|` separator
+occupies a **header slot**, which is not a data slot; markers inside code spans and in meta-discussion of the
+gate itself are inert. 🔧 **Per pass 54's §14, the gate ran as CODE with its controls asserted BEFORE the
+corpus scan — not as prose prescribing a rule the scan then fails to apply.**
+
+### 🔴🔴 Two defects this pass, and BOTH were in my instruments, not in the corpus
+
+**(a) I retroactively edited three SEALED ENVELOPES.** The frontmatter bump matched on
+`updated: 2026-12-14` across every file carrying it, which silently included
+`compose/predictions_pass52.md`, `_pass53.md` and `_pass54.md`. 🔴 **A sealed envelope's date records
+when it was SEALED; advancing it destroys the only evidence that the prediction preceded the measurement.**
+Caught by diffing the bump before committing, and **reverted** — all three verified back at
+`updated: 2026-12-14`. 🔧 **A corpus-wide rewrite must carry an EXCLUSION LIST for append-only and
+sealed artefacts, asserted before the write, not a pattern match over every file that happens to share a
+date.**
+
+**(b) My placeholder gate reported 3 empty data rows. All three were FALSE POSITIVES OF THE GATE.** The
+marker test correctly treats text inside code spans as inert, and I reused that same stripped text for the
+*emptiness* test — so a cell containing only `` `f37c1275d051` `` or `` `laravel-` `` read as blank when it is
+in fact **full**. Two hits were rows of a licence-hash table (`intel/trends.md:2270-2271`), one was a
+**transposed** table whose first column holds row labels (`intel/trends.md:10946`) — ⚠️ **the exact
+transposed-table false positive pass 54 §14 already recorded.** 🔧 **Stripping is correct for
+MARKER adjudication and wrong for EMPTINESS. The corrected test carries its own controls (a code-span-only
+cell must stay silent; an em-dash row must fire) and reports 0.** 📌 **Third consecutive pass in which
+the defect was in the MEASURER — and the second in which a prescription pass 54 wrote down in prose was
+re-broken anyway. The corpus was clean both times.**
+
+**Insertions only; zero deletions.** `updated:` advanced **2026-12-14 → 2026-12-16** on the **eight** pass
+files plus this pass's envelope, and 🔴 **explicitly NOT on the three sealed envelopes** (see (a)). Frontmatter present **28/29** (`README.md` is the one without, and never had one);
+`region:` drawn from the closed five-value vocabulary with **0 violations** across all 28.
+**Tables over the KB entire, with the auditor CORRECTED: 6,738 data rows, 995 separators, 0 empty data rows,
+0 placeholders-as-data, 0 headers-as-data** — the gate's **3 positive controls FIRE and 3 negative controls
+stay SILENT**, asserted **before** the corpus scan. `^## Opportunities by region$` matches **EXACTLY ONCE**, with **4/4** regional
+blocks spliced **inside** it, each verified by walking **UP** to its region heading. Both append-only logs keep
+their full history below the new block. **ZERO third-party code EXECUTED** — every clone used
+`--filter=blob:none --no-checkout`, so no blob was fetched and nothing was built or run: **26th consecutive
+pass, it is policy.** **ZERO outward actions: 0 issues, 0 PRs, 0 comments** — the ten unlicensed owners and the
+one proprietary-licence owner all have someone to notify, which is a real action requiring a person's approval,
+and **nobody is watching live, so it is declared and NOT taken.** **Noise series #213.**

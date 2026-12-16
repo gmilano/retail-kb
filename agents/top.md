@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4086,3 +4086,80 @@ These compute a mixing ratio nobody mandates, and they outnumber the mandated ti
 
 ⚠️ **A buyer searching this plane's four most obvious tokens reaches email software, a stranger's username, a
 file-sharing client, and nothing at all.** Quote this table before a client quotes a market-scan deck.
+
+## Pass 55 — the PARTIALLY-PUBLISHED injury register: one agency, one statute, four publication completenesses
+
+**Plane:** the US CPSC's consumer-product **injury and incident** information, chosen to answer pass 54's
+nomination — *one region, one duty, population LARGE and CHANGING but publication PARTIAL*. Authorised by grep
+on the pass-54 tree, not by reasoning (`compose/predictions_pass55.md` §0): `6(b)` **0**,
+`consumer product safety commission` **0**, `saferproducts` **2** (both merely records of a host failing to
+resolve through the proxy), `incident report` **1** (Canada). 🔴 **`CPSC` returns 45 hits and every one is pass
+18's *recall* plane** — which is why this plane had to be authorised by scanner: the agency is heavily covered
+and this register of the agency is untouched.
+
+🥇 **Why this plane and no other: the same agency publishes the same subject-matter at four different
+completenesses, so region, regulator, statute, language and market are held constant and only publication
+varies.** That is the discriminating design the nomination asked for and could not get from four regions.
+
+| Rung | Mechanism of partiality | Register | altitude · thickness · weight (`P56` triple) |
+|---|---|---|---|
+| **1 — FULL** | none | Recall notices, keyless public API | **2 · 3 · ~148★** — *measured pass 18, CITED, not re-measured* |
+| **2 — PARTIAL BY ELIGIBILITY** | only reports meeting the §6A publication criteria are posted at all | SaferProducts.gov public Reports of Harm | **1 · 2 · 0★** |
+| **3 — PARTIAL BY SAMPLING** | a **probability sample** of hospitals, published with weights and a coding manual | NEISS | 🥇 **3 · 14 · ~77★** |
+| **4 — WITHHELD** | §6(b) notice-and-comment attaches to what is **not** posted | unpublished reports | **0 · 0 · 0★** |
+
+### 🥇🥇🥇 The finding: the tier formed on the rung that publishes the SMALLEST share of the population
+
+NEISS is a **probability sample**, not a census: hospitals with ≥6 beds and an emergency department, stratified
+by ED size with a separate children's-hospital stratum, against a **sample goal of 100 hospitals** (NEISS-AIP
+stood at **78 in 2021, up from 56**). Every case carries a weight that is the inverse of its selection
+probability, adjusted for hospital non-response and for annual changes in ED visit counts; CPSC flags an
+estimate **unstable** when it is **<1,200**, when cases are **<20**, or when the **CV exceeds 33%**.
+
+⇒ **Rung 3 publishes a sample of roughly a hundred hospitals. Rung 2 publishes individual reports as received.
+The open tier sits almost entirely on rung 3.**
+
+| Artefact | Repo | Licence (bytes · `sha256₁₂`) | ★ | Last push | Altitude | What it does |
+|---|---|---|---|---|---|---|
+| NEISS R data package | [hadley/neiss](https://github.com/hadley/neiss) | 🥇 **CC0** — declared `License: CC0` in `DESCRIPTION`; **no licence file** (clean 27-file tree) | **58** | 2019-02-27 | 2 | The canonical NEISS data package. **The most-starred artefact on the plane, and the API badge reads `none`.** |
+| NEISS Shiny app | [juliasilge/neissapp](https://github.com/juliasilge/neissapp) | ⛔ **NONE** — absence proved by clean 5-file tree **and** no package metadata | **8** | 2023-11-28 | 2 | Shiny front end over the NEISS dataset. **8★ and legally unusable: no grant of any kind.** |
+| ICD-10-CM injury matrix | [epinotes/injurymatrix](https://github.com/epinotes/injurymatrix) | 🥇 **MIT**, via the R two-file convention: `LICENSE` **45 B · `efe002ceef60`** (the string `YEAR: 2020`) **+** `LICENSE.md` **1093 B · `2cba67153e13`**; `DESCRIPTION` reads `License: MIT + file LICENSE` | 4 | 2022-07-25 | 2 | R package implementing the ICD-10-CM injury matrix — the coding layer any NEISS analysis needs. |
+| e-bike / e-scooter national estimates | [subash28kumar/neiss-ai](https://github.com/subash28kumar/neiss-ai) | **MIT** (1068 B · `2a45e40b2033`; `pyproject.toml` `license = "MIT"`) | 0 | **2026-12-15** | 3 | National US e-bike and e-scooter injury estimates from ED data — **it consumes the survey weights, which is what makes it an estimate rather than a count. Pushed yesterday.** |
+| Narrative surveillance study | [vantg-actuary/neiss-narrative-surveillance](https://github.com/vantg-actuary/neiss-narrative-surveillance) | **MIT** (1067 B · `ef96e5fe8276`) | 0 | 2026-12-10 | **3** | 🥇 **Code, a hazard reference set and analysis outputs for a named study** — research apparatus shipped with the code. |
+| Fall-narrative topic modelling | [minliang327/Unsupervised-Topic-Modeling-of-Older-Adult-Fall-Narratives](https://github.com/minliang327/Unsupervised-Topic-Modeling-of-Older-Adult-Fall-Narratives) | **MIT** (1065 B · `87cddf622f00`) | 1 | 2025-11-01 | **3** | Unsupervised topic modelling of older-adult fall narratives, NEISS 2024. |
+| Legal-intervention replication | [mak791/NEISS](https://github.com/mak791/NEISS) | ⛔ **NONE** (clean 4-file tree) | 1 | — | **3** | 🥇 **Explicitly a "replication package" for a NEISS legal-intervention injuries study — and it carries no licence, so the replication cannot be redistributed.** |
+| NEISS dataset packaging | [lvalnegri/data-us_neiss](https://github.com/lvalnegri/data-us_neiss) | **MIT** (1069 B · `b76188bd3496`) | 0 | 2022-07-02 | 1 | Dataset packaging for NEISS. |
+| LLM narrative classifier | [gmcirco/neiss-injury-classifier](https://github.com/gmcirco/neiss-injury-classifier) | ⛔ **NONE** (clean 11-file tree; `pyproject.toml` declares no licence) | 0 | 2026-04-07 | 2 | Uses LLMs to classify the medical narrative field. |
+| BERT pedestrian classifier | [DevJGraham/neiss_pedestrian_accounts](https://github.com/DevJGraham/neiss_pedestrian_accounts) | ⛔ **NONE** (clean 124-file tree) | 0 | 2025-07-16 | 2 | BERT classification of pedestrian-related incidents in NEISS narratives. |
+| Narrative coding | [rspraneethk2076/NEISS-2025-injury-narrative-coding](https://github.com/rspraneethk2076/NEISS-2025-injury-narrative-coding) | ⛔ **NONE** (tree is **1 file**) | 0 | 2026-11-04 | 1 | NEISS 2025 narrative coding. |
+| Moon-phase analysis | [TLAbles/bodies-foreign-and-celestial](https://github.com/TLAbles/bodies-foreign-and-celestial) | ⛔ **NONE** (clean 4-file tree) | 2 | — | 3 | Whether lunar phase predicts foreign-body injuries. **A null-result hobby study is still analysis altitude.** |
+| Syndromic definitions | [epinotes/syndromic](https://github.com/epinotes/syndromic) | ⛔ **NONE** (clean 26-file tree) | 4 | 2021-01-15 | 2 | Syndromic definitions for injury surveillance. |
+| ⛔ **DO NOT IMPORT** | [sachindaluja/neiss-analyze](https://github.com/sachindaluja/neiss-analyze) | 🔴 **PROPRIETARY** — `LICENSE` is **447 B · `0ac1914c8933`** reading *"Copyright (c) 2026 Sachin Daluja. All Rights Reserved."* (API badge: `NOASSERTION`) | 0 | 2026-12-10 | 2 | A NEISS query/analysis web app. **The freshest-looking application on the plane is all-rights-reserved in a file named `LICENSE`.** |
+
+### 🔴 Rung 2 in full — the entire open tier for the portal register, printed because it is three rows long
+
+| Repo | Owner class (`Pattern 238`) | Licence | ★ | Push | What it is |
+|---|---|---|---|---|---|
+| [asalomon-cpsc/saferproducts](https://github.com/asalomon-cpsc/saferproducts) | 🥇 **STAKE = YES, RUN = YES** — 12 repos, **all** recall/product-safety infrastructure (`recalls-query-pwa`, `recall-app-azure`, `recalls-rss-widget`, `recalls-pwa-nf`, `background-worker`), handle ends `-cpsc` | ⛔ none | 0 | 2021-04-22 | 🔴🔴 **AN EMPTY REPOSITORY. `git ls-remote --symref` resolves NO ref and the tree lists ZERO files.** The register's own name, on the account closest to the agency, with nothing in it. |
+| [mayankgoel214/hindsight-warehouse](https://github.com/mayankgoel214/hindsight-warehouse) | **STAKE = NO, RUN = YES** — generalist tool-maker: 17 repos spanning quantum experiments, ASL translation, a World Cup Monte Carlo and student marketplaces | ⛔ none (clean 50-file tree) | 0 | 2026-11-11 | dbt + Snowflake/DuckDB warehouse over **13k product-safety records** from CPSC, SaferProducts, Health Canada and the EU |
+| [mayankgoel214/hindsight](https://github.com/mayankgoel214/hindsight) | same owner, same project | ⛔ none (clean 57-file tree) | 0 | — | *"Has this failed before?"* — search over 5,000+ product-safety records by failure mode |
+
+⚠️ **Thickness reported both ways, because the two countings disagree and only the pair is honest: 3 ROWS,
+2 DISTINCT PROJECTS, 1 OWNER WITH DOMAIN STAKE — and that owner's repository is empty.** Weight is **0★** on
+every counting.
+
+### 🔴 Token pathology: `NEISS` is 230 hits and a quarter of them are a BACTERIUM
+
+`in:name` acts on `owner/repo`, so the census is reported by collision class over the top 30 by ★:
+
+| Class | Rows of top 30 | Mechanism | Examples |
+|---|---|---|---|
+| **On-plane (US CPSC NEISS)** | **14** | — | `hadley/neiss`, `juliasilge/neissapp`, `mak791/NEISS`, `rcg798/NEISS`, `tonyabracadabra/NEISS-Data-Analysis` |
+| 🥇 **`Neisseria` — a BACTERIAL GENUS** | **8 (26.7%)** | **TAXONOMIC PREFIX**: `Neiss` ⊂ `Neisseria`. **A collision class new to this fleet** | `CDCgov/neissflow` **10★ Apache-2.0** (gonorrhoeae genomics), `ntopaz/characterize_neisseria_capsule` 12★, `RespiratoryMicrobiome/Neisseria` 3★ GPL-3.0 |
+| **Korean `NEIS`** (national education information system) | 3 | substring of a different acronym | `obtuse-triangle/neisScheduleToICS` 6★, `Aftermoon-dev/NEISSchoolParser` 2★ MIT |
+| **`NEISSproject`** — a different NEISS entirely | 2 | 🔴 **OWNER-NAME collision**: a German research project sharing the acronym | `NEISSproject/tf2_neiss_nlp`, `NEISSproject/NEISSGeneral` |
+| **`Neissa`** (one owner's product line) | 2 | adoptable-as-name | `Geompse/NeissaJavascript`, `Geompse/NeissaHomeScreen` |
+| **`neissyanr`** | 1 | personal handle | `xyzuan/neissyanr_20th` |
+
+🥇 **The agency's own 5-letter coinage is 47% pure, and the dominant contaminant is a genus of bacteria.**
+⚠️ Quote the **on-plane fraction**, never the 230.

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -11,6 +11,58 @@ updated: 2026-12-14
 > the two files were byte-identical and this distinction did not exist.
 
 
+
+## 2026-12-16 — pass 55: a FIFTH cause of badge disagreement, and the most-starred artefact on the plane is CC0 with no licence file
+
+`P56` settled four causes of a `NOASSERTION`/probe disagreement. **This pass adds a fifth, and it is a
+convention rather than a mistake.**
+
+| Repo | API badge | What the BYTES say | Verdict |
+|---|---|---|---|
+| [epinotes/injurymatrix](https://github.com/epinotes/injurymatrix) | `NOASSERTION` | 🥇 **The R two-file convention.** `LICENSE` is **45 B · `efe002ceef60`** and contains only the string `YEAR: 2020`; the real text is in `LICENSE.md` (**1093 B · `2cba67153e13`**); `DESCRIPTION` reads **`License: MIT + file LICENSE`** | ✅ **MIT, USABLE** |
+| [sachindaluja/neiss-analyze](https://github.com/sachindaluja/neiss-analyze) | `NOASSERTION` | **447 B · `0ac1914c8933`**: *"Copyright (c) 2026 Sachin Daluja. All Rights Reserved."* | ⛔ **PROPRIETARY in a file named `LICENSE`** |
+| [hadley/neiss](https://github.com/hadley/neiss) | `none` | 🥇 **No licence file at all** (clean 27-file tree listing) — and `DESCRIPTION` declares **`License: CC0`** | ✅ **CC0 by metadata only** |
+| [juliasilge/neissapp](https://github.com/juliasilge/neissapp) | `none` | Clean 5-file tree **and** no package metadata | ⛔ **GENUINELY UNLICENSED** |
+
+🥇🥇 **`P56` cause 5 — SPLIT ACROSS TWO FILES BY LANGUAGE CONVENTION.** R's `License: MIT + file LICENSE` idiom
+puts the *holder and year* in `LICENSE` and the *terms* in `LICENSE.md`. **A 45-byte `LICENSE` is what the API
+chokes on; it is not a stub, it is half of a valid licence.** 📌 **The fleet's rule "read the blob in both
+directions" is insufficient here — you must read the blob AND the package metadata AND count the files, because
+the restrictive read (45 B = template stub = unusable) and the permissive read (MIT) are both wrong on their
+own.**
+
+🥇🥇 **And obligation 6 — *read package metadata before declaring a licence absent* — paid for itself on the
+single most important row of the plane.** `hadley/neiss` is the most-starred artefact here (**58★**), its tree
+contains **no licence file**, and its `DESCRIPTION` says **CC0** — a public-domain dedication. **A tier census
+that trusted the badge would have published the plane's best asset as unlicensed; one that trusted the clean
+tree listing would have done the same.** ⚠️ **Read as a declaration of intent, not as a file: there is no
+licence document in the repository to point a client's counsel at.**
+
+### MIT lengths — FIVE distinct, zero hash matches, exactly as `P56` requires
+
+| Bytes | `sha256₁₂` | Repo |
+|---|---|---|
+| **1065** | `87cddf622f00` | `minliang327/Unsupervised-Topic-Modeling-of-Older-Adult-Fall-Narratives` |
+| **1067** | `ef96e5fe8276` | `vantg-actuary/neiss-narrative-surveillance` |
+| **1068** | `2a45e40b2033` | `subash28kumar/neiss-ai` |
+| **1069** | `b76188bd3496` | `lvalnegri/data-us_neiss` |
+| **1093** | `2cba67153e13` | `epinotes/injurymatrix` (`LICENSE.md`, with a `# MIT License` markdown heading) |
+
+🔧 **No MIT hash match was predicted and none occurred.** `P56` settled that MIT carries the holder name and
+year *inside* the file, so it is **unhashable across owners by construction**. **Five files, five lengths, five
+hashes — and the 1093 B instance differs only by a markdown heading, which is why LENGTH is not an ID.** 📌
+**Sixth industry in which the fleet has declined to promote a licence length to a constant.**
+
+### 🔴 The licence shape of this plane, and it is the worst measured in retail
+
+**10 of the 17 on-plane artefacts carry NO licence file**, each absence proved by a clean root-tree listing
+(and, where a package manifest exists, by a metadata read): `juliasilge/neissapp` (8★), `mak791/NEISS`,
+`gmcirco/neiss-injury-classifier`, `DevJGraham/neiss_pedestrian_accounts`,
+`rspraneethk2076/NEISS-2025-injury-narrative-coding`, `TLAbles/bodies-foreign-and-celestial`,
+`epinotes/syndromic` (4★), `mayankgoel214/hindsight`, `mayankgoel214/hindsight-warehouse`, and the empty
+`asalomon-cpsc/saferproducts`. 🥇 **Including a repository that calls itself a REPLICATION PACKAGE
+(`mak791/NEISS`) — so the replication cannot lawfully be redistributed.** Permissive and usable: **5 MIT + 1
+CC0 = 6 of 17.**
 
 ## 2026-12-14 — pass 54: the fleet's licence HASH PROBE fires for the first time, and the cause is that GPL-3.0 has no name field while MIT does
 
