@@ -10,6 +10,57 @@ updated: 2026-12-17
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-17 — pass 58: a licence field that answers "NOASSERTION" five times and means five different things
+
+**Measured 2026-12-17 over 21 licence files fetched as bytes from `raw.githubusercontent.com`.** **Noise series #296.**
+
+The full correction table is in `repos/foundations.md` §58. The trend worth recording here is the **rate**, because
+a rate is what a successor pass can compare against:
+
+| Licence-field state | Count this pass | Share |
+|---|---|---|
+| API value matched the bytes | 4 of 9 platform gates read | 44.4 % |
+| API said `NOASSERTION`, bytes said something specific | **5 of 5 NOASSERTION repos** | **100 %** |
+| Bytes normalised to canonical MIT `fe2a9817987f` / 1,020 B | 17 of 21 files read | 81.0 % |
+| Bytes normalised to the empty-terms value `e3b0c44298fc` | **0 of 21** | **0.0 %** |
+
+🔴 **Every single `NOASSERTION` resolved to a real, nameable licence when the bytes were read. Not one was
+genuinely unlicensed.** Across the five: LGPL-3.0, MIT, AGPL-3.0-plus-branding-rider, a 383-byte pointer naming
+OSL-3.0 and AFL-3.0 for different subtrees, and a GPLv3/commercial dual licence. 📌 **`NOASSERTION` means "the
+scanner could not match this file to a template", and the commonest reason is that the project wrote prose
+around its licence — which is exactly what serious projects with dual licences, linking boundaries or module
+splits are obliged to do. The field is therefore BIASED AGAINST THE MOST CAREFULLY LICENSED PROJECTS.**
+
+### 🔴 `58-P6` CONFIRMED — and pass 57's diagnosis of the same fact was WRONG
+
+Pass 57 sealed that primary gazettes would be unreachable and recorded the failure as **`ENOTFOUND`** — a DNS
+result, which reads as *"this host does not exist"*. Re-tested this pass over six gazettes:
+
+| Primary source | Result |
+|---|---|
+| `www.fda.gov` | `403 connect_rejected` |
+| `eur-lex.europa.eu` | `403 connect_rejected` |
+| `ag.ny.gov` (New York AG — holds the 10 % price-gouging rule) | `403 connect_rejected` |
+| `oag.ca.gov` (California AG — surveillance-pricing sweep) | `403 connect_rejected` |
+| `www.gov.br` (Brazil) | `403 connect_rejected` |
+| `www.profeco.gob.mx` (PROFECO, Mexico) | `403 connect_rejected` |
+
+**Six for six**, and the mechanism is **this session's own agent-proxy network policy refusing the connection** —
+*"this session's network settings don't allow this host"*. 📌 **The correction matters because the two readings
+imply opposite actions: `ENOTFOUND` invites a retry or a different spelling; `403 connect_rejected` is a
+STANDING, DECLARABLE ENVIRONMENT CONSTRAINT that no retry will ever clear.** 🔴 **Consequence stated plainly and
+permanently: every regulatory date, statute number and threshold in this KB is SECONDARY-SOURCED, by
+construction, and no pass can promote one to primary from inside this environment.** That is a property of the
+harness, not a research shortfall — but it must be labelled on every claim that depends on it.
+
+### Repository-layer trend: the protocol race is now a three-horse race inside one vendor
+
+`Universal-Commerce-Protocol/ucp` (Apache-2.0, 3,558★, pushed **today**) and `google-agentic-commerce/AP2`
+(Apache-2.0, 3,301★) are **both Google-co-developed and both live**, alongside Stripe/OpenAI's
+`agentic-commerce-protocol` (Apache-2.0, 1,617★). ⚠️ **Secondary sources disagree on whether AP2 and UCP are
+layers of one stack or competitors**; one says AP2 "works alongside" UCP. **The conflict is published, not
+resolved** — but the engagement consequence is the same either way: build the adapter, not the bet.
+
 ## 2026-12-17 — pass 57: two licence instruments, and the licence FAMILY decides which one can work
 
 **Measured 2026-12-17 over 15 licence files fetched as bytes from `raw.githubusercontent.com`.**

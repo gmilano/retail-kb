@@ -2981,3 +2981,36 @@ is the VALIDATION AND RECONCILIATION LAYER BESIDE IT.** That is a different pitc
 pretending otherwise would waste the first two weeks of an engagement.
 
 **Noise series #215.**
+
+---
+
+## Pass 58 (2026-12-17) — the customisable platform layer, re-graded by LICENCE FAMILY rather than by popularity
+
+**Noise series #296.** The question this section exists to answer is *"which real system can a studio put AI on
+top of, for this client, without a licensing problem?"* **Pass 58 re-grades the retail platform shelf by what the
+licence FILE says, because five of the nine gates this pass carried an API value that meant nothing.**
+
+| Platform | Repo | Licence (verified how) | ★ | Can a studio ship a CLOSED module on top? |
+|---|---|---|---|---|
+| **Medusa** | https://github.com/medusajs/medusa | **MIT — bytes, canonical 1,020 B** | 37,742 | ✅ **Yes, unconditionally.** API said `NOASSERTION`; the bytes say plain MIT. **The recommended default for agentic retail work.** |
+| **Bagisto** | https://github.com/bagisto/bagisto | **MIT — bytes, 1,020 B** | 28,562 | ✅ Yes. Laravel; multi-vendor marketplace built in |
+| **Sylius** | https://github.com/Sylius/Sylius | **MIT — bytes, 1,020 B** | 8,583 | ✅ Yes. Headless Symfony |
+| **Shopware 6** | https://github.com/shopware/shopware | **MIT — bytes, 1,020 B** | 3,490 | ✅ Yes |
+| **Saleor** | https://github.com/saleor/saleor | BSD-3-Clause — API only | 23,672 | ✅ Yes (permissive family), **bytes not read this pass** |
+| **Odoo** | https://github.com/odoo/odoo | **LGPL-3.0 — bytes (43,529 B)** | 56,544 | ⚠️ **Only across a LINKING boundary.** The full ERP/CRM/POS suite, and the linking exception is the whole reason a commercial module is possible at all |
+| **ERPNext** | https://github.com/frappe/erpnext | GPL-3.0 — API | 42,235 | ❌ **No.** Plain GPL, **no linking exception** — the contrast with Odoo is the single most load-bearing distinction on this shelf |
+| **Vendure** | https://github.com/vendurehq/vendure | **GPLv3 OR commercial — bytes (1,861 B)** | 8,655 | ❌ Not on the default licence. Open-core; closed work needs a signed Vendure Commercial Licence |
+| **nopCommerce** | https://github.com/nopSolutions/nopCommerce | **NPL v4.0 = AGPL-3.0 + badge rider — bytes (2,285 B)** | 10,194 | ❌ Network copyleft, **plus a "powered by nopCommerce" line required on every page** — a visible UI obligation |
+| **PrestaShop** | https://github.com/PrestaShop/PrestaShop | **OSL-3.0 (core) / AFL-3.0 (modules) — bytes: a 383-byte POINTER** | 9,283 | ⚠️ **Depends which subtree.** Modules are AFL-3.0 (permissive); the core is OSL-3.0 (copyleft). **One repo, two answers** |
+
+🥇 **The shelf splits cleanly into three tiers, and the tiers are NOT the popularity order.** Permissive and
+shippable: **Medusa, Bagisto, Sylius, Shopware, Saleor**. Conditional on architecture: **Odoo** (link, don't
+derive) and **PrestaShop** (module, not core). Off the table for closed work: **ERPNext, Vendure, nopCommerce**.
+📌 **The two largest projects on the shelf sit in different tiers — Odoo (56.5k★) is conditional and ERPNext
+(42.2k★) is excluded — so "pick the biggest" is not a strategy here, it is a coin flip on the client's
+commercial model.**
+
+🔴 **What this shelf does NOT contain: a price-gouging or emergency-pricing module.** None of the ten platforms
+ships one, and the plane's own seven repositories are all unlicensed and 0★. **A compliance-pricing capability on
+any of these platforms is NEW BUILD, not customisation** — which, on a permissive base like Medusa, is the
+cheaper of the two situations, because there is nothing to disentangle.

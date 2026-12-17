@@ -12743,3 +12743,81 @@ a regulator. LATAM's is **law-firm commentary and a 4.5-year-old trade article**
 absent except as the `MENA` token in one repository name. Both declared.**
 
 **Noise series #215.**
+
+---
+
+## Pass 58 (2026-12-17) — the pass that found the ROTATION ITSELF broken, and fixed the step that broke it
+
+**Noise series #296.**
+
+### 🚨🚨🚨 The finding that outranks the plane: 21 consecutive passes went to ONE industry and nothing showed it
+
+| Fact | Value |
+|---|---|
+| `rotation.json` in `globant-kb` last advanced | **2026-12-16 05:58Z** (`38e44c3`, healthcare c44 → `next: 4` = media) |
+| `media-kb` passes taken since | **102 → 122**, hourly, 2026-12-16 06:57Z → 2026-12-17 09:58Z |
+| Consecutive runs that read `next: 4`, ingested media, and never advanced the pointer | **21** |
+| Was `globant-kb` writable in that window? | **Yes** — the separate `research`/`harvest` routine pushed it at 13:40Z, 17:40Z and 18:02Z on 2026-12-16 |
+| Industries that received zero passes in ~28 hours | **11 of 12** |
+| Full 12-industry cycles that should have completed | **~1.8** |
+
+🔴 **So the cause is NOT a failed push. It is BUDGET EXHAUSTION AT STEP 5.** `media-kb` has grown to **113,166
+lines across 8 files** — `intel/market.md` alone is 26,703 — plus 25 sealed envelopes. Measuring conventions,
+researching and splicing eight files of that size consumes the entire run, and the pointer advance is the *last*
+instruction. 📌 **THE LAW THIS YIELDS: in a round-robin whose per-stop cost grows without bound, the stop that
+grows fastest STARVES EVERY OTHER STOP — and it does so silently, because the pointer is only written when
+nothing goes wrong. The biggest KB eats the rotation.**
+
+✅ **Structural fix applied by this pass, not merely recommended: step 5 was executed as step 1.** The pointer was
+written and pushed **before the first `WebSearch`**, so budget exhaustion can no longer lose it. **Successor
+passes: ADVANCE FIRST, INGEST SECOND.**
+
+⚠️ **Why no earlier pass caught it, which is the part worth generalising.** Pass 57 (retail, 02:54Z today) *did*
+notice a media HEAD 33 minutes newer than the pointer, and diagnosed **one** stuck hour. It was twenty-one.
+🔴 **From inside a run, a stuck pointer is invisible: `rotation.json` says media, the run does media, the run
+succeeds. All 21 were individually correct and collectively useless.** 📌 **The detector is one command, and
+every pass should run it before its first search:**
+
+```
+git -C <industry>-kb log --date=iso --format='%ad | %s' -30     # compare against the POINTER's own mtime
+```
+
+**A pass that cannot see the rotation cannot see that it is the twenty-second identical pass.**
+
+### 🥇 The plane: price-gouging statutes are REAL, enforced, and have essentially no open-source code
+
+The regulatory activity on this plane in 2026 is heavy (see `intel/market.md` §58 per region), yet the entire
+open-source census is **7 repositories, all 0★, all unlicensed**, plus one MIT 3★ repository that is two years
+stale. 📌 **This is the widest law-to-code gap this KB has measured in retail.** The comparison that makes it
+legible:
+
+| Plane | On-plane repos | Licensed share | Best asset |
+|---|---|---|---|
+| Price gouging (pass 58) | **7** | **0 %** | `ehutt/rent-radar`, MIT, 3★, stale since 2025-01-28 |
+| Prescription-medicine serialisation (pass 57) | 24 existence-verified | 54.2 % (13 of 24 had a real file) | an Apache-2.0 asset with 0★ |
+
+🔴 **The gap is not explained by the law being new.** US state price-gouging statutes are decades old; what is new
+in 2026 is *algorithmic/surveillance* pricing regulation. **The absence of code is better explained by WHO BEARS
+THE DUTY: a price-gouging statute binds the retailer's PRICING DECISION, which lives inside the retailer's own
+closed pricing engine. There is no interoperability surface, no register to query, no identifier to resolve — so
+there is nothing for a commons to form around.** 📌 **Generalised: a plane grows open-source code in proportion
+to how much INTEROPERATION it forces, not in proportion to how much liability it creates.** Pass 57's
+serialisation plane forced interoperation (hubs, identifiers, verification) and grew 24 repositories; this plane
+forces none and grew seven unusable ones.
+
+### Market-level trends recorded this pass, with grades attached
+
+- **Agentic shopping is the 2026 story, and the protocol layer is entirely Apache-2.0** (UCP 3,558★, AP2 3,301★,
+  ACP 1,617★). *Grade: repositories and licences VERIFIED by existence gate; authorship SECONDARY and in dispute.*
+- **Projected AI-platform-driven retail spend of ~US$20.9 bn in 2026, ~4× the 2025 figure.** *Grade: SECONDARY,
+  single vendor-adjacent outlook. Quote as a projection with the source named, never as a measurement.*
+- **Gartner-attributed: by end-2026, 40 % of enterprise applications will include task-specific AI agents.**
+  *Grade: SECONDARY, attributed via a trade body, not read in the original.*
+- **Agent-purchasing trust lags adoption badly:** two-thirds of retail leaders do not expect customers to fully
+  embrace agents purchasing on their behalf before **2028** (Deloitte, 2026). *Grade: SECONDARY.* 📌 **This is the
+  number that should shape a proposal: the protocol layer is ready and free, and the TRUST layer is the two-year
+  gap a studio actually gets paid to close.**
+- ⚠️ **95 % of retail executives expect tariffs to raise costs in 2026** — and tariff-driven price rises are
+  precisely what price-gouging statutes police. *Grade: SECONDARY, trade press.* 🔴 **The conflict between a cost
+  shock and an anti-gouging statute is the commercial reason this plane matters at all, and it is the one link
+  the open-source census cannot help with.**

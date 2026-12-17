@@ -9242,3 +9242,79 @@ rest of the programme.** 🔴 **It also has 0★, which is exactly why a star fl
 `intel/trends.md` §3, third consecutive pass on which the star floor is a death filter.**
 
 **Noise series #215.**
+
+---
+
+## Pattern P58 — the cost-justification evidence spine for retail pricing, wired from permissive parts only
+
+**Noise series #296.** Derived from pass 58's finding that the four regions ask **four different legal questions**
+(`intel/market.md` pass-58 cross-region addendum) but that **all four are answered by one underlying record.**
+
+### Why a pattern is needed at all here
+
+The on-plane open-source census is **seven repositories, all 0★, all unlicensed**, plus one MIT 3★ repository
+stale since 2025-01-28. 🔴 **There is nothing to fork.** But the *platform* and *protocol* layers underneath are
+almost entirely permissive, so the spine can be assembled without a single copyleft or unknown-licence
+dependency.
+
+### The recipe — every component existence-gated and licence-checked in pass 58
+
+| Layer | Component | Repo | Licence | Why this one |
+|---|---|---|---|---|
+| Commerce core | **Medusa** | https://github.com/medusajs/medusa | **MIT (bytes, 1,020 B)** | 37,742★, pushed 2026-12-17, agent-oriented by its own description. **MIT verified by bytes — the API says `NOASSERTION`, which would have excluded it** |
+| Agent↔merchant checkout | **UCP** | https://github.com/Universal-Commerce-Protocol/ucp | Apache-2.0 | 3,558★, pushed 2026-12-17; catalog + cart + checkout |
+| Merchant-side client | **Shopify `ucp-cli`** | https://github.com/Shopify/ucp-cli | MIT | The reference shopping skill — **do not hand-roll the merchant side** |
+| Payment authorisation | **AP2** | https://github.com/google-agentic-commerce/AP2 | Apache-2.0 | **Signed mandates record what the shopper actually authorised** — this is the artefact the EMEA Digital Fairness Act proposal would require |
+| Alternative checkout spec | **ACP** | https://github.com/agentic-commerce-protocol/agentic-commerce-protocol | Apache-2.0 | Stripe/OpenAI model; keep behind the same adapter as UCP |
+| Agent scaffolding | **`anthropics/commerce-agents`** | https://github.com/anthropics/commerce-agents | Apache-2.0 | 3,602★; covers the **merchant** agent, not just the shopper |
+| Agent runtime | **OpenAI Agents SDK** | https://github.com/openai/openai-agents-python | MIT | 31,319★, pushed 2026-12-17 |
+| Domain reference | **Agentic Retail Foundations** | https://github.com/gradient-divergence/agentic-retail-foundations | **MIT (bytes, 1,020 B)** | Worked retail-agent patterns to read before designing |
+| On-plane prior art | **`ehutt/rent-radar`** | https://github.com/ehutt/rent-radar | **MIT (bytes, 1,020 B)** | 🔴 **The ONLY licensed on-plane code in existence. 3★, stale since 2025-01-28. Read it, do not depend on it** |
+
+### How to wire it
+
+1. **Put the evidence spine UNDER the pricing engine, not beside it.** Every price change emits an immutable
+   record: SKU, jurisdiction, timestamp, prior price, new price, the **input costs that moved**, and the
+   model/rule version that proposed it. **This single record is what all four regional tests consume.**
+2. **Derive each region's answer from the spine, never store four of them:**
+   - **NA** → a numeric comparator against the state threshold (NY's **10 %** gross disparity) gated on an
+     **emergency-declaration** feed; output is a pass/fail with the cost justification attached.
+   - **LATAM** → a *"justa causa"* narrative generated from the same cost deltas, **always on**, because CDC
+     art. 39 needs no emergency and no dominance to bite.
+   - **APAC** → a **disclosure** artefact naming that a program made or substantially supported the decision —
+     Australia's duty has been live since **2026-12-10**.
+   - **EMEA** → **interface-honesty** assertions (no false scarcity countdown, no unavailable "from" price) plus,
+     under the DFA proposal, **the consumer's standing approval of what the agent may buy**, which is exactly an
+     **AP2 mandate**.
+3. **Adapter boundary over UCP *and* ACP, chosen at runtime.** 🔴 **Do not bet on a protocol.** Google ships both
+   AP2 and UCP; Stripe/OpenAI ship ACP; NVIDIA implements ACP. All are Apache-2.0, so carrying two costs code,
+   not licence fees. **The bet is the expensive thing; the adapter is the cheap thing.**
+4. **Keep the agent out of the price decision.** The agent explains, discloses and gathers approval; **the price
+   itself comes from a rule engine whose inputs are the recorded costs.** 📌 **This is not a purity argument — it
+   is the only arrangement in which the LATAM "just cause" question has an answer, because a model's weights are
+   not a cause.**
+
+### Licence hygiene this pattern enforces
+
+**Every component above is MIT or Apache-2.0.** Deliberately excluded, with the reason:
+
+| Excluded | Licence (bytes) | Why |
+|---|---|---|
+| ERPNext | GPL-3.0 | Plain GPL, **no linking exception** |
+| Vendure | GPLv3 **or** commercial | Default branch is GPLv3 |
+| nopCommerce | NPL v4.0 = AGPL-3.0 **+ "powered by nopCommerce" on every page** | Network copyleft **plus a visible UI obligation** |
+| PrestaShop | OSL-3.0 core / AFL-3.0 modules | **Answer depends on which subtree** — usable only as a module target |
+| Odoo | LGPL-3.0 | ✅ Usable, but **only across a linking boundary** — include deliberately, never incidentally |
+| `visa/trusted-agent-protocol` | `NOASSERTION`, **bytes not read** | **Unknown is not open.** Excluded until someone reads it |
+| All 7 `price gouging in:name` repos | **none** | No licence file on `main`/`master`/`develop` under six filenames |
+
+### 🔴 What this pattern does NOT solve, stated so a proposal cannot over-claim
+
+- **No open regulatory data exists in ANY region** (pass 58, four-for-four zeros). The emergency-declaration feed
+  and the threshold table in step 2 are **hand-maintained**, and that maintenance is a line item, not an afterthought.
+- **No primary gazette is reachable from this environment** (`403 connect_rejected` ×6), so **every threshold and
+  date the spine encodes must be verified by the client's counsel before it governs a real price.**
+- **The trust gap is not a software problem.** Two-thirds of retail leaders do not expect customers to fully
+  embrace agent purchasing before **2028**; **32 %** of APAC consumers will not share payment data with AI, and
+  **three in five** SEA users want final human confirmation. 📌 **Design for human confirmation as the default
+  path, not the fallback.**

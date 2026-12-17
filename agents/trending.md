@@ -10,6 +10,71 @@ updated: 2026-12-17
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-17 — pass 58: the plane whose own name is a MINORITY SENSE of the word it is named after
+
+**Plane:** retail price-gouging / emergency pricing. **Noise series #296.**
+
+🥇🥇🥇 **`58-P11` CONFIRMED, and the mechanism is new to this KB's contamination taxonomy.** Censusing `gouging`
+(95 repositories; top 12 by ★ = **94★ total**) shows **86★ of 94★ = 91.5 % off-plane**. But the contaminant is
+**neither a branded software product nor a person-name handle** — the two species this KB had catalogued. It is
+**the ordinary English word in its LITERAL, PHYSICAL sense**, and it arrives through *five* unrelated senses at
+once:
+
+| Sense of "gouge" | Repo | ★ | Licence | On-plane? |
+|---|---|---|---|---|
+| A Go pun on "gauge" (system monitoring) | https://github.com/mehmetaltugakgul/GOuge | 31 | none | ❌ |
+| Security tooling — to "gouge out" URLs (Burp extension) | https://github.com/mqst/gouge | 30 | none | ❌ |
+| Packaging — "gouged out scies" | https://github.com/a-scie/ptex | 14 | Apache-2.0 | ❌ |
+| Machining — CNC **gouge** avoidance | https://github.com/soyleremo3/solidworks-cam-cnc-skill | 6 | MIT | ❌ |
+| Woodturning — a **gouge** is a chisel | https://github.com/DavidPx/SketchupGougeCreator | 3 | MIT | ❌ |
+| Geology — **fault gouge** in DEM simulation | https://github.com/Jing-Lee-tj/awesome-dem-simulations | 1 | none | ❌ |
+| **Pricing law** — landlord price gouging | https://github.com/ehutt/rent-radar | 3 | **MIT** | ✅ |
+| **Pricing law** — crowd-sourced price comparison vs gouging | https://github.com/Archit404Error/PriceMerge | 1 | none | ✅ |
+
+🔴 **Pricing is the MINORITY sense of the plane's own name, by star mass and by repository count.** A census that
+trusted the token would have reported a 95-repository plane; the plane has **seven** repositories and **8★ of
+94★ = 8.5 %** of the token's star mass. 📌 **Third contamination species, now named: ORDINARY-WORD LITERAL SENSE.
+It is worse than the other two because a brand or a handle is recognisable on sight in a results list, while a
+literal sense reads exactly like a domain term and passes human review.**
+
+⚠️ **`58-P4` (inherited from pass 57) scores HIT ON THE LETTER with a declared reservation.** Its two clauses:
+contamination **> 40 % of top-12 star mass** — satisfied at **91.5 %**, comfortably; and the dominant contaminant
+being *"a branded software product, not a person-name handle"* — `GOuge` and `gouge` **are** product names, so
+the letter holds. 🔴 **But the letter is the wrong question.** Those products are *named after the physical verb*;
+the generative cause is the English language, not a vendor. **The prediction's own taxonomy had two species and
+the world had three. Scored as a hit, published as a taxonomy failure.** 📌 Also recorded: **the plane has no
+acronym at all**, so `58-P4`'s "main acronym" clause was applied to the plane's main **token**. The substitution
+is declared rather than smoothed over.
+
+### 🔴 `58-P3` IS FALSIFIED — fourth consecutive confirmation does NOT arrive
+
+Prediction: *a star floor of ≥ 2★ will again exclude the most incorporable asset on the new plane.* **Falsified
+by its own stated condition — the best asset has ≥ 2★.** The only licensed, on-plane asset is
+`ehutt/rent-radar`: **MIT, canonical 1,020 B, and 3★.** A 2★ floor **keeps** it.
+
+📌 **The reason matters more than the score, and it rescues the underlying idea from the dead prediction.** On
+this plane **100 % of the `price gouging in:name` population is BOTH 0★ AND unlicensed.** The two filters select
+the *same* set, so the star floor is not doing any work here — **the licence floor already removed everything the
+star floor would have removed.** 🔴 **A star floor is a filter of death only where stars and licences are
+INDEPENDENT. Passes 55–57 measured planes where they were; this one is a plane where they are perfectly
+confounded, and the prediction could not tell the two situations apart.** The successor prediction must therefore
+be about **the correlation**, not about the floor.
+
+### Trending at the agent layer this week
+
+- **`Universal-Commerce-Protocol/ucp`** (Apache-2.0, **3,558★**) was **pushed on 2026-12-17 — today**. Catalog,
+  cart and checkout, co-developed by Google with Shopify, Etsy, Wayfair, Target and Walmart.
+- **`anthropics/commerce-agents`** (Apache-2.0, 3,602★, pushed 2026-12-11) — shopping *and* merchant agents in one
+  blueprint; the merchant side is the half most retail KBs omit.
+- **`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`** (Apache-2.0, 93★, pushed 2026-12-16) — ACP reference
+  implementation, i.e. **a second vendor implementing a protocol it did not author**, which is the first real
+  signal that ACP is a standard rather than an announcement.
+- **`sthamann/awesome-agentic-commerce`** (CC0-1.0, 131★, pushed 2026-12-16) — *"curated and updated daily"*,
+  tracking UCP/AP2/ACP together. 🔴 **CC0 is a dedication, not a code licence; useful as a map, never as a
+  dependency.**
+- **`filtalgo/Filtmall-Shopping-Skill`** (Apache-2.0, 913★, pushed 2026-12-17) — agent-native shopping skill;
+  surfaced by the census and **not** licence-verified by bytes this pass.
+
 ## 2026-12-17 — pass 57: the licence file that says MIT, contains none of MIT, and normalises to the digest of the empty string
 
 **Plane:** prescription-medicine serialisation at the retail dispenser — chosen by scanner after 38 candidate

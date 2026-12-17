@@ -4305,3 +4305,74 @@ licence digest equal to `e3b0c44298fc` is a licence file with zero terms — a r
 as a frequency. One instance does not make a rate, and no rate is claimed.
 
 **Noise series #215.**
+
+---
+
+## Pass 58 (2026-12-17) — the agentic-commerce protocol layer is ENTIRELY permissive, and the plane named after a pricing crime has no licensed code at all
+
+**Noise series #296.** Plane: **retail price-gouging / emergency-pricing statutes**, nominated by pass 57 and
+**re-grepped before being believed** (standing obligation #3). Re-grep result in `compose/predictions_pass58.md` §1:
+the nomination survives, because the single `price gouging` hit in this repository is pass 57's own nomination
+sentence — **metatext, not census**.
+
+### 🥇 The finding a studio can actually sell: three competing agentic-commerce protocols, all three Apache-2.0
+
+Every protocol contending to be the checkout layer between a shopping agent and a merchant is **permissively
+licensed**. There is no proprietary-standard tax to pay at this layer, in any region, by anyone.
+
+| Agent / spec | Repo | Licence | ★ | Last push | What it actually is |
+|---|---|---|---|---|---|
+| Universal Commerce Protocol (UCP) | https://github.com/Universal-Commerce-Protocol/ucp | Apache-2.0 | 3558 | 2026-12-17 | Catalog-search, cart and checkout spec; co-developed by Google with Shopify, Etsy, Wayfair, Target and Walmart |
+| Agent Payments Protocol (AP2) | https://github.com/google-agentic-commerce/AP2 | Apache-2.0 | 3301 | 2026-06-17 | Google's payment-authorisation layer; signed "mandates" record what the shopper actually authorised |
+| Agentic Commerce Protocol (ACP) | https://github.com/agentic-commerce-protocol/agentic-commerce-protocol | Apache-2.0 | 1617 | 2026-07-18 | Stripe + OpenAI interaction model for agent↔business checkout |
+| Anthropic commerce agents | https://github.com/anthropics/commerce-agents | Apache-2.0 | 3602 | 2026-12-11 | Reference blueprint for building shopping and merchant agents |
+| UCP shopping skill (Shopify) | https://github.com/Shopify/ucp-cli | MIT | 84 | 2026-11-09 | A shopping skill for AI agents, powered by UCP — the merchant-side reference client |
+| Trusted Agentic Commerce Protocol | https://github.com/forter/trusted-agentic-commerce-protocol | MIT | 180 | 2026-12-02 | Authentication + data-encryption protocol for agent-to-merchant traffic |
+| Trusted Agent Protocol | https://github.com/visa/trusted-agent-protocol | NOASSERTION | 228 | 2025-10-28 | Visa's agent-trust standard — **licence NOT verified by bytes this pass; treat as unknown, not as open** |
+
+📌 **Why this is the headline and not a list.** On every plane this KB has censused, the expensive question is
+*"what will the client be forced to license?"*. Here the answer at the protocol layer is **nothing** — but the
+three specs **do not agree with each other**, and two of them come from the same vendor (Google ships both AP2
+and UCP). 🔴 **The risk on this plane is NOT licensing, it is STANDARDS WHIPSAW**, and that is a different
+engagement shape: the deliverable is an adapter boundary, not a protocol bet.
+
+⚠️ **Attribution conflict published, not averaged** (standing obligation #7): secondary sources disagree on who
+authored ACP — some say Stripe + OpenAI, Stripe's own documentation is reported as saying Stripe, OpenAI **and
+Meta**. The repository exists and is Apache-2.0; the authorship list is **secondary-sourced and in dispute**.
+
+### Retail-specific agents, existence-gated this pass
+
+| Agent | Repo | Licence | ★ | Last push | Description |
+|---|---|---|---|---|---|
+| NVIDIA Retail Shopping Assistant | https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant | Apache-2.0 | 113 | 2026-12-11 | AI blueprint for an in-store/online shopping assistant |
+| NVIDIA Retail Agentic Commerce | https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce | Apache-2.0 | 93 | 2026-12-16 | Reference implementation of ACP on NVIDIA's stack |
+| eCommerce Skills | https://github.com/nexscope-ai/eCommerce-Skills | MIT | 1722 | 2026-12-04 | Agent skills for product research and marketing |
+| Agentic Retail Foundations | https://github.com/gradient-divergence/agentic-retail-foundations | MIT | 27 | 2026-10-27 | Companion code for *Foundations of Agentic AI for Retail* |
+| Open Agents Builder | https://github.com/CatchTheTornado/open-agents-builder | MIT | 182 | 2025-12-08 | Builder UI for commerce-facing agents |
+| AI Cross-Border E-commerce Agent Toolkit | https://github.com/heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit | MIT | 1630 | 2026-10-18 | 跨境电商 — seven reusable agent workflows for cross-border retail ops (APAC-authored) |
+| Spring AI cross-border customer service | https://github.com/RyanCoreAI/spring-ai-crossborder-customer-service | MIT | 35 | 2026-11-14 | Multilingual customer-service agent platform |
+
+**Seven retail agents and seven protocol/blueprint assets, all existence-gated via `search/repositories`
+`repo:owner/name` this pass.** All licences in the two tables above are from the GitHub API **except** where this
+pass read the bytes (see `repos/foundations.md` §58); `visa/trusted-agent-protocol` is flagged precisely because
+its API value is `NOASSERTION` and this pass did **not** read it.
+
+### 🔴 The on-plane census: seven repositories, zero stars, zero licences
+
+`price gouging in:name` → **7 repositories. Every one has 0★. Every one has no licence file.**
+
+| Repo | Licence | ★ | Last push | Note |
+|---|---|---|---|---|
+| https://github.com/AsmiBasnet/Price-Gouging-Fraud-Detection-Project | none | 0 | 2026-05-22 | Self-described "comprehensive, legally-grounded implementation" — the most substantial on-plane artefact, and **unusable**: no `LICENSE` on `main`, `master` or `develop` under six filenames |
+| https://github.com/laurenchenarides/price_gouging | none | 0 | 2026-11-06 | Most recently pushed on-plane repo; no description, no licence |
+| https://github.com/tavishk/price-gouging | none | 0 | 2020-04-11 | MATLAB simulation of a price-gouging scenario |
+| https://github.com/zrosen3/Price-Gouging-Senior-Thesis | none | 0 | 2022-05-21 | Senior thesis on the effect of price-gouging laws |
+| https://github.com/adixit509/Real-Estate-Price-Gouging-Check | none | 0 | 2023-09-02 | Real-estate gouging check |
+| https://github.com/MallikarjunReddy1818/2025_Spring_LA_PriceGouging_Analysis2 | none | 0 | 2025-05-05 | Coursework analysis |
+| https://github.com/Rohithvarma653/2025_Spring_LA_Price_Gouging_Analysis | none | 0 | 2025-05-05 | Coursework analysis, same cohort as the row above |
+
+📌 **The one on-plane asset that IS incorporable is not in that table, because it is not named after the plane:**
+**https://github.com/ehutt/rent-radar** — **MIT**, **3★**, last push 2025-01-28, *"a tool to detect and report
+landlord price gouging"*. Its `LICENSE` was read as bytes this pass: **canonical MIT, `fe2a9817987f` / 1,020 B**.
+🔴 **It is also two years stale.** The honest sentence for a proposal is: *the only licensed code on this plane is
+one 3★ repository that nobody has touched since January 2025.*

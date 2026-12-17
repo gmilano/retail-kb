@@ -5748,3 +5748,93 @@ difference is explained by who writes here:** this plane's permissive repos are 
 shipping to PyPI and npm, not by students.
 
 **Noise series #215.**
+
+---
+
+## Pass 58 (2026-12-17) — §58: five `NOASSERTION` repositories, five DIFFERENT legal realities, and the word "NOASSERTION" predicted none of them
+
+**Noise series #296.** Standing obligation #5: *read the actual licence bytes; the API field is wrong in both
+directions.* This pass read **21 licence files as bytes** from `raw.githubusercontent.com`, across `main`,
+`master` and `develop` and six filenames. Media pass 122 titled the problem (*"NOASSERTION meaning eight things
+and 'unlicensed' none"*). **This pass gives it a controlled denominator in a different industry.**
+
+### 🥇🥇🥇 The correction table — every row verified by bytes this pass
+
+| Repo | API `license.spdx_id` | **Bytes say** | Raw B | Why the difference decides the engagement |
+|---|---|---|---|---|
+| https://github.com/odoo/odoo | `NOASSERTION` | **LGPL-3.0** (+ full GPL text appended) | 43,529 | LGPL is copyleft **with a linking boundary**. A proprietary Odoo module that links rather than derives is viable; the same module against a plain-GPL core is not. **The API value hides the single most important architectural fact about the largest open ERP on earth.** |
+| https://github.com/medusajs/medusa | `NOASSERTION` | **MIT — canonical, `fe2a9817987f` / 1,020 B** | 1,075 | 🥇 **The most permissive major commerce platform in the census is mislabelled as unknown.** 37,742★, pushed 2026-12-17, and its own description already says *"for agents"*. **This is the single best commerce foundation a studio can build proprietary work on, and metadata alone would have excluded it.** |
+| https://github.com/nopSolutions/nopCommerce | `NOASSERTION` | **nopCommerce Public License v4.0 ("NPL")** = AGPL-3.0 **plus a mandatory "powered by nopCommerce" line on every single page** | 2,285 | A **non-OSI branding rider** bolted onto network copyleft. The badge requirement is a *client-visible UI obligation*, which is a design constraint, not a legal footnote. |
+| https://github.com/PrestaShop/PrestaShop | `NOASSERTION` | **A 383-byte POINTER. Not a licence at all** — it states Core = **OSL-3.0**, Modules = **AFL-3.0**, and redirects to `/docs/licenses/LICENSE.txt` | 383 | 🔴 **One repository, TWO licences, split by which part of the tree you touch** — and the `LICENSE.md` contains neither of them. Normalised `b2ef588ff885` / 379 B. |
+| https://github.com/vendurehq/vendure | `NOASSERTION` | **Dual: GPLv3 (Community Edition) OR Vendure Commercial Licence** | 1,861 | Open-core. The default, absent a signed commercial agreement, is **GPLv3** — the one outcome an agency building a closed storefront cannot ship. Normalised `af712d2c62f3` / 1,845 B. |
+
+🔴 **FIVE repositories carried the identical API value and NOT ONE of the five meant the same thing as another:**
+weak copyleft with a linking exception; plain MIT; network copyleft plus a branding rider; a routing file naming
+two licences for two subtrees; and a commercial dual-licence. **"NOASSERTION" is not a licence state. It is the
+API declining to answer, and the five answers behind it range from maximally permissive to commercially
+unusable.** 📌 **Operational rule, now evidenced in three industries: a licence column built from
+`license.spdx_id` is not a licence column. For any asset a proposal actually depends on, the bytes are the only
+source — and the cost is one `curl` per repository.**
+
+### 🥇🥇 `58-P1` CONFIRMED and strengthened: MIT normalises to 1,020 B — 17 of 17, on a new plane, re-measured
+
+Run with this KB's **own committed** instrument `compose/pass57_mitnorm.py` (standard library only, no network,
+no third-party code executed):
+
+```
+fe2a9817987f / 1020 B   x17      raw range 1,050 – 1,109 B
+```
+
+**All seventeen:** `bagisto/bagisto` · `shopware/shopware` · `Sylius/Sylius` · `medusajs/medusa` ·
+`nexscope-ai/eCommerce-Skills` · `gradient-divergence/agentic-retail-foundations` ·
+`CatchTheTornado/open-agents-builder` · `ehutt/rent-radar` · `ashishpatel26/500-AI-Agents-Projects` ·
+`tomlin7/ecommerce-chatbot` · `Alif1642/retail-demand-forecasting-inventory` ·
+`xjli360/awesome-design-md-ecommerce` · `RyanCoreAI/spring-ai-crossborder-customer-service` ·
+`heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit` · `itsjwill/humanizer-x` ·
+`DavidPx/SketchupGougeCreator` · `soyleremo3/solidworks-cam-cnc-skill`.
+
+📌 **The tally across the fleet is now 36 MIT files at ONE normalised length, in three industries and four
+planes:** healthcare pass 44 (7/7), retail pass 57 (12/12, prescription-medicine serialisation), retail pass 58
+(17/17, commerce platforms + agents). 🔴 **Re-measured, never inherited** — pass 56 obligation #10 — and the
+digest prefix matches pass 57's **exactly**, because the instrument is byte-identical, which is what makes this
+an out-of-sample replication rather than a restatement.
+
+### 🔴 `58-P2` IS FALSIFIED, and the denominator is declared
+
+Prediction: *at least one further repository on a new plane will normalise to `e3b0c44298fc`* — the empty-terms
+licence file, `sha256("")`, pass 57's fourth licence state. **Falsified by its own stated condition: zero such
+files across ≥ 20 licence files read as bytes. This pass read 21 and found ZERO.** Distinct normalised values
+observed: `fe2a9817987f` ×17, plus the four unrecognised singletons in the correction table. 📌 **The
+115-byte empty-MIT file of pass 57 does not generalise: it was a one-repository defect, not a population
+feature. One pass is not a rate.**
+
+### Foundational commerce platforms — existence-gated and licence-checked
+
+| Platform | Repo | Licence (source) | ★ | Last push | Fit |
+|---|---|---|---|---|---|
+| Medusa | https://github.com/medusajs/medusa | **MIT (bytes)** | 37,742 | 2026-12-17 | Headless commerce, agent-oriented by its own description — **the permissive default** |
+| Odoo | https://github.com/odoo/odoo | **LGPL-3.0 (bytes)** | 56,544 | 2026-12-17 | Full ERP/CRM/POS suite; linking boundary makes proprietary modules viable |
+| Bagisto | https://github.com/bagisto/bagisto | **MIT (bytes, 1,020 B)** | 28,562 | 2026-12-17 | Laravel e-commerce + multi-vendor marketplace |
+| Saleor | https://github.com/saleor/saleor | BSD-3-Clause (API) | 23,672 | 2026-12-17 | GraphQL-native headless core |
+| Spree | https://github.com/spree/spree | BSD-3-Clause (API) | 15,899 | 2026-12-17 | DTC, B2B and marketplace Rails platform |
+| Sylius | https://github.com/Sylius/Sylius | **MIT (bytes, 1,020 B)** | 8,583 | 2026-12-17 | Headless PHP/Symfony commerce |
+| Solidus | https://github.com/solidusio/solidus | BSD-3-Clause (API) | 5,352 | 2026-12-16 | Rails commerce framework, Spree fork lineage |
+| Shopware 6 | https://github.com/shopware/shopware | **MIT (bytes, 1,020 B)** | 3,490 | 2026-12-17 | Symfony-based open commerce platform |
+| ERPNext | https://github.com/frappe/erpnext | GPL-3.0 (API) | 42,235 | 2026-12-17 | Full ERP; **plain GPL — no linking exception, unlike Odoo** |
+
+**Nine foundations, all existence-gated this pass.** Four had their bytes read; the five marked *(API)* did not,
+and are labelled as API-sourced **on purpose** rather than silently promoted to verified.
+
+### ⚠️ Two gates returned ABSENT, and one of them is an organisation rename
+
+- **`vendure-ecommerce/vendure` → ABSENT.** The project lives at **`vendurehq/vendure`** (8,655★). The old
+  `owner` no longer resolves. 📌 **A stale owner is indistinguishable from a deleted project through the
+  existence gate, and this is the second mechanism this KB has found that turns a correct URL into a 404 without
+  anyone deleting anything** — the first being plain renames. **Gate by `repo:owner/name` and treat ABSENT as
+  "re-find it", never as "it is gone".**
+- **`openMF/mifosx` → ABSENT** (Mifos X; not pursued further this pass — off-plane for retail).
+- **`stripe/agent-toolkit` → ABSENT** under that exact path, despite Stripe being a named ACP author. **Declared
+  as a gap rather than replaced with a guess.**
+- **`apache/ofbiz` resolves (804★, Apache-2.0) but its last push is 2020-04-27** and its own description says
+  development moved to `ofbiz-framework`. 🔴 **A six-year-old HEAD on a repository that still answers the
+  existence gate: the gate proves existence, never liveness.**

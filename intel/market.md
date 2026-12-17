@@ -2415,6 +2415,61 @@ a hard 48-hour response obligation.
 
 🔴 **Canada: ABSENT. No Canadian artefact, regulation or player surfaced on this plane in any probe. Declared.**
 
+### Pass 58 addendum — North America: the only region with a DEDICATED instrument, and it is thirty states deep with no machine-readable anything
+
+**Noise series #296.** 🔴 **Every date and threshold below is SECONDARY-SOURCED.** `www.fda.gov`, `ag.ny.gov` and
+`oag.ca.gov` were all refused with **`403 connect_rejected`** by this session's network policy (see
+`repos/trending.md` pass 58) — no claim here was read in a primary gazette, and none can be from this environment.
+
+**The dedicated instrument — what makes this region structurally different.** There is **no general nationwide
+US price-gouging statute**; the duty lives in **state** law, typically triggered by a declared emergency.
+
+| Instrument | Reported content | Grade |
+|---|---|---|
+| **New York** — 13 N.Y.C.R.R. § 600.7, AG rule | A **10 % gross-disparity threshold** for essential goods during an emergency — a *numeric* trigger, which is rare | Secondary; the adoption PDF exists at `ag.ny.gov` but is **unreachable from here** |
+| **DOJ + FTC letter to state AGs** (2026) | Urged states to investigate and, where appropriate, sue retailers under antitrust, consumer-protection **and price-gouging** laws; focused on **retail gasoline** | Secondary (law-firm alert) |
+| **Indiana AG** | Complaints produced **30 formal price-gouging investigations** | Secondary (trade/news) |
+| **Georgia + Indiana AGs** | Warned retailers against pocketing temporary **gas-tax suspension** savings | Secondary |
+| **FTC + 30 state AGs v. Dollar General** | Alleges checkout prices routinely exceeded shelf-advertised prices | ⚠️ **Weakest source in this block** — a low-established site. **Flagged, not relied on** |
+
+**The 2026 layer on top: algorithmic / "surveillance" pricing, which is a different duty from gouging.**
+
+| Jurisdiction | Reported measure | Status (secondary, and sources CONFLICT) |
+|---|---|---|
+| **Maryland** | Grocery/retail personalized-pricing ban | **Enacted** — signed 2026-06-04, effective 2026-10-01 |
+| **New Jersey** | **Fair Price Protection Act** — personalized algorithmic pricing by retail food stores unlawful under the Consumer Fraud Act | **Enacted** — signed 2026-07-23 |
+| **Connecticut** | Bars retailers and third-party food-delivery services from personalized pricing, with carve-outs for retention discounts, cost-based differences and generally available discount programmes | **Enacted** 2026 |
+| **New York** | **One Fair Price Act** — bans using personal data to tailor or inflate individual prices | ⚠️ **DISPUTED.** One source: signed 2026-06-17. Another describes a similar bill as still only **proposed**. **Published as a conflict, NOT averaged** |
+| **California** | **AB 2564** would prohibit surveillance pricing outright, civil penalties up to **$12,500 per violation**; separately the **AG opened a sweep** of grocery, retail, hotel and travel on a CCPA theory | Bill status secondary; the sweep is reported as active |
+| **Federal** | **No enacted statute.** House Oversight inquiry opened 2026-03; Energy & Commerce Democrats 2026-05; FTC reported to be examining Instacart's AI pricing | Secondary |
+
+**Scale:** more than **40 surveillance-pricing bills pending across 24+ states** as of late July 2026.
+
+🔴 **`58-P9` — the open-data verdict, and its limit stated honestly.** No regulator on this plane was found to
+publish enforcement actions as a documented machine-readable dataset; what exists is press releases, PDFs and
+third-party trackers. 📌 **But this pass could NOT independently verify the absence, because every regulator
+domain is network-refused from here. Scored as SUPPORTED BY SECONDARY EVIDENCE, NOT VERIFIED — an absence
+asserted from blocked sources is not a measured zero, and this KB has been burned before by treating one as the
+other.**
+
+**What the region HAS and HAS NOT, for `58-P5`:**
+
+- ✅ **Regulator instrument** — the densest on earth on this plane (50 state regimes + a numeric NY threshold).
+- ✅ **Code** — such as it is: `ehutt/rent-radar` (MIT, 3★) and `Archit404Error/PriceMerge` (unlicensed, 1★) are
+  both US-focused. **Two repositories, one licensed, both effectively abandoned.**
+- ❌ **Open data** — none found, and not verifiable from here.
+
+⚠️ **Canada is ABSENT from this block, and that is a declared gap, not coverage.** No Canadian price-gouging or
+algorithmic-pricing instrument surfaced in this pass's searches. 🔴 **Fourth consecutive fleet pass in which
+Canada goes unrepresented in a North America block — at this point the gap is a property of the SEARCH
+VOCABULARY, not of Canada, and a successor pass should census in `Competition Bureau` / `Loi sur la concurrence`
+terms rather than in US statute words.**
+
+📌 **Engagement shape for NA:** the client is a multi-state retailer whose pricing engine must prove, per SKU per
+jurisdiction per emergency declaration, that a price movement had a cost justification. **The deliverable is an
+evidence trail, and nothing open-source exists to start from — but the statutes supply the acceptance criteria
+for free.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5150,6 +5205,45 @@ has an unacceptable false-positive rate converts an AI pitch from speculative to
 the gap matters, because the false-alert claim above is qualitative and the numbers that would size it live in
 EMVO annual reports and Commission implementation reports that this environment cannot reach.
 
+### Pass 58 addendum — EMEA: the region with NO instrument of this name, and `58-P10` confirmed on exactly that point
+
+**Noise series #296.** 🔴 `eur-lex.europa.eu` refused with **`403 connect_rejected`**; **nothing below was read in
+the Official Journal** and no pass can read it from this environment.
+
+🥇 **`58-P10` IS CONFIRMED, and this block is the half that confirms it.** The prediction: *North America will
+regulate by a dedicated price-gouging statute; EMEA by general unfair-commercial-practices / excessive-pricing
+law with no instrument of that name.* **There is no EU "price-gouging" instrument.** The duty is assembled from
+general law:
+
+| Instrument | How it reaches retail pricing | Grade |
+|---|---|---|
+| **Unfair Commercial Practices Directive (UCPD) 2005/29/EC** | Dynamic pricing is **inherently lawful**; it breaches the UCPD when algorithms **engineer false scarcity countdowns** or advertise attractive "starting" prices unavailable at checkout | Secondary (law-firm/Lexology commentary) |
+| **Article 102(a) TFEU — excessive pricing** | Automated price surges can be challenged as **excessive pricing** by a dominant undertaking. 🔴 **Requires DOMINANCE — so it reaches almost no retailer**, which is precisely why it is not a gouging statute | Secondary (Freshfields) |
+| **Digital Fairness Act** | **PROPOSAL, not law** (Nov 2026 commentary). Targets dark patterns, **personalized ads and prices**, drip pricing, in-game spending, addictive design, subscriptions — **and traders offering AI systems that buy on a consumer's behalf, requiring the consumer to approve which purchases need sign-off** | Secondary; ⚠️ **a proposal, and must be checked against the Official Journal before it enters any contract** |
+| **CPC Network sweep on misleading prices** | Reported **concluded in March 2026** | Secondary |
+| **DSA / DMA / AI Act** | Named as additional limits on algorithmic pricing | Secondary |
+| **Poland — UOKiK** | Reported to treat algorithmic pricing that **cannot be explained to a consumer** as an unfair commercial practice | ⚠️ **Vendor-blog sourced. Weakest row here; flagged, not relied on** |
+
+🥇🥇 **The Digital Fairness Act clause that actually matters to an AI studio, and it is not the pricing clause.**
+The reported requirement that **a consumer must approve which purchases an agent may make on their behalf** is a
+*product* requirement for agentic commerce, not a pricing rule. 📌 **It converts the "trust layer" that Deloitte
+measures as a two-year adoption gap into a LEGAL PRECONDITION in this region** — and it maps directly onto AP2's
+signed-mandate design (`google-agentic-commerce/AP2`, Apache-2.0). 🔴 **So EMEA is the region where the
+agentic-commerce protocol stack has a regulatory REASON to be adopted, rather than a commercial one — which is a
+far stronger pitch, and it rests on a PROPOSAL that may still change.**
+
+**What the region HAS and HAS NOT, for `58-P5`:**
+
+- ✅ **Regulator instrument** — but *general*, not dedicated, and the competition-law route needs dominance.
+- ❌ **Code** — **zero** EMEA-attributed repositories on this plane in this pass's census.
+- ❌ **Open data** — none found.
+
+⚠️ **Attribution limit declared** (standing obligation #8): no repository in the 7-strong on-plane census carries
+a documented EMEA affiliation, and `gh api users/{login}` remains **denied** in this environment, so **no repo
+was placed by owner profile.** An EMEA zero here is a zero *in English-language, US-statute vocabulary*; a
+successor pass should census in `pratiques commerciales déloyales`, `Preistreiberei` and `prezzi eccessivi`
+before calling it empty.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7762,6 +7856,56 @@ requirements through **2030**. A 2026 tracker puts **30 markets** worldwide with
 
 🔴 **Japan and South Korea produced nothing on this plane in any probe. Declared, and it is a surprising zero** —
 both are large, highly regulated pharmaceutical markets. **Noted as a gap, not explained.**
+
+### Pass 58 addendum — APAC: the region that WINS adoption outright and has no price-gouging instrument at all
+
+**Noise series #296.** All figures secondary; the brand-commissioned surveys are labelled as such.
+
+🥇 **This region leads the world on the thing the plane is adjacent to — agentic shopping — while being absent
+from the plane itself.** Reported consumer use of AI assistants for shopping (Adyen 2026 surveys, **brand-
+commissioned**): **Hong Kong 74 %**, **Singapore 72 %**, **Australia 64 %**.
+
+| Actor | Move | Date | Grade |
+|---|---|---|---|
+| **Lazada** | Shopping agents launched; `Lazzie` pilot reported to lift orders **+42 %** | Oct 2025 | Secondary, vendor-reported |
+| **Grab** | Agent turning photos, voice notes and lists into merchant baskets | Apr 2026 | Secondary |
+| **Mastercard + DBS + UOB** | First live **authenticated agentic transaction**, in Singapore | Mar 2026 | Secondary |
+| **DBS** | First Asia-Pacific issuer piloting **Visa Intelligent Commerce** | Feb 2026 | Secondary |
+| **FairPrice Group (SG)** | Google Cloud "Store of Tomorrow"; smart carts with a Gemini-based assistant | 2026 | Secondary |
+| **CP Axtra (TH)** | Shifting the **20-million-member** My Lotus's scheme to automated personalisation | Jul 2026 | Secondary |
+
+**Platform concentration is the structural fact a studio must design around:** **Shopee, TikTok Shop (incl.
+Tokopedia) and Lazada together hold ~98.8 % of platform e-commerce** in Southeast Asia. 🔴 **At that
+concentration the integration target is not "the client's storefront", it is three marketplace APIs — which is
+the opposite of the EMEA and NA engagement shape, where the client owns the checkout.**
+
+**Regulation — governance of automated decisions, NOT of price levels:**
+
+| Jurisdiction | Measure | In force |
+|---|---|---|
+| **Australia** | Organisations must **disclose in their privacy policies** when computer programs make or substantially support decisions about individuals | **from 2026-12-10** — i.e. **seven days ago** |
+| **Singapore** | **Model AI Governance Framework for Agentic AI** — keeps organisations accountable for what their agents do | 2026 |
+| **Vietnam** | Personal data law | Jan 2026 |
+| **Malaysia** | Cross-border transfer guidelines issued | 2026 |
+| **Indonesia** | Implementing regulation | **Jan 2027** (not yet) |
+
+🔴 **Not one of these is a price-gouging or excessive-pricing instrument.** The region regulates *how the decision
+is made and disclosed*, not *how high the price may go*. 📌 **Which means the APAC version of this engagement is an
+EXPLAINABILITY deliverable, not a threshold-compliance deliverable — and Australia's 10 December 2026 disclosure
+duty is the nearest live obligation in the world to "your pricing agent must be explainable in writing".**
+
+**Trust is the brake, and it is measured:** **32 % of APAC consumers** are reluctant to share personal or payment
+information with AI (Visa), and **three in five** Southeast Asian users prefer **final human confirmation** for
+high-value purchases.
+
+**What the region HAS and HAS NOT, for `58-P5`:**
+
+- ❌ **Regulator instrument on this plane** — none. Adjacent AI-governance instruments only.
+- ⚠️ **Code** — `heqiangdiao-wq/AI-Cross-Border-Ecommerce-Agent-Toolkit` (MIT, 1,630★) is **Chinese-language,
+  cross-border retail ops** and on the *commerce* plane, not the pricing-law plane. **Placed by README language
+  only, which this KB grades as the WEAKEST attribution route** (healthcare 44: a regulatory term names a
+  jurisdiction, a language does not). **Declared as weak, not counted as a placement.**
+- ❌ **Open data** — none found.
 
 ### LATAM
 
@@ -10586,6 +10730,58 @@ consumers using AI assistants during purchase at **42 %, up from 15 %** a year e
 Cloud/R/GA study finds most Latin American e-commerce platforms show **critical gaps in performance and AI
 adoption**, naming retail, **pharmacy** and supermarket among the constrained sectors. 🔴 **Law-firm notes,
 vendor reports and trade press — no primary gazette was reachable from this environment.**
+
+### Pass 58 addendum — LATAM: the region whose instrument is the OLDEST and most general, and the only one that names the ACT rather than the threshold
+
+**Noise series #296.** 🔴 `www.gov.br` and `www.profeco.gob.mx` both refused with **`403 connect_rejected`**.
+**No Brazilian or Mexican primary source was read.** Statute numbers below come from Brazilian press and
+legislative-tracking sites and **must be checked against the Câmara's own text before contractual use.**
+
+🥇 **Brazil has the instrument this whole plane is about, and it has had it since 1990.** The **Código de Defesa
+do Consumidor, art. 39** prohibits, as an abusive practice, *"elevar sem justa causa o preço de produtos ou
+serviços"* — **raising the price of products or services without just cause.** 📌 **This is categorically
+different from both the other regions: NA sets a NUMERIC THRESHOLD during a declared EMERGENCY; EMEA requires
+DOMINANCE; Brazil requires neither — it asks only whether there was JUST CAUSE, at any time, for any supplier.**
+🔴 **For an AI pricing system that is the broadest and most dangerous of the three tests, because "just cause" is
+exactly the thing a model cannot produce and a cost-justification audit trail can.**
+
+| Instrument | Content | Status / grade |
+|---|---|---|
+| **CDC art. 39 (Brazil)** | Abusive practice to raise prices **without just cause**; also reaches exploitation of consumer vulnerability and lack of transparency | **In force since 1990.** Secondary commentary |
+| **PL 1.309/2026 (Brazil)** | Limits on **algorithmic pricing of essential goods**; a consumer right **to opt out of pricing systems based on personal data** | ⚠️ **BILL, not law** |
+| **PL 682/2026 (Brazil)** | Transport apps must disclose, **before confirmation**, the base fare **and the multiplier applied** | ⚠️ **BILL, not law** |
+| **Procon-SP position** | Differentiating price by consumer profile contravenes CDC principles, **especially without transparency** | Secondary |
+| **Procon-SP / Procon-RJ actions** | Notified **Uber and 99** over sudden surge increases | Secondary |
+| **Procon-DF + MPDFT** | Investigating hotel rate increases during the presidential inauguration; **ABIH-DF defends dynamic pricing as legitimate** | Secondary. 📌 **Published WITH the industry's counter-position, because the dispute is the finding** |
+| **Procon (PlayStation dynamic pricing)** | Called dynamic price testing an *"prática abusiva"* | Secondary, weak source |
+| **Brazil PL 2338/2023 (AI bill)** | Passed Senate Dec 2024, **still stalled in the Chamber** as of Jun 2026; penalties up to **BRL 50 m or 2 % of turnover** | ⚠️ Bill. 🔴 **Meanwhile LGPD + CDC + Marco Civil already apply to AI systems regardless of whether it passes** |
+| **Mexico** | **No AI-specific law.** Senate reviewing a multiparty bill of **223 articles across 14 titles**, creating a national AI authority within 90 days of publication | ⚠️ Bill |
+
+⚠️ **The general rule, stated the way a proposal should state it:** dynamic pricing in Brazil is **permitted as a
+market strategy** provided it is **clear, objective and disclosed to the consumer in advance**. **The violation is
+the opacity, not the variation.** 📌 **That single sentence is the acceptance criterion for a LATAM pricing-agent
+engagement, and it is more actionable than any NA threshold, because it tells you what to BUILD — disclosure
+surfaces — rather than what to avoid.**
+
+**Adoption:** retail is a leading LATAM AI sector, with recommendation personalization, **dynamic pricing
+optimization** and demand forecasting named as the main drivers. ⚠️ A vendor-style source claims retailers with
+integrated AI report a **15–25 % increase in average ticket size** — **single-source, treat as marketing.** More
+usefully: **fewer than a third of enterprise pilots reach measurable P&L impact**, and **Brazil and Mexico
+concentrate the bulk of absolute spend.** 🔴 **One source consulted contained an unresolved `[VERIFY...]`
+placeholder where its CAGR should be; that figure is EXCLUDED rather than quoted.**
+
+**`58-P7` — scored UNDECIDED, exactly as the prediction's own branch requires.** The prediction was *LATAM's
+artefacts on the new plane will again be majority-unlicensed*, with a declared branch: **"no LATAM artefacts at
+all is NOT a hit — it is UNDECIDED."** 🔴 **The on-plane census has SEVEN repositories and not one carries a
+documented LATAM affiliation**, so the denominator is empty. **UNDECIDED. An absent LATAM is not a
+confirmation**, and this KB will not convert an empty set into a win.
+
+**What the region HAS and HAS NOT, for `58-P5`:**
+
+- ✅ **Regulator instrument** — the broadest of the four regions (CDC art. 39, no emergency and no dominance
+  trigger), plus active Procon enforcement.
+- ❌ **Code** — zero LATAM-attributed repositories on this plane.
+- ❌ **Open data** — none found; PROFECO and gov.br both network-refused.
 
 ## Globant positioning
 
@@ -13892,3 +14088,58 @@ pharmacy dispensing platform (none), and EMVS decommissioning statistics (none f
 notifying them would be a real action toward a third party requiring a person's approval; **nobody is watching
 live, so it is declared and NOT taken — eighteenth consecutive pass in this fleet.** The same applies to the ten
 unlicensed repositories.
+
+---
+
+## Citability & gaps — pass 58 addendum: `58-P5` confirmed, and the three regions hold three DIFFERENT LEGAL TESTS
+
+**Noise series #296.**
+
+🥇🥇🥇 **`58-P5` IS CONFIRMED: no region holds code + open data + a regulator-published instrument.** The matrix,
+assembled from the four regional blocks above:
+
+| Region | Regulator instrument | Open-source code on-plane | Regulator open data |
+|---|---|---|---|
+| **North America** | ✅ Densest on earth — 50 state regimes, NY's numeric **10 %** threshold, 40+ surveillance-pricing bills in 24+ states | ⚠️ **Two repos, one licensed** (`ehutt/rent-radar` MIT 3★; `Archit404Error/PriceMerge` unlicensed 1★), both stale | ❌ None found (**and NOT verifiable — every regulator domain network-refused**) |
+| **EMEA** | ✅ But **general**, not dedicated: UCPD + Art 102(a) TFEU (needs dominance) + Digital Fairness Act **proposal** | ❌ Zero | ❌ None found |
+| **APAC** | ❌ **No price instrument at all** — only AI-governance duties (Australia's ADM disclosure, live since 2026-12-10) | ⚠️ One commerce-plane repo, placed by **README language only = weakest route**, so not counted | ❌ None found |
+| **LATAM** | ✅ **Broadest test on earth** — CDC art. 39, *no* emergency and *no* dominance trigger; active Procon enforcement | ❌ Zero | ❌ None found |
+
+🔴 **Four regions, FOUR zeros in the open-data column, and this is the first plane in this KB where a column is
+empty for every region.** 📌 **The reason is the same reason the plane has no code (see `intel/trends.md` pass 58):
+a pricing-conduct duty creates no register, no identifier and no interoperation surface. There is nothing for a
+regulator to publish and nothing for a commons to form around.**
+
+### 🥇🥇 The finding that reframes the plane: this is not one law in four places, it is FOUR DIFFERENT TESTS
+
+| Region | The legal question actually asked | What an AI system must therefore produce |
+|---|---|---|
+| **North America** | *Did the price exceed a threshold during a declared emergency?* | A **per-SKU, per-jurisdiction, per-declaration** cost-justification trail with a numeric comparison |
+| **EMEA** | *Is the trader dominant, or did the interface mislead?* | **Interface honesty** evidence — no false scarcity, no unavailable "from" prices — and, under the DFA proposal, **explicit consumer approval of what an agent may buy** |
+| **APAC** | *Can you disclose that a program made this decision?* | An **explainability + disclosure** artefact, per Australia's duty live since 2026-12-10 |
+| **LATAM** | *Was there JUST CAUSE, and was it transparent?* | A **justification record at all times** — no emergency and no dominance needed to trigger the duty |
+
+📌 **This is why a global retailer cannot buy one compliance feature.** The NA test is arithmetic, the EMEA test is
+about interface design, the APAC test is about disclosure, and the LATAM test is about justification. **A single
+"anti-gouging module" satisfies none of them well; a shared COST-JUSTIFICATION EVIDENCE SPINE satisfies all four,
+because every one of the four tests is ultimately answered by the same underlying record.** 🔴 **That spine is the
+sellable artefact on this plane, and it is the thing no open-source project provides.**
+
+📌 **Seventh confirmation of the fleet's regional law, and the sharpest form yet: a region is not thin, it is thin
+ON AN AXIS. Here NA owns the instrument density, LATAM owns the instrument BREADTH, APAC owns the adoption and the
+only live explainability duty, EMEA owns the forthcoming agent-authorisation rule — and the code axis is empty
+almost everywhere. A global studio can assemble this; a single-region vendor cannot see three of the four tests.**
+
+### Declared gaps, so that silence is not mistaken for coverage
+
+- 🔴 **Canada: ABSENT.** Fourth consecutive fleet pass. **Now attributed to SEARCH VOCABULARY, not to Canada** —
+  successors must census `Competition Bureau` / `Loi sur la concurrence` terms.
+- 🔴 **Every primary gazette: NETWORK-REFUSED** (`403 connect_rejected` ×6: FDA, EUR-Lex, NY AG, CA AG, gov.br,
+  PROFECO). All regulatory claims in this pass are secondary **by construction of the environment**.
+- 🔴 **`gh api users/{login}`: still DENIED** (ninth pass). **No repository on this plane was placed by owner
+  profile**, which is why the on-plane census carries no regional attribution at all.
+- 🔴 **Africa and the Middle East within "EMEA": not separately censused.** The EMEA block is, in substance, an
+  EU-plus-Poland block. **Declared.**
+- ⚠️ **Conflicting source counts published, never averaged:** New York's One Fair Price Act is reported as both
+  *signed 2026-06-17* and *still proposed*; ACP authorship is reported as both *Stripe + OpenAI* and *Stripe +
+  OpenAI + Meta*; AP2 and UCP are described as both *complementary layers* and *rivals*.
