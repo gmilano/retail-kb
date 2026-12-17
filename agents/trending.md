@@ -10,6 +10,49 @@ updated: 2026-12-17
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-17 — pass 59: the only well-licensed pawn shop on GitHub is inside Grand Theft Auto
+
+**Plane:** pledge & possession retail credit (pawnbroking, rent-to-own / hire purchase, layaway). 177 distinct
+repositories censused across six queries, both `sort=stars` and `sort=updated`.
+
+🥇🥇🥇 **THE LICENSED TIER OF THIS PLANE IS A VIDEO GAME, AND THE NUMBER IS 100 % ON THE COPYLEFT ARM.**
+All **six** GPL-3.0 repositories in the census are FiveM / GTA-RP server scripts — a *simulated* pawn shop inside
+Grand Theft Auto V — and they carry **120★ of the plane's 326★**:
+
+| ★ | Repo | Licence | Verified as a game by |
+|---|---|---|---|
+| 60 | [IamLation/lation_pawnshop](https://github.com/IamLation/lation_pawnshop) | GPL-3.0 | description: *"A pawn shop script for FiveM"* |
+| 29 | [qbcore-fivem/qb-pawnshop](https://github.com/qbcore-fivem/qb-pawnshop) | GPL-3.0 | *"Pawn Shop For QB-Core"* (FiveM framework) |
+| 16 | [LamaarK/amari-pawnshop](https://github.com/LamaarK/amari-pawnshop) | GPL-3.0 | **README read**: `# amari-pawnshop (QB-CORE]` |
+| 9 | [i-kulgu/qb-pawnshop](https://github.com/i-kulgu/qb-pawnshop) | GPL-3.0 | ⚠️ **name only** — no README or manifest at `main`. Declared weak |
+| 4 | [r3ps4J/r3_pawnshop](https://github.com/r3ps4J/r3_pawnshop) | GPL-3.0 | *"Pawnshop plugin for ESX"* (FiveM framework) |
+| 2 | [Qbox-project/qbx_pawnshop](https://github.com/Qbox-project/qbx_pawnshop) | GPL-3.0 | **`fxmanifest.lua` read**: `game 'gta5'` — definitive |
+
+🥇 **And the mechanism, which is the transferable part: LICENCE DISCIPLINE IS INHERITED FROM THE FRAMEWORK, NOT
+CHOSEN BY THE DOMAIN.** QBCore and ESX are GPL-3.0, so every script written against them is GPL-3.0 *by
+inheritance* — the author never made a licensing decision. The real pawnbroker's developer joins no framework,
+writes a CRUD app alone, and inherits nothing, **including a licence**: `jacksonpf1/pawn-shop-app` is the real
+trade's star leader at 16★ and grants no rights whatsoever.
+
+📌 **Operational consequence for sourcing, and it inverts the usual advice: to find licensed code in a vertical,
+look for the FRAMEWORK, not the domain.** Sorting this plane by stars hands a studio six GTA mods.
+
+**Agent layer: ZERO, and its one claimant was read.** `Adzy73/PawnBroker` ("Training an Agent in all things
+pawnbroking") contains a git tutorial and nothing else. Full table in `agents/top.md` (pass 59).
+
+**Longitudinal readings carried forward (same instrument, same query form):**
+
+| Repo | Earlier readings | Today 2026-12-17 | Δ |
+|---|---|---|---|
+| `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` | 89★ (2026-11-20) → 92★ → 93★ (pass 58) | **93★**, Apache-2.0, pushed 2026-12-16 | **flat since pass 58** |
+| `upsidelab/enthusiast` | recorded **"Unverified"** at `intel/market.md:11753` | **187★, MIT VERIFIED** — raw 1070 B `LICENSE.md`, normalised `fe2a9817987f` / 1020 B, pushed 2026-11-18 | 🥇 **debt discharged** |
+
+🔴 **The four mandated generic searches (`top open source AI agents retail 2026`, `github trending retail AI`,
+`open source platform retail ERP CRM`, `AI retail industry trends`) returned ZERO repositories this KB did not
+already hold.** After 59 passes the generic layer is saturated; `upsidelab/enthusiast` and the NVIDIA blueprint
+were both already here. **Stated as a measurement, not as a complaint: the marginal value of this routine is now
+entirely in the plane work, and a pass that spends its budget on the generic queries will produce nothing.**
+
 ## 2026-12-17 — pass 58: the plane whose own name is a MINORITY SENSE of the word it is named after
 
 **Plane:** retail price-gouging / emergency pricing. **Noise series #296.**

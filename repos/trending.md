@@ -10,6 +10,44 @@ updated: 2026-12-17
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-17 — pass 59: three licence-file conventions, one API field, and a grant of twelve bytes
+
+**Plane:** pledge & possession retail credit. 177 repos censused; **84.7 % carry no licence**; the licensed star
+mass is **81.7 % video game** (see `agents/trending.md`, pass 59).
+
+🥇 **The week's instrument finding is a FILENAME, three times over.** Six conventional licence probes missed on
+two repositories whose API field named a licence. Both resolved only when probed at their own ecosystem's
+convention:
+
+| Repo | API says | 6 conventional probes | Resolved at | Truth |
+|---|---|---|---|---|
+| `gpRabie/pawnshop_management` | `NOASSERTION` | **6 misses** | `master/license.txt` (Frappe) | **12 bytes: `License: MIT`. A name, not a grant** |
+| `fitzgen/rent_to_own` | `Apache-2.0` | **6 misses** | `master/LICENSE-{APACHE,MIT}` (Rust) | **Dual-licensed; the API names one of two, the restrictive one** |
+
+📌 **`UNRESOLVED` is not `ABSENT` — media pass 123's rule, and it earned its keep twice in one pass.** Had either
+been recorded as "no licence file", one project would have been libelled as unlicensed and the other's MIT option
+would have been thrown away.
+
+🔴 **And the 12-byte file defeats this KB's own empty-licence gate** (`e3b0c44298fc`), because the gate is
+anchored on a canonical title line this file never attempts. **Proposed fix, published with the defect: a LENGTH
+FLOOR — no OSI licence normalises under ~400 B, so length alone catches an unexecuted grant that no digest will.**
+Full working in `repos/foundations.md` (pass 59 §1–§2).
+
+**Permissive assets added to the KB this pass (all existence-gated PRESENT, all licence bytes read):**
+
+- **[LEV-Shop/LEV-Pawn-Shop](https://github.com/LEV-Shop/LEV-Pawn-Shop)** — Apache-2.0, 2★, pushed 2025-11-17.
+  Web + native iOS monorepo for real-world pawning. README opens *"that actually moves items in real life."*
+- **[iralgom/noventra-analytics](https://github.com/iralgom/noventra-analytics)** — MIT, 0★, pushed **2026-12-16**.
+  Analytics over a **synthetic** pawn-lending institution — a harness, not a dataset.
+- **[codelight-eu/woocommerce-lhv-hire-purchase](https://github.com/codelight-eu/woocommerce-lhv-hire-purchase)** —
+  **no licence**, 2★. WooCommerce gateway for **LHV Bank** hire purchase. 📌 **Placed in EMEA by the INSTITUTION
+  NAMED IN THE CODE** (LHV is an Estonian bank), not by README language — obligation #8's strong form.
+
+🔴 **A name that is not its content, for the taxonomy:** `MacTeddy/LayawaySystem` (Apache-2.0) was read, and its
+README is *"advanced online shopping system … a [DBMS project]"* with XAMPP install steps. **Named for the plane,
+implementing none of it.** `schrottkatze/layaway` (Apache-2.0) is *"Layout creation for Sway via a relative and
+concise DSL"* — **a pun on lay-out, not lay-away.** Both counted in no on-plane figure above.
+
 ## 2026-12-17 — pass 58: a licence field that answers "NOASSERTION" five times and means five different things
 
 **Measured 2026-12-17 over 21 licence files fetched as bytes from `raw.githubusercontent.com`.** **Noise series #296.**

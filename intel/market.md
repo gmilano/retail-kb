@@ -2470,6 +2470,47 @@ jurisdiction per emergency declaration, that a price movement had a cost justifi
 evidence trail, and nothing open-source exists to start from — but the statutes supply the acceptance criteria
 for free.**
 
+### Pass 59 addendum — North America: the instrument attaches to the BORROWER, and the cap is a numeric one
+
+**Plane:** pledge & possession retail credit (pawnbroking, rent-to-own / hire purchase, layaway).
+
+**The region's instrument is the Military Lending Act, and what makes it distinctive is WHOM it protects rather
+than what it regulates.** The MLA caps consumer credit to active-duty servicemembers and their dependents at a
+**36 % Military Annual Percentage Rate** (fees included), bans mandatory arbitration and prescribes disclosures.
+**Pawn charges otherwise sit outside general usury law entirely** — each state sets them in its own pawnbroker
+statute, and the general interest-rate law usually does not apply.
+
+**Enforcement, with the numbers:** the CFPB's **FirstCash** action — **$9 million total: $5 M consumer redress +
+$4 M civil money penalty**, stipulated judgment filed **July 2025**, covering pawn loans made **3 Oct 2016 –
+11 Jan 2026**, on allegations of lending to servicemembers far above the MLA cap and unlawfully requiring
+arbitration. ⚠️ **Sources conflict on the dates and on the case's current status; the docket was not reachable
+from this environment** (see the gazette probe below). Published as reported, not as settled.
+
+🥇 **The structural point, and it is the one that prices the engagement: NA regulates this trade by WHO THE
+BORROWER IS.** A compliance system here must determine *military status* at the counter — a data question, not a
+pricing question — and then apply a numeric cap. **That is a different system from a register of goods (APAC), a
+licence to operate (LATAM) or a criminal-conduct rule (EMEA), and none of the four translate.**
+
+🔴 **MEASURED GAP, stated rather than left silent: rent-to-own / lease-purchase statutes returned NOTHING.** The
+search was run (`United States pawnbroker licensing state law rent-to-own lease-purchase statute 2026 CFPB
+Military Lending Act`) and the result was explicit: *"nothing on rent-to-own or lease-purchase statutes."*
+**RTO is the arm with the large regulated balance sheet and it is the arm this pass could not source** — see
+`59-P13` in `compose/predictions_pass59.md`, scored **UNDECIDED** for exactly this reason. **Next pass should
+query the state statutes by name, not the instrument by name.**
+
+**Region's code:** 🔴 **zero NA-attributable on-plane repositories were identified.** The plane's star leader
+`jacksonpf1/pawn-shop-app` (16★, unlicensed) carries no attribution this pass would accept — no institution name,
+no jurisdiction term of art, no language signal. **Declared unplaced, not assigned to NA by default.**
+
+**Retail-AI macro for the region, from this pass's mandated search:** BRG's Nov-2025 survey of North American
+retailers found generative AI deployed more often than predictive or agentic AI, with **agentic still early** and
+retailers possibly overestimating impact; AI traffic to US retail sites **+1,324 % Oct 2024 → May 2026**;
+Prologis reported nearly all top-30 NA retailers deploying automation. **Regulation is fragmented:** Canada's
+**PIPEDA** federally and **Québec Law 25** (closer to GDPR); in the US the proposed **Great American Artificial
+Intelligence Act** and executive action under **America's AI Action Plan**, ⚠️ **status not given by any source
+read and not verified here.**
+
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5244,6 +5285,58 @@ was placed by owner profile.** An EMEA zero here is a zero *in English-language,
 successor pass should census in `pratiques commerciales déloyales`, `Preistreiberei` and `prezzi eccessivi`
 before calling it empty.
 
+### Pass 59 addendum — EMEA: the consumer-credit statute is being repealed around two CRIMINAL offences that survive
+
+**Plane:** pledge & possession retail credit.
+
+**The UK regulates pawnbroking as consumer credit** — FCA permissions, the **Consumer Credit Act 1974**, and the
+pawnbroking-specific rules at **CONC 6.6** in the FCA's Consumer Credit sourcebook.
+
+🥇🥇 **The finding, and it is a shape no other region has: HM Treasury's May-2026 policy statement reportedly
+repeals large parts of the CCA's prescriptive requirements BUT KEEPS the pawnbroking-specific CRIMINAL OFFENCES
+at sections 114 and 119.** ⚠️ **Single trade-adjacent source, not the Treasury document — `gov.uk` and
+`legislation.gov.uk` are network-refused from this environment (403 `connect_rejected`, probe below). Declared
+weak and NOT upgraded.** If it holds, the consequence is sharp: **as the conduct regime is simplified away, what
+remains specific to this trade is criminal liability, not consumer-protection drafting.** A compliance programme
+built for CONC conduct rules would be aimed at the part that is going; the part that stays is prosecutable.
+
+🥇 **And the twin plane moved in the OPPOSITE direction in the same year.** Deferred payment credit — BNPL, this
+plane's API-shaped sibling, which this KB censused at **pass 26** and holds **68 hits across 6 files** — became
+**regulated from 15 July 2026** (FCA rules; a UK Parliament research briefing of July 2026 says the rules came
+into force that month). 📌 **Same economic function at the same counter: the collateral-free arm GAINED a regime
+in 2026 while the collateral-backed arm is having its statute repealed around two criminal offences. The
+divergence is not about consumer risk — it is about which arm has a lobby, an API and a growth story.**
+
+**Also recorded:** the high-cost short-term credit **price cap is under review** and the FCA *"currently see no
+evidence for change"*; the National Pawnbrokers Association's standing argument is that **pawnbroking is SECURED
+debt, unlike other high-cost lenders** — which is precisely the argument that keeps it outside the cap.
+⚠️ **Trade-body self-reporting, recorded as a position and not as a finding.**
+
+**Region's code — one asset, placed by the INSTITUTION NAMED IN THE CODE:**
+
+| Asset | Repo | Licence | ★ | Placement route |
+|---|---|---|---|---|
+| WooCommerce hire-purchase gateway | [codelight-eu/woocommerce-lhv-hire-purchase](https://github.com/codelight-eu/woocommerce-lhv-hire-purchase) | **NONE** | 2 | 🥇 **`LHV` is an Estonian bank, named in the repository itself** — attribution by regulated institution, not by README language. Obligation #8's strong form |
+
+🔴 **`schrottkatze/layaway` (Apache-2.0) is NOT an EMEA on-plane asset despite matching the token** — it is
+*"Layout creation for Sway via a relative and concise DSL"*, a pun on lay-**out**. Read, excluded, declared.
+
+🔴 **The Eastern-European vocabulary was probed and is unusable as a census token.** `lombard` (ломбард/lombard =
+pawnshop across RU/PL/KZ) returns **1,629 repositories**, and the top of the list is **Lombardy the Italian
+region** (`fiumi-di-lombardia`, `eventi-milano-lombardia`), **Lombard the surname** (`Lombard-Martin/portfolio`),
+**Lombard Finance** (a Bitcoin-staking SDK, MIT) and **Lombardi's one-rep-max formula**. Genuine hits exist
+(`aidar3112kz-rgb/lombard-dashboard`, Kazakhstan; `kasynko3lo/lombard-drugie-zycie`, Poland) but **the token
+cannot carry a count.** 📌 **A trade's word in one language is a PLACE NAME in another, inside the same region.**
+
+**Retail-AI macro for the region:** EU AI Act key provisions from **2 Aug 2026**, including transparency for
+AI-generated or AI-manipulated content and disclosure when a user is dealing with an AI system on an online
+marketplace; a **May-2026 Council/Parliament "AI omnibus" agreement** welcomed by **EuroCommerce** for clarifying
+the AI Act's interaction with sectoral legislation and extending SME exemptions; penalties cited at up to
+**€15 M or 3 % of global annual turnover**. Deloitte reports **56 % of European consumers have used AI to shop at
+least once** (13,500 consumers, 15 countries) — ⚠️ **vendor-sourced**. ⚠️ **Sources differ on the exact
+applicability dates and the omnibus text was not read.**
+
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7906,6 +7999,52 @@ high-value purchases.
   only, which this KB grades as the WEAKEST attribution route** (healthcare 44: a regulatory term names a
   jurisdiction, a language does not). **Declared as weak, not counted as a placement.**
 - ❌ **Open data** — none found.
+
+### Pass 59 addendum — APAC: the regulator is THE POLICE, the instrument attaches to the GOODS, and one state already mandates an electronic feed
+
+**Plane:** pledge & possession retail credit.
+
+🥇🥇🥇 **This region does not treat pawnbroking as consumer credit at all. It treats it as a STOLEN-GOODS
+problem, and the licensing authority is a police force.** Australia is state-based with no national scheme, and
+every state read puts the police in the chair:
+
+| Jurisdiction | Instrument | Who licenses / receives | The duty |
+|---|---|---|---|
+| **South Australia** | Second-hand Dealers and Pawnbrokers Act **1996** | **Commissioner of Police** — SAPOL **Police Licensing Enforcement Branch** | Register **one month before opening**; a *negative licensing* system |
+| **Western Australia** | Pawnbrokers and Second-hand Dealers Act **1994** | **WA Police** | 🥇 **Transactions submitted ELECTRONICALLY through `TAG`, the mandatory reporting system** (licensing doc **v1.2, dated 25/06/2026**) |
+| **Queensland** | Second-hand Dealers and Pawnbrokers Act **2003** | **Commissioner of Police** | Transaction register per place of business, contents to police **on request**, plus prescribed particulars passed to the Commissioner |
+| **New South Wales** | Pawnbrokers and Second-hand Dealers Act **1996** | NSW (records; information may pass to police) | Transaction records kept **3 years** |
+
+⚠️ **One secondary source claims Queensland scrap-metal reforms passed 15 Oct 2026 with no commencement date
+given; it could not be confirmed against an official source and `legislation.qld.gov.au` is network-refused here
+(403 `connect_rejected`). Recorded as unconfirmed.** ⚠️ **Sources also differ on holding periods.**
+
+🥇 **THE COMMERCIAL FINDING, AND IT IS THE BEST ONE ON THIS PLANE: Western Australia has already made the
+integration MANDATORY AND ELECTRONIC, and no open code anywhere talks to it.** `TAG` is a named, compulsory,
+machine-to-machine obligation on every licensed pawnbroker in the state. **That is an integration target with a
+statutory deadline attached and zero open implementations** — the clean form of a Globant engagement: the duty is
+not in doubt, the format is defined by the regulator, and the market has produced nothing open to meet it.
+(`59-P12` scored **HIT**: no region has an open implementation linking a pledge register to a police system.)
+
+**Region's code, placed by LANGUAGE SCRIPT and read, not counted:**
+
+| Asset | Repo | Licence | ★ | Placement |
+|---|---|---|---|---|
+| Pawn trading system | [Coder-lkkk/pawnshop](https://github.com/Coder-lkkk/pawnshop) | **NONE** | 4 | Described in Chinese as 典当交易系统 — *"an SSM-based pawn trading system"*. **20.7 MB**, the largest on-plane codebase found |
+| Micro/SME loan + pledge management | [chienluctrinh-star/pawnshop-system](https://github.com/chienluctrinh-star/pawnshop-system) | **NONE** | 0 | Described in **Khmer** — ប្រព័ន្ធគ្រប់គ្រងកម្ចីខ្នាតតូច មធ្យម & បញ្ចាំ (micro, small & medium loan and pledge management). **Pushed 2026-12-15 — the most recently active real-world pawn system on the plane, in any language** |
+
+🔴 **Both unlicensed. The region with the strictest, most machine-ready regulation has the most code and the
+least permission to use any of it.**
+
+**Retail-AI macro for the region:** Deloitte (Apr 2026) expects APAC to drive **~two-thirds of global new retail
+sales over five years**, surveying Australia, India, Japan and Singapore; **Singapore's 2026 budget** co-funds AI
+adoption for SME retailers and introduces a **400 % tax deduction on AI expenditure**; **Japan** has a *framework*
+AI law with disclosure and labelling duties for generative AI, and concrete in-store deployment (Lawson's
+AI-enabled "Lawson Go" from 2022, CloudPick computer-vision work in 2025); **India** published national AI
+governance guidance under **MeitY in Nov 2025**. KPMG reports **59 % of APAC consumers open to buying through AI**
+and flags thin Singapore retail margins making AI investment risky without quick payback. ⚠️ **Consultancy and
+vendor material throughout — directional, not audited.**
+
 
 ### LATAM
 
@@ -10782,6 +10921,103 @@ confirmation**, and this KB will not convert an empty set into a win.
   trigger), plus active Procon enforcement.
 - ❌ **Code** — zero LATAM-attributed repositories on this plane.
 - ❌ **Open data** — none found; PROFECO and gov.br both network-refused.
+
+### Pass 59 addendum — LATAM: the only region that holds a REGISTER, the only region that holds a MONOPOLY, and the accent that hides its code
+
+**Plane:** pledge & possession retail credit. 🥇 **This region holds the instrument every other region lacks, and
+it holds it twice, in two different countries, in two different forms.**
+
+#### Mexico — the register exists, and it is the plane's only one in any region
+
+**PROFECO maintains the `Registro Público de Casas de Empeño` (RPCE)** — a *public register of pawn shops*,
+operated at `rpce.profeco.gob.mx`, with a formal procedure (`trámite` **PROFECO-00-023**) for inscription,
+renewal and modification.
+
+| Element | Detail |
+|---|---|
+| Who | **PROFECO** (Procuraduría Federal del Consumidor) — the **consumer** regulator, not police, not a financial-conduct body |
+| Mandatory contract standard | Adhesion contract registered with PROFECO and compliant with **NOM-179-SCFI-2016** |
+| Entry requirements | Current security-services contract with an **SSPC-authorised** private security firm; valid **SAT** business-opening certificate; insurance against damage and theft; RFC and CURP of applicant, partners and representatives; fiscal addresses of head office and branches |
+| Renewal | **Annual**, requested **at least 90 calendar days before expiry**, with a positive SAT compliance opinion |
+| Publication | Updated padrón published in the **DOF on 21 September 2026**, data current to **31 July 2026** |
+
+🔴 **PUBLISHED SOURCE CONFLICT, NOT AVERAGED (obligation #7): the size of the padrón is reported as roughly
+4,000 in some outlets and 8,350 in others.** That is a **factor-of-two disagreement about how many regulated
+establishments exist in the country**, and this KB records both figures and neither as the answer. **Anyone
+sizing this market must read the DOF annex itself.** ⚠️ **The DOF and PROFECO domains are network-refused from
+this environment (403 `connect_rejected`), so the annex was NOT read and the register's machine-readability was
+NOT established** — it is a register that exists and publishes, which is more than any other region has, but
+whether it is a *machine-readable* feed remains **UNVERIFIED**, and `59-P9` is scored accordingly.
+
+#### Brazil — not a licensing regime at all, but a STATUTORY MONOPOLY
+
+🥇🥇🥇 **Pledge lending (`penhor civil`) in Brazil is the legal monopoly of a state bank.** The **Caixa Econômica
+Federal** holds it, acting as *fiel depositária* of the pledged goods, and its own **Estatuto** lists among its
+attributions: *"exercer o monopólio das operações de penhor civil, em caráter permanente e contínuo."*
+
+🔴 **SOURCE CONFLICT ON THE FOUNDING INSTRUMENT, PUBLISHED WHOLE:** one 2026 source attributes the exclusivity to
+**Decreto-Lei nº 759/1969**; another states it was established **88 years ago by Decreto 24.427 (1934)**. **Both
+are recorded. They are not reconciled here, and the difference matters** — a 1934 origin and a 1969 origin imply
+different repeal mechanics.
+
+**Live political risk, declared as unresolved:** **PL 4.188/2021**, introduced by the federal government, would
+end the monopoly; a 2019 bill argued the exclusivity *"não parece ter mais guarida no atual momento"*. A Câmara
+poll recorded **79 % against** ending it, and **Fenae** (the Caixa employees' federation) is lobbying to strip the
+provision. ⚠️ **No source read confirms whether PL 4.188/2021 passed. The most recent source (2026) still
+describes the monopoly as in force. Status UNCONFIRMED — the Câmara tramitação page was not reachable.**
+
+📌 **For a studio this is the sharpest regional fact on the plane: in Brazil there is no addressable private
+pawnbroking market to sell software to — there is ONE counterparty, and it is a state bank. The engagement is
+not "pawn shop software"; it is a CAIXA engagement, or it is a bet on PL 4.188/2021.**
+
+#### 🥇🥇 The accent is a census barrier, and the number is 0 versus 85
+
+The region's own word was probed correctly spelled and ASCII-folded, and the two answers are not close:
+
+| Query | Total |
+|---|---|
+| `casa de empeño in:name` (correct orthography) | **0** |
+| `empeno in:name` (ASCII-folded) | **85** |
+
+**GitHub repository names cannot contain `ñ`, so every Spanish-speaking developer on this plane writes
+`empeno`.** 📌 **Obligation #8 said "census in the region's own language." That is INSUFFICIENT and this is the
+measurement that shows it: you must census in the region's language AS ASCII-FOLDED BY THE HOSTING PLATFORM'S
+NAMING RULES. A correctly-spelled Spanish query returns a FALSE ZERO — the most dangerous result shape there is,
+because it looks exactly like an informed gap.** New standing obligation (#12) filed in
+`compose/predictions_pass59.md` §5.
+
+**What the folded query found — the region has the most on-plane repositories and zero licences:**
+
+| Repo | Licence | Pushed | What it is |
+|---|---|---|---|
+| [John-Hdz/Empeno-Oro](https://github.com/John-Hdz/Empeno-Oro) | **NONE** | 2026-11-18 | *Web app to digitise quotation, valuation and tracking of gold pledges* — the closest thing on the plane to a valuation tool |
+| [Nejosudo/compraventa-empenos-sistema](https://github.com/Nejosudo/compraventa-empenos-sistema) | **NONE** | 2026-12-16 | Buy/sell + pledge system |
+| [EmpenosRamirez26/empenos-clientes](https://github.com/EmpenosRamirez26/empenos-clientes) | **NONE** | 2026-11-21 | *Portal de consulta para clientes* — a named pawn business publishing its own client portal |
+| [empenalo-app/empenalo-empeno-p2p-guia](https://github.com/empenalo-app/empenalo-empeno-p2p-guia) | **NONE** | 2026-11-23 | P2P pledge app's official guide |
+| [danteii1/casa-de-empenos-db](https://github.com/danteii1/casa-de-empenos-db) · [quispehuamaniroyer-droid/casa-empenos](https://github.com/quispehuamaniroyer-droid/casa-empenos) | **NONE** | 2026-12-07 / 2026-12-10 | Schema and app skeletons |
+
+🔴 **Seven LATAM repositories, 0★ each, 0 licences between them.** The region with the only register and the only
+monopoly also has the most code and not one grant of rights.
+
+🔴 **The Brazilian arm's token is contaminated by a NEIGHBOURING STATUTE in the same language.** `penhor`
+returns 25 repositories, **almost all `penhora`** — judicial attachment/garnishment, a different legal institute.
+📌 **A new contamination species for the taxonomy: the COGNATE-STATUTE contaminant, where the collision is
+between two legal terms of art in one language rather than between a term and an ordinary word.** The single
+on-plane Brazilian hit is **`michelevenzo/podcast`** — *"Podcast sobre o Curso de Formação de Avaliadores de
+Penhor da CAIXA"*, a podcast about CAIXA's pledge-appraiser training course. **The only Brazilian artefact on
+this plane is an audio programme about a state bank's internal training, and it corroborated the monopoly from
+GitHub before the web search did.**
+
+**Retail-AI macro for the region:** Adyen's Retail Report 2026 puts AI-assistant use among **Mexican shoppers at
+42 %, up from 15 %** a year earlier; a Google Cloud / R-GA *Retail Garage 2026* study found **80 % of major Latin
+American e-commerce platforms have serious gaps in technical performance and AI adoption**; Euromonitor projects
+**Mexican retail sales +40 % over five years, 15 points above the Latin American average**. Walmart (with OpenAI)
+and Alibaba launched AI-first shopping modes, pushing Mexican merchants toward generative-engine optimisation.
+**Regulation:** Baker McKenzie notes **no Latin American country has a fully mature, harmonised AI regime**, with
+privacy, consumer-protection and cybersecurity law applying instead; **Brazil is moving to a sectoral-regulator
+model**, and **CADE's algorithmic-pricing probe** makes it the regional front-runner on algorithmic collusion.
+⚠️ **Vendor and law-firm commentary; adoption figures are directional.**
+
 
 ## Globant positioning
 
@@ -14143,3 +14379,43 @@ almost everywhere. A global studio can assemble this; a single-region vendor can
 - ⚠️ **Conflicting source counts published, never averaged:** New York's One Fair Price Act is reported as both
   *signed 2026-06-17* and *still proposed*; ACP authorship is reported as both *Stripe + OpenAI* and *Stripe +
   OpenAI + Meta*; AP2 and UCP are described as both *complementary layers* and *rivals*.
+
+## Opportunities by region — pass 59 cross-cutting: four regions, four OBJECTS, and why that is the invoice
+
+**Plane:** pledge & possession retail credit (pawnbroking, rent-to-own / hire purchase, layaway).
+
+🥇🥇🥇 **THE HEADLINE OF THIS PASS, AND IT IS A MARKET-MAP FINDING RATHER THAN A STRENGTH RANKING: the four
+regions do not regulate this trade more or less strictly. They attach the instrument to FOUR DIFFERENT OBJECTS.**
+
+| Region | The instrument attaches to | Named instrument | What a compliance system must therefore DO |
+|---|---|---|---|
+| **North America** | **THE BORROWER** | Military Lending Act — **36 % MAPR**, fees included; state pawn statutes displacing general usury law | Determine **military status at the counter**, then apply a numeric cap |
+| **EMEA** | **THE CONTRACT, and ultimately CRIMINAL CONDUCT** | CCA 1974 + **CONC 6.6**; ⚠️ ss. **114 & 119 criminal offences reportedly retained** as the rest of the CCA is repealed | Produce lawful agreements; **the residual exposure is prosecutable, not conduct-rated** |
+| **APAC** | **THE GOODS** | AU state Acts (SA 1996, WA 1994, QLD 2003, NSW 1996) — **police** licensing | Maintain a pledge register and **feed it to a police system** (WA: mandatory electronic `TAG`) |
+| **LATAM** | **THE OPERATOR** | MX: **RPCE** register + **NOM-179-SCFI-2016**; BR: **statutory monopoly** of Caixa Econômica Federal | Keep a **licence to exist** current (MX, annual, 90-day lead) — or, in Brazil, **be the state bank** |
+
+📌 **A compliance artefact cannot cross any of these borders, because the four systems do not share a subject.**
+A military-status check is meaningless to WA Police; a `TAG` feed answers nothing PROFECO asks; PROFECO's annual
+renewal has no UK analogue; and nothing at all in the other three regions addresses a country where the trade is
+a state monopoly. 🥇 **This is the EIGHTH confirmation of the fleet's regional law in its strongest form yet: not
+merely that no region reunites rule + code + data, but that the regions are not even measuring the same thing.
+The deliverable is the TRANSLATION between instruments never designed to correspond — and that is precisely the
+work a global studio can price and a local vendor cannot.**
+
+**The open-data column, scored honestly across all four regions:**
+
+| Region | Register exists? | Machine-readable? | Open code against it? |
+|---|---|---|---|
+| North America | State-by-state licensing; no consolidated register located | ❌ not located | ❌ **0** |
+| EMEA | FCA permissions (firm-level, not pledge-level) | ❌ not located | ❌ **0** |
+| APAC | ✅ **Yes — and WA's feed is COMPULSORY and ELECTRONIC (`TAG`)** | ✅ **by statute, for licensees** | ❌ **0** |
+| LATAM | ✅ **Yes — PROFECO RPCE, published in the DOF** | ⚠️ **UNVERIFIED** — domain network-refused | ❌ **0** |
+
+🔴 **`59-P3` is therefore scored HIT and `59-P9` SPLIT: pass 58's four-for-four open-data zero is BROKEN — two
+regions hold a register — but NOT in the way either prediction framed it.** APAC's is a *police* feed closed to
+everyone but licensees; LATAM's is a *consumer* register whose machine-readability could not be checked from
+here. **A register that exists is not an open dataset, and this KB will not record it as one.**
+
+🔴 **ZERO open implementations in all four regions, which is the market.** The duty that DEFINES this trade —
+reporting pledged goods so stolen property can be traced — is mandated in multiple jurisdictions, electronic in
+at least one, and **implemented by no open code on earth.**

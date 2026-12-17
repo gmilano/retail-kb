@@ -9318,3 +9318,94 @@ dependency.
   embrace agent purchasing before **2028**; **32 %** of APAC consumers will not share payment data with AI, and
   **three in five** SEA users want final human confirmation. 📌 **Design for human confirmation as the default
   path, not the fallback.**
+
+## Pass 59 (2026-12-17) — recipes for the pledge plane, and one for this KB's own due diligence
+
+**Plane:** pledge & possession retail credit. **Read `agents/top.md` pass 59 first: the agent layer is zero and
+84.7 % of the plane is unlicensed.** These recipes are therefore mostly BUILD, not COMPOSE, and that is stated
+rather than disguised with a longer parts list.
+
+### Recipe A — WA pledge-reporting adapter: the one engagement on this plane with a statutory deadline attached
+
+**The opportunity, measured:** Western Australia requires every licensed pawnbroker and second-hand dealer to
+submit transactions **electronically through `TAG`**, the police reporting system (Pawnbrokers and Second-hand
+Dealers Act 1994; licensing document **v1.2, 25/06/2026**). **No open code in any region implements a pledge →
+police feed** (`59-P12`, HIT).
+
+| Step | Component | Licence | Why this one |
+|---|---|---|---|
+| 1. Ledger of record | **`frappe/erpnext`** | GPL-3.0 | The only production vertical platform a pledge module was ever written for. Extend as a **Frappe app**, do not embed |
+| 2. Pledge domain model | **Re-implement** `gpRabie/pawnshop_management` | 🔴 **its licence is 12 bytes and grants nothing** | Read it for the ERPNext doctype shape, then write your own. **Do not fork** |
+| 3. Counter / customer app | **`LEV-Shop/LEV-Pawn-Shop`** | **Apache-2.0** | Web + native iOS, real-world pawning. The only permissive counter app on the plane |
+| 4. `TAG` submission adapter | **BUILD — nothing exists** | — | **This is the billable core.** Regulator-defined format, compulsory, zero open implementations |
+| 5. Loan-book analytics | **`iralgom/noventra-analytics`** | **MIT** (1064 B, `fe2a9817987f`) | Synthetic pawn-lending pipeline — model the book before touching client data |
+| 6. Customer agent | **`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`** | **Apache-2.0** (11348 B) | ACP + UCP reference; the tier this plane has none of |
+
+🔴 **Licence wiring that must be got right: ERPNext is GPL-3.0, so steps 1–2 live in a Frappe app whose source
+ships. Steps 3–6 are permissive and can stay proprietary. Put the `TAG` adapter OUTSIDE the Frappe app — as an
+Apache-2.0 or proprietary service consuming ERPNext's REST API — or copyleft reaches the one component with
+commercial value.** This is media pass 123's layer rule applied to a different plane: **the build point is the
+permissive spine, not the copyleft platform.**
+
+### Recipe B — RPCE register sync for a Mexican `casa de empeño` chain
+
+| Step | Component | Status |
+|---|---|---|
+| 1. Registration state | **PROFECO RPCE** (`trámite` PROFECO-00-023) — **annual renewal, filed ≥ 90 days before expiry** | ✅ exists; ⚠️ machine-readability **UNVERIFIED** (domain network-refused) |
+| 2. Contract compliance | Adhesion contract per **NOM-179-SCFI-2016**, registered with PROFECO | ✅ a *named* standard — model its clauses as data, not prose |
+| 3. Padrón ingestion | **DOF annex**, published **21 Sep 2026** (data to 31 Jul 2026) | 🔴 **BUILD.** 📌 **Publish the parsed padrón as an open dataset — it would be the plane's first, in any region** |
+| 4. Renewal watchdog | **BUILD** — a 90-day-lead alarm per branch | The licence is a *licence to exist*; lapse closes the store |
+| 5. Valuation surface | `John-Hdz/Empeno-Oro` — **unlicensed**, read for domain shape only | 🔴 Reference only |
+
+🔴 **SIZE THIS ENGAGEMENT WITH BOTH NUMBERS AND SAY SO: the padrón is reported at roughly 4,000 AND at 8,350
+establishments. A factor-of-two disagreement about the size of the regulated population is a reason to read the
+DOF annex, not to pick the friendlier figure.**
+
+### Recipe C — the Brazil decision tree, which is not a software decision
+
+```
+Is there a private pawnbroking market in Brazil to sell to?
+  -> NO. `penhor civil` is the statutory monopoly of CAIXA ECONOMICA FEDERAL
+     (Estatuto: "exercer o monopolio das operacoes de penhor civil,
+      em carater permanente e continuo")
+     SOURCE CONFLICT on the founding instrument:
+       Decreto-Lei 759/1969   <-- one 2026 source
+       Decreto 24.427/1934    <-- another ("88 years ago")
+  -> THEREFORE: one counterparty, and it is a state bank.
+     Two plays, and they are different businesses:
+       (a) a CAIXA engagement  -- public procurement, not retail software
+       (b) a bet on PL 4.188/2021 ending the monopoly
+           STATUS UNCONFIRMED; Camara poll 79% against; Fenae lobbying to strip it
+```
+
+📌 **A studio that pitches "pawn shop software" into Brazil has mis-specified the market. There is no addressable
+private market; there is a procurement conversation or a legislative bet.**
+
+### Recipe D — a licence gate for the studio's OWN due diligence, built from this pass's two failures
+
+**Run on every dependency before an engagement. It is this KB's own committed code and it caught two live defects
+this pass.**
+
+```bash
+# 1. Fetch the licence AT THE ECOSYSTEM'S OWN CONVENTION, not just the obvious path.
+#    Six conventional probes MISSED on two repos whose API field named a licence.
+for f in LICENSE LICENSE.md LICENSE.txt LICENCE COPYING          license.txt LICENSE-MIT LICENSE-APACHE; do
+  curl -sS -o lic.out -w '%{http_code}'     "https://raw.githubusercontent.com/$SLUG/$BRANCH/$f"
+done
+
+# 2. Normalise and compare.
+python3 -I compose/pass57_mitnorm.py *.lic
+```
+
+**Gate rules, with the live catch that motivates each:**
+
+| Rule | Verdict | Caught this pass |
+|---|---|---|
+| `fe2a9817987f` / **1020 B** | ✅ canonical MIT | **8 of 8** MIT files, raw 1064–1076 B |
+| `e3b0c44298fc` / **0 B** | 🔴 title + copyright, **no terms** | pass 57's `nbrain-gs1-pharma-supply-mena` |
+| 🥇 **NEW — any normalised length < ~400 B** | 🔴 **unexecuted grant, whatever the digest** | **`gpRabie/pawnshop_management`: `f383e02f024b` / 12 B — the literal string `License: MIT`.** It walks through the `e3b0c44298fc` gate because it never attempts the canonical title line |
+| API names ONE licence but `LICENSE-MIT` **and** `LICENSE-APACHE` both return 200 | ⚠️ **dual-licensed; the API named the restrictive one** | **`fitzgen/rent_to_own`** — Apache-2.0 per API, **also MIT** |
+
+🔴 **The commercial point of Recipe D: rule 3 stops a studio forking a module whose owner granted nothing, and
+rule 4 stops it refusing code it was in fact offered under MIT. Both errors are expensive, and both were made
+available by trusting `license.spdx_id`.**

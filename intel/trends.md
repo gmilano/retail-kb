@@ -12821,3 +12821,126 @@ forces none and grew seven unusable ones.
   precisely what price-gouging statutes police. *Grade: SECONDARY, trade press.* 🔴 **The conflict between a cost
   shock and an anti-gouging statute is the commercial reason this plane matters at all, and it is the one link
   the open-source census cannot help with.**
+
+## Added 2026-12-17 (pass 59) — the pledge plane: label-probing, a fictional licensed tier, and the accent that returns a false zero
+
+### 🥇🥇🥇 1. THE INHERITED NOMINATION WAS DEAD, AND HOW IT DIED IS A LAW
+
+Pass 58 nominated **weights & measures / metrology** for this pass, having measured `weights and measures` → 2
+files and concluded the metrology side was virgin. Re-grepped over the **eight content files only**:
+
+| Token | Content files | Content hits |
+|---|---|---|
+| `weights and measures` | 1 of 8 | **1** |
+| `metrolog*` | **8 of 8** | **89** |
+| `OIML` | 7 of 8 | **58** |
+| `NTEP` | 4 of 8 | 13 |
+| `legal metrology` | 5 of 8 | 12 |
+
+**The plane was censused at pass 17** (`agents/top.md:1327`, `repos/foundations.md:2223`, `intel/trends.md:2218`
+— all headed *"the legal-metrology plane"*) with a later OIML R 87 / ℮-mark arm at `intel/trends.md:6018`
+carrying the complete numeric algorithm. **The nomination asked pass 59 to re-census work finished 42 passes
+earlier.**
+
+📌 **THE LAW, and it is the mirror image of pass 58's own best instrument.** Pass 58 built a control for
+**metatext INFLATING** a count (the uniform `+1 file` signature of an accumulating envelope) and had **no control
+for a LABEL DEFLATING one**. `weights and measures` is the *statute's English name*; practitioners, repositories
+and regulators write `metrology`, `OIML`, `NTEP`. **A plane probed by its legal label reads virgin while its
+practitioner vocabulary is 89 hits deep.** 🔴 **Nominating a plane on ONE token is the defect. The fix: probe the
+label AND the practitioner vocabulary AND the regulator's acronym, and take the MAXIMUM — never the token the
+nominator happened to pick.** Filed as standing obligation **#11**.
+
+### 🥇🥇🥇 2. THE LICENSED TIER OF THIS PLANE IS A VIDEO GAME — 100 % OF THE GPL, 81.7 % OF THE LICENSED STARS
+
+177 distinct repositories, six queries, both sort orders, **326★** total.
+
+| Measure | Value |
+|---|---|
+| Repositories with **NO LICENCE** | **150 of 177 = 84.7 %** |
+| Licensed repositories | 27 (MIT 9, GPL-3.0 6, Apache-2.0 6, NOASSERTION 2, CC0-1.0 2, CC-BY-SA-4.0 2) |
+| **GPL-3.0 repos that are FiveM / GTA-RP game scripts** | 🥇 **6 of 6 = 100 %**, carrying **120★** |
+| **Licensed star mass that is a video game or a game-adjacent addon** | 🥇 **~125★ of 153★ = 81.7 %** |
+| The real trade's **entire licensed tier** | **8 repositories, 6★ combined** |
+| The real trade's **star leader** | `jacksonpf1/pawn-shop-app`, **16★, NO LICENCE** |
+
+🥇 **THE MECHANISM, WHICH IS THE PART THAT TRANSFERS: licence discipline is INHERITED FROM THE FRAMEWORK, not
+chosen by the domain.** QBCore and ESX (the FiveM frameworks) are GPL-3.0, so every script written against them
+is GPL-3.0 **by inheritance — the author never made a licensing decision at all.** The real pawnbroker's
+developer joins no framework, writes a CRUD app alone, and inherits nothing, **including a licence.**
+
+📌 **Sourcing consequence, and it inverts the usual advice: to find licensed code in a vertical, look for the
+FRAMEWORK, not the domain.** 🔴 **And the warning: sorting this plane by stars hands a studio six Grand Theft
+Auto mods.** This is the same shape as media pass 123's *"permission is a property of the LAYER, not the plane"*
+— here it is a property of **the community**, and both refute the question *"is this plane permissive?"* as
+malformed.
+
+🥇 **Corroboration from inside the population, which is the detail that makes it undeniable:**
+`LEV-Shop/LEV-Pawn-Shop` (Apache-2.0), the one serious real-world pledge application on the plane, opens its
+README with *"High-end trading marketplace — **that actually moves items in real life**."* **The single genuine
+asset has to announce, in its first line, that it is not a video game.**
+
+### 🥇🥇 3. THE ACCENT IS A CENSUS BARRIER: 0 VERSUS 85 FOR THE SAME QUERY
+
+`casa de empeño in:name` → **0 repositories.** `empeno in:name` → **85.** **GitHub repository names cannot
+contain `ñ`**, so every Spanish-speaking developer on this plane writes the folded form.
+
+📌 **Obligation #8 ("census in the region's own language") is INSUFFICIENT, and this is the measurement that
+proves it. You must census in the region's language AS ASCII-FOLDED BY THE HOSTING PLATFORM'S NAMING RULES.**
+🔴 **A correctly-spelled Spanish query returns a FALSE ZERO — the most dangerous result shape in this KB, because
+it is indistinguishable from an informed gap, which is exactly the thing this routine exists to produce
+honestly.** Filed as standing obligation **#12**. **Any prior LATAM zero in this repository reached through an
+accented token is now suspect and should be re-probed folded.**
+
+### 4. Two new contamination species, taking the taxonomy to six
+
+Pass 58 held three (brand, owner handle, ordinary-word literal sense). This pass adds two, both measured by
+printing what actually matched rather than trusting a count:
+
+- 🥇 **THE CALENDAR TOKEN — and it is SELF-INFLICTED.** `APR` → **157 content hits**, of which **`April` 67 +
+  `Apr` 12 = 79** are a month and only ~44 are the acronym; the rest are handles (`osjayaprakash`, `trapradar`),
+  `medAnvisaPrice`, `Chromaprint`, `Aprova`. **This contaminant exists only because this KB's own append-only
+  convention dates every section it writes, so it grows by one hit per dated section, forever.** Any fleet KB
+  probing `MAR`, `AUG`, `DEC` or `JAN` inherits it.
+- 🥇 **THE COGNATE-STATUTE CONTAMINANT.** `penhor` (Portuguese: pledge) → 25 repos, **almost all `penhora`** —
+  judicial attachment, a *different legal institute in the same language*. **The collision is between two terms
+  of art, not between a term and an ordinary word**, so no amount of domain knowledge separates them; only
+  reading does.
+- **Also retired this pass:** `e-mark` → 81 content hits, **67.9 % contamination** (`e-market` 44,
+  `e-marketing` 10, `e-markdown` 1 against a genuine ℮-mark 26) — **an e-commerce collision inside a RETAIL KB,
+  where it was maximally likely.** `lombard` (pawnshop in RU/PL/KZ) → 1,629 repos dominated by **Lombardy the
+  Italian region** and **Lombard the surname**: 📌 **a trade's word in one language is a PLACE NAME in another,
+  inside the same region.**
+
+### 5. The twin planes diverged in opposite directions in the same year
+
+This KB censused the **API-shaped** face of point-of-sale credit at **pass 26** (`BNPL` → 68 hits / 6 files;
+`instalment` 26; `consumer credit` 11) and had **ZERO** on the **collateral-shaped** face (`pawn`, `pawnbroker`,
+`pawnshop`, `pledge`, `hire purchase`, `lease-purchase`, `layaway`, `empeño`, `penhor`, `second-hand dealer` —
+**all true zero**). In 2026:
+
+- **BNPL / deferred payment credit GAINED a UK regime**, in force **15 July 2026**.
+- **Pawnbroking's statute is being REPEALED around it** — HM Treasury's May-2026 policy statement reportedly
+  strips much of the CCA 1974 while **retaining the pawnbroking criminal offences at ss. 114 and 119**.
+  ⚠️ **Single trade-adjacent source; `legislation.gov.uk` and the FCA Handbook are network-refused here.**
+
+📌 **Same function, same counter, same customer-without-a-card — and the collateral-free arm got a regulator
+while the collateral-backed arm got a repeal.** 🥇 **The divergence does not track consumer risk. It tracks which
+arm has a lobby, an API and a growth story — and that is also precisely why one has 68 hits of coverage in this
+KB and the other had none.**
+
+### 6. 🔴 Every regulator source this pass is SECONDARY, and the reason is an environment setting
+
+**`59-P6` scored HIT, with the failure mode named by the proxy itself.** Six primary sources probed, six
+identical refusals:
+
+```
+rpce.profeco.gob.mx · www.dof.gob.mx · www.gob.mx/profeco
+www.handbook.fca.org.uk · www.legislation.gov.uk · www.legislation.qld.gov.au
+  -> connect_rejected, HTTP 403 (this session's network settings don't allow this host)
+```
+
+**Not `ENOTFOUND`.** Pass 58's correction stands, now confirmed with the proxy stating the cause in words. 🔴
+**Therefore every statutory claim in this pass's regional sections is secondary-sourced and is labelled so. The
+DOF padrón annex, CONC 6.6, the Treasury policy statement, the Queensland Act and the Brazilian decrees were NOT
+read.** 📌 **And per media pass 123's unpaid debt: this is an ENVIRONMENT SETTING, not a research task. Pass 60
+must stop pre-registering primary-source reads this session cannot perform.**

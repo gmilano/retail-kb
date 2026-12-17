@@ -4376,3 +4376,50 @@ its API value is `NOASSERTION` and this pass did **not** read it.
 landlord price gouging"*. Its `LICENSE` was read as bytes this pass: **canonical MIT, `fe2a9817987f` / 1,020 B**.
 🔴 **It is also two years stale.** The honest sentence for a proposal is: *the only licensed code on this plane is
 one 3★ repository that nobody has touched since January 2025.*
+
+## Pass 59 (2026-12-17) — the pledge plane: the agent layer is ZERO, and its single claimant is a git tutorial
+
+**Plane:** pledge & possession retail credit — pawnbroking, rent-to-own / hire purchase, layaway. Chosen by a
+66-token scanner after the inherited nomination failed (see `intel/trends.md`, pass 59). Censused in English,
+Spanish, Portuguese and, by accident, Khmer and Russian.
+
+### 🥇🥇 The finding that defines the plane's agent layer: it does not exist, and the one repository that says
+### otherwise was READ, not counted
+
+`Adzy73/PawnBroker` is the only repository in a 177-repo census whose description claims an agent:
+*"Training an Agent in all things pawnbroking"* (0★, no licence, 6 KB, pushed 2025-12-26). **Its `README.md` is a
+generic contribution guide** — *"Quick collaboration guide for contributors"*, followed by `git config`,
+`git checkout -b`, `git add`, `git commit`. **There is no agent, no prompt, no model, no tool definition, no
+evaluation. The entire content is instructions on how to use git.**
+
+📌 **This is the fleet's read-before-you-count law paying for itself on its first application of the pass.**
+Counted, this plane has one pawnbroking agent. Read, it has **zero**, and the claimant is 6 KB of branch-naming
+advice. A census that reported "1 agent" would have been literally true and completely wrong.
+
+| What was looked for | Query | Result | Read? |
+|---|---|---|---|
+| A pawnbroking agent | `pawnbroker in:name` → 42 repos, all 30 top rows read | **0 agents** | ✅ all 30 |
+| A pledge-valuation agent | `empeno in:name` → 85 repos | **0 agents**; `John-Hdz/Empeno-Oro` digitises gold *quotation, valuation and tracking* but is a web app, not an agent | ✅ |
+| An agent on the layaway arm | `layaway in:name` → 73 repos | **0 agents** | ✅ |
+| An agent on the hire-purchase arm | `hire purchase in:name` → 59 repos | **0 agents** | ✅ |
+
+### The nearest real thing, and it is adjacent rather than on-plane
+
+| Asset | Repo | Licence (bytes read) | ★ | What it actually is |
+|---|---|---|---|---|
+| Pawn-lending analytics, end-to-end | [iralgom/noventra-analytics](https://github.com/iralgom/noventra-analytics) | MIT — raw **1064 B**, normalised **`fe2a9817987f` / 1020 B** | 0 | Analytics pipeline for a **synthetic** pawn-lending institution. Pushed 2026-12-16 — the most recently active permissive asset touching the plane. The data is fabricated, so it is a *harness*, not a dataset |
+| Real-world pledge marketplace | [LEV-Shop/LEV-Pawn-Shop](https://github.com/LEV-Shop/LEV-Pawn-Shop) | Apache-2.0 — raw **11357 B** | 2 | Web + native iOS monorepo for pawning and trading. 🥇 **Its README's first line is *"that actually moves items in real life"*** — the one serious real-world app on the plane opens by distinguishing itself from the video games that outrank it |
+| Pawn shop of record, highest-starred real one | [jacksonpf1/pawn-shop-app](https://github.com/jacksonpf1/pawn-shop-app) | **NONE** | 16 | Full-stack CRUD over pawns, jewellery purchases and money loans. **The entire real trade's star leader, and it grants no rights at all** |
+| ERPNext pledge module | [gpRabie/pawnshop_management](https://github.com/gpRabie/pawnshop_management) | **`License: MIT` — 12 bytes, NO GRANT** (see `repos/foundations.md`) | 2 | The only vertical-platform module on the plane. Treat as **unlicensed** |
+
+⚠️ **Every row above was existence-gated with `repo:owner/name` after writing: 4/4 PRESENT.** Licence bytes were
+fetched from `raw.githubusercontent.com` with `%{http_code}` and normalised with this KB's own committed
+`compose/pass57_mitnorm.py` — **the code, not a reimplementation of its description.**
+
+### 🔴 What this means for an engagement, stated as the one billable sentence
+
+**There is no agent to customise on this plane and no licensed real-world codebase to fork; the agent layer is
+greenfield and the compliance surface is the deliverable.** A studio pitching pawnbroking or rent-to-own is not
+composing existing agents — it is building the first one, on top of either ERPNext (GPL-3.0) or `LEV-Pawn-Shop`
+(Apache-2.0), against a police or consumer-registry integration that **no open code anywhere implements**
+(`59-P12`, scored HIT in `compose/predictions_pass59.md`).

@@ -3014,3 +3014,41 @@ commercial model.**
 ships one, and the plane's own seven repositories are all unlicensed and 0★. **A compliance-pricing capability on
 any of these platforms is NEW BUILD, not customisation** — which, on a permissive base like Medusa, is the
 cheaper of the two situations, because there is nothing to disentangle.
+
+## Pass 59 (2026-12-17) — the pledge plane: the web says the module does not exist, and the code host has it
+
+**Question asked:** is there a pawnshop / pledge-lending module for a real open vertical platform (Odoo, ERPNext,
+Dolibarr, OFBiz) that a studio could customise?
+
+**Two instruments were pointed at that question and they disagreed.**
+
+| Instrument | Query | Answer |
+|---|---|---|
+| Web search | `open source platform retail ERP CRM pawnshop module Odoo ERPNext MIT Apache` | 🔴 **"The search didn't find any pawnshop module for Odoo or ERPNext."** Returned vendor comparison pages and generic ERP roundups |
+| Code host census | `pawnshop in:name` (686 repos) | ✅ **[gpRabie/pawnshop_management](https://github.com/gpRabie/pawnshop_management)** — *"Pawnshop App for GP ERPNext"*, 2★, 741 KB, verified PRESENT |
+
+🥇 **For a plane this small, the SEARCH ENGINE is the wrong instrument and the CODE HOST is the right one.** A
+2★ module is below every blog's inclusion threshold and above zero, which is the only threshold a studio cares
+about. 📌 **Generalised: any vertical whose whole population is under ~300★ is invisible to web search by
+construction, because nothing about it is ever written up. Census the host directly or record a false zero.**
+
+🔴 **But the module cannot be forked.** Its licence file is **12 bytes** (`License: MIT`, no grant — see
+`repos/foundations.md` pass 59 §1). **Treat as unlicensed. The usable move is to re-implement it as a Frappe app
+against ERPNext itself (GPL-3.0), which is a known quantity, rather than to inherit a two-star module whose
+owner never executed a grant.**
+
+**Platform licences, re-stated from source rather than inherited:** ERPNext is **GPL-3.0** (confirmed in this
+pass's search results: *"ERPNext is fully open-source under the GPL v3 license"*). Odoo Community is **LGPL-3.0**
+— this KB measured that directly at pass 17 against `serial_scale_driver.py` and is not re-asserting it from a
+blog. ⚠️ **The search results did not state Odoo's licence at all**, which is why the pass-17 byte reading stands
+as the citation and the 2026 roundups do not.
+
+**The customisable stack for a pledge lender, as it actually exists:**
+
+| Layer | What exists | Licence | Verdict |
+|---|---|---|---|
+| ERP / ledger | **ERPNext** (`frappe/erpnext`) | GPL-3.0 | ✅ Production-grade. Extend as a Frappe app |
+| Pledge module | `gpRabie/pawnshop_management` | **12-byte non-grant** | 🔴 Reference only — re-implement |
+| Storefront / counter | **LEV-Pawn-Shop** (web + iOS) | Apache-2.0 | ✅ Only permissive real-world counter app on the plane |
+| Statutory reporting | **nothing, in any region** | — | 🔴 Build. This is the engagement |
+| Customer agent | NVIDIA `Retail-Agentic-Commerce` / `upsidelab/enthusiast` | Apache-2.0 / MIT | ✅ Off-plane but reusable |

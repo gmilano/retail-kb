@@ -5838,3 +5838,101 @@ and are labelled as API-sourced **on purpose** rather than silently promoted to 
 - **`apache/ofbiz` resolves (804★, Apache-2.0) but its last push is 2020-04-27** and its own description says
   development moved to `ofbiz-framework`. 🔴 **A six-year-old HEAD on a repository that still answers the
   existence gate: the gate proves existence, never liveness.**
+
+## Pass 59 (2026-12-17) — the pledge plane: a 12-byte licence, a dual licence the API flattens, and 8/8 on the constant
+
+### 🥇🥇🥇 1. A TWELVE-BYTE LICENCE FILE, AND IT WALKS STRAIGHT THROUGH THIS KB'S OWN EMPTY-LICENCE GATE
+
+[gpRabie/pawnshop_management](https://github.com/gpRabie/pawnshop_management) (2★, "Pawnshop App for GP ERPNext",
+741 KB, `master`) reports **`NOASSERTION`** from the GitHub API. Six probes at the conventional paths
+(`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `license`, `LICENCE`, `COPYING`) returned **six misses**. A seventh
+probe at the **Frappe/ERPNext ecosystem's own convention** — `license.txt`, lowercase — returned **HTTP 200 and
+12 bytes**:
+
+```
+License: MIT
+```
+
+**That is the entire file.** No grant, no permission clause, no warranty disclaimer, no copyright holder, no
+year. It is a *metadata assertion* in a file named like a licence.
+
+🔴 **And it DEFEATS pass 57's empty-licence gate.** That gate fires on `e3b0c44298fc` (= `sha256("")[:12]`),
+reached by stripping a canonical `MIT License` title line and a `^copyright \d{4}` line and finding nothing
+left. This file never attempts the canonical title spelling, so `TITLE.fullmatch` misses, the string survives
+normalisation, and the verdict comes back **`f383e02f024b` / 12 B — "UNRECOGNISED - read it by hand"** instead of
+**EMPTY**. Measured with the KB's own committed code:
+
+```
+gpRabie_pawnshop_management.lic    f383e02f024b    12   UNRECOGNISED - read it by hand
+```
+
+📌 **The gate is anchored on the title line's canonical spelling, so it catches a file that TRIES to be MIT and
+fails, and misses a file that never tries at all. It under-reports, and the direction of the error is the
+dangerous one** — a reader scanning for `e3b0c44298fc` sees no empty licence here. **The fix is a length floor,
+not another digest: no OSI licence is 12 bytes, so ANY normalised length under ~400 B is an unexecuted grant
+regardless of digest.** Published as an instrument defect of this repository, found by this repository.
+
+🔴 **Consequence for `59-P7` (does `NOASSERTION` resolve to a real licence when the bytes are read?): this is a
+SPLIT verdict and it must not be collapsed.** The bytes resolve to a **NAME** (*MIT*) and **NOT to a LICENCE** (no
+operative grant exists). GitHub's `NOASSERTION` is **correct**; a human reading line 1 says "MIT" and is
+**wrong**; and a studio's dependency scanner reading the SPDX field is right for the wrong reason. **Treat this
+module as UNLICENSED and re-implement rather than fork.**
+
+### 🥇 2. THE API FLATTENS A DUAL LICENCE TO ONE VALUE
+
+[fitzgen/rent_to_own](https://github.com/fitzgen/rent_to_own) (11★) reports **`Apache-2.0`**. Its six
+conventional probes also missed; the **Rust ecosystem convention** resolved it:
+
+| Path | HTTP | Bytes |
+|---|---|---|
+| `master/LICENSE-APACHE` | **200** | 10847 |
+| `master/LICENSE-MIT` | **200** | 1071 → normalised **`fe2a9817987f` / 1020 B** |
+
+**The repository is dual-licensed Apache-2.0 OR MIT; the API names only one of the two, and it names the more
+restrictive one.** 📌 **A licence census that trusts `license.spdx_id` systematically under-reports permissive
+optionality — and it does so in the direction that makes a studio refuse code it was in fact offered under MIT.**
+Both this and §1 are the same structural failure as media pass 123's `OpenCPN` miss: **FILE PLACEMENT, which is
+not a property anyone should infer a licence from.** Three ecosystems, three conventions
+(`LICENSE`, `license.txt`, `LICENSE-{APACHE,MIT}`), one API field.
+
+### 3. 🔧 Licence metrology — re-measured, and this time with the INSTRUMENT, not its description
+
+**8 of 8** genuine MIT files on this plane normalise to **`fe2a9817987f` / 1020 B** (raw range **1064–1076 B**),
+run through `python3 -I compose/pass57_mitnorm.py`:
+
+| Repo | Raw | Normalised |
+|---|---|---|
+| [1cewav3/layaway](https://github.com/1cewav3/layaway) | 1076 B | `fe2a9817987f` / 1020 |
+| [iralgom/noventra-analytics](https://github.com/iralgom/noventra-analytics) | 1064 B | `fe2a9817987f` / 1020 |
+| [904critic-tech/pawnbroker-pro](https://github.com/904critic-tech/pawnbroker-pro) | 1071 B | `fe2a9817987f` / 1020 |
+| [Bagerca/The-old-pawnbroker](https://github.com/Bagerca/The-old-pawnbroker) | 1064 B | `fe2a9817987f` / 1020 |
+| [appleJax/pawn-shopify](https://github.com/appleJax/pawn-shopify) | 1076 B | `fe2a9817987f` / 1020 |
+| [berzanorg/nft-pawn-shop](https://github.com/berzanorg/nft-pawn-shop) | 1068 B | `fe2a9817987f` / 1020 |
+| [upsidelab/enthusiast](https://github.com/upsidelab/enthusiast) | 1070 B | `fe2a9817987f` / 1020 |
+| [fitzgen/rent_to_own](https://github.com/fitzgen/rent_to_own) `LICENSE-MIT` | 1071 B | `fe2a9817987f` / 1020 |
+
+🥇 **The digest matches pass 57's and pass 58's EXACTLY (`fe2a9817987f`), because this pass ran the committed
+file rather than re-deriving it.** Media pass 123 re-implemented the normaliser from its published description
+and got `fe2a9817987f`→`fe2a9817987f`'s counterpart digest `fe2a9817987f`≠`b854c0b41057`, and correctly refused
+to call that an instrument replication. **This pass IS an instrument replication: same code, new population,
+identical digest and length.** Fleet tally on the LENGTH: **retail 57 (12 files) + retail 58 (17) + healthcare 44
+(7) + media 123 (8) + retail 59 (8) = 52 files, 3 industries, 6 planes, one length.**
+
+### 4. The foundations that exist on this plane, and the honest shape of the list
+
+🔴 **A five-repo foundations list cannot be written here without padding, and it will not be.** The plane has
+**177 distinct repositories, 326★, and 150 of 177 (84.7 %) carry NO LICENCE AT ALL.** The licensed tier is 27
+repositories, of which **81.7 % of the star mass is a video game** (`agents/trending.md`, pass 59). What a studio
+can actually build on, stated completely:
+
+| # | Repo | Licence | ★ | Why it is a foundation and not a toy |
+|---|---|---|---|---|
+| 1 | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | — | The only production-grade vertical platform that a pledge module has ever been written for (see §1). Copyleft: a studio extends it as a Frappe app, it does not embed it |
+| 2 | [LEV-Shop/LEV-Pawn-Shop](https://github.com/LEV-Shop/LEV-Pawn-Shop) | **Apache-2.0** (11357 B) | 2 | Web + native iOS monorepo for real-world pawning and trading. **The only permissive, real-world, multi-platform asset on the plane** |
+| 3 | [iralgom/noventra-analytics](https://github.com/iralgom/noventra-analytics) | **MIT** (1064 B) | 0 | End-to-end analytics over a synthetic pawn-lending institution — a ready-made harness for loan-book modelling without touching client data |
+| 4 | [upsidelab/enthusiast](https://github.com/upsidelab/enthusiast) | **MIT** (1070 B) | 187 | The e-commerce domain definition for the Suvereo agentic framework. Off-plane but the agent substrate this plane has none of |
+| 5 | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** (11348 B) | 93 | ACP + UCP reference implementation; the customer-facing agent tier a pledge lender would bolt on |
+
+**Rows 1 and 5 are off-plane infrastructure and are labelled as such.** Only rows 2 and 3 are on-plane and
+permissive, and **both are below any star floor worth having.** 🔴 **There is no fifth on-plane foundation to
+find: this was searched in English, Spanish, Portuguese, Khmer and Russian and the population is what it is.**
