@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -2947,3 +2947,37 @@ maths, and has not been pushed since June 2024. The CAERS quarterly files have t
 ones. A studio that adds the retail register to that engine owns the only deployable product-harm platform in
 open source, and the legal work is bounded and known — the MedDRA terminology licence documented in
 `neksa/openfda-faers`.**
+
+---
+
+## Pass 57 (2026-12-17) — the platforms a pharmacy-serialisation layer bolts onto
+
+🔴 **The honest headline first: there is no open-source pharmacy dispensing system on this plane with a
+permissive licence, traction and maintenance.** The census found inventory systems, government-platform
+adapters and parsers — **no Odoo-of-the-pharmacy**. What follows is what genuinely exists, and the gap is
+stated rather than padded.
+
+| Platform | Repo / project | Licence (verified) | Region placed by | What it is, and what it is not |
+|---|---|---|---|---|
+| **Axis** | [buildonaxis/axis](https://github.com/buildonaxis/axis) | **MIT** (1,061 B · `fe2a9817987f`) | Global | A *framework* for traceability software, on npm with 182 tests — the closest thing to a platform here. **Not** a dispensing system: no patient, no prescription, no reimbursement |
+| **DscsaBridge** | [WorldsGreatestDetective/DscsaBridge](https://github.com/WorldsGreatestDetective/DscsaBridge) | **MIT** (1,063 B · `fe2a9817987f`) | North America (X12 + DSCSA by subject) | A receiving system with a SQLite inventory, quarantine and duplicate-serial detection. 🔴 **Its own README says: "a demonstration project, not certified DSCSA compliance software."** Quote that sentence to the client before the pilot, not after |
+| **码上放心 XML tool** | [calpeng132/codesafe-xml-tool](https://github.com/calpeng132/codesafe-xml-tool) | **MIT** (1,087 B · `fe2a9817987f`) | APAC (CN platform by subject; disclaimer names NMPA and Alibaba Health) | A desktop fallback client for a **government-mandated platform**. 📌 **Its existence is the finding: somebody wrote, licensed and maintains a manual substitute for the official scanner workflow, and documented byte-level output fidelity to do it** |
+| **SiHealth** | [Naliat/SiHealth](https://github.com/Naliat/SiHealth) | 🔴 **No licence file** | LATAM (pt-BR) | Medicine stock and dispensing management. Real software, **unadoptable as published** |
+| **isss-trazabilidad** | [wilfredo409/isss-trazabilidad](https://github.com/wilfredo409/isss-trazabilidad) | 🔴 **No licence file** | **LATAM — El Salvador** | 📌 **Placed by a REGULATORY-INSTITUTION name, not by language: `ISSS` is the Instituto Salvadoreño del Seguro Social.** This is the healthcare-pass-44 `ILPI` attribution route replicating in a second industry — **an institution's legal name identifies a jurisdiction; a Spanish README does not** |
+| **gtmApp** | [sbalazote/gtmApp](https://github.com/sbalazote/gtmApp) | 🔴 **No licence file** | LATAM (Argentina, ANMAT-era trazabilidad) | The oldest artefact on the plane (last push 2018-02-05). Evidence that LATAM built this once and stopped |
+
+### What was searched and NOT found — an informed gap, written down
+
+Probed on GitHub 2026-12-17 and returning **zero** usable platforms: `SNCM medicamento` → **0 repositories**
+(Brazil's national drug-control system has no open-source presence of any kind); `DAVA drug authentication` →
+**0**. Probed and returning only unlicensed stock-keeping software: `rastreabilidade medicamento` (pt),
+`trazabilidad medicamentos` (es). 🔴 **No open-source European Medicines Verification System client was found in
+any probe** — the EMEA side of this plane is parsers, not platforms, and `EMVS` as a bare token returns 780
+repositories that are overwhelmingly unrelated.
+
+📌 **For a pharmacy engagement the vertical platform is therefore NOT open source — it is the incumbent dispensing
+system (McKesson/EnterpriseRx, PioneerRx, Cegedim, CGM, or a national platform) and the open-source contribution
+is the VALIDATION AND RECONCILIATION LAYER BESIDE IT.** That is a different pitch from Odoo-plus-agents, and
+pretending otherwise would waste the first two weeks of an engagement.
+
+**Noise series #215.**

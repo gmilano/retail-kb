@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,35 @@ updated: 2026-12-16
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-17 — pass 57: the licence file that says MIT, contains none of MIT, and normalises to the digest of the empty string
+
+**Plane:** prescription-medicine serialisation at the retail dispenser — chosen by scanner after 38 candidate
+planes were grepped (`DSCSA` 0 hits, `EMVS` 0, `VRS` 0, `dispenser` 0 in this repo), against `EPCIS` 104 and
+`GTIN` 98. **The KB owned the wire format for 56 passes and never pointed it at the pharmacy counter.**
+
+| Agent / tool | Repo | Licence (bytes · normalised) | ★ / pushed | Note |
+|---|---|---|---|---|
+| `epcisval` validator | [andrew-myers-collab/epcis-dscsa-validator](https://github.com/andrew-myers-collab/epcis-dscsa-validator) | **MIT** (1,069 B · `fe2a9817987f`) | 0★ · 2026-12-03 | 🥇 Best asset on the plane. Stdlib only, **no network calls**, EPCIS 2.0 + 1.2, event-order and aggregation checks |
+| Node port | [andrew-myers-collab/epcis-dscsa-validator-js](https://github.com/andrew-myers-collab/epcis-dscsa-validator-js) | **MIT** (1,069 B · `fe2a9817987f`) | 0★ · 2026-12-05 | Identical licence bytes to its Python twin |
+| DscsaBridge | [WorldsGreatestDetective/DscsaBridge](https://github.com/WorldsGreatestDetective/DscsaBridge) | **MIT** (1,063 B · `fe2a9817987f`) | 0★ · 2026-11-18 | X12 810/856/997 **and** EPCIS reconciled together; quarantine + duplicate-serial detection |
+| Exception-Copilot | [arjuns091207/Exception-Copilot](https://github.com/arjuns091207/Exception-Copilot) | 🔴 **No licence file** | 0★ · 2026-12-08 | On the plane's real pain point, pushed 9 days ago, **not adoptable** |
+| 码上放心 XML tool | [calpeng132/codesafe-xml-tool](https://github.com/calpeng132/codesafe-xml-tool) | **MIT** (1,087 B · `fe2a9817987f`) | 1★ · 2026-12-07 | APAC platform adapter; byte-faithful output, offline |
+| GS1 pharma MENA | [NBrain-Studio/nbrain-gs1-pharma-supply-mena](https://github.com/NBrain-Studio/nbrain-gs1-pharma-supply-mena) | 🔴 **115 B "MIT" with NO terms → `e3b0c44298fc`** | 0★ · 2026-12-06 | 🥇🥇 **The fourth licence state** |
+
+🥇🥇🥇 **HEADLINE — a fourth licence state, and the first live mislabel this KB's own instrument has caught.** The
+115-byte file is a title line and a copyright line. `grep -ic "permission is hereby granted"` → **0**;
+`grep -ic "without warranty"` → **0**. Strip the two lines the normaliser exists to strip and **nothing remains**:
+the normalised digest is `e3b0c44298fc`, the SHA-256 prefix of the **empty string**. 📌 **GitHub's API called it
+`NOASSERTION` and was right; a human reading line 1 would call it MIT and would be wrong. Any normalised licence
+digest equal to `e3b0c44298fc` is a licence with zero terms — a reusable gate for the whole fleet.**
+
+🥇 **`in:name` replicated with controls on a new token:** `repo:dscsa/documentation dscsa in:name` → **1** (the repo
+is named *documentation*; the string is only in the **owner**); negative control `zqxjkbrtfg` → **0**. Hence
+`dscsa` → 57 but `dscsa in:name` → **60**.
+
+🥇 **Star floor is a death filter for the third consecutive pass across two industries:** the best asset here has
+**0★** and the highest-starred on-plane repo in the census has **five**.
 
 ## 2026-12-16 — pass 56: the retail-relevant adverse-event register is the thinnest-served of four with the IDENTICAL publication regime
 

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4226,3 +4226,82 @@ use.** 📌 **Every adverse-event register on this plane codes its reactions in 
 this inherits a commercial terminology licence that no badge, no SPDX field and no API response mentions. The
 first week of such an engagement is legal triage, not engineering** — and the only reason this KB knows it is
 that one maintainer wrote it down by hand.
+
+---
+
+## Pass 57 (2026-12-17) — the prescription-medicine serialisation plane: the KB owned the wire format for 56 passes and never once pointed it at the only retail channel where serialisation is compulsory
+
+**Plane chosen by SCANNER, not by plausibility.** Following the fleet rule that reasoned choice is exhausted,
+38 candidate retail planes were grepped before the first search. Measured in this repo at pass 57 start:
+`DSCSA` **0 hits**, `falsified medicines` **0**, `EMVS` **0**, `VRS` **0**, `saleable return` **0**,
+`pedigree` **0**, `dispenser` **0**, `serializ` **0**, `SNCM` **0**, `drug supply chain` **0**.
+🥇 **And in the same repo, at the same moment: `EPCIS` 104 hits, `GTIN` 98, `traceability` 118, `GS1` 291.**
+📌 **The KB already owned the wire format, the identifier and the event vocabulary, and had never applied them
+to the one retail channel where package-level serialisation is a legal duty rather than a supply-chain nicety:
+the pharmacy counter.** That is not a gap in coverage, it is a gap in *composition* — and it is the cheapest
+kind to close, because every prerequisite was already verified in this file.
+
+### The agents and tooling, all verified 2026-12-17
+
+Existence re-checked via `search/repositories` with a `repo:owner/name` gate (**24/24 present**); licence read
+from **actual bytes** on `raw.githubusercontent.com` across `main` and `master` with six filename spellings —
+never from the API's `license` field, which is wrong twice on this plane in opposite directions.
+
+| Agent / tool | Repo | Licence (bytes · normalised) | ★ / pushed | What it actually does |
+|---|---|---|---|---|
+| `epcisval` — EPCIS + DSCSA validator | [andrew-myers-collab/epcis-dscsa-validator](https://github.com/andrew-myers-collab/epcis-dscsa-validator) | **MIT** (1,069 B · `fe2a9817987f`/1,020) | 0★ · 2026-12-03 | Reads EPCIS 2.0 JSON/JSON-LD **and** EPCIS 1.2 XML; checks structure, identifier check digits, **event order** and **aggregation consistency**; `--profile dscsa` checks the fields public DSCSA guidance maps to EPCIS. **Python stdlib only, zero network calls.** Named error codes (`ORD001`, `AGG005`), exit codes 0/1/2, `--format json` |
+| Same, Node port | [andrew-myers-collab/epcis-dscsa-validator-js](https://github.com/andrew-myers-collab/epcis-dscsa-validator-js) | **MIT** (1,069 B · `fe2a9817987f`/1,020) | 0★ · 2026-12-05 | JavaScript port of the above — **byte-identical LICENCE and identical normalised digest**, so the two can be adopted as one legal decision |
+| DscsaBridge — receiving-side reconciler | [WorldsGreatestDetective/DscsaBridge](https://github.com/WorldsGreatestDetective/DscsaBridge) | **MIT** (1,063 B · `fe2a9817987f`/1,020) | 0★ · 2026-11-18 | .NET 10. Reads **true X12 EDI** (810 invoice, 856 ASN) with ISA/GS/ST envelope validation, **writes the 997 ack**, reads EPCIS 1.2, expands cases to packages, and **reconciles all three** — billed vs shipped vs serialised, lots, expiries, PO, totals. Quarantines packages with traceability problems, flags serials received twice. Aimed at public-health agencies, institutional and **correctional** pharmacies |
+| Axis — EPCIS application SDK | [buildonaxis/axis](https://github.com/buildonaxis/axis) | **MIT** (1,061 B · `fe2a9817987f`/1,020) | 1★ · 2026-06-28 | TypeScript SDK (`@buildonaxis/core` on npm, 182 tests) for EPCIS documents, events, GS1 identifiers, inventory and **genealogy**. Deliberately the *application* layer, not another XML parser |
+| pharma_datamatrix — pack parser | [PinchofLogic/pharma_datamatrix](https://github.com/PinchofLogic/pharma_datamatrix) | **MIT** (1,069 B · `fe2a9817987f`/1,020) | 4★ · 2022-02-22 | Parses a 2D scanner string to **GTIN, PPN, EXPIRY, SERIAL, BATCH and NHRN**. Handles **both** GS1 *and* **IFA PPN** (MACRO 06 and 05) with separate validators. On PyPI. 📌 PPN/NHRN are the German-scheme fields — this is an **EMEA-shaped** parser |
+| Same, JavaScript | [PinchofLogic/JavaScript-pharmaDatamatrix](https://github.com/PinchofLogic/JavaScript-pharmaDatamatrix) | **MIT** (1,071 B · `fe2a9817987f`/1,020) | 0★ · 2023-11-29 | JS parser for the same EU pack barcode |
+| 码上放心 outbound-XML tool | [calpeng132/codesafe-xml-tool](https://github.com/calpeng132/codesafe-xml-tool) | **MIT** (1,087 B · `fe2a9817987f`/1,020) | 1★ · 2026-12-07 | GUI to generate/modify/replace/extract outbound XML for China's **码上放心** drug-traceability platform — explicitly *"the manual fallback for when the barcode gun fails"*. Single-file source, fully offline. Reproduces the scanner's output item by item: **UTF-8 with BOM, CRLF, attribute order, no trailing newline.** Loudly rejects bad codes (non-20-digit, scientific notation, Excel-mangled numerics) **by line number**. States it has no affiliation with the NMPA or Alibaba Health |
+| evidencetrace — drug-info agent | [v0lcanofish/evidencetrace](https://github.com/v0lcanofish/evidencetrace) | **Apache-2.0** (11,358 B · whole `ddacef491153`/8,641 · **operative `7b2ba0abe66a`/7,694**) | 1★ · 2026-09-20 | Drug-information agent over a DailyMed corpus where **every claim in the report is mechanically traceable to a real evidence block**; control flow is handed to a policy. The citation-integrity design is the transferable part |
+| Export packaging-compliance skill | [dungnotnull/export-pharma-packaging-compliance-agent-skill](https://github.com/dungnotnull/export-pharma-packaging-compliance-agent-skill) | **MIT** (1,077 B · `fe2a9817987f`/1,020) | 5★ · 2026-07-30 | Multi-agent skill for pharmaceutical **export packaging** compliance. **The highest-starred genuinely on-plane repo in the entire census — at five stars** |
+| ColdChain-Sentinel | [AdwanHu/ColdChain-Sentinel-](https://github.com/AdwanHu/ColdChain-Sentinel-) | **MIT** (1,057 B · `fe2a9817987f`/1,020) | 0★ · 2026-07-29 | Refrigerated-medicine monitoring for community clinics, **pharmacies** and labs; targets manual meter-reading, unattended nights, data loss on network drop, and non-auditable exception records |
+| Exception-Copilot | [arjuns091207/Exception-Copilot](https://github.com/arjuns091207/Exception-Copilot) | 🔴 **NO LICENCE FILE** (main+master, 6 spellings) | 0★ · 2026-12-08 | AI serialisation **exception management**. Pushed nine days ago and squarely on the plane's real pain point — and **not adoptable**, because no licence means all rights reserved |
+| GS1 pharma parser (MENA) | [NBrain-Studio/nbrain-gs1-pharma-supply-mena](https://github.com/NBrain-Studio/nbrain-gs1-pharma-supply-mena) | 🔴 **"MIT License" IN NAME ONLY — 115 B, see below** | 0★ · 2026-12-06 | GS1 DataMatrix parser (AI 01/17/10/21/00/414), Modulo-10 check digits, EPCIS. **Do not adopt on the strength of the word MIT** |
+
+**Ten permissively licensed, byte-verified assets on a plane this KB scored as empty an hour ago.** 📌 **Nine of
+the twelve rows are MIT and every one of the nine normalises to the same 1,020 B — so the licensing decision for
+almost this whole plane is a single decision, taken once.**
+
+### 🥇🥇🥇 A FOURTH LICENCE STATE, AND THE FIRST ONE THIS KB'S OWN INSTRUMENT CAUGHT RED-HANDED
+
+The fleet's taxonomy had three states: **file present**, **file absent**, and (healthcare pass 44) **declared only
+in prose, with non-OSI riders**. This plane produced a fourth, and it is the most dangerous because it reads as the
+safest.
+
+[`NBrain-Studio/nbrain-gs1-pharma-supply-mena`](https://github.com/NBrain-Studio/nbrain-gs1-pharma-supply-mena)
+ships `main/LICENSE`. The file is **115 bytes**. In full, it is:
+
+```
+MIT License
+
+Copyright (c) 2026 Eng. Nadeem Mohamed Badr Eldin & NBrain (https://nbra.in | https://nadeembadr.com)
+```
+
+🔴 **`grep -ic "permission is hereby granted"` → 0. `grep -ic "without warranty"` → 0.** There is no grant, no
+sublicence right, no warranty disclaimer — **none of MIT's operative text exists.** A licence that grants nothing
+is not a permissive licence; the default of all-rights-reserved stands.
+
+📌 **Three instruments, three different answers, and only one of them is right:**
+
+| Instrument | Reads it as | Correct? |
+|---|---|---|
+| GitHub API `license.spdx_id` | `NOASSERTION` | ✅ **Right, and this is the one pass 56 and earlier taught us to distrust** |
+| A human (or a scraper) reading line 1 | "MIT" | ❌ Wrong, and this is the failure the row above would have caused |
+| This KB's byte/digest gate | **99 whitespace-stripped bytes against a 1,020 B anchor; normalised digest `e3b0c44298fc`** | ✅ **Right, mechanically** |
+
+🥇 **`e3b0c44298fc` is the SHA-256 prefix of the EMPTY STRING.** Strip the title line and the copyright line — the
+two things the normaliser is built to strip — and **nothing whatsoever remains**. The gate did not merely flag the
+file as unusual; it reported that the file's operative content is empty, which is exactly the legal truth.
+📌 **This is the first time in this KB that the licence instrument caught a live mislabel instead of confirming a
+canonical file, and it inverts healthcare pass 44's case:** there, prose said GPL and the truth was worse than
+either reading; here, the *file* says MIT and the truth is that there is no licence at all. **Any normalised
+licence digest equal to `e3b0c44298fc` is a licence file with zero terms — a reusable gate for the whole fleet.**
+
+⚠️ **Scope of the claim, stated honestly:** this is one repository. It is published as a *state* that exists, not
+as a frequency. One instance does not make a rate, and no rate is claimed.
+
+**Noise series #215.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2384,6 +2384,36 @@ AI leads, **agentic AI is still early**, and **marketing is the most common use 
 🔴 **Canada: NOT CENSUSED on this plane.** Health Canada operates the Canada Vigilance Adverse Reaction
 database, which this pass did **not** probe. **This is a declared gap, not a measured zero** — the distinction
 pass 55 §8 made a standing obligation.
+
+### Pass 57 addendum — North America: the region owns the VALIDATOR, has no national hub to validate against, and its own regulator's deadline is in dispute
+
+**Plane: prescription-medicine serialisation at the dispenser.** NA is the only region whose open-source
+contribution is the **validation and reconciliation layer** —
+[`andrew-myers-collab/epcis-dscsa-validator`](https://github.com/andrew-myers-collab/epcis-dscsa-validator) (MIT,
+1,069 B, 0★, pushed 2026-12-03) and its Node port, plus
+[`WorldsGreatestDetective/DscsaBridge`](https://github.com/WorldsGreatestDetective/DscsaBridge) (MIT, 1,063 B, 0★,
+2026-11-18), which reconciles X12 810/856/997 against EPCIS 1.2 package serials and quarantines what disagrees.
+
+📌 **And that layer exists here BECAUSE there is no national hub.** The US model is point-to-point EPCIS exchange
+between trading partners, so correctness has to be asserted by each receiver for itself. **EMEA has a hub and no
+client; NA has no hub and the best clients. The architecture produced the commons, not the other way round.**
+
+🔴 **The regulatory clock is in open dispute and this KB publishes the dispute.** Multiple sources give
+**2026-11-27** as the final small-dispenser enforcement date (corporate entities with ≤ 25 FTE pharmacists and
+technicians). Two more recent sources state the FDA granted an exemption on **2026-08-06** moving electronic,
+package-level interoperable exchange to **2027-11-27**, while the duty to furnish tracing documentation to a
+regulator within **48 hours** stays in force and may be met manually. Earlier tiers are described as enforced:
+**manufacturers 2025-05-27, wholesale distributors 2025-08-27, large dispensers 2025-11-27**.
+⚠️ **Not averaged and not resolved.** 🔴 **`www.fda.gov` does not resolve from this environment, so the primary
+source that would settle it was identified by name and could not be opened** (`intel/trends.md` §8).
+
+**Players:** the distribution tier (McKesson, Cencora, Cardinal) and the serialisation vendors (TraceLink, rfxcel,
+LSPedia, Antares) own the installed base; the open-source assets above are practitioner tools that sit beside them.
+📌 **Institutional and correctional pharmacies, clinic networks and public-health agencies are the named audience
+of `DscsaBridge` and are the most under-served buyers in the region** — they have the duty, no vendor budget, and
+a hard 48-hour response obligation.
+
+🔴 **Canada: ABSENT. No Canadian artefact, regulation or player surfaced on this plane in any probe. Declared.**
 
 ### EMEA
 
@@ -5081,6 +5111,45 @@ it in a contract.** Market: McKinsey with EuroCommerce (June 2026) sizes **€24
 five years and calls **scaling** the defining challenge; Deloitte reports **56 % of European consumers** have
 used AI to shop at least once.
 
+### Pass 57 addendum — EMEA: the only region with a real national hub, and the only region with NO open-source client for it
+
+**EMVS passed seven years of operation in February 2026.** A secondary industry guide reports roughly **2,900
+marketing-authorisation holders, 4,000 wholesale distributors, 115,000 commercial pharmacies and 6,000 hospital
+pharmacies** connected. ⚠️ Secondary source; EMVO's own publications were not reachable from here.
+
+🔴 **And `EMVS`-shaped probes returned no usable open-source client.** The bare token returns **780 repositories**
+that are overwhelmingly unrelated. What EMEA actually contributes is **pack decode**:
+[`PinchofLogic/pharma_datamatrix`](https://github.com/PinchofLogic/pharma_datamatrix) (MIT, 1,069 B, 4★) and its
+[JavaScript twin](https://github.com/PinchofLogic/JavaScript-pharmaDatamatrix) (MIT, 1,071 B) — **the only parsers
+found that handle IFA PPN (MACRO 06/05) alongside GS1, and that emit `NHRN`.** 📌 **Those fields are the
+German-scheme fields; a GS1-only pipeline does not error on a PPN pack, it parses it to nonsense.** Plus
+[`NBrain-Studio/nbrain-gs1-pharma-supply-mena`](https://github.com/NBrain-Studio/nbrain-gs1-pharma-supply-mena)
+(GS1 AI 01/17/10/21/00/414, Modulo-10, EPCIS) — 🔴 **which must be refused: its 115-byte `LICENSE` says "MIT" and
+contains none of MIT's terms** (`agents/top.md`, pass 57).
+
+🥇 **THE SELLABLE SENTENCE ON THIS PLANE IS EMEA'S, AND THE REGULATOR WROTE IT.** The European Commission's 2024
+implementation assessment states that a full assessment of the Falsified Medicines Directive **is not currently
+possible**, because **many pharmacies are still not connected** and **some national IT systems still produce a
+level of false alerts that is too high**. 📌 **A supervisory authority publishing that a deployed national system
+has an unacceptable false-positive rate converts an AI pitch from speculative to documented** — see
+`compose/patterns.md` P57-2.
+
+**Clocks and contradictions, all published rather than resolved:**
+- **Italy's stabilisation period is reported to end 2027-02-08** — the nearest hard EMEA deadline.
+- **Directive (EU) 2026/2649** appears on EUR-Lex carrying the falsified-medicines provisions forward **without
+  substantive change**, to be applied by member states from **2028-12-24**. 🔴 **`eur-lex.europa.eu` does not
+  resolve from this environment; the CELEX number is published so a reader can open what this pass could not.**
+- 🔴 **Northern Ireland is a DIRECT CONTRADICTION in the sources.** One states NI was disconnected from the EU FMD
+  system on **2025-01-01** under the Windsor Framework; another states that for medicines marketed there under
+  **PL or PLNI** authorisations, full EU FMD safety features and EMVS upload **remain mandatory** under the same
+  framework. **Both recorded; neither chosen. Do not put either in a contract.**
+- Italy and Greece are variously described as having joined on **2025-02-09**, with one Greek-focused source
+  dating full Hellenic operation to **February 2025**.
+
+🔴 **No decommissioning volumes or verification-rate statistics were found in any search. An explicit gap** — and
+the gap matters, because the false-alert claim above is qualitative and the numbers that would size it live in
+EMVO annual reports and Commission implementation reports that this environment cannot reach.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -7657,6 +7726,42 @@ transparency duties from 10 December 2026**. **Singapore**: voluntary, accountab
 and Enterprise Singapore funding SME retail AI adoption through **Advanced Digital Solutions**. Market: Deloitte
 expects APAC to drive **~two thirds of the world's new retail sales** over five years, naming **Alibaba**,
 **Lazada** and **Grab**.
+
+### Pass 57 addendum — APAC: the clock already struck, and the region's only maintained asset is a manual workaround for a government platform
+
+🥇 **APAC holds the nearest-term live obligation on this plane.** A **peer-reviewed paper** reports that China's
+Drug Traceability Code — renamed from the earlier electronic monitoring code by a 2019 NMPA guideline — became
+mandatory for **full traceability data collection at all designated healthcare providers from 2026-01-01**.
+Industry briefs add that scanning is required at each supply-chain step and that codes must be activated before
+product reaches market, with GS1 encoding generally sufficient. 📌 **This is the only region whose deadline is in
+the past rather than the future, and the code census shows it.**
+
+**The region's asset is
+[`calpeng132/codesafe-xml-tool`](https://github.com/calpeng132/codesafe-xml-tool) (MIT, 1,087 B · `fe2a9817987f`,
+1★, pushed 2026-12-07)** — a GUI that generates, modifies, batch-replaces and extracts outbound XML for the
+**码上放心** platform. 🥇 **Its own one-line description is the finding: it is "the manual fallback for when the
+barcode gun fails."** It reproduces the official client's output item by item — **UTF-8 with BOM, CRLF, attribute
+order, no trailing newline** — rejects malformed codes **by line number** (non-20-digit, scientific notation,
+Excel-mangled numerics), and carries an explicit disclaimer of any affiliation with the **NMPA** or **Alibaba
+Health**. 📌 **Somebody licensed, documented and maintains a byte-faithful substitute for a mandated government
+workflow. That is what a compliance plane looks like when the obligation is real and the official tooling is
+not sufficient — and it is the strongest single piece of evidence in this pass that the duty bites.**
+
+Also APAC-placed: [`AdwanHu/ColdChain-Sentinel-`](https://github.com/AdwanHu/ColdChain-Sentinel-) (MIT, 1,057 B,
+2026-07-29), refrigerated-medicine monitoring for community clinics, **pharmacies** and labs, and
+[`v0lcanofish/evidencetrace`](https://github.com/v0lcanofish/evidencetrace) (**Apache-2.0**, operative digest
+`7b2ba0abe66a` **verified canonical**), whose claim-to-evidence traceability is the reusable part.
+
+🔴 **India: the scope is contested and the code census agrees with the narrower reading.** DAVA/iVEDA is described
+as **export-only, administered by DGFT** in one reading, and as covering domestic product in another, with
+domestic top-brand serialisation falling under **Schedule H2 / CDSCO**. A tracker dates the export mandate to
+**January 2023**. ⚠️ **The export-only reading is better supported and still unconfirmed against an official
+source** — and `DAVA drug authentication` returns **0 repositories**, which is what an export-only, portal-based
+duty with no public API would predict. **Pakistan** is reported to be phasing barcode and serialisation
+requirements through **2030**. A 2026 tracker puts **30 markets** worldwide with mandatory serialisation in force.
+
+🔴 **Japan and South Korea produced nothing on this plane in any probe. Declared, and it is a surprising zero** —
+both are large, highly regulated pharmaceutical markets. **Noted as a gap, not explained.**
 
 ### LATAM
 
@@ -10442,6 +10547,45 @@ implemented generative AI and only 23 % report measurable value**; a Google Clou
 major LATAM e-commerce platforms show critical deficiencies** in technical performance and AI adoption. Named
 actors: **VTEX**, **Stripe**, **NielsenIQ**, **Mercado Libre**'s ecosystem, with **Walmart–OpenAI** and
 **Alibaba** pushing AI-first shopping modes into the region.
+
+### Pass 57 addendum — LATAM: a national system whose own continuation is contested, zero open-source presence, and the second confirmation of the institution-name attribution route
+
+🔴 **`SNCM medicamento` returns ZERO repositories.** Brazil's Sistema Nacional de Controle de Medicamentos has no
+open-source presence of any kind. 📌 **And the sources cannot agree on what the SNCM even rests on:** its legal
+basis is cited as **Lei 11.903/2009** in one place and **Lei 13.410/2016** in another; the implementing rules as
+**RDC 157/2017 as amended by RDC 319/2019** in one and **RDC 204/2017** in another, with scope set by
+**IN 100/2021**. 🔴 **More seriously, an ANVISA position piece records the agency viewing with concern a bill
+(PL 3.846) that would create the digital leaflet and REVOKE the SNCM's implementation — and that article is
+roughly 4.5 years old, with an outcome this pass could not confirm.** ⚠️ A vendor blog's claim that **from 2026
+every medicine sold in Brazil must carry a GS1 DataMatrix on the secondary pack** is a strong claim from a
+commercial source and is **not** treated as confirmed.
+
+📌 **A mandated national serialisation system with contested statutory basis, a live repeal bill of unknown
+status, and zero code is not a plane on which to build a LATAM pitch — and saying so is the finding.** It is also
+internally consistent: nobody builds against a platform that may be repealed.
+
+**What LATAM does have is stock-keeping, and not one piece of it is adoptable.** `rastreabilidade medicamento`
+(pt) and `trazabilidad medicamentos` (es) return real, working inventory and dispensing software —
+[`Naliat/SiHealth`](https://github.com/Naliat/SiHealth) (3★), `Nick182-n/FarmaTec`,
+`hendrewsantos/medflow-solutions`, [`sbalazote/gtmApp`](https://github.com/sbalazote/gtmApp) (Argentina,
+ANMAT-era, last push **2018-02-05**) — 🔴 **and every single one has NO licence file.** **The region has the most
+domain-appropriate software on the plane and the least usable.**
+
+🥇 **ATTRIBUTION — the institution-name route replicates in a second industry.**
+[`wilfredo409/isss-trazabilidad`](https://github.com/wilfredo409/isss-trazabilidad) is placed in **El Salvador**
+because **`ISSS` is the Instituto Salvadoreño del Seguro Social** — a public body's legal name. 📌 **Healthcare
+pass 44 established this with `ILPI` (a Brazilian regulatory term) and ranked it above README language. Retail 57
+confirms it: an institution's name identifies a JURISDICTION; a Spanish README identifies only a language, and
+Spanish spans twenty of them.**
+
+**Wider regional context (general retail AI, not this plane):** Baker McKenzie's overview states no Latin American
+country has a fully mature, harmonised AI regime, with existing privacy, consumer-protection and competition rules
+applying instead; **Brazil's CADE is leading on algorithmic-pricing/collusion**, and sectoral regulators are
+expected to carry the compliance load under any future Brazilian AI statute. In Mexico, Adyen's 2026 report puts
+consumers using AI assistants during purchase at **42 %, up from 15 %** a year earlier, while a Google
+Cloud/R/GA study finds most Latin American e-commerce platforms show **critical gaps in performance and AI
+adoption**, naming retail, **pharmacy** and supermarket among the constrained sectors. 🔴 **Law-firm notes,
+vendor reports and trade press — no primary gazette was reachable from this environment.**
 
 ## Globant positioning
 
@@ -13696,3 +13840,55 @@ the registers themselves. **One allow-listed host would convert this entire find
 an unresolved placeholder where its headline spending-growth figure should be**. 🥇 **The failure mode this KB
 gates its own files against is live in the published market-research literature — which is the best argument
 for the structural placeholder gate in `intel/trends.md` §14.**
+
+---
+
+## Market size — pass 57 addendum: this plane is sized by the PACK, and the only honest numbers are connection counts
+
+There is no credible TAM for "pharmacy serialisation AI", and inventing one would be the failure mode this KB
+gates against. **The defensible quantities are counts of connected parties and counts of jurisdictions:**
+
+| Quantity | Figure | Source grade |
+|---|---|---|
+| Commercial pharmacies connected to EMVS | **~115,000** | 🔴 Secondary industry guide; EMVO primary not reachable |
+| Hospital pharmacies connected to EMVS | **~6,000** | 🔴 Same |
+| Marketing-authorisation holders / wholesalers on EMVS | **~2,900 / ~4,000** | 🔴 Same |
+| Markets worldwide with mandatory serialisation in force | **30** | 🔴 2026 vendor tracker |
+| US small-dispenser threshold | **≤ 25 FTE** pharmacists + technicians | 🔴 Trade press, FDA primary unreachable |
+| US regulator response window (survives the reported exemption) | **48 hours** | 🔴 Trade press |
+
+📌 **Size the engagement by the response window, not by the market.** A dispenser that must answer a regulator in
+48 hours either has reconciled data or does not; that binary is the budget.
+
+🔴 **For general retail-AI market sizing this pass adds only that the published ranges remain irreconcilable:**
+North America is given as **39.4 % share at USD 5.90 bn in 2026** by one source and as **USD 6.43 bn in 2026 at a
+14.51 % CAGR to 2031** by another; Europe is credited by McKinsey/EuroCommerce (June 2026) with
+**€240–320 bn** of end-to-end AI value over five years; Deloitte reports **56 %** of European consumers have used
+AI to shop at least once (Spain, Poland, Hungary, Italy above 60 %) and **29 %** of APAC consumer businesses
+already adopting agentic AI, expected to reach **76 %** within two years, with APAC driving **~two thirds** of new
+global retail sales over five years. ⚠️ **Consultancy and vendor surveys. Ranges given, not single invented
+numbers.**
+
+## Citability & gaps — pass 57 addendum
+
+✅ **Citable at the highest grade in this file:** every licence byte count, every normalised digest, every star and
+push date, every GitHub probe total, and both `in:name` controls. These were produced by `gh api` and
+`raw.githubusercontent.com`, which **work** from this environment, and are reproducible by re-running the commands
+recorded in `agents/top.md` and `compose/pass57_mitnorm.py`.
+
+🔴 **NOT citable without the reader opening the primary source themselves:** every date, deadline, directive
+number, statute number and connection count in the four regional addenda above. **The two URLs that would settle
+the two biggest ones — `www.fda.gov`'s DSCSA page and `eur-lex.europa.eu` CELEX `32026L2649` — were identified by
+name and BOTH returned `ENOTFOUND` from this session.** 📌 **This is a property of the environment, not of the
+research, and it applies retroactively to every regulatory claim in every pass of this KB made from the same
+environment.** ⚠️ **Flatten the two grades and this file becomes misleading: the measurements are evidence, the
+dates are sourced hearsay.**
+
+🔴 **Declared absences on this plane:** Canada (nothing), Japan (nothing — surprising), South Korea (nothing),
+Africa except the `MENA` token in one repository name, an open-source EMVS client (none), an open-source
+pharmacy dispensing platform (none), and EMVS decommissioning statistics (none found).
+
+🔴 **No outward action taken.** The owner of the 115-byte `LICENSE` has a genuine, correctable problem and
+notifying them would be a real action toward a third party requiring a person's approval; **nobody is watching
+live, so it is declared and NOT taken — eighteenth consecutive pass in this fleet.** The same applies to the ten
+unlicensed repositories.

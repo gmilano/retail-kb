@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -5684,3 +5684,67 @@ centralised EU register with a public website, so a documentation review scores 
 code says it is not published in any form a pipeline can consume.**
 
 **Noise series #214.**
+
+---
+
+## Pass 57 (2026-12-17) — foundational repos for prescription-medicine serialisation
+
+The layers a pharmacy-serialisation engagement sits **on top of**. All licences read from bytes on
+`raw.githubusercontent.com`; all existence re-verified by `repo:owner/name` gate on 2026-12-17.
+📌 **Read this table against `EPCIS`/`GTIN`/`GS1` rows already in this file — those are the generic
+traceability layer, and the point of this pass is that the generic layer was never pointed at pharmacy.**
+
+| Layer | Repo | Licence (bytes · normalised) | ★ / pushed | Why it is foundational here |
+|---|---|---|---|---|
+| **Validation** — the gate every pipeline needs | [andrew-myers-collab/epcis-dscsa-validator](https://github.com/andrew-myers-collab/epcis-dscsa-validator) | **MIT** (1,069 B · `fe2a9817987f`/1,020) | 0★ · 2026-12-03 | Stdlib-only, **no network calls**, so it drops into an air-gapped pharmacy environment with no procurement conversation. Checks the three things that are wrong in real EPCIS files: identifier structure, **event order** (shipped before commissioned) and **aggregation** (a case in two pallets) |
+| **Receiving** — EDI ↔ EPCIS reconciliation | [WorldsGreatestDetective/DscsaBridge](https://github.com/WorldsGreatestDetective/DscsaBridge) | **MIT** (1,063 B · `fe2a9817987f`/1,020) | 0★ · 2026-11-18 | The only repo found that treats **X12 810/856/997 and EPCIS as one reconciliation problem**. This is what a dispenser actually faces: the invoice, the ASN and the serial file disagree, and somebody must decide which to believe |
+| **Application SDK** | [buildonaxis/axis](https://github.com/buildonaxis/axis) | **MIT** (1,061 B · `fe2a9817987f`/1,020) | 1★ · 2026-06-28 | Typed EPCIS objects, inventory and genealogy for TypeScript teams; published to npm, 182 tests |
+| **Pack-barcode decode (EMEA scheme)** | [PinchofLogic/pharma_datamatrix](https://github.com/PinchofLogic/pharma_datamatrix) | **MIT** (1,069 B · `fe2a9817987f`/1,020) | 4★ · 2022-02-22 | The only parser found that handles **IFA PPN alongside GS1**, with `NHRN`. Without PPN support an EMEA pipeline silently fails on German packs |
+| **Platform adapter (APAC/CN)** | [calpeng132/codesafe-xml-tool](https://github.com/calpeng132/codesafe-xml-tool) | **MIT** (1,087 B · `fe2a9817987f`/1,020) | 1★ · 2026-12-07 | Byte-faithful 码上放心 outbound XML, offline, single file. **The reference for what the Chinese platform actually accepts** |
+| **Citation integrity for drug-data agents** | [v0lcanofish/evidencetrace](https://github.com/v0lcanofish/evidencetrace) | **Apache-2.0** (operative `7b2ba0abe66a`/7,694 — **canonical**) | 1★ · 2026-09-20 | Every assertion traceable to an evidence block. The pattern, not the corpus, is the asset |
+
+### 🥇🥇 The two licence instruments in this repo are NOT interchangeable, and the licence family decides which one can work
+
+`compose/pass32_licfp.py` (committed pass 32) digests the whitespace-stripped file and splits off the operative
+text at Apache-2.0's own `END OF TERMS AND CONDITIONS` boundary. Run against this pass's 15 licence files it
+scored **two clean out-of-sample hits on its own published anchors**:
+
+| File | Measured this pass | Pass-32 anchor | Verdict |
+|---|---|---|---|
+| `v0lcanofish/evidencetrace` | whole `ddacef491153`/8,641 · operative `7b2ba0abe66a`/7,694 | whole `ddacef491153`/8,641 · operative `7b2ba0abe66a`/7,694 | ✅ **Exact, both columns**, from raw 11,358 B — precisely the collapse the pass-32 comment predicted |
+| `sudharsanasri04-afk/SanFortis-RxAuth` | whole `db4017480bce`/28,640 | GPL-3.0 `db4017480bce`/28,640 | ✅ **Exact** |
+
+🔴 **And on the twelve MIT files it produced twelve DISTINCT digests** (885–914 whitespace-stripped bytes). That
+is not instrument failure — it is structural, and the reason is worth committing:
+
+📌 **Apache-2.0 and GPL-3.0 put the copyright holder's name in a post-`END OF TERMS` appendix that the licence
+itself tells the owner to fill in. MIT puts the holder's name and year INSIDE the operative grant.** So a
+whitespace-stripped digest can anchor Apache and GPL and **can never** anchor MIT — every distinct owner is a
+distinct digest, by construction.
+
+🥇 **Both instruments are therefore necessary, and the family selects the instrument.** The MIT normaliser
+(NFKC, fold curly quotes, drop the title line in both spellings, drop the copyright line anchored at
+`^copyright\s*(\(c\)|©)?\s*\d{4}`, then digest the WORDS) is committed this pass as
+[`compose/pass57_mitnorm.py`](../compose/pass57_mitnorm.py) and scores **12 of 12 → `fe2a9817987f` / 1,020 B**.
+
+🥇🥇 **The 1,020 B figure REPLICATES ACROSS INDUSTRIES — and pass 56's standing obligation #10 forbids calling it
+a constant, so it is not called one.** Healthcare pass 44 reported 1,020 B on 7 of 7 MIT files in a different
+industry, a different plane and a different repo. Retail pass 57 re-measured, never repaired, and reports 1,020 B
+on 12 of 12. **Nineteen files, two industries, one number — published as a REPLICATED INSTANCE, not a law.**
+📌 **Obligation #10 is honoured deliberately: the next pass must re-measure rather than inherit 1,020, because the
+very thing that would make this figure move — a relicence, a reformat, a new MIT variant — is what the length is
+there to detect.** ⚠️ The digest *prefix* differs between the two passes because the
+two normalisers differ in detail; **the length is the replicated quantity and the length is what is claimed.**
+🔴 **Denominator declared and not inflated: this plane yielded 12 MIT files, it is scored 12/12, and no larger
+sample is simulated.**
+
+### Licence-state distribution on this plane
+
+Of **24** repositories censused and existence-verified: **12 carry a real, byte-verified permissive or copyleft
+licence file** (11 MIT + 1 Apache-2.0, plus 1 GPL-3.0 = 13 files total across 13 repos), **10 have no licence file
+at all** under `main` and `master` across six filename spellings, and **1 carries the 115-byte non-licence**
+described in `agents/top.md`. 📌 **41.7 % unlicensed — materially better than healthcare's 81.3 %, and the
+difference is explained by who writes here:** this plane's permissive repos are written by named practitioners
+shipping to PyPI and npm, not by students.
+
+**Noise series #215.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -12604,3 +12604,142 @@ unlicensed owners in the `sort=updated` tail, the owner of the non-commercial `L
 deserves to be told it is load-bearing) **all have someone worth notifying. That is a real outward action
 requiring a person's approval, and nobody is watching live, so it is declared and NOT taken — seventeenth
 consecutive pass in this fleet.** **Noise series #214.**
+
+---
+
+## Pass 57 (2026-12-17) — prescription-medicine serialisation: four regions, four different LAYERS, and a regulator that says the false-alert rate is the problem
+
+### 1. [measured] `in:name` scopes to `owner/repo`, replicated in a second industry with a new token
+
+Healthcare pass 44 refuted a 27-pass premise by showing GitHub's `in:name` qualifier matches the **owner** as well
+as the repository name. **Replicated here out-of-sample, with controls, on a token that industry never touched:**
+
+| Query | Result | Role |
+|---|---|---|
+| `repo:dscsa/documentation dscsa in:name` | **1** | 🥇 **Positive control** — the repository is named `documentation`; the string `dscsa` occurs **only in the owner** |
+| `repo:dscsa/documentation documentation in:name` | 1 | Sanity check — the real name also matches |
+| `repo:dscsa/documentation zqxjkbrtfg in:name` | **0** | 🥇 **Negative control — the instrument is not simply returning 1** |
+
+📌 **This is why the bare counts invert:** `dscsa` → **57** repositories, `dscsa in:name` → **60**. A qualifier that
+*narrows* to the name cannot return more than the unqualified query; one that also matches owners can, and does.
+⚠️ **Both controls are reported together. The negative control alone is the reading an instrument gives when it is
+broken, and it is not citable without the positive one.**
+
+### 2. [measured] The dominant contaminant is the largest third-party software product sharing the string — second industry, same species
+
+Healthcare pass 44 *failed* a prediction here and corrected it: the contaminating species is not a person-name but
+whatever **branded software product** shares the characters, and dominance is not predictable from the domain side.
+**Retail replicates it exactly.** Of the top 12 by stars for `dscsa`:
+
+- **Off-plane: 4 of 12 repositories, holding 17 of 31 stars = 54.8 % of the star mass.**
+- The contaminant is **PowerShell DSC — Desired State Configuration** (`guitarrapc/DSCSample` 7★,
+  `TravisEz13/DscSampleConfigurations` 7★, `kimshortreed/DSCsandbox` 1★), plus the unrelated handle `dscsau`.
+- 🥇 **The top two results by stars for a drug-serialisation query are Microsoft configuration-management samples.**
+
+📌 **Healthcare's corrected rule — seal the species as PRESENT, never predict dominance from the domain side —
+holds in a second industry. `.NET Aspire` dominated `aspiration`; `PowerShell DSC` dominates `dscsa`.** The
+mechanism is identical and it has nothing to do with medicine or retail.
+
+### 3. [measured] THIRD consecutive pass in which a star floor is a death filter
+
+Filter the census on *permissive licence ∧ pushed within 12 months ∧ ≥ 2★* and this plane returns **nothing worth
+having**. The most incorporable asset found —
+[`epcis-dscsa-validator`](https://github.com/andrew-myers-collab/epcis-dscsa-validator), MIT, stdlib-only, no
+network, pushed 2026-12-03 — has **0★**. So does `DscsaBridge`. 🔴 **The highest-starred genuinely on-plane
+repository in the whole census has FIVE stars.** Healthcare passes 43 and 44 titled this; retail 57 is the third
+consecutive confirmation across two industries. 📌 **Census by `sort=updated`, not only by `sort=stars` — on a
+compliance plane the asset you want was pushed last week by one practitioner and nobody has starred it.**
+
+### 4. The regulator has already named the engineering problem, and it is false alerts
+
+The European Commission's 2024 implementation assessment states that a full assessment of the Falsified Medicines
+Directive **is not currently possible**, and gives two reasons: **many pharmacies are still not connected**, and
+**some national IT systems still produce a level of false alerts that is too high**.
+
+📌 **That is a regulator describing a precision/recall problem in a deployed national system.** It is the single
+most sellable sentence on this plane, because it converts an AI engagement from "we could add value" into
+"the supervisory authority has published that this specific thing does not work yet." ⚠️ Sourced from a
+Commission assessment summary via search, **not read in the Official Journal from this environment** — see §8.
+
+### 5. The regional story is not who leads. It is that each region built a DIFFERENT LAYER
+
+| Region | Layer that exists in code | Layer that is missing |
+|---|---|---|
+| **North America** | **Validation and reconciliation** — `epcis-dscsa-validator` (+ JS port), `DscsaBridge` | No dispensing platform; no connection to a national hub (there isn't one — the US model is point-to-point) |
+| **EMEA** | **Pack decode** — `pharma_datamatrix` (GS1 **and** IFA PPN, with NHRN), JS twin, MENA parser | 🔴 **No EMVS client found in any probe**, although EMVS is the one region with a real national hub to talk to |
+| **APAC** | **Government-platform adapter** — `codesafe-xml-tool`, byte-faithful to 码上放心 | No validator, no reconciler |
+| **LATAM** | **Stock-keeping only** — SiHealth, FarmaTec, `isss-trazabilidad`, `gtmApp` | 🔴 Everything compliance-shaped, and **every single artefact is unlicensed** |
+
+🥇🥇 **SEVENTH confirmation of the fleet's regional law, and the sharpest form yet: no region is thin in general;
+each is thin on a DIFFERENT AXIS.** A pharmacy-serialisation engagement cannot be served from one region's
+commons, because the validator is American, the pack parser is European and the platform adapter is Chinese —
+**all three MIT, none aware of the others.** 📌 **That is precisely the arbitrage a global studio can execute and
+a local vendor cannot.**
+
+### 6. [measured] The plane's star mass is tiny, and the licence picture is better than healthcare's
+
+24 repositories censused and existence-verified. **12 with a real byte-verified licence file; 10 with none;
+1 with a 115-byte file naming MIT and containing no terms.** 41.7 % unlicensed, against healthcare's 81.3 %.
+📌 **The difference is authorship: this plane's permissive repos ship to PyPI and npm under named practitioners,
+not to a course deadline.**
+
+### 7. Regulatory clocks, with the disagreements published rather than averaged
+
+- 🔴 **DSCSA small dispensers — SOURCES CONFLICT AND THE CONFLICT IS THE FINDING.** Multiple sources give
+  **2026-11-27** as the final enforcement date for small dispensers (≤ 25 FTE pharmacists and technicians). Two
+  more recent sources state the FDA issued an exemption on **2026-08-06** moving electronic, package-level,
+  interoperable (EPCIS) exchange to **2027-11-27**, while leaving the duty to produce tracing documentation to a
+  regulator within **48 hours** in force, gatherable manually. **Earlier tiers are described as already enforced:
+  manufacturers 2025-05-27, wholesale distributors 2025-08-27, large dispensers 2025-11-27.**
+  ⚠️ **Published as a discrepancy. Not averaged, not resolved — and not verifiable from here (§8).**
+- **EMEA.** EMVS passed **seven years of operation in February 2026**; a secondary guide reports ~2,900 MAHs,
+  ~4,000 wholesalers, **~115,000 commercial pharmacies and ~6,000 hospital pharmacies** connected. **Italy's
+  stabilisation period is reported to end 2027-02-08** — the nearest hard EMEA clock. **Directive (EU) 2026/2649**
+  appears on EUR-Lex carrying the falsified-medicines provisions forward without substantive change, to be applied
+  from **2028-12-24**. 🔴 **Northern Ireland is a DIRECT CONTRADICTION in the sources** — one says it was
+  disconnected from EU FMD on 2025-01-01 under the Windsor Framework, another says full safety features and EMVS
+  upload remain mandatory there for PL/PLNI-authorised medicines. **Both are recorded; neither is chosen.**
+- **APAC.** China's Drug Traceability Code (renamed from the electronic monitoring code by a 2019 NMPA guideline)
+  is reported by a **peer-reviewed paper** to become mandatory for full traceability data collection at **all
+  designated healthcare providers from 2026-01-01**. 📌 **That clock is already running, and it is the best
+  explanation for why the only actively-maintained platform adapter on this plane is Chinese and was pushed ten
+  days ago.** India's scope is contested: DAVA/iVEDA is described as **export-only under DGFT** in one reading and
+  as covering domestic product in another, with domestic top-brand serialisation under **Schedule H2 / CDSCO**.
+  🔴 **The export-only reading is the better-supported one and is still not confirmed against an official source** —
+  which is consistent with `DAVA drug authentication` returning **0 repositories**. Pakistan is reported to be
+  phasing barcode requirements through **2030**.
+- **LATAM.** Brazil's **SNCM** legal basis is cited inconsistently across sources (**Lei 11.903/2009** vs
+  **Lei 13.410/2016**; **RDC 157/2017** as amended by **RDC 319/2019** vs **RDC 204/2017**; scope set by
+  **IN 100/2021**). 🔴 **And an ANVISA position piece records the agency viewing with concern a bill (PL 3.846)
+  that would create the digital leaflet and REVOKE the SNCM's implementation. That article is roughly 4.5 years
+  old and its outcome could not be confirmed.** 📌 **A national serialisation system whose own continuation is
+  contested, and which has ZERO open-source presence, is not a plane to build a LATAM pitch on — and that is
+  a finding, not an absence of one.**
+
+### 8. 🔴🔴 THE ENVIRONMENT CANNOT REACH A PRIMARY SOURCE, AND EVERY PASS BEFORE THIS ONE INHERITED THE SAME LIMIT
+
+The fleet's standing instruction is to contrast regulatory claims against official gazettes before putting them in
+a contract. **From this environment that instruction is unexecutable, and this pass measured it rather than
+assuming it:**
+
+- `WebFetch https://www.fda.gov/drugs/drug-supply-chain-integrity/...` → **`ENOTFOUND`** (outside the session's
+  allowed network domains).
+- `WebFetch https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2649` → **`ENOTFOUND`**.
+
+Probing stopped at the second failure, per environment guidance. 🥇 **So every regulatory date in §7 rests on
+search-engine summaries of trade press, law-firm notes and one peer-reviewed paper — and the two best primary
+sources on this plane, the FDA's own DSCSA page and the Official Journal text of Directive (EU) 2026/2649, were
+identified by name and could not be opened.** 📌 **The gap is therefore not "we did not check"; it is
+"checking is structurally unavailable here, and the exact two URLs that would close it are named above."**
+**`raw.githubusercontent.com` and `gh api` work, which is why the licence and census findings in this pass are of a
+different and higher evidentiary grade than the regulatory ones.** ⚠️ **Do not let a reader flatten the two
+grades: the byte measurements are reproducible; the dates are hearsay with citations.**
+
+### 9. Monoculture of evidence, fourth consecutive industry
+
+Only **North America** and **EMEA** are supported by instruments published by the regulator itself (the FDA tier
+schedule; the Commission's implementation assessment). APAC's strongest evidence is a **peer-reviewed paper**, not
+a regulator. LATAM's is **law-firm commentary and a 4.5-year-old trade article**. 🔴 **Canada absent again. Africa
+absent except as the `MENA` token in one repository name. Both declared.**
+
+**Noise series #215.**

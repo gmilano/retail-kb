@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,47 @@ updated: 2026-12-16
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-17 — pass 57: two licence instruments, and the licence FAMILY decides which one can work
+
+**Measured 2026-12-17 over 15 licence files fetched as bytes from `raw.githubusercontent.com`.**
+
+`compose/pass32_licfp.py`, committed by retail pass 32, scored **two exact out-of-sample hits on its own published
+anchors** — and then failed, structurally and informatively, on every MIT file.
+
+| Repo | Measured | Pass-32 anchor | |
+|---|---|---|---|
+| [v0lcanofish/evidencetrace](https://github.com/v0lcanofish/evidencetrace) | whole `ddacef491153`/8,641 · **operative `7b2ba0abe66a`/7,694** | identical, both columns | ✅ from raw 11,358 B, exactly the predicted collapse |
+| [sudharsanasri04-afk/SanFortis-RxAuth](https://github.com/sudharsanasri04-afk/SanFortis-RxAuth) | whole `db4017480bce`/28,640 | GPL-3.0 `db4017480bce`/28,640 | ✅ exact |
+| **12 MIT files** | **12 DISTINCT digests**, 885–914 B | — | 🔴 **cannot anchor MIT at all** |
+
+🥇🥇 **The reason is structural and is now committed:** Apache-2.0 and GPL-3.0 put the owner's name in a
+post-`END OF TERMS` appendix the licence tells them to fill in; **MIT puts the owner's name and year inside the
+operative grant.** A whitespace-stripped digest therefore anchors Apache/GPL and **can never** anchor MIT.
+**Two instruments are necessary and the licence family selects the instrument.**
+
+📌 The MIT normaliser is committed this pass as `compose/pass57_mitnorm.py` and scores **12 of 12 →
+`fe2a9817987f` / 1,020 B**. 🥇🥇 **1,020 B REPLICATES across industries — and is NOT called a constant, per pass 56's standing obligation #10
+("re-measure, never repair; every length is an INSTANCE"):** healthcare pass 44 measured 1,020 B on 7 of 7 in a
+different industry and repo; retail 57 re-measured and gets 1,020 B on 12 of 12. **Nineteen files, two industries,
+one number — a replicated instance the next pass must re-measure, not inherit** — the digest prefix differs because the normalisers differ in detail, so **the length is the replicated
+quantity and the length is what is claimed.** 🔴 **Denominator not inflated: this plane has 12 MIT files, scored
+12/12, no simulated sample.**
+
+| Foundational repo | Licence | ★ / pushed | Layer |
+|---|---|---|---|
+| [buildonaxis/axis](https://github.com/buildonaxis/axis) | **MIT** (1,061 B · `fe2a9817987f`) | 1★ · 2026-06-28 | TypeScript EPCIS/GS1 application SDK, npm, 182 tests |
+| [PinchofLogic/pharma_datamatrix](https://github.com/PinchofLogic/pharma_datamatrix) | **MIT** (1,069 B · `fe2a9817987f`) | 4★ · 2022-02-22 | GS1 **and IFA PPN** pack decode with NHRN — the EMEA-shaped parser |
+| [PinchofLogic/JavaScript-pharmaDatamatrix](https://github.com/PinchofLogic/JavaScript-pharmaDatamatrix) | **MIT** (1,071 B · `fe2a9817987f`) | 0★ · 2023-11-29 | JS twin |
+| [groverlab/disintegration-fingerprinting](https://github.com/groverlab/disintegration-fingerprinting) | **MIT** (1,067 B · `fe2a9817987f`) | 2★ · 2026-06-19 | Low-cost identification of substandard/falsified medicines — the physical-test end of the plane |
+
+🔴 **Licence-state distribution, 24 repos existence-verified: 12 real licence files, 10 with NO file under `main`
+and `master` across six spellings (41.7 %), 1 with the 115-byte non-licence.** Materially better than
+healthcare's 81.3 % unlicensed, and the reason is authorship — PyPI/npm practitioners rather than coursework.
+
+🔴 **Probes returning ZERO, written down because an informed gap is information:** `SNCM medicamento` → **0**,
+`DAVA drug authentication` → **0**, and **no open-source EMVS client in any probe** — the one region with a real
+national hub has no client for it.
 
 ## 2026-12-16 — pass 56: a register acronym returned 8,599 repositories and essentially all of them were a template engine
 

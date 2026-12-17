@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-16
+updated: 2026-12-17
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -9114,3 +9114,131 @@ terminology licence before the engineering.**
 **2 · 1 · 54★** (Apache-2.0, portable) · CAERS prior art **3 · 13 · 4★** (one permissive licence) · FAERS
 reference tier **3 · ~449 · 368★**. 🔴 **Read the triple, not the altitude: all four registers measured this
 pass tie at altitude 3, which makes the altitude column worthless and the thickness column the whole story.**
+
+---
+
+## Pattern P57-1 — "Three MIT repos from three continents, wired into one dispenser-side serialisation gate"
+
+**The engagement this answers.** A pharmacy chain, hospital group, public-health agency or institutional pharmacy
+must receive serialised medicine packs, prove on demand that what arrived is what was billed and shipped, and
+answer a regulator within a fixed window. The incumbent dispensing system does not do this; the national platform
+(where one exists) only accepts well-formed files.
+
+**Why it composes at all.** Every prerequisite was already verified in this KB before this pass — `EPCIS` (104
+hits), `GTIN` (98), `GS1` (291) — and had never been pointed at pharmacy. **The three load-bearing repos are all
+MIT and all normalise to the same 1,020 B licence, so the whole stack is ONE legal decision.**
+
+```
+                     ┌─ scanner / pack image ─┐
+                     v                        v
+   [1] PinchofLogic/pharma_datamatrix (MIT, EMEA scheme)
+       GS1 AI 01/17/10/21  +  IFA PPN MACRO 06/05  ->  {GTIN, PPN, EXPIRY, SERIAL, BATCH, NHRN}
+                     |
+                     v
+   [2] andrew-myers-collab/epcis-dscsa-validator (MIT, stdlib only, NO network)
+       epcisval check *.json *.xml --profile dscsa --format json
+         - identifier check digits        - event ORDER   (ORD001: shipped before commissioned)
+         - aggregation consistency        (AGG005: case in two pallets)
+       exit 0 = clean | 1 = ERROR present | 2 = unreadable
+                     |
+         +-----------+------------------------+
+         v                                    v
+   [3] WorldsGreatestDetective/DscsaBridge    [4] buildonaxis/axis (MIT, TS)
+       (MIT, .NET 10)                             typed EPCIS objects, inventory,
+       X12 810 invoice + 856 ASN + 997 ack        genealogy -> your UI / API
+       vs EPCIS 1.2 package serials
+       -> quarantine, duplicate-serial flag
+                     |
+                     v
+   [5] REGION ADAPTER
+       CN: calpeng132/codesafe-xml-tool (MIT) -- byte-faithful 码上放心 outbound XML
+           (UTF-8 **with BOM**, CRLF, attribute order, NO trailing newline)
+       EU: EMVS client -- 🔴 DOES NOT EXIST IN OPEN SOURCE. Build or buy. Largest gap on the plane.
+       US: point-to-point EPCIS exchange; no national hub to adapt to.
+```
+
+**Wiring notes that are not obvious and cost a week each if missed.**
+
+1. **Run `epcisval` BEFORE the reconciler, not after.** `DscsaBridge` reconciles quantities and will happily
+   reconcile a file whose events are in impossible order. The validator's `ORD001`/`AGG005` are the checks the
+   reconciler does not make.
+2. **`--partial` exists for a reason.** A dispenser receives shipment events without the upstream commissioning
+   events, so `ORD001` and `AGG005` fire on a perfectly normal file. `--partial` demotes them to WARN. **Default
+   the dispenser profile to `--partial` and the manufacturer profile to strict.**
+3. **Do not re-implement PPN.** An EMEA pipeline built on GS1-only parsing fails silently on German packs, because
+   an IFA PPN string is well-formed and parses to nonsense. `pharma_datamatrix` already separates the two schemes
+   and validates each.
+4. **`epcisval` makes no network calls and uses only the standard library.** This is the single most valuable
+   non-functional property on the plane: it installs inside a hospital or correctional-pharmacy network with no
+   egress review. **Lead with it.**
+5. **If the Chinese adapter is in scope, preserve the BOM.** `codesafe-xml-tool` documents UTF-8-with-BOM, CRLF,
+   attribute order and absence of a trailing newline as output requirements. A "helpful" reformatter breaks
+   acceptance, and the tool exists because the official scanner workflow already fails often enough to need a
+   manual substitute.
+
+**What to say about licences, with the evidence.** Rows [1]–[5] are MIT, every file read from bytes, all
+normalising to `fe2a9817987f` / **1,020 B**. 🔴 **And exactly one repository on this plane must be refused:
+`NBrain-Studio/nbrain-gs1-pharma-supply-mena` ships a 115-byte `LICENSE` that says "MIT License", contains no
+grant and no warranty disclaimer, and normalises to `e3b0c44298fc` — the SHA-256 of the empty string.** Put that
+line in the engagement's legal appendix; it is the cheapest possible demonstration that the licence review was
+done by machine.
+
+⚠️ **Two honest limits to state in the first meeting.** `DscsaBridge`'s own README says it is *"a demonstration
+project, not certified DSCSA compliance software."* And no asset here is a dispensing system — the platform stays
+the incumbent, and this stack sits beside it.
+
+---
+
+## Pattern P57-2 — "Sell the false-alert rate, because the regulator already published it"
+
+**Do not pitch serialisation.** It is a solved, mandated, commodity duty and the client is already paying someone
+for it. **Pitch the alert triage**, on the strength of one sentence: the European Commission's 2024 implementation
+assessment states a full FMD assessment is not currently possible because many pharmacies are still not connected
+**and some national IT systems still produce a level of false alerts that is too high**.
+
+```
+  EMVS / national hub alert stream
+            |
+            v
+  [A] classify: true falsification | data-entry artefact | upload race | scheme mismatch (GS1 vs PPN)
+      -> pharma_datamatrix (MIT) decides the scheme-mismatch class MECHANICALLY, no model needed
+            |
+            v
+  [B] triage agent with CALIBRATED ABSTENTION
+      -> borrow the citation-integrity design from v0lcanofish/evidencetrace (Apache-2.0,
+         operative digest 7b2ba0abe66a VERIFIED CANONICAL): every verdict must point at the
+         evidence block that produced it, and the policy -- not the model -- holds control flow
+            |
+            v
+  [C] evidence file per decision, retained for the regulator's response window
+      (US: tracing documentation within 48 HOURS of a request -- the duty that survives
+       even under the reported small-dispenser exemption)
+```
+
+📌 **Why abstention and not accuracy:** a false negative here is a falsified medicine dispensed. The deliverable is
+a system that refuses to decide and escalates, with the evidence attached — which is also what makes it defensible
+in regions where recording AI involvement in the record is itself a duty.
+
+⚠️ **The sentence this pattern rests on was read from a search summary, not from the Official Journal, because
+neither `eur-lex.europa.eu` nor `www.fda.gov` resolves from this environment** (`intel/trends.md` §8). **Quote it
+to a client only after opening the assessment yourself.**
+
+---
+
+## Pattern P57-3 — "The validator as the whole first deliverable"
+
+For a small engagement, ship nothing but
+[`epcis-dscsa-validator`](https://github.com/andrew-myers-collab/epcis-dscsa-validator) wired to the client's
+inbound files, with `--format json` into their existing monitoring:
+
+```bash
+python -m epcisval check inbound/*.json inbound/*.xml --profile dscsa --partial --format json
+# exit 1 -> ERROR present; pipe the JSON to the ticket queue keyed on ORD001/AGG005/identifier codes
+```
+
+**MIT, stdlib-only, no network, no database, pushed 2026-12-03.** 📌 **It is a two-day integration that produces a
+defect rate for the client's own supplier files in week one — and a defect rate is the artefact that justifies the
+rest of the programme.** 🔴 **It also has 0★, which is exactly why a star floor would have hidden it: see
+`intel/trends.md` §3, third consecutive pass on which the star floor is a death filter.**
+
+**Noise series #215.**
