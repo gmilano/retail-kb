@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4423,3 +4423,121 @@ greenfield and the compliance surface is the deliverable.** A studio pitching pa
 composing existing agents — it is building the first one, on top of either ERPNext (GPL-3.0) or `LEV-Pawn-Shop`
 (Apache-2.0), against a police or consumer-registry integration that **no open code anywhere implements**
 (`59-P12`, scored HIT in `compose/predictions_pass59.md`).
+
+## Added 2026-12-18 (pass 60) — the mystery-shopping plane: the trade's defining instrument EXISTS, has zero stars, and was last touched in 2017
+
+**Noise series #216.** Plane: **mystery shopping / retail audit & compliance measurement** — the commissioned
+observer, the questionnaire, the scoring instrument, the fieldwork marketplace. Nominated by pass 59 §4 with the
+TRIPLE PROBE and **re-verified here before any search**: `mystery shop` 0, `mystery shopper` 0, `secret shopper`
+0, `retail audit` 0, `field marketing` 0, `merchandising audit` 0, `MSPA` 0, `store visit` 0, `on-shelf
+availability` 0, `comprador misterioso` 0, `cliente misterioso` 0 — **eleven true zeros across three languages.**
+🔴 **Scoped to the HUMAN-VISIT arm only: `planogram` is already 23 hits / 6 files, so the shelf-computer-vision
+arm was censused around pass 17 and is NOT re-censused here.**
+
+🥇🥇🥇 **THE HEADLINE REFUTES THIS PASS'S OWN PREDICTION, AND THE ARTEFACT IS NINE YEARS OLD.** `60-P8` was sealed
+before the first search: *"ZERO repositories will implement the SCORING INSTRUMENT that defines the trade — a
+weighted, versioned questionnaire whose answers are auditable evidence."* **It exists.**
+
+[nixxa/SecretShopper](https://github.com/nixxa/SecretShopper) — **MIT**, **0★**, pushed **2017-07-31**,
+86 files, default branch `master`. README: *"Secret shopper quiz and report builder."* Cloned and read (never
+executed). It carries:
+
+| Artefact in the repo | What it is |
+|---|---|
+| `frontui/templates/checklist.html`, `checklist_edit.html`, `checklist_addfiles.html` | the questionnaire itself — render, **edit**, and **attach evidence files** |
+| `frontui/templates/mobile/checklist.html` | **a separate mobile questionnaire view** — the shopper fills it in the field |
+| `frontui/app_data/valar_report_tmpl_20161001.xlsx` … `_20170101` `_20170401` `_20170501` `_20170601` `_20170701` | 🥇 **SIX DATED TEMPLATE REVISIONS plus an undated base — the scoring instrument VERSIONED BY EFFECTIVE DATE IN THE FILENAME** |
+| `tests/test_report_excel.py`, `tests/test_annual_report.py` | the scoring output is **under test** |
+
+📌 **The versioning convention is the finding, not the file count.** A mystery-shopping programme cannot compare
+this quarter's score to last quarter's unless it knows which instrument produced each — so the questionnaire must
+be versioned by the date it took effect. **This repository solves that by putting the effective date in the
+filename**, which is the same mechanism as this KB's own calendar-token contamination (pass 59 §1.2): a date in a
+name, doing real work. 🔴 **And it is invisible to every sourcing method a studio would actually use.** 0 stars,
+no push in **nine years**, and it ranks below a Solana gift-box shop on the star-sorted page.
+
+🔴 **`59-P5` REPLICATES AT FULL STRENGTH, ONE PASS LATER AND ON A DIFFERENT PLANE: a star floor of ≥1 excludes
+the only open implementation of this trade's defining artefact that exists on GitHub.** Pass 59 found a ≥2★ floor
+excluded every MIT asset worth having on the pledge plane. Here a floor of **one single star** excludes the
+headline. **Two planes, two passes: on this KB's evidence the star floor is not a quality filter, it is a
+systematic exclusion of exactly the assets a studio is looking for.**
+
+### The agent layer — and the trade's own name has been TAKEN by the AI industry
+
+**`60-P12` HIT, and it is the reason this plane reads virgin in a KB that has censused 59 planes.** Of the
+licensed repositories named `mystery shopper`, **the majority are not about retail at all** — the phrase has been
+adopted in 2026 as the standard metaphor for *an AI agent that walks your website pretending to be a customer*:
+
+| Agent | Repo | Licence | ★ | Pushed | What it actually is |
+|---|---|---|---|---|---|
+| skill-mystery-shopper | [We-Build-For-Good/skill-mystery-shopper](https://github.com/We-Build-For-Good/skill-mystery-shopper) | **MIT** (1020 B norm) | 1 | 2026-10-20 | *"undercover site tester: an AI walks through your product as a first-time user"* — **UX testing, not retail** |
+| Mystery Shopper (Hermes skill) | [sharbelxyz/mystery-shopper](https://github.com/sharbelxyz/mystery-shopper) | **MIT** (1020 B norm) | 2 | 2026-05-31 | 🔴 *"autonomous surprise-gift skill"* — **buys you a real Amazon gift. Not an audit instrument in any sense** |
+| mystery-ai-shopper | [mitko-z/mystery-ai-shopper](https://github.com/mitko-z/mystery-ai-shopper) | NONE | 0 | 2026-11-27 | *"testing how good your ai agent is at using the tools you set up"* — **an agent benchmark** |
+| hull-web-journey-mystery-shopper | [lkberry137-code/hull-web-journey-mystery-shopper](https://github.com/lkberry137-code/hull-web-journey-mystery-shopper) | NONE | 0 | 2026-12-14 | University of Hull web journey tester — **React UI + Playwright dual-mode engine**. EMEA, and again the web sense |
+| MysteryShopper (mock UI) | [clementmk/MysteryShopper](https://github.com/clementmk/MysteryShopper) | NONE | 0 | 2026-02-08 | *"mock user interface to let AI test the functionality and usability"* |
+
+📌 **So the plane's own label now has two referents, and the newer one is winning the licensed tier.** A studio
+searching `mystery shopper` in 2026 is served website-testing agents, and the retail-observation sense — the one
+worth $2.3–2.8 bn a year — surfaces only under `secret shopper`, `覆面調査`, or not at all.
+
+### The genuinely on-plane agents, all existence-gated PRESENT, all licences read from bytes
+
+| Agent | Repo | Licence | ★ | Pushed | Role on the plane |
+|---|---|---|---|---|---|
+| Regulatory Mystery Shopper Toolkit | [mhsu2112/reg-mystery-shopper](https://github.com/mhsu2112/reg-mystery-shopper) | ⚠️ **Apache-2.0 BY POINTER ONLY — see below** | 1 | 2026-02-11 | 🥇 **The supervisory sense, and the only code aligned to FCA SUP 2.4.** `agent/journey_templates.py`, `agent/browser_runner.py`, `agent/evidence_capture.py`, `agent/sandbox_controls.py`, `reporting/hash_signing.py`, `reporting/evidence_packager.py`, `risk/rule_engine.py`, `risk/ml_classifier.py`, `risk/explainability.py`. **Tamper-evident evidence packaging + hash signing is the audit spine this plane needs** |
+| onmitsu-agent (隠密) | [yama3133/onmitsu-agent](https://github.com/yama3133/onmitsu-agent) | **MIT** (1020 B norm) | 0 | 2026-07-12 | 🥇 *"AI 覆面調査員エージェント"* for **Japan's Digital Agency 「源内」** programme (AgentCore Runtime + Strands Agents). **A government-adjacent AI mystery shopper, and NO ENGLISH QUERY RETURNS IT** |
+| 1999 mystery shopper | [andy939/1999-mystery-shopper](https://github.com/andy939/1999-mystery-shopper) | 🔴 NONE | 0 | **2026-12-17** | **Taipei City 1999 hotline call-quality audit (臺北市 1999 話務品質稽核): 秘密客 test-script generator**, mobile/desktop/offline script packs. Pushed the day before this pass. A **municipal** audit programme |
+| imakuite-inspector | [kambanoro2685-dot/imakuite-inspector](https://github.com/kambanoro2685-dot/imakuite-inspector) | 🔴 NONE | 0 | 2026-10-31 | 覆面調査官型 dining-experience matching prototype — the **shopper-recruitment** side, in Japanese |
+| ivoo-mystery-shopper | [moisoforever-ai/ivoo-mystery-shopper-](https://github.com/moisoforever-ai/ivoo-mystery-shopper-) | 🔴 NONE | 0 | 2026-12-01 | *"Aplicación de auditoría Mystery Shopper con IA Gemini"* — **the LATAM/Spanish arm, and it is unlicensed** |
+| Mystery_Shopper_ProDrivers | [YangoVenezuela/Mystery_Shopper_ProDrivers](https://github.com/YangoVenezuela/Mystery_Shopper_ProDrivers) | 🔴 NONE | 0 | 2026-12-15 | **Venezuela** — Yango ride-hailing driver audit. Mystery shopping applied to a **gig platform's own supply** |
+| infection-audit-image-review | [nexorin9/infection-audit-image-review](https://github.com/nexorin9/infection-audit-image-review) | **MIT** | 0 | 2026-12-12 | 🥇 **The transferable instrument, found in healthcare not retail**: drag an *undercover visit's* (暗访) photos + checklist into a window, get **per-line compliance verdicts with evidence frames**, and be told which rows were ticked compliant while the image says otherwise |
+| MysteryShopping | [PlugaruT/MysteryShopping](https://github.com/PlugaruT/MysteryShopping) | 🔴 NONE | 0 | 2018-09-26 | The star-sorted leader of `mystery shopping in:name`. Real trade, **no grant whatsoever** |
+| SecretShopper (agency) | [MysteryBee/SecretShopper](https://github.com/MysteryBee/SecretShopper) | 🔴 NONE | 0 | 2024-11-15 | *"individual professional mystery shopping audit for companies"* — a real agency, no licence |
+
+### 🔴 A SIXTH LICENCE STATE, AND IT DEFEATS PASS 59'S OWN PROPOSED FIX BY CLEARING IT
+
+`mhsu2112/reg-mystery-shopper`'s API field reads `NOASSERTION`. Its `LICENSE` at `main` is **805 bytes,
+`sha256 cfe19ff9326f`**, and opens `Apache License / Version 2.0, January 2004`. **Read in full, it is the
+APPENDIX BOILERPLATE** — the notice Apache instructs you to paste into each *source file header* — **pasted into
+`LICENSE` as though it were the licence.** Clause probe:
+
+| Operative clause of real Apache-2.0 | Present? |
+|---|---|
+| `Grant of Copyright License` | 🔴 **ABSENT** |
+| `Grant of Patent License` | 🔴 **ABSENT** |
+| `Redistribution` | 🔴 **ABSENT** |
+| `perpetual` / `irrevocable` | 🔴 **ABSENT** |
+| `END OF TERMS AND CONDITIONS` | 🔴 **ABSENT** |
+| `TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION` | ⚠️ **the HEADING is present with NO TERMS BENEATH IT** |
+
+📌 **It is a POINTER to a licence, not a licence** — *"You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0"* plus the AS-IS disclaimer. Distinct from pass 59's 12-byte
+`License: MIT` (**a NAME**): this one does identify the text and incorporate it by reference, and most counsel
+would call that effective. **It is still a sixth state, and the studio question is settled by reading, not by the
+field.**
+
+🔴 **AND IT BREAKS PASS 59'S PROPOSED REPAIR, ONE PASS AFTER IT WAS PROPOSED.** Pass 59 published, with the
+defect, a **LENGTH FLOOR**: *"no OSI licence normalises under ~400 B, so length alone catches an unexecuted grant
+that no digest will."* **805 B clears a 400 B floor while granting nothing in its own bytes.** No single
+threshold can catch both a 12-byte name and an 805-byte pointer, because the quantity that varies is not length.
+
+🥇 **The replacement, measured on 7 files this pass and sealed as `grant_clause_gate_v1`: test for the OPERATIVE
+GRANT CLAUSE BY NAME** — `Permission is hereby granted, free of charge` (MIT family) or
+`Grant of Copyright License` (Apache). Run over this pass's licence corpus it separates the population cleanly
+where length cannot:
+
+| File | Grant clause | Verdict |
+|---|---|---|
+| `nixxa/SecretShopper` LICENSE | PRESENT (MIT) | REAL GRANT |
+| `sharbelxyz/mystery-shopper` LICENSE | PRESENT (MIT) | REAL GRANT |
+| `We-Build-For-Good/skill-mystery-shopper` LICENSE | PRESENT (MIT) | REAL GRANT |
+| `surveyjs/survey-library` LICENSE | PRESENT (MIT) | REAL GRANT |
+| `yama3133/onmitsu-agent` LICENSE | PRESENT (MIT) | REAL GRANT |
+| `getodk/collect` + `getodk/central` LICENSE.md | PRESENT (Apache) | REAL GRANT |
+| **`mhsu2112/reg-mystery-shopper` LICENSE** | 🔴 **ABSENT** | 🔴 **NO OPERATIVE GRANT IN ITS OWN BYTES** |
+
+**`60-P1` ✅ HIT, by running the COMMITTED instrument** (`compose/pass57_mitnorm.py`), not a reimplementation:
+**5 of 5 MIT files on this plane → `fe2a9817987f` / 1020 B.** 🥇 **One of them, `skill-mystery-shopper`, has a
+RAW size of 1095 B — outside pass 57's raw range of 1057–1087 B — and still normalises to 1020.** The normaliser
+absorbed a raw outlier, which is a stronger result than another in-range instance. **Fleet tally on the LENGTH:
+57 files, 3 industries, 8 planes, one length.**

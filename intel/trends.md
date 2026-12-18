@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -12944,3 +12944,96 @@ www.handbook.fca.org.uk · www.legislation.gov.uk · www.legislation.qld.gov.au
 DOF padrón annex, CONC 6.6, the Treasury policy statement, the Queensland Act and the Brazilian decrees were NOT
 read.** 📌 **And per media pass 123's unpaid debt: this is an ENVIRONMENT SETTING, not a research task. Pass 60
 must stop pre-registering primary-source reads this session cannot perform.**
+
+## Added 2026-12-18 (pass 60) — mystery shopping: a trade whose own name was taken, whose instrument was built in 2016, and whose regulator is its customer
+
+**Noise series #216.** Plane: **mystery shopping / retail audit & compliance measurement**, human-visit arm.
+**[measured]** marks what came from GitHub or licence bytes this pass and is reproducible; everything else is
+sourced claim with source quality attached.
+
+### 1. The phrase "mystery shopper" now has two referents, and the newer one is winning the licensed tier
+
+**[measured]** Of the MIT-licensed repositories named for this plane, **most are not about retail at all.** In
+2026 "mystery shopper" has become the standard metaphor for **an AI agent that walks a website pretending to be a
+customer**: `We-Build-For-Good/skill-mystery-shopper` (*"undercover site tester"*),
+`lkberry137-code/hull-web-journey-mystery-shopper` (React + Playwright), `mitko-z/mystery-ai-shopper` (an agent
+benchmark), `clementmk/MysteryShopper` (mock UI for AI usability testing). And one has drifted further still —
+`sharbelxyz/mystery-shopper` is **MIT, 2★, and buys you a surprise Amazon gift.**
+
+📌 **This is why a KB that has censused 59 retail planes read this one as virgin.** The label is in constant use;
+it just stopped pointing at the thing. 🥇 **It is also the clearest instance yet of the pass's method finding
+(§5): a token can be 100 % lexically clean and still be about something else entirely.**
+
+### 2. 🥇 The artefact that defines the trade has existed since 2016, has zero stars, and dies to any star floor
+
+**[measured]** This pass sealed `60-P8` before searching: no repository implements the trade's defining artefact,
+a **versioned questionnaire whose answers are auditable evidence**. It was **falsified**.
+[nixxa/SecretShopper](https://github.com/nixxa/SecretShopper) — **MIT, 0★, last pushed 2017-07-31** — carries
+desktop *and mobile* checklist views, evidence-file attachment, tests over its Excel scoring output, and **six
+dated revisions of the scoring template** (`valar_report_tmpl_20161001.xlsx` through `_20170701`), versioning the
+instrument **by effective date in the filename**.
+
+🔴 **A star floor of ONE excludes it.** Pass 59 measured the same effect on the pledge plane with a 2★ floor.
+**Two consecutive passes, two unrelated planes: on this KB's evidence the star floor is not a quality filter, it
+is a systematic exclusion of precisely the assets a studio is looking for.**
+
+### 3. The open-source floor is ~8–11 % here, and pass 59 already explained why
+
+**[measured]** 261 on-plane repositories: `mystery shop` 8.0 % licensed, `mystery shopper` 11.3 %,
+`secret shopper` 5.7 %, `mystery shopping` 10.3 %. `60-P3` predicted **≥30 %** on a gig-work/survey-tooling
+hypothesis and is **falsified** — the plane is **about half as licensed as pawnbroking.**
+
+🥇 **Pass 59's mechanism survives its own prediction's death and is confirmed by it.** Pass 59: *"licence
+discipline is INHERITED FROM THE FRAMEWORK, not chosen by the domain"* — every GTA-RP pawn script was GPL-3.0
+because QBCore is. **Mystery-shopping developers join no framework; they write a form app alone; they inherit
+nothing, including a licence.** 📌 **This plane is the negative control for pass 59's law, and a confirmed
+mechanism arriving through a FAILED prediction is stronger evidence than one arriving through a successful one.**
+
+### 4. 🥇 In financial services the regulator is not the referee of mystery shopping — it is the customer
+
+`60-P4` predicted no region regulates this as a named trade. **Falsified: FCA Handbook `SUP 2.4` is titled
+"Mystery shopping".** It authorises the FCA's own appointees — *"which may include individuals engaged by a market
+research firm"* — to approach firms **as potential retail consumers**, and to use the result **in both supervisory
+and enforcement functions**; it binds the regulator to the **Market Research Society Code of Practice**. Applied
+**7 July 2026** against Basic Bank Account providers. **MAS (Singapore) runs the same instrument** (third
+exercise; ⚠️ undated).
+
+📌 **Across 60 planes the usual shape is: regulator writes duty → industry implements → open code absent. Here the
+regulator performs the observation itself.** 🥇 **So the product is not compliance with a rule — it is running
+the regulator's own instrument against yourself before the regulator does.** The only open code shaped for that
+is a 1★ research prototype (`mhsu2112/reg-mystery-shopper`) whose Apache grant exists **by pointer only.**
+
+🔴 **All of it reported, none verified: `handbook.fca.org.uk` returned DNS `ENOTFOUND`.** See §6.
+
+### 5. The binding constraint is LABOUR law, and a better platform makes it worse
+
+`60-P11` ✅ **HIT.** The live legal question on this plane is **worker classification**, not consumer or data law,
+and it splits by jurisdiction: *Matter of Chan* (NY 3d Dept 2015 — **not** an employee, "minimal control");
+another NY ruling holding that mailed assignments and evaluation forms *"does not necessarily establish"*
+contractor status; Wisconsin LIRC turning on a missing **FEIN**; California **AB5/Dynamex** reportedly forcing
+employee status (⚠️ law-firm commentary, unverified); IRS SS-8's **profit-or-loss** test.
+
+🥇 **The sting, and it is the most commercially important sentence in this entry: every capability that makes a
+mystery-shopping platform good is EVIDENCE OF CONTROL.** Geofencing, prescribed routes, scripted interactions,
+compliance scoring. 🔴 **A studio can hand a client a better platform and thereby reclassify their entire shopper
+panel as employees.** No repository models this, because it is a legal artefact.
+
+### 6. 🔴 The primary-source question, answered and now RETIRED rather than re-asked
+
+Pass 59 filed `60-P6` as **the last** primary-gazette prediction this KB would make, on media pass 123's ruling
+that blocked hosts are an **environment setting, not a research task**. Scored: **FALSIFIED on its letter** —
+`handbook.fca.org.uk` and `consumer.ftc.gov` failed as **DNS `ENOTFOUND`**, not pass 59's HTTP 403
+`connect_rejected`. ⚠️ **One tool only.** The obvious follow-up — the same hosts via `curl`, to establish whether
+the failure mode is a property of the TOOL rather than the policy — **was refused by this session's permission
+layer**, which is also what the proxy's own documentation instructs (*"Don't test which hosts work"*).
+📌 **So the tool-dependence hypothesis is UNTESTED, not confirmed, and pass 58's correction of pass 57 on this
+exact point is now of uncertain scope.** **The question is retired here, as pass 59 ordered. Pass 61 must not
+re-register it.**
+
+### 7. What the market is worth, with the conflict left standing
+
+Four research firms, **not averaged**: 2026 global mystery-shopping services at **~USD 2.42 bn** (Fortune
+Business Insights), **~2.48 bn** (Straits), **~2.99 bn** (MarketIntelo), with a separate "platform" sub-market at
+**~1.5 bn for 2025**. All agree the growth driver is **AI and video-based evaluation**. 🥇 **The single most
+useful figure located is IBISWorld's 2026 US procurement benchmark of USD 209 per shop** — at that unit price the
+automation argument is about **verification cost, not labour cost**, which is a different product.

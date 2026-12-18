@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -9409,3 +9409,116 @@ python3 -I compose/pass57_mitnorm.py *.lic
 🔴 **The commercial point of Recipe D: rule 3 stops a studio forking a module whose owner granted nothing, and
 rule 4 stops it refusing code it was in fact offered under MIT. Both errors are expensive, and both were made
 available by trusting `license.spdx_id`.**
+
+## Pass 60 (2026-12-18) — recipes for the mystery-shopping plane, built on a humanitarian field-data stack
+
+**Noise series #216.** Every repository named below is verified PRESENT this pass by `repo:` with
+`total_count == 1`, and every licence was read from bytes on the measured `default_branch`.
+
+## Pattern P60-1 — "The retail audit programme, assembled from Apache-2.0 and MIT parts only"
+
+**Problem it solves:** a client needs a mystery-shopping / store-audit programme and there is **no vertical
+platform to buy or fork** — 261 repositories, star leader 2★, ~8–11 % licensed, MSPA publishes nothing
+(`verticals/solutions.md`, pass 60). Building the field app from scratch is six months that nobody should spend.
+
+```
+[SurveyJS (MIT, 4,951*)]  ← the INSTRUMENT: questionnaire as JSON, conditional logic + scoring
+          |  author + version the instrument as data, one file per effective date
+          v
+[ODK Central (Apache-2.0, 233*)]  ← form VERSIONING + submission store + OData out
+          |  deploy versioned form to the field
+          v
+[ODK Collect (Apache-2.0, 809*)]  ← the SHOPPER'S HANDSET: offline capture, photo/GPS/signature
+          |  submissions sync on reconnect
+          v
+[evidence packer]  ← port the MECHANISM from mhsu2112/reg-mystery-shopper
+          |         (hash_signing.py + evidence_packager.py) -- RE-IMPLEMENT, see wiring note
+          v
+[nexorin9/infection-audit-image-review (MIT, 0*)]  ← photo + checklist -> PER-LINE verdict
+          |                                          with evidence frames; flags rows ticked
+          |                                          compliant that the image contradicts
+          v
+[OData -> client BI]  + [dispute pack per visit]
+```
+
+**Wiring notes.** **Version the questionnaire by effective date and never mutate a published version** — this is
+not a nicety, it is the only way a programme can compare this quarter's score to last quarter's.
+[nixxa/SecretShopper](https://github.com/nixxa/SecretShopper) (MIT, 0★) already solved it with
+`valar_report_tmpl_<YYYYMMDD>.xlsx` and **you should copy that convention rather than invent one**; vendor the
+repo, because it has not been pushed since 2017. 🔴 **Do not take `mhsu2112/reg-mystery-shopper` as a dependency:
+its `LICENSE` is 805 B of Apache *appendix boilerplate* with zero grant clauses (`agents/top.md`, pass 60). Read
+its design, re-implement its plumbing.** Put the per-line image/checklist reconciliation **last** — it is the only
+component that catches the programme's defining fraud, the falsified visit.
+
+**Effort:** the capture stack is **days** (ODK is a deployment, not a build). The instrument design is weeks. The
+evidence/dispute layer is the real work and the real margin.
+
+**Licence posture:** Apache-2.0 + MIT end to end. 🥇 **Avoid `formbricks` (13,406★) despite its star count — AGPL
+plus an `apps/web/modules/ee` carve-out, and it is a web-survey tool, not a field-visit tool. On this plane the
+permissive choice and the correct engineering choice are the same one, which is rare enough to state.**
+
+## Pattern P60-2 — "Run the regulator's own instrument against yourself, before the regulator does"
+
+**Problem it solves:** in EMEA financial services the regulator **is** the mystery shopper. **FCA Handbook
+`SUP 2.4` ("Mystery shopping")** authorises the FCA to approach a firm through appointees posing as retail
+consumers and to use the result **in enforcement as well as supervision**; it did exactly this to Basic Bank
+Account providers on **7 July 2026**, finding *"poor practices still widespread."* MAS runs the same instrument.
+**A firm's first notice of failure is currently the regulator's published findings.**
+
+```
+[FCA SUP 2.4 / MAS methodology]  ← the specification is the regulator's own, PUBLISHED
+          |  encode the journey as scripted scenarios
+          v
+[agent/journey_templates.py pattern]  ← from mhsu2112/reg-mystery-shopper (mechanism only)
+          |
+   +------+-------------------------------+
+   |                                      |
+[human shoppers via P60-1]        [microsoft/playwright (Apache-2.0)]
+   |  branch/phone/adviser            |  digital journeys, trace+video as evidence
+   +------+-------------------------------+
+          v
+[hash-signed evidence pack per journey]  ← tamper-evident, because it WILL be disputed
+          v
+[gap report vs the regulator's own published criteria]
+```
+
+**Wiring notes.** Bind the exercise to the **Market Research Society Code of Practice** — the FCA binds *itself*
+to it, so a firm's internal programme that ignores it is weaker evidence than the regulator's. 🔴 **The EU AI Act
+transparency obligations (reported applicable August 2026) collide with the agent-driven half of this pattern by
+construction: an AI that mystery-shops while posing as a customer is a disclosure problem, and the technique's
+entire value is that the subject does not know.** Keep the human arm and the agent arm separable so the agent arm
+can be switched off per jurisdiction. **Do not run agent journeys against third-party firms you do not act for.**
+
+**Effort:** weeks, and it is sellable to a named buyer — any UK retail bank with a Basic Bank Account obligation.
+
+## Pattern P60-3 — "Price the North American engagement as a LEGAL deliverable, not a platform"
+
+**Problem it solves:** in North America there is **no licensing regime for mystery shopping and no sector
+instrument** — the live question is **worker classification**, and it is litigated (*Matter of Chan*, NY 3d Dept
+2015; Wisconsin LIRC on the missing FEIN; California AB5/Dynamex; IRS SS-8's profit-or-loss test).
+
+🔴 **The trap, stated as the pattern's whole point: every feature that makes the platform good is evidence of
+control.** Geofencing, prescribed routes, scripted interactions, mandatory scoring. **Ship P60-1 unmodified to a
+US client with a 1099 shopper panel and you have handed their counsel a reclassification exhibit.**
+
+```
+[P60-1 capture stack]
+      |
+      +-- control-surface review  -> for each feature, ask: does this DIRECT the manner of work?
+      |        geofence? route? script? dwell time? mandatory sequence?
+      |
+      +-- configure the panel model FIRST, then the platform:
+      |        (a) W-2 panel          -> control features are free; cost model changes
+      |        (b) 1099 panel         -> expose scope + acceptance only; NO manner-of-work direction
+      |        (c) vendor-of-record   -> push classification to a staffing partner
+      v
+[the same platform, three configurations, priced differently]
+```
+
+**Wiring notes.** Decide (a)/(b)/(c) **before** the first sprint; it is a data-model decision, not a settings
+screen. At **IBISWorld's 2026 benchmark of USD 209 per shop**, the automation case is about **verification cost,
+not labour cost** — so the pitch is *"fewer disputed visits"*, not *"cheaper shoppers"*, and that pitch happens to
+avoid the control surface entirely. 🔴 **This pattern contains no repository because the deliverable is an
+engagement model. Nothing in open source encodes it, and that is the finding, not a gap in the research.**
+
+**Effort:** the review is days. Getting it wrong is a client's payroll-tax liability.

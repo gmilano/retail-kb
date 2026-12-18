@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2511,6 +2511,56 @@ Intelligence Act** and executive action under **America's AI Action Plan**, ⚠�
 read and not verified here.**
 
 
+### Pass 60 addendum — North America: the state regulates the SCAM, the courts regulate the WORKER, and nobody regulates the trade
+
+**Noise series #216.** Plane: mystery shopping / retail audit.
+
+🥇 **`60-P10` ✅ HIT IN THIS REGION, AS SEALED: the governmental instrument is a FRAUD WARNING, not a trade
+regulation.** There is **no US federal or state licensing regime for mystery shopping**. What the state produces
+instead is consumer-protection material about **fake mystery-shopping job offers**:
+
+- **FTC** — *"while some mystery shopping jobs are honest, many are scams"*; **legitimate firms never charge
+  applicants** for certifications, job directories or guarantees; the defining red flag is **deposit a cheque and
+  send money back**, including the gift-card variant (FTC alert, April 2024). Reporting route:
+  `ReportFraud.ftc.gov` plus the state attorney general.
+- **State level** — Wisconsin DATCP publishes a dedicated *Mystery Shopper Scams* consumer bulletin; AARP carries
+  a standing "secret shopper" scam page.
+- **Still live in 2026** — a 7 August 2026 consumer-affairs report describes the secret-shopper scam
+  *"making a comeback"*, with the same three markers: a cheque before any work, an instruction to deposit and
+  spend, a request to buy gift cards.
+
+🔴 **ALL OF THE ABOVE IS SECONDARY. No primary text was read: `consumer.ftc.gov` returned DNS `ENOTFOUND` from
+this session.** See the gap note at the end of this addendum.
+
+🥇 **`60-P11` ✅ HIT, AND NORTH AMERICA IS WHERE THE PREDICTION IS BEST EVIDENCED: the binding legal question is
+WORKER CLASSIFICATION, not consumer law and not data law.** It is litigated, repeatedly, and it splits:
+
+| Jurisdiction | Instrument | Outcome |
+|---|---|---|
+| **New York** | *Matter of Chan (Market Force Information — Commissioner of Labor)*, 3d Dept 2015 | Shopper held **NOT an employee** — the firm *"exercised minimal control over claimant's work"* |
+| **New York** (other) | Appellate Division | 🔴 **Opposite emphasis**: mailed assignments and evaluation forms *"does not, in our view, necessarily establish that he was an independent contractor"*; employment status is **a factual issue for the Board** |
+| **Wisconsin** | LIRC unemployment decisions | Turned on a firm condition the shopper failed: *"the record does not show that Strome or any other mystery shopper held or applied for a federal employer identification number (FEIN)"* |
+| **California** | *Dynamex* / **AB5** | ⚠️ **Reported** (law-firm commentary, advocacy-oriented, **not verified against statute**) that customer-experience measurement firms **must classify shoppers as employees** |
+| **Federal** | IRS Form SS-8, common-law control test | *"a person who can realize a profit or suffer a loss as a result of his or her services is generally an independent contractor"*; temporary/part-time/as-needed status is **expressly not** the deciding factor |
+
+📌 **The commercial consequence, and it is the regional invoice: in North America the deliverable is not the
+platform, it is the ENGAGEMENT MODEL.** A dispatch-and-pay system that geofences a shopper, prescribes a route,
+scripts their words and scores their compliance is **evidence of control** — the exact factor every test above
+turns on. 🔴 **A studio can therefore build a client a better mystery-shopping platform and thereby reclassify
+their entire shopper panel as employees.** Nothing in the open-source layer models this, because it is a legal
+artefact and not a repository.
+
+**Market structure (secondary, conflicting, NOT averaged):** the plane is **~USD 2.3–3.0 bn globally in 2026**
+across four research firms — Fortune Business Insights **~2.42 bn**, Straits **~2.48 bn**, MarketIntelo
+**~2.99 bn** (with a separate "platform" sub-market at ~1.5 bn for 2025). **IBISWorld publishes a 2026 US
+procurement benchmark of USD 209 per shop**, which is the only unit-economics figure located and the most useful
+number in this addendum: at $209 a visit, **the automation case is about VERIFICATION COST, not labour cost.**
+
+🔴 **Informed gaps, named so silence is not mistaken for coverage.** No primary FTC, IRS or state text read
+(`consumer.ftc.gov` → DNS `ENOTFOUND`). **No Canadian instrument located at all** — and media pass 124 found
+Canada holding the craft-specific instrument on two consecutive planes, so **Canada being absent here is a
+finding about the search, not safely a finding about Canada.** Named next step: provincial employment-standards
+and consumer-protection codes, not more sector queries.
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5337,6 +5387,60 @@ least once** (13,500 consumers, 15 countries) — ⚠️ **vendor-sourced**. ⚠
 applicability dates and the omnibus text was not read.**
 
 
+### Pass 60 addendum — EMEA: the regulator is not the referee, it is the CUSTOMER — and the rulebook section carries the plane's name
+
+**Noise series #216.** Plane: mystery shopping / retail audit.
+
+🥇🥇🥇 **`60-P4` IS FALSIFIED BY THIS REGION, AND BY THE SHARPEST POSSIBLE INSTRUMENT: A RULEBOOK SECTION WHOSE
+TITLE IS THE PLANE'S NAME.** `60-P4` was sealed as *"no region will regulate mystery shopping as a named trade at
+all… the first plane in this KB with NO sector-specific instrument in ANY of the four regions."*
+
+**FCA Handbook `SUP 2.4` is titled "Mystery shopping".** Its substance, as reported:
+
+- FCA representatives or appointees — **"which may include individuals engaged by a market research firm"** —
+  may approach a firm, its agents or its appointed representatives **in the role of potential retail consumers**.
+- The FCA may use what it obtains **"in support of both its supervisory functions and its enforcement
+  functions"**, including **sharing it with firms and approved persons**.
+- The FCA expects any mystery shopping it arranges to be conducted **in accordance with the Market Research
+  Society Code of Practice** — 📌 **a regulator binding itself to a trade body's code, which is the exact
+  relationship `60-P13` found MSPA does not have with code.**
+
+**And it is live, not dormant.** On **7 July 2026** the FCA published findings from mystery shopping of **Basic
+Bank Account** providers: *"firms can deliver good outcomes – but there is inconsistency across the sector, and
+poor practices are still widespread"*, followed by a direction to banks and building societies to improve access.
+Historic precedent for consequence exists (a 2014 Santander UK fine followed a prior-year exercise).
+
+📌 **THE INVERSION, AND IT IS THE PASS'S SECOND-BEST FINDING: in financial services the state is not the referee
+of mystery shopping, it is the BUYER of it.** Across this KB's 60 planes the usual shape is *regulator writes
+duty → industry implements → open code is absent.* Here the regulator **performs the observation itself** and
+writes the methodology into its own rulebook. 🥇 **So a compliance engagement on this plane does not sell a firm
+a way to obey a rule — it sells a firm the ability to run the regulator's own instrument against itself BEFORE
+the regulator does.** `mhsu2112/reg-mystery-shopper` (⚠️ Apache-by-pointer, `agents/top.md` pass 60) is the only
+open code shaped for that, and it is a 1★ research prototype.
+
+**The surrounding AI regime, which bites the AI-driven variant of this plane:**
+
+- **EU AI Act transparency obligations** — reported applicable **August 2026**; online marketplaces must inform
+  users when they are interacting with an AI system. 🔴 **Directly load-bearing here: an AI agent that mystery-
+  shops a storefront while posing as a customer is a disclosure problem by construction**, and the whole value of
+  the technique is that the subject does not know.
+- **Digital Omnibus on AI, reported as Regulation (EU) 2026/1744** — moved Annex III high-risk rules to
+  **2 December 2027** and Annex I to **2 August 2028**, while **the transparency timeline stayed put**.
+- **Digital Fairness Act** proposal expected **Q4 2026**, targeting dark patterns and personalisation.
+- **EuroCommerce** (members include Amazon, H&M, Inditex, Ikea) is lobbying for **AI-generated advertising to be
+  exempted** from the disclosure rules.
+- Academic framing exists where the commercial layer does not: a Cardiff University paper treats the technique as
+  **"covert situational integrity testing (CSIT)"** for corporate accountability.
+
+**Adoption context:** McKinsey/EuroCommerce (June 2026) call scaling *"the defining challenge"*; the standing
+**95 % using-or-testing vs 5 % scalable-ROI** split is reproduced; Deloitte reports **56 % of European consumers
+have used AI to shop at least once**; Zalando's assistant reportedly reached 10 m users in Q1 2026.
+
+🔴 **Informed gaps.** **No primary text read — `handbook.fca.org.uk` returned DNS `ENOTFOUND` from this session**,
+so **every clause of SUP 2.4 above is reported, not verified against the Handbook**, and that matters more here
+than anywhere else in this file because the finding IS the clause. **No continental-European mystery-shopping
+instrument located** — the FCA is the only named one, and whether BaFin, AMF or CONSOB hold analogues is
+**unmeasured, not absent**. Named next step: national conduct-of-business rulebooks, not sector queries.
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -8046,6 +8150,50 @@ and flags thin Singapore retail margins making AI investment risky without quick
 vendor material throughout — directional, not audited.**
 
 
+### Pass 60 addendum — APAC: the region holds the only GOVERNMENT-BUILT agent on this plane, and English cannot see it
+
+**Noise series #216.** Plane: mystery shopping / retail audit.
+
+🥇 **`60-P14` ✅ HIT ON ITS SUBSTANCE: the plane's APAC arm is real, is being actively pushed, and is INVISIBLE to
+every English-language query this pass ran.** Three artefacts, none returned by any ASCII search:
+
+| Artefact | Found via | Licence | Pushed | What it is |
+|---|---|---|---|---|
+| [yama3133/onmitsu-agent](https://github.com/yama3133/onmitsu-agent) (隠密) | `覆面調査` | ✅ **MIT** (1020 B norm) | 2026-07-12 | 🥇 **An AI 覆面調査員 ("masked investigator") agent built for Japan's Digital Agency 「源内」 programme** (AgentCore Runtime + Strands Agents). **A government-adjacent mystery-shopping agent, permissively licensed** |
+| [andy939/1999-mystery-shopper](https://github.com/andy939/1999-mystery-shopper) | `sort=updated` | 🔴 NONE | **2026-12-17** | **Taipei City's 1999 hotline call-quality audit (臺北市 1999 話務品質稽核)** — a 秘密客 test-script generator with mobile, desktop and **offline** script packs. A **municipal** audit programme, pushed the day before this pass |
+| [kambanoro2685-dot/imakuite-inspector](https://github.com/kambanoro2685-dot/imakuite-inspector) | `覆面調査` | 🔴 NONE | 2026-10-31 | 覆面調査官型 dining-experience matching prototype — the **shopper-recruitment** side |
+
+📌 **The regulatory instrument is here too, and it is the same shape as EMEA's:** the **Monetary Authority of
+Singapore has run mystery shopping exercises against the financial advice sector** — a source describes findings
+from its **third** such exercise (⚠️ **undated in the result and therefore not dated here**). **Two regions, two
+financial regulators, one technique: the state as mystery shopper is not a UK peculiarity.**
+
+🔴 **THE MEASUREMENT FINDING, AND IT COST ME A FALSE HEADLINE.** `神秘顾客`, `秘密客` and `暗访` returned an
+**identical star-sorted top-8**, and I was one step from publishing *"GitHub tokenises CJK by character, so the
+counts measure the language rather than the phrase."* **A negative control refuted my own claim before it was
+written:** `天气预报` (weather forecast) returns **2,500** against `神秘顾客`'s **12** — so the counts *do*
+discriminate — while `焼き鳥` and `消防栓` return **genuinely on-topic tails**. **What is actually broken is only
+the star-sorted HEAD**, captured by a few enormous Chinese-language repositories that match almost any CJK query.
+🥇 **Corrected instrument: on CJK, read `sort=updated`; never read the star-sorted head.** It paid immediately —
+the `暗访` tail produced the best audit-evidence asset of the pass. 🔴 **And `暗访` is substring-contaminated by
+`暗色` ("dark mode"), a contamination an ASCII word-boundary grep cannot even express.**
+
+📌 **Why this matters beyond one plane: pass 59's folding barrier has a WORSE sibling here.** Pass 59 found
+`casa de empeño` → 0 but `empeno` → 85, because GitHub names cannot carry `ñ` — **a false zero with an available
+repair.** In Japanese the loanword transliteration an English speaker would reach for, **`ミステリーショッパー`,
+returns 0, while the native term `覆面調査` returns the government agent.** 🔴 **There is no folding operation that
+turns one into the other. The repair that rescued LATAM does not exist for APAC — you must know the word.**
+
+**Adoption context (secondary):** Deloitte's APAC consumer-sector survey (185 respondents, AU/IN/JP/SG) reports
+**nine in ten retail executives expect AI to be used more than traditional search by 2026**, and half expect the
+multi-step shopping journey to collapse by 2027; Alibaba, Lazada and Grab are named as the leading agentic-
+commerce platforms. Deloitte also flags **gaps in regulation, physical infrastructure and digital access** as the
+brake. Singapore's posture is **voluntary, accountability-based AI governance** rather than prescriptive rules
+(IMDA, via KPMG). Bain's NRF APAC 2026 verdict: *"the technology is ready but organisations are not."*
+
+🔴 **Informed gaps.** **No ASIC material located** — searched explicitly alongside the FCA and returned nothing,
+so **Australia's posture is unmeasured, not absent.** **No China, Japan or Korea AI-retail regulatory detail
+surfaced.** **The MAS exercise is undated.** No primary text read in any APAC jurisdiction.
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -11019,6 +11167,53 @@ model**, and **CADE's algorithmic-pricing probe** makes it the regional front-ru
 ⚠️ **Vendor and law-firm commentary; adoption figures are directional.**
 
 
+### Pass 60 addendum — LATAM: the plane is being built right now, in Spanish, with no licence on any of it
+
+**Noise series #216.** Plane: mystery shopping / retail audit.
+
+**The region's on-plane code exists and is live — and not one piece of it grants any rights:**
+
+| Artefact | Licence | Pushed | What it is |
+|---|---|---|---|
+| [moisoforever-ai/ivoo-mystery-shopper-](https://github.com/moisoforever-ai/ivoo-mystery-shopper-) | 🔴 **NONE** | 2026-12-01 | *"Aplicación de auditoría Mystery Shopper con IA Gemini"* — **an AI mystery-shopping audit app, built this month** |
+| [YangoVenezuela/Mystery_Shopper_ProDrivers](https://github.com/YangoVenezuela/Mystery_Shopper_ProDrivers) | 🔴 **NONE** | 2026-12-15 | **Venezuela** — Yango ride-hailing **driver** audit. 🥇 Mystery shopping turned inward, against a gig platform's **own supply side** rather than a retailer's stores |
+
+📌 **`clienteoculto in:name` → 7, `avaliacao de atendimento in:name` → 6, `auditoria de tienda in:name` → 2,
+`cliente incognito` → 0, `comprador misterioso` → 0, `cliente misterioso` → 2.** The vocabulary is fragmented
+across at least four competing labels with no winner — **which is itself why this plane has no LATAM platform: a
+market that cannot agree what to call the service does not converge on shared tooling.**
+
+🔴 **NO SECTOR INSTRUMENT IN ANY LATAM JURISDICTION, and unlike EMEA this is a measured absence rather than an
+unexamined one for Mexico** — but see the gap note: the per-country obligation was **again** only partly paid.
+
+**Where the regional money actually is (secondary, trade press and vendor material):**
+
+- **Mexican AI-assisted shopping nearly TRIPLED in a year** — Adyen's Retail Report 2026 puts AI-assistant use
+  among Mexican shoppers at **42 %, against 15 % one year earlier**. One source separately claims AI drives
+  **42 % of shopper decisions** in Mexico; the coincident figure is suspicious and the two are **not treated as
+  corroborating each other here.**
+- **The merchant side is failing measurably**: Google Cloud + R/GA's *Retail Garage 2026* found **80 % of major
+  LATAM e-commerce platforms show critical deficiencies in technical performance and AI adoption.**
+- **Value capture is thin**: **38 % of LATAM companies have implemented generative AI; only 23 % generate
+  measurable economic value.**
+- **Payments governance is arriving before AI governance**: Visa's **Trusted Agent Protocol (TAP)** introduced as
+  a safeguard after AI-driven retail traffic surged.
+
+🥇 **The regional invoice, and it is the inverse of North America's.** NA's binding constraint is **legal** (a
+better platform can reclassify the panel as employees). LATAM's is **evidentiary**: the code to run an AI audit
+programme is already being written locally, this month, by small teams — **and because none of it carries a
+licence, none of it can be adopted, forked or resold by anyone, including its authors' own clients.** 🔴 **There
+is nothing to integrate here. The work is to bring a licensed instrument to a market that is otherwise building
+the same thing privately, eleven times over.**
+
+🔴 **Informed gaps, and one is a REPEATED FAILURE.** Media pass 124's obligation #12 was to **run the LATAM probe
+PER COUNTRY BY NAME**, because pass 124 returned almost only Mexico and healthcare c45 almost only Brazil.
+**This pass returned almost only Mexico AGAIN** — three passes, two Mexico monocultures and one Brazil
+monoculture. 📌 **At three for three this is no longer a query defect to be fixed by better wording; the
+English-language trade press covering "LATAM retail AI" is Mexico City-based, and the fix is to query the
+national press of Brazil, Colombia, Chile and Argentina directly, by name, in Portuguese and Spanish.** Also:
+**no Brazilian or LATAM-wide AI-retail regulation located**, no primary text read, and **no Brazilian on-plane
+repository found** despite `avaliacao de atendimento` returning 6.
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and

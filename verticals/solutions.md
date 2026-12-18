@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -3052,3 +3052,57 @@ as the citation and the 2026 roundups do not.
 | Storefront / counter | **LEV-Pawn-Shop** (web + iOS) | Apache-2.0 | ✅ Only permissive real-world counter app on the plane |
 | Statutory reporting | **nothing, in any region** | — | 🔴 Build. This is the engagement |
 | Customer agent | NVIDIA `Retail-Agentic-Commerce` / `upsidelab/enthusiast` | Apache-2.0 / MIT | ✅ Off-plane but reusable |
+
+## Pass 60 (2026-12-18) — mystery shopping: the one layer in retail where the vertical platform genuinely does not exist, and the substitute is a humanitarian tool
+
+**Noise series #216.** Every licence below was **read from bytes on the measured `default_branch`**, never taken
+from `license.spdx_id` — which this pass caught returning **two different answers for one byte-identical file**
+(`repos/trending.md`, pass 60).
+
+### The honest answer first: Tier C is empty, and it was measured
+
+This file's job is to name the Odoo / OpenMRS / Moodle of a plane. **For mystery shopping there is none, in any
+region, in any language.** Measured:
+
+- **Eleven label/practitioner/body probes → true zero** in this KB before any search; `MSPA` → 0.
+- **261 on-plane GitHub repositories**, star leader **2★**, **~8–11 % licensed**, no project with a release
+  cadence, no project with more than one maintainer evident.
+- 🔴 **`60-P13` ✅ HIT: MSPA — the Mystery Shopping Providers Association, the plane's own trade body — publishes
+  no open repository.** This is the **FOURTH CONSECUTIVE INDUSTRY** in which the plane's standards body ships
+  zero open code (media 124: ESTA/IATSE; media 123: marine; healthcare c44: IDDSI/ASHA/ESSD). **At four for four
+  across three industries this has stopped being a finding and is a structural property of service-sector trade
+  bodies: they publish PDFs and codes of practice, never code.**
+- The commercial layer is proprietary SaaS and is not open in any sense: the market is **~USD 2.3–3.0 bn (2026,
+  estimates CONFLICT across four research firms and are NOT averaged here — see `intel/market.md`)**.
+
+### What to customise instead — the substitute stack, and why it fits
+
+🥇 **The substitute is a humanitarian / public-health field-data platform, and the fit is structural rather than
+lucky.** Mystery shopping is: *dispatch a human to a place, have them complete a dated, versioned questionnaire
+offline, attach photographic evidence, and sync later.* **That is the exact specification of ODK**, built for
+census and epidemiological fieldwork.
+
+| Platform | Repo | License (READ) | Stars | Customisable for this plane? |
+|---|---|---|---|---|
+| **ODK (Collect + Central)** | [getodk/collect](https://github.com/getodk/collect) · [getodk/central](https://github.com/getodk/central) | ✅ **Apache-2.0** — 10,494 B, `Grant of Copyright License` present, **identical bytes in both repos** | 809 + 233 | 🥇 **YES — the recommended base.** Offline Android capture, photo/GPS/signature, **server-side form VERSIONING**, OData out. Permissive, so a client can ship it closed |
+| **SurveyJS** | [surveyjs/survey-library](https://github.com/surveyjs/survey-library) | ✅ **MIT** — 1,102 B raw → **1020 B / `fe2a9817987f`** | 4,951 | 🥇 **YES — for the questionnaire itself.** Forms are JSON with conditional logic and scoring, so the *instrument* is data and can be diffed, versioned and attached to a score |
+| **KoboToolbox** | [kobotoolbox/kpi](https://github.com/kobotoolbox/kpi) | ⚠️ **AGPL-3.0**, benign (no carve-out) | 191 | Yes functionally; **AGPL is live over a network.** Use only if the client accepts it |
+| **LimeSurvey** | [LimeSurvey/LimeSurvey](https://github.com/LimeSurvey/LimeSurvey) | ⚠️ **GPL**, benign (title line prepended → API said `NOASSERTION`) | 3,821 | Mature survey engine, copyleft. **Not for white-label** |
+| **Formbricks** | [formbricks/formbricks](https://github.com/formbricks/formbricks) | 🔴 **AGPL-3.0 + `apps/web/modules/ee` carve-out** | 13,406 | ⚠️ Biggest star count, **most constrained licence, and the weakest fit** (web surveys, not field visits) |
+| **ERPNext** (programme admin) | [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴 **GPL-3.0** | 42,244 | Only if the client already runs Frappe — shopper payment, scheduling, client billing. Pass 59 found this ecosystem puts its licence at `license.txt`, so **probe the Frappe convention, not the canonical names** |
+
+🔴 **The trap on this layer, stated plainly: the star ranking and the licence ranking are INVERTED, and so is the
+fit ranking.** `formbricks` (13,406★) is the most constrained *and* the worst-fitting; `getodk/*` (1,042★
+combined) is the most permissive *and* the best-fitting. 🥇 **This is the rare retail plane where you do not have
+to choose between the popular option and the shippable one — but you do have to ignore the star count to see it.**
+
+### What a studio must build, because nobody has
+
+| Capability | Open option | Licence | Verdict |
+|---|---|---|---|
+| Offline visit capture | ODK Collect | Apache-2.0 | ✅ Adopt |
+| Versioned questionnaire + scoring | SurveyJS, **or port `nixxa/SecretShopper`'s dated-template convention** | MIT / MIT | ✅ Adopt |
+| Tamper-evident evidence pack | `mhsu2112/reg-mystery-shopper` (⚠️ grant by pointer), `nexorin9/infection-audit-image-review` (MIT) | Apache-by-pointer / MIT | ⚠️ Borrow the mechanism, re-implement the plumbing |
+| **Shopper marketplace: dispatch, claim, geofence, pay** | **nothing, in any region** | — | 🔴 **Build. This is the engagement** |
+| **Shopper fraud detection (the falsified visit)** | **nothing, anywhere** | — | 🔴 **Build — and see `intel/trends.md` pass 60: it is the plane's defining risk and has no open code** |
+| **Worker-classification-safe engagement model** | **nothing — it is a legal artefact, not a repo** | — | 🔴 **The binding constraint in NA. See `intel/market.md`** |

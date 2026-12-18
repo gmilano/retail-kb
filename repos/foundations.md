@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -5936,3 +5936,74 @@ can actually build on, stated completely:
 **Rows 1 and 5 are off-plane infrastructure and are labelled as such.** Only rows 2 and 3 are on-plane and
 permissive, and **both are below any star floor worth having.** 🔴 **There is no fifth on-plane foundation to
 find: this was searched in English, Spanish, Portuguese, Khmer and Russian and the population is what it is.**
+
+## Pass 60 (2026-12-18) — the mystery-shopping plane: there is no vertical platform, but the SUBSTRATE is mature, permissive and already offline-first
+
+**Noise series #216.** Standing obligation #5 (*read the licence bytes; the field is wrong in both directions*)
+was honoured on **11 files this pass**, and it produced the strongest refutation of that field this KB has
+published — see `repos/trending.md`, pass 60: **two repositories in one organisation, one byte-identical
+`LICENSE.md` (`d1ee81266b96`, 10,494 B), two different answers from `license.spdx_id`.**
+
+### 🔴 There is no "Odoo of mystery shopping", and that is measured, not assumed
+
+Eleven label/practitioner/body probes over the KB's own content files returned **true zero** before any search
+(`agents/top.md`, pass 60). On GitHub, the on-plane population is **261 repositories, ~8–11 % licensed, star
+leader 2★**. **No vertical platform for this plane exists in open source.** What *does* exist — and this is the
+engagement — is a **mature, permissive, offline-first field-data-collection substrate** built for a structurally
+identical problem: a human goes somewhere, answers a versioned questionnaire, attaches photo evidence, and
+uploads when connectivity returns. **That is mystery shopping, as built by the humanitarian and public-health
+sector.**
+
+### Layer 1 — Field data collection (the substrate the plane actually needs)
+
+| Repo | License | Stars | Last push | Base for AI? |
+|---|---|---|---|---|
+| [getodk/collect](https://github.com/getodk/collect) | ✅ **Apache-2.0** (bytes read; API said `NOASSERTION`) | 809 | 2026-12-17 | 🥇 **Yes — the Android field app. Offline forms, photo/GPS/signature capture, used for hundreds of millions of submissions.** This is the shopper's handset |
+| [getodk/central](https://github.com/getodk/central) | ✅ **Apache-2.0** (same bytes as `collect`) | 233 | 2026-12-12 | 🥇 **Yes — the server: form versioning, submission store, OData feed.** Form *versioning* is the plane's defining requirement, and it is built in |
+| [surveyjs/survey-library](https://github.com/surveyjs/survey-library) | ✅ **MIT** (1020 B norm, committed instrument) | 4,951 | 2026-12-17 | 🥇 **Yes — JSON-defined forms with conditional logic and scoring, React/Angular/Vue.** The questionnaire as DATA, which is what makes it versionable |
+| [kobotoolbox/kpi](https://github.com/kobotoolbox/kpi) | ⚠️ **AGPL-3.0** (bytes read, **benign** — no carve-out) | 191 | 2026-12-17 | Yes, but AGPL — the server reaches the client over a network, so the obligation is live |
+| [LimeSurvey/LimeSurvey](https://github.com/LimeSurvey/LimeSurvey) | ⚠️ **GPL** (bytes read, **benign**; API said `NOASSERTION` because a title line is prepended) | 3,821 | 2026-12-17 | Copyleft. Mature, but you cannot ship it closed |
+| [formbricks/formbricks](https://github.com/formbricks/formbricks) | 🔴 **AGPL-3.0 + `apps/web/modules/ee` CARVE-OUT** (line 5 of the licence) | 13,406 | 2026-12-17 | ⚠️ **The biggest star count on the layer and the most constrained licence.** Verify per-module |
+
+📌 **The licence gradient on this layer is the whole sourcing decision, and it runs AGAINST star mass**, exactly
+as media pass 124 found on its own plane: **the two permissive options (`getodk/*`, 1,042★ combined, Apache-2.0)
+are an order of magnitude smaller than the one with the enterprise carve-out (`formbricks`, 13,406★, AGPL+EE).**
+🥇 **On this plane, unlike media's, the permissive option is nevertheless the RIGHT one on the merits** — ODK is
+purpose-built for offline commissioned fieldwork and Formbricks is a web survey tool — **so this is the rare
+plane where the licence choice and the engineering choice agree.**
+
+### Layer 2 — The audit-evidence spine (the part no survey tool provides)
+
+A mystery-shopping programme's deliverable is not a form response, it is **evidence that will be disputed**: by
+the store manager whose bonus depends on it, and in regulated use by the firm being supervised. The substrate
+above captures data; **it does not make that data tamper-evident.** Two permissive repos cover the gap:
+
+| Repo | License | Stars | Last push | Role |
+|---|---|---|---|---|
+| [mhsu2112/reg-mystery-shopper](https://github.com/mhsu2112/reg-mystery-shopper) | ⚠️ **Apache-2.0 BY POINTER ONLY** — 805 B, **zero grant clauses** | 1 | 2026-02-11 | `reporting/hash_signing.py` + `reporting/evidence_packager.py` + `agent/evidence_capture.py` + `agent/sandbox_controls.py`. **The only open code that treats an audit observation as evidence** |
+| [nexorin9/infection-audit-image-review](https://github.com/nexorin9/infection-audit-image-review) | ✅ **MIT** | 0 | 2026-12-12 | 🥇 Photo + checklist → **per-line compliance verdict with evidence frames**, and it surfaces rows ticked compliant that the image contradicts. **Built for infection control; the mechanism is domain-free** |
+| [microsoft/playwright](https://github.com/microsoft/playwright) | ✅ **Apache-2.0** | 102,782 | 2026-12-18 | The *digital* mystery shop: drive the client's own storefront as a customer, with trace/video as the evidence artefact |
+
+### 🔴 `phrase_gate_v11` run on this plane, and it REFINES media 124's rule rather than repeating it
+
+Media pass 124 established that a multi-word GitHub count measures nothing and must be published beside its
+concatenated single-token control. Done here on nine phrases — **and the inflation ratio is not a constant, it is
+a function of how DISTINCTIVE the phrase is:**
+
+| Phrase | `"<phrase>" in:name` | concatenated control | ratio |
+|---|---|---|---|
+| `mystery shop` | 181 | `mysteryshop` **56** | **3.2×** |
+| `mystery shopper` | 97 | `mysteryshopper` **29** | **3.3×** |
+| `mystery shopping` | 29 | `mysteryshopping` **6** | **4.8×** |
+| `secret shopper` | 35 | `secretshopper` **8** | **4.4×** |
+| 🔴 `store audit` | 270 | `storeaudit` **16** | **16.9×** |
+| 🔴 `field marketing` | 59 | `fieldmarketing` **3** | **19.7×** |
+| 🔴 `retail audit` | 186 | `retailaudit` **8** | **23.3×** |
+
+📌 **The mechanism: inflation tracks GENERICNESS.** `mystery shop` is two words that rarely co-occur by accident,
+so concatenation retains a third of the population. `retail audit` is two of the most common words in software,
+so the phrase count is ~96 % noise. 🥇 **Consequence for the gate, and it is a correction: `phrase_gate_v11`
+cannot carry a fixed threshold. A 3× ratio on a distinctive phrase and a 23× ratio on a generic one are both
+NORMAL, and a studio comparing two planes by their phrase counts is comparing vocabulary, not populations.**
+🔴 **This also voids the obvious shortcut — `60-P9` predicted >5× on this plane's own label and measured 3.2×,
+FALSIFIED — because the prediction assumed the ratio was a property of GitHub rather than of the words.**

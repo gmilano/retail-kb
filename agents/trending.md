@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,65 @@ updated: 2026-12-17
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-18 — pass 60: the questionnaire that defines the trade has existed since 2016, has zero stars, and the regulator is the mystery shopper
+
+**Plane:** mystery shopping / retail audit & compliance measurement (human-visit arm; the shelf-CV arm was
+censused ~pass 17 and is excluded). **Noise series #216.**
+
+🥇🥇🥇 **THIS PASS FALSIFIED ITS OWN HEADLINE PREDICTION AND THE REFUTATION IS THE FINDING.** `60-P8`, sealed
+before the first search, said **no repository implements the trade's defining artefact** — a weighted, versioned
+questionnaire that produces auditable evidence. [nixxa/SecretShopper](https://github.com/nixxa/SecretShopper)
+(**MIT**, **0★**, pushed **2017-07-31**) does, and it versions the instrument **by effective date in the
+filename**: `valar_report_tmpl_20161001.xlsx` → `_20170101` → `_20170401` → `_20170501` → `_20170601` →
+`_20170701`, plus mobile and desktop checklist views and tests over the Excel scoring output. 🔴 **A star floor
+of ONE excludes it.** Full working in `agents/top.md`, pass 60.
+
+🥇 **THE REGULATOR IS THE MYSTERY SHOPPER — `60-P4` FALSIFIED BY A RULEBOOK SECTION WITH THE PLANE'S NAME ON IT.**
+`60-P4` predicted **no region regulates mystery shopping as a named trade in any region.** The **FCA Handbook
+`SUP 2.4` is literally titled "Mystery shopping"** and authorises the FCA's *own* use of it — representatives
+"which may include individuals engaged by a market research firm" may approach a firm as potential retail
+consumers, and the FCA may use what it obtains **in support of both its supervisory AND its enforcement
+functions**. It even binds the regulator to the **Market Research Society Code of Practice**. Applied in anger on
+**7 July 2026** against Basic Bank Account providers. **MAS (Singapore) runs the same instrument.** 📌 **So the
+named instrument does not regulate the trade — it CONSTITUTES the state as a buyer of it.**
+
+🔴 **`60-P3` FALSIFIED IN THE WRONG DIRECTION, AND PASS 59's MECHANISM IS WHY.** Predicted **≥30 %** licensed
+against pass 59's 15.3 %. Measured over 261 on-plane repositories:
+
+| Query | n | Licensed | Share | Licence spread |
+|---|---|---|---|---|
+| `mystery shop in:name` | 100 | 8 | **8.0 %** | NONE 90, MIT 4, GPL-3.0 4, NOASSERTION 2 |
+| `mystery shopper in:name` | 97 | 11 | **11.3 %** | NONE 84, MIT 6, GPL-3.0 4, NOASSERTION 2, Apache-2.0 1 |
+| `secret shopper in:name` | 35 | 2 | **5.7 %** | NONE 32, MIT 2, NOASSERTION 1 |
+| `mystery shopping in:name` | 29 | 3 | **10.3 %** | NONE 26, MIT 2, GPL-3.0 1 |
+
+📌 **Roughly 8–11 %, about half of pass 59's pawn plane — and pass 59 explains it exactly.** Its mechanism was
+*"licence discipline is INHERITED FROM THE FRAMEWORK, not chosen by the domain"*: GTA-RP scripts were all GPL-3.0
+because QBCore is. **Mystery-shopping developers join NO framework — they write a form app alone — so they
+inherit nothing, including a licence.** 🥇 **The prediction is dead and the mechanism it was built on is
+confirmed: this plane is the NEGATIVE CONTROL for pass 59's law, and it is the stronger evidence of the two,
+because it was produced by a failed prediction rather than a successful one.**
+
+**Permissive assets added to the KB this pass (all existence-gated `total_count==1` PRESENT, all licence bytes
+read, all MIT files run through the committed normaliser):**
+
+- **[nixxa/SecretShopper](https://github.com/nixxa/SecretShopper)** — MIT, 0★, 2017-07-31. The versioned
+  questionnaire + report builder. **Vendor it; it will not be maintained.**
+- **[yama3133/onmitsu-agent](https://github.com/yama3133/onmitsu-agent)** — MIT, 0★, 2026-07-12. 隠密 — an AI
+  覆面調査員 agent for **Japan's Digital Agency 「源内」**. **No English query returns this repository.**
+- **[nexorin9/infection-audit-image-review](https://github.com/nexorin9/infection-audit-image-review)** — MIT,
+  0★, 2026-12-12. Photo + checklist → per-line compliance verdict **with evidence frames**, and it flags rows
+  ticked compliant that the image contradicts. **Found in infection control; it is the retail audit spine.**
+- **[We-Build-For-Good/skill-mystery-shopper](https://github.com/We-Build-For-Good/skill-mystery-shopper)** —
+  MIT, 1★, 2026-10-20. ⚠️ Website UX testing, **not retail observation**.
+- ⚠️ **[mhsu2112/reg-mystery-shopper](https://github.com/mhsu2112/reg-mystery-shopper)** — the supervisory
+  toolkit; **Apache-2.0 by POINTER ONLY (805 B, zero grant clauses)**. Usable, but say so to the client.
+
+🔴 **The licence instrument finding, and it is a correction to pass 59 made one pass later.** Pass 59 proposed a
+**LENGTH FLOOR (~400 B)** to catch an unexecuted grant. **An 805-byte Apache appendix-boilerplate file clears
+that floor and grants nothing.** Replacement sealed as **`grant_clause_gate_v1`: test for the operative grant
+clause BY NAME**, which separated 7 licence files correctly where no threshold could. Working in `agents/top.md`.
 
 ## 2026-12-17 — pass 59: the only well-licensed pawn shop on GitHub is inside Grand Theft Auto
 

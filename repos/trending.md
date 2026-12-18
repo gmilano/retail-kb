@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,62 @@ updated: 2026-12-17
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-18 — pass 60: two repositories, one byte-identical licence file, and two different answers from the same API field
+
+**Plane:** mystery shopping / retail audit. **Noise series #216.** 261 repos censused across six queries in six
+languages, both `sort=stars` and `sort=updated`; **~8–11 % carry a licence** (see `agents/trending.md`, pass 60).
+
+🥇🥇 **THE WEEK'S INSTRUMENT FINDING KILLS THE LICENCE FIELD AS EVIDENCE, USING TWO REPOSITORIES IN ONE ORG.**
+
+| Repo | API `license.spdx_id` | `LICENSE.md` sha256 | bytes | Clause gate |
+|---|---|---|---|---|
+| [getodk/collect](https://github.com/getodk/collect) | 🔴 **`NOASSERTION`** | **`d1ee81266b96`** | **10,494** | `Grant of Copyright License` PRESENT |
+| [getodk/central](https://github.com/getodk/central) | ✅ **`Apache-2.0`** | **`d1ee81266b96`** | **10,494** | `Grant of Copyright License` PRESENT |
+
+📌 **`cmp` says the two files are BYTE-IDENTICAL. Same organisation, same filename, same branch name, same
+10,494 bytes, same digest — and the API gives them TWO DIFFERENT VERDICTS.** Every prior pass of this KB
+established that the licence field is *wrong*; this is the first time it has been shown **inconsistent with
+itself on identical input**, which is a strictly stronger claim. 🔴 **A field that returns two answers for one
+input is not a noisy measurement of the licence — it is not a measurement of the licence at all.** Standing
+obligation #5 (*read the bytes*) stops being best practice and becomes the only practice.
+
+**The four `NOASSERTION` platforms on this plane, all resolved by READING, none by the field:**
+
+| Repo | API | Bytes read | First line | Truth |
+|---|---|---|---|---|
+| [getodk/collect](https://github.com/getodk/collect) | `NOASSERTION` | 10,494 B `LICENSE.md` | `Apache License` | ✅ **Apache-2.0, full grant** |
+| [LimeSurvey/LimeSurvey](https://github.com/LimeSurvey/LimeSurvey) | `NOASSERTION` | 49,469 B `LICENSE` | `LimeSurvey - The free & open-source survey software tool` | **GPL — BENIGN.** A project title line prepended ahead of the GPL text, exactly media pass 124's `CadQuery` shape |
+| [formbricks/formbricks](https://github.com/formbricks/formbricks) | `NOASSERTION` | 35,154 B `LICENSE` | `Copyright (c) 2024 Formbricks GmbH` | 🔴 **AGPL — ADVERSE.** Line 5 carves out **`apps/web/modules/ee`** under a different licence |
+| [kobotoolbox/kpi](https://github.com/kobotoolbox/kpi) | `AGPL-3.0` | 34,488 B `LICENSE` | `GNU AFFERO GENERAL PUBLIC LICENSE` | ✅ **AGPL-3.0, BENIGN** |
+
+🔴 **AND MY OWN CARVE-OUT GREP PRODUCED A FALSE POSITIVE THAT ONLY READING CLEARED.** Probing for
+`additional terms` flagged **all three** copyleft platforms. **The phrase is §7 of the GPL and AGPL themselves** —
+`7. Additional Terms.` — so the instrument matched the licence it was inspecting. **Formbricks is adverse;
+LimeSurvey and KoboToolbox are clean, and the only thing that told them apart was reading the matched line.**
+📌 **Same species as pass 59's self-inflicted calendar token: the contaminant was manufactured by the measuring
+instrument, not found in the world. Two passes running, and this one was produced by me, this pass.**
+
+🥇 **The CJK channel: my first reading was WRONG, and the control I ran to test it is what proved it.**
+`神秘顾客`, `秘密客` and `暗访` returned an **identical star-sorted top-8** — so I was about to publish *"GitHub
+tokenises CJK by character; the counts measure the language, not the phrase."* **Negative control refuted it:**
+
+| Query | `total_count` | Star-sorted top-3 |
+|---|---|---|
+| `神秘顾客` (mystery customer) | 12 | the giants |
+| `天气预报` (weather forecast) | **2,500** | 🔴 **the SAME giants** |
+| `消防栓` (fire hydrant) | 12 | ✅ on-topic (building water calc) |
+| `焼き鳥` (yakitori) | 26 | ✅ **all three genuinely yakitori** |
+| `覆面調査` (masked survey) | 3 | ✅ **2 of 3 genuinely on-plane** |
+
+📌 **The counts DO discriminate (12 vs 2,500) and the tails ARE on-topic. What is broken is only the STAR-SORTED
+HEAD**, captured by a handful of enormous Chinese-language repos (`Dujltqzv/Some-Many-Books` 27,450★, the
+`cirosantilli` set) that match nearly any CJK query. **Corrected method: on CJK, read `sort=updated`, never the
+star-sorted head.** Applied, it immediately paid: the `暗访` tail returned
+**[nexorin9/infection-audit-image-review](https://github.com/nexorin9/infection-audit-image-review)** (MIT,
+2026-12-12), the best audit-evidence instrument found this pass. 🔴 **And `暗访` is itself substring-contaminated
+by `暗色` ("dark mode") — `ai-monitor-desk`, `LuvGaze/Blog`, `ohto-ai/shorturl` all matched on dark themes — a
+contamination an ASCII word-boundary grep cannot even EXPRESS.**
 
 ## 2026-12-17 — pass 59: three licence-file conventions, one API field, and a grant of twelve bytes
 
