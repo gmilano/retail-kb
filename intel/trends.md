@@ -13139,3 +13139,139 @@ and GitHub's index cannot be made to respect it.**
 intelligence is roughly USD 6–7 bn, and almost all of it is DATA subscription, not licences.** That is the
 commercial shape of the plane: **the open-source stack removes the software cost, which was never the cost.**
 ⚠️ All figures are vendor research; none is independently verified, and this KB does not have primary access.
+
+## Added 2026-12-19 (pass 62) — cash acceptance: the year three regions mandated it at once, a nomination that was refuted 7 cells out of 8, and a 4,557★ "MIT" POS that cannot be white-labelled
+
+**Noise series #218.** Plane: **cash acceptance — the retailer's duty to take physical notes and coins.** Selected
+by measurement after the inherited nomination failed; see `compose/predictions_pass62.md` §1.1–§1.2.
+
+### 1. 🔴🔴🔴 `T62-1` The inherited nomination was REFUTED, and the lesson is about where a census leaves its trace
+
+Pass 61 sealed the shrinkage / loss-prevention / ORC plane for pass 62 with a table of **8 of 8 TRUE ZERO**.
+Re-measured here from the bytes before any search, word-anchored: **1 of 8 reproduced.** `loss prevention` **20**,
+`ORC` **20**, `shoplifting` **16**, `organi[sz]ed retail crime` **5**, `sweethearting` **4**, `shrinkage` **3**,
+`EAS` **3**; only `merma` held at 0.
+
+🔴 **And the hits were not metatext or boundary artefacts — the plane was a NAMED PASS HEADING in two files for
+seventeen days:** `## 2026-12-02 (pass 19) — the in-store loss & organised-retail-crime plane` in both
+`agents/top.md:1457` and `intel/trends.md:2468`, with a licence-read table of five shoplifting detectors.
+
+📌 **A nomination is the only artefact a pass writes about a plane it has not opened, so it is the only artefact
+that gets no adversarial read at the time it is written.** => **`62-L1`: a virginity probe MUST be run against the
+PASS-HEADING INDEX (`grep '^## '`), not only against free text. A census leaves its strongest trace in a heading,
+and headings are the cheapest bytes in the repository to read.** **Applied in this very pass**: eight candidate
+replacement planes were rejected on heading + token evidence before `cash acceptance` was chosen at **10 of 11
+label probes TRUE ZERO**.
+
+🔑 **The asymmetry is the transportable part.** Pass 61's §1.1 recorded `3047-R2` "vindicated by agreement" — 14 of
+14 cells reproducing on the site-selection nomination — **in the same file as this 1-of-8 catastrophe.**
+**Agreement on one nomination carries no information about the next.**
+
+### 2. 🥇🥇🥇 `T62-2` The largest open-source POS on GitHub is not MIT, and `NOASSERTION` is RIGHT
+
+[`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) — **4,557★, pushed 2026-12-18** —
+ships the complete canonical MIT grant **plus 62 appended words**: *"you cannot claim copyright or ownership of the
+Software. The footer signatures with version, hash and URL link to the official website of the project MUST BE
+RETAINED, MUST BE VISIBLE IN EVERY PAGE and CANNOT BE MODIFIED."*
+
+🔴 **A client-branded POS cannot be built on it.** The licence file opens with the words "MIT License"; only its
+last twelve lines withdraw what the first thirty grant.
+
+🔑 **Found by control, not by assertion. Two hypotheses were tested and BOTH FAILED first:** dropping 25 of the 26
+copyright lines left the normalised value byte-identical (`f5a51a4e54e7`/1387 both times), and dedenting Microsoft's
+indented licence changed nothing. **The instrument already handles whitespace and multi-holder copyright blocks.**
+Only a **word-level diff** located the inserted clause. 📌 **The two failed controls are worth more than the
+hypothesis would have been if it had held: they established what the instrument already does.**
+
+### 3. 🥇🥇 `T62-3` Four API-vs-bytes mechanisms, and the two new ones are DELIBERATE rather than defective
+
+| Mechanism | Instance | API verdict correct? |
+|---|---|---|
+| Appended clause modifying the grant | `opensourcepos` (4,557★) | ✅ yes |
+| Dual licence: GPLv3 **or** commercial | `vendurehq/vendure` (8,662★) | ✅ yes |
+| Grant asserted, bytes absent on the measured branch | `frappe/erpnext` (42,269★), `ucraft-com/POS-Awesome` | 🔴 unsupported |
+| Licence with no title line | `Sylius/Sylius` (8,584★) — canonical `fe2a9817987f`/1020 anyway | ✅ yes |
+
+📌 **Pass 61's two mechanisms (appended bibliography, manifest mismatch) were formatting accidents. Both new ones
+are drafting decisions by projects with thousands of stars.** => **`62-L2`: expect `NOASSERTION` to be CORRECT at
+the top of the star range and a mis-format at the bottom.**
+
+### 4. 🥇🥇 `T62-4` 2026 is the year cash acceptance became mandatory in three regions at once, by three unlike instruments
+
+| Region | Instrument | In force |
+|---|---|---|
+| **EMEA** | Council + Parliament **political agreement** obliging shops to accept euro cash and banning "no cash" signs | **agreed 2026-12-10** — nine days before this pass; **NOT yet adopted** |
+| **EMEA (national)** | **Sweden SFS 2026:769** — grocery + pharmacy, staffed tills, **≤ SEK 5,920**, **≤ 25 coins** | **2026-07-01** |
+| **APAC** | **China** — PBOC + NDRC + NAFR *Regulations on RMB Cash Receipts and Payments*, targeting "QR-code only"; enforced by **public disclosure of violations** | **2026-02-01** |
+| **APAC** | **Australia** — fuel + groceries, **≤ AUD 500**, **07:00–21:00** | **January 2026** |
+| **NA** | **New York S4153A** (no notes > USD 20); **Maryland** (essential goods); **Illinois** enacted Jul 2026 for **Jan 2028** | **Mar 2026 / Oct 2026** |
+| **LATAM** | **Argentina Ley 27.253** compels **electronic** acceptance; **Mexico's Ley de Economía Digital** (DOF 4 Nov) lets Hacienda designate **digital-only** sectors | in force / pending designation |
+
+🔑 **The conceptual point, from an EMEA commentary and it reframes the whole plane:** there was never a ban. Cash
+has always been legal tender and shops have always been free to choose what they accept. **These laws REVERSE A
+PERMISSION rather than lift a prohibition.** 📌 **That is exactly why no software exists: for the entire history of
+modern POS, cash acceptance was a commercial decision, and commercial decisions get CONFIGURED, not VALIDATED.**
+
+### 5. 🥇 `T62-5` The duty is a four-to-five parameter conjunction, and every platform offers one boolean
+
+Ceiling (**USD 20 / AUD 500 / SEK 5,920 / NOK 20,000**) × coin count (**≤ 25**, Sweden) × hours (**07:00–21:00**,
+Australia) × product class (grocery, pharmacy, fuel, "essential consumer goods") × till type (**staffed only**,
+Sweden). 🔴 **No measured platform models more than one. Odoo has cash rounding; nothing has a ceiling, a coin
+count, hours, or a product-class predicate on a payment method.** ⚠️ **And Sweden's ceiling is one-tenth of the
+statutory price base amount, so it RE-INDEXES ANNUALLY — it is a feed, not a constant.**
+
+### 6. 🥇 `T62-6` The `tender` homonym fired exactly as pre-registered, and the phrase gate is term-dependent again
+
+§1.3 of the envelope named `tender` as a collision risk **before the first query**. It fired: `legal tender
+compliance` returns a top tier that is **public procurement tendering** (*licitaciones*), including
+[`Iabot-io/legal-tender-skills`](https://github.com/Iabot-io/legal-tender-skills) — **MIT, canonical
+`fe2a9817987f`/1020, and completely off-plane.**
+
+| Term | Unquoted | Quoted | Inflation |
+|---|---|---|---|
+| `cash acceptance` | 15 | **1** | **15×** |
+| `legal tender` | 94 | **57** | **1.65×** |
+
+📌 **A 15× and a 1.65× in the same pass: the inflation rate is TERM-DEPENDENT and cannot be corrected by a constant
+factor** — media 125's result, reproduced on a third plane. ✅ **And the pre-registration paid: the contaminant was
+named in a committed file before it was observed, so the finding is a confirmation rather than a rescue.**
+
+### 7. `T62-7` The code layer, measured at its true size
+
+`"cash acceptance"` quoted = **1 repository in all of GitHub** (0★, MIT, dormant since 2023-04-20, **a literature
+review**). `cash register fiscal open source` = **0**. `coin dispenser vending cash` = **0**. 🥇 **The
+best-licensed artefact on the plane,
+[`microsoft/banknote-net`](https://github.com/microsoft/banknote-net) (45★, MIT), was built for ASSISTIVE CURRENCY
+RECOGNITION for blind and low-vision users** — the only serious open model for recognising physical money came
+from accessibility research, not from payments. **Six adoptable artefacts exist, 3 MIT + 3 Apache-2.0, 100 %
+permissive — and four of the six are device plumbing that does not know what a cash mandate is.**
+
+### 8. `T62-8` Envelope scorecard — pass 61's six sealed predictions, adjudicated id by id
+
+| # | Prediction | Verdict | Evidence |
+|---|---|---|---|
+| **62-P1** | MIT normalises to `fe2a9817987f`/1020, **by RUNNING `compose/pass57_mitnorm.py`** | ✅ **CONFIRMED** | **5 of 5** conforming MIT files: `cash-drawer`, `retail-print-kit`, `NomDeiX`, `legal-tender-skills`, `Sylius`. **162 words / 1,020 chars** — and media 125's 162-word invariant reproduces in a **third** industry. 🔑 **"1020 B" and "162 words" are the SAME measurement from the same normaliser, not two independent ones; what does not travel is the RAW byte count (1,069–1,141).** `61-L3` honoured: the named instrument was run, not re-derived. |
+| **62-P2** | The plane will be surveillance-shaped and **under 40 % licensed by bytes** | 🔴 **REFUTED** | Its premise failed (the plane was censused at pass 19), so it was scored **against pass 19's own recorded bytes** — a stricter test than intended: **4 of 5 MIT = 80 % ≥ 40 %.** |
+| **62-P3** | The binding constraint will be biometric/privacy law, differing by region, stated as an axis | ⚠️ **CONFIRMED ON THE AXIS, WEAKLY** | `intel/market.md:5226` already records in-store facial recognition for loss prevention as restricted in EMEA and not elsewhere. ⚠️ **Adjudicated on INHERITED PROSE, not fresh measurement — declared weak, not counted as a clean hit.** |
+| **62-P4** | `shrinkage`'s dominant GitHub sense will be CSS/React **or** statistical shrinkage, not retail loss | ✅ **CONFIRMED** | **1,711 repos**; the top 8 by stars are **all** statistical/ML — Deep Residual Shrinkage Networks (505★), shrinkage priors, adaptive shrinkage, FISTA. **Zero retail loss.** The statistical disjunct won. |
+| **62-P5** | At least one query's junk top-10 will be corrected by QUOTING the phrase | ✅ **CONFIRMED** | Two: `cash acceptance` 15→1 (**15×**) and `legal tender` 94→57 (**1.65×**). |
+| **62-P6** | The API will disagree with the bytes again, by a **THIRD** mechanism | ✅ **CONFIRMED, AND EXCEEDED** | **Three** new mechanisms, not one (§3 above). |
+
+**SCORE: 4 clean HITS (`P1`, `P4`, `P5`, `P6`) · 1 REFUTED on its own named plane (`P2`) · 1 weak confirmation
+declared as weak (`P3`) · and the NOMINATION itself refuted 7 cells of 8.** 📌 **The refutations are where the
+pass earned its keep: `P2` died against evidence that was already in this repository when it was sealed, and the
+nomination died against a heading that had been sitting in two files for seventeen days.**
+
+### 9. `T62-9` What the market says, with the conflict left standing
+
+Deloitte's retail outlook reports most retailers already deploying AI or planning to within 12 months, with
+**68 % expecting agentic AI adoption within 12–24 months**, and a survey finding **81 % of retail executives
+expect generative AI to weaken brand loyalty by 2027**. eMarketer is more cautious: agentic commerce adoption
+**slower than expected**, AI-platform-driven sales at **USD 19.74 bn**, about **4 % below its December 2025
+projection**, with shoppers using AI for research rather than purchase. Adobe measured AI-driven US e-commerce
+**traffic up 758 % year over year** in the 2025 holiday period — **traffic, not sales**. Dataiku cites an expected
+**USD 1 tn** from agentic commerce as a long-range figure.
+
+⚠️ **The vendor and consultancy outlooks are bullish and the forecaster revised DOWN in the same quarter. This KB
+records the conflict rather than picking a side; all figures are vendor or consultancy research and none was
+independently verified.**

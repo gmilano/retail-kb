@@ -10,6 +10,53 @@ updated: 2026-12-19
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-19 — pass 62: three platform pushes in 48 hours, and the star ranking of the tier is close to the inverse of its licence ranking
+
+**Plane:** cash acceptance. Infrastructure and platform layer; the agent layer is in `agents/trending.md`.
+
+### Pushed within 48 hours of this pass
+
+| Repo | Stars | Branch | Licence FROM BYTES | Pushed |
+|---|---|---|---|---|
+| [`spree/spree`](https://github.com/spree/spree) | 15,897 | `main` | **BSD-3-Clause**, 1,628 B | **2026-12-19** (same day) |
+| [`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) | 4,557 | `master` | **MIT + appended footer clause**, 2,537 B | **2026-12-18** |
+| [`frappe/erpnext`](https://github.com/frappe/erpnext) | 42,269 | `develop` | **no licence file at six names** | **2026-12-18** |
+| [`Sylius/Sylius`](https://github.com/Sylius/Sylius) | 8,584 | `2.3` | **MIT**, canonical, **no title line** | 2026-12-18 |
+| [`vendurehq/vendure`](https://github.com/vendurehq/vendure) | 8,662 | `master` | **dual GPLv3 / commercial** | **2026-12-19** (same day) |
+
+🔴 **Four of the five most-starred commerce platforms on GitHub were pushed in the 48 hours before this pass, and
+three of the five cannot carry a client's brand.** The tier is alive and the tier is encumbered; those are
+independent facts and both were measured.
+
+### 🥇 The ordering finding, stated as a ranking because that is how a studio picks
+
+| By stars | By adoptability for a white-labelled client build |
+|---|---|
+| 1. `frappe/erpnext` — 42,269★ | 1. `Sylius/Sylius` — **MIT**, canonical grant |
+| 2. `spree/spree` — 15,897★ | 2. `spree/spree` — **BSD-3-Clause** |
+| 3. `vendurehq/vendure` — 8,662★ | 3. `medusajs/medusa` — **MIT** |
+| 4. `Sylius/Sylius` — 8,584★ | 4. `odoo/odoo` — **LGPL**, module-level route only |
+| 5. `opensourcepos/opensourcepos` — 4,557★ | 🔴 **Excluded:** `erpnext`, `vendure`, `opensourcepos`, `POS-Awesome` |
+
+📌 **The highest-star member of the tier is excluded and the fourth-highest is the top pick.** => **`62-L2`:
+expect `NOASSERTION` to be CORRECT at the top of the star range and a mis-format at the bottom** — large projects
+append clauses deliberately, small ones mis-format by accident. Pass 61's two mechanisms were accidents; **both of
+this pass's new ones are drafting decisions by projects with thousands of stars.**
+
+### Branch-tier measurement, third consecutive pass
+
+**5 of 20 existence-verified slugs (25.0 %) are on neither `main` nor `master`**: `develop` (`erpnext`, `medusa`,
+`POS-Awesome`), `2.3` (`Sylius`), `20.0` (`odoo`). Pass 61: 26.7 %. Media 125: 18.2 % / 18.5 %. ⚠️ **Any tool
+that reads licences from `main` misreads roughly a fifth to a quarter of this fleet's published repositories, and
+that figure has now held across three independent samples in two industries.**
+
+### ⚠️ Verification channel, declared not hidden
+
+`curl -sI https://github.com/<slug>` returned **403 for 20 of 20 slugs** — a uniform proxy refusal, **not** twenty
+dead repositories, exactly as pass 61 recorded. Existence was therefore re-verified through
+`raw.githubusercontent.com` on the measured branch: **20 of 20 PRESENT, 0 unverified.** The obligation names
+`curl -sI`; the substitution is declared.
+
 ## 2026-12-19 — pass 61: two licence files of exactly 44 bytes, sharing no mechanism at all
 
 **🥇🥇 THE 44-BYTE COLLISION.** Two repositories on this plane ship a licence file of **exactly 44 bytes**, both

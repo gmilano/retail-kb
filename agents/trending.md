@@ -10,6 +10,53 @@ updated: 2026-12-19
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-19 — pass 62: the plane whose entire agent population is one dormant literature review, and a 4,557★ "MIT" POS that forbids white-labelling
+
+**Plane:** cash acceptance — the retailer's duty to take physical notes and coins. **New to this KB** (10 of 11
+label probes TRUE ZERO before the first search; no prior pass heading names it).
+
+### What is new THIS WEEK, dated from the pushes
+
+| Repo | Licence (bytes) | Pushed | Age at this pass | Note |
+|---|---|---|---|---|
+| [`MohamedSalah-13/cash-drawer`](https://github.com/MohamedSalah-13/cash-drawer) | MIT, canonical `fe2a9817987f`/1020 | **2026-12-14** | **5 days** | Opens a cash drawer via receipt printer, network or serial port |
+| [`arka162/retail-print-kit`](https://github.com/arka162/retail-print-kit) | MIT, canonical `fe2a9817987f`/1020 | **2026-12-08** | **11 days** | ESC/POS receipts + cash drawer + ZPL/TSPL/EZPL labels in one kit |
+| [`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) | **MIT + appended footer clause** (2,537 B) | **2026-12-18** | **1 day** | 4,557★. Actively maintained — and **not white-labellable**, see below |
+| [`spree/spree`](https://github.com/spree/spree) | BSD-3-Clause, 1,628 B | **2026-12-19** | **same day** | 15,897★. Pushed the morning of this pass |
+
+🥇 **Two brand-new MIT cash-drawer libraries in eleven days is the only genuine velocity signal on this plane** —
+and both are single-author, 1★ repositories. **The device layer is being rebuilt right now by individuals, while
+the compliance layer does not exist at all.**
+
+### 🔴 The agent layer, measured rather than described
+
+`"cash acceptance"` **quoted** returns **one repository in all of GitHub** — 0★, MIT, last pushed 2023-04-20, and
+it is a **literature review** (`NomDeiX/Cash-and-Card-Acceptance-in-Retail-Payments-Motivations-and-Factors`),
+not a tool. `cash register fiscal open source` and `coin dispenser vending cash` both return **0**.
+
+📌 **The best-licensed artefact on the plane is [`microsoft/banknote-net`](https://github.com/microsoft/banknote-net)
+(45★, MIT, 2026-08-25) and it was built for ASSISTIVE CURRENCY RECOGNITION for blind and low-vision users.** The
+only serious open model for recognising physical money came from accessibility research, not from retail.
+
+### 🥇🥇 The licence finding a studio must read before quoting work
+
+`opensourcepos/opensourcepos` ships the full canonical MIT grant **plus 62 appended words**: the footer signature
+carrying version, hash and a link to `opensourcepos.org` **"MUST BE RETAINED, MUST BE VISIBLE IN EVERY PAGE and
+CANNOT BE MODIFIED."** GitHub reports `NOASSERTION` and **GitHub is correct.** A client-branded POS cannot be
+built on it. Found by word-level diff after two plausible hypotheses (multi-holder copyright block; indentation)
+were tested and **both failed**.
+
+### Phrase-gate, run from the first query per `61-L2`
+
+| Term | Unquoted | Quoted | Inflation |
+|---|---|---|---|
+| `cash acceptance` | 15 | **1** | **15×** |
+| `legal tender` | 94 | **57** | **1.65×** |
+
+🔴 **The inflation rate is TERM-DEPENDENT and cannot be corrected by a constant factor** — reproducing media pass
+125's result on a third plane. And `legal tender`'s residue is not noise but a **homonym**: the top hits are public
+**procurement tendering** (*licitaciones*), including one MIT repo that looked on-plane until it was read.
+
 ## 2026-12-19 — pass 61: a bibliography in the licence file, and an agent layer born eight months ago
 
 Plane: **retail site selection / trade-area & catchment analysis**. Inherited nomination, **re-measured and

@@ -4627,3 +4627,98 @@ about that — but inside one committed instrument it is perfectly stable. Media
 the committed instrument, and its failure is the predicted consequence of breaking its own rule, not evidence
 against the constant.** => **`61-L3`: a published licence constant must name its instrument, and a pass may cite
 it only by RUNNING that instrument.**
+
+## Pass 62 (2026-12-19) — cash acceptance: the plane where the duty arrived in three regions at once and the code layer is a single dormant coursework repo
+
+**Plane:** the retailer's duty (or freedom) to accept physical cash. Selected by measurement after the inherited
+nomination was refuted — see `compose/predictions_pass62.md` §1.1–§1.2. **10 of 11 label probes read TRUE ZERO in
+this KB before the first search**, and the pass-heading index confirms no prior pass opened it: pass 20 censused
+`payment-acceptance & card-present`, which is this plane's **complement**, not this plane.
+
+### 🔴 The agent layer, stated at its true size: there is no agent layer
+
+**Measured, not inferred.** GitHub `search/repositories`, phrase-gated per `61-L2`:
+
+| Query | Form | `total_count` | What the results actually are |
+|---|---|---|---|
+| `cash acceptance` | unquoted | **15** | Mostly unrelated — `cash` and `acceptance` co-occurring |
+| `"cash acceptance"` | **QUOTED** | **1** | **One repository in all of GitHub.** 0★, MIT, dormant since 2023-04-20 |
+| `cashless payment compliance` | unquoted | **1** | A 2017 Indian mobile-ticketing demo, unlicensed |
+| `cash register fiscal open source` | unquoted | **0** | TRUE ZERO |
+| `coin dispenser vending cash` | unquoted | **0** | TRUE ZERO |
+
+📌 **The entire dedicated population of this plane is ONE repository, and it is a literature review.**
+`NomDeiX/Cash-and-Card-Acceptance-in-Retail-Payments-Motivations-and-Factors` is MIT, canonical by this KB's own
+instrument, and contains no cash-acceptance logic — it is a title, not a tool. **For an engagement, the honest
+statement is that nothing on this plane can be adopted, because nothing on this plane has been built.**
+
+### The genuinely adoptable artefacts, all existence-verified, all licences read from BYTES on the measured `default_branch`
+
+| Repo | Licence (read from bytes) | Normalised | Pushed | Why it matters on this plane |
+|---|---|---|---|---|
+| [`microsoft/banknote-net`](https://github.com/microsoft/banknote-net) | **MIT**, 1,141 B raw | `dd1fc0829ad7` / 1056 — **deviant, cause known** | 2026-08-25 | 🥇 **The best-licensed and only institutionally-backed artefact on the plane, and it was not built for retail.** Open dataset + encoder model for **assistive currency recognition for blind and low-vision users**. 45★. If a cash-acceptance mandate has a machine-learning component anywhere, this is it — and it arrived from the accessibility world, not the payments world. |
+| [`MohamedSalah-13/cash-drawer`](https://github.com/MohamedSalah-13/cash-drawer) | **MIT**, 1,070 B raw | `fe2a9817987f` / **1020 — canonical** | **2026-12-14** | Opens a cash drawer through the receipt printer, the network, or a serial port. **Five days old at the time of this pass.** The single most literal dependency a cash-acceptance mandate creates: if you must take notes, something must open. |
+| [`arka162/retail-print-kit`](https://github.com/arka162/retail-print-kit) | **MIT**, 1,075 B raw | `fe2a9817987f` / **1020 — canonical** | **2026-12-08** | ESC/POS thermal receipt printer **+ cash drawer** + label printers (ZPL, TSPL, EZPL) in one library. Eleven days old. The widest device surface of anything measured here. |
+| [`hightower-systems/station-hardware-agent`](https://github.com/hightower-systems/station-hardware-agent) | **Apache-2.0**, 11,347 B | n/a (Apache) | 2026-06-19 | Local HTTP agent bridging a browser or cloud web app to USB station hardware over ESC/POS. **The integration shape a cloud POS actually needs** — the browser cannot open a drawer, so something local must. |
+| [`x1n-Q/DeviceMocker`](https://github.com/x1n-Q/DeviceMocker) | **Apache-2.0**, 10,756 B | n/a (Apache) | 2026-11-05 | Windows toolkit that **simulates** POS printer and cash-drawer hardware. 🔑 **The testing half, and the half a compliance engagement needs first**: you cannot test a cash-acceptance rule against 25 coins and a SEK 5,920 ceiling on real hardware at scale. |
+| [`haol-05/moonmoney`](https://github.com/haol-05/moonmoney) | **Apache-2.0**, 11,357 B | n/a (Apache) | 2026-10-26 | Exact money and currency arithmetic: **ISO 4217 minor units**, allocation without loss. The arithmetic layer under every cash ceiling and every rounding rule in this pass. |
+
+✅ **Six adoptable artefacts, three MIT and three Apache-2.0 — all six permissive, none copyleft.** Reported at
+true strength: **four of the six are device plumbing, one is arithmetic, and one is an accessibility model. None
+of them knows what a cash-acceptance obligation is.**
+
+### ⚠️ Measured and REJECTED, with the reason, because a rejected row is still information
+
+| Repo | Why it is not adoptable here |
+|---|---|
+| [`AbianS/posandbox`](https://github.com/AbianS/posandbox) | **GPL-3.0** (35,150 B, read from bytes). Virtual POS devices on a 3D workbench incl. cash drawer — genuinely on-plane and genuinely unusable in a client's proprietary stack. |
+| [`Iabot-io/legal-tender-skills`](https://github.com/Iabot-io/legal-tender-skills) | **MIT, canonical `fe2a9817987f`/1020 — and entirely off-plane.** 🔴 **This is the `tender` homonym that §1.3 of the envelope named as a risk BEFORE the first query.** It is *licitaciones* — public **procurement tendering**. See `intel/trends.md` pass 62. |
+| [`omdxp/react-native-windows-posprinter`](https://github.com/omdxp/react-native-windows-posprinter) | **No licence file at six names.** 4★, dormant since 2022-12-16. |
+| [`ucraft-com/POS-Awesome`](https://github.com/ucraft-com/POS-Awesome) | API asserts **GPL-3.0**; **no licence file exists at six names on the measured default branch `develop`.** Dormant since 2024-08-12. See the mechanism table below. |
+
+### 🥇🥇🥇 THE FINDING OF THE PASS — THE LARGEST OPEN-SOURCE POS ON GITHUB IS NOT MIT, AND GITHUB IS RIGHT TO SAY SO
+
+[`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) — **4,557★, pushed 2026-12-18,
+branch `master`, the biggest open-source point-of-sale project in existence.** The GitHub API reports
+`license.spdx_id = NOASSERTION`. Pass 61 found two mechanisms by which that string lies. **Here it does not lie.**
+
+Read from the bytes (`LICENSE`, 2,537 B, 26 copyright lines) and diffed at word level against this KB's canonical
+MIT instance, the file is **the complete canonical MIT grant plus a 62-word inserted condition**:
+
+> *"Additionally, you cannot claim copyright or ownership of the Software. The footer signatures with version, hash
+> and URL link to the official website of the project **MUST BE RETAINED, MUST BE VISIBLE IN EVERY PAGE and CANNOT
+> BE MODIFIED.** Footer signatures are in the format `© 2010 - current year · opensourcepos.org · version - commit`
+> or `Open Source Point of Sale`."*
+
+🔴 **For Globant this is not a measurement curiosity, it is a go/no-go.** The clause is a **persistent, visible,
+unmodifiable attribution requirement on every page**. A white-labelled POS delivered to a retail client under the
+client's own brand **cannot** be built on this repository. 📌 **And the commercial trap is the discoverability
+one: the project is indexed everywhere as "open source" — it is in the name — and its own licence file opens with
+the words "MIT License".** Only the last twelve lines withdraw what the first thirty grant.
+
+🔑 **Verified by control, not asserted.** Two hypotheses were tested and **both failed** before the real cause was
+found: dropping 25 of the 26 copyright lines changed the normalised value **not at all** (`f5a51a4e54e7`/1387 both
+times), and dedenting `banknote-net` changed **nothing** either. The instrument already handles whitespace and
+multi-holder copyright blocks. **The cause is an appended operative clause, and only a word-level diff showed it.**
+
+### The four API-vs-bytes mechanisms measured this pass, two of them new to this KB
+
+| # | Mechanism | Instance | Is the API's verdict correct? |
+|---|---|---|---|
+| 1 | **Appended clause that modifies the grant** | `opensourcepos/opensourcepos` — MIT + mandatory visible footer | ✅ **YES** — NOASSERTION is right; it is not MIT |
+| 2 | **Dual-licence declaration** | `vendurehq/vendure` (8,662★) — "available under two different licenses": **GPLv3** as Community Edition, or a **Vendure Commercial License** | ✅ **YES** — NOASSERTION is right; there is no single grant |
+| 3 | **API asserts what the default branch does not carry** | `frappe/erpnext` (42,269★, `develop`) and `ucraft-com/POS-Awesome` (`develop`) — API says GPL-3.0, **no licence file at six names** | 🔴 **UNSUPPORTED BY BYTES** — the assertion may be true from elsewhere in the tree, but not from the branch |
+| 4 | **Licence with no title line** | `Sylius/Sylius` (8,584★, branch `2.3`) — file opens at the copyright, the words "MIT License" never appear | ✅ **YES** — API says MIT, and this KB's instrument **agrees**: `fe2a9817987f`/1020, canonical |
+
+📌 **Mechanism 1 and 2 share a shape that pass 61's two did not: the file is not defective, it is DELIBERATE.**
+Pass 61's bibliography and manifest cases were accidents of formatting. These two are drafting choices by projects
+that knew exactly what they were restricting. => **Proposed law `62-L2`: `NOASSERTION` on a HIGH-STAR repository
+is more likely to be CORRECT than on a low-star one, because large projects append clauses on purpose and small
+ones mis-format by accident. Read the bytes in both cases — but expect the bad news at the top of the star range,
+not the bottom.**
+
+### Agent-layer verdict for an engagement, in one billable sentence
+
+**There is no cash-acceptance agent to adopt, there is no cash-acceptance library to adopt, and the largest POS
+you would otherwise start from cannot be white-labelled** — so the deliverable on this plane is a rules table and
+the device plumbing to execute it, built from six permissive artefacts that were each written for something else.

@@ -2599,6 +2599,37 @@ defensible answer on GPL in an air-gapped deployment, is selling the two things 
 🔴 **Declared gap:** no Canadian or Mexican federal instrument was located for this region; nothing was found on
 **LEHD/LODES** workplace-area terms specifically, which is the dataset a daytime-population trade area needs.
 
+#### Pass 62 (2026-12-19) — cash acceptance: the region that legislates city by city, and the only one where the federal answer is still "no"
+
+**The duty exists and it is a patchwork.** Reported from secondary sources this pass (a Pew Research Center
+analysis as relayed by press, plus law-firm explainers): **ten states** require in-person businesses to accept
+cash — **Colorado, Connecticut, Delaware, Massachusetts, Maryland, Montana, New Jersey, New York, Oregon and
+Rhode Island**. **Massachusetts is the oldest, dating to 1978.** City and county mandates add **Berkeley, San
+Francisco and West Hollywood (CA), Miami-Dade County (FL), King and Snohomish Counties (WA), Detroit, New York
+City, Philadelphia and the District of Columbia**.
+
+**2026 is the year the tier moved:** New York's statewide law (S4153A) took effect **March 2026**; **Maryland's
+took effect October 2026**; **Illinois enacted a statewide law in July 2026 with a January 2028 commencement**.
+🔴 **The federal Payment Choice Act has been introduced repeatedly and has not passed.**
+
+**The parameters, which are what a POS actually needs:** New York does **not** require acceptance of bills larger
+than **USD 20**, and exempts telephone and internet orders. Maryland's duty runs to **essential consumer goods** —
+food, beverages, personal hygiene products, medicine, medical supplies and fuel. **Some states permit a merchant
+to require a cash customer to load the money onto a prepaid card instead.**
+
+⚠️ **A conflict left standing rather than resolved.** Several explainer sites state that **California** requires
+most retail establishments to accept cash as of 2026. The Pew-based state list does **not** include California,
+and another guide states California has **no** statewide cash law. 📌 **This KB records the claim as
+UNCONFIRMED and contradicted.** It matters commercially: California is the largest US retail market, and the
+difference between "mandate" and "no mandate" there is the difference between a national rollout and a
+jurisdictional one.
+
+**Opportunity for the studio.** The NA duty is **sub-national, heterogeneous and currently expanding**, which is
+the exact shape that makes a **jurisdiction rules table** billable rather than academic. This KB already proved the
+pattern on the tax-rate / place-of-supply plane (pass 39); nothing equivalent exists for tender. 🔴 **Declared
+gap: every figure in this section is from press and explainer sources. No statute text was read, and
+`congress.gov` and state legislature sites were not reached this pass.**
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5520,6 +5551,44 @@ the US gets free. One EMEA artefact surfaced and is recorded for its date only:
 [`MidoriMacbook/geomarketing-lipetsk`](https://github.com/MidoriMacbook/geomarketing-lipetsk) — 2★, **pushed
 2026-12-18, one day old**, Russia, no licence, no description.
 
+#### Pass 62 (2026-12-19) — cash acceptance: the region that is nine days from a single continental mandate, and the only one that wrote the coin count into law
+
+🥇🥇 **The freshest regulatory signal in this KB.** On **2026-12-10 — nine days before this pass** — the Council
+and the European Parliament reached a **political agreement** on the single currency package. Under the deal, new
+legislation **obliges shops and businesses across the EU to accept euro notes and coins**, with narrow exceptions,
+and **prohibits "no cash" signs**. Member States would additionally be obliged to **ensure cash availability**,
+with national authorities monitoring **ATM density and retailer cash-acceptance levels**. The reported exceptions
+are narrow — security concerns, or a temporary inability to give change.
+
+⚠️ **Status stated honestly: this is a POLITICAL AGREEMENT, not law.** Formal adoption by Parliament and Council
+is still required. One source expects adoption by end-2026; another notes it is not yet adopted. **No firm
+application date was found, and this KB does not assert one.** The cash rules travel in the same package as the
+**digital euro** framework, which is reported as a driver of the deal.
+
+**The national tier is already in force and is far more specific than the EU text.** 🥇 **Sweden, SFS 2026:769, in
+force 1 July 2026:** grocery stores and pharmacies **with staffed checkouts** must accept cash **at the staffed
+till**, for payments up to **one-tenth of the statutory price base amount — SEK 5,920 in 2026 — and no more than
+25 coins.** Banks must expand cash-deposit access, and merchants must have access to change and deposit services.
+Outlets whose handling costs threaten viability are exempt. **Norway**, by a 2024 amendment to the Financial
+Contracts Act, gives consumers a right to pay in physical legal tender for transactions up to **NOK 20,000**
+(~USD 2,000).
+
+🔑 **The conceptual point a studio must carry into the room:** as one commentary puts it, there was never a ban —
+euro and krona cash have always been legal tender, but shops were free to choose what they accept. **The new rules
+therefore REVERSE A PERMISSION rather than lift a prohibition.** 📌 **That is why no software exists: for the
+entire history of modern POS, cash acceptance was a commercial decision, and commercial decisions are configured,
+not validated.**
+
+**Opportunity.** EMEA is the one region where a **single** rules engine could serve the whole market after
+adoption — and simultaneously the region with the most **computable** national rule already live. **Sweden's
+"≤ SEK 5,920 and ≤ 25 coins at a staffed till in a grocery or pharmacy" is a four-predicate rule that no measured
+platform can express**, and the ceiling **re-indexes annually** with the price base amount, so it is a data feed,
+not a constant.
+
+🔴 **Declared gaps:** the final EU text was not read (the agreement is nine days old and `eur-lex` was not fetched
+for the consolidated version); **Norway's 2026 position was not confirmed** — only the 2024 amendment was found;
+Germany, France, Italy, Spain and the Netherlands returned nothing specific on retailer cash duties this pass.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -8325,6 +8394,38 @@ super-apps such as Grab lead agentic commerce.
 🔴 **Declared gaps:** **no China, Korea, India or Australia siting instrument located.** `th`, `vi`, `hi` and `tl`
 remain unprobed — **the third consecutive fleet pass owing the same four languages.** No APAC regulator was found
 publishing machine-readable store-location or catchment data.
+
+#### Pass 62 (2026-12-19) — cash acceptance: the region that enforces by NAMING, and the one mandate with opening hours written into it
+
+🥇 **China made refusing cash a named offence, in force 1 February 2026.** The **People's Bank of China**, the
+**National Development and Reform Commission** and the **National Administration of Financial Regulation**
+jointly formulated the **Regulations on RMB Cash Receipts and Payments and Services**. The rules target
+**"QR-code only"** practices specifically, and prohibit businesses from **encouraging or forcing customers to
+abandon cash**. 🔑 **The enforcement instrument is DISCLOSURE: the PBOC and the NDRC will publicly disclose the
+violations they punish.** One source reports that fines are already possible; **no penalty amount was found and
+none is asserted here.**
+
+🥇 **Australia wrote the only mandate measured anywhere with HOURS in it, in force January 2026.** Businesses
+selling **fuel and groceries** must accept cash for in-person essential purchases **up to AUD 500**, for
+transactions **between 07:00 and 21:00**.
+
+📌 **APAC is therefore the region with the strongest enforcement theory and the weakest published rule text.**
+China's instrument is a **prohibition with reputational enforcement** and no measured ceiling; Australia's is a
+**bounded duty** with four parameters. Neither resembles the other, and an engagement scoped for one will not
+transfer to the other.
+
+🔴 **Declared gaps, named rather than left silent.** **Japan and India returned nothing** on retailer
+cash-acceptance obligations — searches for both found no 2026 refusal regulation, and this KB does **not**
+conclude that none exists; it records that it did not find one. **No penalty figure was obtained for China.** No
+APAC regulator was found publishing machine-readable payment-acceptance data. ⚠️ **And the CJK phrase-gate limit
+registered as a research debt at pass 61 §3.3 is STILL open: `th`, `vi`, `hi` and `tl` remain unprobed for a
+fourth consecutive fleet pass, so the APAC vocabulary on this plane has not been censused on its own terms.**
+
+**Opportunity.** China's rule is the one place on this plane where **detection** is worth more than
+**configuration**: a chain operating in China needs to know whether any till, in any store, is effectively
+QR-only — which is an **observability** question over transaction mix, not a rules-engine question. **That is a
+data-engineering engagement, and it is the only region where the shape of the work is analytical rather than
+regulatory.**
 
 ### LATAM
 
@@ -14747,6 +14848,43 @@ almost everywhere. A global studio can assemble this; a single-region vendor can
 - ⚠️ **Conflicting source counts published, never averaged:** New York's One Fair Price Act is reported as both
   *signed 2026-06-17* and *still proposed*; ACP authorship is reported as both *Stripe + OpenAI* and *Stripe +
   OpenAI + Meta*; AP2 and UCP are described as both *complementary layers* and *rivals*.
+
+#### Pass 62 (2026-12-19) — cash acceptance: the region where the statutory duty points BOTH WAYS, and the only one legislating toward digital-only
+
+🥇🥇 **The axis finding of the pass, and it is stated as an axis with the quantifier deliberately left out.**
+Three regions spent 2026 making cash acceptance **mandatory**. LATAM is the region where **the obligation runs in
+both directions at once**, country by country:
+
+| Country | Instrument | Direction |
+|---|---|---|
+| **Brazil** | Cash has *curso forçado*; refusal is reported to breach the **Lei das Contravenções Penais** and **art. 39 of the CDC**. A Procon case against a KFC outlet in Itu is reported, with the regulator holding that security concerns and recurring technical problems do **not** excuse non-compliance. | **Cash duty** — and already enforced |
+| **Mexico** | A general duty to receive notes and coins is reported to apply to shops, restaurants, fuel stations and any business selling to the public, except on well-founded suspicion of counterfeiting. | **Cash duty** |
+| **Mexico (new)** | The **Ley de Economía Digital para Pagos Digitales y Electrónicos**, published in the **DOF on 4 November** and in force the following day, **does not ban cash** — it **empowers Hacienda to designate sectors in which digital payment is the ONLY option.** Fuel stations and toll plazas are the announced candidates. | 🔴 **Toward digital-only**, prospectively |
+| **Argentina** | **Ley 27.253** obliges merchants to accept **certain ELECTRONIC means of payment**. No national equivalent guaranteeing cash acceptance was found. | 🔴 **The mirror image** — the statutory duty is to accept *electronic*, not cash |
+| **Peru** | A commercial establishment may set the payment methods it accepts; **no general cash duty** was found. | **Neither** |
+
+📌 **So the honest claim is an AXIS, not a rule: LATAM contains both the strongest consumer-side cash duty
+measured anywhere (Brazil, enforced by Procon against a named chain) and the only legislation measured anywhere
+that moves a sector to digital-only (Mexico's Ley de Economía Digital).** 🔴 **The tempting sentence — "LATAM is
+the region where the duty is inverted" — is FALSE and is not written here.** It is true of Argentina, prospectively
+true of named Mexican sectors, and false of Brazil and of Mexico generally. **This is the inherited fleet debt
+from media 125 being paid: seal the axis, leave the quantifier out.**
+
+🔑 **The status detail that decides a Mexican engagement:** Hacienda was reported to be due to publish the list of
+digital-only sectors at the end of November. **That date has passed and this pass could NOT confirm whether the
+list was published.** For a client with fuel or toll exposure in Mexico, that single publication is the trigger
+condition for the whole programme — and it is currently **unknown**, which is itself the finding.
+
+**Opportunity.** LATAM is the only region where a retailer may need to enforce **two opposite obligations in
+neighbouring countries from one codebase** — accept cash in Brazil, accept cards in Argentina, and in Mexico
+potentially refuse cash in designated sectors while accepting it everywhere else. 📌 **That is not a
+configuration problem; it is a conflicting-obligation problem, and it is the strongest argument in this KB for a
+jurisdiction rules table with a DIRECTION field rather than a boolean.**
+
+🔴 **Declared gaps:** no Chilean, Colombian, Uruguayan or Peruvian primary source was reached; **Brazil's legal
+basis is cited from press reporting only** — neither the CDC nor the Lei das Contravenções Penais text was read
+at `planalto.gov.br`; ⚠️ one Brazilian source carried an AI-generated illustration, which is flagged here because
+it lowers the weight of that outlet, not of the claim, which is corroborated elsewhere.
 
 ## Opportunities by region — pass 59 cross-cutting: four regions, four OBJECTS, and why that is the invoice
 

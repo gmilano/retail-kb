@@ -145,3 +145,142 @@ payments exclusively in card/rail vocabulary.**
    test than the one their author intended.**
 8. **Four regions written, gaps DECLARED not filled. No LATAM-only section.**
 9. **ZERO outward actions** — no issues, no PRs, no comments, no contacts. No human is watching this run live.
+
+## §3 Scorecard — written AFTER results existed
+
+### 3.1 Pass 61's six sealed predictions, adjudicated
+
+**4 clean HITS · 1 REFUTED on its own named plane · 1 weak confirmation declared as weak — plus the NOMINATION
+itself refuted at 7 cells of 8.** Full evidence in `intel/trends.md` pass 62 §8. Summary:
+
+| # | Verdict | One-line basis |
+|---|---|---|
+| `62-P1` | ✅ **CONFIRMED** | `fe2a9817987f`/1020 on **5 of 5** conforming MIT files, by **running** `compose/pass57_mitnorm.py`. 162 words — media 125's invariant, third industry |
+| `62-P2` | 🔴 **REFUTED** | Scored against pass 19's own recorded bytes: **4 of 5 MIT = 80 % ≥ 40 %** |
+| `62-P3` | ⚠️ **WEAK** | Confirmed on the axis from inherited prose (`intel/market.md:5226`), **not** fresh measurement. Not counted as a clean hit |
+| `62-P4` | ✅ **CONFIRMED** | `shrinkage` = 1,711 repos; top 8 by stars all statistical shrinkage; **0 retail loss** |
+| `62-P5` | ✅ **CONFIRMED** | `cash acceptance` 15→1 (**15×**); `legal tender` 94→57 (**1.65×**) |
+| `62-P6` | ✅ **CONFIRMED, EXCEEDED** | **Three** new API-vs-bytes mechanisms, not one |
+
+🔑 **`62-P1`'s result CORRECTS media 125's framing rather than merely repeating it.** Media 125 claimed the WORD
+COUNT travels and the BYTE COUNT does not. Measured here: **"1,020 B" and "162 words" are the same measurement
+from the same normaliser** — `length` in `pass57_mitnorm.py` is the character count of the normalised word string.
+**What genuinely does not travel is the RAW file size (1,069 / 1,070 / 1,075 / 1,078 / 1,141 B across five
+canonical-grant files).** The distinction media 125 drew is real; the quantities it assigned to the two sides
+were not.
+
+### 3.2 🥇 A defect in the COMMITTED instrument, found by Microsoft's licence file
+
+`microsoft/banknote-net` normalises to `dd1fc0829ad7`/1056, not canonical. **Cause isolated by control, not
+asserted:** `COPYR = ^copyright\s*(\(c\)|©)?\s*\d{4}` requires a **year**, and the file reads
+`Copyright (c) Microsoft Corporation.` with none — so the holder line is never dropped and 36 characters leak in.
+Controls: **dedent → no change** (whitespace already handled, hypothesis dead); **insert a year → 1019**
+(hypothesis alive). A second, independent deviation in the same file: the closing `SOFTWARE.` has **no
+terminating period**.
+
+🔴 **Recorded as an instrument defect, NOT as a licence defect. `banknote-net` is plain MIT and must not be
+published as anything else.** The instrument is left **unrepaired** per the standing "re-measure, never repair"
+obligation; the defect is documented so pass 63 does not rediscover it.
+
+### 3.3 Hygiene
+
+- **Table gate** (`compose/pass56_tablegate.py`, committed instrument, run on the DIRECTORY): **6,610 data rows ·
+  1,150 headers · 1,150 separators · 0 empty data rows · 0 marker-as-data · exit 0**, controls asserted pre-scan
+  (3 positive FIRE, 3 negative SILENT). **Pass 61 published 6,463 rows; +147 is this pass's tables.**
+- **Diff shape: +674 insertions / 0 deletions across 8 of 8 content files.** ⚠️ **Zero deletions because all eight
+  `updated:` lines already read `2026-12-19` — pass 61 ran the same calendar day. Pass 61 deleted exactly 8 lines
+  for this reason; this pass deletes none. Noted so the figure is not read as a change in discipline.**
+- **URL verification: `curl -sI https://github.com/<slug>` returned 403 for 20 of 20 slugs** — a uniform proxy
+  refusal, not twenty dead repos, reproducing pass 61 exactly. **Substitute gate declared, not hidden:** existence
+  re-verified via `raw.githubusercontent.com` on the measured branch — **20 of 20 PRESENT, 0 unverified.**
+- **Licences read from BYTES on the MEASURED `default_branch`** for all 20. **5 of 20 (25.0 %) are on neither
+  `main` nor `master`** (`develop` ×3, `2.3`, `20.0`). Pass 61: 26.7 %. Media 125: 18.2 % / 18.5 %.
+- **Declared limit:** the 20-repo census is **CURATED, not random**; its percentages are the percentages **of this
+  census**. Per `3047-R2` the star range is reported **per layer** (on-plane artefacts 0–45, platform tier
+  524–42,269), never as one plane figure.
+- **ZERO outward actions: 0 issues, 0 PRs, 0 comments, 0 contacts — 30th consecutive pass.** ⚠️ **And the case was
+  real again: `opensourcepos` could be told that its appended footer clause makes the project non-MIT and that
+  saying so in the README would save adopters a legal review; `microsoft/banknote-net` that a year in its
+  copyright line would let every licence scanner identify it; `frappe/erpnext` and `ucraft-com/POS-Awesome` that
+  their default branches carry no licence file at all. No human is watching this run live => DECLARED AND NOT
+  TAKEN.**
+- ⚠️ **Environment: `gmilano/retail-kb` required `add_repo` (`access: push`) — 10th consecutive industry.**
+
+## §4 Sealed, falsifiable predictions for PASS 63
+
+🔴 **Sealed now. Pass 63 must not treat any of §1–§3 as its own, and must RE-MEASURE every count below
+(`3047-R2`) rather than inherit it. Pass 61's nomination failed precisely because it was trusted.**
+
+**Plane nominated for pass 63: SHOP TRADING HOURS & SUNDAY/HOLIDAY TRADING LAW.** 🔑 **Chosen because this pass
+measured, in Australia, the only cash mandate on Earth with CLOCK HOURS written into it (07:00–21:00) — so the
+hours predicate is already proven to be a live statutory variable in retail, and this KB has nothing on it.**
+
+**Gated on BOTH instruments per `62-L1`, measured at pass 62 close:**
+
+| Probe kind | Token | Files | Hits | Heading matches |
+|---|---|---|---|---|
+| LABEL | `sunday trading` | **0** | **0** | **0** |
+| LABEL | `trading hours` | 2 | **2** | **0** |
+| LABEL | `opening hours` | 1 | **1** | **1 — SEE WARNING** |
+| DE | `Ladenschluss` | **0** | **0** | **0** |
+| LABEL | `store hours` / `shop hours` | **0** | **0** | **0** |
+| ES | `horario comercial` | **0** | **0** | **0** |
+| LABEL | `holiday trading` / `bank holiday trading` | **0** | **0** | **0** |
+| ADJACENT | `curfew` | **0** | **0** | **0** |
+
+🔴🔴 **A NEW CONTAMINATION SPECIES, MEASURED AND NAMED BEFORE IT COULD MISLEAD ANYONE: SELF-PLANTING BY THE
+NOMINATING PASS.** The single heading match for `opening hours` is **`intel/market.md:8398` — this pass's own
+APAC heading, written forty minutes before the probe ran.** And the two `trading hours` hits are the **labour**
+sense (*"how much more labour the same trading hours require under 42 h and a 5x2 pattern"*), not the statutory
+sense. 📌 **A nomination measured at a pass's CLOSE is measured against a repository the pass has just
+contaminated with its own vocabulary.** => **Proposed law `62-L3`: a nomination probe must be run against the
+repository as it stood at the START of the pass (`git stash` or `git show HEAD:<file>`), never against the
+post-write state. Pass 62's own nomination table above is therefore reported WITH its self-planted cell
+identified rather than silently counted as coverage.**
+
+⚠️ **Contamination risks pre-declared for pass 63, before any search:** bare `hours` reads **99** hits across 8 of
+8 files and bare `trading` reads **32** — both are heavy, both are the host domain's own vocabulary per pass 61
+§1.4, and **neither may be used as a coverage probe in either direction**. `trading` additionally collides with
+securities trading and `trading hours` with market sessions — expect that collision to DOMINATE GitHub results.
+
+| # | Prediction | Falsified by |
+|---|---|---|
+| **63-P1** | MIT's normalised value will **again** be **`fe2a9817987f` / 1020 / 162 words**, measured by **RUNNING `compose/pass57_mitnorm.py`** — and **at least one** file will deviate for a reason traceable to the COPYRIGHT LINE rather than the grant | Any other value from conforming files, or no copyright-line deviation |
+| **63-P2** | 🥇 `trading hours` on GitHub will be **dominated by SECURITIES market-session code**, not retail opening hours, and the quoted/unquoted phrase gate will diverge by **more than 2×** | Retail opening hours dominating, or divergence ≤ 2× |
+| **63-P3** | The plane will be **statutorily rich and code-poor**, like this one: **fewer than 5 repositories** will implement any national shop-opening-hours rule, while **at least 3 regions** have binding law | ≥ 5 implementing repositories, or < 3 regions with binding law |
+| **63-P4** | 🔑 **Stated as an AXIS with the quantifier left out** (fleet debt, 3rd consecutive pass): the regions will divide on **WHO SETS THE HOURS** — at least one region will set them **sub-nationally** (state/Land/province) and at least one **nationally** | No such divergence in the level of government that sets trading hours |
+| **63-P5** | **`62-L1` will pay again**: at least one candidate plane considered for pass 64 will be rejected on the **pass-heading index** after its free-text probes looked clean, or vice versa — reproducing this pass's `escheat` case (43 hits, 2 headings) and its `EPREL` case (77 hits, **0** headings) | Both gates agreeing on every candidate considered |
+| **63-P6** | 🔴 **`62-L2` will be tested, not assumed**: among repos measured at pass 63, a `NOASSERTION` on a repo **above 1,000★** will prove **CORRECT** (a real restriction or dual licence) at least as often as one below 100★ proves to be a mere mis-format | The high-star NOASSERTION being a formatting accident, or no NOASSERTION at either end |
+
+## §5 Standing method obligations — status at pass 62 close
+
+1. ✅ **Seal the envelope BEFORE the first search.** Honoured. §0–§2 committed at **08:37:30Z** (`081967d`),
+   **10,722 B**, `sha256_12 d11861102774`, off-repo copy kept — before the first `WebSearch` or
+   `search/repositories` call. **Pointer-before-search verified on BOTH refs** (`main` and the session branch) by
+   `ls-remote --exit-code` against the local HEAD SHA.
+2. ✅ **Re-measure, never repair. Run the COMMITTED instrument.** Honoured twice: `pass57_mitnorm.py` **run** on 7
+   files, `pass56_tablegate.py` **run** on the directory. 🥇 **And re-measurement did its job at full force: the
+   inherited nomination was refuted 7 cells of 8, and a defect in the committed instrument was isolated by
+   control.**
+3. ✅ **Verify every published URL.** 20 of 20 existence-verified; the `curl -sI` 403 and the substitute gate are
+   **declared**.
+4. ✅ **Read licences from the BYTES on the measured `default_branch`.** All 20; 5 of 20 on a non-`main`/`master`
+   branch.
+5. ✅ **Word-anchor short probes; sense-check every non-zero.** Done — and it caught the `tender` ⊃ *licitaciones*
+   homonym **that §1.3 pre-registered**, and the `escheat`/`EPREL` false-virginity cases.
+6. ✅ **All four regions written, gaps DECLARED not filled.** Four `#### Pass 62` splices, one at the end of each
+   `### <Region>` block inside the single `## Opportunities by region` heading. **No LATAM-only section.** Gaps
+   declared in all four: NA (no statute text read, California claim contradicted), EMEA (final EU text not read,
+   Norway 2026 unconfirmed), APAC (Japan and India returned nothing, no Chinese penalty figure), LATAM (no
+   Chilean/Colombian/Uruguayan source, Brazil cited from press only, Mexico's Hacienda list unconfirmed).
+7. ✅ **ZERO outward actions.** 30th consecutive pass.
+8. ✅ **Inherited fleet debt DISCHARGED: "seal the AXIS, leave the QUANTIFIER OUT."** `63-P4` is written as an axis
+   with no quantifier, and the LATAM section explicitly **refuses** the sentence "LATAM is the region where the
+   duty is inverted" as false, naming Brazil and Mexico as the counter-cases.
+9. 🔴 **DEBT CARRIED TO PASS 63 (one, named, not disguised):** pass 61's debt — re-attributing pass 60's
+   *byte-identical files, different verdicts* case — **was NOT addressed this pass** and is carried forward
+   unchanged. It has now survived two passes untouched; if pass 63 does not take it, it should be retired as
+   unreproducible rather than carried a fourth time.
+10. 🔴 **RESEARCH DEBT, STILL OPEN:** the CJK phrase-gate limit. **`th`, `vi`, `hi`, `tl` remain unprobed for a
+    FOURTH consecutive fleet pass.** This pass added a concrete cost to the debt: APAC's cash plane could not be
+    censused in Japanese or Hindi, and Japan and India consequently returned nothing.

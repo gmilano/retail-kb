@@ -9607,3 +9607,106 @@ exist" with "you lack permission", so this gate proves existence only against a 
 
 **Effort:** minutes per repo, and it is the difference between a deck that survives the client's legal review and
 one that does not.
+
+## Pass 62 (2026-12-19) — recipes for the cash-acceptance plane: nothing to adopt, four parameters to model, three platforms that may legally carry them
+
+**Plane:** the retailer's duty to accept physical cash. The agent layer is **one dormant literature review**, so
+every recipe below composes **permissive device and arithmetic parts** onto a **permissively licensed platform**.
+All licences were read from the bytes on the measured `default_branch`.
+
+## Pattern P62-1 — "The tender rules table, because the duty is four parameters and the platform offers one flag"
+
+**Problem.** Every statutory cash mandate measured this pass is a conjunction — ceiling, coin count, hours, product
+class, till type — and every platform measured offers an effective `accepts_cash: true`. A boolean is wrong in
+**every** jurisdiction that has a mandate, because the mandate is bounded and the flag is not.
+
+**Parts, all verified present, all permissive:**
+
+| Part | Repo | Licence (bytes) | Job |
+|---|---|---|---|
+| Platform | [`Sylius/Sylius`](https://github.com/Sylius/Sylius) | **MIT**, canonical `fe2a9817987f`/1020 | Payment-method abstraction; the cash method becomes a plugin |
+| Money arithmetic | [`haol-05/moonmoney`](https://github.com/haol-05/moonmoney) | **Apache-2.0**, 11,357 B | ISO 4217 **minor units**; every ceiling is a minor-unit comparison |
+| Drawer | [`MohamedSalah-13/cash-drawer`](https://github.com/MohamedSalah-13/cash-drawer) | **MIT**, canonical | Opens the drawer via printer, network or serial |
+| Bridge | [`hightower-systems/station-hardware-agent`](https://github.com/hightower-systems/station-hardware-agent) | **Apache-2.0**, 11,347 B | Browser/cloud → USB ESC/POS; a web POS cannot open a drawer itself |
+| Test rig | [`x1n-Q/DeviceMocker`](https://github.com/x1n-Q/DeviceMocker) | **Apache-2.0**, 10,756 B | Simulates printer + drawer, so the 25-coin rule is testable without 25 coins |
+
+**Wiring.** Model the duty as a row, not a flag:
+
+```
+tender_rule(jurisdiction) -> {
+  direction:      MUST_ACCEPT_CASH | MUST_ACCEPT_ELECTRONIC | NONE
+  ceiling_minor:  592000   # SEK 5,920 — Sweden, RE-INDEXED ANNUALLY
+  max_coins:      25       # Sweden; null elsewhere
+  max_note_minor: 2000     # USD 20 — New York
+  hours:          07:00-21:00            # Australia
+  product_class:  [grocery, pharmacy]    # Sweden | [fuel, grocery] AU | essential-goods MD
+  till_type:      STAFFED                # Sweden
+}
+```
+
+🔑 **The `direction` field is the part no existing design has**, and LATAM is why: a single codebase may have to
+accept cash in Brazil, accept electronic means in Argentina under **Ley 27.253**, and in Mexico potentially refuse
+cash in sectors Hacienda designates. **A boolean cannot represent two opposite obligations; an enum can.**
+
+⚠️ **`ceiling_minor` is a FEED, not a constant.** Sweden's ceiling is one-tenth of the statutory price base
+amount, so it changes every year. Hard-coding 592000 produces a rule that is correct in 2026 and wrong in 2027.
+
+## Pattern P62-2 — "Read the licence before the pitch, with the four defects THIS tier actually contains"
+
+**Problem.** On this plane the two platforms a retail client will name first — "Open Source Point of Sale" and
+"ERPNext" — are both unusable for a white-labelled delivery, for two unrelated reasons, and **neither reason is
+visible from the API's `license.spdx_id`.**
+
+**Procedure, which is this KB's committed instrument applied in order:**
+
+1. **Measure `default_branch` first.** 5 of 20 slugs this pass (**25.0 %**) are on neither `main` nor `master`
+   (`develop` ×3, `2.3`, `20.0`). Reading `main` misreads a quarter of the tier.
+2. **Fetch the licence BYTES** from that branch, trying six names (`LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+   `LICENCE`, `COPYING`, `LICENSE-MIT`). Two repos here have **no licence file at any of the six** while the API
+   asserts GPL-3.0.
+3. **Run `compose/pass57_mitnorm.py`** on anything claiming MIT. Canonical is `fe2a9817987f` / **1020 chars /
+   162 words**.
+4. 🔑 **If the value is NOT canonical, word-level diff it against a canonical file.** This is the step that pays:
+
+| Defect found this pass | Instance | Detectable from `spdx_id`? |
+|---|---|---|
+| **Appended clause that modifies the grant** | `opensourcepos` — footer "MUST BE RETAINED, MUST BE VISIBLE IN EVERY PAGE and CANNOT BE MODIFIED" | 🔴 No — shows as `NOASSERTION`, which is correct but mute |
+| **Dual licence** | `vendure` — GPLv3 **or** commercial; default GPLv3 | 🔴 No — `NOASSERTION` |
+| **Grant asserted, bytes absent** | `erpnext`, `POS-Awesome` on `develop` | 🔴 No — API says `GPL-3.0` confidently |
+| **No title line** | `Sylius` — the words "MIT License" never appear, yet the grant is canonical | ⚠️ API says MIT and is right; a title-matching tool would say no |
+
+📌 **Two of these four are DELIBERATE drafting, not formatting accidents, and both are on repositories with
+thousands of stars.** => **`62-L2`: expect `NOASSERTION` to be CORRECT at the top of the star range.**
+
+## Pattern P62-3 — "Sell EMEA as one engine, NA as fifty rulebooks, APAC as observability, LATAM as conflict resolution"
+
+**Problem.** The same duty has four incompatible commercial shapes, so one proposal template loses three of the
+four rooms.
+
+| Region | Shape of the work | Why |
+|---|---|---|
+| **EMEA** | 🥇 **One rules engine, built now, for the whole market** | The Council/Parliament agreement of **2026-12-10** points at a single continental obligation; Sweden's SFS 2026:769 already gives a four-predicate rule to build against. **Build to Sweden, generalise to the EU text when it is adopted.** |
+| **North America** | **A jurisdiction rules table as a LEGAL deliverable** | Ten states plus ~ten cities, expanding, with per-state parameters (NY's USD 20 note cap, MD's essential-goods list). The same shape this KB proved on the tax-rate plane at pass 39. |
+| **APAC** | **Observability over transaction mix** | China's rule is a prohibition enforced by **public disclosure of violations**, with no measured ceiling. The client's question is "is any till effectively QR-only?" — analytics, not configuration. |
+| **LATAM** | **Conflicting-obligation resolution** | Brazil's *curso forçado* against Argentina's **Ley 27.253** electronic mandate, with Mexico's digital-only designations pending. Needs the `direction` enum of `P62-1`. |
+
+🔴 **The trigger condition to watch, and it is unresolved as of this pass:** Mexico's Hacienda was due to publish
+the list of digital-only sectors at the end of November. **This pass could not confirm whether it was published.**
+For a client with fuel or toll exposure, that publication starts the programme.
+
+## Pattern P62-4 — "Use the accessibility model, because it is the only trained artefact on the plane"
+
+[`microsoft/banknote-net`](https://github.com/microsoft/banknote-net) — **MIT, 45★, open dataset + encoder for
+currency recognition** — exists because blind and low-vision users need to identify banknotes. It is the **only**
+institutionally-backed, permissively-licensed, trained artefact this pass found anywhere near physical money.
+
+**Where it earns its place:** self-service and assisted-service tills that must accept cash under a mandate, in a
+store whose staff count is falling. 🔑 **And it arrives with an accessibility story already attached, which in
+EMEA is not a nice-to-have** — this KB has already censused the accessibility plane (`WCAG` 41 hits,
+`EN 301 549` 14), so the two obligations can be satisfied by one component and billed once.
+
+⚠️ **Declared defect, found by running the instrument rather than trusting it:** this file normalises to
+`dd1fc0829ad7`/1056, **not** canonical, because `Copyright (c) Microsoft Corporation.` **carries no year** and the
+committed normaliser's copyright regex is anchored on `\d{4}`. **The licence is plain MIT; the instrument is what
+deviates.** Controls run: dedenting changed nothing (whitespace is already handled); inserting a year moved it to
+1019. **Do not record this repo as non-MIT.**

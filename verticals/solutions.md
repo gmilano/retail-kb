@@ -3145,3 +3145,56 @@ rows above could NOT be verified at all** and are marked as reported.
 
 📌 **The substitute stack is complete and permissive at the library tier. What is missing is not a component —
 it is the WIRING, plus three jurisdiction-specific legal deliverables that no repository anywhere encodes.**
+
+## Pass 62 (2026-12-19) — the platforms that can carry a cash-acceptance rule, and the one parameter none of them models
+
+**Plane:** cash acceptance. A vertical solution here is a commerce/ERP/POS platform that can be **customised** to
+express a statutory cash rule. All licences read from the bytes on the measured `default_branch`.
+
+### The customisable platforms, ranked by what a client engagement can actually do with them
+
+| Platform | Licence (bytes) | Branch | What it is | Cash-acceptance fit |
+|---|---|---|---|---|
+| [`odoo/odoo`](https://github.com/odoo/odoo) | **LGPL**, 43,529 B | `20.0` | The reference customisable ERP + POS, the Odoo of the spec | ⚠️ **The only platform measured that already ships a cash-rounding concept** (cash rounding for currencies whose smallest coin is withdrawn). Weak copyleft: build **modules**, do not fork the core. |
+| [`Sylius/Sylius`](https://github.com/Sylius/Sylius) | **MIT**, canonical `fe2a9817987f`/1020 | `2.3` | Headless commerce on Symfony / API Platform | ✅ **Best permissive base.** Payment-method abstraction is first-class; a cash method with a ceiling is a plugin. |
+| [`spree/spree`](https://github.com/spree/spree) | **BSD-3-Clause**, 1,628 B | `main` | DTC, B2B, marketplace, omnichannel; 15,897★ | ✅ Permissive, actively pushed the day of this pass |
+| [`medusajs/medusa`](https://github.com/medusajs/medusa) | **MIT**, 1,402 B | `develop` | Headless commerce, TypeScript | ✅ Permissive |
+| [`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) | **MIT + mandatory visible footer**, 2,537 B | `master` | 4,557★; the best-known open-source POS by name | 🔴 **Excluded from any white-labelled delivery** — footer with version, hash and project URL must be visible on **every page** and cannot be modified |
+| [`frappe/erpnext`](https://github.com/frappe/erpnext) | **no licence file at six names** | `develop` | 42,269★ ERP | 🔴 **Excluded** — API asserts GPL-3.0; the measured branch carries no grant |
+| [`vendurehq/vendure`](https://github.com/vendurehq/vendure) | **dual GPLv3 / Vendure Commercial Licence**, 1,861 B | `master` | 8,662★ headless commerce | 🔴 **Excluded** unless the commercial licence is bought; the default is GPLv3 |
+| [`ucraft-com/POS-Awesome`](https://github.com/ucraft-com/POS-Awesome) | **no licence file at six names** | `develop` | POS for ERPNext | 🔴 Excluded; dormant since 2024-08-12 |
+
+### 🥇🥇 THE PARAMETER GAP, AND IT IS THE WHOLE ENGAGEMENT
+
+A statutory cash-acceptance duty is **not a boolean**. Measured across four regions this pass, every real mandate
+is a conjunction of **four to five parameters**:
+
+| Parameter | Real statutory values measured this pass |
+|---|---|
+| **Monetary ceiling** | USD 20 per note (New York) · AUD 500 (Australia) · **SEK 5,920** (Sweden, = 1/10 of the price base amount, so it **re-indexes annually**) · NOK 20,000 (Norway) |
+| **Coin/denomination limit** | **≤ 25 coins** (Sweden) · no notes larger than USD 20 (New York) |
+| **Hours** | **07:00–21:00** (Australia) |
+| **Product class** | groceries + fuel (Australia) · groceries + pharmacies (Sweden) · "essential consumer goods": food, beverages, personal hygiene, medicine, medical supplies, fuel (Maryland) |
+| **Channel / till type** | **staffed checkouts only** (Sweden) · in-person only, telephone and internet orders exempt (New York) |
+
+🔴 **No platform measured models more than one of these, and most model none.** Odoo has cash rounding; nothing
+has a cash **ceiling**, nothing has a **coin count**, nothing has **hours**, nothing has a **product-class**
+predicate on a payment method, and nothing re-indexes a ceiling annually. 📌 **A single `accepts_cash: true` flag
+— which is what every one of these platforms effectively offers — is WRONG in every jurisdiction that has a
+mandate, because the mandate is bounded and the flag is not.**
+
+🔑 **The Swedish 25-coin rule is the sharpest instance and the best demonstration piece:** it is a constraint on
+the **physical composition** of a tender, not on its value, and it cannot be expressed in any payment-method
+abstraction measured here. It needs the drawer and the arithmetic layer together —
+[`haol-05/moonmoney`](https://github.com/haol-05/moonmoney)'s ISO 4217 minor-unit allocation plus a denomination
+count — which is precisely why `compose/patterns.md` pass 62 wires those two to a platform rather than to a POS.
+
+### ⚠️ Gaps declared, not filled
+
+- **No open-source fiscal/cash-register platform was found at all** (`cash register fiscal open source` = **0**),
+  which matters because several EMEA and LATAM jurisdictions regulate the register itself, not only the payment.
+- **No platform ships a jurisdiction rules table for payments.** The nearest analogue in this KB is the
+  tax-rate / place-of-supply plane (pass 39), where such tables do exist — so the pattern is proven, just not
+  applied to tender.
+- `ofbiz.apache.org` and vendor platform sites were **not re-checked this pass**; the platform tier here is
+  GitHub-measured only.

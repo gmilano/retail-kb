@@ -6101,3 +6101,58 @@ A licence read from `main` would have 404'd on four of these, and `odoo/odoo` re
 constant. This plane proves the stronger form: the rate spans 2.0× to 30.0× among FIVE PHRASES OF THE SAME
 PLANE, in one language, in one pass.** 🔴 **So the gate must be run per PHRASE. A per-plane or per-industry
 correction factor is not merely imprecise — there is no such quantity.**
+
+## Pass 62 (2026-12-19) — foundations for cash acceptance: the platform tier is large and well licensed, and exactly one of its members is on-plane
+
+**Plane:** cash acceptance. The foundational question for an engagement here is not "which cash library" — there
+is none — but **"which commerce platform can legally carry a client's brand, and which of them can already express
+a cash rule."** All licences below were **read from the bytes on the MEASURED `default_branch`**, never from
+`license.spdx_id`.
+
+### The platform tier, licences read from bytes
+
+| Repo | Stars | Branch measured | Licence FROM BYTES | API said | Adoptable for a white-labelled client build? |
+|---|---|---|---|---|---|
+| [`frappe/erpnext`](https://github.com/frappe/erpnext) | 42,269 | **`develop`** | **No licence file at six names** | `GPL-3.0` | 🔴 **No** — copyleft asserted, and not supported by this branch's bytes |
+| [`spree/spree`](https://github.com/spree/spree) | 15,897 | `main` | **BSD-3-Clause**, 1,628 B | `BSD-3-Clause` | ✅ **Yes** — permissive, attribution only, no persistence requirement |
+| [`vendurehq/vendure`](https://github.com/vendurehq/vendure) | 8,662 | `master` | **Dual: GPLv3 OR commercial licence**, 1,861 B | `NOASSERTION` | 🔴 **No** without buying the VCL — the default is GPLv3 |
+| [`Sylius/Sylius`](https://github.com/Sylius/Sylius) | 8,584 | **`2.3`** | **MIT** — canonical `fe2a9817987f`/1020, **no title line** | `MIT` | ✅ **Yes** — the cleanest permissive grant in the tier |
+| [`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) | 4,557 | `master` | **MIT + mandatory visible footer clause**, 2,537 B | `NOASSERTION` | 🔴 **No** — footer must be visible on every page and cannot be modified |
+| [`medusajs/medusa`](https://github.com/medusajs/medusa) | — | **`develop`** | **MIT**, 1,402 B | `MIT` | ✅ **Yes** |
+| [`odoo/odoo`](https://github.com/odoo/odoo) | — | **`20.0`** | **LGPL**, 43,529 B | `LGPL-3.0` | ⚠️ **Conditionally** — weak copyleft; module-level customisation is the normal route |
+| [`ucraft-com/POS-Awesome`](https://github.com/ucraft-com/POS-Awesome) | 524 | **`develop`** | **No licence file at six names** | `GPL-3.0` | 🔴 **No** — and dormant since 2024-08-12 |
+
+🥇 **The usable set is three: `spree` (BSD-3-Clause), `Sylius` (MIT) and `medusa` (MIT).** 🔴 **And the two that a
+retail engagement would reach for FIRST by name — the one called "Open Source Point of Sale" and the one called
+"ERPNext" — are both unusable for a client-branded build, for two completely different reasons.** 📌 **The
+name-recognition ordering and the licence ordering of this tier are close to INVERTED.**
+
+⚠️ **Branch tier, measured: 5 of 20 existence-verified slugs (25.0 %) sit on neither `main` nor `master`** —
+`develop` (×3), `2.3`, `20.0`. Pass 61 measured 26.7 % on 15 platform repos; media 125 measured 18.2 %/18.5 %.
+**Three samples, three passes, same order of magnitude: roughly a fifth to a quarter of this fleet's published
+slugs would have their licence misread by any tool that assumes `main`.**
+
+### The on-plane foundation layer, such as it is
+
+| Repo | Licence (bytes) | Pushed | Role in a cash-acceptance build |
+|---|---|---|---|
+| [`haol-05/moonmoney`](https://github.com/haol-05/moonmoney) | **Apache-2.0**, 11,357 B | 2026-10-26 | **ISO 4217 minor units and loss-free allocation.** Every ceiling in this pass (SEK 5,920, AUD 500, NOK 20,000, USD 20) is a minor-unit comparison, and every coin limit is an allocation problem. |
+| [`arka162/retail-print-kit`](https://github.com/arka162/retail-print-kit) | **MIT**, canonical | 2026-12-08 | ESC/POS + cash drawer + label printers — the widest device surface measured |
+| [`hightower-systems/station-hardware-agent`](https://github.com/hightower-systems/station-hardware-agent) | **Apache-2.0**, 11,347 B | 2026-06-19 | Browser/cloud → USB bridge. Required because a web POS cannot open a drawer itself |
+| [`x1n-Q/DeviceMocker`](https://github.com/x1n-Q/DeviceMocker) | **Apache-2.0**, 10,756 B | 2026-11-05 | Simulates printer and drawer hardware — the only way to TEST a 25-coin rule at scale |
+| [`MohamedSalah-13/cash-drawer`](https://github.com/MohamedSalah-13/cash-drawer) | **MIT**, canonical | 2026-12-14 | The minimal drawer-open primitive, three transports |
+| [`microsoft/banknote-net`](https://github.com/microsoft/banknote-net) | **MIT**, 1,141 B | 2026-08-25 | Currency recognition dataset + encoder, 45★, from assistive technology |
+
+✅ **Six on-plane foundations, 3 MIT and 3 Apache-2.0 — a 100 % permissive on-plane tier, which is the opposite of
+what the plane's regulatory character would predict.** ⚠️ **Declared limit: five of the six are 1–4★ single-author
+repositories. "Permissive" and "maintained" are different properties and only the first was measured.**
+
+### 🔴 What was searched and NOT found, recorded because an informed gap is information
+
+| Search | Result |
+|---|---|
+| `cash register fiscal open source` | **0 repositories** |
+| `coin dispenser vending cash` | **0 repositories** |
+| `cash rounding currency` | **2 repositories**, one of which is a stray HTML file |
+| `"cash acceptance"` (quoted) | **1 repository**, 0★, dormant since 2023, a literature review |
+| An open-source implementation of **any** statutory cash ceiling (NY $20, Sweden SEK 5,920/25 coins, Australia AUD 500/07:00–21:00, Norway NOK 20,000) | **None found in any region.** The rules exist in law and in no repository measured. |
