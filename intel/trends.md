@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -13037,3 +13037,105 @@ Business Insights), **~2.48 bn** (Straits), **~2.99 bn** (MarketIntelo), with a 
 **~1.5 bn for 2025**. All agree the growth driver is **AI and video-based evaluation**. 🥇 **The single most
 useful figure located is IBISWorld's 2026 US procurement benchmark of USD 209 per shop** — at that unit price the
 automation argument is about **verification cost, not labour cost**, which is a different product.
+
+## Added 2026-12-19 (pass 61) — retail site selection: a 1931 bibliography inside a licence file, and two predictions that failed by assuming the world is one place
+
+**Noise series #217.** Plane: **retail site selection / trade-area & catchment analysis**, the analysis arm.
+Inherited nomination from pass 60, **re-measured and reproduced** at 14 of 14 cells.
+
+### 1. 🥇 The plane's practitioners experience their method as academic IP, and the evidence is in a licence file
+
+The most complete agent on the plane appended a **Framework Citations** block to its MIT licence — Huff (1964),
+Reilly (1931), Christaller (1933), Applebaum (1966) — and asserted that *"these frameworks are in the public
+domain as academic works."* 📌 **That appendage broke GitHub's licence detector**, which now reports
+`NOASSERTION` for a verbatim-MIT repository.
+
+🔑 **But the more useful reading is what it says about the plane.** The intellectual foundations of trade-area
+analysis are **1931 to 1966** and they are taught, cited and re-implemented rather than depended upon. That is
+measurable in the star distribution: the **model layer tops out at 12 stars** while the **substrate that merely
+computes travel time reaches 6,579**. 📌 **The maths is free and nobody packages it; the plumbing is packaged and
+everybody uses it.** A studio's advantage on this plane is therefore not access to the model — it is having
+already wired the model to the plumbing.
+
+### 2. 🥇🥇 Two predictions failed in the SAME WAY, and it is the fleet's third consecutive instance
+
+`61-P3` sealed that *"the binding licence will be on DATA rather than CODE — the first plane where that is true."*
+`61-P4` sealed that *"no region will regulate site selection as such."* **Both failed, and both failed because
+they asserted a GLOBAL constant where the truth is REGIONAL:**
+
+| | What was sealed | What is true |
+|---|---|---|
+| `61-P3` | data > code, everywhere | **US:** census data is **public domain by statute** and the code substrate is GPL → **CODE binds.** **OSM:** ODbL share-alike on a publicly-used derived database → **DATA binds.** **LATAM:** neither — a **land-use certificate** binds, and that is not a licence at all |
+| `61-P4` | no region regulates siting as such | **France and Japan BOTH regulate retail siting by name**, with retail-specific instruments, and they use **opposite instruments** |
+
+🔴 **`media` 125 recorded the identical failure (*"never film-specific"* broke on a Westchester County permit) and
+left the fleet a debt: SEAL THE AXIS, LEAVE THE QUANTIFIER OUT. This pass's §2.5 named the failure mode in
+advance, tested the sealed wording as written, and watched it break anyway.** 📌 **Three consecutive fleet passes,
+three industries: the AXIS has held every time and the QUANTIFIER has broken every time.** => **This is no longer
+a debt, it is a law: `61-L4` — "never", "always", "no region" and "none" are the operative words of a false
+claim. An axis is a finding; a universal is a guess wearing a finding's clothes.**
+
+### 3. 🥇 The regulatory axis itself, which is the part that held — permission vs. standstill
+
+| Region | Instrument | How it works |
+|---|---|---|
+| **EMEA (France)** | **CDAC** — *autorisation d'exploitation commerciale* | **You must obtain PERMISSION.** Triggered at **1,000 m²** of sales floor (2,000 m² for change of activity; 1,000 m² if food-led). The commission rules within **2 months**. Drive-throughs included. Pinel law 2014 + 2015 decree |
+| **APAC (Japan)** | **大規模小売店舗立地法** — Act on Measures by Large-Scale Retail Stores for Preservation of Living Environment | **You do NOT need permission. You NOTIFY, then WAIT 8 MONTHS** before opening while residents and the prefecture file written opinions. Civil fine up to **¥200,000** (Art. 21) for failing to notify or filing falsely |
+
+🥇 **Same policy goal — protect the existing environment — and opposite legal machinery: France decides, Japan
+delays.** 📌 **The software differs completely. France wants a DOSSIER arguing against the commission's criteria.
+Japan wants an eight-month-early IMPACT PROJECTION of traffic, noise and waste. A product built for one is
+useless in the other**, and neither is a site-selection *model* — both are compliance artefacts.
+
+### 4. 🔴 The highest-count token on the plane reads 379 and means zero
+
+`census` reads **379 hits across 8 of 8 content files** — the largest count of anything probed. **Every sampled
+hit is this KB talking about its own repository surveys.** 📌 **Zero hits are the US Census Bureau or any
+statistical office — the single most important data input to trade-area analysis.** 🔑 **A token that reads 379
+and means 0 is worse than one that reads 0, because only the second is honest.** => **`61-L1`: a token that is
+also this KB's own methodological vocabulary can never serve as a coverage probe, in either direction.** Already
+visible on the list: `census`, `probe`, `plane`, `gate`, `anchor`, `instrument`.
+
+### 5. 🔴 `OSM` ⊂ `cosmetics`, and the contaminant is always the host domain's own vocabulary
+
+Word-anchored `OSM` = **13**. Unanchored = **180**. **13.8× inflation**, of which **165 hits are `cosmetic(s)`** —
+a major retail category this KB censused at pass 48 — plus 2 genuine (`JOSM`). 📌 **Media 125 found `MIT` ⊂
+`permit`, where the contaminant was that plane's central REGULATORY term. This is the same species with the
+contaminant being this industry's central PRODUCT term.** 🔑 **Two industries, two parts of speech, one mechanism
+— so the rule generalises: a 2–4 character probe is contaminated by the HOST DOMAIN'S OWN densest vocabulary.
+Short probes are least reliable exactly where they are most used.**
+
+### 6. 🥇 GitHub search cannot be phrase-gated in CJK, and the fleet's gate is a Latin-script instrument
+
+`phrase_gate_v11` compares a spaced phrase against its concatenated form. **In Chinese and Japanese there is no
+concatenated form, because there are no spaces to remove — the gate has no control to compare against.**
+Measured: `商圈` (*shangquan*, the exact APAC term for a trade area) returns **381** in name+description, and the
+top hits are a personal book list, an x86 bare-metal tutorial and an anti-propaganda archive. The cause is
+character-level matching: `电商` (e-commerce) supplies 商, `朋友圈` (social feed) supplies 圈. `立地` (*ritchi*,
+site evaluation) returns **3,725** and tops out at an AI model gateway, via 本地 (*local*).
+
+🔴 **Consequence, stated plainly: this pass could NOT census the APAC vocabulary on its own terms, and says so
+rather than reporting the Latin-script result as global coverage.** The one APAC artefact located
+(`jiaweitang701111-cpu/retail-trade-area-logistics`, 0★, 2026-11-19, *零售管理｜商圈調查、立地評估與物流策略* —
+"retail management | trade-area survey, site evaluation and logistics strategy") was found through an **English**
+query and is unlicensed. 📌 **The APAC concept is lexicalised — 商圈 is a single word where English needs two —
+and GitHub's index cannot be made to respect it.**
+
+### 7. What the market is worth, with the conflict left standing
+
+**Location intelligence, 2026 estimates — a 2× spread by scope, not a number:**
+
+| Source | 2026 figure | Scope |
+|---|---|---|
+| Coherent Market Insights | **USD 29.40 bn** | location analytics, broad |
+| Mordor Intelligence | **USD 28.4 bn** | location intelligence; **retail/CPG is the largest vertical at ~24 %** |
+| Grand View Research | **USD 27.9 bn** | location intelligence |
+| Fortune Business Insights | **USD 23.58 bn** | location intelligence, 13.8 % CAGR |
+| MarketsandMarkets | **USD 13.88 bn** | location **analytics**; retail & e-commerce leads |
+| Global Growth Insights | **USD 1.42 bn** | location-intelligence **software only** |
+
+📌 **The honest reading: the platform/data market is ~USD 24–29 bn and the pure-software slice is ~USD 1.4 bn — a
+20× difference that is entirely a scope definition.** 🔑 **At ~24 % retail share of ~28 bn, retail location
+intelligence is roughly USD 6–7 bn, and almost all of it is DATA subscription, not licences.** That is the
+commercial shape of the plane: **the open-source stack removes the software cost, which was never the cost.**
+⚠️ All figures are vendor research; none is independently verified, and this KB does not have primary access.

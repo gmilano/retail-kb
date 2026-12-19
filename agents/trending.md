@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,56 @@ updated: 2026-12-18
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-19 — pass 61: a bibliography in the licence file, and an agent layer born eight months ago
+
+Plane: **retail site selection / trade-area & catchment analysis**. Inherited nomination, **re-measured and
+reproduced** at 14 of 14 cells (`compose/predictions_pass61.md` §1.1).
+
+**🥇 THE WEEK'S FINDING — AN ACADEMIC BIBLIOGRAPHY DEFEATED GITHUB'S LICENCE DETECTOR.**
+[`dungnotnull/retail-location-intelligence-agent-skill`](https://github.com/dungnotnull/retail-location-intelligence-agent-skill)
+(4★, 2026-07-02) reports **`NOASSERTION`**. Its `LICENSE` is 1,725 B, and **lines 1–19 are verbatim MIT**. The
+remaining 612 characters are a *Framework Citations* block citing **Huff (1964), Reilly (1931), Christaller (1933)
+and Applebaum (1966)**. 📌 **The repo is MIT; the API says it is unlicensed; the cause is a reading list.** The
+committed normaliser returned `51eed266be24 / 1632` and said *"UNRECOGNISED — read it by hand"* instead of
+guessing. **The instrument worked.**
+
+**🥇 THE AGENT LAYER ON THIS PLANE IS EIGHT MONTHS OLD.** All six located agents were pushed in 2026, the oldest
+in **March**. Stars run **0 to 4**. 🔴 **Three of six carry no grant at any of eight licence filenames**, so a
+studio may build on three:
+
+| Agent | ★ | Licence (BYTES) | Pushed |
+|---|---|---|---|
+| [retail-location-intelligence-agent-skill](https://github.com/dungnotnull/retail-location-intelligence-agent-skill) | 4 | **MIT** (API wrong) | 2026-07-02 |
+| [SiteScanner-AI](https://github.com/aniket-work/SiteScanner-AI) | 4 | 🔴 NONE | 2026-03-22 |
+| [retailiq-location-intelligence](https://github.com/Harshith69/retailiq-location-intelligence) | 1 | **MIT** | 2026-11-01 |
+| [AI-Based-Retail-Location-Intelligence](https://github.com/ammy194/AI-Based-Retail-Location-Intelligence) | 1 | **MIT** | 2026-06-09 |
+| [raul-padua/retail-location-intelligence](https://github.com/raul-padua/retail-location-intelligence) | 0 | 🔴 NONE | 2026-11-09 |
+| [mateuszmroz-data/Retail-Location-Intelligence](https://github.com/mateuszmroz-data/Retail-Location-Intelligence) | 0 | 🔴 NONE | 2026-11-06 |
+
+**🥇 A GENERAL RETAIL-AGENT BLUEPRINT, FOUND BY ACCIDENT FROM A MALFORMED QUERY.**
+[`anthropics/commerce-agents`](https://github.com/anthropics/commerce-agents) — **3,609★, Apache-2.0, pushed
+2026-12-11**, *"Reference blueprint for building shopping and merchant agents."* 🔴 **It is not on the
+site-selection plane and it is the best-licensed retail agent artefact in this census by three orders of
+magnitude of stars.** ⚠️ **Recorded with its provenance: it surfaced from a query whose `OR` GitHub mis-parsed
+into 204,064 results. A broken instrument returned a real finding — which is a reason to read results, not a
+reason to trust broken instruments.**
+
+**🔴 `61-P5` FALSIFIED — A 15-RUN STREAK ENDS, AND NOT BECAUSE OF SORT ORDER.** The errand predicted
+`sort=updated` would out-perform `sort=stars` for the sixteenth consecutive fleet run. Same query, both sorts:
+**`sort=stars` returned 3 on-plane of 8; `sort=updated` returned 0 of 8.** 📌 **The cause is the probe, not the
+sort: `site` ⊂ `website`.** Every `sort=updated` hit was a retail *web page* — an ERP landing site, a POS site, a
+portfolio. **`sort=stars` filtered them out only by accident, because websites do not accumulate stars.**
+🔑 **A sort order cannot rescue an ambiguous probe; recency AMPLIFIES it, because recency has no quality filter
+while stars accidentally has one.**
+
+**🔴 FOUR SENSE-DISPLACEMENTS ON ONE PLANE — the species pass 60 predicted would claim `catchment` claimed four
+terms:** `catchment` → **Two-Step Floating Catchment Area**, a health-services accessibility method (4 of top 10);
+`isochrone` → **stellar astrophysics** ([`isochrones/isochrones`](https://github.com/isochrones/isochrones), 145★
+MIT, *"MCMC fitting of stellar properties"* — the 3rd-ranked isochrone repo on GitHub is about **stars**, in both
+senses); `huff model` → **invasive-species spread** (`mmarsole/GIS5572BMSBProject`, the brown marmorated stink bug
+across Minnesota); `site` → **website**. 📌 **Every single one is invisible to a token counter and visible only to
+reading.**
 
 ## 2026-12-18 — pass 60: the questionnaire that defines the trade has existed since 2016, has zero stars, and the regulator is the mystery shopper
 

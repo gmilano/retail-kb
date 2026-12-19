@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4541,3 +4541,89 @@ where length cannot:
 RAW size of 1095 B — outside pass 57's raw range of 1057–1087 B — and still normalises to 1020.** The normaliser
 absorbed a raw outlier, which is a stronger result than another in-range instance. **Fleet tally on the LENGTH:
 57 files, 3 industries, 8 planes, one length.**
+
+## Pass 61 (2026-12-19) — retail site selection: the agent layer exists, it is eight months old, and its best-licensed member is called unlicensed by the API
+
+Plane: **retail site selection / trade-area & catchment analysis**. Nominated by pass 60 at 13-of-14 TRUE ZERO and
+**re-measured here at 14 of 14 cells in agreement** (`compose/predictions_pass61.md` §1.1) — the first inherited
+nomination in this KB to be independently reproduced rather than corrected.
+
+🔴 **Read the layer before reading the stars.** Per `3047-R2` the star range is reported PER LAYER and never as
+one plane figure. On this plane the layers are five and they span **0 to 56,570**:
+
+| Layer | What it does | N | Star range |
+|---|---|---|---|
+| Agent | scores candidate sites, end to end | 6 | **0 – 4** |
+| Application | one study, one city, one chain | 8 | **1 – 39** |
+| Model | Huff / Reilly / FCA gravity maths | 6 | **1 – 12** |
+| Substrate | isochrones & routing | 5 | **13 – 351** |
+| Platform | GIS, spatial DB, geocoder | 16 | **1,211 – 56,570** |
+
+📌 **A studio that quotes "the retail site-selection ecosystem has repos up to 56,570 stars" is quoting QGIS. The
+layer that actually does retail reasoning tops out at 39.**
+
+### The agent layer — all six, existence-gated PRESENT, licences read from BYTES
+
+| Agent | Repo | Licence (BYTES) | ★ | Pushed | What it actually is |
+|---|---|---|---|---|---|
+| Retail Location Intelligence skill | https://github.com/dungnotnull/retail-location-intelligence-agent-skill | 🥇 **MIT** — API says `NOASSERTION`, see below | 4 | 2026-07-02 | Agent skill scoring candidate sites with **Huff gravity models** + demographics + trade-area analysis. The most complete agent on the plane |
+| SiteScanner-AI | https://github.com/aniket-work/SiteScanner-AI | 🔴 **NONE** — no licence file at 8 filenames | 4 | 2026-03-22 | "Autonomous engine for retail site selection using geospatial AI and spatial clustering" |
+| retailiq | https://github.com/Harshith69/retailiq-location-intelligence | **MIT** (1,080 B raw) | 1 | 2026-11-01 | Site selection + demand forecasting + competitor analysis |
+| AI-Based Retail Location Intelligence | https://github.com/ammy194/AI-Based-Retail-Location-Intelligence | **MIT** (1,065 B raw) | 1 | 2026-06-09 | XGBoost dashboard for store-location analysis and demand prediction |
+| retail-location-intelligence | https://github.com/raul-padua/retail-location-intelligence | 🔴 **NONE** | 0 | 2026-11-09 | "Evidence-bound agentic retail site-selection prototype" on a third-party Atlas API |
+| Retail-Location-Intelligence | https://github.com/mateuszmroz-data/Retail-Location-Intelligence | 🔴 **NONE** | 0 | 2026-11-06 | Monte-Carlo location scoring and segmentation on **synthetic** sales data |
+
+🥇 **Every one of the six was pushed in 2026. The oldest is from March.** This is not a mature layer being
+surveyed; it is a layer that came into existence this year. 🔴 **And half of it carries no grant at all**, so of
+the six agents a studio may build on **three**.
+
+### 🥇🥇 THE FINDING OF THE PASS — A BIBLIOGRAPHY DEFEATED THE LICENCE DETECTOR
+
+`dungnotnull/retail-location-intelligence-agent-skill` returns **`NOASSERTION`** from `license.spdx_id`. Its
+`LICENSE` file is **1,725 B**. Read from the bytes, **its first 19 lines are the verbatim, unmodified MIT
+licence.** What follows them is this:
+
+```
+---
+## Framework Citations
+This software implements and references established location science frameworks:
+- Huff, D. L. (1964). "Defining and Estimating a Trading Area." Journal of Marketing, 28(3), 34-38.
+- Reilly, W. J. (1931). The Law of Retail Gravitation. New York: Knickerbocker Press.
+- Christaller, W. (1933). Die zentralen Orte in Süddeutschland. Jena: Gustav Fischer.
+- Applebaum, W. (1966). "Methods for Determining Trade Areas." Journal of Marketing Research, 3(1), 74-84.
+These frameworks are in the public domain as academic works.
+```
+
+📌 **The repo is MIT. The API says it has no licence. The cause is an ACADEMIC BIBLIOGRAPHY appended to the
+licence file.** Run through the committed normaliser (`compose/pass57_mitnorm.py`) it returns
+`51eed266be24 / 1632` against canonical MIT's `fe2a9817987f / 1020` — **612 characters of citations**, and the
+instrument flagged it `UNRECOGNISED - read it by hand` rather than mis-classifying it. **The instrument worked.**
+
+🥇 **And the appendage is itself the plane's best intelligence.** The author felt obliged to cite **1931, 1933,
+1964 and 1966** inside a licence file. 📌 **This plane's practitioners experience their method as ACADEMIC IP,
+not as software** — which is why the model layer tops out at 12 stars while the substrate reaches 351: the maths
+is taught, not shipped.
+
+### 61-P1 ✅ CONFIRMED AT FULL STRENGTH — 11 of 11, AND THE HARDEST INSTANCE YET
+
+The committed instrument was **RUN, never re-derived**, on every MIT-text file of the census:
+
+| Files | Normalised digest | Normalised length | Raw range |
+|---|---|---|---|
+| **11 of 11** | **`fe2a9817987f`** | **1020** | **1,061 – 1,135 B** |
+
+🥇 **The decisive instance is `valhalla/valhalla`, and it breaks every assumption at once:** raw **1,135 B** —
+far outside pass 57's published raw range of 1,057–1,087 B — with **TWO** copyright lines, Markdown trailing
+double-spaces, in a file named **`COPYING`** not `LICENSE`, reached only through a **44-byte pointer file**, and
+reported `NOASSERTION` by the API. **It normalises to `fe2a9817987f / 1020` exactly.** Pass 60's best instance
+was a 1,095 B raw outlier; this is 40 bytes further out with a multi-line copyright block.
+
+🔑 **AND THIS ADJUDICATES A FLEET-LEVEL DISPUTE BY MEASUREMENT.** `media` pass 125 sealed pass 124's MIT constant
+as **1,020 B AND digest `fe2a9817987f`**, measured **1,025 B / `cebd8bb5c4c7`**, declared both FAILED, and
+concluded that *"the BYTE COUNT and the DIGEST encode the NORMALISER and do not travel."* **Here both reproduce
+exactly, 11 times out of 11, across 2018–2026 and four unrelated senses.** 📌 **The resolution: the constant is a
+property of the (NORMALISER, LICENCE-TEXT) PAIR. It does not travel between implementations — media was right
+about that — but inside one committed instrument it is perfectly stable. Media 125 re-derived instead of running
+the committed instrument, and its failure is the predicted consequence of breaking its own rule, not evidence
+against the constant.** => **`61-L3`: a published licence constant must name its instrument, and a pass may cite
+it only by RUNNING that instrument.**

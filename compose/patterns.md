@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -9522,3 +9522,88 @@ avoid the control surface entirely. 🔴 **This pattern contains no repository b
 engagement model. Nothing in open source encodes it, and that is the finding, not a gap in the research.**
 
 **Effort:** the review is days. Getting it wrong is a client's payroll-tax liability.
+
+## Pass 61 (2026-12-19) — recipes for the site-selection plane: the parts all exist, nobody has joined them
+
+The pass measured a five-layer plane where **every layer is populated and no two layers are wired together.** The
+isochrone engines are 6,579★ and MIT; the Huff maths is 9★ and five years stale; the agents that would call both
+are eight months old and half of them carry no grant. **These three recipes are the joins.**
+
+## Pattern P61-1 — "The permissive trade-area pipeline, with the GPL kept on the far side of a network call"
+
+**The problem it solves.** A client wants ranked candidate sites. The obvious stack is QGIS + PostGIS +
+Nominatim, and all three are GPL. For a hosted engagement that is fine; for the on-premise delivery a grocery or
+pharmacy chain asks for, it is the issue of the engagement.
+
+**The wiring, with every licence read from bytes:**
+
+| Step | Component | Licence | Why this one |
+|---|---|---|---|
+| 1. Hex-index everything | [`uber/h3`](https://github.com/uber/h3) | **Apache-2.0** | The join key: demographics, sales, competitors and footfall all land on one index |
+| 2. Street network + centrality | [`gboeing/osmnx`](https://github.com/gboeing/osmnx) | **MIT** | Walkability and centrality without a routing server |
+| 3. Isochrones | [`valhalla/valhalla`](https://github.com/valhalla/valhalla) | **MIT** (via `COPYING`) | **Self-host once.** Native isochrone support; every trade area after that is free |
+| 4. One API for every engine | [`routingpy/routingpy`](https://github.com/routingpy/routingpy) | **Apache-2.0** | Swap Valhalla ↔ OSRM ↔ a commercial API without touching your code |
+| 5. Gravity model | [`gissong/T-Huff`](https://github.com/gissong/T-Huff) | **Apache-2.0** | The dynamic Huff calibration. 🔴 **Five years stale — budget to port it, not to adopt it** |
+| 6. Accessibility variant | [`egrueebler/fca`](https://github.com/egrueebler/fca) | 🔴 **GPL-3.0** | 2SFCA. **Read it for the method, reimplement for the deliverable** |
+| 7. National-scale screening | [`apache/sedona`](https://github.com/apache/sedona) | **Apache-2.0** | When the candidate set is every parcel in a country |
+| 8. The map the committee sees | [`keplergl/kepler.gl`](https://github.com/keplergl/kepler.gl) | **MIT** | — |
+| 9. Geocoding | [`osm-search/Nominatim`](https://github.com/osm-search/Nominatim) | 🔴 **GPL-3.0** | **Run it as a SERVICE behind an HTTP boundary.** Running is not distributing; linking would be |
+
+🔑 **The architectural rule that makes this shippable: steps 1–8 link into the client's product and are all
+MIT/Apache/BSD. Step 9 is the only GPL component and it is reached over HTTP, so the copyleft never crosses into
+the deliverable.** 🔴 **Do not put PostGIS/pgRouting in the shipped artefact for an on-prem deal — use H3 + Sedona
+for the spatial join instead, which is the whole reason step 1 is step 1.**
+
+**The data boundary, which is the real constraint (see `intel/market.md`):** OSM's ODbL share-alike is triggered
+by **publicly using or distributing a derived database**, not by internal analysis, and **individual geocoding
+results are insubstantial extracts** that may be stored alongside proprietary data. 📌 **So: store per-query
+results, keep the client's proprietary dataset structurally separate (a collective, not a derivative database),
+attribute OSM always, and get legal review before shipping any OSM-derived polygon set as a product.** ⚠️ The
+geocoding guideline is a **draft** and the community guidelines are interpretation, not case law — say so to the
+client.
+
+**Effort:** the pipeline is weeks. The licence boundary is one architecture decision made on day one, and
+retrofitting it is a rewrite.
+
+## Pattern P61-2 — "Sell the model as the EVIDENCE BASE for a compliance filing, because that is the deliverable"
+
+**The finding this is built on.** Two regions regulate retail siting by name and with **opposite instruments**, and
+neither of them wants a ranked list:
+
+| Region | What the client must produce | What your model is FOR |
+|---|---|---|
+| **EMEA / France** | A **CDAC** authorisation dossier. Trigger **1,000 m²** sales floor (2,000 m² change of activity; 1,000 m² food-led). Commission decides in **2 months**. Drive-throughs included | Evidence that the store does **not** harm existing commerce — your catchment analysis is the exhibit, and the model must treat 1,000 m² as a **constraint**, not an output |
+| **APAC / Japan** | A **大規模小売店舗立地法** notification, filed **8 MONTHS** before opening, with residents and the prefecture filing written opinions. Fine up to **¥200,000** (Art. 21) | A **living-environment impact projection** — traffic, noise, waste — produced eight months early. The catchment model is the smaller half of the filing |
+| **LATAM / MX + BR** | **uso de suelo** certificate (MX) or zoning/CNAE viability at the address (BR) — **before the lease is signed** | A **permissibility pre-filter.** An unpermitted lot is not a low-ranked candidate; it is not a candidate |
+| **NA** | Municipal zoning, thousands of rulebooks, no common schema | The ranking itself — this is the **only** region where a ranked list is the deliverable |
+
+🔑 **Wire it this way:** run P61-1 to produce the candidate set, then branch on jurisdiction. The France branch
+emits a dossier template with the commission's criteria as section headings. The Japan branch emits a traffic /
+noise / waste projection on an 8-month clock. The LATAM branch runs **first**, as a filter, not last as a report.
+
+🔴 **Nothing open source encodes any of the three compliance artefacts.** That is the build, and it is a legal
+deliverable priced as legal engineering — `intel/market.md` pass 53 and `media` 125 reached the same conclusion on
+their own planes, which is now three planes agreeing.
+
+**Effort:** the pipeline is weeks; each jurisdiction branch is a separate engagement with counsel in the loop.
+
+## Pattern P61-3 — "Verify the licence before the pitch, with the four defects this plane actually contains"
+
+**Why this is a pattern and not a checklist.** Every defect below was found **in this pass, on this plane**, and
+each one would have put a wrong licence in a client deck.
+
+| Defect | Live instance | The check |
+|---|---|---|
+| **A bibliography voids the detector** | `dungnotnull/retail-location-intelligence-agent-skill` → `NOASSERTION`; bytes are verbatim MIT + 612 chars of 1931–1966 citations | **Run the committed normaliser.** `python3 -I compose/pass57_mitnorm.py <file>` → canonical MIT is **`fe2a9817987f` / 1020**. It flagged this one `UNRECOGNISED` instead of guessing |
+| **The licence is a POINTER** | `valhalla/valhalla` → `LICENSE.md` is **44 B**: `For license information see [here](COPYING)`. The MIT text is in `COPYING`, 1,135 B | **Follow the pointer.** Try `COPYING`, `COPYRIGHT`, `LICENCE` — not just `LICENSE` |
+| **The grant is in the MANIFEST** | `terminological/arear` → `LICENSE` is **44 B** holding only `YEAR:` and `COPYRIGHT HOLDER:`; `DESCRIPTION` says `License: MIT + file LICENSE` | **Read the ecosystem manifest** — `DESCRIPTION` (R), `composer.json` (PHP), `package.json`, `Cargo.toml`, `pyproject.toml` |
+| **The branch is not `main`** | **4 of 15 platform repos (26.7 %)**: `develop` (pgrouting), `dev-2.x` (OTP), `20.0` (odoo) | **Read the measured `default_branch`.** A fetch from `main` 404s on a quarter of this plane's platform tier |
+
+🔑 **And the gate itself:** `gh api repos/{slug}` returned non-zero for **25 of 25** present repositories in this
+session, because the failure was **HTTP 403 (not authorised), not 404 (absent)**. **Use
+`search/repositories` with a `repo:` qualifier** — present → `total_count: 1`, absent → HTTP 422 — **and assert a
+positive AND a negative control before the scan.** ⚠️ **Declared limit: the 422 message conflates "does not
+exist" with "you lack permission", so this gate proves existence only against a public index.**
+
+**Effort:** minutes per repo, and it is the difference between a deck that survives the client's legal review and
+one that does not.

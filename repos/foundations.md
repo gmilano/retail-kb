@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -6007,3 +6007,97 @@ cannot carry a fixed threshold. A 3× ratio on a distinctive phrase and a 23× r
 NORMAL, and a studio comparing two planes by their phrase counts is comparing vocabulary, not populations.**
 🔴 **This also voids the obvious shortcut — `60-P9` predicted >5× on this plane's own label and measured 3.2×,
 FALSIFIED — because the prediction assumed the ratio was a property of GitHub rather than of the words.**
+
+## Pass 61 (2026-12-19) — site selection: two 44-byte licence files that mean completely different things
+
+### Layer 3 — the substrate that computes a trade area (isochrones & routing)
+
+All existence-gated PRESENT, licences read from the BYTES on the **measured** `default_branch`.
+
+| Repo | Licence (BYTES) | ★ | Branch | Pushed | Role |
+|---|---|---|---|---|---|
+| https://github.com/routingpy/routingpy | **Apache-2.0** (11,357 B) | 351 | `master` | 2026-09-01 | One Python interface to every public routing/isochrone/matrix API. **The adapter you actually want** |
+| https://github.com/urbica/galton | **MIT** (`LICENSE.md`, 1,079 B) | 279 | `master` | 2021-09-16 | Node isochrone map server. Stale 5 years but self-hostable |
+| https://github.com/mapbox/osrm-isochrone | **MIT** (1,084 B) | 131 | `master` | 2018-01-20 | Drive-time isochrones straight from OSM via OSRM. 🔴 8 years stale |
+| https://github.com/mapbox/mapbox-isochrone | **MIT** (1,063 B) | 119 | `master` | 2026-03-24 | Isochrones with CONREC polygonisation. Live |
+| https://github.com/valhalla/valhalla | 🥇 **MIT** — via `COPYING`, API says `NOASSERTION` | **6,579** | `master` | 2026-12-18 | Routing engine with native isochrone support. **The engine** |
+| https://github.com/Project-OSRM/osrm-backend | **BSD-2-Clause** | **8,307** | `master` | 2026-12-18 | The other routing engine |
+| https://github.com/tillahoffmann/wastewater-catchment-areas | **MIT** (1,070 B) | 13 | `main` | 2026-08-09 | 8,185 GB wastewater catchments covering >99 % of population. 🔴 **Off-plane but the best catchment-polygon worked example in the census** |
+
+### Layer 4 — the gravity maths (Huff, Reilly, FCA), and it is the thinnest layer on the plane
+
+| Repo | Licence (BYTES) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| https://github.com/gissong/T-Huff | **Apache-2.0** (11,357 B) | 9 | 2020-05-05 | Calibrating the **dynamic** Huff model from location big data. Paper-backed. **Top of the model layer** |
+| https://github.com/Denikozub/Geomarketing | **MIT** (1,068 B) | 12 | 2022-07-26 | Spatial feature engineering for geomarketing |
+| https://github.com/egrueebler/fca | 🔴 **GPL-3.0** (`LICENSE.md`, 35,492 B) | 8 | 2021-12-06 | Floating Catchment Area accessibility methods |
+| https://github.com/meilinshi/Socially-aware-Huff-model | **Apache-2.0** (11,357 B) | 1 | 2022-04-24 | Huff with social weighting |
+| https://github.com/terminological/arear | 🥇 **MIT** — via `DESCRIPTION`, API says `NOASSERTION` | 4 | 2025-10-04 | R package: *"Supply Demand Catchment Area Generator"*. **On-plane by title** |
+| https://github.com/chriscamhm/huff_retail_model | 🔴 **NONE** | 1 | 2025-05-23 | Shopping-mall siting in Cambridge UK via closeness centrality |
+
+🔴 **The entire model layer is 1–12 stars and 4 of 6 are three or more years stale.** The newest gravity-model
+code on GitHub is older than the agent layer that calls it.
+
+### 🥇🥇 TWO LICENCE FILES OF EXACTLY 44 BYTES, BOTH `NOASSERTION`, AND THE 44 BYTES MEAN OPPOSITE THINGS
+
+| Repo | The 44 bytes, verbatim | What they are | Where the grant REALLY lives | Verdict |
+|---|---|---|---|---|
+| `valhalla/valhalla` | `For license information see [here](COPYING)` | a **POINTER** — a Markdown link | `COPYING`, 1,135 B, full MIT text | **MIT** |
+| `terminological/arear` | `YEAR: 2021`<br>`COPYRIGHT HOLDER: terminological` | the **PARAMETERS** of a grant, with no grant | `DESCRIPTION`: `License: MIT + file LICENSE` | **MIT** |
+
+📌 **Identical byte count. Identical API verdict. One file is a redirect; the other is a form with the terms left
+out, filled in by the R/CRAN packaging convention.** 🔑 **This is the strongest possible proof of `61-L3`: a
+licence file's SIZE carries no information about the licence.** Pass 61 proved it at the top of the scale — MIT
+normalising to 1020 from raws of 1,061 to 1,135 B — and this proves it at the bottom, where two files of the same
+44 bytes share no mechanism at all. ⚠️ **`arear` is the SEVENTH licence state this KB has recorded** (pass 60
+found the sixth): *the grant is in the ECOSYSTEM MANIFEST and the file named `LICENSE` holds only the copyright
+parameters.* Directly parallel to `media` 125's `composer.json` case — **two industries, two package ecosystems,
+one mechanism.**
+
+### Layer 5 — the platform tier, and 🔴 THE LICENCE GRADIENT THAT DECIDES A GLOBANT ENGAGEMENT
+
+| Repo | Licence (BYTES) | ★ | Branch | Tier |
+|---|---|---|---|---|
+| https://github.com/uber/h3 | ✅ **Apache-2.0** | 6,810 | `master` | Hex indexing |
+| https://github.com/apache/sedona | ✅ **Apache-2.0** | 2,440 | `master` | Distributed spatial compute |
+| https://github.com/keplergl/kepler.gl | ✅ **MIT** | 12,156 | `master` | Visualisation |
+| https://github.com/gboeing/osmnx | ✅ **MIT** | 5,942 | `main` | Street networks from OSM |
+| https://github.com/geopandas/geopandas | ✅ **BSD-3-Clause** | 5,337 | `main` | The dataframe |
+| https://github.com/Project-OSRM/osrm-backend | ✅ **BSD-2-Clause** | 8,307 | `master` | Routing |
+| https://github.com/valhalla/valhalla | ✅ **MIT** (bytes) | 6,579 | `master` | Routing + isochrones |
+| https://github.com/qgis/QGIS | 🔴 **GPL-2.0** | 15,022 | `master` | Desktop GIS |
+| https://github.com/postgis/postgis | 🔴 **GPL-2.0** | 2,285 | `master` | Spatial DB |
+| https://github.com/pgRouting/pgrouting | 🔴 **GPL-2.0** | 1,450 | **`develop`** | Network routing in DB |
+| https://github.com/OSGeo/grass | 🔴 **GPL-2.0** (bytes; API `NOASSERTION`) | 1,211 | `main` | Raster/terrain analysis |
+| https://github.com/osm-search/Nominatim | 🔴 **GPL-3.0** | 4,596 | `master` | **Geocoder** |
+| https://github.com/GIScience/openrouteservice | 🔴 **GPL-3.0** | 2,018 | `main` | Self-hosted isochrone server |
+| https://github.com/opentripplanner/OpenTripPlanner | 🔴 **LGPL-3.0** (bytes; API `NOASSERTION`) | 2,805 | **`dev-2.x`** | Transit accessibility |
+| https://github.com/odoo/odoo | 🔴 **LGPL-3.0** (bytes; API `NOASSERTION`) | 56,570 | **`20.0`** | The ERP the stores run on |
+
+🥇 **THE GRADIENT IS THE DELIVERABLE: the ANALYSIS libraries are permissive and the INFRASTRUCTURE is copyleft.**
+Everything a studio *links into a client's product* — H3, GeoPandas, OSMnx, Sedona, kepler.gl, OSRM, Valhalla — is
+MIT/Apache/BSD. Everything that is a *server or a desktop tool* — Nominatim, openrouteservice, QGIS, PostGIS,
+pgRouting, GRASS — is GPL. 📌 **For a consultancy this is benign and it is worth saying why: GPL on a geocoder you
+RUN as a service is not triggered, because running is not distributing. The copyleft only bites if you ship the
+geocoder inside the client's binary.** 🔴 **The one place it genuinely bites is an on-premise or air-gapped
+delivery, which is exactly what a grocery or pharmacy chain asks for.**
+
+⚠️ **4 of 15 platform repos (26.7 %) have a `default_branch` that is NEITHER `main` NOR `master`** — `develop`,
+`dev-2.x`, `20.0`. **Media 125 measured 18.2 % / 18.5 % on two independent samples; this plane measures higher.**
+A licence read from `main` would have 404'd on four of these, and `odoo/odoo` reproduces media 125's exact case
+(LGPL behind a pointer to `COPYRIGHT`, on branch `20.0`) — **the same repo, the same defect, a second industry.**
+
+### 🔴 `phrase_gate_v11` on this plane: the inflation rate varies 15× WITHIN ONE PLANE
+
+| Phrase (`in:name`) | Spaced | Concatenated | Inflation |
+|---|---|---|---|
+| `catchment area` | 60 | 2 | **30.0×** |
+| `site selection` | 550 | 31 | **17.7×** |
+| `location intelligence` | 275 | 21 | **13.1×** |
+| `trade area` | 52 | 12 | **4.3×** |
+| `drive time` | 325 | 163 | **2.0×** |
+
+📌 **Media 125 measured 41× and 5× on two planes and concluded the rate is TERM-dependent, not correctable by a
+constant. This plane proves the stronger form: the rate spans 2.0× to 30.0× among FIVE PHRASES OF THE SAME
+PLANE, in one language, in one pass.** 🔴 **So the gate must be run per PHRASE. A per-plane or per-industry
+correction factor is not merely imprecise — there is no such quantity.**

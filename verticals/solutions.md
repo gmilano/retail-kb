@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -3106,3 +3106,42 @@ to choose between the popular option and the shippable one — but you do have t
 | **Shopper marketplace: dispatch, claim, geofence, pay** | **nothing, in any region** | — | 🔴 **Build. This is the engagement** |
 | **Shopper fraud detection (the falsified visit)** | **nothing, anywhere** | — | 🔴 **Build — and see `intel/trends.md` pass 60: it is the plane's defining risk and has no open code** |
 | **Worker-classification-safe engagement model** | **nothing — it is a legal artefact, not a repo** | — | 🔴 **The binding constraint in NA. See `intel/market.md`** |
+
+## Pass 61 (2026-12-19) — site selection: the real platforms, and the one tier that has no open equivalent
+
+### The customisable stack — real systems a studio can put AI on top of
+
+| Platform | Licence (BYTES) | ★ | What it replaces | How AI goes on top |
+|---|---|---|---|---|
+| [QGIS](https://github.com/qgis/QGIS) | 🔴 GPL-2.0 | 15,022 | **ArcGIS Pro / Business Analyst** | Python plugin that calls an agent to rank candidate sites; the two abandoned Huff plugins (2017, 2018) prove the slot exists and nobody filled it |
+| [PostGIS](https://github.com/postgis/postgis) + [pgRouting](https://github.com/pgRouting/pgrouting) | 🔴 GPL-2.0 (branch `develop`) | 2,285 / 1,450 | Esri geodatabase | Trade-area polygons and drive-time matrices computed **in the database**, next to the sales data |
+| [Valhalla](https://github.com/valhalla/valhalla) | ✅ **MIT** (via `COPYING`) | 6,579 | Esri Network Analyst, Mapbox Isochrone API | **The isochrone tier.** Self-host once, every trade area afterwards is free |
+| [Nominatim](https://github.com/osm-search/Nominatim) | 🔴 GPL-3.0 | 4,596 | Google Geocoding API | Geocode the client's own store and competitor files without sending addresses to a third party |
+| [H3](https://github.com/uber/h3) | ✅ Apache-2.0 | 6,810 | proprietary grid systems | The join key. Demographics, footfall, sales and competitors all land on one hex index |
+| [Apache Sedona](https://github.com/apache/sedona) | ✅ Apache-2.0 | 2,440 | Esri GeoAnalytics Server | National-scale candidate screening on Spark |
+| [kepler.gl](https://github.com/keplergl/kepler.gl) | ✅ MIT | 12,156 | Tableau / ArcGIS dashboards | The map the client's property committee actually looks at |
+| [OSMnx](https://github.com/gboeing/osmnx) | ✅ MIT | 5,942 | — | Street networks, centrality, walkability straight from OSM |
+| [OpenTripPlanner](https://github.com/opentripplanner/OpenTripPlanner) | 🔴 LGPL-3.0 (branch `dev-2.x`) | 2,805 | Remix / Citilabs | **Transit** accessibility — the right tool outside car-first markets |
+| [Odoo](https://github.com/odoo/odoo) | 🔴 LGPL-3.0 (branch `20.0`) | 56,570 | SAP / Oracle Retail | The ERP holding the sales history a site model must be trained against |
+| [Open Mercato](https://openalternative.co/open-mercato) | MIT ⚠️ **reported only** | — | commerce ERP | Younger MIT alternative where LGPL is unacceptable. 🔴 **URL NOT VERIFIED — `openalternative.co` refused at the proxy (403). Licence and maturity are reported, never measured** |
+| [Apache OFBiz](https://ofbiz.apache.org/) | Apache-2.0 ⚠️ **reported only** | — | ERP/CRM/e-commerce | The permissive ERP floor when Odoo's LGPL blocks an on-prem deal. 🔴 **URL NOT VERIFIED — `ofbiz.apache.org` refused at the proxy (403)** |
+
+### 🔴 WHAT NOBODY HAS BUILT — and this is the engagement
+
+| Capability | Open source | Verdict |
+|---|---|---|
+| **Isochrone → Huff → ranked candidate list, as one pipeline** | **nothing.** The engines are 6,579★; the Huff code is 9★ and five years stale; nothing joins them | 🔴 **BUILD. This is the gap the whole pass measured** |
+| **Cannibalisation model** (new store vs. your OWN existing stores) | **nothing, in any region.** `cannibalization` returns no on-plane repo | 🔴 **Build — and it is the question a chain actually asks** |
+| **France CDAC authorisation dossier** | **nothing** | 🔴 Build. See `intel/market.md` — it is a legal deliverable with a 1,000 m² trigger |
+| **Japan 8-month living-environment filing** | **nothing** | 🔴 Build. Traffic, noise and waste projections, filed 8 months before opening |
+| **LATAM `uso de suelo` / zoning pre-check** | **nothing** | 🔴 **Build. The binding constraint in Mexico and Brazil is a land-use certificate, not a model** |
+| **ODbL-safe derived-database boundary** | **nothing — it is a legal artefact, not a repo** | 🔴 The constraint on every deliverable built from OSM. See `intel/trends.md` |
+| **Retail-specific agent on the plane with a grant** | **three of six** (`dungnotnull`, `Harshith69`, `ammy194`), all ≤ 4★ | ⚠️ Adopt, do not expect |
+
+⚠️ **Verification note, stated because the standing obligation names `curl`:** **37 of 37 GitHub slugs in this
+pass were re-verified LIVE immediately before the commit, 0 dead** — using the repaired `search/repositories`
+gate, because `curl -sI https://github.com/...` is refused at this session's proxy (403). **The two non-GitHub
+rows above could NOT be verified at all** and are marked as reported.
+
+📌 **The substitute stack is complete and permissive at the library tier. What is missing is not a component —
+it is the WIRING, plus three jurisdiction-specific legal deliverables that no repository anywhere encodes.**

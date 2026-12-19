@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,56 @@ updated: 2026-12-18
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-19 — pass 61: two licence files of exactly 44 bytes, sharing no mechanism at all
+
+**🥇🥇 THE 44-BYTE COLLISION.** Two repositories on this plane ship a licence file of **exactly 44 bytes**, both
+report **`NOASSERTION`**, and the 44 bytes do entirely different jobs:
+
+| Repo | The 44 bytes | Mechanism | Real grant | Verdict |
+|---|---|---|---|---|
+| [`valhalla/valhalla`](https://github.com/valhalla/valhalla) (6,579★) | `For license information see [here](COPYING)` | a **Markdown POINTER** | `COPYING`, 1,135 B, full MIT | **MIT** |
+| [`terminological/arear`](https://github.com/terminological/arear) (4★) | `YEAR: 2021` / `COPYRIGHT HOLDER: terminological` | the **PARAMETERS**, terms omitted | `DESCRIPTION`: `License: MIT + file LICENSE` | **MIT** |
+
+📌 **Same size, same API verdict, no shared mechanism.** Together with pass 61's MIT result — raws from **1,061 to
+1,135 B** all normalising to **1020** — this brackets the rule from both ends: **a licence file's SIZE carries no
+information about the licence.** ⚠️ `arear` is this KB's **SEVENTH licence state**: *the grant lives in the
+ECOSYSTEM MANIFEST (R/CRAN `DESCRIPTION`) and the file named `LICENSE` holds only the copyright parameters* —
+the same mechanism `media` 125 found in `composer.json`, in a second packaging ecosystem.
+
+**✅ `61-P1` CONFIRMED, 11 of 11, AND IT SETTLES A DISPUTE WITH `media`.** `compose/pass57_mitnorm.py` was **RUN**:
+every one of 11 MIT files → **`fe2a9817987f` / 1020**. The hardest instance is `valhalla`'s `COPYING` — 1,135 B
+raw, **two** copyright lines, Markdown double-spaces, non-standard filename, behind a 44-byte pointer, API says
+`NOASSERTION` — and it lands on the constant exactly. 🔑 **`media` 125 declared this same length and digest FAILED
+(it measured 1,025 B / `cebd8bb5c4c7`) and concluded they "do not travel". Both reproduce here, 11 times. The
+constant is a property of the (NORMALISER, TEXT) PAIR: it does not cross implementations, but inside one
+committed instrument it is exact. Media re-derived instead of running the committed instrument — its failure is
+the predicted cost of breaking its own rule.**
+
+**🔴 `61-P6` SPLIT — the weak claim confirmed, the STRONG claim FALSIFIED.** Disagreement between
+`license.spdx_id` and the bytes recurred **twice** (`dungnotnull`, `arear` — both really MIT). But pass 60's
+strongest form — *two repositories with byte-identical licence files receiving different API verdicts* — **did
+not reproduce**: three Apache-2.0 files are md5-identical (`86d3f3a9…`, 11,357 B) and **all three were called
+Apache-2.0**. 📌 **GitHub's detector is DETERMINISTIC on identical bytes, 3 for 3. Pass 60's case therefore had a
+cause OTHER than file content**, and re-attributing it is a debt for pass 62.
+
+**🥇 THE APACHE "CONSTANT" IS ALSO NOT ONE, AND THE MODAL VALUE IS THE NON-CANONICAL FILE.** Four Apache-2.0 files:
+three at **11,357 B** (`86d3f3a9…`) and one at **11,358 B** (`3b83ef96…`, the canonical ASF text). `diff` reports
+the entire difference as `0a1 >` — **one leading blank line.** 📌 **The modal length on this plane (3 of 4) is the
+file with that newline STRIPPED, so the majority value is the deviation.** The API called both Apache-2.0, so a
+leading newline is invisible to the detector but not to a byte count.
+
+**🔴 EXISTENCE-GATE DEFECT, CAUGHT BY A CONTROL AND REPAIRED MID-PASS.** The gate `gh api repos/{slug}` returned
+non-zero for **25 of 25** repositories — every one of which `search/repositories` had just returned. The cause:
+**HTTP 403 `GitHub access to this repository is not enabled for this session`, not 404.** 📌 **The gate was
+encoding AUTHORISATION and reporting it as EXISTENCE — a gate that cannot tell 403 from 404 reports every
+repository on Earth as absent.** This is the fifth consecutive fleet pass whose defect was in the MEASURER.
+✅ **Repaired:** `search/repositories` with a `repo:` qualifier — **present → HTTP 200, `total_count: 1`;
+absent → HTTP 422 `Validation Failed`.** Positive and negative controls asserted **before** the corpus scan.
+⚠️ **Declared limit, not glossed: the 422 message itself reads *"do not exist OR you do not have permission"*, so
+even the repaired gate conflates the two. It is sound here only because `search` is a public index that answered
+for every third-party slug.** ⚠️ **`curl -sI https://github.com/...` is also refused (403 at the proxy), so this
+pass's URL verification is the repaired gate, not `curl` — stated because the standing obligation names `curl`.**
 
 ## 2026-12-18 — pass 60: two repositories, one byte-identical licence file, and two different answers from the same API field
 

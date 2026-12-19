@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2561,6 +2561,44 @@ number in this addendum: at $209 a visit, **the automation case is about VERIFIC
 Canada holding the craft-specific instrument on two consecutive planes, so **Canada being absent here is a
 finding about the search, not safely a finding about Canada.** Named next step: provincial employment-standards
 and consumer-protection codes, not more sector queries.
+
+#### Pass 61 (2026-12-19) — site selection: the region with free data, copyleft tools, and 50 municipal rulebooks
+
+🥇 **This is the only region on Earth where the DATA is free by statute.** US federal works are in the public
+domain by operation of law — no licence grant, no attribution requirement, no share-alike. **TIGER/Line
+shapefiles, the American Community Survey and the Census API** are therefore the cheapest trade-area inputs
+anywhere, and `data.gov` guidance additionally encourages agencies to publish new datasets under **CC0** to cover
+international use. 📌 **A trade-area model built on US census geography has NO data-licence cost. That is not true
+in any other region in this file.**
+
+🔴 **So in North America the binding constraint INVERTS to the CODE**, which is the opposite of what `61-P3`
+sealed. The free data must be processed with **Nominatim (GPL-3.0)**, **openrouteservice (GPL-3.0)**, **QGIS,
+PostGIS and pgRouting (GPL-2.0)**. For a cloud engagement this is benign — running a geocoder is not
+distributing it. 🔴 **For the on-premise or air-gapped delivery a US grocery or pharmacy chain actually asks
+for, it is the live issue of the engagement.**
+
+⚠️ **Derived federal products can carry other holders' restrictions and must be checked individually** — HUD's
+census-tract crosswalk ships under its own sublicence agreement citing **39 U.S.C. § 412** on address-derived
+data. **Public domain at the Bureau does not mean public domain downstream.**
+
+🔴 **There is no federal retail-siting instrument, and the gap is not a convenience.** Siting is governed by
+**municipal zoning**, so the compliance surface is thousands of local rulebooks with no common schema — the same
+jurisdiction-shredding `media` 125 measured on county food permits. 📌 **Reported, not verified: an NRF post
+names the *Great American Artificial Intelligence Act*, executive action under *America's AI Action Plan* and
+state-level AI bills as live in 2026, but gives no status for any of them. Treated as reported throughout.**
+
+**Market, this region:** USD 5.90–6.43 bn for AI in American retail depending on source (≈39.4 % of the global
+total). **Players:** Amazon, Walmart, Target drive adoption; Amazon Ads + Walmart Connect take 89.5 % of
+incremental retail-media spend. Survey evidence says agentic AI is still early and **retailers may overestimate
+its impact** — useful in a pitch that promises measurement rather than transformation.
+
+**The sale here:** the model is commodity and the data is free, so **sell the WIRING and the on-prem licence
+position.** A studio that arrives with an isochrone→Huff→ranked-candidates pipeline already assembled, and a
+defensible answer on GPL in an air-gapped deployment, is selling the two things the client cannot download.
+
+🔴 **Declared gap:** no Canadian or Mexican federal instrument was located for this region; nothing was found on
+**LEHD/LODES** workplace-area terms specifically, which is the dataset a daytime-population trade area needs.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5441,6 +5479,47 @@ so **every clause of SUP 2.4 above is reported, not verified against the Handboo
 than anywhere else in this file because the finding IS the clause. **No continental-European mystery-shopping
 instrument located** — the FCA is the only named one, and whether BaFin, AMF or CONSOB hold analogues is
 **unmeasured, not absent**. Named next step: national conduct-of-business rulebooks, not sector queries.
+
+#### Pass 61 (2026-12-19) — site selection: the region that regulates siting DIRECTLY, and a 1,000 m² trigger
+
+🥇 **France regulates retail site selection BY NAME — this is what falsified `61-P4`.** The **CDAC**
+(*Commission départementale d'aménagement commercial*) issues an **autorisation d'exploitation commerciale**, and
+it is a retail-specific regime, not generic zoning:
+
+| Parameter | Value |
+|---|---|
+| Trigger — new store | **1,000 m²** of sales floor |
+| Trigger — extension of a complex | **1,000 m²** and above |
+| Trigger — change of activity | **2,000 m²**, or **1,000 m²** if food-led |
+| Drive-throughs | **included** |
+| Decision deadline | **2 months** from a complete filing |
+| Legal basis | **Pinel law (2014)** + its **2015 decree** |
+
+📌 **A site-selection product for France must model the THRESHOLD, not just the catchment.** The question is not
+"where is demand" but "where is demand below 1,000 m² of required floor, or where is the authorisation winnable" —
+a constrained optimisation, not a ranking. 🔴 **No open-source tool anywhere encodes CDAC criteria.**
+
+**The AI regime is the other instrument, and it is live.** The **EU AI Act** begins enforcing key provisions on
+**2 August 2026**, including transparency obligations for AI-generated and AI-manipulated content — and the
+coverage reaches **UK retailers serving EU customers**. ⚠️ Reported from trade press; the primary text was not
+reachable from this session.
+
+**Adoption, this region:** European retailers are moving pilots to production across pricing, forecasting and CX,
+but unevenly — large retailers with real data infrastructure move; smaller firms stall on integration and
+capital. **56 % of European consumers have used AI to shop at least once** (Deloitte). A TCS figure of **24 %
+using AI for autonomous decision-making** is global, not EMEA, and is labelled as such.
+
+**The sale here:** EMEA is the region where the deliverable is **a dossier, not a dashboard**. Price the CDAC
+authorisation workflow as a legal-engineering deliverable, with the catchment model as its evidence base.
+**Second sale:** AI Act transparency compliance on any generated content in the siting pack.
+
+🔴 **Declared gaps, not filled:** no instrument located for **Germany, Spain, Italy, the Nordics, Poland or the
+UK** — France is this pass's only verified EMEA siting regime, and a four-country monoculture is not a region.
+No national address or census licence terms were resolved for any EMEA country, which is exactly the data layer
+the US gets free. One EMEA artefact surfaced and is recorded for its date only:
+[`MidoriMacbook/geomarketing-lipetsk`](https://github.com/MidoriMacbook/geomarketing-lipetsk) — 2★, **pushed
+2026-12-18, one day old**, Russia, no licence, no description.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -8194,6 +8273,59 @@ brake. Singapore's posture is **voluntary, accountability-based AI governance** 
 🔴 **Informed gaps.** **No ASIC material located** — searched explicitly alongside the FCA and returned nothing,
 so **Australia's posture is unmeasured, not absent.** **No China, Japan or Korea AI-retail regulatory detail
 surfaced.** **The MAS exercise is undated.** No primary text read in any APAC jurisdiction.
+
+#### Pass 61 (2026-12-19) — site selection: the region that does NOT ask permission, and a vocabulary GitHub cannot index
+
+🥇 **Japan regulates retail siting by name, and with the OPPOSITE instrument to France.** The
+**大規模小売店舗立地法** (*Act on Measures by Large-Scale Retail Stores for Preservation of Living Environment*,
+"Large-Scale Retail Stores Location Law") requires **notification, not authorisation**:
+
+| Parameter | Value |
+|---|---|
+| Instrument | **Notification** to the prefecture before establishing a large store |
+| Standstill | 🔴 **8 MONTHS** — the store may not open until eight months after the notification date |
+| Public process | Residents and local government file **written opinions**; the operator must then notify whether it will alter the plan or report that it will not |
+| Municipal example | Funabashi City (page updated **2026-04-01**): notification open to public inspection for **4 months** from public notice; city opinion window **1 month** |
+| Penalty | Civil fine up to **¥200,000** (Article 21) for failing to notify or filing falsely |
+
+📌 **France decides; Japan delays.** Same policy goal, opposite machinery, and **completely different software**:
+France needs a dossier arguing against commission criteria; Japan needs an **eight-month-early impact projection
+of traffic, noise and waste**. 🔑 **An engagement scoped as "site selection" in Japan is mis-scoped — the
+deliverable is a living-environment filing, and the catchment model is the smaller half of it.**
+
+### 🔴 THE REGION THIS PASS COULD NOT CENSUS ON ITS OWN TERMS, AND SAYS SO
+
+The APAC trade-area concept is **lexicalised**: **商圈** (*shangquan*) is ONE word where English needs two, and
+**立地** (*ritchi*) is the standard term for site evaluation. **GitHub's index cannot be phrase-gated in CJK,
+because there is no concatenated control — there were never any spaces to remove.** Measured: `商圈` in
+name+description returns **381**, topped by a personal book list, an x86 tutorial and an anti-propaganda archive
+(`电商` supplies 商, `朋友圈` supplies 圈). `立地` returns **3,725**, topped by an AI model gateway (via 本地).
+
+⚠️ **Consequence stated rather than hidden: the APAC artefact census on this plane is INCOMPLETE, and the
+Latin-script result is NOT reported as regional coverage.** The single APAC artefact located — through an
+**English** query — is
+[`jiaweitang701111-cpu/retail-trade-area-logistics`](https://github.com/jiaweitang701111-cpu/retail-trade-area-logistics):
+**0★, pushed 2026-11-19, no licence**, described in Traditional Chinese as
+*零售管理｜商圈調查、立地評估與物流策略* — "retail management | trade-area survey, site evaluation and logistics
+strategy". 📌 **It names all three concepts — 商圈, 立地, logistics — in one title, which is itself the finding:
+APAC treats trade area, site evaluation and distribution as ONE discipline, where the Anglophone repos treat them
+as three.**
+
+**Adoption, this region:** Deloitte reports nine in ten retail executives expecting AI to be used more than
+traditional search by 2026 (survey base: 185 consumer-sector respondents across Australia, India, Japan,
+Singapore). KPMG Singapore: **38 % of APAC consumers already use AI to shop; 59 % open to buying through AI.**
+Barriers are fragmented omnichannel data and an applied-retail-AI talent gap. **Bain's NRF APAC 2026 conclusion
+is the usable one: the technology is ready, the organisations are not.**
+
+**Regulation beyond siting:** Singapore is the clearest case and it is deliberately **non-prescriptive** —
+accountability-based, voluntary AI governance rather than statute, with IMDA and Enterprise Singapore funding SME
+adoption through Advanced Digital Solutions (Omnichannel Retail Management). **Players:** Alibaba, Lazada and
+super-apps such as Grab lead agentic commerce.
+
+🔴 **Declared gaps:** **no China, Korea, India or Australia siting instrument located.** `th`, `vi`, `hi` and `tl`
+remain unprobed — **the third consecutive fleet pass owing the same four languages.** No APAC regulator was found
+publishing machine-readable store-location or catchment data.
+
 ### LATAM
 
 - 🎯 **The clearest, best-evidenced opportunity in this file.** An April 2026 scan of **75 LATAM e-commerce
@@ -11214,6 +11346,47 @@ English-language trade press covering "LATAM retail AI" is Mexico City-based, an
 national press of Brazil, Colombia, Chile and Argentina directly, by name, in Portuguese and Spanish.** Also:
 **no Brazilian or LATAM-wide AI-retail regulation located**, no primary text read, and **no Brazilian on-plane
 repository found** despite `avaliacao de atendimento` returning 6.
+
+#### Pass 61 (2026-12-19) — site selection: the region where the binding constraint is not a licence at all
+
+🥇 **Neither `61-P3`'s data licence nor a code licence binds in LATAM. A LAND-USE CERTIFICATE binds**, and it is
+an administrative permit, not an intellectual-property instrument:
+
+| Country | Instrument | The actual bottleneck |
+|---|---|---|
+| **Mexico** | **licencia de funcionamiento**, gated by a **uso de suelo** certificate | 🔴 **A compatible land-use certificate is practically always a prerequisite — without it the licence does not proceed. Reported as the most common stumbling block: land use, not the business paperwork.** Low-risk activities file a notice through **SARE**; activities with neighbourhood or zonal impact need a full permit |
+| **Brazil** | **alvará de funcionamento**, preceded in many municipalities by an **Alvará de Localização** / viability check | 🔴 **Zoning compatibility is verified against the activity's CNAE code AT THE ADDRESS, and the guidance is to confirm it BEFORE signing a lease.** Physical premises additionally need **AVCB** (fire) and **Vigilância Sanitária** (health) clearances |
+
+📌 **This re-frames the whole engagement for the region. In France the question is "will the commission approve
+1,400 m²?"; in Japan "what do we project for traffic in eight months?"; in Mexico and Brazil it is "is this CNAE
+or this activity even permitted at this lot, and will the municipality say so before the lease is signed?"**
+🔑 **That is a DATA problem a studio can actually solve — municipal land-use zoning is the missing layer, and it
+is the one layer that determines whether a ranked candidate is a candidate at all.** 🔴 **Nothing open source
+encodes LATAM municipal zoning in any country.**
+
+**Adoption, this region:** **42 % of Mexican consumers now use AI assistants when shopping, up from 15 % a year
+earlier** (Adyen Retail Report 2026) — the steepest single-year consumer shift in any region in this file.
+Against that: **38 % of Latin American companies have implemented generative AI but only 23 % generate measurable
+economic value**, and a Google Cloud / R/GA study found **80 % of major LATAM e-commerce platforms show critical
+deficiencies in technical performance and AI adoption**. 📌 **Demand has outrun capability, which is the
+consultancy's case stated in the client's own numbers.**
+
+**Players:** Walmart (with OpenAI) and Alibaba have launched AI-first shopping modes; **Stripe** frames
+agent-driven payments as a channel; **Visa's Trusted Agent Protocol (TAP)** is the payment-side safeguard. FEMSA
+is the named regional retailer showing AI-attributed gains.
+
+**One live LATAM artefact, recorded with its licence:**
+[`johnny4young/puntovivo`](https://github.com/johnny4young/puntovivo) — 7★, 🔴 **AGPL-3.0**, **pushed 2026-12-19
+(today)**, *"Point of sale for Latin American retail, starting with Colombia. Checkout, cash sessions, per-site…"*
+⚠️ **AGPL is the one licence on this plane a studio genuinely cannot build a hosted client product on without
+releasing source. Flagged, not recommended.**
+
+🔴 **Declared gaps:** **no Argentina, Chile, Peru or Colombia siting instrument located** — this pass verified
+two countries and will not call two countries a region. No LATAM census or address dataset terms were resolved.
+**Portuguese and Spanish plane vocabulary was NOT phrase-gated this pass** (`área de influência`,
+`zona de influencia`, `geomercadeo`); the one Spanish-language probe attempted was malformed and is reported in
+`agents/trending.md` as such rather than as a result.
+
 ## Globant positioning
 
 1. **Lead with protocol reachability, not models.** The scarce skill is making a retailer's catalogue and
