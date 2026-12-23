@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -9710,3 +9710,104 @@ EMEA is not a nice-to-have** — this KB has already censused the accessibility 
 committed normaliser's copyright regex is anchored on `\d{4}`. **The licence is plain MIT; the instrument is what
 deviates.** Controls run: dedenting changed nothing (whitespace is already handled); inserting a year moved it to
 1019. **Do not record this repo as non-MIT.**
+
+## Pass 63 (2026-12-23) — recipes for the shop-trading-hours plane: one copyleft trap to route around, four jurisdiction shapes to model, zero agents to adopt
+
+**Noise series #219.** Every repository named below is **verified LIVE this pass** by `git ls-remote` and every
+licence was **read from bytes**. Nothing here is adopted on the strength of an API licence field.
+
+## Pattern P63-1 — "Swap the parser, keep the grammar: the one-row decision that removes the LGPL from the build"
+
+**The problem.** The plane has exactly one specification — OSM's `opening_hours` grammar — and its reference
+implementation, [`opening-hours/opening_hours.js`](https://github.com/opening-hours/opening_hours.js), is
+**`LGPL-3.0-only`, declared in `package.json`, with no licence file to trigger any scanner.** On a Node or
+TypeScript platform (**Medusa**, **Saleor**'s storefront) `npm install opening_hours` is the obvious first move
+and attaches a copyleft obligation invisibly.
+
+**The recipe.**
+1. **Choose the JVM for the rules service** and take
+   [`simonpoole/OpeningHoursParser`](https://github.com/simonpoole/OpeningHoursParser) — **MIT**
+   (`LICENCE.txt`, canonical `fe2a9817987f`/1020), the **same grammar**, written for the same tags.
+2. If the platform must be PHP, use [`spatie/opening-hours`](https://github.com/spatie/opening-hours) (**MIT**,
+   1,715★, active) for declared-hours modelling and
+   [`kylekatarnls/business-time`](https://github.com/kylekatarnls/business-time) (**MIT**) for business-day
+   arithmetic. Neither parses the OSM grammar — **accept that and keep the grammar on the JVM side.**
+3. If `opening_hours.js` is genuinely required — it is the most complete implementation — **put it behind a
+   network boundary as a separate service**, never link it into the deliverable.
+4. **Run `compose/pass63_mdnorm.py` over every licence file in the tree before the first commit**, and run
+   `compose/pass57_mitnorm.py` beside it. Disagreement between the two means Markdown, not a different licence.
+
+**Why it is a pattern and not a preference:** the platform choice and the parser choice are made by different
+people about a week apart, and **only their combination is licence-relevant.** Write it into the architecture
+decision record on day one.
+
+## Pattern P63-2 — "Model the four shapes, because 'trading hours' is four different data models wearing one name"
+
+Measured this pass, each shape is a real jurisdiction and each breaks a naive `is_open` boolean:
+
+| Shape | Jurisdiction measured | What the schema must carry |
+|---|---|---|
+| **Volatile enumeration** | **Poland**, Act of 10 Jan 2018 — 8 trading Sundays in 2026, re-set annually, 32 exemptions | A dated list with a **validity year** and an exemption predicate — *not* a weekday rule |
+| **Trade-class discriminator** | **Germany**, draft of 1 Jul 2026 — bakeries 8 h, libraries 6 h, neighbours 0 h | Permission keyed to **store class × hours-per-day**, not to premises |
+| **Floor-area threshold** | **UK**, Sunday Trading Act 1994; **Japan**, Location Act (large-scale stores) | A **size** attribute that flips the regime |
+| **Statutory clock** | **Australia (WA)** — Sunday 11:00→08:00 proposed, 17:00 close retained | **Open and close as independent fields**, so a pending amendment to one end is representable |
+
+**The recipe.** One table, four nullable shape columns, a `jurisdiction` key, an `effective_from` / `effective_to`
+pair on **every row**, and a `source_url` plus `verified_on` on every row. 🔴 **The `effective_from` column is
+not optional bookkeeping: Germany's change is reported for 1 January 2027 and Poland's list changes every
+January.** A table without validity dates is wrong within weeks of delivery, by construction.
+
+## Pattern P63-3 — "Sell Chile as a WORKFORCE product, because its statute binds the employment relationship"
+
+**The finding this is built on:** Chile's **Ley 19.973** makes five of 2026's sixteen holidays
+**`feriados irrenunciables`** — unwaivable *for the worker*. Germany and Poland restrict **the premises**; Chile
+protects **the person**.
+
+**The recipe.**
+1. For NA/EMEA/APAC, the deliverable is a **store-hours compliance service** keyed to premises and calendar.
+2. For LATAM, build the same parser into a **workforce-scheduling compliance layer** keyed to **worker, contract
+   and consent** — the rule is violated by a *roster*, not by an open door.
+3. Reuse the parser, **replace the entity model.** Do not ship the EMEA data model into a Chilean engagement; it
+   models the wrong object and will pass its own tests while being legally irrelevant.
+4. Pair it with the region's measured conditions: **42 % of Mexican consumers now shop with AI assistants (up
+   from 15 %)** while **80 % of major LatAm e-commerce platforms show critical technical deficiencies** — so the
+   engagement is **remediation with a compliance hook**, which is an easier sale than greenfield.
+
+## Pattern P63-4 — "Audit the licence before the pitch, with the FIVE defects this plane actually contains"
+
+Not a generic warning — these are the five measured here, in one census of 21 licence artefacts:
+
+1. **Grant in `package.json` only, no licence file, and COPYLEFT** — `opening_hours.js`, `LGPL-3.0-only`.
+2. **Grant in `package.json` only, no licence file, and PERMISSIVE** — `zgsrc/fincal`, `ISC`.
+   📌 **1 and 2 together prove `63-R2`: a missing licence file carries no prior at all.**
+3. **Grant in a British-spelled `LICENCE.txt`, SPDX id in `build.gradle`** — `simonpoole/OpeningHoursParser`, MIT.
+4. **Grant in a non-standard `LICENSE-APACHE`** — `kovagent/hourskit`, Apache-2.0, 11,298 B.
+5. **A `LICENSE.md` that grants nothing** — `visa/trusted-agent-protocol`, 398 B incorporating Visa's Terms of
+   Use by reference. **Bytes stable, terms not. Unvendorable. Passes any "is there a LICENSE file" check.**
+
+**The recipe.** Probe **at least** `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `LICENCE.txt`, `COPYING`,
+`LICENSE-APACHE` **and** `package.json` / `pom.xml` / `build.gradle` / `pyproject.toml`, on the **measured
+`default_branch`** resolved by `git ls-remote --symref`. Then **read the first file that contains a GRANT, not
+the first file that EXISTS** (`media` `126-R2`). Then word-anchor the licence token: 🔴 **unanchored
+case-insensitive `mit` scores 12 inside Apache-2.0's own text, carried by `submitted` ×4 and `limited` ×4 — in
+LOWER case.** `media` 126 prescribed case-sensitivity for this defect; **measured here, case-sensitivity does
+nothing and the word boundary does all of the work.**
+
+## Pattern P63-5 — "Build the Polish calendar service, because thirteen people have already proved the demand"
+
+**The evidence.** `"niedziela handlowa"` returns **13 repositories**, all answering the same question, **max 2★,
+9 of 13 with no licence**, the newest **pushed on the day of this pass**. Thirteen independent implementations
+and **no library** is the clearest demand signal on the plane.
+
+**The recipe.**
+1. Publish a **permissively licensed** (MIT) trading-calendar service for Poland: the statutory Sunday list with
+   `effective_from`, the 32 exemption classes as predicates, and a dated `source_url` per row.
+2. Model Germany beside it with the **trade-class** discriminator from `P63-2`, ready for the reported
+   1 January 2027 change.
+3. Expose it over **UCP/ACP** — [`Universal-Commerce-Protocol/ucp`](https://github.com/Universal-Commerce-Protocol/ucp)
+   (3,570★ Apache-2.0) and
+   [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce)
+   (93★ Apache-2.0, implements **both** protocols) — so an agent can ask *"may this merchant sell right now?"*
+   🔴 **This is the plane's only genuine agent opportunity, and it exists because the agent layer is EMPTY, not
+   because it is crowded.**
+4. 🔴 **Do not adopt any of the 13 Polish repositories.** 9 carry no grant; the data, not the code, is the asset.

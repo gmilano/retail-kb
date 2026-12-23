@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -10,6 +10,60 @@ updated: 2026-12-19
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-23 — pass 63: a specification with no licence file, and the phrase gate that diverged 55-fold
+
+**Plane:** shop trading hours. Infrastructure, parser and protocol layer; the (empty) agent layer is in
+`agents/trending.md`. **Noise series #219.**
+
+### Pushed within 7 days of this pass
+
+| Repo | Stars | Branch | Licence FROM BYTES | Pushed |
+|---|---|---|---|---|
+| [`krzsztfwtk/niedziela-handlowa`](https://github.com/krzsztfwtk/niedziela-handlowa) | 2 | `main` | **no licence file** | **2026-12-23** |
+| [`Universal-Commerce-Protocol/ucp`](https://github.com/Universal-Commerce-Protocol/ucp) | 3,570 | — | **Apache-2.0** | 2026-12-22 |
+| [`sthamann/awesome-agentic-commerce`](https://github.com/sthamann/awesome-agentic-commerce) | 131 | — | **CC0-1.0** | 2026-12-22 |
+| [`devlab-group/agent-commerce`](https://github.com/devlab-group/agent-commerce) | 86 | `master` | **Apache-2.0**, 11,358 B | 2026-12-18 |
+| [`spatie/opening-hours`](https://github.com/spatie/opening-hours) | 1,715 | `master` | **MIT** via `LICENSE.md`, 1,124 B raw, **canonical only after markdown normalisation** | 2026-12-17 |
+| [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | 93 | — | **Apache-2.0** | 2026-12-16 |
+| [`kylekatarnls/business-time`](https://github.com/kylekatarnls/business-time) | 317 | `master` | **MIT**, canonical `fe2a9817987f`/1020 | 2026-11-14 |
+
+### 🥇 The phrase gate, measured — and `63-P2` won by 27×
+
+| Query | Repositories |
+|---|---|
+| `trading hours` **unquoted** | **6,133** |
+| `"trading hours"` **quoted** | **110** |
+| **divergence** | **55.8×** — the prediction required only > 2× |
+| `opening hours` unquoted | 1,634 |
+| `"opening hours"` quoted | 1,350 |
+| **divergence** | **1.21×** |
+
+🔴 **The same grammatical form diverges 55.8× for one phrase and 1.21× for the other, and the reason is not
+grammar.** `trading` is a huge independent term in a *different industry*; `opening` is not a domain word
+anywhere. ⇒ **the phrase gate does not measure how "phrasal" a term is — it measures whether the term's
+COMPONENT WORDS have a large life of their own elsewhere.** 14 of the top 15 quoted `"trading hours"` repositories
+are **securities market-session code**; the 15th is a cafe sales analysis. **The retail sense of this plane's own
+name is a rounding error inside the securities sense.**
+
+🔴 **And the collision reproduced on a channel the prediction never named:** a web search for *retail* store
+opening-hours regulation in Japan, Thailand and the Philippines returned **IOSCO, CME, Maybank and the Stock
+Exchange of Thailand** — exchange session hours, not shop hours. **Same homonym, different medium, and the
+prediction had only wagered on GitHub.**
+
+### Statutory instruments, censused as exact phrases
+
+`"Ladenschlussgesetz"` **0** · `"Sunday Trading Act"` **0** · `"shop trading hours act"` **0** ·
+`"trading hours act"` **0** · `"feriados irrenunciables"` **0** · **`"niedziela handlowa"` 13** ·
+`"niedziele handlowe"` 9 · `"zakaz handlu"` 1 · `"shop trading hours"` **0** · `"sunday trading"` **1, and it is
+a homonym** (`rpadnis/Sunday`, 0★, *"Sunday trade analysis"* — securities).
+
+📌 **`"horario comercial"` returned 39, and reading the top 10 demoted all 10**: Kubernetes off-hours autoscaling,
+SLA business-hours calculators, helpdesk ticket windows, and one job advertisement. **Zero implement a trading
+rule.** 🔴 **A second defect in that probe, declared: it was pre-registered as a SPANISH probe and 7 of the 10
+hits are PORTUGUESE.** The two languages share the phrase; the census silently became Brazilian. **A probe token
+valid in two languages measures their union, and the pass that wrote it down thought it had measured one.**
+
+---
 ## 2026-12-19 — pass 62: three platform pushes in 48 hours, and the star ranking of the tier is close to the inverse of its licence ranking
 
 **Plane:** cash acceptance. Infrastructure and platform layer; the agent layer is in `agents/trending.md`.

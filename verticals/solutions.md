@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -3198,3 +3198,64 @@ count — which is precisely why `compose/patterns.md` pass 62 wires those two t
   applied to tender.
 - `ofbiz.apache.org` and vendor platform sites were **not re-checked this pass**; the platform tier here is
   GitHub-measured only.
+
+## Pass 63 (2026-12-23) — the platforms that could carry a trading-hours rule, and the parameter not one of them models
+
+**Noise series #219.** Every repository below verified **LIVE this pass** by `git ls-remote`; licences carried
+from the byte-level reads of passes 57–62 are marked as such rather than re-asserted as new measurements.
+
+### The platform tier — all nine verified live, 2026-12-23
+
+| Platform | Repo | Licence | Layer it occupies for this plane |
+|---|---|---|---|
+| **Odoo** | [`odoo/odoo`](https://github.com/odoo/odoo) | LGPL-3.0 (community edition) | ERP + POS + e-commerce. The widest surface; the copyleft is on the **server**, which is the reason the agent layer sits beside it, not inside it. |
+| **ERPNext** | [`frappe/erpnext`](https://github.com/frappe/erpnext) | GPL-3.0 (🔴 **pass 62 measured NO licence file at six probed names**) | ERP + retail. Large, active, and its licence is declared outside a licence file — the same defect class this pass measured four more times. |
+| **Apache OFBiz** | [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | 🥇 **The only full ERP/CRM/e-commerce suite on the plane under a permissive licence.** The default answer when a deliverable must be white-labelled. |
+| **Saleor** | [`saleor/saleor`](https://github.com/saleor/saleor) | **BSD-3-Clause** | Headless commerce API. Permissive; a natural host for a rules service. |
+| **Spree** | [`spree/spree`](https://github.com/spree/spree) | **BSD-3-Clause** | Rails commerce. Permissive. |
+| **Medusa** | [`medusajs/medusa`](https://github.com/medusajs/medusa) | **MIT** | Headless commerce, TypeScript — the same runtime as `opening_hours.js`, which matters for the licence trap below. |
+| **Sylius** | [`Sylius/Sylius`](https://github.com/Sylius/Sylius) | **MIT** (pass 62: canonical, **no title line**) | Symfony commerce; PHP, so `spatie/opening-hours` drops straight in. |
+| **openSourcePOS** | [`opensourcepos/opensourcepos`](https://github.com/opensourcepos/opensourcepos) | 🔴 **MIT + appended footer clause (pass 62)** — **cannot be white-labelled** | The largest open POS on GitHub, and still the one you cannot rebrand. |
+| **Open Mercato** | [`open-mercato/open-mercato`](https://github.com/open-mercato/open-mercato) | **MIT**, canonical `fe2a9817987f`/1020 | **NEW this pass.** Self-hosted "AI-native CRM/ERP foundation" — young and unproven, but permissive and purpose-built for an agent layer. |
+
+### 🔴 The parameter none of them models, stated precisely
+
+Every platform above can store **when a store says it is open**. Not one models **when a store is permitted to
+be open**. The two differ on exactly the cases that carry the penalty:
+
+1. **A date that moves annually** — Poland's eight trading Sundays, re-set each year by statute.
+2. **A rule keyed to STORE CLASS, not store** — Germany's draft would let a *bakery* open 8 h on a Sunday and a
+   *library* 6 h, while the shop next door stays shut. The discriminator is the trade, not the premises.
+3. **A rule keyed to FLOOR AREA** — the UK's Sunday Trading Act 1994 binds large stores and exempts small ones;
+   Japan's Location Act attaches its notification duty to *large-scale* stores specifically.
+4. **A clock written into the statute** — Western Australia's metropolitan Sunday rules run to a statutory
+   opening time, and the reform bill before the WA parliament moves that time from 11:00 to 08:00 while leaving
+   the 17:00 close alone. **A platform with an `is_open` boolean cannot represent a pending amendment to one end
+   of a range.**
+
+📌 **Pass 62 recorded the identical shape on cash acceptance: "no platform ships a jurisdiction rules table for
+payments."** This pass measures it again on hours, which makes it **the second plane in a row where the platform
+tier models the MERCHANT'S INTENT and the law constrains the MERCHANT'S PERMISSION.** The tax-rate /
+place-of-supply plane (pass 39) remains the only plane in this KB where such tables actually exist — so **the
+pattern is proven and still unapplied, now against two planes instead of one.**
+
+### 🔴 The licence trap this plane adds to the platform choice, which is new
+
+`opening_hours.js` is **LGPL-3.0-only** and it is a **JavaScript/TypeScript** package. The permissive platforms
+most likely to be chosen for an agent build — **Medusa (MIT)** and **Saleor (BSD-3-Clause, Python core with a
+TS storefront)** — are exactly the runtimes where an `npm install` of the plane's reference parser is the
+obvious first move, and where the LGPL obligation attaches **with no licence file anywhere in the dependency
+tree to trigger a scanner.**
+
+⇒ **The platform decision and the parser decision are coupled on this plane, and they are usually made by
+different people a week apart.** On the JVM, `simonpoole/OpeningHoursParser` gives the same grammar under MIT and
+the problem disappears. **That is the single most actionable sentence in this section.**
+
+### Gaps declared, so silence is not mistaken for coverage
+
+- **`odoo.com`, `erpnext.com`, `ofbiz.apache.org` and every vendor platform site were NOT re-checked this pass**
+  — the platform tier here is GitHub-measured only. Licences marked *(pass 62)* are carried, not re-read.
+- **No platform's trading-hours handling was read in its SOURCE.** The claim above is that none *ships a
+  jurisdiction rules table*, measured from documentation and repository search; it is **not** a claim that no
+  module anywhere implements one. Two targeted searches for an Odoo opening-hours module returned **0**.
+- **The Odoo and ERPNext licences were not re-read from bytes this pass** and are carried from earlier passes.

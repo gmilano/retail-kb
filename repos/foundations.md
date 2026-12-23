@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -6156,3 +6156,78 @@ repositories. "Permissive" and "maintained" are different properties and only th
 | `cash rounding currency` | **2 repositories**, one of which is a stray HTML file |
 | `"cash acceptance"` (quoted) | **1 repository**, 0★, dormant since 2023, a literature review |
 | An open-source implementation of **any** statutory cash ceiling (NY $20, Sweden SEK 5,920/25 coins, Australia AUD 500/07:00–21:00, Norway NOK 20,000) | **None found in any region.** The rules exist in law and in no repository measured. |
+
+## Pass 63 (2026-12-23) — foundations for shop trading hours, and the one jurisdiction on Earth whose statute generated code
+
+**Noise series #219.** Standing obligation #4 (*read the licence bytes on the measured `default_branch`; the API
+field is wrong in BOTH directions*) was honoured on **21 licence artefacts** this pass and paid four times.
+
+### Layer 1 — the schedule grammar you should not rewrite
+
+| Repo | Licence FROM BYTES | Branch | Layer verdict |
+|---|---|---|---|
+| [`opening-hours/opening_hours.js`](https://github.com/opening-hours/opening_hours.js) | 🔴 **LGPL-3.0-only**, `package.json` only | `main` | **The specification's reference parser. Do not link it — call it across a process boundary or reimplement the grammar.** |
+| [`simonpoole/OpeningHoursParser`](https://github.com/simonpoole/OpeningHoursParser) | **MIT**, `LICENCE.txt`, canonical `fe2a9817987f`/1020 | `master` | 🥇 **The permissive substitute for the above.** Same grammar, MIT, JVM. This single row is the most valuable finding of the pass for a build. |
+| [`spatie/opening-hours`](https://github.com/spatie/opening-hours) | **MIT**, canonical after markdown normalisation | `master` | PHP. Declared-hours modelling with exceptions. Active (2026-12-17). |
+| [`kylekatarnls/business-time`](https://github.com/kylekatarnls/business-time) | **MIT**, canonical `fe2a9817987f`/1020 | `master` | PHP/Carbon. Business-day arithmetic that a trading-hours rule needs anyway. |
+| [`arteria/django-openinghours`](https://github.com/arteria/django-openinghours) | **MIT**, canonical `fe2a9817987f`/1020 | `master` | Python/Django. Dormant since 2022 — usable as a schema reference, not as a dependency. |
+
+### Layer 2 — the agentic-commerce substrate this plane will have to answer to
+
+| Repo | Stars | Licence FROM BYTES | Pushed | Note |
+|---|---|---|---|---|
+| [`Universal-Commerce-Protocol/ucp`](https://github.com/Universal-Commerce-Protocol/ucp) | 3,570 | **Apache-2.0** | 2026-12-22 | UCP specification. The largest artefact in agentic commerce by stars. |
+| [`agentic-commerce-protocol/agentic-commerce-protocol`](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | 1,621 | **Apache-2.0** | 2026-07-18 | ACP interaction model + open spec. **Pushed 5 months ago — the spec is not moving as fast as the ecosystem round it.** |
+| [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | 93 | **Apache-2.0** | 2026-12-16 | Reference implementation of **both** ACP and UCP with merchant control retained. |
+| [`Shopify/ucp-cli`](https://github.com/Shopify/ucp-cli) | 85 | **MIT**, canonical `fe2a9817987f`/1020, **no title line** | 2026-11-09 | A shopping skill for AI agents over UCP. First-party, permissive. |
+| [`forter/trusted-agentic-commerce-protocol`](https://github.com/forter/trusted-agentic-commerce-protocol) | 180 | **MIT** | 2026-12-02 | Agent↔merchant authentication and payload encryption. |
+| [`devlab-group/agent-commerce`](https://github.com/devlab-group/agent-commerce) | 86 | **Apache-2.0**, 11,358 B | 2026-12-18 | Self-hosted non-custodial gateway in front of an existing API. |
+| [`visa/trusted-agent-protocol`](https://github.com/visa/trusted-agent-protocol) | 229 | 🔴 **NO GRANT** — 398 B pointing at Visa's ToU | 2025-10-28 | **Readable, not usable.** See `agents/top.md` pass 63. |
+
+🔴 **Negative controls, so the verification is falsifiable:** `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce-Hours`,
+`spatie/sunday-trading-hours` and `apache/ofbiz-trading-hours` were each probed with `git ls-remote` and are each
+**DEAD**, as they must be. 🥇 **And the control earned its place: `NVIDIA/Retail-Agentic-Commerce` and
+`nvidia/retail-agentic-commerce` — the two spellings a writer would guess from the project's own name — are BOTH
+DEAD. The live path is `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`.** A plausible org name is not a repository.
+
+### 🥇🥇 Layer 3 — THE FINDING: the only shop-trading-hours statute on Earth with real code behind it is Poland's
+
+Six statutory instrument names were censused as exact phrases. **Five returned ZERO repositories:**
+
+| Instrument (exact-phrase query) | Repositories | Jurisdiction |
+|---|---|---|
+| `"Ladenschlussgesetz"` | **0** | Germany (federal shop-closing act) |
+| `"Sunday Trading Act"` | **0** | United Kingdom (1994, England & Wales) |
+| `"shop trading hours act"` | **0** | Australia / South Australia (1977) |
+| `"trading hours act"` | **0** | generic |
+| `"feriados irrenunciables"` | **0** | Chile (Ley 19.973) |
+| **`"niedziela handlowa"`** | **13** | **Poland (Act of 10 January 2018)** |
+
+And all thirteen Polish repositories answer **the same single question** — *"Czy dzisiaj jest niedziela
+handlowa?"*, "is today a trading Sunday?":
+
+| Repo | Stars | Licence | Pushed |
+|---|---|---|---|
+| [`krzsztfwtk/niedziela-handlowa`](https://github.com/krzsztfwtk/niedziela-handlowa) | 2 | **none** | **2026-12-23 — TODAY** |
+| [`KarolAntczak/niedziela`](https://github.com/KarolAntczak/niedziela) | 1 | **Apache-2.0** | 2019-02-17 |
+| [`kamijar20031/Niedziele-Handlowe`](https://github.com/kamijar20031/Niedziele-Handlowe) | 1 | **none** | 2026-04-15 |
+| [`erratinsilentio/Niedziela-Handlowa`](https://github.com/erratinsilentio/Niedziela-Handlowa) | 0 | **MIT** | 2024-11-10 |
+| [`lury/niedziela_handlowa`](https://github.com/lury/niedziela_handlowa) | 0 | **MIT** | 2018-08-04 |
+| [`jkawczynski/czyhandlowa`](https://github.com/jkawczynski/czyhandlowa) | 0 | **none** | 2023-05-01 |
+| [`Flexicon/czy-to-niedziela-handlowa`](https://github.com/Flexicon/czy-to-niedziela-handlowa) | 0 | **none** | 2026-03-29 |
+| [`47FR/czydzishandlowa-`](https://github.com/47FR/czydzishandlowa-) | 0 | **none** | 2026-11-29 |
+
+**9 of 13 carry no licence file or `NOASSERTION`. Maximum 2 stars. Median 0. The same application, independently
+rebuilt thirteen times, because there is no library.**
+
+🥇🥇🥇 **THE RULE THIS YIELDS, AND IT IS NOT THE ONE ANYONE WOULD GUESS.** Poland's statute is not the strictest
+on the plane and Poland is not the largest market on it. What makes Poland the only jurisdiction with code is
+that **its rule is a VOLATILE ENUMERATION**: eight specific trading Sundays per year, re-set annually, against
+32 statutory exemptions. Germany's rule ("closed on Sundays, with Länder exceptions") is *stricter* and
+*stabler* — and has **zero** repositories. The UK's is national and has **zero**.
+
+⇒ **`63-R3`: on a regulatory plane, open code appears where the rule is a CALENDAR LOOKUP THAT CHANGES, not
+where the prohibition is strong.** A strong, stable prohibition needs no code — everyone already knows the
+answer. A weak but volatile enumeration generates thirteen hobby implementations and no library. **This predicts
+where to look on any regulatory plane, and it is testable: it says the next plane with code will be the one
+whose dates move.**

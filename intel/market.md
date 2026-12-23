@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2629,6 +2629,48 @@ the exact shape that makes a **jurisdiction rules table** billable rather than a
 pattern on the tax-rate / place-of-supply plane (pass 39); nothing equivalent exists for tender. 🔴 **Declared
 gap: every figure in this section is from press and explainer sources. No statute text was read, and
 `congress.gov` and state legislature sites were not reached this pass.**
+
+
+#### Pass 63 (2026-12-23) — shop trading hours: the region that repealed the rule and kept the exceptions, and where the surviving law is a COUNTY
+
+**Noise series #219.** 🔴 **Every statute below is SECONDARY-SOURCED.** No primary text was read; `ag.ny.gov`,
+state legislature sites and official gazettes were not reached this pass.
+
+**Who sets the hours here: STATES, COUNTIES AND MUNICIPALITIES.** Nothing federal governs when a shop may open.
+
+- **The repeal is near-complete and the remnants are oddly specific.** Most US Sunday-closing laws had been
+  repealed by early 2026; what survives is a patchwork of state statutes and local-option systems concentrated in
+  three trades: **alcohol** (reported as **8 states** closing at least one class of outlet every Sunday — Idaho,
+  Nebraska, North Carolina, Oklahoma, Rhode Island, Texas, Utah, Virginia), **car sales** (reported at
+  **~13 states** still enforcing a Sunday ban, with another source counting **28 states** with at least one blue
+  law of any kind — ⚠️ **both counts published, not averaged; they are almost certainly counting different
+  things**), and **general retail in essentially one place.**
+- 🥇 **The one surviving comprehensive general-retail restriction in the United States is a COUNTY: Bergen
+  County, New Jersey.** For a plane whose EMEA members are national acts of parliament, the American instrument
+  of record is a **county ordinance** — which is the region's whole character on this plane in one fact.
+- **Canada belongs to the same pole and is a degree finer:** store hours are regulated **by each province or
+  territory, and in some provinces by individual municipalities as well.** 🔴 **Canada was otherwise ABSENT from
+  this plane's searches — FIFTH consecutive pass in which Canada is absent, and pass 58's attribution to SEARCH
+  VOCABULARY rather than to Canada still stands and is still unaddressed.**
+- **Trend direction: repeal, but stalled.** The national trend since 2017 runs strongly toward repeal, and one
+  source notes **no major domino has fallen recently**; a Utah bill to repeal its car-sales ban was never taken
+  up. **The plane is not moving here, in either direction.**
+
+**Market context for the region, conflicts preserved:** Mordor values the America AI-retail market at **USD
+6.43 bn (2026)**; a separate aggregator puts North America at **39.4 % share / USD 5.90 bn (2026)**; a third
+claims **58 % of retailers in active deployment, +16 points year on year.** ⚠️ **The three are mutually
+inconsistent and all three are recorded.** On retail media, eMarketer projects **Amazon Ads and Walmart Connect
+capturing 89.5 % of incremental spending in 2026**. A Business Research Group survey finds adoption *surging*
+while retailers *overestimate meaningful impact*, with agentic AI still early.
+
+**The opportunity, stated as this region's actual shape:** there is **no national rule to encode and no
+repository encoding any of it** — so a North American engagement on trading hours is not a compliance build, it
+is a **50-states-plus-counties data-acquisition problem** whose deliverable is a maintained jurisdiction table.
+**Price it as research with a software wrapper, not as software.** The federal vacuum means the client's real
+exposure is **alcohol and vehicle** trades, not general merchandise.
+
+**Gaps declared:** no state or county primary text read; the Bergen County ordinance **not** read; the 13-vs-28
+state conflict **unresolved**; Mexico is treated in the LATAM block, not here.
 
 ### EMEA
 
@@ -5589,6 +5631,60 @@ not a constant.
 for the consolidated version); **Norway's 2026 position was not confirmed** — only the 2024 amendment was found;
 Germany, France, Italy, Spain and the Netherlands returned nothing specific on retailer cash duties this pass.
 
+
+#### Pass 63 (2026-12-23) — shop trading hours: the region that writes this rule as an act of parliament, and the only one actively legislating in BOTH directions at once
+
+**Noise series #219.** 🔴 `eur-lex.europa.eu`, `gesetze-im-internet.de` and the Polish ministry's pages were
+**not reached**; nothing below was read in the original. Every date is **reported**.
+
+**Who sets the hours here: BOTH POLES, AND THAT IS THE REGION'S DISTINCTIVE FACT.** Poland and the UK legislate
+**nationally**; Germany devolved the power to its **Länder** in 2006. This is the only region on the plane that
+populates both ends of the `63-P4` axis internally.
+
+- **Germany — federal law as a FALLBACK, which is a structure worth understanding before pricing anything.** The
+  federal **Ladenschlussgesetz** remains on the books, but since **2006** the **Länder** hold the competence;
+  where a state has not passed its own act, the federal statute still applies as a residual default. **Bavaria
+  was the last to adopt its own, in August 2025.** The Sunday ban itself is constitutionally anchored — the
+  Basic Law recognises Sunday as a day of rest — **so full liberalisation is not merely politically hard, it is
+  a constitutional question.**
+- 🥇 **Germany's live reform is the sharpest data model problem on the plane.** A draft tabled by the Federal
+  Ministry of Labour on **1 July 2026** would let **bakeries and confectioneries open up to 8 hours on Sundays
+  and libraries up to 6**, reported as effective **1 January 2027** — i.e. **nine days from this pass.** 🔴
+  **Final passage was NOT confirmed from any source and must be verified before it is relied on.** The HDE
+  demands complete liberalisation and rejects the draft as timid; unions, churches and the SPD hold the line.
+  📌 **The rule discriminates by TRADE and by HOURS-PER-DAY — a bakery may open 8 h, a library 6 h, the shop
+  between them 0 h. No platform in `verticals/solutions.md` can express that.**
+- **Poland — a national act and the only statute on Earth with real code behind it.** The **Act of 10 January
+  2018** restricts Sunday and holiday trading, with **32 statutory exemptions** (pharmacies, filling stations,
+  station kiosks, small owner-operated shops). **2026 had eight trading Sundays**, reported consistently as
+  25 Jan · 29 Mar · 26 Apr · 28 Jun · 30 Aug · 6 Dec · 13 Dec · 20 Dec. 🔴 **Retailers petitioned for a one-off
+  opening on Sunday 27 December 2026 and the ministry refused on 19 November, confirming no plans; the Polish
+  Chamber of Commerce opposed the petition.** Amendment attempts failed in 2024 and were not retaken in 2025.
+- **United Kingdom — national, area-based, and the archetype of a stable rule with no code.** The **Sunday
+  Trading Act 1994** binds large stores in England and Wales and exempts small ones. **Zero repositories.** 🔴
+  **Scotland is governed by neither that act nor Northern Ireland's regime and was NOT searched — a declared
+  gap, not coverage.** Belfast City Council was reported debating earlier Sunday opening for large stores in
+  May 2026.
+
+**Market context:** the **EU AI Act's** key provisions are reported to begin enforcement on **2 August 2026**,
+carrying transparency duties and broader governance obligations; ⚠️ **sources describe the effective dates
+differently and the official text was not read.** Deloitte: **56 % of European consumers** have used AI to shop
+at least once. TCS: **24 %** use AI for autonomous decision-making. McKinsey puts the largest EBITDA impact in
+**buying (1–2 %)** and **merchandising (2–4 %)** while **8 in 10 executives say it is too early to measure.**
+Adoption is explicitly uneven: large retailers with real data infrastructure move; smaller ones stall on
+integration and capital.
+
+**The opportunity, specific to this region:** EMEA is **the only region where the rule is written as a single
+national instrument often enough to be worth encoding as an engine** — and Poland proves the demand exists at
+the consumer end, thirteen times over, with no library to serve it. **The billable artefact is a permissive,
+maintained trading-calendar service for the Polish and German rules, with Germany's trade-class discriminator
+modelled from the start.** The 1 January 2027 German change is a **dated, imminent, verifiable trigger** for that
+conversation.
+
+**Gaps declared:** no primary text for any of the four instruments; German draft's final passage **unconfirmed**;
+**Scotland unsearched**; **Africa and the Middle East inside "EMEA" not censused** — this block is, in substance,
+a Germany-Poland-UK block and is labelled as one.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -8426,6 +8522,64 @@ fourth consecutive fleet pass, so the APAC vocabulary on this plane has not been
 QR-only — which is an **observability** question over transaction mix, not a rules-engine question. **That is a
 data-engineering engagement, and it is the only region where the shape of the work is analytical rather than
 regulatory.**
+
+
+#### Pass 63 (2026-12-23) — shop trading hours: the region that writes CLOCK TIMES into statute, and the one national regime that regulates hours without capping them
+
+**Noise series #219.** 🔴 **No primary text read.** METI, Japan's e-Gov database and every Australian state
+regulator were not reached; the Japanese instrument below is cited from an **English translation** and from WTO
+case documents, not from the Japanese original.
+
+**Who sets the hours here: STATES in Australia, the NATION in Japan.** The region populates both poles, like
+EMEA, but by country rather than within one.
+
+- 🥇 **Australia is the plane's clearest sub-national patchwork, and the only jurisdiction measured anywhere
+  that writes CLOCK TIMES into the statute itself.** Trading hours are set by each state and territory:
+  - **Deregulated:** the **ACT** (no law compels a shop to close) and the **Northern Territory** — ⚠️ **sources
+    disagree on whether NT's public holidays are carved out; both readings recorded.**
+  - **Partly regulated:** **Victoria**, on specified public holidays, with retailer exemptions.
+  - **Still restricted:** **Queensland, South Australia and Western Australia.** South Australia's instrument is
+    the **Shop Trading Hours Act 1977**.
+  - **Moving, with the clock in the text:** a **WA opposition bill** would let major metropolitan Perth retailers
+    open from **08:00** on Sundays instead of **11:00**, keeping the **17:00** close. 🔴 **It is a bill, not
+    enacted law.** The WA Government separately approved extra Christmas hours for Perth in October 2026.
+  - **Recent changes:** **NSW** restricts Anzac Day trading for major retailers under a **2024 amendment**;
+    **South Australia** allowed suburban supermarkets to open **12:00–21:00 on Anzac Day for the first time in
+    2026**. 📌 **Pass 62 measured Australia as the only cash-acceptance mandate on Earth with clock hours
+    (07:00–21:00) written into it. This pass finds the SAME drafting habit on a different plane in the same
+    country — so the clock-in-statute pattern is a property of Australian retail drafting, not of one statute.**
+- 🥇 **Japan is the plane's most interesting national regime, because it regulates hours WITHOUT CAPPING them.**
+  The **Large-Scale Retail Store Location Act (2000)** makes **store opening and closing times a NOTIFIED
+  parameter**: a large-scale store must notify them on establishment or change, and the notification is assessed
+  under a *living-environment* framework rather than against a fixed statutory limit. Its predecessor, the
+  **Large Stores Law**, did cap directly — reported as closing by **20:00** on working days and a minimum of
+  **24 closed days per year**, with a petition route to stay open later, and only four adjustable parameters
+  (retail space, opening day, closing time, store holidays). ⇒ **Japan converted a prohibition into a disclosure
+  duty.** 🔴 **No 2026 amendment or current hour limit was confirmed from any source.**
+- 🔴 **Thailand and the Philippines: DECLARED EMPTY, NOT ABSENT.** The retail-hours query for all three APAC
+  countries returned **IOSCO, CME, Maybank and the Stock Exchange of Thailand** — securities session hours. The
+  homonym that `63-P2` predicted for GitHub **dominated the web channel too**. **Nothing was learned about shop
+  hours in either country and nothing is claimed.** **China and Korea: not searched on this plane.**
+
+**Market context:** Deloitte reports **nine in ten retail executives expect AI to be used more than traditional
+search engines by 2026** (survey across **Australia, India, Japan, Singapore**) and positions APAC to **lead**
+agentic commerce. KPMG describes the transition from analytics and pilots into daily operations, driven by dense
+urban stores, high labour churn and quick-commerce competition, and constrained by fragmented omnichannel data
+and thin margins. **Singapore is the region's clearest regulatory posture: voluntary, accountability-based AI
+governance rather than prescriptive rules.** Bain's NRF APAC 2026 verdict: *the technology is ready, the
+organisations are not.* Named players: **Alibaba, Lazada, Grab**; commentators **Adyen, RELEX, Coresight**.
+
+**The opportunity, specific to this region:** Australia is **the best-shaped trading-hours engagement on the
+plane anywhere** — a small, closed set of jurisdictions (8), binding law, clock times already in the statute, and
+an amendment in flight whose effect is a single field change. **That is a rules table a studio can actually
+finish and then maintain.** Japan is the opposite and more valuable long-term: **a notification duty is a
+document-generation and filing problem, which is exactly what an LLM layer is good at**, and no open artefact
+addresses it.
+
+**Gaps declared:** no Australian state primary text read; the **WA bill's status unverified**; Japan read only in
+translation with **no 2026 amendment confirmed**; **Thailand and the Philippines empty**; **China, Korea, India
+and Singapore unsearched on shop hours**; no APAC repository on this plane found in any language, and **no
+APAC-language probe was run at all** (the fifth-pass CJK debt).
 
 ### LATAM
 
@@ -11487,6 +11641,61 @@ two countries and will not call two countries a region. No LATAM census or addre
 **Portuguese and Spanish plane vocabulary was NOT phrase-gated this pass** (`área de influência`,
 `zona de influencia`, `geomercadeo`); the one Spanish-language probe attempted was malformed and is reported in
 `agents/trending.md` as such rather than as a result.
+
+
+#### Pass 63 (2026-12-23) — shop trading hours: the region where the rule is a WORKER'S right rather than a shop's restriction, and where the sub-national layer defeated the search
+
+**Noise series #219.** 🔴 `www.gov.br` and `www.profeco.gob.mx` were **not reached this pass**; the Chilean
+statute is cited from secondary Chilean sources, **not from its text**.
+
+**Who sets the hours here: the NATION in Chile, MUNICIPALITIES in Brazil and Mexico — and that second fact is
+why this block is shorter than the others.**
+
+- 🥇 **Chile frames the rule differently from every other jurisdiction on this plane, and the framing matters
+  commercially.** Under **Ley 19.973**, certain public holidays are **`feriados irrenunciables`** — *unwaivable*
+  — for commerce workers. **In 2026, 5 of Chile's 16 national holidays are irrenunciable:** **1 January,
+  1 May, 18 and 19 September, and 25 December**, on which commerce must close.
+  📌 **The legal object is not "the shop may not open". It is "the worker may not be asked to waive the day".**
+  Elsewhere on this plane the duty binds the *premises*; here it binds the *employment relationship*. ⇒ **A rules
+  engine built for Germany or Poland models the wrong entity for Chile** — the Chilean rule needs a worker and a
+  contract, not a store and a calendar. **This is the single most useful modelling fact in this block.**
+  ⚠️ **One source states that Sundays also hold the quality of legal holiday for general purposes in Chile; this
+  does NOT mean Sunday closure is mandatory, and it is recorded without that inference.**
+- **Supermarket hours are set commercially, not statutorily, outside those five days** — e.g. a major Chilean
+  chain publishes **09:00–21:00** on Sundays and holidays. **That is a company's schedule, and it is recorded as
+  one, not as a rule.**
+- 🔴 **Brazil and Mexico: NOT FOUND, and the reason is structural.** Both regulate commercial opening at
+  **municipal and state level**, and searches in Spanish and Portuguese returned only **2026 holiday calendars**
+  — no opening-hours instrument for either country. **This is the fourth consecutive pass in which Brazil's and
+  Mexico's sub-national layer defeats a search conducted in one language from outside the country.** 📌 **The
+  pattern is now stable enough to be treated as a METHOD defect rather than a regional gap: a federal search
+  cannot reach a municipal rule, and no amount of rephrasing at the national level will fix it.**
+- 🔴 **Colombia, Peru, Argentina and Uruguay: unsearched on this plane. Declared.**
+- 🥇 **A probe defect measured here and worth carrying:** `"horario comercial"` was pre-registered as a **Spanish**
+  probe. It returned 39 repositories and **7 of the top 10 are PORTUGUESE** (Brazilian business-hours tooling).
+  **A probe token valid in two languages silently measures their union**, and the pass that wrote it down
+  believed it had measured one. **Carry a language-disambiguating control into every Iberian probe.**
+
+**Market context:** Adyen reports **42 % of Mexican consumers** now use AI assistants when shopping, **up from
+15 %** a year earlier — the steepest single-year consumer shift recorded in any region this pass. Against that,
+**38 % of Latin American companies have implemented generative AI while only 23 % generate measurable economic
+value**, and the **Retail Garage 2026** study (Google Cloud + R/GA) finds **80 % of major LatAm e-commerce
+platforms show critical deficiencies in technical performance and AI adoption.** Named players: **Walmart (with
+OpenAI)** and **Alibaba** launching AI-first shopping modes, **VTEX**, **Stripe**, **NielsenIQ**, and **Visa's
+Trusted Agent Protocol** as a payment-side safeguard — 🔴 **which this pass measured as carrying NO open-source
+grant at all** (see `agents/top.md` pass 63). **On regulation the coverage is thin to the point of absence:** the
+only explicit reference found was GDPR cited as a guiding standard, with barriers described as organisational
+rather than technical. **No Brazilian or Mexican AI framework was located and none is claimed.**
+
+**The opportunity, specific to this region:** the consumer-side demand signal is the strongest anywhere (42 %,
+nearly tripled) while the platform tier is measured as the weakest (80 % deficient) — **so the LATAM engagement
+on this plane is remediation, not greenfield.** And because Chile's instrument binds the **employment
+relationship**, the natural LATAM deliverable is **a workforce-scheduling compliance layer**, not a store-hours
+layer. **That is a different product from the EMEA one, built on the same parser.**
+
+**Gaps declared:** Ley 19.973 **not read**; Brazil and Mexico **not located at any level**; Colombia, Peru,
+Argentina, Uruguay **unsearched**; no LATAM repository on this plane found; no Brazilian or Mexican AI
+regulation found; `gov.br` and `profeco.gob.mx` **network-refused**.
 
 ## Globant positioning
 

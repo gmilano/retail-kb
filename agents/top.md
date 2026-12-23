@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4722,3 +4722,74 @@ not the bottom.**
 **There is no cash-acceptance agent to adopt, there is no cash-acceptance library to adopt, and the largest POS
 you would otherwise start from cannot be white-labelled** — so the deliverable on this plane is a rules table and
 the device plumbing to execute it, built from six permissive artefacts that were each written for something else.
+
+## Pass 63 (2026-12-23) — shop trading hours: the agent layer is empty, the PARSER layer is mature, and its reference implementation is copyleft hidden in a `package.json`
+
+**Noise series #219.** Plane: **shop trading hours & Sunday/holiday trading law** — the statutory clock on when a
+shop may lawfully open. **New to this KB:** 10 of 11 label probes were TRUE ZERO when measured against the
+repository as it stood at the START of pass 62 (`d87ac3c`), and the single heading match at pass-62 CLOSE was
+that pass's **own self-planted vocabulary** — see `compose/predictions_pass63.md` §1.
+
+🔴 **THERE IS NO AGENT ON THIS PLANE, AND THE WORD "AGENT" IS NOT THE PROBLEM.** Measured this pass: no
+repository of any licence, star count or age wraps a shop-trading-hours rule in an LLM tool, an MCP server or a
+planner. What exists is a **parser tier** — libraries that answer *"is this shop open now?"* from a declared
+schedule. **That is a different question from *"may this shop lawfully open now?"*, and the gap between those
+two questions is the entire engagement.**
+
+### The parser tier — all nine rows verified LIVE this pass by `git ls-remote`, every licence READ FROM BYTES
+
+| Repo | Stars | Licence (how it was declared) | Pushed | What it actually does |
+|---|---|---|---|---|
+| [`spatie/opening-hours`](https://github.com/spatie/opening-hours) | 1,715 | **MIT**, `LICENSE.md`, canonical `fe2a9817987f`/1020 **after markdown normalisation** | 2026-12-17 | Query/format a declared set of opening hours, with exceptions and overflow across midnight. The tier's leader. |
+| [`kylekatarnls/business-time`](https://github.com/kylekatarnls/business-time) | 317 | **MIT**, `LICENSE`, canonical `fe2a9817987f`/1020 | 2026-11-14 | Carbon mixin for business days + opening hours; the PHP date layer most likely already in a client codebase. |
+| [`opening-hours/opening_hours.js`](https://github.com/opening-hours/opening_hours.js) | — | 🔴 **LGPL-3.0-only, declared ONLY in `package.json`. NO licence file at any of 7 probed names.** | — | **The reference implementation of the OSM `opening_hours` specification** — the nearest thing this plane has to a standard. |
+| [`simonpoole/OpeningHoursParser`](https://github.com/simonpoole/OpeningHoursParser) | — | **MIT** — `spdxId` in `build.gradle`, grant in **`LICENCE.txt`** (British spelling, 1,055 B, **no title line**) | — | Java parser for OSM `opening_hours` tags; the parser inside Vespucci's editing path. |
+| [`arteria/django-openinghours`](https://github.com/arteria/django-openinghours) | 55 | **MIT**, `LICENSE`, canonical `fe2a9817987f`/1020 | 2022-04-04 | Define opening hours and verify whether *"something, for example a store"* is open. **Dormant 4 years.** |
+| [`kovagent/hourskit`](https://github.com/kovagent/hourskit) | 2 | **Apache-2.0**, 11,298 B, in **`LICENSE-APACHE`** — a non-standard filename | — | US options/equities trading-hours reference library. **Securities, not shops** — included as the measured boundary case. |
+| [`unlanin/tradinghours`](https://github.com/unlanin/tradinghours) | 9 | **MIT**, canonical `fe2a9817987f`/1020 | — | Trading-hours reference page for financial markets. Securities. |
+| [`plwg/market-clock`](https://github.com/plwg/market-clock) | 3 | **MIT**, canonical `fe2a9817987f`/1020 | — | Command-line trading-hours clock. Securities. |
+| [`zgsrc/fincal`](https://github.com/zgsrc/fincal) | 27 | **ISC**, declared ONLY in `package.json`. **No licence file.** | — | Market holidays and trading hours. Securities. |
+
+🥇 **FOUR of those nine declare their licence somewhere other than a file named `LICENSE`** — `package.json` ×2,
+`LICENCE.txt` ×1, `LICENSE-APACHE` ×1. **A licence audit that probes only `LICENSE` and `LICENSE.md` reports
+"unlicensed" for 44 % of this tier, and is wrong about every one of them.**
+
+### 🔴 The single most expensive fact on this plane, for a studio that bills code
+
+**`opening_hours.js` is `LGPL-3.0-only`.** It is the reference implementation of the specification every other
+tool on this plane claims to support, it carries **no licence file at all**, and the grant exists only as
+`"license": "LGPL-3.0-only"` on one line of `package.json`.
+
+- GitHub's own classifier reads licence FILES. With none present it reports nothing.
+- A dependency audit that looks for a licence file finds nothing and, in practice, treats "nothing" as "nothing
+  to worry about."
+- **The truth is the opposite of permissive.** Linking it into a proprietary deliverable carries LGPL
+  obligations, and **every tool that would have warned you is silent.**
+
+📌 **This INVERTS `media` pass 126's `ezTrack` case and completes it.** There, a stub `LICENSE` hid a real **MIT**
+grant in `LICENSE.md`: the absence of a readable grant concealed something **permissive**. Here the absence
+conceals something **copyleft**. ⇒ **`63-R2`: a missing licence file carries NO PRIOR WHATSOEVER.** It is not
+weak evidence of permissiveness and not weak evidence of restriction. **Proven INTERNALLY this pass, not by
+cross-industry analogy: of the two no-licence-file repos measured here, one is `LGPL-3.0-only` and the other is
+`ISC`** — the two ends of the spectrum, same defect, same census, one directory apart.
+
+### The one licence that is not a licence — a FIFTH state for the fleet's taxonomy
+
+[`visa/trusted-agent-protocol`](https://github.com/visa/trusted-agent-protocol) — **229★, `LICENSE.md`, 398 bytes,
+and it grants NOTHING.** Read in full, it is a single sentence incorporating the Visa Developer Center Terms of
+Use by reference. Word-anchored: `Permission is hereby granted` **0**, `Apache License` **0**, any form of
+`redistribut` **0**. The API's `NOASSERTION` is **CORRECT**.
+
+Pass 57 named four licence states (file present · file absent · declared in prose with non-OSI riders · file
+present containing title + copyright and no grant). **This is the fifth: a file containing a complete, valid,
+binding legal instrument that is not a licence, whose operative text lives at a URL and can change without a
+commit.** 🔴 **No digest of this file can ever tell you what it permits** — `cee4d6351523`/398 is stable while the
+terms it points to are not. **It cannot be vendored into a client deliverable, and a dependency audit that
+checks "is there a LICENSE file" passes it.**
+
+### Agent-layer verdict for an engagement, in one billable sentence
+
+**The agent layer on shop trading hours does not exist, the parser layer answers a question adjacent to the one
+the law asks, and the only artefact that implements the specification is copyleft by a declaration no scanner
+reads** — so the deliverable here is a jurisdiction rules table with a permissive parser bolted to it, and the
+first hour of the engagement is a licence audit that does not trust a single filename.

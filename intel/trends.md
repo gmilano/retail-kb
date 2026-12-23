@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -13275,3 +13275,115 @@ projection**, with shoppers using AI for research rather than purchase. Adobe me
 ⚠️ **The vendor and consultancy outlooks are bullish and the forecaster revised DOWN in the same quarter. This KB
 records the conflict rather than picking a side; all figures are vendor or consultancy research and none was
 independently verified.**
+
+## Added 2026-12-23 (pass 63) — shop trading hours: a specification whose reference implementation is copyleft by one line of JSON, and the law that explains where retail code appears at all
+
+**Noise series #219.** Plane: **shop trading hours & Sunday/holiday trading law.** Measurements marked
+**[measured]** are reproducible from this pass's commands; everything else is a sourced claim with its source
+quality named. 🔴 **No primary legal text was read this pass** — see the gap register at the end.
+
+### 1. `T63-1` The plane is statutorily rich and code-poor, and the ratio is extreme [measured]
+
+Four regions carry binding law on when a shop may open. **Five of six statutory instrument names return ZERO
+repositories on GitHub**, and the sixth returns thirteen hobby projects. There is no library, no standard, no
+dataset and no agent. The *specification* layer is mature — OSM's `opening_hours` grammar, with two independent
+parsers — but it specifies **declared** hours, never **permitted** hours.
+
+### 2. `T63-2` 🥇🥇 Code appears where a rule is a VOLATILE ENUMERATION, not where it is a strong prohibition [measured]
+
+The pass's most portable finding. Germany bans Sunday trading outright and has **0** repositories. The UK's
+Sunday Trading Act 1994 is national and has **0**. Poland permits exactly **eight** trading Sundays a year,
+re-set annually against 32 statutory exemptions — and has **13**, all answering the same question, the newest
+pushed **today**.
+
+**Strictness does not predict code. Market size does not predict code. VOLATILITY OF THE ENUMERATION does.** A
+stable prohibition is common knowledge and needs no software; a short list of dates that moves every year is
+unknowable without a lookup, and thirteen people wrote that lookup rather than one person writing a library.
+⇒ **`63-R3`, and it is falsifiable on the next plane: the regulatory planes with code will be the ones whose
+DATES MOVE.**
+
+### 3. `T63-3` 🔴 The reference implementation of the plane's only specification is LGPL-3.0, declared in `package.json`, with no licence file [measured]
+
+`opening-hours/opening_hours.js` carries **no licence file at any of seven probed filenames** on its default
+branch. Its grant is one line: `"license": "LGPL-3.0-only"`. GitHub's classifier reads licence *files* and
+therefore reports nothing; a dependency audit looking for a file finds nothing; **and the truth is copyleft, not
+permissive.** The permissive escape exists and is one row away — `simonpoole/OpeningHoursParser`, same grammar,
+**MIT**, with its grant in `LICENCE.txt` (British spelling) and its SPDX id in `build.gradle`.
+
+### 4. `T63-4` A missing licence file carries NO PRIOR — proven inside one census [measured]
+
+Of the repositories measured this pass with **no licence file at all**, one is **`LGPL-3.0-only`** and one is
+**`ISC`** — the restrictive and permissive extremes, in the same census, in the same tier.
+📌 **This completes `media` pass 126's `ezTrack` case rather than merely echoing it.** There, absence concealed a
+**permissive** grant (`NOASSERTION` published over a clean MIT). Here, absence conceals a **copyleft** one.
+⇒ **`63-R2`: absence of a licence file is not weak evidence of anything. Read the package metadata.**
+
+### 5. `T63-5` A fifth licence state: the file that is a binding instrument and not a licence [measured]
+
+`visa/trusted-agent-protocol` (229★) ships a 398-byte `LICENSE.md` containing one sentence that incorporates
+Visa's Developer Center Terms of Use by reference. Word-anchored: `Permission is hereby granted` **0**,
+`Apache License` **0**, `redistribut*` **0**. **The API's `NOASSERTION` is correct.** Pass 57's taxonomy had four
+states; this is the fifth, and its distinguishing property is that **its bytes are stable while its terms are
+not** — the operative text is at a URL and can change without a commit. No digest can characterise it.
+
+### 6. `T63-6` Agentic commerce is consolidating on Apache-2.0, and the spec is moving slower than its ecosystem [measured]
+
+UCP **3,570★ Apache-2.0** (pushed 2026-12-22) · ACP **1,621★ Apache-2.0** (pushed **2026-07-18**) · NVIDIA's
+dual reference implementation **93★ Apache-2.0** (2026-12-16) · `Shopify/ucp-cli` **85★ MIT** ·
+`forter/trusted-agentic-commerce-protocol` **180★ MIT**. **The permissive consolidation is real and it is
+Apache-2.0.** 🔴 **But ACP's own specification has not been pushed in five months while implementations round it
+ship weekly** — a spec going quiet under a busy ecosystem is a fork risk, not a stability signal. Trade press
+also disagrees on ACP's authorship (*Stripe + OpenAI* vs *Stripe + OpenAI + Meta*); **both counts are published
+here and neither is averaged.**
+
+### 7. `T63-7` The ambient market claims, with their conflicts preserved
+
+- Gartner, via NRF: **40 % of enterprise applications will include task-specific AI agents by end-2026**.
+- Deloitte: **56 % of European consumers** have used AI to shop at least once; TCS: only **24 %** use AI for
+  autonomous decision-making. 🔴 **These measure different things and are routinely quoted as if they conflict.**
+- McKinsey: AI's largest retail EBITDA impact in **buying (1–2 %)** and **merchandising (2–4 %)**, while
+  **8 in 10 retail executives say it is too early to measure EBITDA impact at all.** Published together.
+- Adyen: **42 % of Mexican consumers** use AI assistants when shopping, up from **15 %** a year earlier.
+- ⚠️ **Conflicting NA market sizes published, NEVER averaged:** Mordor puts the America AI-retail market at
+  **USD 6.43 bn (2026)**; a separate aggregator puts North America at **39.4 % share / USD 5.90 bn (2026)**. A
+  third claims **58 % active deployment, +16 points**, which is inconsistent with both. **All three recorded.**
+
+### 8. `T63-8` Envelope scorecard — pass 62's six sealed predictions, adjudicated id by id
+
+| id | Verdict | Evidence |
+|---|---|---|
+| **63-P1** | ✅ **CONFIRMED, both clauses** | `pass57_mitnorm.py` **RUN**: `fe2a9817987f`/1020 on **6 of 7**; the single deviation (`spatie`, 1121) decomposed by controlled variant to **43 B yearless copyright line + 24 B markdown heading + 34 B blockquote markers — and zero bytes in the grant.** The prediction named the right dichotomy (*not the grant*); it named the wrong dominant cause (markdown, 58 B, beats the copyright line, 43 B). **Recorded as confirmed with that correction.** |
+| **63-P2** | ✅✅ **CONFIRMED, and by 27× the required margin** | 6,133 unquoted vs 110 quoted = **55.8×** (needed > 2×); **14 of top 15 are securities code.** |
+| **63-P3** | ✅ **CONFIRMED, both clauses** | **0** implementing repositories of any national rule (5 of 6 instrument phrases ZERO); **4 regions** with binding law (needed ≥ 3). |
+| **63-P4** | ✅ **CONFIRMED as an axis** | **Sub-national:** Germany (Länder since 2006), Australia (states), USA (states/counties), Canada (provinces/municipalities). **National:** Poland (2018 Act), UK (1994 Act), Japan (Location Act notification), Chile (Ley 19.973). Both poles populated. |
+| **63-P5** | ❌ **REFUTED — and refuted by this pass's own conduct** | No pass-64 candidate was rejected on the heading index after clean free-text probes, or the reverse. **The gates AGREED on every candidate considered.** Declared a loss. |
+| **63-P6** | ⬜ **VOID — its subject does not exist** | **No `NOASSERTION` above 1,000★ exists in this census.** Every repo over 1,000★ measured here carries a real grant (UCP, ACP, CloddsBot). The directional claim is *supported at the ends available* — `visa/trusted-agent-protocol` at **229★ is a REAL restriction**, `jasiecky/niedziela-handlowa` at **0★ is a mis-format** — but the prediction as written cannot be scored. 🥇 **The envelope named `63-P6` in advance as the line most likely to fail, and gave this exact reason.** |
+
+**Score: 4 CONFIRMED (one with a named correction) · 1 REFUTED · 1 VOID.** The standing expectation that *at
+least two of six will lose* is **met** (`63-P5` refuted, `63-P6` void). 🥇 **And for the fourth consecutive fleet
+pass the declared-perdible line behaved differently from the undeclared ones: `63-P6` was named in advance and
+went void exactly as predicted, while `63-P5` — undeclared — is the only outright refutation.** On this pass,
+naming the line DID localise part of the loss, which is the **first** counter-instance to `media`'s three-pass
+finding that it does not. **One counter-instance does not overturn three reproductions; it is recorded as a
+counter-instance and the next pass should look for a fourth.**
+
+### Gap register — declared, not filled
+
+- 🔴 **NO PRIMARY LEGAL TEXT READ. Not one.** Ladenschlussgesetz, the Polish Act of 10 January 2018, the Sunday
+  Trading Act 1994, the SA Shop Trading Hours Act 1977, Japan's Location Act and Chile's Ley 19.973 are **all
+  cited from secondary sources.** Every date and threshold in this pass is **reported**.
+- 🔴 **`gh api repos/{slug}`: 403 on 5 of 5, rejection naming `add_repo` — 29th consecutive pass.** Stars and
+  push dates come from `search/repositories`; existence from `git ls-remote`; licences from
+  `raw.githubusercontent.com`. **Three channels because one is denied.**
+- 🔴 **Japan, Thailand and the Philippines: the retail-hours query returned SECURITIES exchange hours.** Japan was
+  recovered only via the Location Act's English translation; **Thailand and the Philippines returned nothing on
+  shop hours and are declared EMPTY, not absent.**
+- 🔴 **Brazil and Mexico: NOT FOUND on this plane.** Both regulate shop hours municipally; no municipal
+  instrument was located. **Fourth consecutive pass in which Brazil's and Mexico's sub-national layer defeats a
+  search run in one language.**
+- 🔴 **CJK/SEA phrase gate: `th`, `vi`, `hi`, `tl` remain unprobed — FIFTH consecutive fleet pass.** The cost is
+  now concrete and repeated: APAC's hours plane could not be censused in Japanese, Thai or Tagalog, and those are
+  precisely the three jurisdictions that returned nothing.
+- 🔴 **Scotland** is covered by neither the England-and-Wales instrument nor Northern Ireland's, and was not
+  separately searched. **Africa and the Middle East inside "EMEA": not censused** — the EMEA block is a
+  Germany-Poland-UK block and says so.

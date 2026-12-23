@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-19
+updated: 2026-12-23
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -10,6 +10,51 @@ updated: 2026-12-19
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-23 — pass 63: the plane with no agents at all, and a repository that rewrote its own README this morning
+
+**Plane:** shop trading hours & Sunday/holiday trading law. **New to this KB** (10 of 11 label probes TRUE ZERO
+measured at pass-62 START; the one heading match at pass-62 CLOSE was self-planted). **Noise series #219.**
+
+### What is new THIS WEEK, dated from the pushes
+
+| Repo | Licence (bytes) | Pushed | Age at this pass | Note |
+|---|---|---|---|---|
+| [`krzsztfwtk/niedziela-handlowa`](https://github.com/krzsztfwtk/niedziela-handlowa) | **no licence file** | **2026-12-23** | **hours** | 🥇 Its README carries **today's date**: the repo regenerates its own answer to *"is today a trading Sunday?"* on a schedule. **The most active artefact on this plane is a cron job.** |
+| [`Universal-Commerce-Protocol/ucp`](https://github.com/Universal-Commerce-Protocol/ucp) | **Apache-2.0** | 2026-12-22 | 1 day | 3,570★. The agentic-commerce spec that any hours rule will eventually be asked through. |
+| [`sthamann/awesome-agentic-commerce`](https://github.com/sthamann/awesome-agentic-commerce) | **CC0-1.0** | 2026-12-22 | 1 day | 131★, *"curated and updated daily"* — a list, not a tool, and 🔴 **CC0 is a public-domain dedication, not a software licence: it is the wrong instrument for code and the right one for a list.** |
+| [`devlab-group/agent-commerce`](https://github.com/devlab-group/agent-commerce) | **Apache-2.0**, 11,358 B | 2026-12-18 | 5 days | 86★. Non-custodial gateway in front of an existing API. |
+| [`spatie/opening-hours`](https://github.com/spatie/opening-hours) | **MIT**, canonical **only after markdown normalisation** | 2026-12-17 | 6 days | 1,715★ — the plane's leader, and the file that exposed `63-R1`. |
+| [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** | 2026-12-16 | 7 days | 93★. ACP **and** UCP in one reference implementation. |
+
+### 🔴 What is NOT here, stated because an absence this clean is a finding
+
+**No agent.** No MCP server, no tool-calling wrapper, no planner, no retrieval layer anywhere on shop trading
+hours, in any language, at any star count. The agent column of this table is **empty by measurement, not by
+omission** — and the plane is not obscure: it binds every physical retailer in Germany, Poland, the UK, four
+Australian states, Japan and Chile.
+
+### 🥇 A contamination species this fleet has not named: THE CORPUS-DUMP REPOSITORY
+
+Ranking `opening_hours` by stars put **five of the top twelve** results in a class that is not a project at all:
+
+| Repo | Stars | What it actually contains |
+|---|---|---|
+| `Sfedfcv/redesigned-pancake` | 290 | A dump of GitHub's own docs pages |
+| `danderfer/Comp_Sci_Sem_2` | 241 | **The Bee Movie script** |
+| `MarkipTheMudkip/in-class-project-2` | 99 | **The Bee Movie script** |
+| `Rastaman4e/-1` | 86 | **The NiceHash Terms of Service** |
+| `S4ltster/Beemovie` | 54 | **The Bee Movie script** |
+
+These match because a long enough unrelated text contains almost any moderately common phrase, and they **rank
+high** because joke-dump repositories accumulate stars as jokes. 📌 **This is distinct from every species already
+named in this fleet.** A clever homonym (`media` 123) and a boring substring (`media` 124) are string accidents;
+an adjacent-plane referent collision (`media` 125) is a real sense in the wrong domain; a self-contaminated probe
+log (`media` 126) is the KB citing itself. **Here the string is present, in a plausible sense, in a repository
+that is not software.** ⇒ **`63-R4`: star-rank is NOT a quality filter on a phrase census — on a common phrase it
+actively promotes corpus dumps, because the same property that makes a dump match everything makes it popular.**
+Filter on whether the repo has a language and a licence before you rank it.
+
+---
 ## 2026-12-19 — pass 62: the plane whose entire agent population is one dormant literature review, and a 4,557★ "MIT" POS that forbids white-labelling
 
 **Plane:** cash acceptance — the retailer's duty to take physical notes and coins. **New to this KB** (10 of 11
