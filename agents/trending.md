@@ -10,6 +10,52 @@ updated: 2026-12-23
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-23 — pass 64: the agent layer arrived as an agent SKILL, and the best plugin on the plane blocked its own production release
+
+**Plane:** age-restricted sales. 🔴 **NOT a new plane — censused by this KB at pass 13 (2026-12-01), 11 heading
+matches across 7 of 8 files, measured before the first search at the pass-63 START revision per `62-L3`.** This
+is a **22-day delta**. **Noise series #220.**
+
+### What is new THIS WEEK, dated from the pushes
+
+| Repo | Licence (bytes) | Pushed | Age at this pass | Note |
+|---|---|---|---|---|
+| [`LorchZachery/app-store-age-verification`](https://github.com/LorchZachery/app-store-age-verification) | **MIT** (1,071 B `575877905b2b`) | **2026-12-23** | **hours** | 🥇 **The agent layer, and it is an AGENT SKILL** — a repo scanner "for Claude Code, ChatGPT, Codex" checking **Texas SB 2420, Utah, Louisiana, California AB 1043** |
+| [`StefanPilzLtd/StPiGhCroatianAgeVerification`](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification) | **MIT** (1,072 B `13af27da4ffd`) | **2026-12-23** | 20 days | 🥇🥇 Complete Shopware 6.7 plugin for Croatia's statutory alcohol age check. **Production blocked in code** |
+| [`parler-haut-interagir-librement/age-gate-bundle`](https://github.com/parler-haut-interagir-librement/age-gate-bundle) | MIT (1,155 B `2da07e888147`) | **2026-12-23** | 7 days | Symfony bundle: age **bracket** not date of birth, session-scoped, `is_granted()` voter |
+| [`veristack-tech/face-recognition-api-python`](https://github.com/veristack-tech/face-recognition-api-python) | MIT (1,066 B `8632d59f7cd7`) | **2026-12-23** | **hours** | One of **four same-day SDKs** (also [go](https://github.com/veristack-tech/face-recognition-api-go), [ruby](https://github.com/veristack-tech/face-recognition-api-ruby), [javascript](https://github.com/veristack-tech/face-recognition-api-javascript)) for one proprietary face/age service |
+| [`keri-foundation/mdoc-interop`](https://github.com/keri-foundation/mdoc-interop) | Apache-2.0 (11,346 B `a0bd0ad0096e`) | **2026-12-23** | from pass 13 | **The only genuine licence-file change on the plane in 22 days — and it is a copyright-holder rename worth +5 B** |
+| [`zigapovhe/age_range_signals`](https://github.com/zigapovhe/age_range_signals) | MIT (1,066 B `c6488d1288a3`) | 2026-12-21 | 2 days | **19★ — breaks pass 13's 4★ ceiling.** Flutter over **Google Play Age Signals** + **Apple DeclaredAgeRange** |
+| [`Trusteedxyz/agentic-commerce-woocommerce`](https://github.com/Trusteedxyz/agentic-commerce-woocommerce) | **GPL-2.0** (17,984 B `edaef632cbb6`) | 2026-12-19 | 4 days | Governs **what an AI agent may do in a store**; UCP/MCP/WebMCP, signed receipts. 🔴 Copyleft |
+
+### 🥇 The centre of gravity of this plane MOVED in 22 days, and it moved to the operating system
+
+Pass 13 found this plane's implementable core in **EU wallet cryptography** — mdoc, ISO 18013-5, Longfellow ZK.
+Three of this pass's seven new artefacts instead wrap **`Google Play Age Signals API`** and
+**`Apple DeclaredAgeRange API`** (iOS 26+), and the one with the most stars on the whole plane is the Flutter
+binding over exactly those two. 🔑 **The driver is named in `app-store-age-verification`'s own description: US
+**app-store** age-verification statutes (TX SB 2420, UT, LA, CA AB 1043).** ⇒ **The duty moved up the stack to
+the app store, the platforms answered with an OS API, and the open-source layer is now binding to the OS rather
+than to the wallet.** 📌 **Pass 13's EU-wallet reading is 22 days old and already describes a minority of new
+supply.**
+
+### 🔴 Decoy and probe failures measured this pass, so the next pass does not pay for them again
+
+- 🔴 **`shopware age verification plugin` → 0 repositories, while the single best artefact on this plane IS a
+  Shopware age-verification plugin.** It surfaced only via `age verification created:>2026-12-01` with
+  `sort=updated`. **A probe naming the platform and the duty together returned nothing; the undated generic
+  probe sorted by recency returned everything.** This re-confirms pass 13's prescription — *`sort=updated` is
+  where every usable artefact in this plane lives* — and it is now a measured failure, not advice.
+- 🔴 **`medusa plugin age verification` → 0, `odoo age restriction pos module` → 0, `point of sale age restricted
+  alcohol tobacco` → 0** — all three **still** zero, 22 days after pass 13 measured them zero.
+- 🔴 **`woocommerce age verification` → 35, and the top result by stars is `m4mansoor/seo-agent` (8★), an SEO
+  agent.** The WordPress ecosystem is the only platform with real age-gate supply, and its own probe is still
+  led by an off-plane agent repo.
+- ⛔ **`FaceOnLive/IDV-Agent` — 837★, the most-starred on-plane artefact on earth, grants NOTHING.** Seven
+  licence filenames 404, and there is **no `package.json`, `pyproject.toml`, `setup.py`, `composer.json` or
+  `Cargo.toml`** either. Absence is **affirmable**: `README.md` returned 200, so the channel is open.
+  **Named here so the next pass does not mistake 837 stars for supply.**
+
 ## 2026-12-23 — pass 63: the plane with no agents at all, and a repository that rewrote its own README this morning
 
 **Plane:** shop trading hours & Sunday/holiday trading law. **New to this KB** (10 of 11 label probes TRUE ZERO

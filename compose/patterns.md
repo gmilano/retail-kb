@@ -9811,3 +9811,148 @@ and **no library** is the clearest demand signal on the plane.
    🔴 **This is the plane's only genuine agent opportunity, and it exists because the agent layer is EMPTY, not
    because it is crowded.**
 4. 🔴 **Do not adopt any of the 13 Polish repositories.** 9 carry no grant; the data, not the code, is the asset.
+
+---
+
+## Pass 64 (2026-12-23) — recipes for the age-restricted sales plane: one accreditation gate to design around, four duty-bearers to model, and a relicence detector to stop trusting
+
+**Noise series #220.** 🔴 **Re-census, not census** — pass 13 covered this plane on 2026-12-01; these recipes
+supersede nothing there and add what 22 days changed. Every repository named below is **verified LIVE this
+pass** by `git ls-remote` and every licence was **read from bytes**.
+
+## Pattern P64-1 — "Sell the integration, never the plugin: designing for a credential you will never hold"
+
+**The problem.** On a national-eID age plane the regulator issues the client credential **to the merchant**, not
+to the implementer. Croatia's ministry **excluded independent software implementers from registration** and
+**refuses a shared integrator client ID**; each registered merchant gets its own `client_id`, test endpoints and
+ePASS test users. The best open artefact on the plane —
+[`StefanPilzLtd/StPiGhCroatianAgeVerification`](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification)
+(**MIT**, Shopware 6.7) — is feature-complete and **blocks production in code** for exactly this reason.
+
+**The recipe.**
+1. **Fork the MIT plugin as the integration skeleton** and keep its structure: Authorization Code + **S256
+   PKCE**, server-side token exchange, **RS256/JWKS**, issuer/audience/nonce/time checks, and a **strict boolean
+   claim** (`age.alcohol`) rather than a date of birth.
+2. **Write the credential into the contract as a client deliverable, with a named owner and a date.** The
+   client completes the ministry registration; the studio cannot. Make this a **milestone dependency**, because
+   a blocked `client_id` blocks acceptance testing entirely.
+3. **Keep the mock and the official flow on separate, clearly labelled code paths**, and adopt the plugin's own
+   first rule verbatim: *"Never treat mock tests as official interoperability."*
+4. **Ship with production disabled by default**, enabled only once one fully authorised test session with an
+   issued token has been observed. That is the provider's own activation condition, not a precaution.
+5. **Price the accreditation wait as calendar, not as effort.**
+
+**Why it is a pattern and not a preference:** the engineering is finishable in weeks and the credential is not
+obtainable at all by the party doing the engineering. **Any plan that treats accreditation as a task rather than
+as a dependency on the client will slip, and no amount of code will recover it.**
+
+## Pattern P64-2 — "Four duty-bearers, four products: stop selling one age gate"
+
+Measured this pass, each region places the duty on a **different party**, and the party determines the product:
+
+| Region | Duty lands on | Evidence | What the client is actually buying |
+|---|---|---|---|
+| **North America** | 🔑 **The individual** — Utah charges the **cashier** (Class B/A misdemeanour); **Iowa's Supreme Court refused vicarious liability on the licensee** (*State v. Casey's General Stores*) | state law + case law | **Till-side proof and staff defensibility** — who checked, when, on what device |
+| **EMEA** | 🔑 **The registered merchant** — the credential itself is issued per-merchant (Croatia, Trade Act Art. 11.a, in force 15 Sep 2026) | ministry registration route | **An accredited integration** (see `P64-1`) |
+| **APAC** | 🔑 **The platform** — Australia's regime penalises services up to **A$109.2 m**; under-16s and parents face **nothing**; **no retail duty exists** | platform regime | **Not a compliance product at all** — lawful on-prem age estimation |
+| **LATAM** | 🔑 **The corporate group** — Brazil's ECA Digital sanction is **up to 10 % of group revenue in Brazil, capped R$50 m per infraction** | Lei 15.211/2025 + ANPD | **An evidence trail that survives inspection** |
+
+**The recipe.** One `duty_bearer` enum — `individual` | `merchant` | `platform` | `group` — as a **first-class
+column on the jurisdiction table**, because it selects the *artefact*, not just the text. Then:
+`individual` ⇒ per-transaction operator attestation; `merchant` ⇒ credential lifecycle and key rotation;
+`group` ⇒ immutable per-access evidence records. 🔴 **A single "age gate" component cannot serve all four, and a
+proposal that offers one is wrong in three regions.**
+
+## Pattern P64-3 — "Compose the Brazilian duty layer with the Apache evidence emitter, and sell the audit trail"
+
+**The problem.** Brazil's sanction scales with **revenue**, not with a per-sale fine, so the deliverable is
+**proof that verification ran**, per user, per access, retained against ANPD inspection — not a gate.
+
+**The recipe, naming the parts.**
+1. **Duty layer — MIT:** [`jeffersongoncalves/laravel-lgpd-minors`](https://github.com/jeffersongoncalves/laravel-lgpd-minors)
+   (1,084 B `d97033dd9c0a`, pushed 2026-12-22) for ECA Digital: age-assurance **results**, guardian links to 16,
+   suspension handling. Add [`laravel-gdpr-children`](https://github.com/jeffersongoncalves/laravel-gdpr-children)
+   for member-state consent ages and [`laravel-us-privacy-minors`](https://github.com/jeffersongoncalves/laravel-us-privacy-minors)
+   for US state law — **same author, same licence, one dependency graph**.
+2. **Evidence layer — Apache-2.0:** [`keri-foundation/mdoc-interop`](https://github.com/keri-foundation/mdoc-interop)
+   (11,346 B `a0bd0ad0096e`, pushed **the day of this pass**), which **emits an evidence record naming every
+   check that ran**. It is the only located artefact that treats the audit trail as the product.
+   ⚠️ **Its copyright holder changed from `Bakobo LLC` to `KERI Foundation` on 2026-12-14; the grant is
+   byte-identical. Cite the holder correctly in the attribution file.**
+3. **Verifier layer — Apache-2.0, choose by stack:** [`tripledownab/tessio-verifier`](https://github.com/tripledownab/tessio-verifier)
+   (.NET, OpenID4VP 1.0 + DCQL + SD-JWT) for a Microsoft back office;
+   [`sriharifortitude/eudicheck`](https://github.com/sriharifortitude/eudicheck) (**MIT**, Go, both SD-JWT VC and
+   mdoc) for the smallest honest spike.
+4. **Minimise by construction:** take the bracket, not the birthday —
+   [`parler-haut-interagir-librement/age-gate`](https://github.com/parler-haut-interagir-librement/age-gate)
+   (**MIT**, after **ISO/IEC 27566-1**) asks for an **age bracket, never a date of birth**, and its
+   [Symfony bundle](https://github.com/parler-haut-interagir-librement/age-gate-bundle) exposes it as an
+   `is_granted()` voter.
+
+🔴 **Do NOT adopt [`FaceOnLive/IDV-Agent`](https://github.com/FaceOnLive/IDV-Agent) despite its 837★** — seven
+licence filenames 404 and there is **no manifest of any kind**. It grants nothing. It is the most-starred
+on-plane artefact in the world and it is unusable.
+
+## Pattern P64-4 — "Bind to the OS, not to the wallet, when the duty is a US app-store statute"
+
+**What changed in 22 days.** Pass 13 found this plane's implementable core in EU wallet cryptography. Three of
+this pass's seven new artefacts instead wrap **Apple's DeclaredAgeRange API** and **Google Play Age Signals
+API**, driven by **Texas SB 2420, Utah, Louisiana and California AB 1043**.
+
+**The recipe.**
+1. **Mobile:** [`zigapovhe/age_range_signals`](https://github.com/zigapovhe/age_range_signals) (**MIT**, **19★ —
+   the plane's new star ceiling**, Flutter) wraps both OS APIs behind one interface.
+2. **Compliance check in CI:** [`LorchZachery/app-store-age-verification`](https://github.com/LorchZachery/app-store-age-verification)
+   (**MIT**, pushed the day of this pass) is **an agent skill with a repo scanner** for Claude Code, ChatGPT and
+   Codex, naming those four statutes. **Run it as a gate, not as a report.**
+3. **Model the retention duties as fields, because they fire AFTER the sale succeeds:** Montana requires scanned
+   ID data be used **only** to determine age, never transferred or sold, and **permanently deleted within 180
+   days**; New York limits use. ⇒ `scan_allowed`, `scan_mandated`, `retention_max_days`, `transfer_prohibited`
+   per jurisdiction.
+4. 🔴 **Do not infer a national rule.** Texas and Utah mandate electronic reads for some sales while one source
+   insists **Nevada is the only state that mandates scanning**. **The conflict is in the sources; carry it into
+   the table as a `disputed` flag rather than resolving it silently.**
+
+## Pattern P64-5 — "Stop using byte counts as a relicence detector — run the normaliser instead"
+
+**The problem, measured this pass.** Re-reading ten licence files 22 days apart produced **ten changed hashes**.
+**Nine were a trailing newline** stripped by shell command substitution in the *earlier* pass; **the tenth was a
+copyright-holder rename worth +5 B with a byte-identical grant.** **True positives for an actual change of
+permissions: 0 of 10.**
+
+**The recipe, as a pre-commit gate.**
+1. **Fetch via `raw.githubusercontent.com/<slug>/HEAD/<file>` and write to a FILE with `curl -o`.** Never
+   `$(curl …)`: command substitution strips the trailing newline and silently shortens every count by one byte.
+   🔴 **5 of 9 platform repos on this plane have a `default_branch` that is not `main`** — `trunk`, `develop`×3,
+   `20.0` — so a hardcoded `/main/` reports false absences; `/HEAD/` survives.
+2. **Run both committed instruments and compare them to each other, not to a stored byte count:**
+   `python3 compose/pass57_mitnorm.py <files>` and `python3 compose/pass63_mdnorm.py <files>`. Run
+   `pass63_mdnorm.py --self-test` first — it returns **4/4 passed** and its negative controls still reject an
+   altered grant and an empty one.
+3. **Treat `UNRECOGNISED` as "read it by hand", not as "not MIT".** That verdict is what caught
+   **`medusajs/medusa`** (37,854★): its `LICENSE` carves the **Enterprise Edition** out of the grant **in the
+   first five lines**, with canonical MIT beneath.
+4. **Check all three positions, because each defeats a different reader:** **LEADING** (Medusa's carve-out),
+   **TRAILING** (Apache's optional appendix), **EXTERNAL** (`opening_hours.js`'s `LGPL-3.0-only` in
+   `package.json` with no licence file).
+5. **Never predict licence formatting from a filename.** Three files named `LICENSE.md` on this plane contain
+   **zero markdown artefacts**, and all 13 MIT files normalise to `fe2a9817987f`/1020 across a **raw spread of
+   1,065–1,155 B whose entire 89-byte range is the length of the owner's name.**
+
+## Pattern P64-6 — "Search this plane by recency, never by stars or by platform name"
+
+**Measured failures, all from this pass.**
+- 🔴 **`shopware age verification plugin` → 0 repositories, while the single best artefact on the plane IS a
+  Shopware age-verification plugin.** It surfaced only through `age verification created:>2026-12-01` with
+  `sort=updated`.
+- 🔴 **Top 12 by stars on `age verification` (13,859 repos) contains ONE on-plane artefact** — and that one is
+  unlicensed. Four of twelve are **circumvention/opposition tools**; seven are **AI-agent repos matching on
+  tokenisation**.
+- 🔴 **`medusa plugin age verification`, `odoo age restriction pos module` and `point of sale age restricted
+  alcohol tobacco` are all STILL 0**, 22 days after pass 13 measured them 0.
+
+**The recipe.** Query `age verification created:><date>` and `topic:age-assurance` (**13 repos, up from pass
+13's 10**) with **`sort=updated`**, then **sense-check every row by description** before it enters a table.
+🔴 **Rank by stars only to find what to EXCLUDE:** on this plane the star leader is circumvention, and
+`helloyanis/age-verification-bypass` gained **+433★ in the same 22 days that pass 13's ten compliance repos
+gained +4 between them.**

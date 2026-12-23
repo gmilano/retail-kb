@@ -4793,3 +4793,86 @@ checks "is there a LICENSE file" passes it.**
 the law asks, and the only artefact that implements the specification is copyleft by a declaration no scanner
 reads** — so the deliverable here is a jurisdiction rules table with a permissive parser bolted to it, and the
 first hour of the engagement is a licence audit that does not trust a single filename.
+
+---
+
+## Pass 64 (2026-12-23) — age-restricted sales RE-CENSUSED 22 days on: the plane whose ceiling is ACCREDITATION, where the code ships and nobody stars it
+
+🔴🔴 **THIS PLANE IS NOT NEW TO THIS KB AND THIS SECTION IS A DELTA, NOT A CENSUS.** Pass 63 nominated
+age-restricted sales as a fresh plane. Measured before the first search of this pass, over all 8 content files
+at the pass-63 START revision (`6fde58d`) per `62-L3`: `age-restricted` = **40 hits, 11 of them HEADINGS**, and
+those 11 headings are **pass 13's complete eight-file census, published 2026-12-01**. Everything below is
+therefore written against pass 13's published numbers as a **22-day delta**. **Noise series #220.**
+
+### Delta on pass 13's ten agent rows — re-verified LIVE this pass, every licence re-read from bytes
+
+Existence and `default_branch` by `git ls-remote --symref`; stars/push/archived from one
+`search/repositories` call per repo; licence bytes from `raw.githubusercontent.com`. **10 of 10 LIVE, 0
+archived.**
+
+| Agent / tool | Licence (bytes THIS pass) | ★ p13 → p64 | Push p13 → p64 | Delta verdict |
+|---|---|---|---|---|
+| [pipe23-org/zk-age-verifier](https://github.com/pipe23-org/zk-age-verifier) | Apache-2.0 (11,391 B `5db0c5c6948e`) | 0 → **0** | 2026-12-01 → **2026-12-18** | Active, unadopted |
+| [keri-foundation/mdoc-interop](https://github.com/keri-foundation/mdoc-interop) | Apache-2.0 (11,346 B `a0bd0ad0096e`) | 0 → **0** | 2026-12-01 → **2026-12-23** | 🥇 Pushed **the day of this pass**; **the only genuine licence change on the plane** — see below |
+| [tripledownab/tessio-verifier](https://github.com/tripledownab/tessio-verifier) | Apache-2.0 (11,283 B `ec832ea6aae2`) | 4 → **4** | 2026-12-01 → **2026-12-22** | Active, star-frozen |
+| [sriharifortitude/eudicheck](https://github.com/sriharifortitude/eudicheck) | MIT (1,076 B `353070ad0ccf`) | 0 → **0** | 2026-11-29 → **2026-12-09** | Active, unadopted |
+| [rajatslakhina/age-assurance-policy-kit](https://github.com/rajatslakhina/age-assurance-policy-kit) | MIT (1,073 B `fa8cdf99fd2b`) | 0 → **0** | 2026-08-05 → **2026-08-05** | 🔴 **FROZEN 4.5 months** |
+| [rajatslakhina/consent-ledger-kit](https://github.com/rajatslakhina/consent-ledger-kit) | MIT (1,073 B `fa8cdf99fd2b`) | 0 → **0** | 2026-09-07 → **2026-09-07** | 🔴 **FROZEN 3.5 months** |
+| [jeffersongoncalves/laravel-lgpd-minors](https://github.com/jeffersongoncalves/laravel-lgpd-minors) | MIT (1,084 B `d97033dd9c0a`) | 1 → **1** | 2026-12-01 → **2026-12-22** | Active; **implements Brazil's ECA Digital, now in force** |
+| [jeffersongoncalves/laravel-gdpr-children](https://github.com/jeffersongoncalves/laravel-gdpr-children) | MIT (1,084 B `d97033dd9c0a`) | 2 → **2** | 2026-12-01 → **2026-12-22** | Active, star-frozen |
+| [jeffersongoncalves/laravel-us-privacy-minors](https://github.com/jeffersongoncalves/laravel-us-privacy-minors) | MIT (1,084 B `d97033dd9c0a`) | 1 → **2** | 2026-12-01 → **2026-12-16** | **+1 star in 22 days** |
+| [zhu-j-faceonlive/age-verification-api-python](https://github.com/zhu-j-faceonlive/age-verification-api-python) | MIT (1,067 B `84e3deada0bf`) | 0 → **1** | 2026-07-06 → **2026-07-06** | 🔴 Frozen; **+1 star** |
+
+🥇🥇 **THE DELTA IS THE FINDING: SEVEN OF TEN PUSHED INSIDE 22 DAYS, ONE OF THEM TODAY, AND THE WHOLE TABLE
+MOVED BY +4 STARS.** Meanwhile, in the identical window, **one circumvention extension —
+[`helloyanis/age-verification-bypass`](https://github.com/helloyanis/age-verification-bypass) — went 1,466★ →
+1,899★, which is +433.** 📌 **Ratio of star movement, circumvention to compliance, measured on the same plane
+over the same 22 days: 108 to 1.** Pass 13 reported that this plane's star ranking is *inverted*; this pass
+measures that the inversion is **accelerating**, and that development activity and adoption on the compliance
+side are **completely decoupled** — the authors keep shipping and nobody arrives.
+
+### 🥇🥇🥇 The new tier pass 13 said did not exist, and the reason it still cannot ship
+
+Pass 13 wrote: *"age-restricted retail: the platform layer that does not exist"*, having measured
+`medusa plugin age verification` → 0, `odoo age restriction pos module` → 0 and
+`point of sale age restricted alcohol tobacco` → 0. **All three still return 0 this pass.** But the platform
+layer now exists for one jurisdiction, and what stops it is not code and not a licence:
+
+| Agent / plugin | Licence (byte-read) | ★ | Push | What it is |
+|---|---|---|---|---|
+| [StefanPilzLtd/StPiGhCroatianAgeVerification](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification) | **MIT** (1,072 B `13af27da4ffd`; also `"license": "MIT"` in `composer.json`) | **0★** | **2026-12-23** | 🥇 **Shopware 6.7 plugin implementing Croatia's statutory online-alcohol age check** via e-Građani / m-Građani. Authorization Code + S256 PKCE, server-side token exchange, RS256/JWKS, issuer/audience/nonce/time checks, a strict boolean `age.alcohol` claim, encrypted 5-minute sessions bound to cart/customer/channel, one-time order grants, scheduled cleanup and key rotation. **Production is BLOCKED IN CODE.** |
+| [zigapovhe/age_range_signals](https://github.com/zigapovhe/age_range_signals) | MIT (1,066 B `c6488d1288a3`) | **19★** | 2026-12-21 | Flutter plugin over **Google Play Age Signals API** (Android) and **Apple DeclaredAgeRange API** (iOS 26+). **The highest-starred licensed artefact on this plane — pass 13's ceiling was 4★** |
+| [LorchZachery/app-store-age-verification](https://github.com/LorchZachery/app-store-age-verification) | MIT (1,071 B `575877905b2b`) | 0★ | **2026-12-23** | 🥇 **The agent layer, and it is literally an agent skill**: a repo scanner "for Claude Code, ChatGPT, Codex" that checks compliance with **Texas SB 2420, Utah, Louisiana and California AB 1043** using the same two OS APIs |
+| [Trusteedxyz/agentic-commerce-woocommerce](https://github.com/Trusteedxyz/agentic-commerce-woocommerce) | **GPL-2.0** (17,984 B `edaef632cbb6`) | 1★ | 2026-12-19 | 🔑 Decides **what AI agents may do in a store**, asks for human approval and keeps verifiable signed receipts. UCP, MCP and WebMCP; x402 in testing, AP2 planned. **Copyleft — do not link into a proprietary deliverable** |
+| [parler-haut-interagir-librement/age-gate](https://github.com/parler-haut-interagir-librement/age-gate) | MIT (1,155 B `2da07e888147`) | 0★ | 2026-12-16 | Asks for an **age bracket, never a date of birth**, "after ISO/IEC 27566-1" — **an implementation of the standard pass 13 could only find as a 2★ docs profile** |
+| [parler-haut-interagir-librement/age-gate-bundle](https://github.com/parler-haut-interagir-librement/age-gate-bundle) | MIT (1,155 B `2da07e888147`) | 0★ | **2026-12-23** | The same idea as a **Symfony bundle**: neutral form, answer held in session for the visit, a voter for `is_granted()` |
+| [UNQTechDK/unqverify-woocommerce-plugin](https://github.com/UNQTechDK/unqverify-woocommerce-plugin) | **GPL-2.0** (18,045 B `71d833d7c7ec`) | 0★ | 2026-10-18 | **WooCommerce age verification against Denmark's MitID** — the national-eID twin of the Croatian plugin, on the other licence |
+| [Zauni1984/Cannabis-Age-Verifier](https://github.com/Zauni1984/Cannabis-Age-Verifier) | MIT (1,065 B `d262d903c982`) | 0★ | 2026-10-26 | WooCommerce cannabis age gate. Minimal, but real and permissive |
+| [FaceOnLive/IDV-Agent](https://github.com/FaceOnLive/IDV-Agent) | ⛔ **NO LICENCE — 7 filename probes all 404, and NO `package.json`, `pyproject.toml`, `setup.py`, `composer.json` or `Cargo.toml` either** | **837★** | 2026-12-14 | Face liveness, 1:1 and 1:N recognition, age verification, ID-document checks "for AI agents and apps". 🔴 **The most-starred on-plane artefact in the world grants nothing at all** |
+| [veristack-tech/face-recognition-api-python](https://github.com/veristack-tech/face-recognition-api-python) | MIT (1,066 B `8632d59f7cd7`) | 0★ | **2026-12-23** | Client for a face-recognition API incl. age check. **Also published same-day in [go](https://github.com/veristack-tech/face-recognition-api-go), [ruby](https://github.com/veristack-tech/face-recognition-api-ruby) and [javascript](https://github.com/veristack-tech/face-recognition-api-javascript)** — four MIT SDKs for one proprietary service |
+
+**Thirteen rows, thirteen real repositories, zero padding, and 5 of 5 invented negative controls DEAD**
+(`StefanPilzLtd/CroatianAgeVerification`, `stefanpilzltd/stpigh-croatian-age-verification`,
+`UNQTechDK/unqverify-woocommerce`, `veristack-tech/face-recognition-api-rust`,
+`keri-foundation/mdoc-interop-verifier`).
+
+### 🥇🥇🥇 Agent-layer verdict: the binding constraint on this plane is ACCREDITATION, not licence and not skill
+
+The Croatian plugin is the best-engineered artefact this KB has found on any compliance plane: CI, PHPStan,
+`release-gates.json`, third-party notices, a security policy, trilingual UI, and an `AGENTS.md` whose first
+rule is *"Never treat mock tests as official interoperability."* It is MIT. It is complete. **And its own
+`ONBOARDING.md`, dated 3 December 2026, records why it cannot ship:**
+
+> the Ministry's reply *"excluded independent software implementers from registration; a shared integrator
+> client ID is not accepted"*, and each registered **merchant** receives its own `client_id`, test endpoints
+> and ePASS test users.
+
+🔑 **A national age-verification scheme that issues credentials PER MERCHANT makes a redistributable
+open-source plugin structurally untestable: the author is not a permitted party.** The author wrote the entire
+integration and then **blocked production in code** rather than claim an interoperability he cannot demonstrate.
+📌 **This is the answer to the question pass 13 asked and could not answer** — why a duty in force across 29 US
+states, 27 member states, Australia and Brazil has a 4★ ceiling. It is not that nobody can write the code.
+**It is that the relying party must be an accredited merchant, and an open-source project is not one.**
+⇒ **For an engagement this is good news and must be sold as such: the client IS the permitted party.** The
+studio supplies the integration; only the client can hold the credential. **That is a services shape, not a
+product shape, and it is why no product has appeared.**

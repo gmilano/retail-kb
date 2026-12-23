@@ -13387,3 +13387,152 @@ counter-instance and the next pass should look for a fourth.**
 - 🔴 **Scotland** is covered by neither the England-and-Wales instrument nor Northern Ireland's, and was not
   separately searched. **Africa and the Middle East inside "EMEA": not censused** — the EMEA block is a
   Germany-Poland-UK block and says so.
+
+---
+
+## Added 2026-12-23 (pass 64) — age-restricted sales re-censused: a nomination that was already in the file, a relicence detector that detects newlines, and a plane whose ceiling is accreditation
+
+**Noise series #220.** Plane re-opened 22 days after pass 13 covered it. Envelope sealed before the first
+search at `4f356bf`; see `compose/predictions_pass64.md`.
+
+### 1. 🔴🔴🔴 `T64-1` The nominated plane was NOT virgin, and the law that was supposed to catch that is what hid it [measured]
+
+Pass 63 nominated age-restricted sales as a fresh plane and, per `62-L3`, **deliberately left its nomination
+table blank** so the successor could measure it against an uncontaminated revision. Measured here before the
+first search, over 8 files at **both** `6fde58d` (pass-63 START) and `f4637f1` (CLOSE): `age-restricted` = **40
+hits, 11 of them headings, in 7 of 8 files**, and the two revisions are **IDENTICAL on all 16 probes**. The 11
+headings are **pass 13's complete eight-file census of this exact plane, published 2026-12-01**, including all
+four regional blocks in `market.md`.
+
+🔑 **`62-L3` is sound and was honoured in letter; it was defeated in spirit.** Its purpose is to stop a pass
+contaminating its own probe. Pass 63 achieved that by **deferring the probe entirely** — and the deferral
+removed the only check that would have revealed the plane was already covered. The drift it guards against was
+**zero here**, because pass 63 worked on a different plane and had nothing to contaminate with.
+⇒ **`64-L3`: `62-L3`'s discriminating power is CONDITIONAL ON PLANE ADJACENCY, and nobody stated the condition.
+When the nominating pass worked a different plane, START and CLOSE cannot differ, so the honest move is to
+probe at START *and publish the table*, not to defer it.** Two commands, taken 50 passes earlier, would have
+saved a whole nomination. Extends healthcare `3049-R1` (*a nomination's virginity claim is not a datum*) out of
+industry.
+
+### 2. 🥇🥇🥇 `T64-2` This KB's relicence detector fired ten times in 22 days and its true-positive rate was ZERO [measured]
+
+`repos/foundations.md:3406` records the standing practice of publishing raw licence byte counts *"so the next
+pass can detect a relicence by size change"*. First re-run of that detector across a whole table: **10 of 10
+hashes changed, 9 of them at exactly +1 B.**
+
+- **Nine are the FETCH CHANNEL.** Taken through shell command substitution — which strips trailing newlines —
+  all nine reproduce pass 13's published number **exactly**.
+- **The negative control was supplied by the world, not planted.** `pipe23-org/zk-age-verifier` is the one file
+  that does **not** end in a newline, and it is the one file where both passes agree on the raw count.
+- **The tenth is real in bytes and null in law.** `keri-foundation/mdoc-interop` 11,340 → 11,345 (substitution
+  basis) = **+5 B**, traced in its own git history to one line: `Copyright 2026 Bakobo LLC` →
+  `Copyright 2026 KERI Foundation`, on donation. **"KERI Foundation" − "Bakobo LLC" = +5 bytes exactly.** The
+  grant is byte-identical.
+
+⇒ **`64-L1`: a raw byte count detects newlines and owners' names, not permissions.** It extends healthcare
+`3049-R5` with a third failure mode: a licence fingerprint must declare where the text **begins**, where it
+**ends**, **and how the bytes were fetched**. 📌 **Pass 13's numbers were never wrong about the file. They were
+the pipeline's answer, published as the file's.** 🔴 **Every cross-pass byte comparison in this repository
+against a pass-13-era number is off by one in the same direction, and nine false relicensings is what that
+looks like from the far end.**
+
+### 3. 🥇🥇🥇 `T64-3` The binding constraint on this plane is ACCREDITATION — which is the answer pass 13 could not give [measured]
+
+Pass 13 measured a **4★ ceiling and 0★ median** under a duty in force in 29 US states, 27 member states,
+Australia and Brazil, and could not explain it. This pass can.
+[`StefanPilzLtd/StPiGhCroatianAgeVerification`](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification)
+is MIT, complete, CI-gated, trilingual, and implements Croatia's statutory online-alcohol check end to end —
+**and its production path is disabled in code.** Its `ONBOARDING.md` (3 December 2026) records that the Ministry
+**excluded independent software implementers from registration**, that **a shared integrator client ID is not
+accepted**, and that **each registered merchant gets its own `client_id`** and test users.
+
+🔑 **A per-merchant credential makes an open-source relying-party integration structurally untestable: the
+author is not a permitted party.** Eight commerce platforms totalling 210,000+ stars host exactly one complete
+age gate, and it cannot ship. ⇒ **`64-L4`: on a plane where the regulator issues the credential to the
+REGULATED PARTY, open source can reach feature-complete and never reach production, and star counts will
+therefore measure nothing at all.** This is a **new explanation class** for this KB: previous passes explained
+code-poverty by absent duty (healthcare `3049-R6`), by strong prohibition (`63-R3`) or by licence (`63-R2`).
+**None of those applies here — the duty is in force, volatile and permissively licensed. The gate is the
+credential.**
+
+### 4. 🥇🥇 `T64-4` Development activity and adoption are fully DECOUPLED, and the gap is 108 to 1 [measured]
+
+Pass 13's ten agent repos, re-verified: **10 of 10 LIVE, 0 archived, 7 of 10 pushed inside 22 days, one pushed
+the day of this pass.** Total star movement across all ten: **+4**. In the identical window
+[`helloyanis/age-verification-bypass`](https://github.com/helloyanis/age-verification-bypass) went **1,466★ →
+1,899★ = +433**. 📌 **Circumvention-to-compliance star movement on one plane over one window: 108 : 1.** Pass 13
+established that this plane's star ranking is *inverted*; this pass measures the inversion **widening**, and
+establishes that on the compliance side **shipping and adoption are independent variables**.
+
+### 5. 🥇 `T64-5` A THIRD position for licence-defeating text, on the fleet's most-landed-on platform [measured]
+
+[`medusajs/medusa`](https://github.com/medusajs/medusa) (37,854★, `default_branch` `develop`, API
+`NOASSERTION`) carries a 1,402 B `LICENSE` whose **first five lines carve the Enterprise Edition out of the MIT
+grant**, with canonical MIT word-for-word beneath. The committed instrument **caught it**:
+`pass63_mdnorm.py` returns `bce495aad662`/1,346 — **UNRECOGNISED**, +326 B. Three positions now recorded:
+**TRAILING** (Apache's appendix, healthcare `3049-R3`), **EXTERNAL** (`opening_hours.js` in `package.json`,
+retail `63-R2`), and now **LEADING**. 🔴 **A fingerprint built on the Apache lesson — cut the end off — cuts the
+wrong end here and reports plain MIT.**
+
+### 6. 🥇 `T64-6` The MIT constant replicates 13 of 13 across an 89-byte raw spread, and all 89 bytes are the owner's name [measured]
+
+Both instruments **RUN**: `fe2a9817987f`/1,020 on **13 of 13** MIT files, raw sizes 1,065–1,155 B.
+`parler-haut-interagir-librement/age-gate` (1,155 B) minus `zigapovhe/age_range_signals` (1,066 B) = **89 B**,
+and their copyright lines are **118 B and 29 B = 89 B**. The spread is **entirely** the holder's name, exactly
+as `pass57_mitnorm.py`'s docstring predicted structurally. 🔴 **And `64-P1`'s markdown clause is FALSIFIED: the
+instruments AGREE on all 13 and report 0 markdown artefacts — including on three files named `LICENSE.md`.**
+⇒ **`64-L2`: the `.md` extension is not markdown; predict on the content channel, never the filename.**
+
+### 7. `T64-7` The duty divides on WHO BEARS IT, and it divides inside North America too — the ambient claims, conflicts preserved
+
+Four regions, four duty-bearers, measured region by region in `intel/market.md` pass 64. The sharpest result is
+that `64-P3`'s predicted **between-region** divergence also appears **within** one region: Iowa's Supreme Court
+in *State v. Casey's General Stores* held the alcohol statutes impose **no vicarious liability** on licensees
+for employees' sales, while other US guidance places responsibility on the entity **holding the licence**, and
+Utah charges the **cashier** with a Class B misdemeanour. **The same federal baseline, opposite duty-bearers,
+one region.** Ambient market claims are recorded with their conflicts intact in `market.md` — including an
+America AI-retail figure of **USD 6.43 bn for 2026 at 14.51 % CAGR** against a second source's **USD 5.90 bn at
+39.4 % share**, which cannot both be right and are both published.
+
+### 8. `T64-8` Envelope scorecard — pass 63's six sealed predictions, adjudicated id by id
+
+| # | Verdict | Evidence |
+|---|---|---|
+| **64-P1** | 🟡 **SPLIT — first clause CONFIRMED, second FALSIFIED** | `fe2a9817987f`/1020 on **13 of 13** by both instruments, third out-of-sample replication. But the two **AGREE on every file** (prediction required a disagreement), and `md` artefacts = **0 on all 13**, including three `.md` files ⇒ the markdown premise was a filename inference |
+| **64-P2** | ⚫ **DEAD ON ARRIVAL — scored as a wasted slot, not a win** | `age verification` = **13,859** repositories (pass 13 measured 11,895; +1,964 in 22 days). True — **and already published in this KB before it was sealed as a wager.** Per `3049-R8` a prediction that could not lose earns nothing |
+| **64-P3** | ✅ **CONFIRMED, and it split finer than predicted** | NA places criminal liability on the **cashier** (Utah, Class B misdemeanour) and Iowa **refuses** vicarious liability on the licensee; EMEA places it on the **registered merchant** so firmly that the credential is issued per-merchant; LATAM on the **corporate group** (Brazil, 10 % of BR revenue, R$50 m cap); APAC on the **platform**, not retail at all. 🥇 **Bonus: the axis divides WITHIN North America** |
+| **64-P4** | ❌ **FALSIFIED** | No on-plane repo declares its licence **only** outside `LICENSE*`. The two licence-less repos (`FaceOnLive/IDV-Agent` 837★, `xyzeva/k-id-age-verifier` 1,772★) declare it **nowhere** — not in a file, not in `package.json` (present, no `license` key), not in any other manifest. The Composer packages declare MIT in **both** `LICENSE*` and `composer.json`. ⇒ **`64-L5`: the PHP/Composer ecosystem DUPLICATES the declaration; the Node ecosystem SUBSTITUTES it. Ecosystem predicts declaration style, and pass 63's 4-of-9 rate was a property of Node, not of planes** |
+| **64-P5** | ❌ **FALSIFIED** | Top 12 by stars contains **zero** corpus dumps. It contains **4 circumvention/opposition tools** and **7 AI-agent repos matching on tokenisation**; exactly **1 of 12** is on-plane supply (`FaceOnLive/IDV-Agent`, unlicensed). **The pollutant is real and it is not the predicted one** |
+| **64-P6** | ⚫ **DEAD ON ARRIVAL, though satisfied twice over** | Pass 13 had already published a ten-row agent table, so non-emptiness was known at seal time. Satisfied anyway by [`LorchZachery/app-store-age-verification`](https://github.com/LorchZachery/app-store-age-verification) — **an agent SKILL for Claude Code / ChatGPT / Codex** — and [`Trusteedxyz/agentic-commerce-woocommerce`](https://github.com/Trusteedxyz/agentic-commerce-woocommerce), which governs what an agent may do in a store |
+
+**Tally: 1 confirmed (and sharpened) · 1 split · 2 falsified · 2 dead on arrival.** 🥇 **`64-L6`: the two
+FALSIFIED predictions and the SPLIT taught everything; the two that could not lose taught nothing, and they
+could not lose for the same reason the nomination was wrong — nobody measured the repository before writing
+about it.** Pass 63 declared it expected two of six to lose. It lost two and wasted two.
+
+### Gap register — declared, not filled
+
+- 🔴 **NO PRIMARY LEGAL TEXT READ. Not one.** Croatia's Trade Act Art. 11.a / NN 59/2026, Texas SB 2420 and
+  SB 650, California AB 1043, Brazil's Lei 15.211/2025 and Decrees 12.880–12.881/2026, Australia's Social Media
+  Minimum Age amendments, 21 CFR 1140.14 and Montana's scan-retention rule are **all cited from secondary
+  sources** and are marked as reported at every point of use.
+- 🔴🔴 **The two Croatian government primary sources named in the plugin's own `ONBOARDING.md`
+  (`mingo.gov.hr/vijesti/10409` and the ministry's technical-guide PDF) COULD NOT BE REACHED FROM HERE:
+  `mingo.gov.hr:443` returned `connect_rejected, HTTP 403` — this session's network policy blocks the host.**
+  **This is a CLOSED CHANNEL, not a dead URL, and the distinction is load-bearing:** the pass that eventually
+  reaches them will be testing the ministry's text, not the link's existence. **The accreditation finding
+  (`T64-3`) rests on the repository author's paraphrase of ministry correspondence, which is a secondary source
+  reporting a private primary one.** It is the cheapest and most valuable gap on this plane.
+- 🔴 **`gh api repos/{slug}` 403 naming `add_repo` — 30th consecutive pass.** Three channels because one is
+  denied: `ls-remote` for existence, `search/repositories` for stars/push, `raw.githubusercontent.com` for bytes.
+- 🔴 **`ENTERPRISE-LICENSE.md` (Medusa) and `COPYRIGHT` (Odoo) NOT read**; the Medusa carve-out's **scope** is
+  therefore unmeasured — only its existence and position are.
+- 🔴 **`apache/ofbiz-framework`'s +548 B over canonical Apache-2.0 was NOT decomposed.** Recorded as unexplained.
+- 🔴 **CJK/SEA phrase gate: `th`, `vi`, `hi`, `tl` STILL unprobed — SIXTH consecutive fleet pass.** This pass
+  paid again: APAC returned **platform** regulation only and no retail age-assurance artefact in any Asian
+  language. **Declared EMPTY, not absent.**
+- 🔴 **Pass 61's inherited debt (re-attributing pass 60's byte-identical-files case) is RETIRED this pass as
+  unreproducible**, per pass 62's standing direction after pass 63 declined it a third time. Carrying it a
+  fourth time would be bookkeeping, not research.
+- 🔴 **Africa and the Middle East inside "EMEA": not censused.** The EMEA block is a Croatia-Denmark-UK block
+  and says so.

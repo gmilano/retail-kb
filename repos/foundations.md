@@ -6231,3 +6231,123 @@ where the prohibition is strong.** A strong, stable prohibition needs no code �
 answer. A weak but volatile enumeration generates thirteen hobby implementations and no library. **This predicts
 where to look on any regulatory plane, and it is testable: it says the next plane with code will be the one
 whose dates move.**
+
+---
+
+## Pass 64 (2026-12-23) — foundations for age-restricted sales, and the licence defect that sits at the HEAD of the file
+
+**Re-census, not census** — this plane was covered by pass 13 (2026-12-01); see `agents/top.md` pass 64 for the
+virginity refutation. **Noise series #220.** Every repo verified LIVE by `git ls-remote --symref`; every
+licence **read from bytes** on the measured `default_branch`.
+
+### 🥇🥇🥇 The byte-count relicence detector fired TEN times in 22 days. Nine were the FETCH CHANNEL and one was null in law.
+
+`repos/foundations.md:3406` states this KB's own standing practice: it records raw licence byte counts *"so the
+next pass can detect a relicence by size change"*. **This pass is the first to re-run that detector across a
+whole table at a 22-day interval, and it is the first to measure what it actually detects.**
+
+Re-reading pass 13's ten licence files produced **ten alarms — 9 of 10 at exactly +1 B, every hash changed**:
+
+| Repo | pass 13 published | raw bytes this pass | via `$(cat …)` | ends with newline? |
+|---|---|---|---|---|
+| `pipe23-org/zk-age-verifier` | 11,391 | **11,391** | 11,391 | 🥇 **NO** (last byte `.`) |
+| `keri-foundation/mdoc-interop` | 11,340 | 11,346 | **11,345** | YES |
+| `tripledownab/tessio-verifier` | 11,282 | 11,283 | **11,282** | YES |
+| `sriharifortitude/eudicheck` | 1,075 | 1,076 | **1,075** | YES |
+| `rajatslakhina/age-assurance-policy-kit` | 1,072 | 1,073 | **1,072** | YES |
+| `rajatslakhina/consent-ledger-kit` | 1,072 | 1,073 | **1,072** | YES |
+| `jeffersongoncalves/laravel-lgpd-minors` | 1,083 | 1,084 | **1,083** | YES |
+| `jeffersongoncalves/laravel-gdpr-children` | 1,083 | 1,084 | **1,083** | YES |
+| `jeffersongoncalves/laravel-us-privacy-minors` | 1,083 | 1,084 | **1,083** | YES |
+| `zhu-j-faceonlive/age-verification-api-python` | 1,066 | 1,067 | **1,066** | YES |
+
+🔑 **Nine of ten match pass 13 EXACTLY once the value is taken through shell command substitution, which strips
+trailing newlines.** Pass 13 did not observe nine relicensings; **pass 13 measured through `$(…)` and published
+counts that are one byte short of the file.**
+
+🥇 **THE CONTROL IS BUILT INTO THE DATA AND IT WAS NOT PLANTED.** `zk-age-verifier` is the **only** file in the
+set that does **not** end with a newline — and it is the **only** file on which the two passes agree on the raw
+number. **The one case where the mechanism cannot operate is the one case with no discrepancy.** That is a
+negative control supplied by the world rather than by the instrument.
+
+🔴 **And the artefact HID THE ONE REAL SIGNAL.** After removing it, exactly one row still moves:
+`keri-foundation/mdoc-interop`, **11,340 → 11,345 = +5 B genuine.** Traced in its own history
+(`clone --filter=blob:none --no-checkout`, then `git show <rev>:LICENSE`):
+
+- `6f92ba3` (2026-11-30, *"Prepare for donation to the KERI Foundation"*) — **11,341 B raw = 11,340 via
+  substitution = pass 13's published number, to the byte.**
+- `079426b` (2026-12-14, *"Name the KERI Foundation as holder…"*) — **11,346 B raw.**
+
+`diff` of the two blobs is **one line**:
+
+```
+190c190
+<    Copyright 2026 Bakobo LLC
+---
+>    Copyright 2026 KERI Foundation
+```
+
+**"KERI Foundation" (15) − "Bakobo LLC" (10) = +5 bytes, exactly.** The Apache-2.0 grant is **byte-identical**;
+the project was donated and renamed its copyright holder.
+
+📌 **SCORE OF THE DETECTOR OVER 22 DAYS: 10 alarms, 9 caused by the fetch channel, 1 caused by a copyright-holder
+rename that changes nothing a licensee may do. TRUE POSITIVES FOR AN ACTUAL CHANGE OF PERMISSIONS: 0 of 10.**
+⇒ **Rule `64-L1`: a raw byte count is not a relicence detector. It is a detector of newlines and of owners'
+names.** This extends the healthcare KB's `3049-R5` — *a licence fingerprint must declare where the text begins
+AND where it ends* — with the third failure mode: **it must also declare HOW THE BYTES WERE FETCHED.** Pass 13's
+numbers were never wrong about the file; they were wrong about the pipeline, and the KB published the pipeline's
+answer as the file's.
+
+### 🥇 A THIRD POSITION for licence-defeating text, found on the fleet's most-landed-on platform
+
+This KB has now recorded licence-critical text in three distinct positions, each defeating a different reader:
+
+| Position | Case | Who it defeats |
+|---|---|---|
+| **TRAILING** | Apache-2.0's optional appendix (healthcare `3049-R3`: 11,357 / 10,177 / 11,358 B, all legitimate) | Anything comparing byte counts |
+| **EXTERNAL** | `opening_hours.js` — `LGPL-3.0-only` in `package.json`, **no licence file** (retail pass 63) | Every scanner that reads `LICENSE*` |
+| 🥇 **LEADING** | **`medusajs/medusa`** — see below | Any fingerprint that skips a preamble |
+
+[`medusajs/medusa`](https://github.com/medusajs/medusa) — **37,854★**, `default_branch` **`develop`**, GitHub API
+licence field **`NOASSERTION`** — carries a 1,402 B `LICENSE` whose **first five lines are operative and
+restrictive**, read from bytes:
+
+> "Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is licensed
+> under the MIT License below. The Enterprise Edition materials are not licensed under the MIT License and are
+> governed by ENTERPRISE-LICENSE.md and, where applicable, a separate commercial agreement with MedusaJS, Inc."
+
+Everything after it is **word-for-word canonical MIT**. ✅ **The committed instrument CAUGHT it**: run (not read)
+`compose/pass63_mdnorm.py` returns `bce495aad662 / 1346` — **UNRECOGNISED**, +326 B over the canonical 1,020,
+because the normaliser drops only the title and copyright lines and leaves the carve-out standing. 🔴 **A
+fingerprint built on the Apache lesson — "cut the appendix off the end" — would cut the wrong end here and
+report plain MIT.** 📌 **Pass 63 recommended Medusa as the Node platform for the trading-hours parser pattern.
+That recommendation stands for the MIT core and must now carry the carve-out explicitly.**
+
+### Foundational repos for this plane — verified LIVE this pass, licences from bytes
+
+| Repo | Licence FROM BYTES | ★ | `default_branch` | Why it is foundational here |
+|---|---|---|---|---|
+| [eu-digital-identity-wallet/av-doc-technical-specification](https://github.com/eu-digital-identity-wallet/av-doc-technical-specification) | CC-BY-4.0 (226 B, licence named **by URL**) | 99★ | `main` | The only specification. **A document licence with no patent grant** — implement from it, never cite it as a software grant. `org:eu-digital-identity-wallet av` = **14**, unchanged since pass 13 |
+| [StefanPilzLtd/StPiGhCroatianAgeVerification](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification) | **MIT** (1,072 B `13af27da4ffd`) | 0★ | `main` | 🥇 The only complete national-eID retail age gate on GitHub. **Read its `ONBOARDING.md` before quoting any age-verification engagement** |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | Apache-2.0 (11,906 B `cbac9a0fde05`) | **1,189★** | 🔴 **`trunk`** | ERP + CRM + order/catalogue/promotion management under a permissive grant — the only large commerce platform Globant can embed without reciprocity |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** (1,562 B `70e2aa445120`) | 23,678★ | `main` | Permissive commerce core; the age gate must be built beside it (pass 13's Pattern 56 still holds) |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT + Enterprise carve-out** (1,402 B `cf67cc556c17`) | 37,854★ | 🔴 `develop` | Node commerce core. **Carve-out above; API says `NOASSERTION`** |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | 42,402★ | `develop` | Largest open ERP. **Copyleft — integrate across a process boundary, never link** |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43,529 B `abc09dad5f84`) | 56,643★ | 🔴 **`20.0`** | API says `NOASSERTION`; **the bytes say LGPL-3.0 Version 3 at lines 4 and 15–16**, and line 1 defers to a separate `COPYRIGHT` file |
+| [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 8,001★ | 🔴 `develop` | SME ERP/CRM. Copyleft; listed because the search named it as MIT/Apache and **it is neither** |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0 | **93★** | `main` | Agentic-checkout reference with merchant control. **The slug matters: `NVIDIA/Retail-Agentic-Commerce` and `nvidia/retail-agentic-commerce` are both DEAD** (pass 63) |
+
+🔴 **`default_branch` IS NOT `main` ON FIVE OF NINE** — `trunk`, `develop` ×3, `20.0`. **A licence fetch that
+hardcodes `/main/` 404s on five of these nine repositories and would report five absent licences.** Every read
+above resolved the branch first with `git ls-remote --symref`; `raw.githubusercontent.com/<slug>/HEAD/<file>`
+is the channel that survives this and is what this pass used.
+
+### Declared gaps for this section
+
+- 🔴 **`gh api repos/{slug}` is still 403 naming `add_repo` — 30th consecutive pass.** Existence via
+  `ls-remote`, stars/push via `search/repositories`, licences via `raw.githubusercontent.com`.
+- 🔴 **`ENTERPRISE-LICENSE.md` of Medusa was NOT read.** The carve-out's *scope* is therefore unmeasured; only
+  its existence and position are measured.
+- 🔴 **Odoo's `COPYRIGHT` file was not read**, so the holder behind the LGPL-3.0 grant is unverified here.
+- 🔴 **`apache/ofbiz-framework` is 11,906 B against a canonical Apache-2.0 of ~11,358 B**; the +548 B was **not
+  decomposed** this pass. It is recorded as unexplained rather than assumed to be the appendix.

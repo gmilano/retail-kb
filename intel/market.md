@@ -2672,6 +2672,59 @@ exposure is **alcohol and vehicle** trades, not general merchandise.
 **Gaps declared:** no state or county primary text read; the Bergen County ordinance **not** read; the 13-vs-28
 state conflict **unresolved**; Mexico is treated in the LATAM block, not here.
 
+#### Pass 64 (2026-12-23) — age-restricted sales re-censused: the region that puts the CASHIER in the dock, and the one court that refused to put the company there
+
+**Re-census at a 22-day interval; pass 13 covered this plane on 2026-12-01.** **Noise series #220.** Every legal
+point below is **reported from secondary sources** — no statute was read.
+
+**Where the duty lands: on the INDIVIDUAL, and the region cannot agree with itself.**
+
+- **Utah** charges the **cashier**: a negligent sale to a minor is a **Class B misdemeanour**, a knowing sale a
+  **Class A**.
+- 🥇 **Iowa's Supreme Court went the other way.** In *State v. Casey's General Stores, Inc.* the court held the
+  alcohol statutes impose **no vicarious liability on licensees and permittees** for illegal sales by their
+  employees — *"the criminal culpability of Casey's and Hy-Vee's employees does not provide a basis for the
+  convictions of these corporations."*
+- Other US guidance places responsibility on **the entity holding the licence or permit**, with managers
+  chargeable for failing to enforce verification.
+
+🔑 **One region, one federal baseline, and three different answers to "who is in the dock".** `64-P3` predicted
+regions would diverge on the duty-bearer; **North America diverges internally**, which is a harder fact and a
+more billable one: a national chain's compliance design cannot be uniform even inside the US.
+
+**The federal floor and the scanning patchwork, as reported:**
+
+| Instrument | Effect | Reported date |
+|---|---|---|
+| **21 CFR 1140.14** (FDA) | Photo-ID check for tobacco buyers appearing under the cutoff; **no verification required over age 29** (raised from 26) | effective 2024-09-30 |
+| **Texas SB 650** → Tex. Code §109.61(a-1) | **Visual check AND electronic read** of the ID for most off-premises alcohol sales | effective 2025-09-01 |
+| **Washington, D.C.** | **100 % ID checks on every alcohol purchase** | from 2026-01-01 |
+| **Utah** | Bars/taverns scan **every** patron regardless of apparent age; restaurants scan purchasers appearing ≤35 | updated 2026-03-18 |
+| **Louisiana SB 499** | Age verification **to enter** premises serving alcohol | effective 2026-04-01 |
+| **Delaware** | Change in force | 2026-10-21 |
+| **Montana** | Scanned data **usable only to determine age**, no transfer or sale, **permanent deletion within 180 days** | in force |
+
+🔴 **Reported conflict, preserved rather than resolved:** one source states **Nevada is the only US state that
+mandates electronic ID scanning**, which contradicts the Texas and Utah entries above. **Both are published
+here; neither was verified against a statute.**
+
+**The opportunity, and why it is services rather than product.** The app-store statutes — **Texas SB 2420,
+Utah, Louisiana, California AB 1043** — have pushed the duty up to the operating system, and the market answered
+with **Apple's DeclaredAgeRange API** and **Google Play Age Signals API**. The two newest permissive artefacts
+on this plane bind to exactly those:
+[`zigapovhe/age_range_signals`](https://github.com/zigapovhe/age_range_signals) (**MIT, 19★ — the plane's new
+ceiling, up from pass 13's 4★**) and
+[`LorchZachery/app-store-age-verification`](https://github.com/LorchZachery/app-store-age-verification) (**MIT,
+0★, pushed the day of this pass**), which is itself an **agent skill** naming those four statutes.
+⇒ **The buildable NA deliverable is a state-by-state rules table with scan-retention limits as first-class
+fields, fronted by the two OS APIs** — and the retention limits are what make it a table rather than a boolean:
+**Montana's 180-day deletion duty and New York's use limits are obligations that fire AFTER the sale succeeds.**
+
+**Declared gaps — North America.** No statute read; **Nevada's status is disputed in the sources and is left
+disputed**; the two conflicting America AI-retail market figures (**USD 6.43 bn at 14.51 % CAGR** vs **USD
+5.90 bn at 39.4 % share**, both for 2026) are **both published and neither endorsed**; **Canada and Mexico were
+not separately searched on this plane**, so "North America" here is a **United States** block and says so.
+
 ### EMEA
 
 - ⏰ **Hardest deadline in any region, and it is 11 days away.** EU AI Act **Article 50** transparency
@@ -5685,6 +5738,63 @@ conversation.
 **Scotland unsearched**; **Africa and the Middle East inside "EMEA" not censused** — this block is, in substance,
 a Germany-Poland-UK block and is labelled as one.
 
+#### Pass 64 (2026-12-23) — age-restricted sales re-censused: the region that issues the credential to the MERCHANT, and thereby makes open source unfinishable
+
+**Re-census at a 22-day interval.** **Noise series #220.** All legal points **reported from secondary sources**;
+🔴 **the two Croatian government primary sources were unreachable from this session — `mingo.gov.hr:443` returned
+`connect_rejected, HTTP 403` under this session's network policy. A closed channel, not a dead link.**
+
+**Croatia is the live case and it is the most instructive age-verification regime on earth right now.**
+
+| Parameter | Value as reported |
+|---|---|
+| Duty | Every Croatian webshop selling **alcohol** must verify 18+ through the state identity app **e-Građani / m-Građani**, by QR code |
+| Legal basis | **Article 11.a of the Trade Act**; one source cites **NN 59/2026** |
+| In force | **15 September 2026** |
+| Failure mode | If the customer does not complete the check, **the shop must refuse the sale** |
+| Uptake | **109 merchants registered, 70 live by 25 September**; a separate source reports **60 using the app on 22 September** — different dates, not contradictory |
+| Adjacent duty | **Nationwide ban on selling energy drinks to minors from 1 June 2026** |
+| Doorstep | **Couriers must also check physical ID on handover** |
+| Scope limit | Foreign residents with an **OIB** can use it; **visitors in transit cannot** and must buy in physical shops |
+
+🥇🥇🥇 **THE REGION'S DEFINING FINDING: the credential is issued to the REGULATED PARTY, and that is what caps
+the open-source layer.** [`StefanPilzLtd/StPiGhCroatianAgeVerification`](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification)
+(**MIT**, Shopware 6.7, pushed the day of this pass) implements the whole flow — PKCE, RS256/JWKS,
+issuer/audience/nonce checks, a strict boolean `age.alcohol` claim, encrypted five-minute sessions bound to
+cart and channel — **and disables production in code.** Its `ONBOARDING.md` of 3 December 2026 records the
+Ministry's reply: **independent software implementers are excluded from registration, a shared integrator
+client ID is not accepted, and each registered merchant receives its own `client_id`** and ePASS test users.
+
+🔑 **An open-source project cannot obtain a merchant credential, so it cannot test, so it cannot certify. The
+ceiling is accreditation, not engineering and not licence.** 📌 **Corroboration that the code tracks the
+statute, not a press release: the plugin's classification enum is `alcohol`, `energy`, `other` — exactly
+Croatia's two separate duties** (online alcohol from 15 Sep 2026, energy drinks from 1 Jun 2026).
+📌 **And the market split is visible: a paid Shopify app serves the same statute while the open Shopware plugin
+sits at 0★ with production blocked.**
+
+**The rest of the region, measured:**
+
+- **Denmark** has the twin: [`UNQTechDK/unqverify-woocommerce-plugin`](https://github.com/UNQTechDK/unqverify-woocommerce-plugin)
+  verifies age against **MitID** — same architecture, same national-eID dependency, **GPL-2.0 instead of MIT**.
+  **Two national schemes, two platforms, two licence families, zero stars between them.**
+- **The EU specification still scopes retail OUT.** `org:eu-digital-identity-wallet av` = **14 repositories,
+  unchanged since pass 13**, whose `av-doc-technical-specification` names *"purchases of age-restricted
+  products"* as a use case and then declares its focus to be **online content access**. 🔴 **Pass 13's rule
+  stands and is re-confirmed by a count: implement from the spec, link the Apache-2.0 libraries, write your own
+  retail profile, and never represent the result as "the EU solution".**
+- **ISO/IEC 27566-1 now has an implementation.** Pass 13 found the standard only as a 2★ docs profile; 22 days
+  later [`parler-haut-interagir-librement/age-gate`](https://github.com/parler-haut-interagir-librement/age-gate)
+  and its [Symfony bundle](https://github.com/parler-haut-interagir-librement/age-gate-bundle) ask for an **age
+  bracket, never a date of birth**, "after ISO/IEC 27566-1" — **MIT, data-minimising by construction.**
+- **EU AI Act** transparency provisions are reported to begin applying **2 August 2026**, adding a governance
+  layer over any age-estimation model deployed in-region.
+
+**Declared gaps — EMEA.** No statute or ministry document read (**channel blocked, declared above**); the
+accreditation finding rests on **the repository author's paraphrase of private ministry correspondence**, a
+secondary source reporting a primary one; a blog's claim that **Croatia did not notify this rule to the EU TRIS
+database** is recorded as **unverified**; **Africa and the Middle East were not censused** — this is a
+Croatia-Denmark-UK block.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -8580,6 +8690,53 @@ addresses it.
 translation with **no 2026 amendment confirmed**; **Thailand and the Philippines empty**; **China, Korea, India
 and Singapore unsearched on shop hours**; no APAC repository on this plane found in any language, and **no
 APAC-language probe was run at all** (the fifth-pass CJK debt).
+
+#### Pass 64 (2026-12-23) — age-restricted sales re-censused: the region that regulates the PLATFORM and leaves the shop alone, and the retail gap that is now measured twice
+
+**Re-census at a 22-day interval.** **Noise series #220.** All points **reported from secondary sources**; no
+statute read.
+
+**Australia is the world's most aggressive age regime and it does not touch retail at all.**
+
+| Parameter | Value as reported |
+|---|---|
+| Instrument | **Social Media Minimum Age** regime; stronger enforcement powers passed by Parliament **September 2026** |
+| Enforcement powers live | reported **12 September 2026** |
+| Maximum penalty | **A$109.2 m** (earlier coverage put the cap at **A$50 m / US$33 m** — 🔴 **conflict preserved**) |
+| First action | Infringement notice to **TikTok, A$364,000**, over an evidence-gathering notice — reported **9 December 2026**, other sources say **10 December** |
+| Scope | Ten platforms: Facebook, Instagram, Kick, Reddit, Snapchat, Threads, TikTok, Twitch, X, YouTube |
+| Who bears the duty | 🔑 **The platform.** Under-16s and their parents face **no penalty** |
+| Legal status | **High Court challenges heard November 2026; undecided as of 14 December 2026** |
+| Effect so far | 10–15-year-olds with an account on a restricted platform: **49.3 % before → 42.3 % six months in** |
+| Adjacent | **Digital Duty of Care** reported to impose a duty on online services from **2 December 2027** |
+
+🔑 **`64-P3` in this region resolves to the PLATFORM — the only one of the four where the duty-bearer is neither
+a shop, a cashier nor a merchant.** Researchers quoted in the sources note the "reasonable steps" standard is
+defeated by fake birthdates, shared family accounts and VPNs — **which is precisely the ecosystem that
+`helloyanis/age-verification-bypass` (+433★ in 22 days) serves.**
+
+🔴🔴 **THE RETAIL GAP IS NOW MEASURED TWICE AND IT IS AN INFORMED GAP, NOT SILENCE.** Pass 13 measured
+`esafety social media minimum age australia` → **0 repositories**. This pass searched the region's regulation
+directly and **found no retail or shop-level age-assurance obligation of any kind** — the entire regime is
+platform-facing. ⇒ **For a retail engagement in APAC the compliance driver is NOT the Australian age regime.**
+What is real in-region, from this pass's regional search, is operational rather than statutory: AI loss
+prevention is reported as **critical in Singapore retail**, Singapore's approach to AI governance is described
+as **voluntary and accountability-based rather than prescriptive**, and **Alibaba, Lazada and Grab** are named
+as the region's agentic-commerce leaders. **Privacy sentiment is the headwind: 53 % of consumers reported very
+or extremely concerned.**
+
+**Opportunity, stated honestly.** The region's age duty is a **platform** product, not a retail one, so the
+retail opportunity here is **age-estimation architecture that is lawful locally** rather than compliance
+tooling. Pass 13's architectural note stands and still has exactly one implementation:
+[`zhu-j-faceonlive/age-verification-api-python`](https://github.com/zhu-j-faceonlive/age-verification-api-python)
+(MIT, **on-prem facial age estimation with liveness**) — 🔴 **re-measured this pass as FROZEN since 2026-07-06,
+having gained its first star in five months.**
+
+**Declared gaps — APAC.** 🔴 **`th`, `vi`, `hi`, `tl` remain unprobed for a SIXTH consecutive fleet pass**, and
+the cost recurred: **no Asian-language retail age-assurance artefact was sought or found**. **Japan, Korea,
+China, India and the whole of SEA were not searched on this plane** — the block is an **Australia-Singapore**
+block and says so. Penalty cap and first-notice date are **internally inconsistent across sources** and are left
+inconsistent.
 
 ### LATAM
 
@@ -11696,6 +11853,54 @@ layer. **That is a different product from the EMEA one, built on the same parser
 **Gaps declared:** Ley 19.973 **not read**; Brazil and Mexico **not located at any level**; Colombia, Peru,
 Argentina, Uruguay **unsearched**; no LATAM repository on this plane found; no Brazilian or Mexican AI
 regulation found; `gov.br` and `profeco.gob.mx` **network-refused**.
+
+#### Pass 64 (2026-12-23) — age-restricted sales re-censused: the region whose duty is in force, whose sanction is a share of GROUP REVENUE, and whose best code is still Brazilian and still MIT
+
+**Re-census at a 22-day interval.** **Noise series #220.** All points **reported from secondary sources**; no
+statute, decree or ANPD guideline read.
+
+**Brazil's ECA Digital is the region's instrument and it is already in force.**
+
+| Parameter | Value as reported |
+|---|---|
+| Instrument | **Lei 15.211/2025** ("ECA Digital") |
+| In force | **17 March 2026** |
+| Core duty | Services unsuitable for under-18s must use **reliable age verification at every access**; **self-declaration is barred** |
+| Guardian duty | Accounts of users **under 16** must be linked to a legal guardian |
+| Sanction | 🔑 **Up to 10 % of the group's revenue in Brazil, capped at R$50 m per infraction** |
+| Regulator | **ANPD**, restructured as an autonomous regulatory agency by **Decree 12.881/2026** effective **8 April 2026**; main instrument **Decree 12.880/2026** |
+| Guidance | Preliminary age-assurance guidance **March 2026**; draft guideline for public input **May 2026**; 🔴 **sources disagree on the final guideline — one says published 9 December 2026, another cites guidance of 28 October 2026, others say it is still expected** |
+| Enforcement start | 🔴 **Disputed: administrative sanctions from November 2026 per one source; general enforcement from January 2027 per several others** |
+| Monitoring | From **June 2026** the ANPD began monitoring **18 high-traffic adult sites** with a public complaints page; direct action slated for **January 2027** |
+
+🔑 **`64-P3` in this region resolves to the CORPORATE GROUP** — the sanction is computed on group revenue in
+Brazil, which places the duty on the entity, not on a shop floor or a cashier. **Four regions, four
+duty-bearers: the individual (NA), the registered merchant (EMEA), the platform (APAC), the corporate group
+(LATAM).** The axis `64-P3` sealed is confirmed, and the four answers are mutually exclusive.
+
+🥇 **Pass 13's headline for this region survives re-measurement: the best duty-layer code in the world is
+Brazilian, and it is MIT.** [`jeffersongoncalves/laravel-lgpd-minors`](https://github.com/jeffersongoncalves/laravel-lgpd-minors)
+implements ECA Digital as code — age-assurance **results**, guardian links to 16, suspension handling —
+re-verified **LIVE this pass, MIT (1,084 B `d97033dd9c0a`), pushed 2026-12-22, and still at 1★.** Its sibling
+packages for **GDPR Art. 8** and **US state privacy law** were pushed in the same window and sit at 2★ each.
+🔴 **A statute in force since March, carrying a 10 %-of-revenue sanction, and its only open implementation has
+one star.**
+
+**Opportunity — and the shape differs from every other region.** Because the sanction scales with **revenue**
+rather than with a per-sale fine, the Brazilian deliverable is an **evidence** product, not a gate: what a group
+needs is a defensible record that reliable verification ran at every access, per user, retained against ANPD
+inspection. **That is the one requirement on this entire plane for which an Apache-2.0 artefact already exists
+and is actively maintained** — [`keri-foundation/mdoc-interop`](https://github.com/keri-foundation/mdoc-interop),
+which **emits an evidence record naming every check that ran** (pushed **the day of this pass**; note its
+copyright holder changed to the KERI Foundation on 14 December, see `repos/foundations.md`).
+⇒ **Compose the Brazilian duty layer (MIT) with the evidence emitter (Apache-2.0) and sell the audit trail.**
+
+**Declared gaps — LATAM.** No primary text read; **the enforcement-start date and the final-guideline status are
+both disputed in the sources and are left disputed**; **Mexico, Argentina, Chile and Colombia were not searched
+on this plane** — the block is a **Brazil** block and says so. This pass's regional AI-retail search returned
+**almost nothing on LATAM AI regulation**, with the single relevant remark being an executive citing **GDPR**
+rather than any Latin American instrument; **Mexican consumer-AI adoption of 42 % (up from 15 % a year earlier)
+is reported from a payments vendor's index** and is commercial, not regulatory.
 
 ## Globant positioning
 

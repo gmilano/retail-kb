@@ -3259,3 +3259,55 @@ the problem disappears. **That is the single most actionable sentence in this se
   jurisdiction rules table*, measured from documentation and repository search; it is **not** a claim that no
   module anywhere implements one. Two targeted searches for an Odoo opening-hours module returned **0**.
 - **The Odoo and ERPNext licences were not re-read from bytes this pass** and are carried from earlier passes.
+
+---
+
+## Pass 64 (2026-12-23) — the platforms that can carry an age gate, and the one that finally does
+
+**Re-census of the plane pass 13 covered on 2026-12-01**, when it concluded *"age-restricted retail: the
+platform layer that does not exist"*. **Noise series #220.** All licences **read from bytes**;
+`default_branch` resolved per repository.
+
+### The platform tier, re-measured this pass
+
+| Platform | Licence FROM BYTES | ★ | `default_branch` | Can it carry a statutory age gate? |
+|---|---|---|---|---|
+| [Shopware 6](https://github.com/shopware/shopware) via [StPiGhCroatianAgeVerification](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification) | plugin is **MIT** (1,072 B `13af27da4ffd`) | 0★ (plugin) | `main` | 🥇 **YES, AND IT DOES** — the only platform on earth with a complete open national-eID age gate. **Production blocked in code pending merchant accreditation** |
+| [WooCommerce](https://github.com/woocommerce/woocommerce) via [unqverify](https://github.com/UNQTechDK/unqverify-woocommerce-plugin) | plugin is **GPL-2.0** (18,045 B `71d833d7c7ec`) | 0★ (plugin) | `main` | **YES** — Denmark's **MitID**. 🔴 Copyleft, as all WordPress plugins effectively are |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** (11,906 B `cbac9a0fde05`) | 1,189★ | 🔴 `trunk` | **Yes, and it is the only permissive one that could host the rules table itself.** No age module exists |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** (1,562 B `70e2aa445120`) | 23,678★ | `main` | Yes, beside the core. `saleor age verification` returned **11 and the results are junk** (pass 13) — unchanged |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 🔴 **MIT + Enterprise carve-out** (1,402 B `cf67cc556c17`) | 37,854★ | 🔴 `develop` | Yes. **`medusa plugin age verification` = 0, still.** Read the carve-out before building the deliverable on it |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43,529 B `abc09dad5f84`) | 56,643★ | 🔴 `20.0` | Yes in principle; **`odoo age restriction pos module` = 0 for the second pass running.** LGPL means link-don't-fork |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** | 42,402★ | `develop` | Yes, across a process boundary only |
+| [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | **GPL-3.0** | 8,001★ | `develop` | Yes, same constraint. **Listed because this pass's own platform search named it MIT/Apache and the bytes say GPL-3.0** |
+
+### 🥇🥇🥇 The finding that changes how this plane is sold
+
+Pass 13 said the platform layer *does not exist*. It now exists, once, and **what blocks it is not the platform
+and not the licence.** The Croatian plugin's `ONBOARDING.md` (3 December 2026) records that the Ministry
+**excluded independent software implementers from registration**, that **a shared integrator client ID is not
+accepted**, and that **each registered merchant receives its own `client_id`**, test endpoints and ePASS test
+users.
+
+🔑 **A per-merchant credential makes an open-source age gate permanently unfinishable: nobody can test it
+without being a merchant, and a merchant is a client, not a contributor.** That is why eight platforms with a
+combined **210,000+ stars** host exactly **one** complete implementation, and why that one ships with
+production disabled.
+
+⇒ **Commercial consequence, stated plainly: on this plane the open-source layer can never be the product, and
+the accredited client is the only party who can finish it.** The Croatian market shows both halves — there is a
+paid Shopify app serving the same statute, while the open Shopware plugin sits at 0★ with production blocked.
+**The studio's billable position is the integration beside the client's credential, and it is defensible
+precisely because no vendor can commoditise it.**
+
+### Declared gaps for this section
+
+- 🔴 **No platform's age-restriction handling was read in SOURCE.** The claim is that none *ships a jurisdiction
+  age-rules table*, measured from repository search and documentation; it is **not** a claim that no module
+  anywhere implements one.
+- 🔴 **The Shopware and WooCommerce core licences were not re-read from bytes this pass** — only their age-gate
+  plugins were. The platforms are cited by name, their plugins by measurement.
+- 🔴 **`ENTERPRISE-LICENSE.md` (Medusa) and `COPYRIGHT` (Odoo) were NOT read**, so the Medusa carve-out's scope
+  and Odoo's holder remain unmeasured.
+- 🔴 **The paid Shopify app serving the Croatian statute was seen in a search listing only** and is **not**
+  verified, priced or installed. It is cited as evidence that a commercial channel exists, nothing more.

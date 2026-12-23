@@ -10,6 +10,76 @@ updated: 2026-12-23
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-23 — pass 64: ten relicence alarms in 22 days, nine of them a trailing newline, and a carve-out at the TOP of the file
+
+**Plane:** age-restricted sales — infrastructure, platform and licence layer; the agent layer is in
+`agents/trending.md`. 🔴 **Re-census at a 22-day interval, not a new plane** (pass 13, 2026-12-01).
+**Noise series #220.**
+
+### Pushed within 7 days of this pass
+
+| Repo | Stars | Branch | Licence FROM BYTES | Pushed |
+|---|---|---|---|---|
+| [`LorchZachery/app-store-age-verification`](https://github.com/LorchZachery/app-store-age-verification) | 0 | `main` | **MIT** 1,071 B `575877905b2b` | **2026-12-23** |
+| [`StefanPilzLtd/StPiGhCroatianAgeVerification`](https://github.com/StefanPilzLtd/StPiGhCroatianAgeVerification) | 0 | `main` | **MIT** 1,072 B `13af27da4ffd` | **2026-12-23** |
+| [`parler-haut-interagir-librement/age-gate-bundle`](https://github.com/parler-haut-interagir-librement/age-gate-bundle) | 0 | `main` | **MIT** 1,155 B `2da07e888147` | **2026-12-23** |
+| [`veristack-tech/face-recognition-api-python`](https://github.com/veristack-tech/face-recognition-api-python) | 0 | `main` | **MIT** 1,066 B `8632d59f7cd7` | **2026-12-23** |
+| [`keri-foundation/mdoc-interop`](https://github.com/keri-foundation/mdoc-interop) | 0 | `main` | **Apache-2.0** 11,346 B `a0bd0ad0096e` | **2026-12-23** |
+| [`odoo/odoo`](https://github.com/odoo/odoo) | 56,643 | 🔴 **`20.0`** | **LGPL-3.0** 43,529 B `abc09dad5f84` (API: `NOASSERTION`) | **2026-12-23** |
+| [`frappe/erpnext`](https://github.com/frappe/erpnext) | 42,402 | `develop` | **GPL-3.0** | **2026-12-23** |
+| [`Dolibarr/dolibarr`](https://github.com/Dolibarr/dolibarr) | 8,001 | `develop` | **GPL-3.0** | **2026-12-23** |
+| [`medusajs/medusa`](https://github.com/medusajs/medusa) | 37,854 | 🔴 **`develop`** | **MIT + Enterprise carve-out** 1,402 B `cf67cc556c17` (API: `NOASSERTION`) | **2026-12-23** |
+| [`apache/ofbiz-framework`](https://github.com/apache/ofbiz-framework) | 1,189 | 🔴 **`trunk`** | **Apache-2.0** 11,906 B `cbac9a0fde05` | 2026-12-22 |
+| [`tripledownab/tessio-verifier`](https://github.com/tripledownab/tessio-verifier) | 4 | `main` | **Apache-2.0** 11,283 B `ec832ea6aae2` | 2026-12-22 |
+| [`zigapovhe/age_range_signals`](https://github.com/zigapovhe/age_range_signals) | **19** | `main` | **MIT** 1,066 B `c6488d1288a3` | 2026-12-21 |
+| [`Trusteedxyz/agentic-commerce-woocommerce`](https://github.com/Trusteedxyz/agentic-commerce-woocommerce) | 1 | `main` | **GPL-2.0** 17,984 B `edaef632cbb6` | 2026-12-19 |
+| [`pipe23-org/zk-age-verifier`](https://github.com/pipe23-org/zk-age-verifier) | 0 | `main` | **Apache-2.0** 11,391 B `5db0c5c6948e` | 2026-12-18 |
+| [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **93** | `main` | **Apache-2.0** | 2026-12-16 |
+
+🔴 **`default_branch` is NOT `main` on 5 of these 15 — `trunk`, `develop` ×3, `20.0`.** A licence fetch that
+hardcodes `/main/` reports five false absences. Resolve the branch with `git ls-remote --symref`, or fetch via
+`/HEAD/`, which is what this pass did.
+
+### 🥇🥇🥇 The MIT constant replicates 13 of 13 while the RAW bytes span 89 B — and all 89 are the owner's name
+
+Both committed instruments were **RUN, not read**, over every MIT file censused this pass:
+
+```
+pass57_mitnorm.py   ->  fe2a9817987f / 1020 B   x13
+pass63_mdnorm.py    ->  fe2a9817987f / 1020 B   x13   (md artefacts: 0 on all 13)
+pass63_mdnorm.py --self-test  ->  4/4 passed, EXIT 0
+```
+
+Raw sizes across those same 13 files run **1,065 → 1,155 B**. The extreme is
+`parler-haut-interagir-librement/age-gate` at 1,155 B, and it decomposes exactly:
+
+| File | Total raw | Its copyright line | Residual |
+|---|---|---|---|
+| `parler-haut-interagir-librement/age-gate` | 1,155 B | **118 B** (`Copyright (c) 2026 Philippe Gamache, doing business as Le Gnome Archiviste; a Parler Haut Interagir Librement project`) | 1,037 |
+| `zigapovhe/age_range_signals` | 1,066 B | **29 B** (`Copyright (c) 2025 zigapovhe`) | 1,037 |
+
+**118 − 29 = 89, and 1,155 − 1,066 = 89.** 🔑 **The entire spread is the length of the owner's name, and not one
+byte of it is in the grant** — which is precisely the structural claim `pass57_mitnorm.py` was written to make
+(*MIT puts the holder's name and year INSIDE the operative grant, so every distinct owner is a distinct
+digest*). **Third out-of-sample replication of `fe2a9817987f`/1020, and the widest byte spread yet recorded
+against it.**
+
+🔴 **`64-P1`'s second clause is FALSIFIED and the reason is worth more than the clause.** Pass 63 predicted the
+two instruments would **disagree on at least one file, attributable to markdown**. They agree on **all 13**, and
+the `md` artefact count is **0 on all 13 — including the three files named `LICENSE.md`.** ⇒ **The `.md`
+EXTENSION IS NOT MARKDOWN.** Pass 63 generalised from `spatie/opening-hours`, a `LICENSE.md` genuinely written
+in markdown with 17 blockquote prefixes, to the filename. **Three of three `.md` files here are plain text
+wearing a markdown extension.** `64-L2`: *predict on the CONTENT channel, never on the filename* — the same
+defect class as `opening_hours.js`, inverted.
+
+### 🔴 The relicence detector, scored
+
+Ten licence files re-read at a 22-day interval produced **ten changed hashes**. **Nine are an artefact of the
+fetch channel** (pass 13 published values taken through `$(…)`, which strips the trailing newline) and the tenth
+is `keri-foundation/mdoc-interop` **+5 B — a copyright holder renamed from `Bakobo LLC` to `KERI Foundation` on
+donation, with the grant byte-identical.** **True positives for an actual change of permissions: 0 of 10.** Full
+derivation, including the built-in negative control, in `repos/foundations.md` pass 64.
+
 ## 2026-12-23 — pass 63: a specification with no licence file, and the phrase gate that diverged 55-fold
 
 **Plane:** shop trading hours. Infrastructure, parser and protocol layer; the (empty) agent layer is in
