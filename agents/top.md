@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4876,3 +4876,81 @@ states, 27 member states, Australia and Brazil has a 4★ ceiling. It is not tha
 ⇒ **For an engagement this is good news and must be sold as such: the client IS the permitted party.** The
 studio supplies the integration; only the client can hold the credential. **That is a services shape, not a
 product shape, and it is why no product has appeared.**
+
+## Pass 65 (2026-12-24) — right to repair: the plane the phrase query says is starless, the TOPIC says has 1,202★, and whose best agent is proprietary
+
+**Plane:** right to repair — nominated by pass 64 §4.2 as the one plane this KB had "flagged three times and
+never worked". Confirmed against this KB's own headings per `128-G0` before work began: **0 of 5,000+ headings**
+match `right to repair`, `repairability` or `digital product passport`. The shelf claim was true.
+
+🥇🥇🥇 **The finding that reorganises the plane: THE PHRASE QUERY AND THE TOPIC QUERY DESCRIBE TWO DIFFERENT
+WORLDS.** Measured this pass, same day, same instrument:
+
+| Probe | Repos | Star ceiling | Verdict on the plane |
+|---|---|---|---|
+| `"right to repair"` (quoted phrase) | **74** | **23★** (`gediz/bmw-unified-db`) | populous, permissive, starless |
+| `right to repair` (unquoted) | **282** | **593★** — a Steam DRM/DLC unlocker | adversarial, star leader off-plane |
+| `topic:right-to-repair` | **218** | **1,202★** (`OpenStrap/edge`) | alive, copyleft, 8 repos pushed TODAY |
+
+📌 **The phrase query understated this plane's star mass by a factor of 52.** Pass 64's entire characterisation
+of the plane — starless, ceiling in the tens, star leader adversarial — was an **artefact of which probe it
+ran**, not a property of the plane. 🔑 **`65-R1`: on a plane with an ORGANISED CONSTITUENCY, the builders
+self-identify with a GitHub TOPIC and not with the phrase in their prose. Probe the topic FIRST.**
+
+### The agent layer — seven artefacts, verified 2026-12-24
+
+Existence by `git ls-remote --symref` (**25 of 25 EXISTS**; 3 of 3 invented negative controls ABSENT, asserted
+before any verdict). Licences read from the **bytes** on the **measured** `default_branch`. 🔴 **`curl -sI` was
+NOT used**: the fleet measured a uniform HTTP 403 for 18/18 candidates through this proxy, which cannot
+distinguish "all absent" from "instrument broken".
+
+| Agent | Repo | Licence (read from bytes) | ★ | Pushed | What it does |
+|---|---|---|---|---|---|
+| Wrench Board | [Junkz3/wrench-board](https://github.com/Junkz3/wrench-board) | 🔴 **PROPRIETARY source-available**, 3,583 B | 295 | 2026-07-20 | LLM microsoldering technician for repair shops; API says `NOASSERTION` |
+| RepairBot MCP | [PROGU223/repairbot-mcp](https://github.com/PROGU223/repairbot-mcp) | ⚠️ **MIT scoped to 3 files**, 1,262 B | 0 | 2026-12-23 | MCP server: appliance error codes, makers' manuals |
+| iFixit MCP | [Dthen/ifixit-mcp](https://github.com/Dthen/ifixit-mcp) | **ISC-family**, 607 B (API: `0BSD`) | 1 | 2026-09-27 | MCP server over the iFixit API — guides, device info, scores |
+| OpenVehicleLab | [vidar808/OpenVehicleLab](https://github.com/vidar808/OpenVehicleLab) | **MIT**, 1,080 B | 0 | 2026-12-23 | Car diagnostics that shows its evidence; simulated bench |
+| Klemme15 | [Expos-AI/Klemme15](https://github.com/Expos-AI/Klemme15) | **GPL-3.0**, 35,149 B | 33 | 2026-12-24 | Diagnostics for older BMWs (E46, E90, E60, E70, X1, Z4) |
+| Honda Diagnostic Suite | [huhwhatbruh/HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite) | **GPL-3.0**, 35,150 B | 42 | 2026-12-23 | Dealer-level Honda diagnostics for Linux/Windows/macOS |
+| BMW Unified DB | [gediz/bmw-unified-db](https://github.com/gediz/bmw-unified-db) | ⚠️ **MIT + data carve-out**, 1,422 B | 23 | 2026-10-04 | Unified BMW ECU database: fault codes, coding, part numbers |
+
+**Seven real rows. No header, no example and no placeholder is data in this table** — asserted in code by
+`compose/pass56_tablegate.py`, which reports **0 marker-as-data and 0 empty rows**.
+
+### 🥇🥇 The licence reading, and it is the plane's commercial geography
+
+🔴 **The plane's #2 star holder is its only purpose-built AI repair agent, it sits in `topic:right-to-repair`,
+and it grants nothing.** `Junkz3/wrench-board`'s LICENSE is headed **"WRENCH BOARD — PROPRIETARY
+SOURCE-AVAILABLE LICENSE … All rights reserved."** It permits reading, local evaluation and — notably — **use
+by independent electronics repair professionals**, but not building on. **295 stargazers in a right-to-repair
+topic are stargazing a proprietary tool.** This is pass 64's `FaceOnLive/IDV-Agent` case (837★, grants nothing)
+reproduced on a different plane: **fourth consecutive pass in which the agent layer's star leader grants
+nothing.**
+
+⚠️ **And the subtler trap, which a licence FIELD can never show.** `PROGU223/repairbot-mcp` ships a file that
+begins `MIT License` and contains, three lines down:
+
+> *"Scope: this licence applies only to the documentation and configuration files in this repository
+> (README.md, SECURITY.md, server.json). It does not apply to the hosted RepairBot service, its data or server
+> code, or to the RepairBot name and logo, all rights in which are reserved."*
+
+🔑 **`65-R2`: an "MIT MCP server" can be an MIT MANIFEST.** What is granted is three files of metadata; the
+server and its data are reserved. A studio that installs it from a licence filter gets a README. **The GitHub
+API called this `NOASSERTION` and was RIGHT — and would have been equally right-looking had it said MIT.**
+
+### What a studio can actually build on here
+
+- ✅ **`vidar808/OpenVehicleLab` (MIT, 1,080 B)** — the only unencumbered, purpose-built diagnostic agent on the
+  plane. ⚠️ Note its LICENSE reads `Copyright (c) 2026 ToyotaScan contributors`: the repo was renamed and the
+  grant was left behind. The grant is valid; the provenance is confusing and should be raised with the author.
+- ✅ **`Dthen/ifixit-mcp` (ISC-family, 607 B)** — the cheapest path to repair knowledge in an agent, because it
+  wraps a **published** API. ⚠️ It inherits iFixit's terms for the DATA; the 607 B covers the wrapper only.
+- 🔴 **`gediz/bmw-unified-db` is MIT over the CODE and explicitly NOT over the DATA.** Its appendix:
+  *"this MIT license covers the ORIGINAL work in this repository, the parsers, the assembler, the schema, the
+  documentation, and the data compilation. It does not and cannot grant rights to the underlying BMW data…"*
+  plus a **removable-on-request notice**. 📌 **This is the plane's accreditation ceiling, and it is pass 64's
+  finding in a new costume: the permission that matters is not the software licence, it is access to the
+  manufacturer's DATA — and no open licence can grant it.**
+- 🔴 **GPL-3.0 on both marque-specific diagnostic suites is deliberate, not incidental.** These projects are
+  defending against re-enclosure by the manufacturer whose protocol they reverse-engineered. **Do not plan to
+  close a fork of them.**

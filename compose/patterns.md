@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -9956,3 +9956,119 @@ permissions: 0 of 10.**
 🔴 **Rank by stars only to find what to EXCLUDE:** on this plane the star leader is circumvention, and
 `helloyanis/age-verification-bypass` gained **+433★ in the same 22 days that pass 13's ten compliance repos
 gained +4 between them.**
+
+## Pass 65 (2026-12-24) — recipes for the right-to-repair plane: one shelf-edge duty to build for, two licence tiers never to mix, and an instrument to stop trusting
+
+Every repo named below is verified in `agents/top.md` §65 or `repos/foundations.md` §65 **as of 2026-12-24**:
+existence by `git ls-remote --symref`, licence read from bytes on the measured `default_branch`.
+
+## Pattern P65-1 — "Build the score-to-shelf pipeline, because the only shelf-edge duty on Earth is pending in New York"
+
+**The duty.** Pending NY legislation (passed both chambers June 2026 per one source, **signature unconfirmed —
+verify before quoting**) would require the state to adopt a repair **scoring** system and **retailers to post the
+scores at the point of sale**. 📌 **Of every obligation found in four regions, this is the only one that lands on
+the shelf edge rather than the factory — which makes it the only one that is natively a retail-systems problem.**
+
+**The wiring.**
+1. **Score ingestion** → `artiso-ai/dppvalidator` (**MIT**, 1,066 B) to enforce structure on whatever the state
+   publishes, and `malinoto/tracepass-dpp-schemas` (**Apache-2.0**, 11,344 B) for the EU field names so one
+   record serves both regimes.
+2. **Product record** → Odoo **`20.0`** (`addons/repair` verified HTTP 200) or the client's PIM. Add the score,
+   the parts-availability window and the jurisdiction as first-class fields — 🔴 **none of which any platform
+   measured this pass models.**
+3. **Rendering** → shelf-label and PDP templates driven from the record, **not** hand-maintained.
+4. **Evidence** → emit what was displayed, when, at which store. **The posting duty is an evidentiary duty; a
+   retailer that posted the right score and cannot prove it has not complied.**
+
+🔴 **Do NOT source the score from `xiongchiamiov/ifixit-repairability-scores` or
+`Rav4s/iFixit-Repairability-Dashboard`.** Those mirror **iFixit's private editorial score** and are dormant
+(2013, 2021). **A private score is not a statutory score and substituting one for the other in a compliance
+display is the failure mode this pattern exists to prevent.**
+
+## Pattern P65-2 — "Keep the two licence tiers apart, because they have different adversaries"
+
+**The trap.** The plane looks like one body of open source and is two, with opposite licensing logic:
+
+| Tier | Serves | Licences | Why |
+|---|---|---|---|
+| Liberation / diagnostics | repairer, owner | **AGPL-3.0, GPL-3.0** | defending reverse-engineered protocols from re-enclosure |
+| Digital Product Passport | obligated manufacturer | **Apache-2.0** | users must hand evidence to a regulator and cannot take copyleft |
+
+**The recipe.** Build the **client-facing compliance product** exclusively on the Apache tier —
+`eclipse-tractusx/digital-product-pass` (Apache-2.0, 11,505 B, 51★), `openepcis/openepcis-dpp-ready`
+(Apache-2.0, 10,758 B — harmonises GS1 **and** EU ESPR), `malinoto/tracepass-dpp-schemas`, `JRpersonal/streborn`
+(Apache-2.0, 11,358 B). **Consume the copyleft tier as a SEPARATE PROCESS over a documented interface** —
+`opendevicedb/opendevicedb` (AGPL-3.0, **32,000+ devices**), `huhwhatbruh/HondaDiagnosticSuite` (GPL-3.0),
+`Expos-AI/Klemme15` (GPL-3.0) — **never linked into the deliverable.** 🔑 **`65-R3`: on this plane the licence
+tells you the audience. If a repo's licence surprises you, you have misidentified who it serves.**
+
+## Pattern P65-3 — "Sell the integration and the DATA ACCESS, never the diagnostic database"
+
+**The ceiling, read from bytes.** `gediz/bmw-unified-db` is **MIT, 1,422 B** — and its appendix says the grant
+*"does not and cannot grant rights to the underlying BMW data"*, with a **removable-on-request notice**.
+
+🔑 **This is pass 64's accreditation ceiling in a new costume. There, only an accredited merchant could hold the
+credential; here, only the manufacturer can grant the data.** 📌 **In both cases the open-source licence is
+permissive and the binding constraint sits entirely outside it.**
+
+**The recipe.** Scope the engagement as **(a)** the integration layer, **(b)** the client's own data-licensing
+negotiation with the OEM, **(c)** an audit trail proving which data came from where. **Price the OEM data
+dependency as a client-side risk in the SOW and name it in writing.** 🔴 **Never ship a product whose value is
+the aggregated manufacturer data: the notice means it can be withdrawn on request.**
+
+## Pattern P65-4 — "In the EU, audit the marketing copy — the duty is partly NOT to advertise"
+
+**The instrument.** For an Annex II product, repair on request is owed by law, and **Annex II point 10a bans
+presenting it as a distinctive feature of the offer.**
+
+**The recipe.** Run the client's PDP and campaign corpus against the Annex II product list and flag every
+"repairable!", "designed to be repaired" and repair-badge on a covered product. **Deliverable is a deletion
+list plus a copy-governance rule in the CMS.** 🔑 **`65-R11`: this is the only compliance plane in this KB where
+the remedy is removing claims rather than adding disclosures — so the usual "add a field, add a badge" playbook
+is actively wrong here.** ⚠️ **Scope to the member state, not the directive: 27 transpositions, and the
+directive is not itself the operative text.**
+
+## Pattern P65-5 — "In Brazil, sell the secondary-parts supply chain, not penalty avoidance"
+
+**The facts.** PL 805/2024, approved by the Câmara **23 December 2026** (awaiting presidential sanction), makes
+it an abusive practice to impose **technological restrictions preventing repair with used or secondary-market
+parts** — and in the same text **cuts the penalty cap from R$50,000,000 to R$50,000.**
+
+**The recipe.** 🔑 **`65-R13`: a compliance market is a function of EXPECTED PENALTY, and R$50,000 is a rounding
+error. The enforceable consequence of this bill is a MARKET OPENING, not a fine.** So build: used-parts
+cataloguing and provenance, compatibility matching, warranty treatment for secondary parts. **Base it on the
+region's real open supply — the 524 repos reachable through `"taller mecanico" sistema` (380) and
+`"ordem de servico" oficina` (144)**, which are Spanish- and Portuguese-native. ⚠️ **Tell the client the CDC is a
+joint-liability statute before telling them the duty is the manufacturer's; this KB did not read the bill and
+the allocation is unverified.**
+
+## Pattern P65-6 — "Stop using licence byte counts; run the grant fingerprint instead"
+
+**The evidence.** Pass 64's byte-count relicence detector scored **0 true positives against 10 alarms**. This
+pass measured why: across 12 MIT-family files the **raw** sizes span **1,065–1,237 B** while **nine resolve to
+ONE identical grant** (1,020 B). **The whole spread is the copyright line.**
+
+**The recipe.**
+```bash
+python3 -I compose/code/p65-right-to-repair/grant_fingerprint.py --self-test          # 5/5, controls pre-scan
+python3 -I compose/code/p65-right-to-repair/grant_fingerprint.py OLD.txt NEW.txt      # relicence check
+python3 -I compose/code/p65-right-to-repair/grant_fingerprint.py --fingerprint *.txt  # publishable identity
+```
+It refuses to answer unless a party-only change is **SILENT**, curly quotes are **SILENT**, an altered grant is
+**DETECTED** and an empty grant is **FLAGGED** — all asserted before any corpus is read. 🔴 **Its own first
+adversarial run caught a false positive in itself (typographic quotes); that is fixed and locked by a regression
+control.** 📌 **Publish MIT as its normalised fingerprint with its n, never as a raw byte range.**
+
+## Pattern P65-7 — "Probe the topic before the phrase, and check the count against `in:name`"
+
+**Two measured defects, both cheap to avoid.**
+1. **`65-R1`:** `"right to repair"` → 74 repos / 23★ ceiling; `topic:right-to-repair` → 218 / **1,202★**.
+   **A 52× understatement decided by the probe form.** ⇒ **Always run `topic:` first on any plane with an
+   organised constituency.**
+2. **`65-R9`:** `"repairability"` returns **52,286** and `"repairable"` **52,298** — the same population — while
+   `in:name` returns **39**. ⇒ **Before publishing any single-word count, divide free-text by `in:name`. A ratio
+   in the thousands means you are measuring a stem.**
+
+**The recipe.** Four probes minimum per plane, **always including a `topic:` form and an `in:name` control**,
+then **sense-read every non-zero** — this pass's four largest findings all came from reading a hit rather than
+counting it.

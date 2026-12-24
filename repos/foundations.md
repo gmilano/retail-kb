@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -6351,3 +6351,107 @@ is the channel that survives this and is what this pass used.
 - 🔴 **Odoo's `COPYRIGHT` file was not read**, so the holder behind the LGPL-3.0 grant is unverified here.
 - 🔴 **`apache/ofbiz-framework` is 11,906 B against a canonical Apache-2.0 of ~11,358 B**; the +548 B was **not
   decomposed** this pass. It is recorded as unexplained rather than assumed to be the appendix.
+
+## Pass 65 (2026-12-24) — foundations for right to repair, and the result that retires the raw byte count as a licence identity
+
+**All verified 2026-12-24.** Existence by `git ls-remote --symref` (**25/25 EXISTS**, 3/3 negative controls
+ABSENT, asserted pre-scan). Licences read from **bytes** on the **measured** `default_branch` — which mattered
+again: **Odoo defaults to `20.0`, ERPNext to `develop`, `gs1/GS1_DigitalLink_Resolver_CE` / `indice-co/EDI.Net`
+/ `nerdocs/pydifact` to `master`, `LiUSemWeb/DPPO` to `dev`.** A hardcoded `/main/` would have reported **six
+false absences** in this pass alone.
+
+### The plane divides by WHO THE SOFTWARE SERVES — and the licence family tracks the division
+
+This was sealed as `65-P3` with the quantifier deliberately omitted. It **holds, and over-delivers**: the split
+is real, and **the licence choice follows it so closely that the licence predicts the audience.**
+
+| Layer | Serves | Repos measured | Modal licence |
+|---|---|---|---|
+| Liberation / diagnostics | the **repairer** and the **owner** | 12 | 🔴 **AGPL-3.0 / GPL-3.0** |
+| Digital Product Passport | the **obligated manufacturer** | 10 | ✅ **Apache-2.0** |
+| Shop management | the **repair business** | 5 | mixed, **MIT at the top** |
+| Ecodesign index | the **designer** (a third party nobody predicted) | 1 | CC-BY-SA-4.0 |
+
+🔑 **`65-R3`: permissive licensing on this plane is a function of WHO IS OBLIGATED.** The compliance tier is
+Apache-2.0 because its users are corporations that must ship evidence to a regulator and cannot accept
+copyleft. The liberation tier is AGPL/GPL because its authors are defending reverse-engineered protocol
+knowledge against the manufacturer who will otherwise re-enclose it. 📌 **The two tiers are not competing — they
+have different adversaries, and a studio must not treat them as one plane.**
+
+### Foundational repos — nine, verified by bytes
+
+| Repo | Licence (bytes, measured branch) | ★ | Pushed | Layer |
+|---|---|---|---|---|
+| [opendevicedb/opendevicedb](https://github.com/opendevicedb/opendevicedb) | **AGPL-3.0**, 34,523 B (`main`) | 58 | 2026-12-24 | Directory of **32,000+** devices with open protocols/firmware |
+| [OpenStrap/edge](https://github.com/OpenStrap/edge) | **AGPL-3.0**, 34,523 B (`main`) | 1,202 | 2026-12-24 | Health devices usable **beyond their subscription** |
+| [JRpersonal/streborn](https://github.com/JRpersonal/streborn) | **Apache-2.0**, 11,358 B (`main`) | 195 | 2026-12-24 | Cloud-free revival of Bose SoundTouch speakers |
+| [eclipse-tractusx/digital-product-pass](https://github.com/eclipse-tractusx/digital-product-pass) | **Apache-2.0**, 11,505 B (`main`) | 51 | 2025-09-18 | Eclipse Tractus-X DPP viewer — the reference DPP app |
+| [open-dpp/open-dpp](https://github.com/open-dpp/open-dpp) | **AGPL-3.0**, 34,523 B (`main`) | 38 | 2026-12-23 | Full platform for managing DPPs |
+| [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) | **Apache-2.0**, 10,758 B (`main`) | 15 | 2026-12-01 | Semantic vocabulary harmonising GS1 + EU ESPR |
+| [artiso-ai/dppvalidator](https://github.com/artiso-ai/dppvalidator) | **MIT**, 1,066 B (`main`) | 11 | 2026-05-10 | Compliance engine enforcing DPP structure |
+| [malinoto/tracepass-dpp-schemas](https://github.com/malinoto/tracepass-dpp-schemas) | **Apache-2.0**, 11,344 B (`main`) | 4 | 2026-12-22 | Machine-readable EU DPP field specifications |
+| [jordiboehme/flatcraft](https://github.com/jordiboehme/flatcraft) | **MPL-2.0**, 16,726 B (`main`) | 7 | 2026-12-24 | Vendor-independent control of a cutting plotter |
+
+**Nine real rows.** 🔴 **A tenth candidate was REJECTED on reading its bytes:**
+`databricks-industry-solutions/dpp-solution-accelerator` (3★) ships **`LICENSE.md`, 3,399 B, headed `# DB
+license`** — a Databricks proprietary grant reading *"You may not use the Licensed Materials except…"*. **It is
+not open source, it sits in a repo named "solution-accelerator" under an `industry-solutions` org, and the API
+reports `NOASSERTION`.** 📌 **The word "accelerator" in an org named for solutions is not a licence.**
+
+### 🥇🥇🥇 The result that settles `128-R4` — and settles it AGAINST the byte count
+
+The fleet publishes MIT as a **raw byte range** (1,063–1,093 B, n=17) and pass 64 used a raw byte count as a
+**relicence detector**, scoring **0 true positives against 10 alarms**. Pass 65 sealed `65-P1` to test the
+follow-on theory that every pre-pass-57 byte count in this KB is one byte short.
+
+🔴 **`65-P1` is REFUTED, 0 of 8.** Re-reading the first eight pre-pass-57 triples by the envelope's mechanical
+selection rule: `x402-foundation/x402` 11,324 · `pytorch/torchrec` 1,530 · `gs1/GS1_DigitalLink_Resolver_CE`
+11,357 · `openepcis/epcis-repository-ce` 11,357 · `louisaxel-ambroise/epcis` 560 · `indice-co/EDI.Net` 1,074 ·
+`nerdocs/pydifact` 1,081 · `tastypackets/x12-parser` 1,071. **Every one matched its stored count EXACTLY
+(+0 B), and all eight end in a newline.** ✅ **The published correction pass 64 said this repository owed is
+NOT OWED. The stored counts are right.**
+
+🥇 **But the real result is larger than the refutation.** This pass ran the committed `compose/pass57_mitnorm.py`
+over **12 MIT-family licence files** from the plane. Their **raw** sizes span **1,065 → 1,237 B (172 B)**. **Nine
+of the twelve normalise to ONE IDENTICAL GRANT** — `fe2a9817987f`, **1,020 B**:
+
+> `boebe-DPP-Viewer` 1,065 · `dppvalidator` 1,066 · `automotive-repair-mgmt` 1,066 · `Rifa-public` 1,077 ·
+> `niimbot-b1` 1,080 · `OpenVehicleLab` 1,080 · `pvs6-liberation` 1,089 · `sunmi-v3-liberation` 1,089 ·
+> `elliot-federated` 1,237 — **all one grant.**
+
+🔑 **`65-R4`, and the fleet should carry it as a correction: MIT *is* a constant, and the byte range was never
+measuring it. The whole 172 B spread is the COPYRIGHT LINE — the holder's name and the year. Publish MIT as its
+NORMALISED GRANT FINGERPRINT, not as a raw byte range, and STOP using raw size as a relicence detector
+entirely.** That single change explains pass 64's 0-of-10 without needing a newline theory at all.
+
+**The three files the normaliser did NOT recognise are the three real legal anomalies, and there are no false
+positives:** `bmw-unified-db` (MIT + ungrantable-data carve-out), `repairbot-mcp` (MIT scoped to three files),
+`schem-sync-portal` (**"BirdMan Attribution License (Modified MIT)"** — adds mandatory attribution **and
+automatic termination of all rights on non-compliance**, which makes it unsafe to build on and is invisible to
+any licence field). ✅ **3 true positives / 0 false, against the byte detector's 0 / 10.**
+
+### 🥇 Six `NOASSERTION` files, six different legal realities — `128-R2` reproduced and sharpened
+
+| Repo | What `NOASSERTION` actually was | Direction |
+|---|---|---|
+| `gediz/bmw-unified-db` | MIT + data carve-out, 1,422 B | **more informative** |
+| `marekstodolny/libre-tr8s` | **not a licence at all** — a 1,026 B REUSE.toml routing table: docs CC-BY-SA-4.0, **all code GPL-3.0-or-later** | **more restrictive** |
+| `RepairYourTech/schem-sync-portal` | Modified MIT + termination clause, 1,970 B | **more restrictive** |
+| `EdwardSoaresJr/ark-core` | **AGPL-3.0-only**, 34,763 B, "version 3 only" | **more restrictive** |
+| `databricks-industry-solutions/dpp-solution-accelerator` | **Databricks proprietary**, 3,399 B | **not open source** |
+| `WOAION/ise` | **CC BY-SA 4.0**, 1,574 B, in Spanish | **different kind of thing** |
+
+🔑 **`65-R5`: `NOASSERTION` at 1,026 B looked exactly like MIT at 1,065 B and was a GPL-3.0 routing table.**
+This is the strongest case yet that **size is not identity** — the two differ by 39 bytes and by the whole of
+copyleft. **Only the bytes are evidence, and only the GRANT within them.**
+
+### Declared gaps of this pass
+
+- 🔴 **`databricks-industry-solutions/dpp-solution-accelerator`'s grant was read only to its first ~400 B.** Its
+  full restriction set is **unmeasured**; it is recorded as proprietary on its opening clause alone.
+- 🔴 **`Junkz3/wrench-board`'s licence was read to 22 lines of 3,583 B.** The commercial-use restrictions below
+  that point are **not measured**, only its header and its permitted-use block.
+- 🔴 **Odoo's and ERPNext's own core licences were NOT re-read from bytes this pass** — only the presence of
+  their repair/maintenance modules was verified. They are cited by name, their modules by measurement.
+- 🔴 **The 25-repo census is a hand-built sample over ~25 probes, not an exhaustive enumeration** of either the
+  74-hit phrase population or the 218-member topic, and is not presented as one.

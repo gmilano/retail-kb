@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,44 @@ updated: 2026-12-23
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-24 — pass 65: the agent layer is MCP-shaped, and the plane's 295★ flagship is proprietary
+
+**Plane:** right to repair. **Noise series #221–#225.** Existence `git ls-remote --symref` 25/25, negative
+controls 3/3 ABSENT. Licences read from bytes on the measured `default_branch`.
+
+🥇🥇🥇 **The agent layer on this plane is MCP SERVERS, and it appeared in the last 90 days.** Three of the
+seven agents censused are Model Context Protocol servers (`PROGU223/repairbot-mcp` 2026-12-23,
+`Dthen/ifixit-mcp` 2026-09-27, and `Junkz3/wrench-board` which is an LLM technician rather than a server).
+📌 **The repair trade's knowledge — error codes, service manuals, fault trees — is exactly the shape MCP was
+built to serve, and builders found that out this quarter.**
+
+🔴 **And the flagship grants nothing.** `Junkz3/wrench-board` (**295★**, pushed 2026-07-20) ships
+`LICENSE` = **"WRENCH BOARD — PROPRIETARY SOURCE-AVAILABLE LICENSE … All rights reserved"** (3,583 B). It is the
+#2 star holder in `topic:right-to-repair`. **Fourth consecutive pass in which the agent layer's star leader
+grants nothing.**
+
+⚠️ **`65-R2` — the MIT MANIFEST.** `PROGU223/repairbot-mcp`'s `LICENSE` opens `MIT License` and then limits
+itself: *"this licence applies only to the documentation and configuration files in this repository (README.md,
+SECURITY.md, server.json)."* The server code, data, name and logo are reserved. **A licence filter sees MIT and
+delivers a README.**
+
+✅ **What is genuinely buildable:** `vidar808/OpenVehicleLab` (**MIT**, 1,080 B, 2026-12-23) and
+`Dthen/ifixit-mcp` (**ISC-family**, 607 B). Everything else on the agent tier is GPL-3.0, proprietary, or
+scoped.
+
+| Agent | Repo | Licence (bytes) | ★ | Pushed |
+|---|---|---|---|---|
+| Wrench Board | [Junkz3/wrench-board](https://github.com/Junkz3/wrench-board) | 🔴 PROPRIETARY, 3,583 B | 295 | 2026-07-20 |
+| RepairBot MCP | [PROGU223/repairbot-mcp](https://github.com/PROGU223/repairbot-mcp) | ⚠️ MIT scoped to 3 files, 1,262 B | 0 | 2026-12-23 |
+| iFixit MCP | [Dthen/ifixit-mcp](https://github.com/Dthen/ifixit-mcp) | ISC-family, 607 B | 1 | 2026-09-27 |
+| OpenVehicleLab | [vidar808/OpenVehicleLab](https://github.com/vidar808/OpenVehicleLab) | MIT, 1,080 B | 0 | 2026-12-23 |
+| Klemme15 | [Expos-AI/Klemme15](https://github.com/Expos-AI/Klemme15) | GPL-3.0, 35,149 B | 33 | 2026-12-24 |
+| Honda Diagnostic Suite | [huhwhatbruh/HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite) | GPL-3.0, 35,150 B | 42 | 2026-12-23 |
+| BMW Unified DB | [gediz/bmw-unified-db](https://github.com/gediz/bmw-unified-db) | ⚠️ MIT + data carve-out, 1,422 B | 23 | 2026-10-04 |
+
+🔴 **Declared empty, not absent:** no Asian-language repair agent was sought (`th`, `vi`, `hi`, `tl` unprobed
+for a **SEVENTH** consecutive fleet pass). No retailer-facing repair agent exists in any language probed.
 
 ## 2026-12-23 — pass 64: the agent layer arrived as an agent SKILL, and the best plugin on the plane blocked its own production release
 

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,68 @@ updated: 2026-12-23
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-24 — pass 65: a plane with eight pushes in one day, and the probe that hid all of them
+
+**Plane:** right to repair. **Noise series #221–#225.**
+
+🥇🥇🥇 **THE PROBE WAS THE WHOLE DISAGREEMENT.** Three ways of asking for the same plane, same instrument, same
+day:
+
+| Probe | Repos | Star ceiling |
+|---|---|---|
+| `"right to repair"` quoted | **74** | **23★** |
+| `right to repair` unquoted | **282** | **593★** (a Steam DRM/DLC unlocker) |
+| `topic:right-to-repair` | **218** | **1,202★** (`OpenStrap/edge`) |
+
+📌 **A 52× understatement of star mass, decided entirely by which form was typed.** Pass 64 described this plane
+as starless with an adversarial star leader. Both halves were artefacts of the unquoted phrase probe.
+
+🔥 **Eight repos in `topic:right-to-repair` were pushed on 2026-12-24 itself**, including `OpenStrap/edge`
+(1,202★, AGPL-3.0), `opendevicedb/opendevicedb` (58★, AGPL-3.0, **32,000+ devices**), `JRpersonal/streborn`
+(195★, Apache-2.0) and `Expos-AI/Klemme15` (33★, GPL-3.0). **This is among the most active planes this KB has
+censused, and the previous pass recorded it as dormant.**
+
+🥇🥇 **The plane's native verb is not "repair" — it is RESCUE.** The vocabulary that actually carries the star
+mass: **revival, liberation, cloud-free, beyond subscriptions, debloat, jailbreak, rooting, repurpose,
+stranded, unanchored.** `streborn` revives Bose SoundTouch speakers; `TimStewartJ/lululemon-mirror-repurpose`
+(40★, Apache-2.0) revives a discontinued fitness mirror; `CasaVargas/Unanchored` (20★, AGPL-3.0) keeps an
+AnkerMake 3D printer working without the vendor; `jschwerdtfeger/pvs6-liberation` (MIT) rescues SunPower solar
+inverters "stranded" by a vendor's collapse. 🔑 **`65-R7`: this is not the repair plane, it is the
+ABANDONED-CONNECTED-PRODUCT plane — and every item on it is a product a RETAILER SOLD whose cloud the
+manufacturer later switched off. That makes it retail's problem, not just the manufacturer's.**
+
+### New this week on the DPP side
+
+| Repo | Licence (bytes) | ★ | Pushed |
+|---|---|---|---|
+| [open-dpp/open-dpp](https://github.com/open-dpp/open-dpp) | AGPL-3.0, 34,523 B | 38 | 2026-12-23 |
+| [malinoto/tracepass-dpp-schemas](https://github.com/malinoto/tracepass-dpp-schemas) | Apache-2.0, 11,344 B | 4 | 2026-12-22 |
+| [boebe24/boebe-DPP-Viewer](https://github.com/boebe24/boebe-DPP-Viewer) | MIT, 1,065 B | 6 | 2026-12-21 |
+| [MRJonam91/ProductGraph](https://github.com/MRJonam91/ProductGraph) | Apache-2.0, 11,358 B | 2 | 2026-11-07 |
+
+🔴 **Rejected on reading its bytes:** `databricks-industry-solutions/dpp-solution-accelerator` — `LICENSE.md`,
+3,399 B, headed **`# DB license`**, *"You may not use the Licensed Materials except…"*. **Proprietary, in a repo
+named "solution-accelerator", reported `NOASSERTION` by the API.**
+
+### Noise species measured this pass
+
+- **#221 — the CREDIT homograph.** `"repair score"` (21) returns `yoavfael/credit-repair-skill` — FICO
+  optimisation, not device repair. **The financial-services sense of "repair" outranks the physical one.**
+- **#222 — 🥇 GitHub normalises single-word phrase probes, and the fleet has been reading stems.** `"repairability"`
+  returns **52,286** and `"repairable"` returns **52,298** — the same population — while `"repair"` returns
+  **86,130** and the nonsense control `"repairabilityzzz"` returns **0**. The true figure for the word is its
+  `in:name` form: **39**. **Ratio of free-text to `in:name`: 1,341×.** 🔑 **`65-R9`: a quoted single word in
+  GitHub repo search is MORPHOLOGICALLY NORMALISED, not word-anchored. Any single-word population this fleet has
+  published may be a stem's. Discriminant: compare free-text to `in:name`; a ratio in the thousands means the
+  probe is not measuring the word.** 🔴 **The exact normalisation rule was NOT established — `reparability`
+  (one `i`) returns 22 and is clearly a SEPARATE token. Declared as unresolved.**
+- **#223 — the DRM homograph.** Unquoted `right to repair` promotes `CyberSys/CreamInstaller` (**593★**,
+  GPL-3.0), a Steam DLC unlocker, plus a raw Roblox script dump at 12★.
+- **#224 — the SELF-HEALING SOFTWARE homograph.** `"self repair"` (599) is watchdogs and self-repairing code:
+  `LeoYeAI/openclaw-guardian` 571★, `ntegrals/magic-cli` 91★. **Zero physical repair in the top 5.**
+- **#225 — the ROBOTICS-DATASET homograph.** `RonaldSit/robovet` (Apache-2.0) — "repair & scoring for LeRobot
+  data" — reaches the repairability-score probe.
 
 ## 2026-12-23 — pass 64: ten relicence alarms in 22 days, nine of them a trailing newline, and a carve-out at the TOP of the file
 

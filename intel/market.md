@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -2724,6 +2724,50 @@ fields, fronted by the two OS APIs** — and the retention limits are what make 
 disputed**; the two conflicting America AI-retail market figures (**USD 6.43 bn at 14.51 % CAGR** vs **USD
 5.90 bn at 39.4 % share**, both for 2026) are **both published and neither endorsed**; **Canada and Mexico were
 not separately searched on this plane**, so "North America" here is a **United States** block and says so.
+
+
+#### Pass 65 (2026-12-24) — right to repair: the region with the most statutes, and the only retailer-facing duty on Earth
+
+**Noise series #221.** Every legal point below is **reported from secondary sources — no statute was read.**
+The trackers consulted are commercial, and **they disagree with each other on both dates and counts**, which is
+itself the finding for a client conversation.
+
+- 🔴 **The count is contested and must be quoted as a range, not a number.** One tracker says **nine** states had
+  enacted a consumer-electronics right-to-repair law as of October 2026; another lists **eight** in force as of
+  14 September 2026. Most name **Colorado, Connecticut, Oregon, Texas and Washington** alongside the three
+  below, with **Kansas** cited as having a delayed start. **Quote "eight or nine, depending on the tracker" and
+  say why.**
+- **New York — Digital Fair Repair Act.** The earliest. Signed **December 2022** per one source; another gives
+  **1 July 2023** for products first sold. 📌 **Coverage is narrow: digital electronics only, NOT appliances** —
+  which matters, because the EU's Annex II is appliance-led. The two regimes do not overlap cleanly.
+- **California — SB 244**, in force since **July 2024**, reaching products sold after **July 2021**. 🥇 **The only
+  one of the three that sets a DURATION rather than a cutoff**, and the broadest on enforcement: **a city, a
+  county, a district attorney or the state may sue.** For a client with California exposure this is the
+  multi-plaintiff risk, not a single-regulator risk.
+- **Minnesota**, effective **July 2024**, covering equipment sold on or after **1 July 2021**, with penalties
+  reported at up to **$25,000 per violation**.
+
+🥇🥇🥇 **THE FINDING THAT MAKES THIS A RETAIL PLANE AT ALL, AND IT IS IN THIS REGION ALONE.** Every duty above
+falls on the **manufacturer/OEM**. But one pending New York instrument does not: the **Senate passed legislation
+requiring the state to adopt a repair SCORING system and RETAILERS TO POST THE SCORES AT THE POINT OF SALE**. One
+source reports it passed **both chambers in June 2026** and awaits the governor's signature. 🔴 **This KB could
+NOT confirm whether it has been signed, and says so.**
+
+📌 **Why it matters out of all proportion to its size:** a point-of-sale posting duty is the **only** obligation
+found anywhere in four regions that lands on the **shelf edge** rather than the factory. It converts
+right-to-repair from a manufacturer-compliance problem into a **retail merchandising-systems problem** —
+PIM, price-label generation, shelf-talker rendering, e-commerce PDP. **That is Globant's existing competence,
+and it is the thing to watch in this region.** ⚠️ **Watch, not sell: its status is unverified here.**
+
+### Opportunity
+
+- **Build the score-to-shelf pipeline now, on spec.** The posting duty needs a score in the PIM, a renderer for
+  the shelf label and the PDP, and an audit trail of what was displayed when. **The score source is the open
+  question, and see `intel/trends.md` §`65-R10`: the open world has implemented iFixit's PRIVATE score and no
+  statutory one.**
+- **Sell the multi-regime reconciliation.** NY is electronics-only, California is duration-based, Minnesota is
+  cutoff-based and the EU is appliance-led. 📌 **A client selling in all four needs one product record with four
+  overlays — the same shape pass 64 found for age-restricted sales, now reproduced on a second plane.**
 
 ### EMEA
 
@@ -5795,6 +5839,55 @@ secondary source reporting a primary one; a blog's claim that **Croatia did not 
 database** is recorded as **unverified**; **Africa and the Middle East were not censused** — this is a
 Croatia-Denmark-UK block.
 
+
+#### Pass 65 (2026-12-24) — right to repair: the region where the duty is live, the retailer's duty is INFORMATION, and advertising repairability is BANNED
+
+**Noise series #222.** **Reported from secondary sources — no Official Journal text was opened.** Several
+sources are law-firm and vendor blogs; where they conflict the conflict is recorded rather than resolved.
+
+- **Directive (EU) 2024/1799 has APPLIED SINCE 31 JULY 2026.** Member States had to adopt and apply national
+  measures by that date, 🔑 **so the operative obligation is now 27 national transpositions, not one directive.**
+  Any client answer that cites "the EU directive" without naming the member state is incomplete.
+- **The duty is on the MANUFACTURER.** The retail-facing duty is **information**: sellers must inform consumers
+  of their right to choose **repair over replacement**, and of the extended guarantee.
+- **The repair-versus-replacement election carries a 12-month extension** of the legal guarantee, running from
+  completion of the repair. 🔴 **One source claims a "3-year warranty extension". That conflicts with the other
+  sources and is treated here as UNRELIABLE; the 12-month figure is the one to quote.**
+- ⚠️ **Two different commencement rules, and conflating them is a real client error.** The **repair obligation is
+  not limited to products sold after the application date** — it reaches equipment already in consumers' hands.
+  The **legal-guarantee amendments, including the 12-month extension, apply only to sales contracts concluded on
+  or after 31 July 2026.** **One duty is retrospective to the installed base; the other is not.**
+- **Coverage is Annex II**, reported as: household washing machines and washer-dryers, dishwashers, refrigerating
+  appliances, electronic displays, welding equipment, vacuum cleaners, servers and data-storage products, mobile
+  phones, cordless phones and slate tablets, household tumble dryers, and goods incorporating batteries for
+  light means of transport. **B2B sales are excluded from the consumer-facing provisions.**
+
+🥇🥇 **THE COUNTER-INTUITIVE RETAIL DUTY, AND IT IS A MARKETING PROHIBITION.** For an Annex II product, repair on
+request is **owed by law** — and **presenting it as a distinctive feature of the offer is what point 10a of the
+same annex BANS.** 🔑 **`65-R11`: on this plane compliance is partly a duty NOT to advertise. A retailer whose
+PDP badges "repairable!" on an Annex II product may be making an unfair commercial practice out of obeying the
+law.** 📌 **This is the inverse of every other compliance plane in this KB, where the duty is to disclose MORE.
+It means the engagement includes an audit of existing marketing copy — a deletion project, not an addition one.**
+
+- **ESPR is still expanding and the window is OPEN.** On **3 November 2026** the Commission opened a call for
+  evidence and public consultation on **ecodesign requirements for repairability** under the ESPR, running until
+  **9 February 2027**. **Annex II can be updated as new requirements land**, so the product scope is a moving
+  target. ⚠️ **A client scoping to today's Annex II is scoping to a list with a published amendment mechanism.**
+
+### Opportunity
+
+- **Sell the 27-transposition matrix, because the directive alone cannot be implemented.** This is the highest-
+  confidence EMEA opportunity on the plane and it is pure services.
+- **Sell the marketing-copy audit** driven by Annex II point 10a. Nobody is selling a *deletion* product.
+- **Build on Apache-2.0 DPP infrastructure, which is genuinely mature here:**
+  `eclipse-tractusx/digital-product-pass` (Apache-2.0, 51★), `openepcis/openepcis-dpp-ready` (Apache-2.0, 15★,
+  harmonising GS1 **and EU ESPR**), `malinoto/tracepass-dpp-schemas` (Apache-2.0, pushed 2026-12-22).
+  📌 **This is the one tier on the whole plane whose licences suit a commercial studio.**
+
+🔴 **Declared gaps:** **Africa and the Middle East inside "EMEA" were NOT censused** — this block is an EU block
+and says so. **No national transposition was read for any member state**, so "27 transpositions" is a structural
+claim, not a measured one.
+
 ### APAC
 
 - **Largest stated intent of any region:** Deloitte reports **29% of APAC consumer businesses already
@@ -8737,6 +8830,53 @@ the cost recurred: **no Asian-language retail age-assurance artefact was sought 
 China, India and the whole of SEA were not searched on this plane** — the block is an **Australia-Singapore**
 block and says so. Penalty cap and first-notice date are **internally inconsistent across sources** and are left
 inconsistent.
+
+
+#### Pass 65 (2026-12-24) — right to repair: the region with no statute at all, and a scoring claim this KB refuses to repeat
+
+**Noise series #223.** **Reported from secondary sources — no statute, portal or gazette was opened.**
+
+- 🔴 **Across Australia, India and Japan, NOT ONE has a dedicated consumer-electronics right-to-repair law in
+  force.** Repair access rests on **general consumer law**, which gives remedies when goods fail a guarantee —
+  📌 **and a remedy for failure is NOT a duty to supply parts, tools and manuals.** That distinction is the whole
+  of the regional gap and should be stated plainly to any client comparing APAC to the EU.
+- **Australia — the only enforceable scheme, and it is AUTOMOTIVE.** The motor-vehicle service and repair
+  information sharing scheme covers cars. A **discussion paper released 22 May 2026** proposes extending it to
+  **farm machinery**. **Consumer electronics are not in it.**
+- 🔴🔴 **A CLAIM THIS KB WILL NOT CARRY FORWARD.** One source states the Australian Government introduced
+  **mandatory repairability scoring for smartphones, laptops and tablets effective January 2026**. **Other
+  sources in the same search say the labelling pilot has not been implemented.** ⚠️ **Treated as UNVERIFIED and
+  recorded as a conflict, not a fact.** 🔑 **If true it would be the only mandatory consumer-electronics
+  repairability label outside the EU and would change this region's whole ranking — which is exactly why it must
+  be checked against a primary source before it reaches a client deck.**
+- **India — a PORTAL, not a statute.** No binding law. The Department of Consumer Affairs runs a **voluntary
+  Right to Repair portal** covering farming equipment, mobiles and electronics, consumer durables and
+  automobiles; a committee is working on proposals with initial focus on farm equipment, mobile phones and
+  tablets, cars and consumer durables. 📌 **A voluntary portal is a DISCLOSURE SURFACE: the data a client would
+  publish into it is the same data an EU DPP needs. Build once.**
+- **Japan — no specific right-to-repair legislation**, though the automotive sector benefits from existing laws;
+  one guide reports voluntary manufacturer commitments only.
+
+🥇 **The structural reading: APAC regulates the VEHICLE and leaves the appliance alone, which is the exact
+inverse of the EU's appliance-led Annex II.** 🔑 **`65-R12`: the two largest regimes on Earth have
+non-overlapping product scopes, so a global client cannot build one compliance dataset keyed to a product
+category — it must be keyed to a category-by-jurisdiction pair.** 📌 **And note which way the open code falls:
+the plane's richest diagnostic artefacts are AUTOMOTIVE** (`bmw-unified-db`, `HondaDiagnosticSuite`, `Klemme15`,
+`OpenVehicleLab`) — **the open supply is strongest exactly where APAC's only enforceable duty sits.** That
+alignment was not predicted and is the most actionable thing in this block.
+
+### Opportunity
+
+- **Australia's automotive scheme is the one APAC engagement that is REAL today**, and it has open diagnostic
+  code to sit on — though note `HondaDiagnosticSuite` and `Klemme15` are **GPL-3.0** and cannot be closed.
+- **India's portal as a data-publishing play**, reusing the DPP field set.
+- 🔴 **Verify the Australian scoring claim FIRST.** It is the single highest-value unknown in this region.
+
+🔴 **Declared gaps:** **China and South Korea were NOT probed at all** — two of the region's largest electronics
+markets, **absent from this block and declared absent rather than silently omitted**. **`th`, `vi`, `hi` and
+`tl` remain unprobed for a SEVENTH consecutive fleet pass**, and the cost was paid again: **no Asian-language
+repair artefact was sought or found.** **No Japanese-language probe was run**, so Japan's "no legislation"
+rests entirely on English-language secondary sources.
 
 ### LATAM
 
@@ -11901,6 +12041,73 @@ on this plane** — the block is a **Brazil** block and says so. This pass's reg
 **almost nothing on LATAM AI regulation**, with the single relevant remark being an executive citing **GDPR**
 rather than any Latin American instrument; **Mexican consumer-AI adoption of 42 % (up from 15 % a year earlier)
 is reported from a payments vendor's index** and is commercial, not regulatory.
+
+
+#### Pass 65 (2026-12-24) — right to repair: the region that legislated THIS WEEK, and cut the penalty by a factor of a thousand in the same vote
+
+**Noise series #224.** **Reported from secondary sources — no bill text was opened.**
+
+🥇🥇🥇 **BRAZIL LEGISLATED TWO DAYS BEFORE THIS PASS RAN.** DPL News, dated **23 December 2026**, reports the
+**Câmara dos Deputados approved PL 805/2024**, amending the **Código de Defesa do Consumidor** to **prohibit
+planned obsolescence and regulate the right to repair**. The text now goes to **presidential sanction**. It
+classifies as an **abusive practice**:
+
+- the **artificial reduction of product durability**, and
+- **technological restrictions that prevent repair with used or secondary-market parts.**
+
+🥇🥇 **AND THE DETAIL THAT IS THE STORY: the penalty cap for breaching the repair duty was REDUCED from
+R$50,000,000 to R$50,000 — a factor of 1,000 — in the same approved text.** 🔑 **`65-R13`: the duty arrived and
+its teeth were removed in one motion. A compliance market is a function of EXPECTED PENALTY, not of the
+existence of a duty, and R$50,000 is a rounding error for any firm large enough to practise planned
+obsolescence.** 📌 **For a studio this inverts the sales motion in Brazil: do NOT sell penalty-avoidance. Sell
+the second-hand-parts supply chain the bill LEGALISES, because the enforceable consequence of this law is a
+market opening, not a fine.**
+
+🥇 **The duty-bearer question, and Brazil is the exception that nearly broke `65-P2`.** The other three regions
+place the duty on the manufacturer. Brazil placed it **in the Consumer Defence Code**, whose supplier-liability
+architecture reaches the **whole chain including the retailer**. ⚠️ **This KB did not read the bill and cannot
+confirm how PL 805/2024 allocates the duty** — but the instrument chosen makes retailer exposure materially more
+likely here than anywhere else, and **a Brazilian client should be told that the CDC is a joint-liability statute
+before being told the duty is the manufacturer's.**
+
+- **Chile — a project, not a law.** Sources agree Chile has **no** repair statute. A Codexverde piece describes a
+  project to amend **Ley N° 19.496** to recognise access to repair as a consumer right. 🔴 **Its current status
+  could NOT be confirmed from these results.**
+- 🔴 **Colombia — NOTHING FOUND. Searched and empty, and that is written down rather than left silent.** The
+  Spanish-language search returned no Colombian instrument. **An informed gap, not coverage.**
+- **Regional framing:** one 2026 source groups **Canada, Brazil and New Zealand** as generating their own
+  regulatory momentum alongside the EU.
+
+### 🔴 The code layer: the region builds the REPAIR and never the RIGHT
+
+Measured this pass, word-anchored:
+
+| Probe | Repos | What it is |
+|---|---|---|
+| `reparabilidad` | **1** | `WOAION/ise` (CC BY-SA 4.0, 0★) — an *Índice de Simbiosis Ecológica*, a **design-phase** material compass |
+| `reparabilidade` | **0** | — |
+| `"derecho a reparar"` | **0** | — |
+| `"direito de reparar"` | **0** | — |
+| `"taller mecanico" sistema` | **380** | repair-shop management systems |
+| `"ordem de servico" oficina` | **144** | workshop service-order systems |
+
+🔑 **`65-R14`: LATAM is EMPTY of the RIGHT and FULL of the REPAIR — 524 shop-management repos against ONE
+artefact using the word `reparabilidad`, and that one serves the DESIGNER rather than the repairer.** 📌 **This
+refutes `65-P10`, which predicted a Spanish/Portuguese rights tier on pass 64's FNAF-recruitment model. A
+consumer movement did NOT put builders on this plane in LATAM. A commercial need did — and it built invoicing.**
+
+### Opportunity
+
+- 🥇 **Brazil is the live engagement in this region and it is two days old.** Scope it to the **secondary-parts
+  market the bill legalises** and to CDC chain-liability, not to penalties.
+- **The 524-repo shop-management population is a genuine base to build an agent layer on**, and unlike the
+  EU/NA tiers it is Spanish- and Portuguese-native.
+- 🔴 **Do not sell a "LATAM right-to-repair compliance product".** Outside Brazil there is no duty to comply with,
+  and in Brazil the penalty is R$50,000.
+
+🔴 **Declared gaps:** **Mexico and Argentina were NOT probed** for repair legislation — declared absent, not
+covered. **PL 805/2024's text was not read**, so its duty allocation and its scope are unverified. **A Senate
+bill on the right to repair consumer goods surfaced with unclear status and was not resolved.**
 
 ## Globant positioning
 
@@ -15339,3 +15546,60 @@ here. **A register that exists is not an open dataset, and this KB will not reco
 🔴 **ZERO open implementations in all four regions, which is the market.** The duty that DEFINES this trade —
 reporting pledged goods so stolen property can be traced — is mandated in multiple jurisdictions, electronic in
 at least one, and **implemented by no open code on earth.**
+
+## Citability & gaps — pass 65 addendum: four regions, four different DUTY-BEARERS, and the one that lands on the shelf edge
+
+**`65-P2` sealed:** *the duty-bearer will be the manufacturer, not the retailer, in at least 3 of 4 regions —
+and the retailer-facing artefact count will stay ≤ 2.* ✅ **HIT, on both limbs.**
+
+| Region | Primary duty-bearer | Instrument | Retailer's exposure |
+|---|---|---|---|
+| North America | **Manufacturer / OEM** | 8–9 state statutes (count contested) | 🥇 **ONE pending NY point-of-sale posting duty** |
+| EMEA | **Manufacturer** | Directive (EU) 2024/1799, live 31 Jul 2026 | **Information duty + a BAN on advertising repairability** |
+| APAC | **Manufacturer** (vehicles only) | No consumer-electronics statute in force | **None found** |
+| LATAM | ⚠️ **Chain, via the CDC** | Brazil PL 805/2024, approved 23 Dec 2026 | **Materially higher — joint liability, unverified** |
+
+**Manufacturer-primary in 3 of 4 → first limb holds.** **Retailer-facing open artefacts found: ONE**
+(`papeclem/Rifa-public`, MIT, a Django tool built for a Back Market merchant) **→ second limb holds at 1 ≤ 2.**
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- The **licence facts**: every byte count, branch and grant in `agents/top.md` §65 and `repos/foundations.md` §65
+  was read from `raw.githubusercontent.com` on the **measured** `default_branch` this pass.
+- The **GitHub population measurements** and their probe forms, including the 74 / 282 / 218 divergence and the
+  52× star-mass understatement — all reproducible from the exact queries recorded.
+- **`65-P1`'s refutation (0 of 8 at +1 B)** and the nine-file identical-grant result. These audit THIS KB and
+  were run against its own published numbers.
+- **Odoo ships `addons/repair` on branch `20.0`; ERPNext ships `maintenance_visit` on `develop`** — both HTTP 200.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **Every legal and regulatory claim in all four regional blocks.** They are **secondary-source reports**:
+  law-firm notes, consultancy posts, vendor blogs and commercial trackers. **No statute, directive, bill, gazette
+  or Official Journal text was opened this pass.** Pass 64 hit the same wall and so did pass 63.
+- 🔴 **The US state COUNT.** Eight or nine depending on the tracker, with per-state dates disagreeing.
+- 🔴 **The New York point-of-sale repair-score duty** — the single most valuable finding in the NA block. One
+  source says it passed both chambers in June 2026 and awaits signature; **this KB could not confirm signature
+  and must not present it as law.**
+- 🔴 **The Australian mandatory repairability-scoring claim.** Sources directly contradict each other; recorded
+  as a conflict.
+- 🔴 **The EU "3-year warranty extension" figure** — conflicts with the 12-month extension in better sources and
+  is flagged as unreliable rather than averaged.
+- 🔴 **Brazil's duty allocation under PL 805/2024.** The CDC's chain-liability architecture makes retailer
+  exposure likely; **the bill was not read and the inference is labelled as one.**
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **No primary normative text opened, in any region.** Inherited from pass 64 (`64-G1`) and **not discharged**.
+- 🔴 **Colombia: searched and EMPTY.** **Mexico and Argentina: not probed.** **China and South Korea: not probed.**
+- 🔴 **Africa and the Middle East inside "EMEA": not censused.** The EMEA block is an EU block.
+- 🔴 **`th`, `vi`, `hi`, `tl` unprobed — SEVENTH consecutive fleet pass.** No Japanese-language probe either.
+- 🔴 **No market SIZE figure is published for this plane at all.** No credible sizing was located for a
+  right-to-repair compliance market, and **no number was invented to fill the slot.** The adjacent sizeable
+  markets — spare parts, refurbished goods, DPP tooling — were **not** sized either and are named only as
+  directions.
+- 🔴 **`65-P7` is NOT COMPARABLE, by its own sealed floor.** The envelope required the pass-31 baseline's query
+  to be reconstructable before comparing. It is not: the earlier 272/275 figures were published **without
+  recording whether they were the quoted or unquoted form** — and this pass measured those two forms at **74 and
+  282**, i.e. the baseline could sit on either side of a 3.8× fork. 🔑 **A denominator must be published WITH ITS
+  PREDICATE. The 282 is suggestive of a near-flat four years, and this KB will not score it as a hit.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -3311,3 +3311,65 @@ precisely because no vendor can commoditise it.**
   and Odoo's holder remain unmeasured.
 - 🔴 **The paid Shopify app serving the Croatian statute was seen in a search listing only** and is **not**
   verified, priced or installed. It is cited as evidence that a commercial channel exists, nothing more.
+
+## Pass 65 (2026-12-24) — the platforms that can carry a repair duty, and the tier whose existence refutes a six-plane rule
+
+**Verified 2026-12-24.** Module presence checked by fetching the manifest from the **measured** `default_branch`,
+not assumed from documentation.
+
+### The platform tier — a repair order is a first-class object in mainstream open ERP
+
+| Platform | Licence | Repair capability — **verified this pass** | Branch measured |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | LGPL-3.0 (core) | ✅ **`addons/repair/__manifest__.py` HTTP 200** — ships an app literally named **"Repairs"**, `category: Supply Chain/Inventory`, *"manage all products repairs"* | **`20.0`** |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | GPL-3.0 | ✅ **`erpnext/maintenance/doctype/maintenance_visit` HTTP 200** — maintenance visits against serialised assets | **`develop`** |
+| [ChanMeng666/automotive-repair-management-system](https://github.com/ChanMeng666/automotive-repair-management-system) | **MIT**, 1,066 B | Purpose-built repair-shop system: work orders, estimates, customers | `main` |
+| [EdwardSoaresJr/ark-core](https://github.com/EdwardSoaresJr/ark-core) | 🔴 **AGPL-3.0-only**, 34,763 B | Self-hosted repair orders, estimates, invoices, inspections | `main` |
+| [michaelstaake/LibreWO](https://github.com/michaelstaake/LibreWO) | 🔴 **no licence file at all** | Work-order + customer platform for computer repair shops | `main` |
+| [wangonya/auto-repair-saas](https://github.com/wangonya/auto-repair-saas) | **Apache-2.0**, 11,357 B | Cloud auto-repair shop software — ⚠️ **dormant since 2021-06-27** | `main` |
+
+📌 **Neither Odoo nor ERPNext is a right-to-repair system and neither should be sold as one.** What they carry
+is the **repair ORDER** — the commercial transaction. Nothing in either models the **statutory** objects this
+plane actually turns on: a repairability score, a spare-parts availability window, a parts-pricing
+non-discrimination duty, or a repair-versus-replacement election by a consumer. **That gap is the engagement.**
+
+### 🥇🥇🥇 The tier that refutes a rule this fleet had reproduced SIX times
+
+Six consecutive fleet planes concluded: *the open world builds the CRAFT'S INSTRUMENT and never the CRAFT'S
+BUSINESS.* `65-P8` sealed the seventh test, predicting Tier C would be **"EMPTY or a single dormant claimant"**.
+
+🔴 **It is not empty.** `"repair shop" management` returns **625 repos**; the sense-read top ten contains a
+**live MIT** shop-management system (36★), a **live AGPL** one pushed **2026-12-23**, a **dormant Apache-2.0**
+one, and an unlicensed one pushed 2026-09-02.
+
+🔑 **`65-R6` — why this plane breaks the rule, and it is not an exception so much as the rule's missing
+precondition.** A creature shop, a mystery-shopping firm and a grip department are **services businesses whose
+practitioners are not software people**. A repair shop is a **retail-shaped business with recurring
+transactions, inventory and invoices** — which is to say it is an ERP use case, and ERP is the single
+best-served category in open source. 📌 **Restated: the open world does not build the craft's business UNLESS
+the craft's business is shaped like a shop. Then it builds it six times.**
+
+⚠️ **Scoring honesty, and it is a defect in how the prediction was WRITTEN, not in the finding.** `65-P8`'s
+falsifier reads *"≥ 2 **live, permissively licensed** repair-shop business systems"*. Only **one** qualifies
+(`ChanMeng666`, MIT, pushed 2026-06-16): `ark-core` is AGPL, `LibreWO` is unlicensed, `wangonya` is dormant. **So
+the falsifier did NOT trigger while the positive claim ("empty or a single dormant claimant") is plainly
+false.** See `intel/trends.md` §`65-R8` — this is the second slot this pass where claim and falsifier disagree.
+
+### What a studio should actually do here
+
+- ✅ **Sit on Odoo `20.0` and extend `addons/repair`.** It is LGPL-3.0, it already models the repair order, and
+  the statutory layer is a clean set of additional fields and a document generator on top. **This is the
+  shortest credible path to a repair-compliance product.**
+- 🔴 **Do not fork `ark-core`.** AGPL-3.0-**only** (not "or later") on a *hosted* shop system means the network
+  clause reaches every tenant you serve. For a self-hosted client deployment it is fine; for a studio SaaS it is
+  the wrong base, and the "-only" removes the usual upgrade escape.
+- 🔴 **`LibreWO` has no licence file** — 9★, actively pushed, and legally **unusable**. Default copyright applies.
+  The most useful thing a studio could do is ask the author to add one.
+
+### Declared gaps
+
+- 🔴 **Odoo's `addons/repair` was verified to EXIST and its manifest summary read; its FIELD MODEL was not
+  read.** The claim "nothing models a repairability score" rests on the manifest and the module's category, not
+  on an inspection of its models — treat it as strong but not exhaustive.
+- 🔴 **No Shopify / WooCommerce / Shopware repair extension was sought this pass.** The storefront tier is
+  **unprobed**, not absent, and must not be reported to a client as empty.

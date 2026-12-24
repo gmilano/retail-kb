@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -13536,3 +13536,172 @@ about it.** Pass 63 declared it expected two of six to lose. It lost two and was
   fourth time would be bookkeeping, not research.
 - 🔴 **Africa and the Middle East inside "EMEA": not censused.** The EMEA block is a Croatia-Denmark-UK block
   and says so.
+
+## Added 2026-12-24 (pass 65) — right to repair: the plane two probes described two ways, a self-audit this KB passed, and the byte count retired as a licence identity
+
+**Plane:** right to repair, taken as an explicit DELTA per pass 64's nomination. **Noise series #221–#225**
+(local counter; pass 64 closed at #220). **Checked against this KB's own headings before work began, per
+`128-G0`: 0 matches for `right to repair`, `repairability` or `digital product passport`. The shelf claim was
+TRUE** — unlike pass 128, where the shelf had lied twice.
+
+### 1. `65-R1` 🥇🥇🥇 The probe form, not the plane, produced pass 64's verdict
+
+Three forms of the same question, run the same morning on the same instrument:
+
+| Probe | Repos | Star ceiling | Top-5 genuine? |
+|---|---|---|---|
+| `"right to repair"` quoted | 74 | 23★ | **5 of 5** |
+| `right to repair` unquoted | 282 | 593★ (Steam DLC unlocker) | 3 of 5 |
+| `topic:right-to-repair` | 218 | **1,202★** | **5 of 5** |
+
+Pass 64 reported this plane as starless with an adversarial star leader and a 588★ Steam unlocker on top. **The
+unlocker reproduces at 593★ — on the UNQUOTED form only.** 🔑 **`65-R1`: where a plane has an ORGANISED
+CONSTITUENCY, its builders self-identify with a GitHub TOPIC rather than with the phrase in their prose. Probe
+the topic FIRST, and never publish a plane's star ceiling from a bare phrase query.** 📌 **The error cost a
+factor of 52 in star mass and the difference between "dormant" and "eight pushes today".**
+
+### 2. `65-R7` 🥇🥇 The plane's real name is not repair, it is RESCUE — and that makes it retail's problem
+
+The star mass sits on **revival, liberation, cloud-free, beyond subscriptions, debloat, jailbreak, rooting,
+repurpose, stranded, unanchored**: `OpenStrap/edge` (1,202★, AGPL-3.0, health devices *beyond subscriptions*),
+`JRpersonal/streborn` (195★, Apache-2.0, Bose SoundTouch), `TimStewartJ/lululemon-mirror-repurpose` (40★,
+Apache-2.0), `CasaVargas/Unanchored` (20★, AGPL-3.0, AnkerMake printer without the vendor),
+`jschwerdtfeger/pvs6-liberation` (MIT, SunPower inverters *stranded* by a vendor's collapse).
+
+🔑 **This is the ABANDONED-CONNECTED-PRODUCT plane. Every artefact on it is a product a RETAILER SOLD whose
+cloud the MANUFACTURER later switched off.** 📌 **The retail consequence, which no regulator on any of the four
+regions addresses: the consumer returns to the shop that sold it, not to the factory that bricked it. The
+after-sale liability of selling connected goods is a live retail exposure with ZERO statutory coverage and 218
+repos of self-help.** That is the most under-served finding of this pass.
+
+### 3. `65-R4` 🥇🥇🥇 The byte count is not a licence identity, and this settles `128-R4` against the fleet's published form
+
+The fleet publishes MIT as a raw byte **range** (1,063–1,093 B, n=17). Pass 64 used a raw byte count as a
+relicence detector: **0 true positives, 10 alarms.** Pass 65's `65-P1` tested the resulting theory that every
+pre-pass-57 byte count here is one byte short.
+
+🔴 **`65-P1` REFUTED 0-of-8. All eight matched EXACTLY; all eight end in a newline.** ✅ **No published correction
+is owed by this repository.**
+
+🥇 **And the better explanation was measured, not inferred.** `compose/pass57_mitnorm.py`, run over **12
+MIT-family files** whose raw sizes span **1,065 → 1,237 B**, resolves **nine of them to ONE IDENTICAL GRANT**
+(`fe2a9817987f`, 1,020 B). 🔑 **The entire 172-byte spread is the COPYRIGHT LINE — a name and a year.** MIT is a
+constant; the fleet has simply been publishing the wrong dimension of it. **Publish the normalised grant
+fingerprint; retire raw size as a relicence detector.** This explains pass 64's 0-of-10 with no newline theory
+at all.
+
+The three files the normaliser did **not** recognise are the three real anomalies, **0 false positives**:
+`bmw-unified-db` (MIT + ungrantable-data carve-out), `repairbot-mcp` (MIT scoped to three files),
+`schem-sync-portal` (Modified MIT with an **automatic-termination** clause). ✅ **3 true / 0 false, against the
+byte detector's 0 / 10.**
+
+### 4. `65-R5` `NOASSERTION` resolved SIX ways, and one of them was 39 bytes from looking like MIT
+
+MIT+carve-out · a **GPL-3.0 REUSE routing table at 1,026 B** · Modified-MIT-with-termination · **AGPL-3.0-only**
+· **Databricks proprietary** · CC-BY-SA-4.0 in Spanish. 🔑 **`marekstodolny/libre-tr8s` at 1,026 B sits 39 bytes
+from a canonical MIT at 1,065 B and is a copyleft routing table.** 📌 **Pass 58 found five NOASSERTIONs with five
+realities; pass 65 found six with six. The field has now failed to predict the law 11 times out of 11 in this KB.**
+
+### 5. `65-R9` 🥇🥇 A fleet-wide instrument defect: quoted single-word probes are NORMALISED, not word-anchored
+
+| Probe | total_count |
+|---|---|
+| `"repair"` | 86,130 |
+| `"repairability"` | **52,286** |
+| `"repairable"` | **52,298** |
+| `"reparability"` (one `i`) | 22 |
+| `"repairabilityzzz"` (negative control) | **0** |
+| `"repairability" in:name` | **39** |
+
+`repairability` and `repairable` return the **same population**; `repair` returns a different one; a nonsense
+suffix returns zero. 🔑 **`65-R9`: a quoted single word in GitHub repository search is morphologically
+normalised. Any single-word population this fleet has published may be a stem's, not the word's. Discriminant:
+free-text ÷ `in:name`; here 52,286 ÷ 39 = 1,341×.** 🔴 **The exact normalisation rule was NOT established —
+`reparability` is clearly a SEPARATE token at 22. Declared unresolved, not explained.**
+
+### 6. `65-R3` The licence family predicts the AUDIENCE, which is `65-P3`'s axis with a dimension added
+
+| Layer | Serves | n | Modal licence |
+|---|---|---|---|
+| Liberation / diagnostics | repairer, owner | 12 | 🔴 AGPL-3.0 / GPL-3.0 |
+| Digital Product Passport | obligated manufacturer | 10 | ✅ Apache-2.0 |
+| Shop management | the repair business | 5 | MIT at the top |
+| Ecodesign index | the **designer** | 1 | CC-BY-SA-4.0 |
+
+✅ **`65-P3` HIT** (floor n ≥ 6 cleared at 28). **The split is real and the licence tracks it:** the compliance
+tier is Apache-2.0 because its users must hand evidence to a regulator and cannot take copyleft; the liberation
+tier is AGPL/GPL because its authors are defending reverse-engineered protocol knowledge against re-enclosure.
+🥇 **A fourth audience appeared that the prediction did not name — the DESIGNER (`WOAION/ise`, the only
+`reparabilidad` artefact on Earth).**
+
+### 7. `65-R6` The six-plane product rule BREAKS, and the break reveals its missing precondition
+
+Six consecutive fleet planes: *the open world builds the craft's instrument, never the craft's business.*
+🔴 **Tier C here is NOT empty** — `"repair shop" management` returns **625**, with a live MIT system (36★), a live
+AGPL one pushed 2026-12-23, and a dormant Apache-2.0 one. 🔑 **`65-R6`: the rule holds only where the craft's
+business is NOT shop-shaped. A repair shop has recurring transactions, inventory and invoices — it is an ERP use
+case, and ERP is the best-served category in open source. Restated: the open world does not build the craft's
+business unless the craft's business is a SHOP.** 📌 **Odoo makes the point by itself: `addons/repair`, an app
+named "Repairs", on branch `20.0`.**
+
+### 8. `65-R8` 🔴 TWO slots this pass were UNSCORABLE because claim and falsifier were not negations
+
+- **`65-P4`** claimed *"≥ 1 name at 0 hits AND ≥ 1 above 20"*; its falsifier was *"all four within one order of
+  magnitude"*. Measured: **74 / 52,286 / 6,037 / 599** — **no name at 0** (claim fails) and **not within one
+  order of magnitude** (falsifier also fails). **Both halves false at once.**
+- **`65-P8`** claimed Tier C *"EMPTY or a single dormant claimant"*; its falsifier was *"≥ 2 live permissively
+  licensed systems"*. Measured: **625 repos but only ONE live-and-permissive.** **Claim false, falsifier silent.**
+
+🔑 **`65-R8`, and the fleet should carry it beside `128-R3`: a population FLOOR is not enough. The falsifier must
+be the exact logical NEGATION of the claim, or the slot cannot be scored at all. Pass 64 wrote `65-P4` and
+`65-P8` as a claim plus a loosely-related tripwire, and two of six inherited slots were lost to the writing, not
+to the world.** 📌 **A conjunction needs a disjunctive falsifier; "empty" needs "≥1", not "≥2".**
+
+### 9. 📌 Nomination for pass 66 — and unlike pass 64's, the measurement is attached
+
+🥇🥇🥇 **THE ABANDONED-CONNECTED-PRODUCT / END-OF-CLOUD-SUPPORT PLANE, approached as retail after-sale
+liability.** It is `65-R7` promoted to a plane of its own, and it was **measured this pass, both on GitHub and
+against this KB's headings**:
+
+- GitHub: `topic:right-to-repair` **218** · `"cloud shutdown"` **39** · `"abandoned device"` **2** ·
+  `liberation firmware` **5** · `"end of support" device firmware` **1**.
+- This KB's headings: **0 of ~5,500** match `cloud shutdown`, `end of support`, `abandoned device` or
+  `connected product`.
+- It arrives with its spine already found and verified: `opendevicedb/opendevicedb` (**AGPL-3.0, 58★, 32,000+
+  devices**) and `OpenStrap/edge` (**AGPL-3.0, 1,202★**), both pushed 2026-12-24.
+- 🔑 **The commercial question is one no region legislates: when a manufacturer switches off the cloud behind a
+  product, the consumer returns to the SHOP. Nothing in four regions addresses it, and 218 repos of self-help
+  say the demand is real.** ⚠️ **Re-measure before sealing (`3047-R2`) and READ every non-zero (`127-R4`).**
+
+**Also nominated:** **(2)** 🥇 **The NY point-of-sale repair-score duty** — the only shelf-edge obligation found
+in four regions; **verify its signature status against a primary source first.** **(3)** 🥇 **FLEET: stop
+publishing MIT as a byte range (`65-R4`); publish the normalised grant fingerprint and run
+`compose/code/p65-right-to-repair/grant_fingerprint.py`.** **(4)** **FLEET: falsifiers must be logical negations
+(`65-R8`).** **(5)** **FLEET: check free-text single-word counts against `in:name` before publishing them
+(`65-R9`).**
+
+### 10. `65-R10` Hygiene, instruments, and a defect this pass found in its OWN gate
+
+- ✅ **`compose/pass56_tablegate.py` RUN before every commit**: **0 marker-as-data, 0 empty data rows** across
+  **6,948 data rows / 1,201 headers**, controls asserted pre-scan (3 positive FIRE, 3 negative SILENT).
+- ✅ **`compose/pass63_mdnorm.py` `--self-test` 4/4, exit 0.** **No instrument was patched to make a corpus pass.**
+- ✅ **`compose/pass57_mitnorm.py` RUN on 12 real licence files** — the result in §3.
+- 🔴🥇 **NEW: `compose/code/p65-right-to-repair/grant_fingerprint.py` shipped — and its FIRST adversarial corpus
+  run exposed a defect in ITSELF.** It called `elliot-eriksson/…federated-system` a **different grant** while
+  `pass57_mitnorm.py` correctly called it canonical MIT. Cause, found by diffing at the character: that file
+  writes the grant with **typographic quotation marks** — `(the “software”)` — where every other MIT file uses
+  ASCII. **A false positive, which is the exact failure a relicence detector exists to avoid.** Fixed by folding
+  Unicode punctuation, **with a regression control added that asserts curly quotes are SILENT**; self-test now
+  **5/5**, and the gate then agreed with `pass57_mitnorm.py` **12/12**. 📌 **Fifth consecutive pass of this KB in
+  which the defect was in the MEASURER and not the corpus — and the first in which the pass caught its own.**
+- ✅ **Existence by `git ls-remote --symref`: 25/25 EXISTS, 3/3 invented negative controls ABSENT, asserted
+  BEFORE any verdict.** 🔴 **`curl -sI` NOT used for existence** (fleet measured a uniform 403 for 18/18).
+- ✅ **Six non-`main` default branches resolved by name** (`20.0`, `develop`, `master`×3, `dev`). A hardcoded
+  `/main/` would have produced six false absences.
+- ✅ **ZERO outward actions. 33rd consecutive pass.** 0 issues, 0 PRs, 0 comments. 🔴 **And the case was real
+  again: `michaelstaake/LibreWO` (9★, actively pushed) has NO licence file and is legally unusable, and
+  `vidar808/OpenVehicleLab`'s grant still names a former project (`ToyotaScan`). NOBODY WATCHED THIS PASS LIVE
+  ⇒ DECLARED AND NOT DONE.**
+- 🔴 **Inherited debt NOT discharged: `64-G1`, no primary normative text opened — seventh consecutive pass.** The
+  obstacle this time was not paywalls but that **no statute was fetched at all**; recorded honestly as a choice
+  of budget, not an external block.
