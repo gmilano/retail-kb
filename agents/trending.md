@@ -10,6 +10,75 @@ updated: 2026-12-27
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-27 — pass 67: the plane this KB censused 21 passes ago and then called empty, and the agent layer that models human approval but carries no licence
+
+**Plane:** the extended-warranty / service-contract plane. **Noise series #236–#245.** Existence
+`git ls-remote --symref` **21/21 EXISTS**; negative controls returned the ambiguous
+`could not read Username` signature and were asserted as such **before** any verdict (`66-D3` caveat, re-sealed
+at §0.1 and still live). Licences **read from the bytes** on the **measured** default branch; **5 of 21
+branches are not `main`**.
+
+🔴🔴🔴 **THE PASS'S FIRST RESULT IS ABOUT THIS KB, NOT THE PLANE.** Pass 66 nominated this plane on the
+strength of a shelf check — *0 of 3,105 headings* match `extended warranty`, `service contract` or
+`warranty claim`. **The count reproduces exactly (0 of 3,121, denominator constructed in code).** And
+**pass 46, on 2026-12-13, had already censused "the consumer warranty-terms plane" and published this very
+plane's flagship and its #2 by stars.** The phrases missed it because pass 46 wrote *warranty-terms*. 🔑 **A
+true zero, an honest denominator, and a false conclusion. The shelf probe answers "have I used these words",
+never "have I worked this ground".**
+
+### The agent layer, ranked by what it actually does
+
+- 🥇 **`sassanix/Warracker` — AGPL-3.0, ★1,596, pushed 2026-12-25.** The plane's flagship. **This KB published
+  it at ★1,588 on 2026-12-13: +8 stars in 14 days**, the only genuine drift figure this pass holds.
+- **`mhaowork/warranty-watcher` — AGPL-3.0, ★25.** The **#1 by stars under the sealed token `topic:warranty`**,
+  which is **64× below the plane's real ceiling.** MSP warranty sync, RMM/PSA integrations.
+- 🌏 **`sjhesjaj/GroundedAgent` — NO GRANT, ★0.** E-commerce after-sales agent in Chinese: tool calling,
+  **policy guard, human approval, idempotent execution, verifiable evaluation.** 🔑 **The most
+  carefully-specified agent on the plane is the one a studio cannot legally use.**
+- **`nemirsky/fieldRel` — NO GRANT (47-byte placeholder), ★3.** Field reliability **from warranty returns** —
+  the only artefact treating claims as signal rather than cost.
+- **`pendulum-max/Veritag` — MIT (`fe2a9817987f`), ★14.** On-chain warranty registry, Stellar Soroban.
+- **`Aayush-Mishraa/Phoenix-Inwarranty-Flow-API-Tests-` — NO GRANT, ★2, pushed TODAY.**
+
+### Noise series #236–#245 — ten off-plane populations, every non-zero read per `127-R4`
+
+- **#236 — 🥇 THE GNU GPL LICENCE TEXT IS THIS PLANE'S NOISE POPULATION.** Unquoted `extended warranty`
+  (135 results) returns, in its top five: a 2D-3D point-set registration paper (24★), a NASA Horizon
+  dashboard (23★), and **three repositories whose entire content is a copy of the GNU GPL**
+  (`frankmalcolmkembery/GNU-GENERAL-PUBLIC-LICENSE-Version-3-...` 9★, `Noykarde/NoykardeRepository` 8★,
+  `BoysGmNg/EksvancRawGithubLicense` 7★). **0 of 5 genuine.** 🔑 **The words "extended" and "warranty" both
+  occur in the warranty-disclaimer boilerplate this KB reads for every single row it publishes. The plane's
+  vocabulary is contained in its own instrument's input.** Sharper than pass 66's Bee Movie.
+- **#237 — the SOFTWARE service-contract population, and it owns the token.** `"service contract"` returns
+  **754**, topped by **`symfony/service-contracts` at 2,613★ (MIT)** — *"generic abstractions related to
+  writing services"*. Also `Microservice-API-Patterns/MDSL-Specification` (56★, Apache-2.0), `WSCF/WSCF` (35★).
+  **The commercial instrument and the interface-abstraction idiom share a name, and the idiom outweighs the
+  product by two orders of magnitude.** The sealed compound `"service contract" warranty claim` is **0**.
+- **#238 — RMA as RATE-MONOTONIC ANALYSIS.** `topic:rma`'s #1 by stars is
+  **`QuantumLeaps/Super-Simple-Tasker` (258★, MIT)** — an ARM Cortex-M hardware RTOS.
+- **#239 — RMA as REMOTE MEMORY ACCESS.** #2 is **`ROCm/iris` (210★, MIT)**, AMD's multi-GPU Triton framework.
+  **Three incompatible senses of "RMA" occupy the top four of one topic**, and Return Merchandise
+  Authorization is #4 and #5.
+- **#240 — the ChromeOS RMA-SHIM population.** `kxtzownsu/KVS` (24★, AGPL-3.0, branch `v2.0`), a deprecated
+  kernver switcher. Device-recovery vocabulary, no commerce.
+- **#241 — the INSURANCE-CLAIMS / KAGGLE population.** `"claims management"` returns **1,533**, topped by
+  `databricks-industry-solutions/smart-claims` (38★) and two **BNP Paribas Cardif Kaggle** entries.
+  **The token belongs to insurance data science, not to retail after-sales.**
+- **#242 — the AWS BACKUP homograph.** `"protection plan"` (154) returns
+  `aws-samples/automated-data-protection-plan-with-aws-backup` (4★, **MIT-0**) — a *data*-protection plan.
+- **#243 — the DINOSAUR-INSURANCE population.** `"protection plan"`'s #1 is `RootBank/dinosure` (7★, MIT),
+  *"the world's most comprehensive triassic protection plan"* — **a working insurance-product demo built as a
+  joke, and structurally the closest thing in the top five to a real protection-plan engine.**
+- **#244 — 🌎 the LATAM LANDING-PAGE population.** `"garantia estendida"` returns **5**, of which
+  `Pedro-Tronco/landing-page-garantia-estendida-fertsensor` and `sitebiafluxo-del/pesquisa-garantia-estendida`
+  (pushed 2026-12-25) are **marketing collateral and a survey, not systems.**
+- **#245 — 🔴 the MODULE-SKELETON FARM, and it inflates every MIT count on this plane.**
+  `warranty ecommerce module` (22) returns **five repositories from one owner** —
+  `liberusoftware/module-ecommerce-module-ecommerce-warranty-and-claims-{nextjs,filament,flutter,nuxt,dart-desktop}`
+  — **all MIT, all 0★, all pushed within 36 hours, all described as a "module skeleton"**. 🔑 **One intent
+  published five times under five framework names. Counting repositories here would overstate the permissive
+  tier of this plane by five, and a star filter does not remove them because they are tied at zero.**
+
 ## 2026-12-27 — pass 66: one vendor shutdown, sixteen independent rescue projects, and the plane's #2 agent is proprietary
 
 **Plane:** the abandoned-connected-product / end-of-cloud-support plane. **Noise series #226–#235.** Existence

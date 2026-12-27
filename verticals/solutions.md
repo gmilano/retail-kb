@@ -3398,3 +3398,25 @@ any API, catalogue or listicle can express that, and every one of them reports a
 repository. A studio that writes a custom ESPHome component in C++ because C++ is the idiomatic choice has
 chosen GPLv3 without being told, while the same component in Python is MIT. 📌 **Read the grant; the SPDX field
 is a summary of a document that may not have a single answer.**
+
+## Pass 67 (2026-12-27) — the platforms that can carry a warranty claim, and the one that has shipped the object since 2013
+
+**Noise series #236–#245.** Every licence below **read from the bytes or from the module manifest** on the
+**measured** default branch. 🔑 **Four different default-branch spellings appeared in this one layer —
+`develop`, `trunk`, `19.0`, `20.0` — and not one of the four is `main`.** A hardcoded `/main/` does not
+degrade here, it fabricates absence.
+
+| Platform | Licence (read, not inferred) | Default branch | The warranty/service-contract layer |
+|---|---|---|---|
+| **ERPNext** | GPL-3.0 (`license.txt` reads `GNU GENERAL PUBLIC LICENSE`) | **`develop`** | 🥇 **The only platform on Earth, in this KB's experience, that ships the claim as a FIRST-CLASS OBJECT.** `erpnext/support/doctype/warranty_claim/warranty_claim.json` fetched at HTTP 200: *"A customer's claim to repair or replace an item under warranty"*, `"creation": "2013-01-10"`. **Thirteen years old, with a naming series, a status field and vendor documentation.** Copyleft, so structure the engagement around it. |
+| **Odoo** | Core `addons/repair` is **LGPL-3** (read from `__manifest__.py` on branch `20.0`); `OCA/rma` is **AGPL-3.0** | **`20.0`** (core), **`19.0`** (OCA) | Repairs are native and LGPL (`'summary': 'Repair damaged products'`); **returns authorisation is an OCA community module at 96★ and AGPL-3.0.** 📌 **The two halves of after-sales sit at two different licences and two different branch numbers in the same ecosystem.** |
+| **Mage-OS / Magento** | **MIT** (three independent modules, grants read) | `main` / `master` | The **permissive** RMA tier: `mage-os/module-rma` (23★), `magenxcommerce/module-rma` (2★), `auroraextensions/simplereturns` (22★). **This is where a studio builds when the client cannot accept copyleft.** |
+| **WooCommerce** | Core GPL; **the warranty plugins carry NO grant** | `master` / `main` | 🔴 **The entire WooCommerce warranty layer measured this pass is unlicensed**: `helloextend/extend-for-woocommerce` (the underwriter's own), `DevDiggers-Technologies/returns-for-woocommerce` (the only EU-withdrawal implementation) and `moursalinislambd/Simple-WooCommerce-Warranty-System-` — **none has a grant file at eight spellings.** The most commercially relevant plugins on the plane are the ones nobody may reuse. |
+| **Apache OFBiz** | Apache-2.0 | **`trunk`** | Order, inventory and service-contract-adjacent back office. Permissive and institutionally maintained; the warranty object is not first-class the way ERPNext's is. |
+| **Medusa** | 🔴 **MIT *except* an Enterprise Edition carve-out** — 1,402 B `LICENSE` whose first five lines read *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is licensed under the MIT License below"* | **`develop`** | Headless commerce, frequently listed as plain MIT. **It is not.** The carve-out's scope lives **in a different file**, so the licence cannot be determined from the licence. ⚠️ **Both committed instruments correctly refuse it as canonical** (`bce495aad662`/1,346 and `71dc42c48867`/1,119 against canonical 1,020) — **the 99-byte residual is the carve-out preamble.** It also carries a **fourth** MIT title spelling, `The MIT License (MIT)`. |
+
+**Six platforms, six licences read from the bytes or the manifest.** 🔑 **The layer splits cleanly: the object
+model exists only under copyleft (ERPNext GPL, OCA AGPL), and the permissive tier (Mage-OS MIT, OFBiz
+Apache-2.0) has modules but no native claim entity. A permissive engagement BUILDS the claim object; a
+copyleft engagement INHERITS it.** That is the single architectural decision this plane forces, and it is
+decided by the client's licence posture, not by their requirements.

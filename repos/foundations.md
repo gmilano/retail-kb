@@ -6526,3 +6526,72 @@ instrument that would reproduce it was committed nine passes later without anyon
 and grant-plus-disclaimer (1,020), so it is a fourth scope. This pass did not reconstruct it and DECLARES IT
 OPEN rather than guessing.** ⇒ **A fingerprint is meaningless without its (scope, case) pair published beside
 it.** Three constants, four measured scopes, one unexplained.
+
+## Pass 67 (2026-12-27) — foundations for the extended-warranty plane, and the reconciliation pass 66 said was fleet-blocking
+
+**Noise series #236–#245.** Every repo **LIVE** by `git ls-remote --symref`; every licence **read from the
+bytes** on the **measured** default branch. **`OCA/rma`'s default branch is `19.0`** and
+`auroraextensions/simplereturns` is on `master` — two more instances of the trap that cost pass 66 seven
+false absences had it hardcoded `/main/`.
+
+| Layer | Repo | Licence (read from bytes) | ★ | Why you sit on it |
+|---|---|---|---|---|
+| Returns / RMA on a real ERP | [OCA/rma](https://github.com/OCA/rma) | AGPL-3.0 (34,523 B) | 96 | **Odoo Community Association's RMA module**, branch `19.0`, pushed 2026-12-21. The only RMA layer on the plane that ships inside a maintained ERP. **AGPL-3.0: a hosted studio product on top of it must publish.** |
+| Returns / RMA, permissive | [mage-os/module-rma](https://github.com/mage-os/module-rma) | **MIT — canonical grant, see below** | 23 | RMA for Mage-OS / Magento. 🥇 **The permissive answer to `OCA/rma`, and the repo that exposed `67-R2`.** This KB's existing row says *pushed 2026-11-17*; **measured today it is 2026-12-20** — the row is a month stale and is corrected here. |
+| Returns / RMA, permissive #2 | [magenxcommerce/module-rma](https://github.com/magenxcommerce/module-rma) | **MIT — canonical grant, see below** | 2 | Backend engine: entities, repositories, admin UI, REST API, emails, business events. **Byte-identical grant to `mage-os/module-rma`, including the same missing year.** |
+| Self-service returns | [auroraextensions/simplereturns](https://github.com/auroraextensions/simplereturns) | MIT (`fe2a9817987f`, 1,092 B) | 22 | Self-service RMA for Magento. 🔑 **Its `LICENSE.txt` has NO TITLE LINE AT ALL** — it opens on the copyright line — and it still normalises to the canonical MIT grant, because the normaliser drops the title. **The cleanest possible proof that `fe2a9817987f` is a grant identity and not a file format.** |
+| Reverse logistics | [virbahu/reverse-logistics-optimizer](https://github.com/virbahu/reverse-logistics-optimizer) | MIT (`fe2a9817987f`, 1,069 B) | 1 | Network optimiser for returns and recycling flows. The layer **underneath** the RMA: where the returned unit physically goes. |
+| Warranty management, LATAM | [GabiProm/garantias-app](https://github.com/GabiProm/garantias-app) | MIT (`fe2a9817987f`, 1,065 B) | 1 | 🌎 Full-stack warranty management in **Spanish** — React + .NET 8 + SQL Server, dashboards and Word/report generation. **The only permissive, non-coursework LATAM artefact on the plane.** |
+| Returns portal, EU-aware | [DevDiggers-Technologies/returns-for-woocommerce](https://github.com/DevDiggers-Technologies/returns-for-woocommerce) | 🔴 **NO GRANT FILE at eight spellings** | 2 | Returns portal and RMA for WooCommerce **with an EU withdrawal button**, guest and partial returns, refunds and restock. 📌 **The only artefact on the plane that implements a named statutory right — and it has no licence.** Pushed 2026-12-16. |
+| Underwriter integration | [helloextend/extend-for-woocommerce](https://github.com/helloextend/extend-for-woocommerce) | 🔴 **NO GRANT FILE at eight spellings** | 2 | 🥇 **The actual extended-warranty underwriter's own merchant plugin** — Extend, the party pass 66 said *"appears nowhere in this KB"*. Branch `master`, pushed 2026-12-15, described as *"Internal development"*. **The commercial layer is present, is maintained, and is not licensed for reuse.** |
+
+**Eight rows, eight real repositories.** Three MIT files normalise to **`fe2a9817987f` @ 1,020 B**, two more
+resolve to the same canonical grant **only under the newer instrument**, and **three carry no grant at all.**
+
+### 🥇🥇🥇 `67-R2` — the fleet-blocking reconciliation is ANSWERED, and the cause is NOT case folding
+
+Pass 66 found that `compose/pass57_mitnorm.py` and `compose/code/p65-right-to-repair/grant_fingerprint.py`
+disagree on the MIT fingerprint for 25 of 25 files, diagnosed **case folding**, and told the fleet to publish
+neither until they agree. **Run on 7 MIT-family files from THIS plane, both instruments, self-tests first
+(4/4 and 5/5, exit 0, nothing patched):**
+
+| File | `pass57_mitnorm.py` | `grant_fingerprint.py` |
+|---|---|---|
+| `pendulum-max/Veritag` | `fe2a9817987f` / 1,020 | `56959050891f` / 1,020 |
+| `GabiProm/garantias-app` | `fe2a9817987f` / 1,020 | `56959050891f` / 1,020 |
+| `virbahu/reverse-logistics-optimizer` | `fe2a9817987f` / 1,020 | `56959050891f` / 1,020 |
+| `auroraextensions/simplereturns` | `fe2a9817987f` / 1,020 | `56959050891f` / 1,020 |
+| `mage-os/module-rma` | 🔴 `5873c1f92c66` / **1,054** — *"UNRECOGNISED, read it by hand"* | `56959050891f` / **1,020** |
+| `magenxcommerce/module-rma` | 🔴 `5873c1f92c66` / **1,054** — *"UNRECOGNISED, read it by hand"* | `56959050891f` / **1,020** |
+| `duong-hong-quan/OEM-EV-Warranty-Management-System` | `8f14b38efefe` / 1,862 | `48da381da4ae` / 1,862 |
+
+**The digests differ on 7 of 7, as pass 66 said. But the normalised LENGTHS agree on only 5 of 7, and a case
+transform cannot change a byte count.** The two outliers differ by **exactly 34 B**, and 34 B is **exactly**
+`Copyright (c) Mage-OS Association\n`.
+
+🔑 **Cause, read in the code and byte-exact:** `pass57_mitnorm.py:76` is
+`COPYR = re.compile(r"^copyright\s*(\(c\)|\u00a9)?\s*\d{4}", re.I)` — **it requires a four-digit year.**
+`grant_fingerprint.py:48` matches `(?:copyright\b|\(c\)|\u00a9|all rights reserved\b).*$` — **no year.**
+Mage-OS writes `Copyright (c) Mage-OS Association` **with no year**, so the older instrument cannot strip the
+line, carries its 34 bytes into the digest, and reports **canonical MIT as `UNRECOGNISED`.**
+
+**Consequences, and they are fleet-wide:**
+
+1. **Case folding is NOT the entire cause.** The reconciliation ceiling under a pure case transform is
+   **5 of 7 = 71.4 %**, below the 90 % `67-P6` demanded. **`67-P6` is REFUTED and the refutation names the fix.**
+2. 🔴 **`pass57_mitnorm.py`'s `UNRECOGNISED` verdict is a FALSE NEGATIVE whenever the holder omitted the year.**
+   No KB may publish that verdict as evidence of a non-canonical grant until the `\d{4}` is made optional.
+3. ✅ **Where the two instruments are both in scope, `grant_fingerprint.py` is the correct one.** It resolved
+   **6 of 7** to one canonical grant; the older instrument resolved 4.
+4. 📌 **The disagreement pass 66 found was two defects wearing one symptom.** One is cosmetic (case); one is a
+   scope bug that silently rejects valid MIT. **Diagnosing the loud one hid the one that changes a verdict.**
+
+### ✅ `67-R3` — the retirement verdict on `fe2a9817987f` is OVERTURNED, and `66-R2`'s debt is discharged
+
+Pass 66 asked the next pass to **reopen the retirement verdict on `fe2a9817987f`**, noting it is reproducible
+and that 56 rows depend on it. **Reopened and settled:** the constant reproduced **4 times out of sample**, on
+a plane pass 57 never touched, from four unrelated repositories — a Stellar/Soroban warranty registry (2026),
+a Spanish .NET warranty app (2026), a reverse-logistics optimiser (2026) and a **2018** Magento extension
+**whose licence file has no title line**, across raw sizes **1,065–1,092 B**. 🔑 **A constant that survives a
+plane change, an eight-year age gap, four holders and a missing title is a grant identity. It should not have
+been retired, and the 56 rows that depend on it stand.**

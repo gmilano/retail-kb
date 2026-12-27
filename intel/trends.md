@@ -13881,3 +13881,201 @@ every licence fingerprint with its `(scope, case)` pair.**
   caveat — "any absence claim must say which of the two it is" — was sealed before the first search and is the
   only reason this was not published as an absence.** 📌 **Sixth consecutive pass of this KB in which a defect
   was in the MEASURER and not the corpus, and the second in which the pass caught its own.**
+
+## Added 2026-12-27 (pass 67) — extended warranties: a plane this KB censused 21 passes before calling it empty, an instrument that rejects canonical MIT for want of a year, and one product with four legal identities
+
+### 1. `67-R1` 🥇🥇🥇 A true zero, an honest denominator, and a false conclusion — the shelf probe cannot answer the question it is asked
+
+Pass 66 nominated this plane with evidence: *"the warranty underwriter appears nowhere in this KB"*, backed by
+**0 of 3,105 headings** matching `extended warranty`, `service contract` or `warranty claim`. **Re-measured
+this pass against a denominator of 3,121 ATX heading lines constructed in code: the three-phrase union is
+still exactly 0.** The count is true and the denominator is honest — `66-D1`'s lesson was learned.
+
+**And the conclusion was wrong.** `intel/trends.md` contains
+**`## Added 2026-12-13 (pass 46) — the consumer warranty-terms plane`**, which published
+**`sassanix/Warracker` at ★1,588 (AGPL-3.0)** and **`willliam99/WarrantyRoster` (★8, Apache-2.0)** — *this
+plane's flagship and its number two* — and noted *"0 of 10 address any…"*. There is also
+**`## Pattern 210 — A four-region warranty-terms data model, because no platform ships one`**. **The single
+word `warranty` matches 10 headings; the three sealed phrases match zero**, because pass 46 wrote
+*warranty-terms*, *warranty document* and *warranty record*.
+
+🔑 **A phrase-anchored shelf probe answers "have I used these words", never "have I worked this ground".**
+Pass 66 fixed the denominator and kept the inference. 📌 **The failure mode is worse than a wrong number,
+because a wrong number looks wrong and a true zero looks like proof.** **Rule for the fleet, `67-R1`: a
+virginity claim must probe the plane's CONCEPT — stems and synonyms — not a phrase list, and must name the
+passes it checked.**
+
+### 2. `67-R2` 🥇🥇🥇 The fleet-blocking reconciliation is answered, and case folding was the wrong suspect
+
+Pass 66 blocked the fleet from publishing either licence fingerprint until `pass57_mitnorm.py` and
+`grant_fingerprint.py` agree, diagnosing **case folding**. Run on **7 MIT-family files from this plane**, both
+instruments, self-tests first (**4/4** and **5/5**, exit 0, **nothing patched**): the digests differ **7 of 7**,
+**but the normalised lengths agree on only 5 of 7** — and **a case transform cannot change a byte count.**
+
+The two outliers, `mage-os/module-rma` and `magenxcommerce/module-rma`, differ by **exactly 34 bytes**, which
+is **exactly** `Copyright (c) Mage-OS Association\n`. **Cause, read in the code:** `pass57_mitnorm.py:76` is
+`^copyright\s*(\(c\)|\u00a9)?\s*\d{4}` — **it requires a four-digit year** — while `grant_fingerprint.py:48`
+matches `(?:copyright\b|\(c\)|\u00a9|all rights reserved\b).*$` with **no year**. Mage-OS omits the year, the
+older instrument cannot strip the line, and **canonical MIT is reported as `UNRECOGNISED — read it by hand`.**
+
+- 🔴 **`pass57_mitnorm.py`'s `UNRECOGNISED` is a FALSE NEGATIVE whenever the holder omitted the year.**
+- ✅ **`grant_fingerprint.py` resolved 6 of 7 to one canonical grant; the older instrument resolved 4.**
+- 📌 **Pass 66 found two defects wearing one symptom and named the cosmetic one.** Case folding is real and
+  changes a digest; the `\d{4}` scope bug **changes a verdict**. **Diagnosing the loud defect hid the one that
+  rejects valid MIT.**
+- ✅ **Fleet unblocked, conditionally:** publish `grant_fingerprint.py`'s output with its `(scope, case)` pair;
+  **do not publish `pass57_mitnorm.py`'s negative verdicts at all until the year is made optional.**
+
+### 3. `67-R3` ✅ The retirement verdict on `fe2a9817987f` is overturned — `66-R2` discharged
+
+Reopened as instructed. The constant **reproduced 4 times out of sample** on a plane pass 57 never touched,
+from four unrelated repositories across raw sizes **1,065–1,092 B**: a 2026 Stellar/Soroban warranty registry,
+a 2026 Spanish .NET warranty app, a 2026 reverse-logistics optimiser, and a **2018** Magento extension **whose
+`LICENSE.txt` has no title line at all** and still normalises to it, because the normaliser drops the title.
+🔑 **A constant that survives a plane change, an eight-year age gap, four holders and a missing title is a
+grant identity, not an artefact of one corpus. It should not have been retired; the 56 rows depending on it
+stand.** ⚠️ **`eaf9b7a559ea` @ 859 remains unreconstructed — carried, unpaid, now two passes old.**
+
+### 4. `67-R4` 🥇🥇 The sealed token found the plane and missed its head by 64×, and the fix is a sibling topic
+
+`topic:warranty` (**142** results) tops out at **`mhaowork/warranty-watcher`, 25★**.
+`topic:warranty-management` (**27** results — *five times smaller*) tops out at **`sassanix/Warracker`,
+1,596★**. **The smaller, more specific topic found a flagship 64× larger, and 5 of 5 of its top results are
+genuine.** `65-R1` said probe the topic before the phrase; `66-R5` said the plane resists the name this KB
+gave it. **`67-R4` narrows both: the error is assuming ONE topic is THE topic.** Hyphenated siblings are
+separate buckets holding separate populations. **Probe the topic, then its hyphenated siblings, then the
+quoted phrase, and never the bare phrase.**
+
+### 5. `67-R5` 🥇 The plane's noise population is the licence boilerplate this KB reads for every row
+
+Unquoted `extended warranty` returns **135** and **0 of 5** genuine in the top five — of which **three are
+repositories whose entire content is a copy of the GNU GPL**. **"Extended" and "warranty" both occur in the
+warranty-disclaimer boilerplate this KB fetches for every single row it publishes.** 📌 **Pass 66's Bee Movie
+was a coincidence of one phrase; this is structural — the plane's vocabulary is contained in its own
+instrument's input, so the unquoted probe cannot ever be clean on this plane.** The quoted form returns 89 with
+a **5★ ceiling**; the sealed compound `"service contract" warranty claim` returns **0**; and `"service
+contract"` is owned outright by **`symfony/service-contracts` at 2,613★**, an interface-abstraction library
+**two orders of magnitude above the commercial plane's ceiling** (noise **#237**).
+
+### 6. `67-R6` 🔴 The two planes are disjoint, and that now reproduces
+
+`67-P7` predicted that, excluding `marcosblg/assetscope`, at least one further artefact would appear in both
+pass 66's end-of-cloud-support plane and this one. **Measured against pass 66's own committed section: zero.**
+`assetscope` is the sole intersection. 🔑 **Pass 66 measured its own tier intersection at exactly 1 of
+235 × 466 and called the honest reading "disjointness, not intersection". This pass reproduces that shape on a
+different pair of planes: one shared artefact, and it is the same one.** **Two measurements, two planes, one
+conclusion: adjacency in this KB's narrative is not adjacency in the corpus.**
+
+### 7. `67-R7` ✅ The retailer is everywhere on this plane, and was nowhere on the last one
+
+Pass 66 predicted ≤ 1 retailer/after-sales-facing artefact on the liberation plane and measured 2, calling even
+that a stretch. **This pass measured ~15 of 25 on-plane artefacts as retailer-, dealer- or after-sales-facing**
+— RMA modules for three storefronts, an underwriter's own merchant plugin, a returns portal with an EU
+withdrawal button, an MSP warranty desk, two LATAM retailer pricers and a Chinese after-sales agent.
+🔑 **The difference is not the region or the licence, it is WHO HAS A COMMERCIAL RELATIONSHIP WITH THE
+DEVICE.** Nobody owes a rescue; somebody sold a promise. **The plane where the retailer appears is the plane
+where the retailer took money.**
+
+### 8. `67-R8` 🌎 LATAM changed shape between two consecutive planes, and this one is retailer-shaped
+
+Six Spanish/Portuguese probes, negative control `"zzzgarantiaextendidazzz"` asserted at **0** before any
+verdict. `"garantía extendida"` **9**, `"garantia estendida"` **5**, `"gestión de garantías"` **17**,
+`"póliza de garantía"` **1**. The surface **names actual retailers**: **Etafashion** (Ecuador), **Falabella**
+(Chile), **Chapur** (Mexico, an extended-warranty *pricer*), plus a standalone *quoter*.
+📌 **Pass 66 measured this region at 11/13 student coursework writing ABOUT a grievance; on the commercial
+plane it writes retailers' internal tooling.** **Same region, same language, adjacent planes, opposite
+character — so "LATAM is coursework" was never a property of the region.** **`GabiProm/garantias-app` (MIT) is
+the only permissive non-coursework system in the set, and not one retailer-named repository carries a licence.**
+
+### 9. 📌 Nomination for pass 68 — with the measurement attached
+
+🥇🥇🥇 **THE RETURNS / REVERSE-LOGISTICS PLANE**, taken as the physical half of after-sales that this pass kept
+touching and never censused. Every RMA artefact found answers *"may the customer send it back?"* and **not one
+answers *"where does the unit go, what is it worth, and who pays the freight?"*** — `virbahu/reverse-logistics-
+optimizer` (MIT, **1★**) is the entire open-source answer this pass saw. **Measured at pass-67 close, before
+nominating:**
+
+- GitHub, measured 2026-12-27: `topic:returns-management` **42** · `"reverse logistics"` *(to be probed)* ·
+  `topic:rma` **69** (🔴 **top two by stars are Rate-Monotonic Analysis and Remote Memory Access** — noise
+  **#238/#239**, so `67-R4`'s sibling-topic rule applies before anything else) ·
+  `"return merchandise authorization"` **37**.
+- This KB's headings: **`reverse logistics` 0, `returns` to be probed with STEMS, not phrases** — and per
+  `67-R1` **the probe must be a concept probe naming the passes checked**, because pass 29's repair-obligation
+  section and pass 46's warranty-terms section both touch returns.
+- It arrives with a found spine: `OCA/rma` (AGPL-3.0, branch **`19.0`**), `mage-os/module-rma` (MIT) and
+  `virbahu/reverse-logistics-optimizer` (MIT), all verified live this pass.
+- 🔑 **The commercial question:** a return is the only retail transaction that **runs backwards through every
+  system at once** — inventory, payment, tax, warranty and freight. **Whether any open-source artefact models
+  more than one of those five at a time is the open question, and the answer this pass expects is one.**
+- ⚠️ **Re-measure before sealing (`3047-R2`), READ every non-zero (`127-R4`), and probe hyphenated sibling
+  topics (`67-R4`) before concluding anything is absent.**
+
+**Also nominated:** **(1) 🔴 FIX THE YEAR, THEN RE-RUN THE 25.** `pass57_mitnorm.py`'s `\d{4}` must become
+optional and pass 66's 25-file corpus must be re-measured; **until then no KB may publish an `UNRECOGNISED`
+verdict from it.** **(2) SIZE THIS PLANE** (`67-G1`) — the extended-warranty market is a real market with
+premiums and underwriters and this KB has no figure for it after 67 passes. **(3) RECONSTRUCT OR FORMALLY
+RETIRE `eaf9b7a559ea` @ 859** — carried unpaid for a second pass. **(4) PROBE THE FOUR MIT TITLE SPELLINGS AS
+A SET** — this pass found the fourth, `The MIT License (MIT)`, on Medusa; pass 66 found the third. **(5) FLEET:
+adopt `67-R1`'s concept-probe rule for every virginity claim.** **Heredadas: `152-R0` DECLINED a 38th pass**
+(nothing filed, mailed or reported), and **`gmilano/retail-kb` still ships NO licence file for its own 23,000+
+table rows — twenty-one passes old.**
+
+### 10. `67-R9` Hygiene, instruments, and the pass's own defects
+
+- ✅ **`compose/pass56_tablegate.py` RUN before every commit** — controls asserted pre-scan (3 positive FIRE,
+  3 negative SILENT), **0 empty data rows, 0 marker-as-data, 0 transposed** across every append this pass.
+- ✅ **`pass63_mdnorm.py --self-test` 4/4** and ✅ **`grant_fingerprint.py --self-test` 5/5, exit 0.**
+  **No instrument was patched to make a corpus pass** — the one defect found (`67-R2`) is **recorded, not
+  repaired**, exactly as method obligation §5 requires.
+- ✅ **Existence by `git ls-remote --symref`: 21/21 EXISTS**; negative controls asserted **before** any verdict.
+  🔴 **`curl -sI` NOT used for existence** (16th consecutive pass of a uniform 403 through this proxy).
+- ✅ **5 of 21 default branches are not `main`** (`master`×4, `19.0`), and in the platform layer **four
+  further spellings appeared — `develop`, `trunk`, `19.0`, `20.0`, none of them `main`.** A hardcoded `/main/`
+  **fabricates absence** in this layer rather than degrading.
+- ✅ **ZERO outward actions. 35th consecutive pass.** 0 issues, 0 PRs, 0 comments. 🔴 **And the case was real
+  again:** `helloextend/extend-for-woocommerce` — **the underwriter's own plugin** — and
+  `DevDiggers-Technologies/returns-for-woocommerce` — **the only EU-withdrawal implementation on the plane** —
+  both ship **no grant file at eight spellings**. **NOBODY WATCHED THIS PASS LIVE ⇒ DECLARED AND NOT DONE.**
+- 🔴 **`64-G1` RETIRED, NOT PAID, AFTER NINE PASSES.** Attempted this pass, once, as promised:
+  **`eur-lex.europa.eu` and `www.legislation.gov.uk` both fail DNS resolution**, not HTTP — they are outside
+  this session's network policy. `leginfo.legislature.ca.gov` likewise. **One line, as `66-R9` demanded: the
+  channel does not exist in this environment, and this KB stops promising a primary normative text until a
+  session says otherwise.** Every legal citation this pass published is **declared secondary** (`67-G2`).
+
+**Defects this pass found, two of them in its own work:**
+
+- 🔴 **`67-D1` — a sealed prediction with TWO LIMBS and a falsifier for only one, which is `65-R8` reproducing
+  in the very pass that re-adopted it.** `67-P8` claimed the `topic:warranty` star leader *"will not be an
+  extended-warranty system — it **will be a homograph**"*, with the falsifier negating **only the first limb**.
+  Measured: `mhaowork/warranty-watcher` is **not** an extended-warranty/service-contract system (limb 1 holds,
+  falsifier silent) but is **genuinely warranty software, not a homograph** (limb 2 **false**). 🔑 **An exact
+  negation of a CONJUNCTION is not an exact negation of its first conjunct. `65-R8` says write the falsifier as
+  the negation of the claim; it does not say write a claim with ONE claim in it, and this pass found out why
+  that matters.** Scored on the sealed wording, with the mischaracterisation declared.
+- 🔴 **`67-D2` — a grant file that is ALL HOLDER AND NO GRANT, and the API calls it `NOASSERTION`.**
+  `nemirsky/fieldRel`'s entire 47-byte `LICENSE` is `YEAR: 2026` / `COPYRIGHT HOLDER: Nicholas Nemirsky` —
+  **the fill-in-the-blanks header of GitHub's licence picker with the body never written.** It names a holder
+  and grants nothing. 📌 **`grant_fingerprint.py` has an `EMPTY detected` control for exactly this and it was
+  asserted pre-scan; the corpus produced the real instance three passes after the control was written.**
+- 🔴 **`67-D3` — a proprietary freeware licence in the licence slot of a top-5 result.**
+  `CarloOpenSource/Warranty-Manager` grants only use of the **compiled** application; nothing over the source.
+  **`NOASSERTION` has now failed to predict the law 16 of 16 times in this KB**, and this pass added three
+  distinct resolutions of it: proprietary freeware, an empty placeholder, and an **intact MIT grant**.
+- 🔴 **`67-D4` — a false `NOASSERTION` over an unmodified MIT grant, caused by a bilingual Markdown appendix.**
+  `duong-hong-quan/OEM-EV-Warranty-Management-System` is **canonical MIT plus an English/Vietnamese disclaimer
+  and a contact card**, 2,080 B against the ~1,071 B norm. ⚠️ **The appendix reads *"developed for
+  demonstration and educational purposes only"* — which a legal reviewer can easily mistake for a field-of-use
+  restriction. It has no operative effect: the grant above it is unrestricted MIT.** 📌 **The dangerous licence
+  defect is not the one that denies a right; it is the one that LOOKS like it does.**
+- 🔴🔴 **`67-D5` — `67-R1` reproduced INSIDE pass 67, and only this pass's own new instrument caught it.**
+  This pass's EMEA section published **Commission Implementing Regulation (EU) 2025/1960** as a 🥇 finding.
+  **`intel/market.md` already held it, from `### Pass 46 — warranty terms: the region acquired a prescribed,
+  unalterable notice 77 days ago`, with provenance this pass never obtained** — of 25 September 2025, Annex I
+  mandatory notice, **Annex II GARAN label VOLUNTARY**, OJ 2025-10-02, in force 2025-10-22, implementing
+  Directive (EU) 2024/825, applying to existing stock. **This pass's secondary blogs got the GARAN label wrong
+  (described as conditionally mandatory); pass 46's annex reading is preferred and the blog reading is
+  withdrawn.** ✅ **Caught before commit by running `compose/code/p67-extended-warranty/concept_probe.sh` —
+  written THIS PASS to enforce `67-R1` — against this pass's own output.** 🔑 **The lesson is not that pass 66
+  was careless. A shelf claim fails toward FALSE VIRGINITY for whoever makes it, including the pass that
+  discovers the failure mode. The only defence that worked was a tool, pointed at oneself, before pushing.**
+  📌 **And it reframes `67-R1`: the stem probe is not a courtesy owed to the next pass. It is owed to THIS one.**

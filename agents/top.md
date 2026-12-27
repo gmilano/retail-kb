@@ -4985,3 +4985,48 @@ in this KB.**
 read from the bytes**, copyleft (AGPL-3.0/GPL-3.0) is **5 of 33 = 15.2 %** — but **weighted by stars it is
 ≈ 62 %**, because the plane's two flagships (`OpenStrap/edge` 1,241★ and `opendevicedb` 59★) are both AGPL-3.0
 while the long tail of single-device rescues is MIT. **A studio can build on the tail and not on the head.**
+
+## Pass 67 (2026-12-27) — the extended-warranty plane: a plane this KB already censused 21 passes ago, and a committed instrument that rejects canonical MIT for want of a year
+
+**Plane:** the **EXTENDED-WARRANTY / SERVICE-CONTRACT** plane, nominated by pass 66 §9 as *"the commercial
+instrument that already exists where the statute does not"*. **Noise series #236–#245.** Existence by
+`git ls-remote --symref` (**21/21 EXISTS**, 2/2 negative controls returning the ambiguous signature, asserted
+before any verdict); **every licence below read from the BYTES** on the **measured** `default_branch` — **5 of
+21 default branches are not `main`** (`master`×4, `19.0`), so a hardcoded `/main/` would have produced **five
+false absences**.
+
+🔴🔴🔴 **READ THIS BEFORE THE TABLE. PASS 66 NOMINATED THIS PLANE AS VIRGIN GROUND AND IT WAS NOT.**
+Pass 66 wrote that *"the warranty underwriter appears nowhere in this KB"* and backed it with a shelf check:
+**0 of 3,105 headings** match `extended warranty`, `service contract` or `warranty claim`. **That count is
+TRUE and reproduces exactly (0, re-measured against a denominator of 3,121 constructed in code).** But
+**`## Added 2026-12-13 (pass 46) — the consumer warranty-terms plane`** is in `intel/trends.md`, and it
+published **`sassanix/Warracker` at ★1,588** and **`willliam99/WarrantyRoster` at ★8** — *this plane's
+flagship and its #2* — **twenty-one passes before pass 66 called the ground empty.** The three sealed phrases
+missed it because pass 46 wrote *warranty-terms*, *warranty document* and *warranty record*. 🔑 **A
+phrase-anchored shelf probe certified a plane virgin that this KB had already worked. The defect is not the
+denominator (that was `66-D1`); it is treating a phrase miss as plane virginity.** See `67-R1`.
+
+### The agent and agent-facing layer
+
+| Agent / tool | Repo | Licence (read from bytes) | ★ | What it does |
+|---|---|---|---|---|
+| Warracker | [sassanix/Warracker](https://github.com/sassanix/Warracker) | AGPL-3.0 (34,523 B) | 1,596 | 🥇 **The plane's flagship**, self-hostable consumer warranty tracker with expiry monitoring and receipt storage. **Already in this KB at ★1,588 (pass 46, 2026-12-13); +8 stars in 14 days** — the only genuine drift figure this pass holds. **Invisible to `topic:warranty`**, which tops out at 25★. |
+| warranty-watcher | [mhaowork/warranty-watcher](https://github.com/mhaowork/warranty-watcher) | AGPL-3.0 (34,523 B) | 25 | Device-warranty portal for **MSPs**, with RMM and PSA integrations built in. **The #1 by stars under `topic:warranty`** — and it is warranty *lookup and sync*, **not** an extended-warranty or service-contract system. |
+| GroundedAgent | [sjhesjaj/GroundedAgent](https://github.com/sjhesjaj/GroundedAgent) | 🔴 **NO GRANT FILE at eight spellings** | 0 | 🌏 **APAC, in Chinese:** e-commerce **after-sales** customer-service agent — tool calling, policy guard, human approval, idempotent execution, verifiable evaluation. **The only agent-shaped artefact on the plane whose design names the approval step, and it is legally unusable.** |
+| Veritag | [pendulum-max/Veritag](https://github.com/pendulum-max/Veritag) | MIT (`fe2a9817987f`) | 14 | On-chain product authenticity **and warranty registry** on Stellar Soroban: manufacturers commit Merkle batches, buyers verify by QR. Pushed 2026-12-22. |
+| WarrantyRoster | [willliam99/WarrantyRoster](https://github.com/willliam99/WarrantyRoster) | Apache-2.0 (11,346 B) | 8 | Cloud tool to store, organise and track product warranties. **Also already in this KB from pass 46.** Branch is `master`. |
+| fieldRel | [nemirsky/fieldRel](https://github.com/nemirsky/fieldRel) | 🔴 **NO GRANT AT ALL — a 47-byte placeholder** | 3 | Field reliability computed **from warranty returns** — the one artefact that treats the warranty claim as a *data source* rather than a cost. See `67-D2`: its entire `LICENSE` is `YEAR: 2026` + `COPYRIGHT HOLDER: Nicholas Nemirsky`. |
+| assetscope | [marcosblg/assetscope](https://github.com/marcosblg/assetscope) | AGPL-3.0 (34,523 B) | 8 | 🌎 **LATAM, in Spanish:** warranties + end-of-support desk in a single HTML file. **The ONLY artefact this pass found in both pass 66's end-of-cloud plane and this one** — see `67-R6`. |
+| dell_warranty | [stanford-rc/dell_warranty](https://github.com/stanford-rc/dell_warranty) | GPL-3.0 (35,149 B) | 19 | CLI + REST API for Dell hardware warranty status. IT-asset operations, not a retail counter. |
+| Phoenix In-Warranty Flow | [Aayush-Mishraa/Phoenix-Inwarranty-Flow-API-Tests-](https://github.com/Aayush-Mishraa/Phoenix-Inwarranty-Flow-API-Tests-) | 🔴 **NO GRANT FILE at eight spellings** | 2 | API test suite for warranty claims and service requests on mobiles, laptops and accessories. **Pushed 2026-12-27 — today.** |
+
+**Nine rows, nine real repositories, nine verdicts read from the bytes or from their absence.** Three of the
+nine carry **no usable grant**, and one of those three is the only agent on the plane that models human
+approval.
+
+🔑 **`66-R7` REPRODUCES OUT OF SAMPLE, ON AN INDEPENDENT PLANE.** Across **16 on-plane artefacts whose grant
+was read from the bytes**, MIT is **7 of 16 = 43.8 %** — a plurality, **not** the majority `67-P1` predicted.
+But **weighted by stars, AGPL-3.0 is ≈ 95 %**, because `Warracker` (1,596★), `OCA/rma` (96★),
+`warranty-watcher` (25★) and `assetscope` are all AGPL-3.0 while the MIT tier is the long tail. **The licence
+mix of a plane is a function of the weight, and this is now measured on two planes rather than one. A studio
+builds on the tail and not on the head — on both planes.**

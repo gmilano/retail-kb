@@ -15720,3 +15720,168 @@ found binds the **manufacturer**, and most oblige only **disclosure**.
 - 🔴 **No after-sales exposure figures exist by region.** Declared, not estimated.
 - ⚠️ **The 2026 market range spans 1.9×** and the variation is definitional. **Any single figure quoted from
   this plane without its scope is unusable.**
+
+## Market size — pass 67 addendum: the one layer of retail with a real market, and this KB has never sized it
+
+**Noise series #236–#245.** Unlike pass 66's plane — which had no market of its own and was parasitic on an
+installed base — the extended-warranty plane **is a product with a price, a premium and an underwriter.**
+⚠️ **And this pass did not size it.** No search returned a market figure for extended warranties or service
+contracts that met this KB's source grade; every figure found was for *AI in retail* generally. **That is a
+declared gap (`67-G1`), not an estimate**, and it is the honest reading: a plane whose commercial instrument
+is sold at every till in four regions has no sized market in this KB after 67 passes.
+
+**The adjacent figures that WERE found, all consultancy or vendor research, all directional:**
+
+| Figure | Value | Source grade |
+|---|---|---|
+| North America AI-retail market, 2026 | **USD 5.90 bn** (39.4 % share) vs **USD 6.43 bn** — two estimates that do not reconcile | 🔴 market-research aggregators; **the range is published because the sources disagree, not to look precise** |
+| EU retail AI payoff, buying function | **+1–2 % EBITDA**; merchandising **+2–4 %** | 🟡 McKinsey/EuroCommerce, early 2026 |
+| EU executives who say it is too early to measure AI's EBITDA impact | **8 in 10** | 🟡 same report — 📌 **quote this one next to the figure above, always** |
+| European consumers who have used AI to shop at least once | **56 %** | 🟡 Deloitte agentic-commerce study |
+| APAC consumers using AI to help them shop | **38 %**, with **59 %** open to buying through AI | 🟡 KPMG |
+| Mexican shoppers using AI assistants | **42 %**, up from **15 %** the prior year | 🟡 Adyen Retail Report 2026, via trade press |
+| Major LATAM e-commerce platforms with critical technical/AI deficiencies | **80 %** | 🟡 Google Cloud + R/GA *Retail Garage 2026* |
+| APAC share of the world's new retail sales, next 5 years | **≈ two-thirds** | 🟡 Deloitte |
+
+## Opportunities by region — pass 67 (2026-12-27): four regions, and the extended warranty is regulated as a DIFFERENT KIND OF THING in each
+
+🔑 **The pass's regional result in one line.** Pass 66 found four regions with **four duty-bearers** and the
+seller among none of them. This plane is sharper: **the same commercial product is classified as four
+different legal objects.** It is **insurance** in North America and Brazil, **disclosure** in the EU,
+and **misrepresentation risk** in Australia. **A studio that ships one extended-warranty module into four
+regions has built one product against four regulators with four different theories of what it is selling.**
+
+✅ **`67-P2` floor met: ≥ 2 independent sources consulted in all four regions, none left silent.**
+**ZERO instruments, in any of the four, oblige a warranty or service-contract provider to cover a loss of
+functionality that is not a fault of the goods.** A cloud shutdown leaves the device working exactly as built;
+every instrument found keys on *defect*, *fault*, *non-conformity* or *breakdown*. 📌 **This is `66-P2`'s
+result arriving from the other direction: pass 66 found no statute binding the seller to cloud continuity,
+and this pass finds no contract instrument reaching a product that was never defective. The gap is now
+measured from both the statutory and the commercial side, and it is the same gap.**
+
+### North America
+
+**Regulated as INSURANCE, at state level, with a federal disclosure overlay.**
+
+- **Federal:** the **Magnuson-Moss Warranty Act** governs how warranties are presented, and a seller offering a
+  service contract on a consumer product generally **cannot disclaim the implied warranties** on that product.
+- **State:** service contracts are regulated by insurance departments or dedicated service-contract acts,
+  commonly modelled on the **NAIC Service Contract Model Act**. Measured features: provider **licensure or
+  registration**, **solvency / reimbursement insurance** (Massachusetts, New Jersey), and a **free-look
+  cancellation window** — **60 days** with full refund absent a claim in Florida, **31 days** in Texas, with
+  Florida also requiring written disclosure that the **rate is not regulated**.
+- 🔴 **`CA SB 898` — RESOLVED ON ITS THIRD CARRY.** Nominated by pass 65, attempted by pass 66, carried again
+  by this pass's §3.10. **Status: held in Assembly committee under submission as of 2026-08-13** — a
+  connected-consumer-products measure that **passed the Senate (engrossed 2026-05-27) and then stalled. Not
+  signed, not chaptered, not vetoed.** ⚠️ **Scored on LegiScan secondary records only;
+  `leginfo.legislature.ca.gov` was not opened** — see `67-G2`. **The debt is discharged: stop carrying it.**
+- **Opportunity:** the **multi-state compliance matrix is the product.** A retailer or OEM running a
+  service-contract programme must satisfy a federal presentation layer **and fifty state regimes with
+  different cancellation windows, refund formulas and solvency requirements**. That is a rules engine with
+  per-state configuration, and nothing open source found this pass addresses it.
+
+### EMEA
+
+**Regulated as DISCLOSURE — and a NEW duty went live three months ago.**
+
+- **Commission Implementing Regulation (EU) 2025/1960** — the **harmonised legal-guarantee notice**, applicable
+  since **27 September 2026**, a fixed EU-wide design with a QR code to the *Your Europe* portal.
+  🔴 **CORRECTION, AND IT IS THIS PASS'S OWN `67-R1` DEFECT (`67-D5`): this instrument is NOT new to this KB.**
+  **`### Pass 46 — warranty terms: the region acquired a prescribed, unalterable notice 77 days ago`**, in this
+  very file at line ~4989, already recorded it **with better provenance than this pass obtained**: of
+  **25 September 2025**, **Annex I** the mandatory notice and **Annex II the GARAN label**, OJ **2025-10-02**,
+  in force **2025-10-22**, applicable **2026-09-27**, implementing Directive **(EU) 2024/825** (*EmpCo*),
+  applying to **existing stock**, RGB required for online interfaces, design unalterable.
+  ⚠️ **Where the two readings differ, pass 46's is the better sourced:** pass 46 reads **Annex II (GARAN) as
+  VOLUNTARY** from the annex structure; this pass's secondary compliance blogs described it as becoming
+  mandatory once a qualifying producer guarantee exists. **The annex reading is preferred and the blog reading
+  is withdrawn.** The one thing this pass adds is operational: guidance is explicit that **a footer link or a
+  line in the terms of sale is not the harmonised notice.**
+- **Directive (EU) 2019/771 Art. 17** makes a commercial guarantee **binding on the guarantor under the
+  conditions in the guarantee statement and the associated advertising**, requires it on a **durable medium at
+  the latest at delivery**, in plain intelligible language, with **five mandatory content elements** — and
+  **non-compliance with the form requirements does not void the guarantee.** **CJEU C-133/22** (Advocate
+  General opinion, provisional) addresses whether a manufacturer's guarantee counts as an undertaking "by the
+  trader".
+- **Opportunity, and it is the most concrete on the plane:** **the notice is a rendering-and-evidence problem
+  a studio can ship.** Fixed artwork, placement rules per surface, a QR target, a conditional second label
+  keyed to a producer attribute, and an audit trail proving what was displayed when. 📌 **`DevDiggers-
+  Technologies/returns-for-woocommerce` is the ONLY artefact this pass found implementing any named statutory
+  right (the EU withdrawal button) — and it carries no licence. The EU compliance layer is a greenfield.**
+
+### APAC
+
+**Regulated as MISREPRESENTATION — the risk is in the pitch, not the policy.**
+
+- **Australia:** consumer guarantees under the **ACL are automatic and independent** of any warranty bought.
+  The **ACCC** states extended warranties "may not offer any additional benefits to what is automatically
+  provided under the ACL", and that such products **must clearly identify the benefits they provide beyond
+  existing consumer rights**; suppliers **must not mislead consumers about the need for one**.
+- 🔴 **The enforcement is live and named.** In **April 2026** the ACCC said consumer-electronics compliance
+  **remains an enforcement priority into 2026/27**; in **November 2026** it warned Black Friday shoppers they
+  may already be protected; and in **October 2026 a class action was filed against JB Hi-Fi in the Supreme
+  Court of Victoria** over allegedly misleading extended-warranty claims. **This is the only region where a
+  major retailer is in court over this product.**
+- **Singapore** favours voluntary, accountability-based AI governance (IMDA; Enterprise Singapore's Advanced
+  Digital Solutions for retail SMEs) rather than prescriptive rules.
+- **Opportunity:** **point-of-sale disclosure assurance.** The deliverable is not a claims system but a
+  control that proves what the sales channel *said* — script linting, scripted-offer logging, and a
+  rights-comparison surface that states what the statute already gives. ⚠️ **Declared gap: no
+  country-by-country APAC map for China, Japan, India or Korea was obtained this pass (`67-G3`).**
+
+### LATAM
+
+**Regulated as INSURANCE in Brazil, as a separate contract in Mexico — and the open-source surface is
+RETAILER-SHAPED, which is new.**
+
+- **Brazil:** the extended warranty is an **insurance product supervised by SUSEP**, governed by **CNSP
+  Resolution 436/2022** and **SUSEP Circular 659/2022**, in force since **1 May 2022**. Measured features:
+  **tying is prohibited** — neither the purchase of the good nor a discount on it may be conditioned on buying
+  the warranty (also an abusive practice under the CDC) — **pro-rata refunds** on cancellation, and a
+  distinct **`complementação de garantia`** variant that runs *alongside* the manufacturer's warranty covering
+  risks the manufacturer excludes.
+- **Mexico:** **LFPC Art. 77** sets a legal warranty floor (**90 days** per the majority of sources; **one
+  secondary source says 60** — the conflict is recorded, not resolved, and the primary text was not opened).
+  The extended warranty is a **separate purchased contract that neither replaces nor extends the legal
+  warranty**. Complaints run through **Profeco / Concilianet**.
+- 🥇🥇 **The finding that separates this region from pass 66's:** the LATAM surface on this plane **names
+  actual retailers**. `Azulita/Garantia-Extendida` (**Etafashion**, Ecuador), `cibermicky/Falabella`
+  (**Falabella**, Chile), `ReyMon63/Preciador_Chapur` (**Chapur**, Mexico — an extended-warranty *pricer*,
+  pushed 2026-09-28), `Invercycle/Cotizador` (an extended-warranty *quoter*). **Pass 66 measured LATAM as
+  11/13 student coursework writing ABOUT a grievance. On this plane the region is writing RETAILERS' INTERNAL
+  TOOLING** — pricers and quoters, the artefacts of a counter that actually sells the product.
+  **`GabiProm/garantias-app` (MIT) is the only permissive, non-coursework system of the set.**
+- **Opportunity:** **the Brazilian SUSEP-compliant quoting and refund engine.** Tying prohibition, pro-rata
+  refund maths and the `complementação` variant are codifiable rules, the region already builds pricers, and
+  **not one of the retailer-named repositories found carries a licence** — so there is no incumbent to
+  displace, only an absence to fill.
+
+## Pass 67 (2026-12-27) — cross-region reading
+
+1. 🔑 **One product, four legal classifications.** Insurance (US states, Brazil), disclosure (EU),
+   misrepresentation (Australia). **The compliance artefact differs per region more than the product does.**
+2. **Nobody anywhere owes cover for a working device.** Zero of four regions reach a non-fault functionality
+   loss. **Measured from the statute side by pass 66 and from the contract side by this pass: same gap.**
+3. **The EU is the only region with a dated, shippable duty** (2025/1960, applicable since 2026-09-27) and the
+   only region whose compliance layer has an open-source implementation — **unlicensed, singular, and 2★.**
+   🔴 **It is not new to this KB — pass 46 recorded it — and this pass published it as a discovery before its
+   own concept probe caught the duplication. See `67-D5`.**
+4. **Australia is the only region where the risk has a court case attached**, which makes it the only region
+   where the buyer of a Globant engagement is a general counsel rather than a CIO.
+5. 🌎 **LATAM's surface changed shape between two consecutive planes.** Coursework on the liberation plane;
+   retailer tooling on the commercial one. **The region builds what it is paid to build, and it is paid at the
+   warranty counter.**
+
+## Citability & gaps — pass 67 addendum
+
+- ✅ **`67-P2` floor met in full:** ≥ 2 independent sources per region, four of four, **no region left silent**.
+- 🔴 **`67-G1` — the plane has no sized market in this KB.** No extended-warranty or service-contract market
+  figure met the source grade. **Declared, not estimated.**
+- 🔴 **`67-G2` — every legal citation above is SECONDARY.** `eur-lex.europa.eu`, `www.legislation.gov.uk` and
+  `leginfo.legislature.ca.gov` are **unreachable from this session (DNS, not HTTP)**. See `64-G1` in
+  `intel/trends.md`: **nine passes of promising a primary text, and this pass retires the promise.**
+- 🔴 **Mexico's legal-warranty floor is published as a CONFLICT (90 vs 60 days), not a number.** The primary
+  text would settle it in one call and the channel does not exist here.
+- ⚠️ **`67-G3` — no country-level APAC regulatory map** for China, Japan, India or Korea.
+- ⚠️ **Every market figure in the table above is consultancy or vendor research.** The two North American
+  estimates **disagree by 9 %** and are printed as a range for that reason.

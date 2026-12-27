@@ -10,6 +10,54 @@ updated: 2026-12-27
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-27 — pass 67: the token that misses the flagship by 64×, and a committed instrument that rejects canonical MIT for want of a year
+
+**Plane:** the extended-warranty / service-contract plane. **Noise series #236–#245.** Every repo **LIVE** by
+`git ls-remote --symref` (21/21); licences **read from the bytes** on the **measured** default branch.
+
+### 🥇🥇 `67-R4` — the sealed token found the plane and missed its head by 64×, and the fix is a SIBLING TOPIC
+
+| Probe | Total | #1 by stars | Genuine in top 5 |
+|---|---|---|---|
+| `topic:warranty` *(sealed)* | 142 | `mhaowork/warranty-watcher` — **25★** | 4 of 5 |
+| `topic:warranty-management` *(sibling, unsealed)* | 27 | 🥇 **`sassanix/Warracker` — 1,596★** | 5 of 5 |
+| `"extended warranty"` *(quoted)* | 89 | `ibrahimtalaa04/Amaas` — 5★ | 1 of 5 |
+| `extended warranty` *(unquoted)* | 135 | a point-set-registration paper — 24★ | **0 of 5** |
+| `topic:aftersales` | **4** | `kabsyahr/service-reminder-analytics` — 0★ | 3 of 4 |
+
+🔑 **The smaller topic found the bigger plane.** `topic:warranty-management` returns **27 repositories against
+142** and its #1 is **64× the star ceiling of the sealed token's #1**. `65-R1` said *probe the topic before
+the phrase*; `66-R5` said *the plane cannot be found by the name this KB gave it*. **This pass narrows both:
+the enemy is not phrase-vs-topic, it is the ASSUMPTION THAT ONE TOPIC IS THE TOPIC.** Hyphenated siblings are
+separate buckets with separate populations, and the more specific one was the richer one.
+📌 **Standing obligation added for the fleet: probe the topic, then its hyphenated siblings, and only then the
+quoted phrase. Never the bare phrase.** (`topic:aftersales` at **4** is below any ranked-list floor and is
+reported as a measured near-zero, not used.)
+
+### Repos trending on this plane
+
+| Repo | Licence (read from bytes) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [sassanix/Warracker](https://github.com/sassanix/Warracker) | AGPL-3.0 (34,523 B) | 1,596 | 2026-12-25 | **+8★ in the 14 days since this KB last measured it at 1,588 (pass 46).** |
+| [OCA/rma](https://github.com/OCA/rma) | AGPL-3.0 (34,523 B) | 96 | 2026-12-21 | Odoo RMA, branch **`19.0`**. |
+| [mage-os/module-rma](https://github.com/mage-os/module-rma) | MIT (canonical grant; **`5873c1f92c66`/1,054 under the older instrument** — see `67-R2`) | 23 | 2026-12-20 | 🔴 **This KB's existing row says pushed 2026-11-17 — one month stale, corrected here.** |
+| [auroraextensions/simplereturns](https://github.com/auroraextensions/simplereturns) | MIT (`fe2a9817987f`, 1,092 B) | 22 | 2023-05-18 | **No title line in `LICENSE.txt`** and still canonical. Branch `master`. |
+| [DevDiggers-Technologies/returns-for-woocommerce](https://github.com/DevDiggers-Technologies/returns-for-woocommerce) | 🔴 **NO GRANT at eight spellings** | 2 | 2026-12-16 | The only artefact implementing a named statutory right (**EU withdrawal**). |
+| [helloextend/extend-for-woocommerce](https://github.com/helloextend/extend-for-woocommerce) | 🔴 **NO GRANT at eight spellings** | 2 | 2026-12-15 | **The underwriter's own plugin.** Branch `master`. |
+| [magenxcommerce/module-rma](https://github.com/magenxcommerce/module-rma) | MIT (same grant, same missing year) | 2 | 2026-11-15 | Backend engine for RMA. |
+| [sitebiafluxo-del/pesquisa-garantia-estendida](https://github.com/sitebiafluxo-del/pesquisa-garantia-estendida) | 🔴 **NO GRANT** | 0 | 2026-12-25 | 🌎 Portuguese. A survey, not a system — noise **#244**, recorded because it is recent, not because it is useful. |
+
+**Eight rows. Three carry no grant, and two of those three are the most commercially significant artefacts on
+the plane** (the underwriter's plugin and the only statutory-right implementation).
+
+🔴 **`67-D3` — a PROPRIETARY licence sitting in the licence slot of a top-5 result.**
+`CarloOpenSource/Warranty-Manager` (3★, `topic:warranty-management` #4) ships a 974 B `LICENSE` that opens
+**`Copyright (c) 2026 CarloOpenSource. All rights reserved.`** and grants only that *"anyone may download,
+install and use the **compiled** Warranty Manager application free of charge"*. **Freeware, not open source;
+nothing is granted over the source.** The API reports `NOASSERTION`. 📌 **`NOASSERTION` has now failed to
+predict the law 16 times out of 16 in this KB** — this pass added three: a proprietary freeware grant, a
+**47-byte placeholder with no grant at all**, and an **intact MIT grant** the API would not name.
+
 ## 2026-12-27 — pass 66: the plane has no name you can search for, and the unquoted probe returns the Bee Movie
 
 **Plane:** the abandoned-connected-product / end-of-cloud-support plane. **Noise series #226–#235.**

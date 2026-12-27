@@ -10171,3 +10171,147 @@ hit the **Bee Movie script** at 242★) · `"end of cloud support"` **0**.
 (3) check any single-word count against `in:name` **per token** — the ratio ranges 1.7×–68.5× on this plane,
 so `65-R9`'s 1,341× is **not** a general correction; (4) **never** publish a star ceiling from a bare phrase;
 (5) if your plane's own name returns zero, **rename the plane to what its builders type.**
+
+## Pattern P67-1 — "Ship the EU notice as an evidence service, because the duty is to DISPLAY and the proof is the product"
+
+**Region:** EMEA. **Duty:** Commission Implementing Regulation (EU) 2025/1960, applicable since **2026-09-27**.
+
+⚠️ **READ THE KB BEFORE THE BRIEF (`Pattern P67-8`, and this pass learned it the hard way as `67-D5`).** This
+duty is **already catalogued here** — `### Pass 46 — warranty terms` in `intel/market.md` has the OJ dates and
+the annex structure, and **`agents/top.md` already lists two MIT artefacts that touch it**:
+**`manea/empcokit`** (MIT, `558cd2f2034c`, bilingual EN/AR, covering **both** EmpCo greenwashing *and* the
+**GARAN durability label** under this very regulation) and **`bonnflow-53/empco-check`** (MIT, 7★, EN+DE).
+🔑 **So the engagement does not start at zero: it starts at `empcokit`, which already audits the GARAN limb.**
+
+The duty is a *rendering* duty, so the hard part is not the artwork — it is proving what was shown, on which
+surface, on which date. 🔴 **And the open question is still open: `G46-1` records that four commentaries give
+three different answers to who carries the duty — trader, producer or seller. Scope the engagement so the
+answer is a configuration, not an assumption.**
+
+**Wiring:**
+1. **Start from the existing auditor** — fork **`manea/empcokit`** (MIT) for the GARAN limb rather than
+   rewriting it, and keep its bilingual structure; it is 0★ and unmaintained, which is a reason to fork, not to
+   avoid. Then the **storefront layer** — `mage-os/module-rma` (**MIT**, 23★) for the Magento side or a
+   WooCommerce plugin for the WordPress side. ⚠️ **Do NOT fork `DevDiggers-Technologies/returns-for-woocommerce`** (2★): it is the only
+   artefact on the plane implementing a named statutory right (the EU withdrawal button) and it has **no grant
+   file at eight spellings** — read it for the requirements, write your own.
+2. **Notice renderer** — fixed EU artwork, RGB, legible at default display size, QR to the *Your Europe*
+   portal, placed as a general site reminder **and** on the product page. **A footer link is explicitly not
+   compliance.**
+3. **Conditional GARAN label** — keyed to one producer attribute: a durability guarantee **> 2 years**. Model
+   it as a product field, not a template branch.
+4. **Evidence store** — every render emits `(surface, locale, notice_version, product_id, timestamp)`.
+   `MRJonam91/ProductGraph` (Apache-2.0, already in this KB from pass 66) is the nearest existing carrier for
+   the product-attribute half.
+
+**Sell:** the audit trail, not the banner. **The banner is a week; the evidence that it was always there is
+the engagement.**
+
+## Pattern P67-2 — "Decide the claim object before the sprint, because only copyleft ships one"
+
+**The single architectural fork this plane forces, and it is decided by licence posture, not requirements.**
+
+- **Client accepts copyleft →** **INHERIT the object.** `ERPNext` ships
+  `erpnext/support/doctype/warranty_claim/warranty_claim.json` — *"a customer's claim to repair or replace an
+  item under warranty"* — **created 2013-01-10**, with a naming series, status field and vendor docs
+  (**GPL-3.0**, default branch **`develop`**). Or `OCA/rma` (**AGPL-3.0**, branch **`19.0`**) on Odoo, whose
+  core `addons/repair` is **LGPL-3** (read from `__manifest__.py` on branch `20.0`).
+- **Client refuses copyleft →** **BUILD the object.** The permissive tier has modules and **no native claim
+  entity**: `mage-os/module-rma` (MIT), `magenxcommerce/module-rma` (MIT), `auroraextensions/simplereturns`
+  (MIT), `Apache OFBiz` (Apache-2.0, branch **`trunk`**). Budget the entity, its states and its documents as
+  **net-new work**, because nothing permissive ships them.
+
+🔑 **Estimate the two paths differently. The copyleft path is an integration; the permissive path is a data
+model.** 🔴 **And do not reach for `medusajs/medusa` as "the MIT option": its `LICENSE` is MIT *except* for
+Enterprise Edition materials defined in a different file.**
+
+## Pattern P67-3 — "Sell the fifty-state matrix, because the product is the compliance, not the policy"
+
+**Region:** North America. **Classification:** insurance, at state level, with a federal presentation overlay.
+
+**Wiring:** one rules engine, per-state configuration, three rule families measured this pass —
+**(a) licensure/registration** of the provider, **(b) solvency**: reimbursement insurance (Massachusetts, New
+Jersey), **(c) cancellation**: free-look windows that are **not** the same number (**Florida 60 days** full
+refund absent a claim plus a written "rate is not regulated" disclosure; **Texas 31 days**), then pro-rata.
+Federal layer: **Magnuson-Moss**, plus the rule that offering a service contract generally **bars disclaiming
+the implied warranties** on that product.
+
+**Sell:** the per-state configuration as a maintained data product. ⚠️ **Nothing open source found this pass
+addresses any of it** — and **`CA SB 898` stalled in Assembly committee (2026-08-13)**, so do not build against
+it.
+
+## Pattern P67-4 — "Build Brazil's quoter, because the statute names the maths and the region already writes pricers"
+
+**Region:** LATAM. **Classification:** insurance, supervised by **SUSEP** — **CNSP Resolution 436/2022** and
+**SUSEP Circular 659/2022**, in force since 2022-05-01.
+
+Three codifiable rules: **tying is prohibited** (neither the purchase nor a discount may be conditioned on
+buying the warranty — also abusive under the CDC), **pro-rata refunds** for the unexpired term, and the
+distinct **`complementação de garantia`** variant that runs alongside the manufacturer's warranty covering what
+the manufacturer excludes.
+
+**Why here:** the region **already builds this shape** — `ReyMon63/Preciador_Chapur` (a *pricer* for Chapur),
+`Invercycle/Cotizador` (a *quoter*), `Azulita/Garantia-Extendida` (Etafashion), `cibermicky/Falabella`. **Not
+one of them carries a licence**, so there is no incumbent, only an absence. Start from
+`GabiProm/garantias-app` (**MIT**, React + .NET 8 + SQL Server) — **the only permissive non-coursework system
+in the set** — and add the SUSEP rule layer.
+
+## Pattern P67-5 — "In Australia, audit the PITCH, because the exposure is misrepresentation and it is already in court"
+
+**Region:** APAC. **Classification:** misrepresentation risk.
+
+The ACL's consumer guarantees are **automatic and independent** of anything sold. The ACCC's position is that
+extended warranties **must clearly identify benefits beyond existing consumer rights** and that suppliers
+**must not mislead consumers about needing one**. Consumer-electronics compliance is an **ACCC enforcement
+priority into 2026/27**, and a **class action was filed against JB Hi-Fi in the Supreme Court of Victoria in
+October 2026** over allegedly misleading extended-warranty claims.
+
+**Wiring:** not a claims system. **(1)** a rights-comparison surface stating what the ACL already gives,
+rendered at the point of offer; **(2)** sales-script linting against a prohibited-claims list; **(3)** an
+immutable log of which scripted offer was presented. **Sell to the general counsel, not the CIO — this is the
+only region on the plane where the buyer is in litigation.**
+
+## Pattern P67-6 — "Probe the topic, then its hyphenated siblings, then the quoted phrase — never the bare phrase"
+
+**`65-R1` → `66-R5` → `67-R4`, now a measured sequence and not a hunch.** On this plane:
+
+| Form | Result |
+|---|---|
+| `topic:warranty` (142) | ceiling **25★** |
+| `topic:warranty-management` (27) | ceiling **1,596★** — **64× higher from a topic FIVE TIMES SMALLER** |
+| `"extended warranty"` quoted (89) | ceiling 5★, 1 of 5 genuine |
+| `extended warranty` unquoted (135) | **0 of 5 genuine — three top hits are copies of the GNU GPL** |
+
+🔑 **The error is assuming ONE topic is THE topic.** Hyphenated siblings are separate buckets with separate
+populations, and the narrower one held the flagship. 🔴 **And on this plane the unquoted probe can never be
+clean: "extended" and "warranty" both occur in the warranty-disclaimer boilerplate the KB reads for every row.**
+
+## Pattern P67-7 — "Run `grant_fingerprint.py`, and never publish `pass57_mitnorm.py`'s negative verdict"
+
+**Fleet-wide, and it supersedes pass 65's nomination and pass 66's block.**
+
+`pass57_mitnorm.py:76` anchors the copyright line at `^copyright\s*(\(c\)|\u00a9)?\s*\d{4}` — **a four-digit
+year is mandatory**. `grant_fingerprint.py:48` requires none. A holder who omits the year
+(`Copyright (c) Mage-OS Association`) leaves **exactly 34 bytes** of party text in the digest, and canonical
+MIT is reported **`UNRECOGNISED — read it by hand`**.
+
+1. **Adjudicate with `grant_fingerprint.py`.** It resolved **6 of 7**; the older instrument resolved 4.
+2. **Publish every fingerprint with its `(scope, case)` pair.**
+3. 🔴 **Treat `UNRECOGNISED` from `pass57_mitnorm.py` as NO EVIDENCE, not as evidence of a modified grant**,
+   until the `\d{4}` is optional and pass 66's 25-file corpus is re-run.
+4. ✅ **`fe2a9817987f` @ 1,020 B is a grant identity** — reproduced 4× out of sample this pass, including from
+   a licence file **with no title line**.
+
+## Pattern P67-8 — "Probe the CONCEPT before calling a plane virgin, and name the passes you checked"
+
+**The cheapest pattern here and the one that would have saved pass 66 its nomination.**
+
+Pass 66 certified this plane as untouched on **0 of 3,105 headings** matching three *phrases*. The zero was
+true. **Pass 46 had already censused the plane and published its flagship.** The single word `warranty` matches
+**10** headings; the three phrases match **0**.
+
+**Procedure:** **(1)** probe **stems and synonyms**, not a phrase list (`warrant*`, not `extended warranty`);
+**(2)** grep the corpus for the candidate **spine repositories** before nominating, not after — three of this
+pass's artefacts were already in the KB; **(3)** state the denominator **constructed in code** (`66-D1`);
+**(4)** name the passes checked. 🔑 **A true zero from the wrong probe is more dangerous than a wrong number,
+because it looks like proof.**
