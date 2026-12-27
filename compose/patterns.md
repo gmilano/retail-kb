@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -10072,3 +10072,102 @@ control.** 📌 **Publish MIT as its normalised fingerprint with its n, never as
 **The recipe.** Four probes minimum per plane, **always including a `topic:` form and an `in:name` control**,
 then **sense-read every non-zero** — this pass's four largest findings all came from reading a hit rather than
 counting it.
+
+## Pass 66 (2026-12-27) — recipes for the end-of-cloud-support plane: one mandated platform to build, two licence tiers never to mix, and an instrument to stop trusting until it is fixed
+
+Every repo named below is verified live in this pass by `git ls-remote --symref` and its licence read from the
+bytes on the measured default branch. **Noise series #226–#235.**
+
+## Pattern P66-1 — "Build Brazil's mandated repair platform, because the statute names the deliverable"
+
+**Why:** Brazil's **PL 805/24** (approved by the Câmara 21 Dec 2026, **awaiting presidential sanction — not yet
+law**) obliges manufacturers to *"manter uma plataforma digital com informações sobre reparos e peças"* and to
+keep parts and tools available **5 years** from market entry, with fines of **R$ 10k–50k**. **The statute
+specifies a software product.**
+
+**Wire it:**
+1. **Parts/repair catalogue** — fork [`MRJonam91/ProductGraph`](https://github.com/MRJonam91/ProductGraph)
+   (**Apache-2.0**, `main`): portable DPP + repairability index + BOM graph. Permissive, so the hosted product
+   stays closed.
+2. **Device identity** — resolve models against
+   [`opendevicedb/opendevicedb`](https://github.com/opendevicedb/opendevicedb) (**AGPL-3.0**, 32,000+ devices).
+   🔴 **Call it as a DATA source over a process boundary; do not link it into the Apache service.**
+3. **Commercial back end** — [`odoo/odoo`](https://github.com/odoo/odoo) (**LGPL-3.0**, branch **`20.0`**),
+   `addons/repair` plus warranty/RMA. LGPL permits a proprietary module linking the library.
+4. **Agent layer** — a parts-availability and repair-routing agent over 1 and 3, with the 5-year clock per SKU
+   as its primary state.
+
+**Sell to:** manufacturers selling into Brazil. **Buyer:** compliance, not IT. **Clock:** starts at sanction.
+
+## Pattern P66-2 — "Sell Australia's support end-date as a data product, because it can only ever move forward"
+
+**Why:** the **Cyber Security (Security Standards for Smart Devices) Rules 2025** (in force **4 March 2026**)
+require manufacturers to publicly disclose a support period **with an end date**. **No minimum length. The date
+may be extended but never shortened. Devices made before 4 Mar 2026 are grandfathered.**
+
+**Wire it:** scrape and normalise published support end-dates per model → diff them per release → alert on
+extensions → join to the grandfathering boundary by manufacture date. Store the attribute in the PIM beside
+price. 🔑 **The legal ratchet is the product: a field that can only move one way is a field you can safely
+build a contract, an insurance premium or a shelf-edge claim on.** **Sell to:** AU/NZ retailers holding
+pre-March-2026 stock, and to any brand that must publish the date.
+
+## Pattern P66-3 — "Build the FTC support-horizon disclosure, because 89 % of products do not have one"
+
+**Why:** FTC staff reviewed **184 connected products** (Nov 2024): **≈ 89 % disclosed no support duration**;
+**161 of 184** gave no end date on the maker's own site. The FTC has signalled silence may be an unfair practice.
+**No enforcement action yet** — which is exactly when a disclosure product is cheap to adopt.
+
+**Wire it:** a support-horizon attribute (start, end, update cadence, post-shutdown behaviour) + the evidence
+trail that it was shown before purchase + a shelf-edge/PDP rendering. Use
+[`Berserk-hub150/StillWorks`](https://github.com/Berserk-hub150/StillWorks) (**MIT**) as the seed taxonomy for
+*what still works when the cloud stops* — it is the only sourced field guide on the plane and it is permissive.
+⚠️ **California SB 898 (5-year minimum + disclosure) is PENDING and its status is UNVERIFIED in this KB — build
+for the FTC theory, price the bill as optional.**
+
+## Pattern P66-4 — "Never mix the two licence tiers, because they are two different businesses"
+
+**Measured this pass:** copyleft is **15.2 % of on-plane artefacts by count** and **≈ 62 % by stars**.
+
+| Tier | Members | Licence | What you may sell |
+|---|---|---|---|
+| Flagship / liberation | `OpenStrap/edge` (1,241★), `opendevicedb`, `nickles-lee/hkg_SCOURGE`, `marcosblg/assetscope` | **AGPL-3.0** (one with **§7 additional terms**) | Integration and operations. **A hosted product must publish.** |
+| Long tail / single-device rescue | `JRpersonal/streborn`, `fjimenez77/wemo-central-ops`, `MRJonam91/ProductGraph` (Apache-2.0); 24 MIT rescues | **Apache-2.0 / MIT** | **Fork it and close it.** |
+
+🔑 **Build on the tail, integrate with the head.** 🔴 **And `Junkz3/wrench-board` (300★) is in NEITHER tier —
+it is `PROPRIETARY SOURCE-AVAILABLE` behind a `NOASSERTION` API field. Do not put it in a bill of materials.**
+
+## Pattern P66-5 — "Pick the ESPHome language for the licence you want, not for the idiom"
+
+**Why:** [`esphome/esphome`](https://github.com/esphome/esphome) is **dual-licensed BY FILE EXTENSION**:
+`.c/.cpp/.h/.hpp/.tcc/.ino` are **GPLv3**; the Python codebase and everything else are **MIT**. **No SPDX field
+anywhere can express this, and every catalogue reports one id.**
+
+**Wire it:** write the custom component in **Python** when the logic can live there, and keep C++ to the
+hardware-abstraction minimum you are prepared to publish. Deploy through
+[`home-assistant/core`](https://github.com/home-assistant/core) (**Apache-2.0**, branch `dev`) — 6 of the 40
+cloud-shutdown artefacts already target HA/HACS, so that is where a client's device is. 📌 **The same component
+is copyleft or permissive depending on which file you put it in; decide that before the first commit.**
+
+## Pattern P66-6 — "Stop publishing licence fingerprints until the scope and case are declared"
+
+🔴 **Do not adopt pass 65's fleet nomination as written.** This repository ships two normalisers that
+**disagree on the fingerprint for 25 of 25 canonical MIT files** while agreeing on verdict and length:
+`pass57_mitnorm.py` → `fe2a9817987f` @ 1,020 B; `grant_fingerprint.py` → `56959050891f` @ 1,020 B. **The sole
+difference is case folding, which preserves length — so the matching length is produced by the very operation
+that makes them differ.**
+
+**Do instead:** publish every fingerprint as **`(digest, normalised length, scope, case)`** —
+e.g. `fe2a9817987f / 1020 / grant+disclaimer / case-preserved`. Measured scopes for canonical MIT:
+grant+disclaimer **1,020 B**, grant only **559 B**, disclaimer **461 B (45.2 %)**. ⚠️ **Until the two
+instruments are reconciled, a fingerprint difference between two KBs is not evidence of a relicence.**
+
+## Pattern P66-7 — "Probe the topic, then the quoted phrase, and never the bare phrase"
+
+**Measured twice now** (`65-R1`, `66-R5`): `topic:right-to-repair` **235** (5/5 genuine, 1,241★ ceiling) ·
+`"cloud shutdown"` **40** (5/5 genuine, 3★ ceiling) · `cloud shutdown` unquoted **177** (**0/5 genuine**, top
+hit the **Bee Movie script** at 242★) · `"end of cloud support"` **0**.
+
+**Recipe:** (1) probe `topic:` first; (2) then the quoted phrase, for the casualty list the topic misses;
+(3) check any single-word count against `in:name` **per token** — the ratio ranges 1.7×–68.5× on this plane,
+so `65-R9`'s 1,341× is **not** a general correction; (4) **never** publish a star ceiling from a bare phrase;
+(5) if your plane's own name returns zero, **rename the plane to what its builders type.**

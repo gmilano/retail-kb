@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -13705,3 +13705,179 @@ publishing MIT as a byte range (`65-R4`); publish the normalised grant fingerpri
 - 🔴 **Inherited debt NOT discharged: `64-G1`, no primary normative text opened — seventh consecutive pass.** The
   obstacle this time was not paywalls but that **no statute was fetched at all**; recorded honestly as a choice
   of budget, not an external block.
+
+## Added 2026-12-27 (pass 66) — end of cloud support: two instruments in this repo that disagree about MIT, a plane whose name returns zero, and sixteen rescues of one speaker
+
+**Plane:** the abandoned-connected-product / end-of-cloud-support plane, promoted from `65-R7`, taken as retail
+after-sale liability. **Noise series #226–#235.** **Checked against this KB's own headings before work began,
+per `128-G0` — and this pass sealed that check as a scored prediction rather than a courtesy (`66-P10`).**
+
+### 1. `66-R1` 🥇🥇🥇 Two committed instruments in this repository disagree about what MIT is, and pass 65 nominated the broken one to the whole fleet
+
+Pass 65 nominated: *"FLEET: stop publishing MIT as a byte range; publish the normalised grant fingerprint and
+run `grant_fingerprint.py`."* **Pass 66 ran both committed normalisers over the same 27 files before adopting
+it.**
+
+| Instrument | Fingerprint, 25 canonical MIT files | Normalised length |
+|---|---|---|
+| `compose/pass57_mitnorm.py` | `fe2a9817987f` | 1,020 B |
+| `compose/code/p65-right-to-repair/grant_fingerprint.py` | 🔴 `56959050891f` | 1,020 B |
+
+**Agreement on verdict and length for 25 of 25; disagreement on the fingerprint for all 25.** Cause proven by
+extracting both normalised strings: `txt_mitnorm.lower() == txt_grantfp` is **True**, and
+`sha256(txt_mitnorm.lower())[:12]` **is** `56959050891f`. 🔑 **One case-folds, the other does not — and because
+case folding is length-preserving on ASCII, both report 1,020 B. The length agreement that reads as
+corroboration is produced by the single operation that makes the hashes differ.** 📌 **Adopt that nomination as
+written and the first cross-KB comparison reads a case convention as a relicence event on every MIT repository
+in the fleet — the exact false positive a relicence detector exists to prevent.** ⇒ **Nomination is sound in
+substance; BLOCKED pending a single declared case convention.**
+
+### 2. `66-R2` A retirement order this KB's own later instrument overturned, and nobody re-opened it
+
+An earlier pass ruled `fe2a9817987f` @ 1,020 B *"is produced by neither"* documented normaliser and ordered it
+**retired as un-reproducible**. **Pass 57 then committed `pass57_mitnorm.py`, which produces exactly that value
+— and pass 66 reproduces it 25/25 across raw sizes 1,063–1,090 B.** 🔑 **The constant was never
+un-reproducible; it was un-reproduced, and the instrument that reproduces it landed nine passes later while the
+retirement verdict stayed on the shelf.** **Scopes now measured:** grant+disclaimer 1,020 B
+(`fe2a9817987f` / `56959050891f` folded); **grant only 559 B** (`06902386a1d4` / `0326f6675abd` folded);
+**the warranty disclaimer is 461 B = 45.2 % of the body.** 🔴 **This KB's third constant, `eaf9b7a559ea` @ 859,
+is reproduced by NONE of the four scopes and lies strictly between them. NOT reconstructed. DECLARED OPEN.**
+⇒ **Publish a fingerprint only with its `(scope, case)` pair.**
+
+### 3. `66-R4` 🥇🥇 One vendor decision, sixteen independent rescues, and no retailer in any of them
+
+Bose ended SoundTouch cloud services in **May 2026**. **15 of the 40 repositories in the `"cloud shutdown"`
+population (37.5 %) are SoundTouch rescues**, plus `JRpersonal/streborn` (202★) = **16**, by **16 different
+authors**, and **six of them independently rebuild the same six preset buttons**. 🔑 **The measurable unit of
+after-sale liability is not a market, it is a single vendor decision — and the duplication proves nobody
+coordinates the response.** 📌 **Not one of the sixteen is a retailer, a reseller or an extended-warranty
+provider, though the consumer's receipt names one of those and not Bose.** Same shape at Belkin: Wemo cloud
+ended **31 Jan 2026**, open answer `fjimenez77/wemo-central-ops` (Apache-2.0), commercial answer **mass
+arbitration**.
+
+### 4. `66-R5` The plane cannot be found by the name this KB gave it
+
+| Probe | Repos | Star ceiling | Top-5 genuine |
+|---|---|---|---|
+| `"cloud shutdown"` | 40 | 3★ | ✅ 5/5 |
+| `cloud shutdown` unquoted | 177 | 242★ (Bee Movie script) | 🔴 0/5 |
+| `topic:right-to-repair` | 235 | 1,241★ | ✅ 5/5 |
+| 🔴 `"end of cloud support"` | **0** | — | — |
+
+🥇 **`65-R1` reproduces and sharpens: the quoted form is pure signal at zero stars, the unquoted form pure noise
+at 242 stars.** 🔑 **And `"end of cloud support"` returns ZERO — the term of art does not exist. Builders type
+`cloud shutdown`; the movement types `right-to-repair`; nobody types the thing in between.** 📌 **Name a plane
+after what its builders type.** The two populations are near-disjoint: the topic is the *movement* (AGPL
+flagships), the phrase is the *casualty list* (MIT single-device rescues). **Intersection with the DPP tier:
+exactly one repository out of 235 × 466.**
+
+### 5. `66-R6` 🔴 `65-R9` does NOT generalise — the stem blow-up is a property of the word, not of single-word probing
+
+`"bricked"` **68.5×** · `"abandonware"` **3.1×** · `"debloat"` **1.9×** · `"unbrick"` **1.7×** · control
+`"zzzabandonwarezzz"` **0**. **Not one reaches 100×, against `repairability`'s 1,341×; the spread between tokens
+is 40-fold.** 🔑 **Use the free-text ÷ `in:name` ratio as a per-token check, never as a blanket correction to
+published counts.** Pass 65's generalisation is **narrowed, not refuted**: `repairability` blows up because it
+is a rare morphological variant of a very common stem.
+
+### 6. `66-R7` The licence mix of a plane is a function of the WEIGHT, and this KB publishes only one of them
+
+Across **33 on-plane artefacts whose grant was read from the bytes**: copyleft is **5 of 33 = 15.2 % by
+count** and **≈ 62 % by stars**. The flagships (`OpenStrap/edge` 1,241★, `opendevicedb` 59★,
+`marcosblg/assetscope`, `nickles-lee/hkg_SCOURGE`) are AGPL-3.0; the long tail of single-device rescues is MIT
+(**24 of 33**). 🔴 **`66-P1` predicted copyleft-dominance and is REFUTED on count — it would have been
+CONFIRMED on stars.** 🔑 **`65-R3` said licence tracks audience; pass 66 adds that it tracks PROJECT SCALE.
+A studio can build on the tail and not on the head, and no published "licence mix" means anything without its
+weighting.**
+
+### 7. `66-R8` `NOASSERTION` resolved two ways again — 13 of 13, and one of them is the plane's #2 by stars
+
+`Junkz3/wrench-board` (**300★**) = 🔴 **`WRENCH BOARD - PROPRIETARY SOURCE-AVAILABLE LICENSE`**, 3,583 B.
+`nickles-lee/hkg_SCOURGE` (**71★**) = **AGPL-3.0 with ADDITIONAL TERMS under §7**, in a 36,361 B file whose
+**first 38 lines are the project description** — the grant starts at line 39. 📌 **Second consecutive pass in
+which this plane's best-starred agent is proprietary.** **And the genuinely actionable licence trap of the pass
+is not on the plane but under it: `esphome/esphome` is DUAL BY FILE EXTENSION** — `.c/.cpp/.h/.hpp/.tcc/.ino`
+GPLv3, Python and everything else MIT. 🔑 **No SPDX field in any API or catalogue can express a grant selected
+by file extension, and every one of them reports a single id.**
+
+### 8. `66-R9` Four regions, four duty-bearers, and the seller is not one of them
+
+| Region | Nearest instrument | Binds | Obliges |
+|---|---|---|---|
+| North America | FTC Act disclosure theory; **CA SB 898** (pending, ⚠️ unverified) | manufacturer | disclosure; 5-yr support if enacted |
+| EMEA | **Dir (EU) 2019/771** + Sept-2026 pre-contract duty | **seller** | **updates + disclosure, NOT continuity** |
+| APAC | **AU Smart Device Rules 2025**, in force 4 Mar 2026 | manufacturer | **publish a support END DATE**; no minimum; never shortenable |
+| LATAM | **BR PL 805/24**, approved 21 Dec 2026, **awaiting sanction** | manufacturer | 5-yr parts, repair outside the network, **a mandated digital platform** |
+
+✅ **`66-P2` HIT: ZERO instruments in four regions place a cloud-continuity or post-shutdown functionality duty
+on the SELLER.** ✅ **`66-P9` HIT: EMEA's nearest hook is an UPDATE duty, not a continuity duty** — a
+manufacturer that stops the server and ships no more updates has not breached it; it has ended the product.
+🥇 **FTC staff, Nov 2024: 184 connected products reviewed, ≈ 89 % disclosed no support duration (161 of 184 no
+end date on the maker's own site).** 📌 **The consumer returns to the shop that sold it. Four regions, and not
+one of them agrees.**
+
+### 9. 📌 Nomination for pass 67 — with the measurement attached, and with a debt that must be paid first
+
+🥇🥇🥇 **THE EXTENDED-WARRANTY / SERVICE-CONTRACT PLANE**, taken as the commercial instrument that already
+exists where the statute does not. It is `66-R4` followed to the counter: sixteen volunteers rebuilt a speaker
+nobody owed them, while the only party who actually sold a promise about that speaker — the warranty
+underwriter — appears nowhere in this KB. **Measured at pass-66 close, before nominating:**
+
+- GitHub, measured 2026-12-27 at pass-66 close: `topic:warranty` **142** · `"extended warranty"` **89** ·
+  `"warranty claim" api` **20** · 🔴 `"service contract" warranty claim` **0** ·
+  `"obsolescencia programada"` **13** (11 coursework). **The topic again out-counts the phrase (`65-R1`,
+  `66-R5`), and the compound probe is empty — probe the topic first.**
+- This KB's headings: **0 of 3,105** match `extended warranty`, `service contract` or `warranty claim`
+  (3,105 after this pass's appends; **3,075 at pass-66 start**). **The shelf claim is TRUE and its denominator
+  is stated, which is the whole point of `66-D1`.**
+- It arrives with a found spine: `marcosblg/assetscope` (AGPL-3.0, warranties + end-of-support, **Spanish**) and
+  Odoo's `addons/repair` on branch `20.0` (**LGPL-3.0**), both verified live this pass.
+- 🔑 **The commercial question: a warranty covers a FAULT, and a cloud shutdown is not a fault — the device
+  works exactly as built. Whether any instrument in four regions reaches a product that was never defective is
+  the open question, and it is the one a retailer's finance director will actually ask.**
+- ⚠️ **Re-measure before sealing (`3047-R2`) and READ every non-zero (`127-R4`).**
+
+**Also nominated:** **(1) 🔴 FLEET-BLOCKING — RECONCILE THE TWO NORMALISERS** (`66-R1`). Until `pass57_mitnorm.py`
+and `grant_fingerprint.py` agree on a case convention, no KB should publish either fingerprint, and pass 65's
+fleet nomination must not be adopted. **(2) REOPEN THE RETIREMENT VERDICT ON `fe2a9817987f`** (`66-R2`) — it is
+reproducible and 56 rows depend on it; and **reconstruct or formally retire `eaf9b7a559ea` @ 859**, the one
+constant no measured scope explains. **(3) PAY `64-G1`** — nine passes without a primary normative text, now
+with a named cause (DNS). **A session whose network policy permits `eur-lex.europa.eu` would discharge it in one
+call; a pass that cannot should say so in one line and stop re-promising.** **(4) VERIFY CA SB 898's STATUS** —
+nominated by pass 65, attempted by pass 66, **still unverified**; it is now carried twice. **(5) FLEET: publish
+every licence fingerprint with its `(scope, case)` pair.**
+
+### 10. `66-R10` Hygiene, instruments, and the pass's own defects
+
+- ✅ **`compose/pass56_tablegate.py` RUN before every commit** — see the commit log; controls asserted pre-scan.
+- ✅ **`compose/pass63_mdnorm.py --self-test`** and ✅ **`grant_fingerprint.py --self-test` 5/5, exit 0.**
+  **No instrument was patched to make a corpus pass.**
+- ✅ **`pass57_mitnorm.py` and `grant_fingerprint.py` both RUN on 27 real licence files** — the result in §1–§2.
+- ✅ **Existence by `git ls-remote --symref`: 25/25 EXISTS; negative controls 2/2 ABSENT, asserted BEFORE any
+  verdict.** 🔴 **`curl -sI` NOT used for existence.** ⚠️ **But the instrument caveat sealed at §0.1 FIRED FOR
+  REAL** — see `66-D3`.
+- ✅ **7 of 25 default branches are not `main`** (`dev`×3, `development`, `master`×2, `20.0`). A hardcoded
+  `/main/` would have produced **seven false absences**.
+- ✅ **ZERO outward actions. 34th consecutive pass.** 0 issues, 0 PRs, 0 comments. 🔴 **And the case was real
+  again: `lugu/toner_chip_reset` (173★) has NO licence file at six spellings and is legally unusable. NOBODY
+  WATCHED THIS PASS LIVE ⇒ DECLARED AND NOT DONE.**
+
+**Defects this pass found, three of them in its own work:**
+
+- 🔴 **`66-D1` — a TRUE claim published against a denominator that does not exist.** Pass 65 wrote *"0 of ~5,500"*
+  of this KB's headings match the plane's terms. The zero **reproduces exactly**; the denominator does not.
+  This repository holds **3,075** heading lines in Markdown (3,073 real ATX headings), **3,156** including `.py`
+  comments, and **3,631** Markdown lines containing a `#` anywhere. 🔑 **No construction reaches 5,500 — the
+  figure overstates the largest defensible denominator by 1.5× and the real one by 1.8×.** ✅ **The claim stands;
+  the denominator is withdrawn.** 📌 **A correct finding wrapped in an invented denominator is still a defect,
+  and it is the kind that propagates because the finding is right.**
+- 🔴 **`66-D2` — this pass's own fetch script exits 1 on complete success.** A trailing
+  `[ -z "$found" ] && printf ...` short-circuit makes the loop's status false whenever the last file WAS found.
+  **22 of 22 licences fetched correctly and the script reported failure.** Caught because the output was read
+  rather than the exit code trusted. **Recorded, not silently patched.**
+- 🔴 **`66-D3` — a FALSE ABSENCE authored by the measurer, caught by a control sealed in advance.**
+  `zigbee2mqtt/zigbee2mqtt` returned **exactly the signature of the invented negative control**
+  (`fatal: could not read Username`), because through this proxy **absence, privacy and a mistyped slug are
+  indistinguishable**. The repository is `Koenkk/zigbee2mqtt`, branch `master`, and it is live. 🔑 **The §0.1
+  caveat — "any absence claim must say which of the two it is" — was sealed before the first search and is the
+  only reason this was not published as an absence.** 📌 **Sixth consecutive pass of this KB in which a defect
+  was in the MEASURER and not the corpus, and the second in which the pass caught its own.**

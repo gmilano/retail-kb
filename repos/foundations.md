@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 🏗️ Foundational Repos — Retail & Consumer
@@ -6455,3 +6455,74 @@ copyleft. **Only the bytes are evidence, and only the GRANT within them.**
   their repair/maintenance modules was verified. They are cited by name, their modules by measurement.
 - 🔴 **The 25-repo census is a hand-built sample over ~25 probes, not an exhaustive enumeration** of either the
   74-hit phrase population or the 218-member topic, and is not presented as one.
+
+## Pass 66 (2026-12-27) — foundations for the end-of-cloud-support plane, and two instruments in this repository that disagree about MIT
+
+**Noise series #226–#235.** Every repo **LIVE** by `git ls-remote --symref`; every licence **read from the
+bytes** on the **measured** default branch.
+
+| Layer | Repo | Licence (read from bytes) | ★ | Why you sit on it |
+|---|---|---|---|---|
+| Device liberation, flagship | [OpenStrap/edge](https://github.com/OpenStrap/edge) | AGPL-3.0 (34,523 B) | 1,241 | Health devices **beyond subscriptions**. The plane's star leader and its licence ceiling: AGPL-3.0 means a hosted studio product must publish. |
+| Device knowledge base | [opendevicedb/opendevicedb](https://github.com/opendevicedb/opendevicedb) | AGPL-3.0 (34,523 B) | 59 | 32,000+ devices with open protocols/firmware. **The only substrate on the plane that answers "is this one rescuable?" without a per-device project.** |
+| Single-vendor rescue, reference quality | [JRpersonal/streborn](https://github.com/JRpersonal/streborn) | Apache-2.0 (11,358 B) | 202 | Cloud-free revival for Bose SoundTouch: internet radio, Spotify Connect, hardware presets. **Permissive, so this is the one to fork.** |
+| Vendor control plane | [fjimenez77/wemo-central-ops](https://github.com/fjimenez77/wemo-central-ops) | Apache-2.0 (11,358 B) | 0 | Local, cloud-free control plane for Belkin Wemo. 🥇 **This is the open-source answer to the single largest shutdown of 2026** — Belkin's Wemo cloud ended 31 Jan 2026 and is now in mass-arbitration intake. |
+| Compliance ∩ repair | [MRJonam91/ProductGraph](https://github.com/MRJonam91/ProductGraph) | Apache-2.0 (11,358 B) | 2 | Portable Digital Product Passport + repairability index + BOM graph. **The ONLY artefact on Earth that is both `topic:right-to-repair` and `"digital product passport"`** (measured: 1 of 235 × 466). |
+| Platform debloat | [ardazeytin/samsung-tizen-tv-debloat](https://github.com/ardazeytin/samsung-tizen-tv-debloat) | MIT (`fe2a9817987f`) | 67 | Reclaims a Samsung Tizen TV when the vendor's own Delete button is greyed out. |
+| Consumables / chip reset | [lugu/toner_chip_reset](https://github.com/lugu/toner_chip_reset) | 🔴 **NO LICENCE FILE at six spellings** | 173 | I2C toner-chip reset. **173 stars and legally unusable.** Branch is `master`, not `main`. |
+
+**Seven rows, seven real repositories.** Three Apache-2.0 at **exactly 11,358 B** (identical canonical text),
+two AGPL-3.0 at **exactly 34,523 B**, one MIT, one with no grant at all.
+
+### 🥇🥇🥇 `66-R1` — two committed instruments in THIS repository disagree about what MIT is, and the length they agree on is produced by the very operation that makes them disagree
+
+Pass 65 nominated, for the whole fleet: *"stop publishing MIT as a byte range; publish the normalised grant
+fingerprint and run `compose/code/p65-right-to-repair/grant_fingerprint.py`."* **Pass 66 ran both committed
+normalisers over the same 27 licence files before adopting that nomination.**
+
+| Instrument | Fingerprint on 25 canonical MIT files | Normalised length |
+|---|---|---|
+| `compose/pass57_mitnorm.py` | `fe2a9817987f` | **1,020 B** |
+| `compose/code/p65-right-to-repair/grant_fingerprint.py` | 🔴 **`56959050891f`** | **1,020 B** |
+
+**They agree on the verdict and on the length for 25 of 25 files, and disagree on the fingerprint for all 25.**
+Cause, proven rather than inferred, by extracting both normalised strings and comparing them directly:
+
+```
+identical strings?            False
+identical after case-folding? True
+sha256(mitnorm_text.lower())  56959050891f
+```
+
+🔑 **`grant_fingerprint.py` lowercases; `pass57_mitnorm.py` does not. Case folding is length-preserving on
+ASCII, so BOTH report 1,020 B — the length agreement that reads as corroboration is an artefact of the one
+operation that makes the hashes differ.** 📌 **Had the fleet adopted pass 65's nomination as written, every KB
+running the new gate would have published `56959050891f` while every KB running the old one published
+`fe2a9817987f`, and the first cross-KB comparison would have read a pure case-folding difference as a relicence
+event across every MIT repository in the fleet.** That is precisely the false positive a relicence detector
+exists to prevent. **The nomination is sound in substance and must not be adopted until the two instruments are
+reconciled on a single case convention.**
+
+### `66-R2` — a retirement order that this KB's own later instrument overturned, and nobody re-opened it
+
+An earlier pass of this KB measured that `fe2a9817987f` @ 1,020 B *"is produced by neither"* documented
+normaliser and ruled: 📌 *"Retire `fe2a9817987f`. The 56 rows carrying it are un-reproducible as identities,
+which is the only thing a digest is for."* **Pass 57 then shipped `pass57_mitnorm.py`, which produces exactly
+`fe2a9817987f` @ 1,020 B — and pass 66 reproduces it on 25 of 25 canonical MIT files, across 27 distinct raw
+sizes from 1,063 B to 1,090 B.** 🔑 **The constant was never un-reproducible; it was un-reproduced, and the
+instrument that would reproduce it was committed nine passes later without anyone re-opening the verdict.**
+
+**And the scopes are now measured, which is what the retirement order actually lacked:**
+
+| Scope of the normalised body | Length | Digest |
+|---|---|---|
+| Grant + warranty disclaimer, case preserved | 1,020 B | `fe2a9817987f` |
+| Grant + warranty disclaimer, case folded | 1,020 B | `56959050891f` |
+| **Grant only, disclaimer dropped**, case preserved | **559 B** | `06902386a1d4` |
+| Grant only, case folded | 559 B | `0326f6675abd` |
+
+**The warranty disclaimer is 461 B — 45.2 % of the normalised body.** 🔴 **This KB's third live MIT constant,
+`eaf9b7a559ea` @ 859 B, is reproduced by NONE of these four scopes; 859 lies strictly between grant-only (559)
+and grant-plus-disclaimer (1,020), so it is a fourth scope. This pass did not reconstruct it and DECLARES IT
+OPEN rather than guessing.** ⇒ **A fingerprint is meaningless without its (scope, case) pair published beside
+it.** Three constants, four measured scopes, one unexplained.

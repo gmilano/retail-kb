@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -15603,3 +15603,120 @@ and the retailer-facing artefact count will stay ≤ 2.* ✅ **HIT, on both limb
   recording whether they were the quoted or unquoted form** — and this pass measured those two forms at **74 and
   282**, i.e. the baseline could sit on either side of a 3.8× fork. 🔑 **A denominator must be published WITH ITS
   PREDICATE. The 282 is suggestive of a near-flat four years, and this KB will not score it as a hit.**
+
+## Market size — pass 66 addendum: this plane has no market of its own, and the only honest numbers are the installed base it is parasitic on
+
+**There is no "end of cloud support" market.** It has no analyst coverage, no vendor category and no revenue
+line. What can be sized is the **installed base of connected consumer goods** that a shutdown can strand, and
+the sources disagree by **1.9×** on even that, so the range is given rather than a single number.
+
+| Measure | Range across sources, 2026 | Note |
+|---|---|---|
+| Global smart-home market | **USD 94.8 bn – 179.7 bn** | Fortune Business Insights 179.73 bn; Mordor 164.13 bn; Coherent 154.18 bn; Consumer Industry Insights 131.9 bn (narrower scope); Future Market Insights 94.8 bn (household purchases only). **The spread is definitional, not an error.** |
+| North America share | **≈ 39 %** of global (2025) | Largest region in most reports. |
+| APAC | largest **or** fastest-growing, by source | Sources disagree on which. |
+| LATAM | **> USD 10 bn** by 2026 | Smallest region in most estimates. |
+| Global device shipments | **≈ 1.25 bn units** (2026) | Secondary aggregator; not verified against primary data. |
+
+🔴 **Declared gap, not filled: NO source consulted reports after-sales service revenue, installed base or
+support-cost exposure BY REGION.** That is the figure a retailer would actually need to price this risk, and it
+does not appear to exist publicly. **Silence recorded as silence.**
+
+🥇 **The unit this plane can actually be sized in is the SHUTDOWN EVENT, and one was measured:** Bose ended
+SoundTouch cloud services in **May 2026** and the open world produced **16 independent rescue projects**;
+Belkin ended Wemo cloud services on **31 January 2026** and is in **mass-arbitration intake**. 📌 **Two events,
+one year, two different consequences — one absorbed by volunteers, one by lawyers. Neither by the retailer that
+sold the box, and neither priced.**
+
+## Opportunities by region — pass 66 (2026-12-27): four regions, four duty-bearers, and NOT ONE of them is the shop
+
+The plane's commercial question is who answers when a product a retailer sold stops working because its
+manufacturer switched off a server. **Measured across all four regions: the number of statutory instruments
+placing a cloud-continuity or post-shutdown functionality obligation on the SELLER is ZERO.** Every instrument
+found binds the **manufacturer**, and most oblige only **disclosure**.
+
+### North America
+
+- **Regulatory state:** 🔴 **No comprehensive federal requirement** to maintain servers, open APIs or release
+  source on shutdown. The live hook is **disclosure**: FTC staff reviewed **184 connected products** in
+  November 2024 and found **≈ 89 % did not state how long software support would last** (161 of 184 gave no end
+  date on the manufacturer's own site). The FTC has signalled that silence on support periods may be an unfair
+  practice under the FTC Act, and commentary raises Magnuson-Moss — **no enforcement action and no court ruling
+  confirms either theory.**
+- **Pending:** California **SB 898** (Weber Pierson) would require a **5-year minimum support period** and
+  disclosure of the support timeline for connected consumer products. ⚠️ **Status NOT verified against a primary
+  source** — pass 65 nominated exactly this verification and `eur-lex`-class primary hosts do not resolve under
+  this session's network policy. **Treated as pending and unconfirmed, not as law.**
+- **The case in evidence:** Belkin's **Wemo** cloud shutdown (31 Jan 2026) is in **class-action/mass-arbitration
+  intake**, and the open-source answer already exists: `fjimenez77/wemo-central-ops` (Apache-2.0).
+- 🥇 **Opportunity:** a **support-horizon disclosure product**. 89 % non-disclosure against an FTC that has said
+  silence may be unlawful is the clearest compliance gap in four regions. Build the attribute, the shelf-edge
+  statement and the evidence trail; sell it to the brand, deploy it through the retailer.
+
+### EMEA
+
+- **Regulatory state:** the strongest consumer position and **still not a continuity duty**. Directive **(EU)
+  2019/771** obliges the **seller** to inform about and supply the **updates** goods with digital elements need
+  to stay in conformity, for the period the consumer can reasonably expect or as contracted; **Directive (EU)
+  2019/770** covers digital content and services. **From September 2026, sellers of connected goods must
+  disclose the minimum software-update period before purchase** and flag updates likely to degrade performance.
+- 🔑 **The distinction that decides every engagement here: EMEA obliges UPDATES and DISCLOSURE, and obliges
+  nobody to keep a cloud running.** A manufacturer that switches off a server and ships no further updates has
+  not breached the update duty — it has ended the product.
+- **Also live:** Directive (EU) **2024/1799** (repair) and the **ESPR** repairability consultation
+  (3 Nov 2026 – 9 Feb 2027), both carried from pass 65.
+- 🥇 **Opportunity:** EMEA is the only region where the duty **already sits on the seller**, which makes the
+  retailer the buyer. Build the **pre-contract update-period attribute** into the PIM and the product page —
+  it is a September-2026 obligation with a named duty-bearer and no incumbent product.
+- 🔴 **Declared gap:** `eur-lex.europa.eu` **does not resolve** under this session's network policy, so the
+  directive text was **not opened**. Every EMEA claim above is from **secondary sources** and is marked as such.
+  **`64-G1` stands undischarged for an eighth consecutive pass — this time with a named external cause.**
+
+### APAC
+
+- 🥇 **The sharpest instrument in four regions, and it arrived this year.** Australia's **Cyber Security
+  (Security Standards for Smart Devices) Rules 2025** took effect **4 March 2026**: manufacturers must **freely
+  and publicly disclose a defined support period with an END DATE**. The period may be **extended but never
+  shortened**, there is **no minimum length**, and devices manufactured before that date are **grandfathered**.
+- **Japan:** METI's **IoT Security Safety Framework** (2020) recommends **≥ 5 years** of security updates —
+  **guidance, not binding**. The **JC-STAR** labelling scheme (STAR-1, 2025) covers baseline update capability.
+- **South Korea:** an SBOM mandate roadmap, plus a reported **2–5 year** minimum update requirement. ⚠️ **That
+  minimum is UNCONFIRMED and conflicts with the other sources found; recorded as unverified.**
+- 🥇 **Opportunity:** Australia's rule creates a **dated, machine-readable, legally immovable field** —
+  a support end-date that can only ever move forward. That is a data product: ingest it, diff it, alert on it,
+  and sell the grandfathering boundary to anyone holding pre-March-2026 stock.
+
+### LATAM
+
+- 🥇🥇 **The most retail-relevant instrument found anywhere, and it is six days old.** Brazil's **PL 805/24**
+  was approved by the **Câmara dos Deputados on 21 December 2026** and has gone **to presidential sanction**.
+  ⚠️ **It is NOT yet law.** As approved it: treats **planned obsolescence as an abusive practice** under the
+  CDC; requires **spare parts and tools to be available for at least 5 years** from market entry; guarantees
+  **repair outside the authorised network**; sets fines of **R$ 10,000–50,000**; and obliges manufacturers to
+  **maintain a digital platform carrying repair and parts information**. The final text **dropped** the specific
+  ban on serial-number part-pairing but kept the right to use **used and secondary-market parts**.
+- 🔑 **Again: parts and repair, not cloud continuity.** A Brazilian consumer whose device is bricked by a server
+  shutdown gains nothing from PL 805/24 — the parts are fine; the service is gone.
+- **Enforcement path:** Procon (state/municipal) under the Sistema Nacional de Defesa do Consumidor, coordinated
+  by **Senacon**.
+- 🥇 **Opportunity, and it is explicitly legislated:** *"fabricantes deverão manter uma plataforma digital com
+  informações sobre reparos e peças"* — **the statute mandates a digital platform.** That is a named,
+  dated, funded build for every manufacturer selling into Brazil, and `marcosblg/assetscope` (AGPL-3.0, Spanish)
+  shows the shape while being licensed so that a hosted version must publish.
+- 🔴 **Measured gap in the open tier:** LATAM's surface under `"obsolescencia programada"` (13) and
+  `"obsolescência programada"` (8) is **11/13 student coursework and awareness sites, with zero working code**.
+  The region's grievance is **moral and educational**; the anglophone plane's is **engineering**. **Same
+  grievance, two registers.**
+
+## Citability & gaps — pass 66 addendum
+
+- ✅ **All four regions searched, each with ≥ 2 independent sources** — the floor sealed for `66-P2`. No region
+  was left silent, and no silence was published as a zero.
+- 🔴 **NOT ONE primary normative text was opened.** `eur-lex.europa.eu` fails DNS resolution under this
+  session's network policy; per the harness's own instruction, no further primary hosts were attempted. **Every
+  statutory claim in this file is from secondary sources — trade press, law-firm commentary, consumer-group
+  papers and legislative news — and is labelled.** The two most consequential (California SB 898's status,
+  Korea's minimum update period) are **explicitly marked unverified**.
+- 🔴 **No after-sales exposure figures exist by region.** Declared, not estimated.
+- ⚠️ **The 2026 market range spans 1.9×** and the variation is definitional. **Any single figure quoted from
+  this plane without its scope is unusable.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 📈 Repos Trending — Retail & Consumer
@@ -9,6 +9,94 @@ updated: 2026-12-24
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+## 2026-12-27 — pass 66: the plane has no name you can search for, and the unquoted probe returns the Bee Movie
+
+**Plane:** the abandoned-connected-product / end-of-cloud-support plane. **Noise series #226–#235.**
+
+### The probe comparison, run the same morning on the same instrument
+
+| Probe | Repos | Star ceiling | Top-5 genuine? |
+|---|---|---|---|
+| `"cloud shutdown"` quoted | **40** | 3★ | ✅ **5 of 5** |
+| `cloud shutdown` unquoted | 177 | 242★ (**the Bee Movie script**) | 🔴 **0 of 5** |
+| `topic:right-to-repair` | **235** | **1,241★** | ✅ **5 of 5** |
+| `"end of cloud support"` | 🔴 **0** | — | — |
+| `"cloud shutdown" in:name` | 6 | — | — |
+
+🥇🥇 **`65-R1` reproduces exactly, and harder.** The quoted form is **pure signal at zero stars**; the unquoted
+form is **pure noise at 242 stars**. 🔑 **And the name this KB gave the plane returns ZERO. `"end of cloud
+support"` does not exist as a term of art — the builders say `cloud shutdown`, the movement says
+`right-to-repair`, and nobody says the thing in between.** 📌 **Name a plane after what its builders type, not
+after what it is.**
+
+🔴 **The two probes are nearly disjoint populations, not two views of one.** `topic:right-to-repair` is the
+*movement* (AGPL flagships, 1,241★ ceiling); `"cloud shutdown"` is the *casualty list* (MIT single-device
+rescues, 3★ ceiling). **Intersection with the Digital Product Passport tier: exactly ONE repository**
+(`MRJonam91/ProductGraph`, Apache-2.0) out of 235 × 466.
+
+### Supply delta since pass 65, three days apart
+
+| Probe | pass 65 (2026-12-24) | pass 66 (2026-12-27) | Δ |
+|---|---|---|---|
+| `topic:right-to-repair` | 218 | **235** | **+17 in 3 days** |
+| `"cloud shutdown"` | 39 | **40** | +1 |
+| `"abandoned device"` | 2 | **2** | flat |
+| `liberation firmware` | 5 | **5** | flat |
+| `"end of support" device firmware` | 1 | **2** | +1 |
+
+**+17 topic members in three days** against a four-year supply baseline that pass 65 measured as flat. **The
+movement is recruiting; the casualty list is not growing.**
+
+### `66-R3` 🔴 `65-R9` does NOT generalise — the 1,341× stem blow-up is token-specific
+
+Pass 65 measured `"repairability"` free-text ÷ `in:name` at **1,341×** and generalised: *any single-word
+population this fleet has published may be a stem's, not the word's.* **Four single-word tokens on this plane,
+both forms, negative control asserted at 0:**
+
+| Token | free-text | `in:name` | ratio |
+|---|---|---|---|
+| `"bricked"` | 17,881 | 261 | **68.5×** |
+| `"abandonware"` | 507 | 161 | 3.1× |
+| `"debloat"` | 5,142 | 2,649 | 1.9× |
+| `"unbrick"` | 429 | 259 | 1.7× |
+| `"zzzabandonwarezzz"` (control) | **0** | — | — |
+
+🔑 **Not one token reaches 100×, and the spread between tokens is 40-fold. The discriminant is a property of
+the WORD, not of single-word probing.** `repairability` blows up because it is a rare morphological variant of
+an extremely common stem; `debloat` does not because it is already the thing people name repositories. 📌 **Use
+the ratio as a per-token check, never as a blanket correction to published counts.**
+
+### Noise series #226–#235 — ten off-plane populations, every non-zero read per `127-R4`
+
+- **#226 — 🥇 the BEE MOVIE homograph.** Unquoted `cloud shutdown`'s top hit is
+  `danderfer/Comp_Sci_Sem_2` (**242★**) — *"According to all known laws of aviation, there is no way that a bee
+  should be able to fly."* **The plane's apparent star leader is a coursework repo containing the Bee Movie
+  script.**
+- **#227 — the 3D-PRINTER CONTROL BOARD population.** Three of the unquoted top five are
+  `makerbase-mks/MKS-Robin-Nano-V1.X` (235★) and relatives: STM32 printer boards, last pushed 2021–2023, no
+  licence file, matching on "cloud" and "shutdown" in unrelated prose.
+- **#228 — the AWS homograph.** `sanisoclem/cloudfront-shutdown` (2019) — shutting down a CDN distribution, not
+  a consumer device.
+- **#229 — 🌎 the COURSEWORK population, and it is LATAM's whole surface.** `"obsolescencia programada"` = 13,
+  of which **11 are student assignments and awareness websites** (`1.º ASIR`, `projeto integrador`,
+  `Imersão Dev Alura`, four repos literally named `Obsolescencia-Programada`). **Zero working code.**
+- **#230 — the WINDOWS-10 homograph.** `"fin de soporte"` (4) returns two Windows-10 end-of-support alternative
+  guides. An operating system is not a connected product.
+- **#231 — the DEPRECATED-PACKAGE homograph.** `Angelsistemas7/package-atlas` — a catalogue of **software
+  package** deprecations, matching on exactly the plane's vocabulary at the wrong layer.
+- **#232 — the ABANDONED-PROJECT homograph, and it is the sharpest one.** `elantonion/GoldEye-Aero` —
+  *"un ex-proyecto de rom personalizada que nunca acabé"*. **The PROJECT was abandoned, not the DEVICE.** On a
+  plane about abandonment, the word points both ways and only prose disambiguates.
+- **#233 — the `"bricked"` stem population.** 17,881 repos, overwhelmingly jailbreak chatter and firmware
+  warnings. **68.5× its `in:name` count and unusable as a plane probe.**
+- **#234 — the SaaS-ARCHITECTURE homograph.** `"vendor lock"` (727) is cloud-migration and
+  infrastructure-portability writing, not devices.
+- **#235 — 🔴 the WRONG-SLUG FALSE ABSENCE, caught by a control this pass sealed in advance.**
+  `zigbee2mqtt/zigbee2mqtt` returned **exactly the signature of an invented negative control** — `fatal: could
+  not read Username` — because through this proxy absence, privacy and **a mistyped slug** are indistinguishable.
+  The repository is `Koenkk/zigbee2mqtt`, branch `master`, and it exists. 📌 **A false absence authored by the
+  measurer, not the world; it would have been published as "ABSENT" by any pass that did not re-check the owner.**
 
 ## 2026-12-24 — pass 65: a plane with eight pushes in one day, and the probe that hid all of them
 

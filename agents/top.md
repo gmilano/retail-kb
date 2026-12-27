@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 🎯 AI Agents & Commerce Intelligence — Retail & Consumer
@@ -4954,3 +4954,34 @@ API called this `NOASSERTION` and was RIGHT — and would have been equally righ
 - 🔴 **GPL-3.0 on both marque-specific diagnostic suites is deliberate, not incidental.** These projects are
   defending against re-enclosure by the manufacturer whose protocol they reverse-engineered. **Do not plan to
   close a fork of them.**
+
+## Pass 66 (2026-12-27) — the end-of-cloud-support plane: one vendor's shutdown produced 16 rescue projects, and the plane's #2 by stars is proprietary
+
+**Plane:** the **ABANDONED-CONNECTED-PRODUCT / END-OF-CLOUD-SUPPORT** plane, promoted from `65-R7` and taken as
+retail **after-sale liability**. **Noise series #226–#235.** Existence by `git ls-remote --symref`
+(**25/25 EXISTS**, 2/2 negative controls ABSENT, asserted before any verdict); **every licence below read from
+the BYTES** on the **measured** `default_branch` — 7 of 25 default branches are **not** `main` (`dev`×3,
+`development`, `master`×2, `20.0`), so a hardcoded `/main/` would have produced **seven false absences**.
+
+### The agent and agent-facing layer
+
+| Agent / tool | Repo | Licence (read from bytes) | ★ | What it does |
+|---|---|---|---|---|
+| soundtouch-decloud | [bitranox/soundtouch-decloud](https://github.com/bitranox/soundtouch-decloud) | MIT (`fe2a9817987f`) | 1 | **A Claude Code skill** that restores Bose SoundTouch speakers after the May-2026 cloud shutdown. The only packaged-agent artefact found on the plane. |
+| wrench-board | [Junkz3/wrench-board](https://github.com/Junkz3/wrench-board) | 🔴 **PROPRIETARY source-available** (API says `NOASSERTION`) | 300 | Microsoldering-technician assistant for repair shops. **The plane's #2 by stars and Globant CANNOT build on it** — the 3,583 B licence file is headed `WRENCH BOARD - PROPRIETARY SOURCE-AVAILABLE LICENSE`. |
+| hkg_SCOURGE | [nickles-lee/hkg_SCOURGE](https://github.com/nickles-lee/hkg_SCOURGE) | 🔴 **AGPL-3.0 + ADDITIONAL TERMS under §7** (API says `NOASSERTION`) | 71 | Rooting runbook and firmware tooling for Linux Gen5W head units (Hyundai Ioniq 5). The 36,361 B `LICENSE` **opens with the project description**, not a grant — the AGPL text begins at line 39. |
+| philips-titanos-tools | [abbguslof/philips-titanos-tools](https://github.com/abbguslof/philips-titanos-tools) | MIT (`fe2a9817987f`) | 65 | Jailbreak, root and reverse-engineering toolkit for Philips TVs on Titan OS / Novatek silicon. |
+| HondaDiagnosticSuite | [huhwhatbruh/HondaDiagnosticSuite](https://github.com/huhwhatbruh/HondaDiagnosticSuite) | GPL-3.0 (35,150 B) | 45 | Dealer-level Honda diagnostics for Linux/Windows/macOS, including the manufacturer's own trouble-code set. |
+| StillWorks | [Berserk-hub150/StillWorks](https://github.com/Berserk-hub150/StillWorks) | MIT (`fe2a9817987f`) | 47 | *"What still works when the internet goes down?"* — a sourced field guide to smart devices. **The nearest thing on the plane to a retail-counter answer sheet.** |
+| opendevicedb | [opendevicedb/opendevicedb](https://github.com/opendevicedb/opendevicedb) | AGPL-3.0 (34,523 B) | 59 | Open directory of **32,000+ devices** whose protocols or firmware are already open. The lookup an after-sales agent would call. |
+| assetscope | [marcosblg/assetscope](https://github.com/marcosblg/assetscope) | AGPL-3.0 (34,523 B) | 8 | 🌎 **LATAM, in Spanish:** inventory, **warranties** and **end of support** in a single HTML file, no server. The only after-sales-desk-shaped artefact found in any language. |
+
+**Eight rows, eight real repositories, eight licences read from the bytes.** Two of the eight were returned as
+`NOASSERTION` by the API and are **not** the same thing as each other: one is **proprietary**, one is
+**AGPL-3.0 with §7 additional terms**. 📌 **`NOASSERTION` has now failed to predict the law 13 times out of 13
+in this KB.**
+
+🔑 **The licence mix depends entirely on the weight you use.** Across **33 on-plane artefacts whose grant was
+read from the bytes**, copyleft (AGPL-3.0/GPL-3.0) is **5 of 33 = 15.2 %** — but **weighted by stars it is
+≈ 62 %**, because the plane's two flagships (`OpenStrap/edge` 1,241★ and `opendevicedb` 59★) are both AGPL-3.0
+while the long tail of single-device rescues is MIT. **A studio can build on the tail and not on the head.**

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 📈 Agents Trending — Retail & Consumer
@@ -9,6 +9,32 @@ updated: 2026-12-24
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+## 2026-12-27 — pass 66: one vendor shutdown, sixteen independent rescue projects, and the plane's #2 agent is proprietary
+
+**Plane:** the abandoned-connected-product / end-of-cloud-support plane. **Noise series #226–#235.** Existence
+`git ls-remote --symref` **25/25 EXISTS**, negative controls **2/2 ABSENT**, asserted before any verdict.
+Licences **read from the bytes** on the **measured** `default_branch` (7 of 25 are not `main`).
+
+- 🥇🥇🥇 **ONE MANUFACTURER'S DECISION PRODUCED SIXTEEN INDEPENDENT OPEN-SOURCE PROJECTS.** Bose shut the
+  SoundTouch cloud in **May 2026**. **15 of the 40 repositories in the `"cloud shutdown"` population (37.5 %)
+  are SoundTouch rescues**, plus `JRpersonal/streborn` (202★, Apache-2.0) from the topic probe = **16**. They
+  duplicate each other almost completely — six independently rebuild *the six preset buttons*. 🔑 **This is the
+  measurable unit of after-sale liability: not a market, a single vendor decision, and the duplication says
+  nobody is coordinating the response. No retailer is in any of the sixteen.**
+- 🔴 **The plane's #2 agent by stars cannot be built on.** `Junkz3/wrench-board` (300★) — the API says
+  `NOASSERTION`; the 3,583 B file says **`WRENCH BOARD - PROPRIETARY SOURCE-AVAILABLE LICENSE`**. **Second
+  consecutive pass in which this plane's best agent is proprietary** (pass 65: a 295★ flagship).
+- 🥇 **The first packaged AI-agent artefact found on this plane is a Claude Code skill.**
+  `bitranox/soundtouch-decloud` (MIT) ships the whole rescue as an agent skill rather than as a program — and
+  the same author also ships `soundtouch-zonemaster` (MIT) as conventional code. **One author, both forms.**
+- ⚠️ **`NOASSERTION` resolved two ways again, and they are not each other:** `wrench-board` = **proprietary**;
+  `nickles-lee/hkg_SCOURGE` (71★) = **AGPL-3.0 with ADDITIONAL TERMS under §7**, in a 36,361 B `LICENSE` whose
+  **first 38 lines are the project description**. 📌 **13 of 13 in this KB: the field has never once predicted
+  the law.**
+- 🌎 **LATAM's only after-sales-desk artefact, and it is in Spanish.** `marcosblg/assetscope` (8★, AGPL-3.0) —
+  *"Inventario, garantías y fin de soporte en un solo archivo HTML. Sin servidor."* **Found under
+  `"fin de soporte"`, invisible to every English probe this KB has ever run on this plane.**
 
 ## 2026-12-24 — pass 65: the agent layer is MCP-shaped, and the plane's 295★ flagship is proprietary
 

@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-24
+updated: 2026-12-27
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -3373,3 +3373,28 @@ false.** See `intel/trends.md` §`65-R8` — this is the second slot this pass w
   on an inspection of its models — treat it as strong but not exhaustive.
 - 🔴 **No Shopify / WooCommerce / Shopware repair extension was sought this pass.** The storefront tier is
   **unprobed**, not absent, and must not be reported to a client as empty.
+
+## Pass 66 (2026-12-27) — the platforms a rescued device lands on, and a licence that changes with the FILE EXTENSION
+
+**Noise series #226–#235.** All licences **read from the bytes** on the **measured** default branch. This is
+the layer that matters most on this plane: a rescue project is a protocol implementation, and it has to be
+hosted by something that already speaks to a consumer's house.
+
+| Platform | Repo | Licence (read from bytes) | Default branch | Why it is the landing zone |
+|---|---|---|---|---|
+| Home Assistant | [home-assistant/core](https://github.com/home-assistant/core) | Apache-2.0 (`LICENSE.md`, 11,357 B) | `dev` | **The de-facto destination of this entire plane.** 6 of the 40 cloud-shutdown artefacts are built as HA integrations or HACS add-ons. Permissive, so a studio integration can stay closed. |
+| ESPHome | [esphome/esphome](https://github.com/esphome/esphome) | 🔴 **DUAL, BY FILE EXTENSION** (36,664 B) | `dev` | Re-flashes the device itself. **The grant depends on the extension: `.c/.cpp/.h/.hpp/.tcc/.ino` are GPLv3, the Python codebase and everything else are MIT.** A custom component written in C++ is copyleft; the same logic in Python is not. |
+| Tasmota | [arendst/Tasmota](https://github.com/arendst/Tasmota) | GPL-3.0 (`LICENSE.txt`, 35,140 B) | `development` | Replacement firmware for ESP8266/ESP32 retail goods. Copyleft — ship the binary, publish the source. |
+| Zigbee2MQTT | [Koenkk/zigbee2mqtt](https://github.com/Koenkk/zigbee2mqtt) | GPL-3.0 (35,141 B) | `master` | Removes the vendor bridge from Zigbee goods entirely. ⚠️ **The slug is `Koenkk/`, not `zigbee2mqtt/`** — see `#235`. |
+| openHAB | [openhab/openhab-core](https://github.com/openhab/openhab-core) | **EPL-2.0** (14,199 B) | `main` | The EMEA-weighted alternative hub; EPL-2.0 is a file-level weak copyleft, which is a different commercial calculation from both Apache and GPL. |
+| Odoo | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (43,529 B) | `20.0` | Carries the commercial side: `addons/repair`, an app literally named *Repairs*, plus warranty and RMA. **LGPL-3.0, not GPL and not proprietary** — the Community edition can be linked from a proprietary module. |
+| Frigate | [blakeblackshear/frigate](https://github.com/blakeblackshear/frigate) | MIT (`fe2a9817987f`, 1,087 B raw) | `dev` | Where an abandoned cloud camera goes. Title line reads `The MIT License` — a **third** title spelling — and the holder line carries a `™`; **both normalisers absorbed both correctly.** |
+
+**Seven rows, seven real platforms, seven licences read from the bytes — four distinct copyleft regimes
+(GPL-3.0, LGPL-3.0, AGPL-3.0 upstream, EPL-2.0) and three permissive ones.**
+
+🔑 **The actionable trap of this layer: ESPHome's grant is selected by file extension.** No licence field in
+any API, catalogue or listicle can express that, and every one of them reports a single SPDX id for the
+repository. A studio that writes a custom ESPHome component in C++ because C++ is the idiomatic choice has
+chosen GPLv3 without being told, while the same component in Python is MIT. 📌 **Read the grant; the SPDX field
+is a summary of a document that may not have a single answer.**
