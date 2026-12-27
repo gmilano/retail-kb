@@ -3516,3 +3516,37 @@ settle which one it is buying:**
 📌 **Deliverable for week one of any agentic-commerce engagement:** for every MCP dependency, record whether
 it is **hosted-by-you** or **hosted-by-them**, read from `server.json`'s `remotes` key — not from the
 README, and not from the licence. → `Pattern P70-4`.
+
+## Added 2026-12-27 (pass 71) — the licence posture of the nine platforms an agent can transact against, read at the bytes
+
+> **Every licence below was read from the bytes on the MEASURED `default_branch`.** Three of the nine carry a
+> GitHub badge of `NOASSERTION`, and **all three turned out to be real carve-outs** — `R49-3`, now 7 for 7.
+
+| Platform | What it is | **Grant, from the bytes** | Agent layer you can put on top |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) `20.0` | ERP + POS + ecommerce, one codebase | **LGPL-3.0** (43,529 B) + proprietary Enterprise | Odoo's XML-RPC/JSON-RPC API. ⚠️ LGPL: **linking is fine, modifying the module is not** without reciprocity |
+| [frappe/erpnext](https://github.com/frappe/erpnext) `develop` | Full ERP incl. retail & POS | **GPL-3.0** | Frappe REST API. ⚠️ Strong copyleft on derivatives |
+| [medusajs/medusa](https://github.com/medusajs/medusa) `develop` | Headless commerce, modular | 🔑 **MIT + Enterprise-Edition carve-out** (1,402 B) | **The best permissive base on this list** — and [medusajs/medusa-agent-skills](https://github.com/medusajs/medusa-agent-skills) (239★) ships the conventions… ⛔ **with NO grant file at 6 spellings** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) `2.5` | Laravel ecommerce | **MIT** | Laravel events + REST |
+| [saleor/saleor](https://github.com/saleor/saleor) `main` | Python/Django, GraphQL-first | **BSD-3-Clause** | GraphQL schema is the agent surface; the cleanest API contract here |
+| [spree/spree](https://github.com/spree/spree) `main` | Rails commerce | **BSD-3-Clause** | Spree API v2 |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) `trunk` | WordPress commerce | **GPL-2.0** (19,288 B `license.txt`) | WooCommerce REST. ⚠️ Copyleft + WordPress coupling |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) `develop` | .NET commerce | 🔴 **"nopCommerce Public License v4.0 (NPL)"** (2,285 B) — **bespoke, not OSI-standard** | 🔴 **Do not scope an engagement on this before counsel reads the NPL** |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) `master` | TypeScript headless commerce | 🔑 **DUAL — GPLv3 *or* a paid Vendure Commercial Licence** (1,861 B). **GPLv3 is the default** | ⚠️ A permissive agent layer requires **buying** the VCL |
+
+🔑🔑 **THE PERMISSIVE SHORTLIST IS THREE NAMES LONG, AND TWO OF THEM ARE BSD.** Of the nine largest
+open-source commerce platforms, only **Medusa (MIT, carved out), Saleor (BSD-3) and Spree (BSD-3)** — plus
+**Bagisto (MIT)** — can carry a proprietary agent layer without a copyleft or commercial conversation.
+**Odoo, ERPNext, WooCommerce and Vendure are copyleft by default; nopCommerce is neither copyleft nor
+standard.** 📌 **"Open source" is not the selection criterion on this layer. The GRANT is.**
+
+🔴 **THE SAME VENDOR CAN SHIP A CAREFUL PLATFORM LICENCE AND AN UNLICENSED SKILLS REPO.** MedusaJS publishes
+`medusa` with a precisely-drafted MIT-plus-carve-out, and `medusa-agent-skills` (239★) **with no grant file
+at all**. Vendoring the skills imports **no licence** — not MIT, not the carve-out, nothing. ⚠️ **The skills
+repository is the one a studio actually copies from, and it is the one without a grant.**
+
+📌 **Deliverable for week one of any agentic-commerce engagement, carried from `Pattern P70-4` and extended:**
+for every platform **and every skills/agent repository beside it**, record (1) hosted-by-you vs
+hosted-by-them, (2) the grant **read from the bytes on the measured default branch**, and (3) **whether a
+second file carves anything out** (`ENTERPRISE-LICENSE.md`, `COPYRIGHT`, `NOTICE.md`). **Three of nine
+platforms here are governed by a second file that the LICENSE itself points to.** → `Pattern P71-2`.

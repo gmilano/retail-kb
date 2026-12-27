@@ -14839,3 +14839,258 @@ either.**
 - ✅ **Zero outward actions — 38th consecutive pass.** No issue, PR, comment or email, on any artefact named
   here, **including the 88 repositories that re-publish an MIT collection with no grant file.** (`#274`,
   `#275`)
+
+## Added 2026-12-27 (pass 71) — the sharded-farm detector turned on this KB's own corpus: an axis that catches a fleet and is blind to a factory, a 643-byte "MIT" shipped as a template across a 136-repository series, and four defects of which three are in this pass's own code
+
+> **Plane:** pass 70 §9's nomination — build the sharded-farm detector `owner_concentration.sh` cannot be,
+> and **run it over this KB's own published slugs**, which `farm_census.sh` had never been pointed at.
+> Denominators pinned to **`97097b6`** per `70-R0`. Instruments in `compose/code/p71-sharded-farm/`.
+
+### 1. `71-R0` 🔴🔴 The nomination's denominator was stale on arrival, and pass 70 staled it itself — `70-R0` reproducing in the very pass that named it
+
+Pass 70 §9 nominates this plane over *"this KB's **814** published slugs in `agents/top.md` alone"*. Re-run
+at pass-71 start with **pass 70's own committed instrument**, `sample_published.sh`:
+
+| Ref | Population | Note |
+|---|---|---|
+| `99787c6` (pass-69 HEAD, where pass 70 measured) | **814** | ✅ **reproduced EXACTLY** — the instrument is sound |
+| `97097b6` (pass-70 HEAD, this pass's pinned ref) | **839** | **+25**, every one inside pass 70's own appended section |
+
+- 🔑 **Pass 70 identified this defect, stated the rule, enforced it in code for `70-P1` — and then published
+  a nomination carrying a figure its own commit had falsified.** A rule written into one slot does not
+  propagate to the prose beside it.
+- 📌 **`70-R0` is promoted to a STANDING obligation** (§3.11 of this pass's envelope): any figure whose
+  denominator is this repository is published **with the ref it was taken at**, nominations included.
+  [measured, unit = distinct repository slugs, denominator = `agents/top.md` at the named ref] (`#276`)
+
+### 2. `71-R1` 🥇🥇🥇 THE DATE AXIS CATCHES A FLEET THAT RAN ONCE AND IS COMPLETELY BLIND TO A FACTORY THAT RUNS CONTINUOUSLY — and `apache` scores worse than a 2,116-repository skill farm
+
+`71-P2` predicted ≥ 1 owner behind a published row at a single-date share ≥ 90 %. **Measured over 14 owners
+(floor 12), unsorted, in code:**
+
+| Owner | Repos (`total_count`) | Sample | Modal `pushed_at` date | **Share** | 0-star share |
+|---|---|---|---|---|---|
+| `checkbox-site` | 3 | 3 | 2026-11-01 | **66.7 %** | 100.0 % |
+| `MoonWeaponsmith` (**a factory account**) | **2** | 2 | 2026-04-28 | **50.0 %** | 50.0 % |
+| **`apache`** (**a software foundation**) | 3,178 | 100 | 2026-12-27 | **44.0 %** | 0.0 % |
+| `dungnotnull` | 660 | 100 | 2026-07-29 | 36.0 % | 0.0 % |
+| `forestdatapartnership` | 7 | 7 | 2026-12-18 | 28.6 % | 0.0 % |
+| `USEPA` | 683 | 100 | 2026-12-09 | 24.0 % | 0.0 % |
+| `cyanheads` | 221 | 100 | 2026-12-26 | 21.0 % | 0.0 % |
+| `jeffersongoncalves` | 911 | 100 | 2026-12-26 | 18.0 % | 0.0 % |
+| `Avalara` | 7 | 7 | 2026-12-17 | 14.3 % | 42.9 % |
+| `opensanctions` | 34 | 34 | 2022-12-05 | 11.8 % | 14.7 % |
+| **`Alpha-Park`** (**2,026 generated skill repos**) | **2,116** | 100 | 2026-09-28 | **11.0 %** | 39.0 % |
+| `aws-samples` | 9,741 | 100 | 2026-12-23 | 6.0 % | 0.0 % |
+| `Shopify` | 601 | 100 | 2026-12-21 | 5.0 % | 0.0 % |
+| `codeztech-atique` | 101 | 100 | 2026-07-25 | **4.0 %** | 44.0 % |
+
+- 🔴 **`71-P2` REFUTED: nobody reaches 90 %.** The top score belongs to an owner with **three**
+  repositories, and the second to a factory account with **two**.
+- 🔑🔑 **`apache` scores 44.0 % and `Alpha-Park` scores 11.0 %.** The date axis, applied **per owner**, ranks
+  a software foundation as four times more farm-like than a 2,116-repository generated-skill estate.
+- 🥇🥇 **THE RESOLUTION, AND IT IS THE PASS'S HEADLINE: THESE ARE TWO SPECIES AND EACH AXIS SEES ONLY ONE.**
+  The 88-account factory's signature is **cross-account synchrony** — 88 unrelated logins, one push date —
+  which is invisible to concentration (2.3 % top-2) and blazing on the date axis (100.0 %). `Alpha-Park`'s
+  signature is **intra-account volume** — 2,116 repositories, 2,026 on one naming grammar — which is blazing
+  on concentration and invisible on the date axis (11.0 %, barely twice this KB's own 5.78 % null).
+  **A fleet that ran once and a factory that runs continuously are detected by opposite statistics, and
+  neither detector degrades gracefully into the other.** → `Pattern P71-6`. (`#277`)
+
+### 3. `71-R2` 🥇🥇 A 643-BYTE FILE HEADED "MIT License" WITH THE WARRANTY AND LIABILITY CLAUSES DELETED — shipped as a byte-identical TEMPLATE across the sub-series a retail studio would pick
+
+Pass 69 recorded one Alpha-Park grant as *"the first MIT grant this KB has read with its warranty disclaimer
+deleted"* and treated it as a repository. **Pass 71 read 14 more and it is a template.**
+[measured, unit = repositories, denominator = 14 sampled of `total_count` 136 in the
+`genpark-agentic-commerce` sub-series; every `LICENSE` fetched on the measured branch and md5'd at the raw
+bytes]
+
+| md5 (raw bytes) | Raw | n / 14 | What it is | Complete? |
+|---|---|---|---|---|
+| `9d578d4e3937…` | **643 B** | **7 (50.0 %)** | **MIT, ending at *"copies or substantial portions of the Software."*** — the entire `AS IS` / `LIABLE` paragraph **deleted**. Holder *GenPark AI* | 🔴 **NO** |
+| `8bf6e163997b…` | **827 B** | **4 (28.6 %)** | 🔴🔴 **The Apache-2.0 "How to apply" APPENDIX** — names the licence, links to it, **does not include it.** Holder *GenPark Inc.* | 🔴 **NO** |
+| `21025fbe0431…` | 1,113 B | 2 | MIT, complete | ✅ |
+| `ded8d59bfd64…` | 1,138 B | 1 | MIT, complete | ✅ |
+
+- 🔴 **Only 3 of 14 (21.4 %) ship a complete grant.** Bytes are **identical within each group**: generated,
+  not authored.
+- 🔑 **Two legal entities are named as copyright holder across ONE series** — *GenPark AI* and
+  *GenPark Inc.* **The grant does not tell you who you are dealing with.**
+- 🥇 **`R49-3` HOLDS 11 FOR 11:** every incomplete grant carries badge **`NOASSERTION`**. GitHub's detector
+  **correctly refused** to classify files that are not the licences they name.
+- ⚠️ **The defect is CONCENTRATED in the commerce slice.** The wider `genpark-*` estate (**2,026** repos),
+  sampled at 14, returned **8 with no licence at all** and six at **1,071 / 1,080 / 1,085 B — full length.**
+  **The incomplete grants sit in exactly the 136 a retail engagement would reach for.** `71-G1`: the other
+  **122 are unread.**
+- 📌 **A 643-byte "MIT" grants the permissions and disclaims nothing. An 827-byte "Apache-2.0" conveys no
+  Apache-2.0 at all** (§4 requires the recipient be given a copy of the License). **Neither announces
+  itself.** → `Pattern P71-1`. (`#278`)
+
+### 4. `71-R3` 🥇🥇 The same badge sits on the WORST and the BEST licensing on this plane
+
+[measured, unit = repositories] `NOASSERTION` was returned for **all 11** incomplete GenPark grants **and**
+for [internet-court/internet-court-skill](https://github.com/internet-court/internet-court-skill) (**7,395★**),
+whose 1,542-byte `LICENSE` adds **455 bytes of scope clause** to a complete MIT body:
+
+> *"This MIT license applies ONLY to the Internet Court–authored parts of this package: the root SKILL.md
+> router, README.md, and everything under integrations/. It does NOT apply to anything under vendored/. Each
+> vendored skill is the property of its respective owner and is redistributed under its own license, included
+> as a LICENSE file inside that skill's folder. See NOTICE.md at the package root for the per-component
+> license and copyright manifest."*
+
+- 🔑🔑 **This is the exact inverse of the 88-account factory** (`70-R2`), which performs the same act —
+  redistributing other people's skills — and ships **no grant file at all**. One scopes its grant and
+  preserves every component's; the other deletes the only clause the upstream attached.
+- 🔴 **And a `license=MIT` filter discards the good one and keeps neither.** The badge separates *standard*
+  from *non-standard*; **it does not separate careful from careless.** → `Pattern P71-4`. (`#279`)
+
+### 5. `71-R4` 🥇 Seven raw sizes, one grant — the canonical MIT anchor holds for a SEVENTH plane
+
+[measured, unit = grant files, denominator = 9 MIT-family grants read from the bytes this pass]
+**Seven normalise to `fe2a9817987f` @ 1,020 B** across raw sizes **1,062 · 1,065 · 1,067 · 1,070 · 1,085 ·
+1,086 · 1,129 B**. **The anchor DID NOT MOVE.** Two legitimate departures, both named rather than flagged:
+**`aws-samples` → `b20e300fc07a` @ 793** (the file is headed *"MIT No Attribution"* — **MIT-0**, 227
+normalised bytes short, exactly the attribution clause) and **`internet-court` → `632c6fde248c` @ 1,475**
+(the scope clause above). 🔑 **`71-P9` HIT: MIT is the modal bytes-read grant on a SIXTH consecutive plane**
+— **14 of 23 = 60.9 %**, against Apache-2.0 4 and AGPL-3.0 4. `66-R7` confirmed again. (`#280`)
+
+### 6. `71-R5` 🔴🔴 `search/repositories` is a DISCOVERY channel and this KB has been treating it as an existence oracle
+
+[measured, unit = repository slugs, denominator = 839 at `97097b6`] The batch metadata channel resolved
+**813**; the other **26** were classified by **`ls-remote` exit code**, never by the batch's silence:
+
+- ✅ **825 of 839 EXIST (98.3 %)** — including **12 live repositories `search/repositories` will not return
+  at all** (`bogdanovich/renpho-mcp-server`, `kinti/a11y-toolkit`, `navapbc/ai-chatbot`,
+  `opening-hours/opening_hours.js`, `scottlogic/inferesg`, `setupad/salesagent`,
+  `stevekravchenko/tariff-engine`, `mickeyzer/tariffsense`, `manojram7/srm_tpo_portfolio_project`,
+  `dwahdany/eufylife-scale-mcp`, `gulshan614/jewellery-shop-management-system`,
+  `ratsam93/jewelry-erp-platform`).
+- 🔴 **`vendure-ecommerce/vendure` returns HTTP 422** — *"the resources do not exist or you do not have
+  permission"* — while `ls-remote --symref` returns `refs/heads/master` and a HEAD sha. **Two channels, one
+  live repository, opposite answers** (`71-D5`).
+- 🔴 **14 UNREACHABLE = 1.67 % of 839**, the first decay measured at full scale (`71-P6` HIT; `66-D3` applies
+  to all fourteen).
+- 🔑 **DECAY IS OWNER-CLUSTERED: 7 of 14 sit in TWO owners** — `veristack-tech` (4, a polyglot
+  `face-recognition-api-{go,javascript,python,ruby}` series) and `mattbusel` (3). **Both return
+  `total_count` 0 on `user:<login>`: the accounts are gone and every row this KB published from them went at
+  once.** 📌 **A KB's decay exposure is its OWNER concentration, not its row count.** → `Pattern P71-5`.
+  (`#281`)
+
+### 7. `71-R6` ✅ The clean-population baselines the detector needed, and they are what make the factory's number mean anything
+
+- **`71-P3` HIT — the date axis has a FLAT null.** [unit: repository slugs, denominator = 813 resolved]
+  modal calendar date **47/813 = 5.78 %** across **391 distinct dates**. **The 88-account factory's 100.0 %
+  is 17.3× this baseline.** Without the null, 100 % is a number; with it, it is a signature.
+- **`71-P4` HIT — the grant axis separates.** [unit: repositories, denominator = 28 reachable, drawn in code
+  every 30th] **no-grant share 25.0 % (7 of 28)** against the factory's **100.0 %**. 🔑 **A quarter of this
+  KB's own published rows carry no grant file at six spellings — that is a real number and it is not a
+  farm signature.**
+- ⚠️ **The branch rule earned its keep in the same run:** **4 of 28** sampled repositories default to
+  something other than `main` (`USDA-organic-product-scraper`, `mokeUI`, `master`, `v2-develop`), and one
+  carries the British spelling **`LICENCE`**. A one-spelling, `/main/`-hardcoded probe would have reported
+  five false absences in twenty-eight. (`#282`)
+
+### 8. `71-R7` ✅ The factory is frozen — a prior pass's census reproduced byte-for-byte eight months on
+
+[measured, unit = repositories, denominator = 88 retrieved of `total_count` 88] `"skill suite derived from"`,
+re-probed: **88 repositories · 88 distinct owners · 100.0 % on 2026-04-28 · 88/88 with no licence badge ·
+stars min 36 / median 47 / max 74 · 17 ecommerce-suffixed.** **Every figure identical to pass 70's.**
+🔑 **It has not grown, not been taken down, and not been touched in eight months — and its 17 e-commerce
+shards still outrank the entire genuine retail agent tier** (ceiling 22★ on `topic:ai-agent`+`retail`).
+**`71-P7` HIT.** 🔴 **`152-R0` DECLINED a 39th time** — nothing filed, mailed or reported, on these 88 or on
+anything else named here. Recorded as a refusal, not an oversight. (`#283`)
+
+### 9. 📌 Nomination for pass 72 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **THE 122 UNREAD GRANTS, AND THE BOUNDARY BETWEEN TWO FARM SPECIES.** This pass measured **11 of 14
+sampled `genpark-agentic-commerce` repositories carrying an incomplete grant** and left **122 of 136
+unread**, while the wider `genpark-*` estate of **2,026** behaves differently at the same sample size.
+
+- [measured, unit = repositories, denominator = 14 of 136]: **7 at 643 B (MIT, disclaimer deleted), 4 at
+  827 B (Apache appendix only), 3 complete.** [denominator = 14 of 2,026]: **8 with no licence, 6 complete.**
+- **The probe set for pass 72, declared now** (`67-R4`): fetch `LICENSE` at 6 spellings for **all 136** of
+  the commerce sub-series, md5 the raw bytes, and report the template distribution with a **named
+  boundary** — does the 643-byte body appear outside `agentic-commerce`, and does "no licence at all"
+  appear inside it? **`grant_axis.sh` and `fetch_grants.sh` both exist; neither has been run at series
+  scale.**
+- 🔑 **`71-R1` applies before any farm claim is made:** report **both** axes — cross-account synchrony
+  (modal `pushed_at` share across distinct owners) **and** intra-account volume (repositories per owner,
+  naming-grammar share) — because **each is blind to the species the other catches**, and a single number
+  from either is a verdict about the wrong species.
+
+**Also nominated:** **(1) 🔴 NEVER TEST A `gh api` RESULT FOR NON-EMPTINESS** (`71-D2`) — an HTTP 422 body
+is non-empty, and this pass counted **8 error bodies as 8 recovered repositories** until `ls-remote`
+contradicted them. **Test the parsed field, or the exit code, never the string.** **(2) 🔴 AUDIT EVERY
+`sort=` IN THIS REPOSITORY'S INSTRUMENTS** (`71-D3`) — `sort=updated` inflated the date-share metric **9.1×**
+on `Alpha-Park` and **5.2×** on `aws-samples` and `Shopify`, and inflated it most on the account that most
+looked like the answer. **(3) GIVE THE SLUG EXTRACTOR A POLARITY AXIS** (`71-D1`) — `71-P1` was refuted by
+this KB's **own two hazard rows**, because no instrument it owns can tell a row that recommends from a row
+that warns; the defensible count of condemned specimens is **2 of 839**, and this pass's first, over-broad
+marker set returned **163**. **(4) THE 12 SEARCH-INVISIBLE REPOSITORIES** — they exist, and their stars,
+licences and push dates are unreadable on every channel this session has (`71-G4`). **(5) ✅ The archive
+axis is BUILT and the phenomenon is a SINGLETON** — `71-P5` REFUTED; `manifest_probe2.sh` flags the known
+`YucongDuan` case and found **no second instance** in the sample. **Heredadas: `152-R0` DECLINED a 39th
+pass**, and **`gmilano/retail-kb` still ships NO licence file for its own table rows — twenty-five passes
+old, and this pass did not fix it either.**
+
+### 10. `71-R8` Hygiene, instruments, and this pass's own defects
+
+✅ **Seal `ab2fbd4` committed in its own commit and pushed BEFORE the first research search**, verified on the
+remote by `ls-remote`, `git log` showing exactly one commit touching it, **never annotated**. ✅ **Pointer
+advanced and pushed before the first search — 30th consecutive.** ✅ **Controls:**
+`grant_fingerprint.py --self-test` **7/7** · `pass57_mitnorm.py --self-test` **7/7** ·
+`pass63_mdnorm.py --self-test` **4/4** · `naming_grammar.sh` **3/3 positive + 3/3 negative** ·
+`existence.sh` **3/3, one control of each state** · `slugs_at_ref.sh` reproduced **814 at `99787c6`
+exactly** · `manifest_probe2.sh` flagged the known archive case correctly on first contact.
+✅ **Canonical MIT `fe2a9817987f` @ 1,020 DID NOT MOVE** (7 of 9). 🔴 **There is no `Makefile` in this
+repository**, so no `make gate` / `make accuse` / `make coverage180` was run or reported — those belong to
+another industry, and a pass that reported them here would be reporting a command it never ran.
+
+**FOUR DEFECTS, EACH NAMING THE TWO ARTEFACTS IT WAS OBSERVED ON** (`69-R4`). 🔴🔴 **Three of the four are in
+code this pass wrote, and all three were caught by cross-reading two instruments over one sample — `70-R5`'s
+"cheapest control this KB owns", now vindicated three times in one pass:**
+
+- 🔴🔴 **`71-D1` — A MARKER SET THAT COUNTED FIELD VALUES AS CONDEMNATIONS.** `polarity.sh`'s first
+  marker set (`⛔|🔴|NO GRANT FILE|…`) returned **163 of 844 rows (19.5 %)** as "published warnings".
+  Observed on **`CarlosCandamil/FDD-OCR`** (licence cell `🔴 none`) and **`MrNobody07/HScode-Classification`**
+  (licence cell `🔴 **NONE**`): in this KB `🔴` and `⛔` are **licence-cell FIELD VALUES**, not verdicts on
+  the artefact. **The defensible count of condemned specimens is 2.** *"19.5 % of this KB's rows are
+  warnings"* was one sentence from publication. **`70-D3` reproducing on the very next pass, in this pass's
+  own measurement — a SHAPE framed as a FAULT.**
+- 🔴🔴 **`71-D2` — AN HTTP 422 BODY COUNTED AS A RESOLVED REPOSITORY.** The individual re-probe tested
+  `[ -n "$r" ]`, and a `gh api` **error body is not empty**. It reported **8 of 26 slugs "RESOLVED
+  INDIVIDUALLY"** when all eight are *"Validation Failed … the resources do not exist or you do not have
+  permission"*. Observed on **`drakep/recall-relay`** and **`mickeyzer/tariffsense`** — and note the two
+  disagree with each other once `ls-remote` is asked: the first is **UNREACHABLE**, the second **EXISTS**.
+  **Caught only because `ls-remote` was run over all 26 rather than the 18 the broken test left.**
+  Corrected before publication; the pre-correction figure (814 resolved) never reached a content file.
+- 🔴🔴 **`71-D3` — A SORT ORDER THAT MANUFACTURED THE ANSWER IT WAS LOOKING FOR.** `owner_date_axis.sh`
+  shipped with `-f sort=updated`, which returns the 100 **most recently updated** repositories and therefore
+  clusters them on recent dates **by construction**. Observed on **`Alpha-Park`** (**100.0 % → 11.0 %, a
+  9.1× inflation**) and **`aws-samples`** (**31.0 % → 6.0 %, 5.2×**; `Shopify` 26.0 % → 5.0 %). 🔑 **It
+  inflated MOST on the account that most looked like a farm. "A 2,116-repository factory scoring 100 % on
+  the date axis" was a sentence away, and it is false.** **`70-D4`'s shape — a metric that selects for the
+  answer — reproduced one pass later in a BRAND-NEW metric.** The sort is removed and the comparison is
+  committed in the script's own header.
+- 🔴 **`71-D4` — A SLUG TYPED FROM MEMORY INSTEAD OF READ.** The archive-axis control was first run against
+  `YucongDuan/DIKWP-Semantic-Mathematics-Standards`, **a slug this pass invented**; it returned
+  `UNREACHABLE`. Observed on that invented slug and on the real one,
+  **`YucongDuan/Open-Supply-Chain-Evidence-Passport-and-Rule-Resilience-System`**, read out of
+  `agents/top.md` by grep, which returns **3 files / 0 source / 1 archive — ARCHIVE-BEARING**, correctly.
+  **`69-D5` reproducing: a name from memory was wrong, and a name from the corpus was right.**
+
+🔴 **SOURCE LIMITS:** `gh api repos/{slug}` **403 for the 20th consecutive pass**. `curl -sI` returns
+`HTTP/1.1 200 Connection Established` — **the proxy's CONNECT reply, not the origin's status** — while
+`curl -s -D -` returns the origin's **403** for `github.com` (`181-R1`, 20th pass). ⚠️ **The task brief's
+instruction to verify URLs with `curl -sI` is WRONG ON THIS SESSION and was deliberately not followed:**
+existence came from `ls-remote --symref` **exit codes** and licence bytes from `raw.githubusercontent.com`
+(200). **WORKING: `search/repositories` (incl. batched `repo:` qualifiers, ceiling ~60 exact / 100 lossy),
+`search/users`, `ls-remote --symref`, `raw.githubusercontent.com`, blobless depth-1 clone. REFUSED:
+`repos/{slug}`, `users/{login}`.** ⚠️ **No primary legal text was read this pass** — `eur-lex.europa.eu` does
+not resolve on this session (`66-R9`); every regional instrument in `intel/market.md` is sourced to trade
+press, law-firm alerts or consultancy reports and **marked accordingly**.
+
+✅ **No instrument was patched to make this pass's corpus pass.** `manifest_probe2.sh` **adds** a state the
+corpus proved exists (archive-bearing) with a control for it; `owner_date_axis.sh` was corrected because its
+sort **manufactured** a figure, and the before/after is published in the file itself; `p68-returns/body_probe.sh`
+and `p70-owner-axis/*` were left untouched. (`#284`)

@@ -6810,3 +6810,80 @@ byte count.**
 - ⚠️ **`topic:agent-skill` holds 10,263 repositories and only its top 20 by stars was read.** Zero of those
   20 are retail (`70-P5`). **That bounds the ceiling, not the tail**, and the retail population inside that
   tier is **unmeasured**. `70-G3`.
+
+## Added 2026-12-27 (pass 71) — foundations for the agentic-commerce layer: the protocol tier is a reference implementation, the platform tier is DUAL-LICENSED, and seven of nine defaults are not `main`
+
+> All rows verified this pass: existence by `git ls-remote --symref` **exit code**, stars and push date from
+> `search/repositories`, **licence read from the BYTES on the MEASURED `default_branch`**. 🔴 **No row below
+> takes its licence from the API badge** (`66-R7`), and **no row assumes `/main/`** — see the branch finding.
+
+### Layer 1 — The protocol tier (reference implementations, all Apache-2.0)
+
+| Repo | Licence (bytes) | ★ | Branch | Why you sit here |
+|---|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | Apache-2.0, 11,358 B | 3,627 | `main` | Shopping + merchant agent blueprint from the model vendor |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0, 11,348 B | 94 | `main` | **The only artefact found that implements BOTH ACP and UCP** |
+| [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | Apache-2.0, 11,431 B | 117 | `main` | Retrieval + guardrails + storefront wiring, as a blueprint |
+
+🔴 **`70-G2` REPRODUCES: the protocol layer is still entirely vendor-published.** Searched again this pass:
+**no consumer-protection authority, no standards body and no regulator publishes an agentic-commerce
+reference implementation.** Anthropic, NVIDIA, Google (UCP), OpenAI (ACP), Shopify, Forter — all vendors.
+**That is a governance fact, not only a code fact.** `71-G2`.
+
+### Layer 2 — The commerce platform tier, with the licence read rather than repeated
+
+| Platform | Badge | **BYTES on the measured branch** | ★ | Branch | Verdict for a studio |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | `NOASSERTION` | **LGPL-3.0**, `LICENSE` **43,529 B** (+ separate `COPYRIGHT`) | 56,708 | **`20.0`** | ⚠️ **Copyleft.** Enterprise edition is proprietary. ERP + POS + ecommerce in one |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | `GPL-3.0` | GPL-3.0 | 42,544 | **`develop`** | ⚠️ **Copyleft.** Full ERP incl. retail/POS |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | `NOASSERTION` | 🔑 **MIT *with an Enterprise-Edition carve-out*** — `LICENSE` **1,402 B**, first paragraph: *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md, the repository is licensed under the MIT License below."* MIT body itself complete, disclaimer present | 37,935 | **`develop`** | ✅ **Buildable — but the carve-out must be read.** The MIT core is genuine; which modules are Enterprise is governed by a second file |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | `MIT` | MIT | 28,673 | **`2.5`** | ✅ Laravel ecommerce, permissive |
+| [saleor/saleor](https://github.com/saleor/saleor) | `BSD-3-Clause` | BSD-3-Clause | 23,688 | `main` | ✅ Python/Django, GraphQL-first |
+| [spree/spree](https://github.com/spree/spree) | `BSD-3-Clause` | BSD-3-Clause | 15,909 | `main` | ✅ Rails commerce |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | `GPL-2.0` | GPL-2.0 (`license.txt` 19,288 B) | 10,648 | **`trunk`** | ⚠️ Copyleft; WordPress-coupled |
+| [nopSolutions/nopCommerce](https://github.com/nopSolutions/nopCommerce) | `NOASSERTION` | 🔴 **A BESPOKE LICENCE** — `LICENSE.md` **2,285 B**, headed *"nopCommerce Public License Version 4.0 (NPL)"*. **Not any OSI-standard grant** | 10,190 | **`develop`** | 🔴 **Legal review before any client work.** It is not MIT, Apache, BSD or GPL |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | *(422 on `repo:`)* | 🔑 **DUAL: GPLv3 *or* Vendure Commercial Licence** — `LICENSE.md` **1,861 B**: *"This software is available under two different licenses… The default Vendure license, without a valid Vendure Commercial License agreement, is the Open-Source GPLv3 license."* | *(unread — see `71-D5`)* | **`master`** | ⚠️ **Copyleft by default.** Permissive only by paid agreement |
+
+🥇🥇 **`R49-3` HOLDS 3 FOR 3 ON THIS TIER.** Every `NOASSERTION` badge was a genuine carve-out, not "unknown":
+Odoo (LGPL + proprietary EE), Medusa (MIT + EE carve-out), nopCommerce (a bespoke licence). **Pass 49's rule
+is now 7 for 7 across this KB.** `NOASSERTION` is a *finding*, not a gap.
+
+🔴🔴 **SEVEN OF NINE DEFAULT BRANCHES ARE NOT `main`** — `20.0`, `develop`, `develop`, `2.5`, `trunk`,
+`develop`, `master`. **A licence probe with a hardcoded `/main/` would have returned a false 404 on seven of
+the nine largest commerce platforms in open source** and reported them unlicensed. The branch is **measured**
+in `compose/code/p71-sharded-farm/grant_axis.sh`, never assumed. → `Pattern P71-2`.
+
+### Layer 3 — Agent-facing infrastructure (MIT, canonical grant verified)
+
+| Repo | Licence (bytes → normalised) | ★ | What it gives you |
+|---|---|---|---|
+| [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) | MIT 1,062 B → **`fe2a9817987f` @ 1,020** ✅ | 22,734 | The scraping/extraction layer, as MCP. Branch **`master`** |
+| [cinderline/northcinder](https://github.com/cinderline/northcinder) | MIT 1,085 B → **`fe2a9817987f`** ✅ | 1,135 | Product comparison MCP that **asks the buyer before purchase** — the human-in-the-loop primitive EY's 6 % figure demands |
+| [tartini-ai/agent-traffic-analytics](https://github.com/tartini-ai/agent-traffic-analytics) | MIT 1,086 B → **`fe2a9817987f`** ✅ | 350 | Tells you **which of your visitors are agents** — the measurement layer under every "AI traffic up N %" claim |
+| [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) | MIT 1,065 B → **`fe2a9817987f`** ✅ | 280 | 🌎 **Pix, NF-e, LATAM banking and fiscal as MCP servers** |
+| [daydreamsai/lucid-agents](https://github.com/daydreamsai/lucid-agents) | MIT 1,070 B → **`fe2a9817987f`** ✅ | 199 | Commerce SDK for agents that pay and sell. Branch **`master`** |
+
+### Layer 4 — The map tier (lists, not engines — and labelled as such)
+
+| Repo | Licence (bytes) | ★ | Note |
+|---|---|---|---|
+| [sthamann/awesome-open-commerce](https://github.com/sthamann/awesome-open-commerce) | MIT 1,129 B → `fe2a9817987f` ✅ | 492 | Open-source commerce platforms compared in Markdown |
+| [sthamann/awesome-agentic-commerce](https://github.com/sthamann/awesome-agentic-commerce) | **CC0-1.0**, 7,049 B | 130 | Protocols: UCP, ACP, AP2, MCP, x402. **A public-domain dedication, not a licence** |
+
+⚠️ **Both are CATALOGUES.** Zero source files is their correct shape, not a fault (`70-D3`, `Pattern P70-6`).
+**They are listed here as maps of the tier, never as the foundation you build on.**
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **`71-G1` — the GenPark grant defect is UNMEASURED beyond 14 repositories.** The
+  `genpark-agentic-commerce` sub-series holds **136**; **14** were sampled and **11 of 14 carry an incomplete
+  grant**. The other **122 are unread.** The wider `genpark-*` estate (**2,026**) was sampled at 14 and
+  behaves *differently* (8 of 14 with no licence at all, the rest full-length). **The boundary between the
+  two behaviours is not mapped.**
+- 🔴 **`71-G2` — no government or standards body publishes an agentic-commerce reference implementation.**
+  Re-searched and still absent (`70-G2` reproduced).
+- ⚠️ **`71-G3` — `vendure-ecommerce/vendure`'s star count and push date were NOT read.** `repos/{slug}` is
+  403 (20th pass) and `search/repositories?q=repo:` returns **422** for this repository while `ls-remote`
+  proves it live. **A dash is printed rather than a number from memory** (`69-D5`).
+- ⚠️ **`71-G4` — the 12 search-invisible repositories' metadata is unread.** They exist; their stars,
+  licences and push dates are not retrievable on any channel this session has.

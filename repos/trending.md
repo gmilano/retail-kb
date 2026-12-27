@@ -10,6 +10,41 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 71: the agent tier that redistributes other people's skills, and the three ways it handles the inherited grant
+
+> **New this pass.** Every row verified: existence by `git ls-remote --symref` **exit code**, licence read
+> from the **BYTES** on the **measured** `default_branch`, normalised by `compose/pass57_mitnorm.py`.
+> **14 of 14 EXIST. `curl -sI` not used** — it returns the proxy's CONNECT 200 on this session (`181-R1`).
+
+| Repo | Licence (bytes → normalised) | ★ | Branch | What it is |
+|--------|----------|-------|-------|-------------|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | Apache-2.0, 11,358 B | 3,627 | `main` | Reference blueprint for shopping + merchant agents with Claude |
+| [internet-court/internet-court-skill](https://github.com/internet-court/internet-court-skill) | 🥇 **MIT, SCOPED** 1,542 B → `632c6fde248c` @ 1,475 | 7,395 | `main` | Trust layer for agent-to-agent commerce. **Scopes its grant and preserves every vendored skill's own LICENSE + a `NOTICE.md` manifest** — the correct inverse of the 88-account factory |
+| [nexscope-ai/eCommerce-Skills](https://github.com/nexscope-ai/eCommerce-Skills) | MIT 1,067 B → **`fe2a9817987f` @ 1,020** ✅ | 1,941 | `main` | E-commerce agent skills: product research, marketing automation, supplier work |
+| [cinderline/northcinder](https://github.com/cinderline/northcinder) | MIT 1,085 B → **`fe2a9817987f`** ✅ | 1,135 | `main` | MCP server comparing products that **asks the buyer before purchasing** — the human-in-the-loop primitive EY's 6 % figure demands |
+| [sthamann/awesome-open-commerce](https://github.com/sthamann/awesome-open-commerce) | MIT 1,129 B → **`fe2a9817987f`** ✅ | 492 | `main` | Open-source commerce platforms compared in Markdown (a LIST, not an engine) |
+| [tartini-ai/agent-traffic-analytics](https://github.com/tartini-ai/agent-traffic-analytics) | MIT 1,086 B → **`fe2a9817987f`** ✅ | 350 | `main` | Self-hosted session replay showing **whether your visitors are agents** |
+| [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) | MIT 1,065 B → **`fe2a9817987f`** ✅ | 280 | `main` | 🌎 **LATAM:** MCP servers for Pix, NF-e, banking, fiscal |
+| [medusajs/medusa-agent-skills](https://github.com/medusajs/medusa-agent-skills) | ⛔ **NO GRANT FILE at 6 spellings** | 239 | `main` | Medusa's own agent skills — **published by the platform vendor, unlicensed** |
+| [daydreamsai/lucid-agents](https://github.com/daydreamsai/lucid-agents) | MIT 1,070 B → **`fe2a9817987f`** ✅ | 199 | `master` | Commerce SDK for agents that pay and sell |
+| [sthamann/awesome-agentic-commerce](https://github.com/sthamann/awesome-agentic-commerce) | **CC0-1.0**, 7,049 B | 130 | `main` | UCP/ACP/AP2/MCP/x402 protocol list. **A public-domain dedication, not a licence** |
+| [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | Apache-2.0, 11,431 B | 117 | `main` | Shopping-assistant blueprint |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0, 11,348 B | 94 | `main` | **The only artefact found implementing BOTH ACP and UCP** |
+| [aws-samples/sample-agentic-retail-dynamic-pricing-demo](https://github.com/aws-samples/sample-agentic-retail-dynamic-pricing-demo) | **MIT-0** ("MIT No Attribution"), 946 B → `b20e300fc07a` @ 793 | 5 | `main` | Multi-agent autonomous retail pricing on Bedrock |
+
+🔑 **Seven of these normalise to the SAME grant** — `fe2a9817987f` @ 1,020 — across raw sizes 1,062 · 1,065 ·
+1,067 · 1,070 · 1,085 · 1,086 · 1,129 B. **The canonical MIT anchor did not move for a seventh plane.**
+
+🔴🔴 **AND THE SERIES THIS KB ALREADY BUYS FROM SHIPS AN INCOMPLETE GRANT AS A TEMPLATE.** `Alpha-Park` holds
+**2,116 repositories**, **2,026** matching `genpark-*` and **136** matching `genpark-agentic-commerce`. Of
+14 sampled from that sub-series: **7 carry a byte-identical 643 B "MIT License" with the entire warranty and
+liability paragraph DELETED**, **4 carry an 827 B file that is the Apache-2.0 appendix without the licence**,
+**3 are complete.** **All 11 incomplete ones carry badge `NOASSERTION`** — `R49-3` 11 for 11.
+
+🔑 **The factory is frozen.** `"skill suite derived from"` re-probed: **88 repos · 88 owners · 100.0 % on
+2026-04-28 · 88/88 no licence · 36/47/74★ · 17 ecommerce** — **byte-for-byte pass 70's census, eight months
+on.**
+
 ## 2026-12-27 — pass 70: the protocol tier is entirely vendor-published, Apache-2.0 is the institutional grant, and 4 of 31 published slugs are not on `main`
 
 **Infrastructure, protocol and platform repos.** Agents and agent-facing tooling are in `agents/trending.md`.

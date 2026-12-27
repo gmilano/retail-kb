@@ -16451,3 +16451,218 @@ are four different legal KINDS, and the kind — not the stringency — is what 
   `70-D3`, `70-D4` — see `intel/trends.md` §10.
 - ✅ **Zero outward actions — 38th consecutive pass**, including on the 88 repositories that strip their
   upstream's licence. **`152-R0` DECLINED a 38th time, recorded as a refusal and not an oversight.**
+
+## Market size — pass 71 addendum: `70-G4` is CLOSED, and every non-US figure that closed it is MODELLED rather than observed
+
+Pass 70 declared `70-G4`: *"no 2026 figure exists for any region outside the United States."* **`71-P10`
+sealed the attempt to close it. It is closed — with a caveat that matters more than the numbers.**
+
+| Source | 2026 figure | Scope | Kind |
+|---|---|---|---|
+| **Juniper Research** | **$8 bn** | Global agentic-commerce **transaction value** | Research-firm estimate |
+| **Grand View Research** | **$7.7 bn** | Global agentic-commerce **market** | Research-firm estimate |
+| **presenc.ai** (model, last updated June 2026) | **$41 bn** global · **APAC $9 bn** · **Europe $8 bn** | Agent-mediated **GMV** | 🔴 **Single-source MODEL output** |
+| **EuroCommerce / McKinsey** | **€240–320 bn** | European retail **opportunity** | 🔴 **Potential value, NOT observed transactions** |
+| **Axis Intelligence** (APRI index) | APAC **80.0** · Europe & UK **72.0** | Payment **readiness score** | 🔴 **Not a value measure at all** — and it states explicitly that **there is no public agentic payment transaction volume** |
+
+- 🔑🔑 **THE SPREAD IS DEFINITIONAL AGAIN, AND IT IS 5.3× THIS TIME.** $7.7–8 bn (payment transaction value)
+  against $41 bn (agent-mediated GMV) is **the same object counted at two different boundaries** — pass 70
+  measured a 14× spread on the US figures for exactly this reason. **Ask which boundary before quoting any
+  of these.**
+- 🔴🔴 **AND ONE SOURCE CONTRADICTS THE OTHERS ON WHETHER THE NUMBERS EXIST.** Axis Intelligence says plainly
+  that **no public agentic payment transaction volume is published** — while presenc.ai publishes a regional
+  GMV table. **Both cannot be describing observation. The regional figures are model outputs.**
+- 📌 **`70-G4` is closed in letter and survives in substance:** a 2026 non-US *figure* exists; a 2026 non-US
+  *measurement* does not. **Citable as "modelled at", never as "was".**
+- ⚠️ Long-range figures are excluded as unreliable: the same sources span **$1.5 tn to $3.5 tn by 2030–31**,
+  and pass 70 already excluded a $2.17 tn/2030-beside-$1.44 bn/2026 pair as a probable units error.
+
+## Opportunities by region — pass 71 (2026-12-27): all four regions now have a 2026 retail-AI figure, and the constraint has moved from DATA to CATALOGUE in three of them
+
+> ⚠️ **NOT CITABLE AS PRIMARY TEXT.** No primary legal or statistical source was read this pass —
+> `eur-lex.europa.eu` does not resolve on this session (`66-R9`). Every instrument and figure below is
+> sourced to **trade press, law-firm alerts, consultancy reports or vendor research** and is marked so.
+> `71-P8` was sealed predicting at least one region would have **no** 2026 figure. **It is REFUTED: all four
+> do.**
+
+### North America
+
+- **Figures (2026):** agent-completed US retail e-commerce **$1.44 bn** (eMarketer, carried from pass 70);
+  **~$9.0 bn** AI-*originated* US retail purchases (Research & Markets, 24 Nov 2026); **$19.74–20.57 bn**
+  AI-platform-*involved*; **51 %** of US consumers used an AI tool to shop in the prior month (Sept 2026
+  survey). **Three figures, three definitions of the agent's act, 14× apart.**
+- **Governing layer — and it is NOT a statute.** Reported this pass: **Walmart** introduced (Oct 2026)
+  agent-specific profiles with customer-set **spending caps**, agent terms of use, **approval required by
+  default**, and the right to demand extra verification inside a cap; **Target** updated consumer terms
+  (Mar 2026) to treat agent purchases as customer-authorised **while disclaiming that agents will act as
+  intended**, and blocks unauthorised agents while selling through Google AI Mode/Gemini, Copilot and
+  ChatGPT. **No new federal or state rule on agentic checkout was found.** The real governance is
+  **platform terms of service plus chargeback rules** (UETA §14 still supplies contract validity —
+  `70-P8`).
+- 🔑 **OPPORTUNITY: the agent-authorisation layer, built to the MERCHANT's terms, not the protocol's.**
+  Walmart's caps-and-approval model is a *de facto* spec that no protocol implements. Wire
+  [cinderline/northcinder](https://github.com/cinderline/northcinder) (MIT, canonical,
+  **asks the buyer before purchasing**) to
+  [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) (Apache-2.0) and the
+  disclosure/evidence trail to [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol)
+  (MIT, pass 70). ⚠️ **Conflicting reports on whether Walmart's ChatGPT checkout is live** (one tracker says
+  dropped and rerouted, another says selling inside ChatGPT; OpenAI's Instant Checkout reportedly pulled
+  Mar 2026) — **verify per-retailer before any client claim.**
+
+### EMEA
+
+- **Figures (2026):** **95 %** of European retailers using or testing AI in marketing/e-commerce against
+  **only 5 %** reporting scalable ROI — **the widest adoption-to-return gap of the four regions**;
+  **Europe $8 bn** 2026 agent-mediated GMV (presenc.ai model); **€240–320 bn** opportunity
+  (EuroCommerce/McKinsey, potential not observed); readiness score **72.0** (APRI).
+- **Instrument: EU AI Act Article 50 transparency, reported in application since 2 August 2026.** A chatbot,
+  shopping assistant or agent must **disclose it is AI at first interaction**; synthetic images require
+  labels. Generative systems on the market before 2 Aug 2026 are reported to have until **2 Dec 2026** for
+  the marking rule. Penalties cited at **up to 3 % of worldwide annual turnover**. 🔴 **Sources DISAGREE on
+  the high-risk date:** one reports the Digital Omnibus deferring Annex III / Art. 6(2) obligations (retail
+  hiring, BNPL scoring) from 2 Aug 2026 to **2 Dec 2027**; another gives **2 Aug 2027**. **Neither confirmed
+  against an official source — the range is given rather than a single invented date.**
+- 🔑 **OPPORTUNITY: disclosure-at-first-interaction as a reusable component, not a per-storefront retrofit.**
+  The 95 %/5 % gap says the blocker is **operationalisation**, not ambition. Build the disclosure, the
+  synthetic-content label and the per-system inventory **once**, as middleware over a permissive platform —
+  **[saleor/saleor](https://github.com/saleor/saleor) (BSD-3) or [medusajs/medusa](https://github.com/medusajs/medusa)
+  (MIT, carve-out read)** — never over Odoo/WooCommerce/Vendure, which are copyleft by default and make the
+  middleware a reciprocity question.
+
+### APAC
+
+- **Figures (2026):** **APAC $9 bn** agent-mediated GMV (presenc.ai model — **the largest regional figure
+  found**, above Europe's $8 bn); readiness **80.0**, the **highest** of any region (APRI); **two-thirds** of
+  retail leaders do not expect customers to fully embrace agents buying on their behalf **before 2028**
+  (Deloitte 2026); ~**36 %** of government respondents rank existing AI rules a very important barrier
+  (PECC 2026–27).
+- **Live, not piloted — and it happened here first.** **Mastercard completed its first live *authenticated
+  agentic transaction* in Singapore with DBS and UOB in March 2026**; DBS piloted Visa Intelligent Commerce
+  in February 2026. **This is the only region where a bank-authenticated agent payment is reported as
+  executed rather than modelled.**
+- **Instruments, divergent by country (law-firm/secondary sources):** China — targeted rules on
+  recommendation algorithms, deep synthesis, generative AI and AI-content labelling, plus an
+  **anthropomorphic-AI-services rule issued April 2026, effective July 2026**; for retail the
+  **recommendation-algorithm** rules bite hardest. India — amended IT Rules requiring **prominent labels and
+  provenance markers on AI-generated content from 20 February 2026**. South Korea — **AI Basic Act in force
+  since 22 January 2026**. Vietnam — AI law from **1 March 2026**. Japan — soft framework (METI/Cabinet
+  Office guidelines) plus sectoral rules. Singapore — PDPC expects **meaningful consent or a clear
+  exception** for personal data feeding recommendations. Australia — **disclosure of substantially automated
+  decisions from 10 December 2026**.
+- 🔑 **OPPORTUNITY: the per-market label-and-provenance matrix, resolved at runtime.** Six different
+  obligations across six markets, none of them the same instrument. **Highest readiness + highest regional
+  GMV + a live authenticated transaction + the most fragmented rule set** is the strongest build case of the
+  four regions. Start from **[NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce)**
+  (Apache-2.0 — the only artefact implementing **both** ACP and UCP) and add the matrix as a resolver.
+
+### LATAM
+
+- **Figures (2026):** **76 %** of Brazilian and **70 %** of Mexican businesses already use generative AI
+  (vendor study); Mexico e-commerce penetration projected **17.7 %** of total retail by 2026; **Argentina +
+  Brazil + Mexico > 80 %** of regional retail e-commerce sales (2025, AMI).
+- 🔴🔴 **THE SHARPEST SINGLE MEASUREMENT IN THIS REGION, AND IT IS A ZERO.** An April 2026 scan of **75 LATAM
+  e-commerce sites** found that **AI agents can browse LATAM stores but cannot BUY from them.** Vendor-run,
+  so weigh accordingly — **but it is the only agentic-commerce figure for the region that is an observation
+  rather than a model, and it measures absence.**
+- **Instruments:** **Peru Law 31814** remains the region's only AI statute in force (`70-P8`). **Brazil's
+  PL 2338 is still stalled in the Chamber**, with penalties up to **BRL 50 m or 2 % of turnover** if passed;
+  meanwhile **LGPD, the Consumer Defence Code and the Marco Civil already apply** to AI systems regardless.
+  **Mexico's 2026 amendments are reported as the region's first concrete binding obligations** with direct
+  compliance implications, with a central authority and registry under discussion. Chile's framework and
+  Colombia's CONPES advance at different speeds.
+- 🔑 **OPPORTUNITY: be the checkout the agents cannot currently reach — and the rails already exist in open
+  source.** The 75-site zero is a greenfield, and **[codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam)
+  (MIT, `fe2a9817987f` @ 1,020 — canonical, verified at the bytes this pass, 280★) ships MCP servers for
+  Pix, NF-e, banking and fiscal.** 🥇 **This is the first LATAM-placed, canonically-licensed agentic-commerce
+  infrastructure row this KB has published.** Wire it beneath a BSD/MIT platform (Saleor, Spree, Medusa,
+  Bagisto) and the agent-transactable storefront the scan could not find becomes a buildable deliverable.
+  ⚠️ **Compliance is LGPD/CDC/Marco Civil today, not an AI act — scope to the statutes in force, not the
+  bill.**
+
+## Pass 71 (2026-12-27) — cross-region reading
+
+🔑🔑 **THE CONSTRAINT HAS MOVED, AND IT IS NO LONGER THE SAME CONSTRAINT IN EACH REGION.** Pass 70 found four
+regions governed by four different *legal kinds*. Pass 71 finds the **operational** blocker has diverged just
+as far:
+
+| Region | 2026 figure (kind) | Binding blocker this pass measured | What a studio sells |
+|---|---|---|---|
+| **North America** | $1.44 bn **observed** (agent-completed) | **Merchant terms of service** — caps, approval-by-default, verification | An **authorisation layer built to the merchant's spec**, not the protocol's |
+| **EMEA** | $8 bn **modelled** | **95 % adopting / 5 % returning** — operationalisation, plus Art. 50 disclosure | **Reusable disclosure middleware** over a permissive platform |
+| **APAC** | $9 bn **modelled** + a **live authenticated transaction** | **Six markets, six different instruments** | A **runtime label/provenance matrix** |
+| **LATAM** | **0 of 75 sites transactable** — observed | **The catalogue and the checkout themselves** | The **agent-transactable storefront**, on Pix/NF-e rails |
+
+- 🥇 **ONLY TWO OF THE FOUR 2026 FIGURES ARE OBSERVATIONS, AND THEY POINT OPPOSITE WAYS.** North America's
+  $1.44 bn (agents bought) and LATAM's 0-of-75 (agents cannot buy) are the only measured numbers on the
+  board. **EMEA's and APAC's larger figures are models.** A deck that ranks the regions by headline value
+  ranks two forecasts above two measurements.
+- 🔑 **THE CATALOGUE IS THE COMMON BOTTLENECK AND NOBODY'S REGULATION ADDRESSES IT.** Q4-2026 commentary says
+  **few catalogues are agent-ready**; the LATAM scan measures that as **0 of 75**. **Every instrument in all
+  four regions governs what the agent must DISCLOSE, LABEL, FILE or be AUTHORISED for. None of them makes a
+  product feed machine-readable.** 📌 **The compliance work and the revenue work are disjoint, and only one
+  of them is anybody's legal obligation.**
+- ⚠️ **EY: 76 % of retailers preparing for agentic commerce; only 6 % would grant an agent full autonomy
+  over financial transactions** (135 retail executives). 🔑 **The 6 % is the design constraint of the whole
+  category:** it makes **human-in-the-loop the product**, not a limitation — which is why
+  `cinderline/northcinder`'s *"ask the buyer before purchase"* primitive is worth more than any autonomous
+  checkout on this list.
+
+## Citability & gaps — pass 71 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every repository, licence and byte count in `agents/top.md`, `repos/foundations.md` and
+  `verticals/solutions.md` for this pass.** Existence by `ls-remote --symref` exit code (three-state);
+  licences read from the **bytes** on the **measured** `default_branch`; normalisation by committed,
+  self-tested instruments. **14 of 14 new rows `EXISTS`.**
+- **The GenPark/Alpha-Park grant census** — 14 repositories, every `LICENSE` fetched and **md5'd at the raw
+  bytes**; the template groups are reproducible from the committed commands.
+- **The self-audit of this KB's own 839 published slugs** at pinned ref `97097b6`: **825 EXIST (98.3 %),
+  14 UNREACHABLE (1.67 %), 0 EXISTS-EMPTY among the 26 re-probed.**
+- **`R49-3` at 3 for 3 on the platform tier** (Odoo, Medusa, nopCommerce) and **11 for 11 on GenPark.**
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **Every regional legal instrument and every regional date above.** No primary text was read
+  (`eur-lex.europa.eu` unreachable). All are *"reported as"* from trade press, law-firm alerts and
+  consultancy reports. **The EU high-risk date is given as a RANGE (2 Dec 2027 vs 2 Aug 2027) because the
+  sources disagree and neither was confirmed.**
+- 🔴 **Every regional market figure except North America's.** APAC's $9 bn and Europe's $8 bn are
+  **single-source model outputs**, and a second source in the same search states that **no public agentic
+  payment transaction volume exists.** Cite as *"modelled at"*, never *"was"*.
+- 🔴 **The 76 % / 70 % LATAM generative-AI adoption figures and the 95 %/5 % EMEA figures** are vendor and
+  industry studies, not official statistics.
+- ⚠️ **The 75-site LATAM scan is vendor-run.** It is cited because it is the region's only *observation*,
+  and its provenance is stated every time it is used.
+- ⚠️ **Walmart/Target agent-policy specifics conflict across trackers.** Verify per-retailer before use.
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **`71-G1`** — **122 of 136** `genpark-agentic-commerce` grants **unread**; the boundary between the
+  sub-series' incomplete grants and the wider estate's "none or complete" behaviour is **unmapped**.
+- 🔴 **`71-G2`** — **no government or standards body publishes an agentic-commerce reference
+  implementation** (`70-G2` reproduced). The protocol layer is entirely vendor-published.
+- ⚠️ **`71-G3`** — `vendure-ecommerce/vendure`'s stars and push date **not read**: `repos/{slug}` 403 and
+  `repo:` returns 422 while `ls-remote` proves it live. **A dash, not a number from memory.**
+- ⚠️ **`71-G4`** — the **12 search-invisible but live repositories**: stars, licences and push dates
+  unreadable on every channel this session has.
+- 🔴 **No 2026 agentic figure for Africa or the Middle East** was found at all; "EMEA" above is **Europe**,
+  and the E and A of the acronym are **not measured**. **Stated rather than smoothed over.**
+
+### 🔧 Hygiene of this pass
+
+- ✅ **Seal `ab2fbd4` committed in its own commit and pushed BEFORE the first research search**, verified on
+  the remote by `ls-remote`; `git log` shows exactly one commit touching it; **never annotated.**
+  ✅ **Pointer advanced and pushed before the first search — 30th consecutive.**
+- ✅ **Controls:** `grant_fingerprint.py` 7/7 · `pass57_mitnorm.py` 7/7 · `pass63_mdnorm.py` 4/4 ·
+  `naming_grammar.sh` 3/3 positive + 3/3 negative · `existence.sh` 3/3 (one of each state) ·
+  `slugs_at_ref.sh` reproduced **814 at `99787c6` exactly**.
+- ✅ **Canonical MIT `fe2a9817987f` @ 1,020 DID NOT MOVE** — 7 of 9 MIT-family grants, across 7 raw sizes.
+- 🔴 **Four defects, each naming the TWO artefacts it was observed on** (`69-R4`): `71-D1`, `71-D2`,
+  `71-D3`, `71-D4` — see `intel/trends.md` §10. **Three of the four are in code this pass wrote**, and all
+  three were caught by cross-reading two instruments over one sample.
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates.
+- ✅ **Zero outward actions — 39th consecutive pass.** `152-R0` **DECLINED a 39th time**, recorded as a
+  refusal and not an oversight, including on the 88 repositories that strip their upstream's licence and on
+  the 136-repository series shipping incomplete grants.

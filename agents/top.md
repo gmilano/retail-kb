@@ -5227,3 +5227,157 @@ curated list and an empty repository, **and the fifth
 ([mdata-group/invoice-mcp](https://github.com/mdata-group/invoice-mcp)) is a REMOTE MCP server's
 distribution manifest** whose `server.json` points at `streamable-http` on the vendor's host. **Rows
 misdescribing their artefact: 0 of 31.**
+
+## Added 2026-12-27 (pass 71) — the agent tier that redistributes OTHER PEOPLE'S skills, and the three ways it handles the grant it inherited
+
+> **Plane:** the sharded-farm detector, built and turned on **this KB's own published corpus** (pass 70 §9's
+> nomination). Rows below are the on-plane artefacts that survived verification. **Every row: existence by
+> `git ls-remote --symref` exit code (three-state), licence read from the BYTES on the MEASURED
+> `default_branch`, normalised by `compose/pass57_mitnorm.py`.** 🔴 **`curl -sI` is not used** — on this
+> session it returns the proxy's `200 Connection Established` for everything (`181-R1`, 20th pass).
+> **14 of 14 rows: `EXISTS`. 0 unreachable, 0 empty.**
+
+### Tier 1 — Reference implementations published by the protocol authors (Apache-2.0, disclaimer present)
+
+| Repo | Licence (BYTES, measured branch) | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** — `LICENSE` **11,358 B**, `main`, disclaimer PRESENT | 3,627 | 2026-12-11 | Reference blueprint for shopping and merchant agents with Claude |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — `LICENSE` **11,348 B**, `main`, disclaimer PRESENT | 94 | 2026-12-16 | Reference implementation of **both** the Agentic Commerce Protocol (ACP) **and** the Universal Commerce Protocol (UCP) |
+| [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | **Apache-2.0** — `LICENSE` **11,431 B**, `main`, disclaimer PRESENT | 117 | 2026-12-11 | Shopping-assistant blueprint (retrieval + guardrails + storefront wiring) |
+
+🔑 **The institution/individual split holds for a SIXTH plane** (`70-R4`): all three protocol-author
+artefacts are **Apache-2.0**, and **every individual-published row in Tier 2 is MIT**. Three distinct
+Apache-2.0 byte lengths (11,348 · 11,358 · 11,431) — the spread is the appendix, not the grant.
+
+### Tier 2 — MIT, canonical grant, verified at the bytes
+
+| Repo | Licence (BYTES) | Normalised | ★ | What it is |
+|---|---|---|---|---|
+| [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) | MIT — `LICENSE.md` 1,062 B, branch **`master`** | **`fe2a9817987f` @ 1,020** ✅ canonical | 22,734 | MCP server exposing Apify actors; the scraping layer most retail agents actually use |
+| [nexscope-ai/eCommerce-Skills](https://github.com/nexscope-ai/eCommerce-Skills) | MIT — `LICENSE` 1,067 B, `main` | **`fe2a9817987f` @ 1,020** ✅ | 1,941 | E-commerce agent skills: product research, marketing automation, supplier work |
+| [cinderline/northcinder](https://github.com/cinderline/northcinder) | MIT — `LICENSE` 1,085 B, `main` | **`fe2a9817987f` @ 1,020** ✅ | 1,135 | MCP server that compares products **and asks the buyer before purchasing** |
+| [tartini-ai/agent-traffic-analytics](https://github.com/tartini-ai/agent-traffic-analytics) | MIT — `LICENSE` 1,086 B, `main` | **`fe2a9817987f` @ 1,020** ✅ | 350 | Self-hosted session replay that shows whether your visitors **are agents** |
+| [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) | MIT — `LICENSE` 1,065 B, `main` | **`fe2a9817987f` @ 1,020** ✅ | 280 | 🌎 **LATAM-placed:** MCP servers for Latin-American commerce — **Pix, NF-e**, banking, fiscal |
+| [daydreamsai/lucid-agents](https://github.com/daydreamsai/lucid-agents) | MIT — `LICENSE` 1,070 B, branch **`master`** | **`fe2a9817987f` @ 1,020** ✅ | 199 | Commerce SDK for agents that can pay and sell |
+| [sthamann/awesome-open-commerce](https://github.com/sthamann/awesome-open-commerce) | MIT — `LICENSE` 1,129 B, `main` | **`fe2a9817987f` @ 1,020** ✅ | 492 | Open-source commerce platforms compared in Markdown (a LIST, not an engine) |
+
+🥇 **Seven rows, seven distinct raw sizes (1,062 · 1,065 · 1,067 · 1,070 · 1,085 · 1,086 · 1,129 B), ONE
+normalised grant.** `fe2a9817987f` @ 1,020 **DID NOT MOVE** — the canonical MIT anchor now reproduced across
+seven consecutive planes. **The 67-byte raw spread is the copyright line and nothing else** (`65-R?`: a
+licence's identity is its grant text; the byte count is the grant plus somebody's name, and names are not
+law).
+
+### Tier 3 — Named, legitimate variants of MIT, recorded as variants and NOT as MIT
+
+| Repo | Licence (BYTES) | Normalised | ★ | Why it is not plain MIT |
+|---|---|---|---|---|
+| [aws-samples/sample-agentic-retail-dynamic-pricing-demo](https://github.com/aws-samples/sample-agentic-retail-dynamic-pricing-demo) | **MIT-0** — `LICENSE` **946 B**, headed *"MIT No Attribution"* | `b20e300fc07a` @ **793** | 5 | **MIT minus the attribution condition.** 227 normalised bytes short of canonical — exactly the *"above copyright notice shall be included"* clause. Multi-agent autonomous retail pricing on Bedrock |
+| [sthamann/awesome-agentic-commerce](https://github.com/sthamann/awesome-agentic-commerce) | **CC0-1.0** — `LICENSE` **7,049 B**, disclaimer **ABSENT** (CC0 has none) | — | 130 | A **public-domain dedication, not a licence.** Curated daily: UCP, ACP, AP2, MCP, x402 |
+
+### Tier 4 — 🥇🥇 The row that shows how to redistribute someone else's skills correctly
+
+| Repo | Licence (BYTES) | Normalised | ★ | Badge |
+|---|---|---|---|---|
+| [internet-court/internet-court-skill](https://github.com/internet-court/internet-court-skill) | **MIT, SCOPED** — `LICENSE` **1,542 B**, `main`, disclaimer PRESENT | `632c6fde248c` @ **1,475** (canonical 1,020 — **455 B ADDED**) | 7,395 | ⚠️ **`NOASSERTION`** |
+
+The 455 added bytes are a **scope clause**, quoted from the bytes:
+
+> *"This MIT license applies ONLY to the Internet Court–authored parts of this package: the root SKILL.md
+> router, README.md, and everything under integrations/. It does NOT apply to anything under vendored/.
+> Each vendored skill is the property of its respective owner and is redistributed under its own license,
+> included as a LICENSE file inside that skill's folder. See NOTICE.md at the package root for the
+> per-component license and copyright manifest."*
+
+🔑🔑 **This is the exact inverse of the 88-account factory** (`70-R2`), which re-publishes upstream skill
+collections and ships **no grant file at all**. Same act — redistributing other people's skills — and the
+two opposite ways of handling the inherited grant. → `Pattern P71-3`.
+
+🔴🔴 **AND BOTH CARRY THE SAME BADGE.** `NOASSERTION` appears on this row **and** on all eleven incomplete
+GenPark grants below. **The badge separates "not a standard licence" from "a standard licence"; it does not
+separate good licensing from bad.** A studio filtering on `license=MIT` discards the best-licensed artefact
+on this plane (7,395★, a per-component manifest) and keeps nothing it gains by the trade. → `Pattern P71-4`.
+
+### 🔴 Published WITHOUT a grant, by the platform vendor itself
+
+| Repo | Licence | ★ | Note |
+|---|---|---|---|
+| [medusajs/medusa-agent-skills](https://github.com/medusajs/medusa-agent-skills) | ⛔ **NO GRANT FILE at 6 spellings** on `main` | 239 | Agent skills and commands for **Medusa** best practices — published by **MedusaJS itself**, whose platform repo *does* carry a (carved-out) MIT. **Vendoring these skills imports no licence.** |
+
+### 🔴🔴 The GenPark / Alpha-Park series — read at the bytes this pass, and it is a TEMPLATE, not a repository
+
+This KB has carried **3 rows** from `Alpha-Park` since pass 15, each already correctly recorded as a
+truncated grant. **Pass 71's finding is that the truncation is not a property of those three repositories.**
+`Alpha-Park` holds **2,116 repositories**, of which **2,026 match `genpark` in the name** and **136 match
+`genpark-agentic-commerce`** — the sub-series a retail engagement would reach for. A **14-repository random
+sample of that sub-series**, every `LICENSE` fetched on the measured branch and **md5'd at the raw bytes**:
+
+| Grant body (md5 of raw bytes) | Raw | Count | What it actually is | Complete? |
+|---|---|---|---|---|
+| `9d578d4e3937…` | **643 B** | **7 / 14 (50.0 %)** | **MIT with the ENTIRE warranty-disclaimer and liability-limitation paragraph DELETED.** Ends at *"copies or substantial portions of the Software."* Holder: *GenPark AI* | 🔴 **NO** |
+| `8bf6e163997b…` | **827 B** | **4 / 14 (28.6 %)** | 🔴🔴 **The Apache-2.0 APPENDIX ONLY** — the *"How to apply"* boilerplate that names the licence and links to it. **The 11,357-byte licence is NOT included.** Holder: *GenPark Inc.* | 🔴 **NO** |
+| `21025fbe0431…` | 1,113 B | 2 / 14 | MIT, complete, disclaimer present. Holder: *GenPark AI* | ✅ yes |
+| `ded8d59bfd64…` | 1,138 B | 1 / 14 | MIT, complete, disclaimer present. Holder: *GenPark Inc.* | ✅ yes |
+
+- 🔴 **Only 3 of 14 (21.4 %) ship a complete grant.** Within each group the bytes are **identical** — these
+  are generated templates, not authored files.
+- 🔴 **Two different legal entities are named as copyright holder across one series** — *GenPark AI
+  (genpark.ai)* and *GenPark Inc. (genpark.ai / linkedin.com/company/92955550)*. **A studio cannot tell from
+  the grant which entity it is dealing with.**
+- 🥇 **`R49-3` holds 11 for 11.** Every one of the eleven incomplete grants carries badge **`NOASSERTION`**.
+  **GitHub's detector correctly refused to classify files that are not the licences they name.** The badge
+  was right; the word "MIT" in anybody's table was the error.
+- ⚠️ **The truncation is CONCENTRATED in the commerce sub-series.** A 14-repository sample of the *wider*
+  `genpark-*` estate returned **8 of 14 with NO LICENSE at all** and the six that had one at **1,071 /
+  1,080 / 1,085 B — full length.** The defective grant sits in exactly the slice a retail buyer would pick.
+  `71-G1`.
+
+📌 **Client-facing consequence, stated plainly:** a 643-byte file headed *"MIT License"* that omits
+`AS IS` and `LIABLE` **is not MIT**. It grants the permissions and disclaims nothing. An 827-byte file that
+names Apache-2.0 without including it **does not convey Apache-2.0** (§4 requires recipients be given a copy
+of the License). **Neither is adoptable without legal review, and neither announces itself as unusual.**
+→ `Pattern P71-1`.
+
+### ⚠️ Carried as WARNINGS, not as offers — and this KB's instruments cannot tell the difference (`71-D1`)
+
+The two rows below were published by pass 70 **in order to warn about them**. **Every slug-extracting
+instrument this KB owns counts them as part of its published corpus**, which is how `71-P1` came to be
+refuted by this KB's own hazard notices:
+
+| Repo | Licence | ★ | Pushed | Status |
+|---|---|---|---|---|
+| [MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce](https://github.com/MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce) | ⛔ **NO GRANT FILE** | 51 | 2026-04-28 | 🔴 **HAZARD ROW.** Re-publication of [iannuttall/claude-agents](https://github.com/iannuttall/claude-agents) (canonical MIT, `56959050891f` @ 1,020) **with the grant stripped** |
+| [BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce](https://github.com/BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce) | ⛔ **NO GRANT FILE** | 44 | 2026-04-28 | 🔴 **HAZARD ROW.** Same shape, different upstream |
+
+🔑 **Re-probed this pass: the factory has not moved in eight months.** `"skill suite derived from"` returns
+**88 repositories under 88 owners, 100.0 % on 2026-04-28, 88/88 with no licence badge, stars 36/47/74,
+17 ecommerce-suffixed** — **byte-for-byte pass 70's census.** It has not grown, not been taken down and not
+been touched. `71-P7`.
+
+### Audited: this KB's own corpus at FULL scale, not a sample (`71-P6`)
+
+Pass 70 sampled 31 of 814 slugs. **Pass 71 resolved all 839 at pinned ref `97097b6`:**
+
+**813 resolved by the batch metadata channel; the other 26 classified by `ls-remote` exit code, never by
+the batch's silence** (`71-D2`). Reconciliation is exact: **813 + 26 = 839.**
+
+- ✅ **825 of 839 `EXISTS` (98.3 %)** — 813 via the search index, plus **12 live repositories the search
+  index will not return at all**: `bogdanovich/renpho-mcp-server`, `dwahdany/eufylife-scale-mcp`,
+  `gulshan614/jewellery-shop-management-system`, `kinti/a11y-toolkit`,
+  `manojram7/srm_tpo_portfolio_project`, `mickeyzer/tariffsense`, `navapbc/ai-chatbot`,
+  `opening-hours/opening_hours.js`, `ratsam93/jewelry-erp-platform`, `scottlogic/inferesg`,
+  `setupad/salesagent`, `stevekravchenko/tariff-engine`.
+  🔑 **`search/repositories` is a DISCOVERY channel, not an EXISTENCE oracle** — 12 false absences in one
+  population, and `vendure-ecommerce/vendure` returns HTTP **422** to `repo:` while `ls-remote` returns
+  `refs/heads/master` and a HEAD sha (`71-D5`).
+- 🔴 **14 `UNREACHABLE` = 1.67 % of 839** — the first decay this KB has measured at full scale
+  (`66-D3` applies: absent, private, renamed and mistyped are indistinguishable on this channel).
+- ✅ **0 `EXISTS-EMPTY`** among the 26.
+
+🔑 **DECAY IS OWNER-CLUSTERED, NOT SLUG-RANDOM. 7 of the 14 sit in just TWO owners:**
+**`veristack-tech`** (4 — `face-recognition-api-{go,javascript,python,ruby}`, itself a polyglot naming
+series) and **`mattbusel`** (3 — `apify-restricted-party-screen`, `hermes-counterparty`,
+`us-restricted-parties`). The remaining seven are singletons (`drakep`, `enterprise-dna-os`,
+`globussoft-technologies`, `liamles22`, `moisoforever-ai`, `theluckystrike`, `zhu-j-faceonlive`).
+**Both multi-row owners return `total_count` 0 on `user:<login>` — the accounts are gone, and every row this
+KB published from them went at once.**
+📌 **A KB's decay exposure is its OWNER concentration, not its row count.** → `Pattern P71-5`.

@@ -10776,3 +10776,184 @@ signal. Then add the APAC label matrix and the LATAM sector memo as **separate d
 🔴 **Anti-pattern, stated plainly:** *"AI Act compliance"* offered as the global answer is **wrong in three
 of four regions** — and in the one region with real 2026 transaction figures it answers a question nobody
 asked, because UETA already settled it.
+
+## Pattern P71-1 — "A licence is its BYTES, and a short one is not a lenient one — it is an incomplete one"
+
+**Problem.** A repository is headed `MIT License` and a studio vendors it.
+
+**What pass 71 measured.** In the `genpark-agentic-commerce` series (136 repos, 14 sampled), **7 of 14 ship a
+643-byte `LICENSE` that stops at "copies or substantial portions of the Software."** — the entire
+`AS IS` / `LIABLE` paragraph deleted — and **4 of 14 ship an 827-byte file that is the Apache-2.0 *"How to
+apply"* appendix**, naming the licence and linking to it **without including it**. Bytes are identical within
+each group: generated templates.
+
+**Recipe.**
+1. Resolve the **default branch** (`git ls-remote --symref <url> HEAD`). Never assume `main`.
+2. `curl -s -D -` the grant at **6 spellings** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `COPYING`,
+   `LICENSE-MIT`) and read the **origin's** status, not `curl -sI`'s proxy CONNECT 200.
+3. Normalise with `compose/pass57_mitnorm.py`. **Canonical MIT is `fe2a9817987f` @ 1,020 normalised bytes.**
+4. **Grep the body for `AS IS` and `LIABLE`.** Absent ⇒ the warranty disclaimer and liability limitation are
+   gone ⇒ **it is not MIT**, whatever the heading says.
+5. For an Apache-2.0 claim, **check the byte count**: the licence is ~11,350 B. **Under ~1,000 B you are
+   holding the appendix, and Apache-2.0 §4 requires the recipient be given a copy of the License.**
+
+**Instrument.** `compose/code/p71-sharded-farm/grant_axis.sh`.
+
+🔴 **Anti-pattern:** *"it says MIT at the top, so it is MIT."* **Measured 11 times in one series this pass.**
+
+---
+
+## Pattern P71-2 — "Seven of the nine biggest commerce platforms do not default to `main`, and three are governed by a SECOND file"
+
+**Problem.** A licence probe hardcodes `/main/` and a platform shortlist is built from badges.
+
+**What pass 71 measured.** Default branches: Odoo **`20.0`**, ERPNext **`develop`**, Medusa **`develop`**,
+Bagisto **`2.5`**, nopCommerce **`develop`**, WooCommerce **`trunk`**, Vendure **`master`** — **7 of 9 are
+not `main`.** And **3 of 9 carry `NOASSERTION`, every one a real carve-out** (`R49-3`, 3 for 3):
+
+- **Odoo** → LGPL-3.0 (43,529 B) + a separate `COPYRIGHT` + proprietary Enterprise.
+- **Medusa** → **MIT *with an Enterprise-Edition carve-out*** stated in the LICENSE's first paragraph and
+  governed by `ENTERPRISE-LICENSE.md`.
+- **nopCommerce** → **"nopCommerce Public License v4.0 (NPL)"**, bespoke, not OSI-standard.
+- **Vendure** (422 on `repo:`, live on `ls-remote`) → **GPLv3 *or* a paid Commercial Licence; GPLv3 is the
+  default.**
+
+**Recipe.** For every platform: (1) measure the branch; (2) read the grant bytes; (3) **follow every file the
+LICENSE points at** (`ENTERPRISE-LICENSE.md`, `COPYRIGHT`, `NOTICE.md`); (4) classify as
+*permissive / copyleft / dual / bespoke* — **four buckets, not two.**
+
+**Permissive shortlist, from the bytes:** **Medusa (MIT + carve-out) · Saleor (BSD-3) · Spree (BSD-3) ·
+Bagisto (MIT)**. Everything else is copyleft by default or non-standard.
+
+🔴 **Anti-pattern:** a hardcoded `/main/` licence probe. It would have reported **7 of these 9 unlicensed.**
+
+---
+
+## Pattern P71-3 — "Redistributing someone else's skills: scope your grant, don't delete theirs"
+
+**Problem.** Agent-skill collections are routinely re-published. MIT's operative condition is that the notice
+be **retained in all copies or substantial portions**.
+
+**The two observed behaviours, same act:**
+
+| | The factory (`70-R2`) | [internet-court/internet-court-skill](https://github.com/internet-court/internet-court-skill) (7,395★) |
+|---|---|---|
+| Grant file | ⛔ **none, at 6 spellings, 88/88 repos** | MIT, **1,542 B** (`632c6fde248c` @ 1,475) |
+| Upstream's grant | **stripped** (upstream is canonical MIT) | **preserved per component** |
+| Scope | unstated | *"applies ONLY to the Internet Court–authored parts… does NOT apply to anything under vendored/… each vendored skill… redistributed under its own license, included as a LICENSE file inside that skill's folder. See NOTICE.md…"* |
+| Badge | `none` | ⚠️ **`NOASSERTION`** |
+
+**Recipe for a studio redistributing skills.**
+1. Put your own authored code under a named grant.
+2. **State the scope in the LICENSE itself** — which paths it covers and which it does not.
+3. Keep every vendored component's own LICENSE **inside that component's folder**.
+4. Ship a **`NOTICE.md` per-component licence and copyright manifest**.
+
+🔑 **Vendoring a 40–70★ skills repository with no LICENSE and a "derived from" description does not import
+MIT code — it imports an MIT violation.**
+
+---
+
+## Pattern P71-4 — "The licence badge separates STANDARD from non-standard; it never separates CAREFUL from careless"
+
+**What pass 71 measured.** `NOASSERTION` was returned for **all 11** incomplete GenPark grants **and** for
+the single best-licensed artefact on the plane (`internet-court`, with a scope clause and a per-component
+manifest) **and** for **Odoo, Medusa and nopCommerce**.
+
+🔑 **One badge value covers: a deleted warranty clause, an Apache appendix masquerading as Apache, an
+exemplary scoped grant, an LGPL+proprietary dual, an MIT+enterprise carve-out, and a bespoke licence.**
+
+**Recipe.** Treat `NOASSERTION` as **"a human must read this file"** — `R49-3` is now **7 for 7** in this KB
+that it means a carve-out, never "unknown". **Never filter a candidate set on `license=MIT`:** it drops the
+best artefact and keeps nothing in exchange. Filter on **bytes read**, and let the badge choose the reading
+order.
+
+---
+
+## Pattern P71-5 — "A knowledge base's decay exposure is its OWNER concentration, not its row count"
+
+**What pass 71 measured.** Over **839** published slugs at pinned ref `97097b6`: **825 EXIST (98.3 %),
+14 UNREACHABLE (1.67 %)**. **7 of the 14 sit in TWO owners** — `veristack-tech` (4, a polyglot
+`face-recognition-api-{go,javascript,python,ruby}` series) and `mattbusel` (3). **Both accounts return
+`total_count` 0 on `user:<login>`: they are gone, and every row published from them died together.**
+
+**Recipe.** (1) Group your published slugs by owner. (2) Any owner contributing **≥ 3 rows is a single point
+of failure** — re-check it per-owner, not per-row. (3) **A polyglot naming series under one owner
+(`-go`, `-python`, `-ruby`, `-javascript`) is ONE artefact in four wrappers**: count it once when you count
+coverage, and expect it to vanish once.
+
+**Instruments.** `compose/code/p71-sharded-farm/batch_meta.sh` → `p70-owner-axis/existence.sh`.
+
+---
+
+## Pattern P71-6 — "Two farm species, two opposite statistics, and neither detector degrades into the other"
+
+**The pass's headline.** A generated-content farm has **two** shapes, and this KB has now measured one of
+each:
+
+| | **Species A — the fleet that RAN ONCE** | **Species B — the factory that RUNS** |
+|---|---|---|
+| Example | `"skill suite derived from"` — **88 repos / 88 owners** | **`Alpha-Park`** — **2,116 repos / 1 owner** |
+| Repos per owner | **1.00** | **2,116** |
+| Top-2-owner share | **2.3 %** (the *best* score this KB has measured) | **100 %** |
+| Modal `pushed_at` share | **100.0 % on 2026-04-28** | **11.0 %**, over 33 dates |
+| Naming grammar | `r<NN>-<owner>-<repo>-<vertical>` | `genpark-<topic>-skill`, **2,026 of 2,116** |
+| Grant | **0 of 88 have one** | **mixed: 50 % truncated, 29 % appendix, 21 % complete** |
+| **Caught by** | **the DATE axis** | **the CONCENTRATION axis + naming grammar + 6 KB median size** |
+| **Invisible to** | concentration (`68-R6`) | the date axis |
+
+🔑🔑 **Calibration proves it is not a threshold problem.** Against this KB's own flat null (**modal date
+5.78 % over 813 slugs, 391 dates**), the date axis ranks **`apache` at 44.0 %** and **`Alpha-Park` at
+11.0 %** — **a software foundation scores four times more farm-like than a 2,026-repository generated-skill
+estate.** No threshold fixes that, because the axis is measuring the wrong thing for that species.
+
+**Recipe — always report BOTH axes, and say which species you were looking for.**
+1. **Cross-account synchrony:** modal `pushed_at` **calendar date** share across **distinct owners**.
+   Baseline ≈ 5.8 %. Species A sits at 100 %.
+2. **Intra-account volume:** `total_count` per owner × naming-grammar share × median repo size.
+   Species B: 2,116 repos, 96 % one grammar, **median 6 KB**.
+3. 🔴 **Never sort the sample.** `sort=updated` inflated the date share **9.1×** on `Alpha-Park`
+   and 5.2× on `aws-samples` and `Shopify` (`71-D3`) — **most on the account that most looked like the
+   answer.**
+4. 🔴 **Never count repository volume alone** (`70-D4`): it puts `aws-samples` (9,741) in the farm bucket and
+   leaves an 88-account factory out of it.
+
+**Instruments.** `compose/code/p71-sharded-farm/owner_date_axis.sh`, `naming_grammar.sh`,
+`p70-owner-axis/farm_census.sh`, `owner_concentration.sh`.
+
+---
+
+## Pattern P71-7 — "An error body is not an empty string: never test a `gh api` result for non-emptiness"
+
+**What pass 71 measured.** The individual re-probe tested `[ -n "$r" ]`. `gh api` returns an **HTTP 422 JSON
+body** — *"Validation Failed … the resources do not exist or you do not have permission"* — which is **not
+empty**. The instrument reported **8 of 26 slugs "RESOLVED INDIVIDUALLY"** when **none** had resolved. Caught
+only because `ls-remote` was then run over **all 26** and contradicted all eight — and the eight do not even
+agree with each other: `drakep/recall-relay` is **UNREACHABLE**, `mickeyzer/tariffsense` **EXISTS**.
+
+**Recipe.** Test the **parsed field** (`--jq '.items[0].full_name // empty'`) or the **exit code** — never the
+string. And when a batch channel is silent about a slug, **re-probe it on a different channel**: batch size
+must be a **speed** knob that cannot change a result.
+
+🔑 **Generalisation of `187-D3` (a false zero computed inside a success branch) to its mirror: a false
+POSITIVE computed from an error body.** Both come from reading the transport instead of the payload.
+
+---
+
+## Pattern P71-8 — "Your corpus cannot tell a row that RECOMMENDS from a row that WARNS"
+
+**What pass 71 measured.** `71-P1` predicted **zero** of the 839 published slugs would match the 88-account
+factory's naming grammar. It measured **2** — and **both are the hazard rows pass 70 published in order to
+warn about them**, marked `⛔ NO GRANT FILE` in their own licence cells.
+
+🔑 **Every slug-extracting instrument this KB owns — the spine check, the decay audit, the self-audit sample,
+the grant axis — reads a condemnation as part of the corpus the KB OFFERS.** The decay audit spends a probe
+asking whether a licence-laundering shard is still alive; the grant axis counts a deliberately-published
+"NO GRANT FILE" specimen as evidence the KB's own corpus is unlicensed.
+
+**Recipe.** Give the extractor a **polarity axis**: classify each row **endorsed / warned / described**, and
+**exclude warned rows from any "N % of our corpus" sentence.** 🔴 **And keep the definition narrow:** this
+pass's first marker set (`⛔|🔴|…`) returned **163 of 844 rows (19.5 %)** because in this KB `🔴` and `⛔` are
+**licence-cell FIELD VALUES**, not verdicts on the artefact. **The defensible count is 2** (`71-D1`).
+*"19.5 % of this KB's rows are warnings"* was one sentence from publication — **`70-D3`'s shape-framed-as-fault,
+reproduced one pass later in the measurement that was auditing it.**
