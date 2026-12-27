@@ -10,6 +10,62 @@ updated: 2026-12-27
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-27 — pass 73: the agent tier audited at the grant — an MIT licence that covers "the Metadata", a protocol repo that is a terms-of-use acceptance, and 3,627★ arriving in one week
+
+**Unit = repositories. Denominator BY REF `f7ad4c4` (`70-R0`): 1,857 distinct published slugs, 1,418 with a
+reachable grant.** Every grant below was **read from the bytes** on the **measured** default branch and
+normalised by `grant_fingerprint.py` (self-test 7/7, asserted pre-scan).
+
+**🥇 NEW THIS WEEK, grants read, not inferred:**
+
+| Agent | Grant, READ | ★ | Branch | Push |
+|---|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | ✅ **Apache-2.0 canonical** 11,358 B → `633e88218309` @ 8,383 | **3,627** | `main` | 2026-12-11 |
+| [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | ✅ **Apache-2.0 canonical** 11,357 B → `633e88218309` @ 8,383 | 577 | `main` | 2026-12-23 |
+| [bighadj22/Wocart](https://github.com/bighadj22/Wocart) | ✅ **Apache-2.0 canonical** 11,358 B → `633e88218309` @ 8,383 | 451 | `main` | 2026-12-24 |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0**, 11,348 B → 🔴 `e065c33824ef` @ 8,383 | 94 | `main` | 2026-12-16 |
+| [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) | ✅ **MIT canonical** 1,062 B at `LICENSE.md` → `56959050891f` @ 1,020 | **22,755** | 🔴 `master` | 2026-12-27 |
+| [alsk1992/CloddsBot](https://github.com/alsk1992/CloddsBot) | ✅ **MIT canonical** 1,065 B → `56959050891f` @ 1,020 | 3,203 | `main` | 2026-12-11 |
+| [feichanggege/ecommerce-visual-copywriting-skill](https://github.com/feichanggege/ecommerce-visual-copywriting-skill) | ✅ **MIT canonical** 1,096 B → `56959050891f` @ 1,020 | 1,958 | `main` | 2026-12-22 |
+| [nexscope-ai/eCommerce-Skills](https://github.com/nexscope-ai/eCommerce-Skills) | ✅ **MIT canonical** 1,067 B → `56959050891f` @ 1,020 | 1,943 | `main` | 2026-12-04 |
+| [sthamann/awesome-open-commerce](https://github.com/sthamann/awesome-open-commerce) | ✅ **MIT canonical** 1,129 B → `56959050891f` @ 1,020 | 492 | `main` | 2026-12-21 |
+| [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | ✅ **MIT canonical** 1,075 B → `56959050891f` @ 1,020 | 22 | `main` | 2026-12-15 |
+
+✅ **The MIT anchor held for a NINTH plane** — `56959050891f` @ 1,020 across raw **1,062 · 1,065 · 1,067 ·
+1,075 · 1,096 · 1,129** B, the entire spread being the copyright line. ✅ **Apache-2.0 anchor
+`633e88218309` @ 8,383 confirmed across raw 11,357 and 11,358.**
+
+**🔴🔴 THE AUDIT, and it lands on rows this KB already published:**
+
+- **`agentcentral-to/agent-central-mcp` ships an MIT licence in which every one of 7 occurrences of
+  "Software" is "Metadata" and "Software" appears ZERO times.** The grant conveys rights to *"the
+  Metadata"*; the repository is an **MCP server**. **Six checks pass it — GitHub's badge (MIT), the
+  filename, the raw size (1,069 B, inside the canonical range), this KB's own rows in two files, a badge
+  audit, and the normalised grant LENGTH (1,020 B = canonical, because *software* and *metadata* are both
+  eight characters). Only the fingerprint fails it.** → `Pattern P73-2`.
+- **`visa/trusted-agent-protocol` (229★) is not open source.** `LICENSE.md` is an **acceptance of the Visa
+  Developer Center Terms of Use** by the act of downloading. **Eight rows across four files of this KB, and
+  not one says so.** → `Pattern P73-5`.
+- **`Augmented-Nature/PubChem-MCP-Server` (49★): non-commercial only, redistribution strictly prohibited.**
+- **Five repositories whose licence body conveys NOTHING are published by this KB as MIT** —
+  `pudo-attic/opensanctions-kyb-graph-old` (two copyright lines, **GitHub's badge says MIT too**),
+  `NBrain-Studio/nbrain-gs1-pharma-supply-mena`, `shyampandey1104/erpnext-exim-export-import-customs`,
+  `virbahu/returns-forecaster`, `gpRabie/pawnshop_management` (**12 raw bytes: `License: MIT`**).
+- **`Alpha-Park/genpark-agent-context-dynamic-compressor-skill`**: pass 72's **ellipsis** grant, now located
+  inside this KB's own corpus — *"Permission is hereby granted, free of charge, to any person obtaining a
+  copy..."*, 123 B raw, **79 B normalised**.
+
+🔴 **`73-D4` — AND IT GOVERNS EVERY ABSENCE FIGURE THIS KB HAS PUBLISHED.** A parallel census records a
+dropped request as a licence absence: the 12-spelling set reported **446** absences against the 6-spelling
+**subset**'s **432**, which is impossible; **all 31 in the difference returned 200 on re-probe, 29 at the
+first spelling**, including `apache/superset`, `qdrant/qdrant` and `run-llama/llama_index`. ✅ **An absence
+is now published only after a retrying re-probe.** → `Pattern P73-4`.
+
+⚠️ **`vendure-ecommerce/vendure` stars remain UNREAD, fourth consecutive pass** (422 to `repo:`, live on
+`ls-remote`). **A dash, not a number from memory.** ⚠️ **`curl -sI` was NOT used: it returns the proxy's
+`200 Connection Established` then `403 Forbidden` on this session, and 403 is not non-existence** (`181-R1`).
+
+
 ## 2026-12-27 — pass 72: the agent tier read at the bytes — Apache-2.0 breaks MIT's six-plane streak, and a `LICENSE` whose grant sentence ends in an ellipsis
 
 **What is new this week in the AGENT tier.** All grants **read from the bytes** on the **measured**

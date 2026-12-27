@@ -1,0 +1,6 @@
+
+
+Copyright (c) 2021 konfidas GmbH
+
+This project does not follow any standard license. In case you would like to use this software or parts of it, please contact nt@konfidas.de for further details.
+

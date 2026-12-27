@@ -3577,3 +3577,39 @@ every platform record (1) hosted-by-you vs hosted-by-them, (2) the grant **read 
 MEASURED default branch**, (3) whether a **second file** carves anything out (`ENTERPRISE-LICENSE.md`,
 `COPYRIGHT`, VCL) — **2 of 7 here are** — and (4) **the probe's spelling set, case included**, because a
 case-sensitive probe turned the largest GPL platform in retail into a licence-free one.
+
+## Added 2026-12-27 (pass 73) — the platform tier's licence re-read on the MEASURED branch at TWELVE spellings
+
+> Pass 72 read this tier at **six** spellings, all uppercase-initial, and published **WooCommerce** — the
+> largest GPL platform in retail — as grant-less (`72-D1`). This pass re-ran it at **twelve spellings, both
+> cases, on the measured default branch**, and the repair found a **larger** specimen than WooCommerce.
+
+| Platform | Repo | Grant, READ FROM THE BYTES | ★ | Branch | Spelling | What a studio is exposed by |
+|---|---|---|---|---|---|---|
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴🔴 **GNU GPL v3** — 35,149 B → `96565667858d` @ **29,003** | **42,545★** | 🔴 **`develop`** | 🔴 **`license.txt`** | ⛔ **THE BIGGEST LICENCE ERROR IN THE RETAIL TRADE PRESS THIS PASS FOUND.** A 2026 retail-ERP comparison states ERPNext is *"100% open-source (MIT License)"*. **It is GPL-3.0, read from the bytes.** 🔑 **It needed BOTH of pass 72's probe errors to hide: lowercase spelling AND a non-`main` default branch.** **Copyleft — do not vendor into a proprietary client deliverable. An agent layer that calls it over HTTP is a different question from one that links it.** |
+| **ERPNext — Lending** | [frappe/lending](https://github.com/frappe/lending) | 🔴 **GPL v3, BYTE-IDENTICAL to ERPNext's** (same md5, 35,149 B) | — | `develop` | `license.txt` | Consumer-credit module. **One grant file governs the family.** |
+| **India Compliance** | [resilient-tech/india-compliance](https://github.com/resilient-tech/india-compliance) | 🔴 **GPL v3, BYTE-IDENTICAL** (35,149 B → `96565667858d`) | — | `develop` | `license.txt` | **GST and e-invoicing for India.** 🔑 **The APAC compliance layer of the ERPNext stack is copyleft, and a regional engagement inherits that with the module.** |
+| **POSNext** | [BrainWise-DEV/POSNext](https://github.com/BrainWise-DEV/POSNext) | **GPL-family** — `a36ebfd50559` @ **28,315** (23 repositories share this grant) | — | measured | 🔴 lowercase | Point-of-sale on the Frappe stack. **Also invisible to a 6-spelling probe.** |
+| **POS Awesome** | [ucraft-com/POS-Awesome](https://github.com/ucraft-com/POS-Awesome) | read at a **lowercase** spelling this pass | — | measured | 🔴 lowercase | Frappe/ERPNext POS front end. |
+| **WooCommerce** | [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-family** — 19,288 B at lowercase **`license.txt`** | 10,649★ | 🔴 **`trunk`** | 🔴 **`license.txt`** | `72-D1`'s original specimen, **re-confirmed this pass as the 12-spelling positive control, asserted BEFORE any zero was believed** (`69-D2`). |
+| **PrestaShop** | [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | ⚠️ **A REFERRAL, not a grant** — `LICENSE.md`, 383 B, normalised **325 B**: *"PrestaShop Core is licensed under OSL-3.0 and PrestaShop Modules are licensed under AFL-3.0. Please read /docs/licenses/LICENSE.txt for details."* | **9,308★** | `main` | `LICENSE.md` | 🔑 **`Pattern P71-2` at platform scale: the root licence file names TWO licences and governs with NEITHER.** **Core and modules are licensed differently** — a studio shipping a custom module and a core patch is in two licence regimes at once. **Read `/docs/licenses/`, not the root file.** |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-family**, 43,529 B → `0ab022b207e0` @ 35,803 | 56,708★ | 🔴 **`20.0`** | `LICENSE` | Branch re-measured this pass: still **`20.0`**, still not `main`. ⚠️ Defers to a separate **`COPYRIGHT`** file (`Pattern P71-2`). |
+| **Medusa** | [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT + carve-out**, 1,402 B → `71dc42c48867` @ **1,119** | 37,935★ | 🔴 **`develop`** | `LICENSE` | Branch re-measured: **`develop`**. The 99-byte surplus over canonical MIT is the **Enterprise Edition carve-out preamble**. |
+
+📌 **THE DELIVERABLE FOR WEEK ONE, now with a fourth item that pass 72 could not have written.** For every
+platform record: **(1)** hosted-by-you vs hosted-by-them; **(2)** the grant **read from the bytes on the
+MEASURED default branch** — **4 of the 9 above do not default to `main`** (`develop`, `trunk`, `20.0`,
+`develop`); **(3)** whether a **second file** carves anything out or governs instead — **PrestaShop, Odoo
+and Medusa all do**; and **(4) 🆕 whether the grant COVERS THE THING YOU ARE SHIPPING.** Item 4 exists
+because this pass found an MIT licence whose every noun had been changed from *Software* to *Metadata*
+while **normalising to exactly the canonical MIT length** — so a studio checking the badge, the filename,
+the raw size **and the normalised grant length** would have seen canonical MIT and been wrong
+(`agentcentral-to/agent-central-mcp`; see `intel/trends.md` pass 73 §2).
+
+🔑 **AND THE PROBE'S SPELLING SET, CASE INCLUDED, IS PART OF THE DELIVERABLE.** Measured this pass over
+**1,833** live repositories: the twelve-spelling both-case set finds a grant for **17** repositories that
+pass 72's sealed six-spelling case-sensitive set reports as grant-less — **and the biggest of the 17 is a
+42,545★ ERP.** The spellings that actually won where the uppercase set failed: **`license.txt` (13 repos)**
+and **`license` (4)**. ⚠️ **Lowercase `licence`, lowercase `copying`, `license.md` and `LICENSE-APACHE` won
+NOTHING in 1,833 repositories — so the honest minimum set is the four uppercase spellings plus
+`license.txt`, `license` and `COPYING`, and the other five are cheap insurance rather than measured yield.**

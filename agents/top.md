@@ -5466,3 +5466,63 @@ non-commerce `genpark-*` repositories drawn by stride in code, **81 (81.0 %) car
   out-of-corpus control (`facebook/react`, 1,088 B).
 - 🆕 **A SECOND anchor is recorded this pass:** canonical **Apache-2.0** is `633e88218309` @ **8,383**,
   reproduced across **8 artefacts and 4 distinct raw sizes** (10,947 · 11,342 · 11,357 · 11,358 B).
+
+## Added 2026-12-27 (pass 73) — the agent tier read at the grant, not the badge: twelve rows whose licence body was fetched this pass
+
+> **Every row below has its grant READ FROM THE BYTES** on its **measured** default branch, normalised by
+> `compose/code/p65-right-to-repair/grant_fingerprint.py` (self-test **7/7**, asserted before the corpus),
+> and reported as `fingerprint @ normalised-length`. Stars and push dates come from batched `repo:` queries
+> on `search/repositories`; **where the channel refuses, the cell is a dash, never a number from memory**
+> (`72-G3`). 🔴 **`curl -sI` was NOT used** — it returns the proxy's `200 Connection Established` followed
+> by `403 Forbidden` for github.com on this session (`181-R1`, re-probed at seal time), and **403 is not
+> non-existence**.
+
+### The arrivals — agentic-commerce agent kits, grants read
+
+| Agent | Grant, READ | ★ | Branch | Last push | What it is |
+|---|---|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | ✅ **Apache-2.0 canonical** — 11,358 B → `633e88218309` @ **8,383** | **3,627** | `main` | 2026-12-11 | 🥇 **The largest agent-tier arrival this KB has recorded.** Reference blueprint for shopping and merchant agents, with worked examples across retail, commerce, telecom and entertainment. ⚠️ **Trade trackers reported 555★ and 2,518★ for this repository in the same week; both are stale — 3,627 is read.** |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — 11,348 B → 🔴 **`e065c33824ef`** @ **8,383** | 94 | `main` | 2026-12-16 | Reference implementation of **ACP + UCP** with checkout negotiation under merchant control; Docker Compose, sample catalogue, protocol-activity panels. 🔑 **Its fingerprint differs from canonical Apache-2.0 at the SAME normalised length: the whole difference is `"[]"` → `"{}"` in the appendix** (see `intel/trends.md` pass 73 §3). ⚠️ **`72-G4` reproduced: the SAMPLE-DATA licence beside it is still unread.** |
+| [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | ✅ **Apache-2.0 canonical** — 11,357 B → `633e88218309` @ 8,383 | **577** | `main` | 2026-12-23 | Agent-to-agent payments extension (x402) from Google's agentic-commerce org. **Apache, with its express patent grant — the institution pattern `70-R4` predicts.** |
+| [bighadj22/Wocart](https://github.com/bighadj22/Wocart) | ✅ **Apache-2.0 canonical** — 11,358 B → `633e88218309` @ 8,383 | 451 | `main` | 2026-12-24 | Agent-facing cart/commerce tooling. One of only **two** non-institutional Apache rows in this batch. |
+| [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) | ✅ **MIT canonical** — 1,062 B at **`LICENSE.md`** → `56959050891f` @ 1,020 | **22,755** | `master` | 2026-12-27 | MCP server over Apify's scraping actors — the **price/catalogue-ingestion** leg of a retail agent. 🔴 **Note the branch (`master`) and the spelling (`LICENSE.md`): a `main` + `LICENSE` probe finds neither.** |
+| [sthamann/awesome-open-commerce](https://github.com/sthamann/awesome-open-commerce) | ✅ **MIT canonical** — 1,129 B → `56959050891f` @ 1,020 | 492 | `main` | 2026-12-21 | Curated index of open commerce projects. **Useful as a discovery seed, not as evidence** — a listicle's licence column is the thing this KB has refuted four passes running. |
+| [nexscope-ai/eCommerce-Skills](https://github.com/nexscope-ai/eCommerce-Skills) | ✅ **MIT canonical** — 1,067 B → `56959050891f` @ 1,020 | 1,943 | `main` | 2026-12-04 | Packaged e-commerce agent skills. |
+| [feichanggege/ecommerce-visual-copywriting-skill](https://github.com/feichanggege/ecommerce-visual-copywriting-skill) | ✅ **MIT canonical** — 1,096 B → `56959050891f` @ 1,020 | 1,958 | `main` | 2026-12-22 | Product-imagery and copy generation as an agent skill. |
+| [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | ✅ **MIT canonical** — 1,075 B → `56959050891f` @ 1,020 | 22 | `main` | 2026-12-15 | MCP server for **SHOPLINE**, the APAC/SEA storefront platform. 🔑 **The only APAC-platform agent connector in this tier.** |
+| [alsk1992/CloddsBot](https://github.com/alsk1992/CloddsBot) | ✅ **MIT canonical** — 1,065 B → `56959050891f` @ 1,020 | 3,203 | `main` | 2026-12-11 | Conversational shopping bot. |
+
+✅ **THE MIT ANCHOR DID NOT MOVE FOR A NINTH PLANE** — `56959050891f` @ 1,020 across raw **1,062 · 1,065 ·
+1,067 · 1,075 · 1,096 · 1,129** B in this batch alone, every byte of the spread being the copyright line.
+✅ **The Apache-2.0 anchor `633e88218309` @ 8,383 is confirmed across raw 11,357 and 11,358 B.**
+
+### 🔴 THE AUDIT ROWS — repositories this KB already publishes whose grant does NOT say what the badge says
+
+| Agent | Badge | Grant, READ FROM THE BYTES | ★ | What a studio must know |
+|---|---|---|---|---|
+| [agentcentral-to/agent-central-mcp](https://github.com/agentcentral-to/agent-central-mcp) | **MIT** (GitHub) · **MIT** (this KB, 2 files) | 🔴🔴 **`473b6f26042d` @ 1,020** — an MIT licence in which **every one of 7 occurrences of "Software" is "Metadata"** and **"Software" appears ZERO times** | 7 | ⛔ **THE GRANT DOES NOT COVER THE SOFTWARE.** It conveys rights to *"the Metadata"*. This is an **MCP server**; its code is not metadata. **Badge, filename, raw size (1,069 B, inside the canonical range), this KB's own rows, GitHub's classifier AND the normalised length (1,020 = canonical) all pass it. Only the fingerprint fails it.** → `Pattern P73-2`. |
+| [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) | `NOASSERTION` | ⛔ **NOT AN OPEN-SOURCE LICENCE** — `LICENSE.md`, 398 B, normalised **398 B**: *"By using, downloading, or installing this code, you agree to the terms and conditions contained in the Visa Developer Center Terms of Use… If you do not agree to such terms, do not download, use or install this code."* | **229** | ⛔ **Cloning it is acceptance of Visa's Developer Center Terms.** It sits in **eight rows across four files of this KB and not one of them says so.** `NOASSERTION` reads as *unclassified*; it is not. |
+| [Augmented-Nature/PubChem-MCP-Server](https://github.com/Augmented-Nature/PubChem-MCP-Server) | `NOASSERTION` | ⛔ **RESERVED** — 383 B, normalised 343 B: *"view and use… for personal, non-commercial purposes only. Redistribution, sublicensing, modification, or commercial use… is strictly prohibited without prior written permission."* | 49 | ⛔ **Not usable in a client deliverable at any price.** |
+| [Alpha-Park/genpark-agent-context-dynamic-compressor-skill](https://github.com/Alpha-Park/genpark-agent-context-dynamic-compressor-skill) | `NOASSERTION` | 🔴 **VACUOUS** — 123 B raw, normalised **79 B**: the grant sentence ends in a literal **ellipsis** — *"Permission is hereby granted, free of charge, to any person obtaining a copy..."* | 0 | **Pass 72's ellipsis specimen, now located INSIDE this KB's own published corpus.** Holder `GenPark AI`. |
+| [NBrain-Studio/nbrain-gs1-pharma-supply-mena](https://github.com/NBrain-Studio/nbrain-gs1-pharma-supply-mena) | `NOASSERTION` · **MIT in this KB** | 🔴 **VACUOUS — normalised 0 B.** `MIT License` plus a copyright line, 115 B raw. **No grant text of any kind.** | 0 | **This KB says MIT in `agents/top.md` and `agents/trending.md`. Nothing conveys.** |
+
+### Corrections and limits for this section
+
+- 🔴 **`73-D4`, and it governs every "no licence" figure this KB has ever published:** a parallel licence
+  census **records a dropped request as a licence absence**. The 12-spelling set (at `-P 12`) reported
+  **446** absences while the **six**-spelling set — a strict **subset** of those spellings, same population
+  — reported **432**. All **31** in the impossible difference returned **200** on a serial re-probe,
+  **29 at the first spelling**, and they include `apache/superset`, `qdrant/qdrant`, `run-llama/llama_index`
+  and `matomo-org/matomo`. ✅ **An absence is now published only after a retrying re-probe.**
+- 🔴 **`73-D3`: the species classifier in this pass's own code was wrong on 11 of 19 verdicts (57.9 %)**
+  before it was corrected, and it was caught by cross-reading the generated table against a hand-read
+  (`70-R5`, fifth consecutive pass). **Both partitions are published; v1 is kept unpatched.**
+- ⚠️ **`73-G3` — `vendure-ecommerce/vendure`'s stars and push date remain UNREAD** (`71-G3` reproduced,
+  **fourth** consecutive pass: **422** to `repo:` while `ls-remote` returns `refs/heads/master`).
+  **A dash, not a number from memory.**
+- 🔴 **`search/repositories` is PERMISSION-SCOPED on this session and its refusal message is a disjunction.**
+  `repo:facebook/Ax` returns **422** — *"cannot be searched either because the resources do not exist **or
+  you do not have permission to view them**"* — while `ls-remote` returns **exit 0**. The same holds for
+  `pytorch/torchrec`, `great-expectations/great_expectations`, `xuri/excelize` and `ever-co/ever-gauzy`.
+  **Five repositories this KB publishes are search-refused, not absent.** A control (`gmilano/pass30-negative-control-abc`)
+  is 422 **and** `ls-remote` 128, so the pair discriminates.

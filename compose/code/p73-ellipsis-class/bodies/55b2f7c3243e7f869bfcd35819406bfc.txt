@@ -1,0 +1,7 @@
+Data licence
+
+Licence: Public domain (US Government work, 17 USC 105)
+
+Attribution: Source: U.S. Customs and Border Protection, CROSS rulings (US Government work, public domain).
+
+The sample files in this repository are an extract of the dataset; the licence above applies to them.

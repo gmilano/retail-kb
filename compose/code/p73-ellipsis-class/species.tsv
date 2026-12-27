@@ -1,0 +1,50 @@
+slug	norm	species	evidence	markers
+IABTechLab/AAMP	0	VACUOUS	-	 res=0 ref=0
+NBrain-Studio/nbrain-gs1-pharma-supply-mena	0	VACUOUS	-	 res=0 ref=0
+TomLent1/GHScrunch	0	VACUOUS	-	 res=0 ref=0
+gpRabie/pawnshop_management	0	VACUOUS	-	 res=0 ref=0
+konfidas/TTC	0	RESERVED	does not follow any standard licen[cs]e	 res=1 ref=0
+pudo-attic/opensanctions-kyb-graph-old	0	VACUOUS	-	 res=0 ref=0
+shyampandey1104/erpnext-exim-export-import-customs	0	VACUOUS	-	 res=0 ref=0
+virbahu/returns-forecaster	0	VACUOUS	-	 res=0 ref=0
+maraneta/GHS	6	VACUOUS	-	 res=0 ref=0
+dppa-as/dppa-digital-product-passport	9	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+QizhiSu/fcmsafety	10	REFERRAL	^YEAR:	 res=0 ref=2
+Reyanda/uknpm	10	REFERRAL	^YEAR:	 res=0 ref=2
+USEPA/CompTox-ToxCast-tcpl	10	REFERRAL	^YEAR:	 res=0 ref=2
+WangLabCSU/faers	10	REFERRAL	^YEAR:	 res=0 ref=2
+datazoompuc/datazoom.amazonia	10	REFERRAL	^YEAR:	 res=0 ref=2
+epinotes/injurymatrix	10	REFERRAL	^YEAR:	 res=0 ref=2
+jherbykyle/textileCrystR	10	REFERRAL	^YEAR:	 res=0 ref=2
+nemirsky/fieldRel	10	REFERRAL	^YEAR:	 res=0 ref=2
+terminological/arear	10	REFERRAL	^YEAR:	 res=0 ref=2
+openfoodfacts/openfoodfacts-python	16	REFERRAL	LICENSES/	 res=0 ref=1
+ejosterberg/opensalestax-medusa	51	REFERRAL	SPDX-License-Identifier	 res=0 ref=2
+kintlora/kintlora-for-woocommerce	58	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+Alpha-Park/genpark-agent-context-dynamic-compressor-skill	79	VACUOUS	-	 res=0 ref=0
+DEFRA/epr-backend	95	VACUOUS	-	 res=0 ref=0
+DEFRA/epr-frontend	95	VACUOUS	-	 res=0 ref=0
+DEFRA/epr-packaging-data-archive	95	VACUOUS	-	 res=0 ref=0
+eu-digital-identity-wallet/av-doc-technical-specification	141	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+w3c/wcag	152	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=1
+louisaxel-ambroise/epcis	183	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+uber/causalml	183	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+walmartlabs/gozer	183	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+stateset/stateset-icommerce	199	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+adminglobalcostdata/us-cbp-customs-rulings	209	VACUOUS	-	 res=0 ref=0
+techtemplemy/mcp-myinvois	220	VACUOUS	-	 res=0 ref=0
+xiongchiamiov/ifixit-repairability-scores	220	VACUOUS	-	 res=0 ref=0
+elastic/elasticsearch	230	VACUOUS	-	 res=0 ref=0
+Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill	241	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+DoubleH10/zatca-mcp	241	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+shyampandey1104/frappe-ecommerce-returns-reverse-logistics	280	VACUOUS	-	 res=0 ref=0
+mhsu2112/reg-mystery-shopper	302	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=2
+gflohr/e-invoice-eu	316	VACUOUS	-	 res=0 ref=0
+PrestaShop/PrestaShop	325	REFERRAL	LICENSES/	 res=0 ref=3
+Augmented-Nature/PubChem-MCP-Server	343	RESERVED	strictly prohibited	 res=2 ref=0
+phax/phoss-smp	344	REFERRAL	https?://\S*(licen[cs]e|creativecommons|gnu\.o	 res=0 ref=3
+torvalds/linux	353	REFERRAL	SPDX-License-Identifier	 res=0 ref=2
+my788525/us-tenant-statutes-2026	368	VACUOUS	-	 res=0 ref=0
+sachindaluja/neiss-analyze	372	RESERVED	all rights reserved	 res=3 ref=0
+visa/trusted-agent-protocol	398	RESERVED	you agree to the terms and conditions	 res=1 ref=1
+Albabit/MixMyCloud	399	RESERVED	all rights reserved	 res=3 ref=0

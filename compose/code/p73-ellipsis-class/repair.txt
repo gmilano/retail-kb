@@ -1,0 +1,17 @@
+BrainWise-DEV/POSNext
+ERPGulf/myinvois
+MentionNetwork/awesome-agentic-commerce
+SAT-CFDI/python-satcfdi
+aerele/gurukrupa_erpnext
+fiskaly/fiskaly-sdk-php
+frappe/erpnext
+frappe/hrms
+frappe/lending
+gpRabie/pawnshop_management
+muhashi/health-star-rating
+openforis/sepal
+rdkit/rdkit
+resilient-tech/india-compliance
+sara-lai/awesome-jewelry-tech
+ucraft-com/POS-Awesome
+woocommerce/woocommerce

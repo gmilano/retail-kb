@@ -16835,3 +16835,242 @@ law has not arrived — so the differentiated work is assurance, not integration
 - ✅ **Zero outward actions — 40th consecutive pass.** `152-R0` **DECLINED a 40th time**, recorded as a
   refusal and not an oversight, **including on a 136-repository series shipping 83 incomplete grants and on
   four repositories whose grant sentence ends in an ellipsis.**
+
+## Market size — pass 73 addendum: the APAC gap closes on THREE named houses, and the same vendor's own two surveys put LATAM 2–10× above APAC on the identical act
+
+🔴 **Every figure in this addendum is SECONDARY-SOURCED.** `WebFetch` is unavailable for every non-GitHub
+host (**49th pass**) and **no primary instrument or survey PDF was read** (`66-R9`, **8th** pass). Sources
+are consultancy reports, vendor surveys and trade press, **each named, with its sample and year attached**
+so a reader can weigh it. Where two houses disagree, **the range is published and the reconciliation is
+owed**.
+
+| Figure | Value | House, sample, year | Observed or modelled |
+|---|---|---|---|
+| Consumers using AI for shopping in the past 3 months — **China** | **80 %** | **McKinsey**, ~21,000 consumers, 11 markets, June 2026 | Observed (self-report) |
+| Same — **India** | **76 %** | McKinsey, same survey | Observed (self-report) |
+| Same — **global average** | **53 %** | McKinsey, same survey | Observed (self-report) |
+| Indian AI users who trust AI chat/search tools | **87 %** (vs **74 %** US) | McKinsey, same survey | Observed (self-report) |
+| Would let an AI agent **pay without approval** — **India** | **20 %** | **Visa**, *Holiday Spending Shift*, **3,144** respondents AU/IN/JP, Dec 2026 | Observed (self-report) |
+| Same — **Australia** | **5 %** | Visa, same survey | Observed |
+| Same — **Japan** | **4 %** | Visa, same survey | Observed |
+| Comfort using AI for holiday shopping — IN / AU / JP | **68 % / 24 % / 19 %** | Visa, same survey | Observed |
+| Indian consumers "embracing AI-led shopping" | **94 %** ⚠️ | **Accenture** *Consumer Pulse*, 25,590 consumers / 16 countries, **>7,000** from AU, Greater China, IN, JP, 2026 | Observed |
+| Indian consumers wanting agents to shop for their "idealised selves" | **70 %** ⚠️ | Accenture, **same coverage of the same report** | Observed |
+| US retail-site AI traffic, Cyber Monday 2026 | **+91 % YoY** | **Adobe** | Observed (measurement vendor) |
+| Retail executives expecting agentic-AI adoption within 12–24 months | **68 %** of **330** | **Deloitte** | Stated intent |
+| Retail executives who would grant an agent **full autonomy over financial transactions** | **6 %** of **135** | **EY** | Stated intent |
+| European retailers using or testing AI in marketing/e-commerce | **95 %**, with **5 %** reporting scalable ROI | **Retail Economics** (via trade press) | Observed |
+| European retailers at "established or embedded" AI maturity | **under 30 %** of **36** | **McKinsey**, March 2026 | Observed |
+| Share of European retail AI investment in the **commercial** domain | **15 %** | McKinsey, same study | Observed |
+
+⚠️ **THE ACCENTURE CELL CONTRADICTS ITSELF IN ONE ARTICLE.** 94 % "embrace AI-led shopping" and 70 % "want
+agents to shop for their idealised selves" are presented as findings of the same report in the same
+coverage. **They measure different things and neither was read at source.** Published as a pair, with the
+discrepancy named, rather than as one number.
+
+🥇🥇 **THE CROSS-REGION FINDING, AND IT IS THE SAME HOUSE ASKING THE SAME QUESTION.** Pass 72 recorded
+**Visa's five-country LATAM survey** (AR/BR/CO/DO/MX): **39–52 % would let an agent pay**. This pass
+records **Visa's three-country APAC survey**: **India 20 %, Australia 5 %, Japan 4 %**. 🔑 **One vendor, one
+act — letting an agent pay without approval — and LATAM runs 2× India, 8× Australia and 10× Japan.**
+⚠️ **The two surveys have different field dates, samples (5 countries vs 3,144 respondents in 3) and
+possibly different question wording, none of which was obtained, so the comparison is DIRECTIONAL and the
+reconciliation is owed** (`73-G6`). **But the direction survives any plausible wording difference at a 10×
+spread, and it inverts the default assumption that APAC leads on payments innovation.**
+
+⚠️ **`72-G9` IS NOT CLOSED AND IS NOW JOINED BY A SECOND SPREAD.** Visa **39–52 %** against Global Payments
+**21 %** on LATAM remains unreconciled; the new APAC figures add Accenture's **94 %** against Visa's **20 %**
+for the same country in the same year. **Both ranges are published; neither sample methodology was obtained.**
+
+## Opportunities by region — pass 73 (2026-12-27): every region now carries a named 2026 figure, and the constraint has moved from DATA to the LICENCE OF WHAT YOU BUILD ON
+
+### North America
+
+**Where the money is.** US retail-site AI traffic was **+91 % YoY on Cyber Monday 2026** (Adobe) and
+**AI-referred traffic grew 393 % YoY in Q1 2026** with a further **~130 %** forecast across the 2026 holiday
+season (trade press, single-source, directional). **Deloitte: 68 % of 330 retail executives expect agentic
+AI across key operational activities within 12–24 months.** Adoption surveys put **89 % of retailers using
+or testing AI** but **only 33 % of online stores at full implementation** — the gap, not the headline, is
+the engagement.
+
+**What is actually bought.** Most North American retailers use AI for **marketing (70 %)**, **digital
+commerce (56 %)** and **merchandising and pricing (54 %)**. **Walmart, Amazon and Target** lead on
+merchandising and supply-chain ML; **Google** (Vertex AI, Recommendations AI) and **Salesforce** (Einstein,
+Commerce Cloud) are the named vendor layer.
+
+**The regulatory shape, and it is a patchwork.** ⚠️ *All dates below are from law-firm alerts and
+compliance vendors; no primary instrument was read (`66-R9`).* **Thirty-eight states adopted or enacted
+roughly one hundred AI-specific measures in 2025 alone.** Named 2026 instruments: the **Colorado AI Act**
+(effective **30 June 2026**, broad high-risk and employment scope), **California SB 942** and **Texas
+HB 149** (both **1 January 2026**). The **FTC** has signalled interest in how **algorithmic ranking affects
+third-party sellers on retail marketplaces**.
+
+🔑 **THE OPPORTUNITY, PLACED.** This is the region where **agentic checkout is being built, not debated** —
+and where **6 % of 135 executives (EY) would grant an agent full autonomy over financial transactions.**
+**The product is the guardrail, not the agent.** A studio that arrives with a **conformance-tested**
+implementation (`Universal-Commerce-Protocol/conformance`: 979 tests, 71 files quoting the spec's MUSTs,
+Apache-2.0) holds something **29 stars' worth of the industry** has bothered to obtain. 🔴 **And the licence
+audit lands here hardest: `visa/trusted-agent-protocol` is a US payment network's protocol repository whose
+`LICENSE.md` is the Visa Developer Center Terms of Use, not an open-source licence.** A North American
+engagement that vendors it has accepted those terms by cloning.
+
+### EMEA
+
+**Where the money is.** **Retail Economics: 95 % of European retailers use or test AI in marketing and
+e-commerce, and 5 % report scalable ROI** — a 19:1 ratio between activity and return, the widest of any
+region in this file. **McKinsey (March 2026, 36 European retailers): fewer than 30 % at established or
+embedded AI maturity, and only 15 % of AI investment sits in the commercial domain.** Named programme:
+**John Lewis**, investing in AI within an **£800 m** transformation.
+
+**The regulatory shape.** ⚠️ *Law-firm and consultancy sourced; the instrument itself was not read.* The
+**EU AI Act** is the driver: **transparency duties for AI-generated and AI-manipulated content from August
+2026**, which bites directly on **virtual models, AI-generated advertising and customer-facing retail AI**.
+**GDPR applies on top.** ⚠️ **Sources disagree on timing — the European Commission is reported to be
+considering delaying elements — so the August 2026 date is published as contested, not settled.**
+
+🔑 **THE OPPORTUNITY, PLACED.** EMEA's constraint is **neither data nor regulation but the 19:1 gap between
+testing and return** — this is a region that has already bought the pilots. **Sell the second phase.** 🆕
+**And EMEA is where this pass's licence findings have the most to grip:** the region's public-sector retail
+data estate publishes under **OGL v3** (`DEFRA/epr-*`, read from the bytes this pass — the grant is a
+**referral** to the National Archives, not a licence text, and a probe that demands a licence body records
+it as absent), the **EU age-verification technical specification**
+(`eu-digital-identity-wallet/av-doc-technical-specification`) is **CC BY 4.0 by referral**, and
+**PrestaShop — a 9,308★ European platform — licenses its core under OSL-3.0 and its modules under AFL-3.0
+from a root file that governs with neither.** **A European engagement needs the licence map before the
+architecture diagram.**
+
+### APAC
+
+🆕 **`72-G8` IS CLOSED. Singapore no longer stands in for APAC, and the region's figures are country-named
+for the first time in this KB.** Four consecutive passes carried that gap.
+
+**Where the money is.** **China leads the world on consumer AI-shopping use at 80 % in the past three
+months; India is second at 76 %, against a 53 % global average** (McKinsey, ~21,000 consumers, 11 markets,
+June 2026). **Indian AI users trust AI chat and search tools at 87 %, against 74 % in the US.** Accenture's
+*Consumer Pulse* (25,590 consumers, 16 countries, **over 7,000 from Australia, Greater China, India and
+Japan**) reports **94 %** of Indian consumers embracing AI-led shopping ⚠️ **against 70 % on a different
+question in the same coverage**. India is separately described as APAC's fastest-growing AI market at a
+**38.9 % CAGR**, with the region's adoption *breadth* extraordinary and its *depth* shallow.
+
+🔑 **AND THE CEILING IS AT THE CHECKOUT, SHARPLY.** Visa's *Holiday Spending Shift* (**3,144** respondents,
+AU/IN/JP, December 2026): **would let an AI agent pay without approval — India 20 %, Australia 5 %,
+Japan 4 %.** Comfort using AI for holiday shopping at all: **India 68 %, Australia 24 %, Japan 19 %.**
+**The gap between "I use AI to shop" (80 %/76 %) and "I would let it pay" (20 %/5 %/4 %) is the widest
+discovery-to-transaction gap in this entire market map.**
+
+**The regulatory shape, now country-named.** ⚠️ *All of it from compliance-vendor and law-firm digests;
+sources disagree on several dates and none was verified against the instrument (`66-R9`).*
+- **China — the most binding regime.** Layered rules over algorithms, deep synthesis and generative AI;
+  **every public-facing generative AI service must complete a security assessment and algorithm filing with
+  the Cyberspace Administration of China before launch**, with **more than 550 generative AI services filed
+  by mid-2026**.
+- **Japan — soft law.** The **AI Promotion Act** is the first AI-specific statute and is **a fundamental law
+  with no penalties**; a retailer is judged mainly on **APPI** compliance and voluntary guideline alignment.
+- **Australia — in between and moving.** ⚠️ **Sources conflict:** one reports consultation on **mandatory
+  guardrails for high-risk AI**; another reports **no standalone AI law**, with the **Guidance for AI
+  Adoption** replacing the Voluntary AI Safety Standard in **October 2025**. A **Privacy Act automated-
+  decision-making transparency duty** is given an enforcement date of **10 December 2026**.
+- **India — innovation-first by declaration.** Explicitly declining heavy regulation; data protection is the
+  binding mechanism, with **substantive obligations reportedly deferred to May 2027**.
+
+🔑 **THE OPPORTUNITY, PLACED.** **APAC buys discovery and refuses the wallet** — so the sellable product is
+**the approval step**: an agent that assembles the basket and hands a human the pay button. **4 % in Japan
+is not a market for autonomous checkout and 68 % comfort in India is a market for assisted checkout.**
+🆕 **And the open-source substrate for an Indian engagement is COPYLEFT and the licence file is hidden
+twice over:** `resilient-tech/india-compliance` — GST and e-invoicing on ERPNext — is **GPL-3.0, read from
+the bytes, byte-identical to ERPNext's own licence, on branch `develop`, at lowercase `license.txt`**.
+**`ERPGulf/myinvois`** (Malaysian e-invoicing) and **`asgard-ai-platform/mcp-shopline`** (an MCP connector
+for the APAC storefront platform SHOPLINE, **MIT canonical**, read this pass) are the permissive
+alternatives. **The region's compliance layer and its licence regime are one decision.**
+
+### LATAM
+
+**Where the money is** (carried from pass 72, where the gap was closed on four houses, and **re-read this
+pass against APAC**). **Visa**, five-country survey (AR/BR/CO/DO/MX): **80–85 % would let an agent compare
+prices; 39–52 % would let it pay.** **Global Payments: 21 % would let it pay** ⚠️ — a **2.5× spread**
+between two 2026 vendor surveys, **still unreconciled** (`72-G9`). A **VTEX**-cited report puts Brazilian
+willingness at **39 % → 72 % YoY**; **AMVO** puts Mexican e-commerce at **MXN 941 bn, +19.2 %, 77.2 m
+buyers**. Named first transactions: **Mexico's first agentic payment (Getnet + Neivor + Mastercard, June
+2026)** and **Visa's three Brazilian pilots (Livelo, Getnet, Cluster)**.
+
+**The regulatory shape.** ⚠️ *Law-firm digests; several timelines conflict and none was verified at source.*
+- **Brazil — the bill is still pending.** **AI Bill 2338/2023** passed the Senate in December 2024 and sits
+  with a special committee in the Chamber of Deputies; one source expects it to **slide to 2027**. Existing
+  law already applies regardless: **LGPD, the Consumer Defence Code and the Marco Civil da Internet.**
+  **Banco Central do Brasil: no formal AI rules before end-2026.**
+- 🆕 **Brazil — and the most directly RETAIL-relevant regulatory thread in any region of this file.**
+  **CADE opened an investigation into algorithmic pricing software in the fuel retail sector in late 2024**,
+  and a bill would **require disclosure of algorithmic pricing and ban profile-based pricing for essential
+  goods.** 🔑 **No other region in this map has a competition authority already inside a retail pricing
+  algorithm.**
+- **Mexico — sources disagree on what binds.** One reports **2026 amendments already enacted as the first
+  concrete binding obligations**; another reports **no federal AI law**, with a risk-based AI regime
+  **proposed within the private-sector data protection law in February 2026**.
+
+🔑 **THE OPPORTUNITY, PLACED, AND IT IS NOW A COMPARATIVE ONE.** **LATAM is the region most willing to let
+an agent pay — 2× India, 8× Australia, 10× Japan on the same vendor's own question.** That is a
+transactional market, not a discovery one, and **it already has named production transactions.** 🔴 **But
+CADE's pricing-algorithm investigation means the pricing engine is the regulated component**, so a LATAM
+engagement should put **explainability and disclosure into the pricing layer from week one** — the one
+region where that is not a nice-to-have. 🆕 **And the Brazilian open-source substrate carries the same
+copyleft warning as India's:** `nfephp-org/sped-nfe` (Brazilian fiscal documents) and `SAT-CFDI/python-satcfdi`
+(Mexican CFDI) were both read at **lowercase or alternate spellings** this pass — **a 6-spelling probe sees
+neither.**
+
+## Pass 73 (2026-12-27) — cross-region reading
+
+🥇 **ONE VENDOR, ONE QUESTION, FOUR CONTINENTS, AND A 13× SPREAD.** Visa asked, in two 2026 surveys, whether
+a consumer would let an AI agent **pay without approval**: **LATAM 39–52 %** (AR/BR/CO/DO/MX) ·
+**India 20 %** · **Australia 5 %** · **Japan 4 %**. ⚠️ Different field dates and samples, so directional —
+**but the ordering is the opposite of the one a studio would assume**, and the same house's own instrument
+produces it. **APAC leads on AI-shopping USE (China 80 %, India 76 %) and trails badly on AI-shopping
+PAYMENT. LATAM is the reverse.** 🔑 **Discovery adoption and transaction trust are not the same variable and
+they do not travel together.** A single global agentic-checkout product is the wrong shape for both regions
+at once.
+
+🔑 **THE REGULATORY OBJECT DIFFERS BY REGION, AGAIN, AND THIS PASS ADDS THE RETAIL-SPECIFIC ONE.** North
+America regulates **the decision** (Colorado's high-risk scope, the FTC on marketplace ranking); EMEA
+regulates **the disclosure** (the AI Act's August 2026 transparency duties); APAC regulates **the service
+before launch** (China's pre-launch filing) or **not at all** (Japan's penalty-free statute, India's
+declared restraint); and LATAM — uniquely — has a **competition authority already inside a retail pricing
+algorithm** (CADE, fuel retail). **Four regions, four regulated objects: the decision, the disclosure, the
+service, and the price.**
+
+🆕 **AND THE PASS'S OWN PLANE PLACES BY REGION TOO.** The licence audit was run over this KB's whole
+published corpus, and the species it found are not evenly distributed: **EMEA's public-sector retail data
+publishes by REFERRAL** (OGL v3, CC BY 4.0 — a grant that points elsewhere, which a body-demanding probe
+calls absent); **APAC's compliance modules publish under COPYLEFT with the licence file hidden at a
+lowercase spelling on a non-`main` branch** (India Compliance, ERPNext, myinvois); **North America's
+protocol tier publishes under APACHE-2.0 with an express patent grant** — except the one that publishes
+under **a payment network's terms of use** (`visa/trusted-agent-protocol`). 🔑 **A licence is a regional
+artefact, and the probe that reads it has to be regional too.**
+
+## Citability & gaps — pass 73 addendum
+
+- 🔴 **`73-G6` — NOT ONE primary legal instrument or survey was read**, `66-R9` reproduced for an **8th**
+  consecutive pass. **`WebFetch` is unavailable for every non-GitHub host (49th pass)** and **`curl -sI` is
+  not a verification channel on this session** (`181-R1`, re-probed: proxy `200 Connection Established` then
+  `403 Forbidden`). **The EU AI Act's August 2026 date, the Colorado AI Act, SB 942, HB 149, China's CAC
+  filing requirement, Japan's AI Promotion Act, Australia's Privacy Act duty, India's deferral, Brazil's
+  Bill 2338/2023, CADE's investigation and Mexico's February 2026 proposal are ALL sourced to law-firm
+  alerts, compliance-vendor digests, consultancy reports or trade press.** Every such claim above is marked.
+- 🔴 **`73-G7` — Africa and the Middle East have no 2026 agentic-retail figure at all**, **fifth**
+  consecutive pass. **"EMEA" in this file means EUROPE.** 🔑 **The nearest thing this pass found to a MENA
+  artefact is a repository — `NBrain-Studio/nbrain-gs1-pharma-supply-mena` — and its licence file conveys
+  nothing while this KB publishes it as MIT.** An informed gap: searched, nothing regional returned.
+- ⚠️ **`73-G9` — the Accenture 94 % and the Visa 20 % describe the same country in the same year and are
+  published side by side without reconciliation**, because neither report was read at source. Likewise
+  **`72-G9`'s Visa/Global Payments 2.5× LATAM spread is carried forward unreconciled for a second pass.**
+- ⚠️ **`73-G10` — the APAC adoption table mixes self-report with vendor measurement.** McKinsey, Visa and
+  Accenture are all **self-report**; Adobe's +91 % is a **measurement vendor** reporting on its own
+  customers. **They are not the same kind of number and are not summed anywhere above.**
+- 🔴 **`73-G11` — Australia's regulatory status is CONTRADICTORY in the sources and is published as such.**
+  One digest reports consultation on mandatory guardrails; another reports no standalone AI law with
+  guidance replacing a voluntary standard in October 2025. **Both are cited; neither is adjudicated.**
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates, and reporting them here would be reporting a command
+  that was never run.
+- ✅ **Zero outward actions — 41st consecutive pass.** `152-R0` **DECLINED a 41st time**, recorded as a
+  refusal and not an oversight — **including on eight repositories whose licence files convey nothing, five
+  that this KB itself calls MIT, one whose MIT grant covers "the Metadata" instead of the software, and one
+  payment network's protocol repository that is not open source at all.** Nothing was filed, mailed, opened
+  as an issue or reported to any third party.

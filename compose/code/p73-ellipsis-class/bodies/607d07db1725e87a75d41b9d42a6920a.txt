@@ -1,0 +1,5 @@
+This project is dual-licensed under your choice of:
+  - Apache License, Version 2.0 (see LICENSE-APACHE.txt)
+  - GNU General Public License, Version 2.0 or later (see LICENSE-GPL.txt)
+
+SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later

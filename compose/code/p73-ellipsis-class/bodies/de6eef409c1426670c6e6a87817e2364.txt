@@ -1,0 +1,1 @@
+This repository is a direfctory of Protocols and SDKs listed under AAMP initiative. Each specificaiton or code repository listed in Readme file will have the license in  its respective repository.

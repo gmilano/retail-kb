@@ -1,0 +1,452 @@
+[
+ {
+  "slug": "Albabit/MixMyCloud",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 528,
+  "norm": 399,
+  "fp": "d945626f3117",
+  "md5": "35dace0d13f418bb30f4a33e253c9530"
+ },
+ {
+  "slug": "Alpha-Park/genpark-agent-context-dynamic-compressor-skill",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 123,
+  "norm": 79,
+  "fp": "751dd2be0741",
+  "md5": "96f43b8ced80e0add95a580c587aa8d5"
+ },
+ {
+  "slug": "Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 827,
+  "norm": 241,
+  "fp": "eb757686f78d",
+  "md5": "8bf6e163997b25a3c844f327e6aa64bc"
+ },
+ {
+  "slug": "Augmented-Nature/PubChem-MCP-Server",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 383,
+  "norm": 343,
+  "fp": "2b417a33161a",
+  "md5": "0587d62b0e301fb0345c2ff9364392fa"
+ },
+ {
+  "slug": "DEFRA/epr-backend",
+  "branch": "main",
+  "spelling": "LICENCE",
+  "raw": 330,
+  "norm": 95,
+  "fp": "d94ecd0559f5",
+  "md5": "2a69b4ca1638e4f80708512799c1ce55"
+ },
+ {
+  "slug": "DEFRA/epr-frontend",
+  "branch": "main",
+  "spelling": "LICENCE",
+  "raw": 330,
+  "norm": 95,
+  "fp": "d94ecd0559f5",
+  "md5": "7b0f8e1f2c642765fecfae1ad02cc23a"
+ },
+ {
+  "slug": "DEFRA/epr-packaging-data-archive",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 330,
+  "norm": 95,
+  "fp": "d94ecd0559f5",
+  "md5": "7b0f8e1f2c642765fecfae1ad02cc23a"
+ },
+ {
+  "slug": "DoubleH10/zatca-mcp",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 738,
+  "norm": 241,
+  "fp": "eb757686f78d",
+  "md5": "f57f9a42dd4532889a0c2512b82bd681"
+ },
+ {
+  "slug": "IABTechLab/AAMP",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 197,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "de6eef409c1426670c6e6a87817e2364"
+ },
+ {
+  "slug": "NBrain-Studio/nbrain-gs1-pharma-supply-mena",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 115,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "8c5e2da86e0794ef1458a8c4f3a913ef"
+ },
+ {
+  "slug": "PrestaShop/PrestaShop",
+  "branch": "develop",
+  "spelling": "LICENSE.md",
+  "raw": 383,
+  "norm": 325,
+  "fp": "f6ad9985b600",
+  "md5": "f18b0de1703dab0c3ee161496d62e8ce"
+ },
+ {
+  "slug": "QizhiSu/fcmsafety",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 47,
+  "norm": 10,
+  "fp": "307ceed3612f",
+  "md5": "4c6631121cdf90b421f9e1fbe624b85d"
+ },
+ {
+  "slug": "Reyanda/uknpm",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 64,
+  "norm": 10,
+  "fp": "1a2ceae2f84c",
+  "md5": "ba3a8087f53f18a8b41047380bdf8d69"
+ },
+ {
+  "slug": "TomLent1/GHScrunch",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 92,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "85610511b6deb4ba1638aabcc13fd50b"
+ },
+ {
+  "slug": "USEPA/CompTox-ToxCast-tcpl",
+  "branch": "dev",
+  "spelling": "LICENSE",
+  "raw": 53,
+  "norm": 10,
+  "fp": "c8bff44ffb82",
+  "md5": "3f7eda292b2d95dcafb48e6436a2f8c9"
+ },
+ {
+  "slug": "WangLabCSU/faers",
+  "branch": "devel",
+  "spelling": "LICENSE",
+  "raw": 43,
+  "norm": 10,
+  "fp": "013c11b4bef6",
+  "md5": "2d942ff115d8a9bd9e93b4afaf7a400d"
+ },
+ {
+  "slug": "adminglobalcostdata/us-cbp-customs-rulings",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 282,
+  "norm": 209,
+  "fp": "d711020b9197",
+  "md5": "55b2f7c3243e7f869bfcd35819406bfc"
+ },
+ {
+  "slug": "datazoompuc/datazoom.amazonia",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 49,
+  "norm": 10,
+  "fp": "2cb15ea03292",
+  "md5": "64dd5ec8a21b494165eab95a3ded3140"
+ },
+ {
+  "slug": "dppa-as/dppa-digital-product-passport",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 210,
+  "norm": 9,
+  "fp": "b99746f41feb",
+  "md5": "3bdcb16630b86767327b8dde1db2a1f8"
+ },
+ {
+  "slug": "ejosterberg/opensalestax-medusa",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 241,
+  "norm": 51,
+  "fp": "dac010092860",
+  "md5": "607d07db1725e87a75d41b9d42a6920a"
+ },
+ {
+  "slug": "elastic/elasticsearch",
+  "branch": "main",
+  "spelling": "LICENSE.txt",
+  "raw": 669,
+  "norm": 230,
+  "fp": "a3c18c75098a",
+  "md5": "983ddc90c40cd657dee82fd9c0f6909a"
+ },
+ {
+  "slug": "epinotes/injurymatrix",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 46,
+  "norm": 10,
+  "fp": "2cb15ea03292",
+  "md5": "db90b3bcb20d37c3f695148a19fb1ecd"
+ },
+ {
+  "slug": "eu-digital-identity-wallet/av-doc-technical-specification",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 227,
+  "norm": 141,
+  "fp": "7db279cd7a43",
+  "md5": "3b5d79de820fe7bdc35d112f0bb64a9e"
+ },
+ {
+  "slug": "gflohr/e-invoice-eu",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 654,
+  "norm": 316,
+  "fp": "8e4bd1c7340c",
+  "md5": "c0c0bcc2c843fb634126ecfcd9d908db"
+ },
+ {
+  "slug": "gpRabie/pawnshop_management",
+  "branch": "master",
+  "spelling": "license.txt",
+  "raw": 12,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "73d4bbdacb9f0839a0f609e27e81c1cc"
+ },
+ {
+  "slug": "jherbykyle/textileCrystR",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 52,
+  "norm": 10,
+  "fp": "1a2ceae2f84c",
+  "md5": "bdca73991482cfe11f0fc10a1ad28ba0"
+ },
+ {
+  "slug": "kintlora/kintlora-for-woocommerce",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 158,
+  "norm": 58,
+  "fp": "1946f404a9ea",
+  "md5": "fd10d988dbbd1856a29e66107cd2d9b6"
+ },
+ {
+  "slug": "konfidas/TTC",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 199,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "9109ad7ceb86983cc45851b4584d4bd1"
+ },
+ {
+  "slug": "louisaxel-ambroise/epcis",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 560,
+  "norm": 183,
+  "fp": "534fe51f4df2",
+  "md5": "8d175890ba2f4404a02094256ad8e03d"
+ },
+ {
+  "slug": "maraneta/GHS",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 6,
+  "norm": 6,
+  "fp": "c3ab8ff13720",
+  "md5": "3858f62230ac3c915f300c664312c63f"
+ },
+ {
+  "slug": "mhsu2112/reg-mystery-shopper",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 805,
+  "norm": 302,
+  "fp": "733ad3a0d849",
+  "md5": "3bd197196fa738fd7feac584a99f3c74"
+ },
+ {
+  "slug": "my788525/us-tenant-statutes-2026",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 437,
+  "norm": 368,
+  "fp": "f24564ccccf9",
+  "md5": "49c0612ca0468b5a75be25716892ac15"
+ },
+ {
+  "slug": "nemirsky/fieldRel",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 47,
+  "norm": 10,
+  "fp": "1a2ceae2f84c",
+  "md5": "1825e6962197762923b6b99937b30d37"
+ },
+ {
+  "slug": "openfoodfacts/openfoodfacts-python",
+  "branch": "develop",
+  "spelling": "LICENSE",
+  "raw": 16,
+  "norm": 16,
+  "fp": "96d0272207cd",
+  "md5": "350593ddda579e3cbebf11af215d9156"
+ },
+ {
+  "slug": "phax/phoss-smp",
+  "branch": "master",
+  "spelling": "LICENSE.md",
+  "raw": 347,
+  "norm": 344,
+  "fp": "8d3fc5832e5f",
+  "md5": "f9ad51bbfc43312f3bbbbf021c2563ad"
+ },
+ {
+  "slug": "poundifdef/ClassicUPS",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 581,
+  "norm": 183,
+  "fp": "534fe51f4df2",
+  "md5": "a5432c8cba112afa469e8cec29b7ea41"
+ },
+ {
+  "slug": "pudo-attic/opensanctions-kyb-graph-old",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 75,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "15421dc70f5f4d69c54e91d286c819dc"
+ },
+ {
+  "slug": "sachindaluja/neiss-analyze",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 448,
+  "norm": 372,
+  "fp": "b6deb2f973a5",
+  "md5": "64f146cfcdf0c6607217510876362659"
+ },
+ {
+  "slug": "shyampandey1104/erpnext-exim-export-import-customs",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 51,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "cebb65028a8305b3b6401e5f839f1a15"
+ },
+ {
+  "slug": "shyampandey1104/frappe-ecommerce-returns-reverse-logistics",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 348,
+  "norm": 280,
+  "fp": "4e06cda3e84e",
+  "md5": "976e4008343f05453f220a4fe3f09e64"
+ },
+ {
+  "slug": "stateset/stateset-icommerce",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 240,
+  "norm": 199,
+  "fp": "840d7609ce73",
+  "md5": "c4bd4aced17ed609b9b10807cb79d3b7"
+ },
+ {
+  "slug": "techtemplemy/mcp-myinvois",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 454,
+  "norm": 220,
+  "fp": "db3f6a313fb7",
+  "md5": "f5c1b4e9ea9032c788b849adff19f367"
+ },
+ {
+  "slug": "terminological/arear",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 44,
+  "norm": 10,
+  "fp": "307ceed3612f",
+  "md5": "d089ba1cd0f64b75315ce8f0d08e3239"
+ },
+ {
+  "slug": "torvalds/linux",
+  "branch": "master",
+  "spelling": "COPYING",
+  "raw": 496,
+  "norm": 353,
+  "fp": "def6392357bb",
+  "md5": "6bc538ed5bd9a7fc9398086aedcd7e46"
+ },
+ {
+  "slug": "uber/causalml",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 561,
+  "norm": 183,
+  "fp": "534fe51f4df2",
+  "md5": "cbad17be31251f9fdb4858ff78f72eac"
+ },
+ {
+  "slug": "virbahu/returns-forecaster",
+  "branch": "main",
+  "spelling": "LICENSE",
+  "raw": 42,
+  "norm": 0,
+  "fp": "e3b0c44298fc",
+  "md5": "2d19a19b6b779ccf3d0b9c73c1003c6f"
+ },
+ {
+  "slug": "visa/trusted-agent-protocol",
+  "branch": "main",
+  "spelling": "LICENSE.md",
+  "raw": 398,
+  "norm": 398,
+  "fp": "28b4834c6611",
+  "md5": "a2d6842fa85db454965594e66443ffcb"
+ },
+ {
+  "slug": "w3c/wcag",
+  "branch": "main",
+  "spelling": "LICENSE.md",
+  "raw": 155,
+  "norm": 152,
+  "fp": "bdaf01556a8d",
+  "md5": "3d3d2fb6b8b913bf896c85f2ee6bc55f"
+ },
+ {
+  "slug": "walmartlabs/gozer",
+  "branch": "master",
+  "spelling": "LICENSE",
+  "raw": 563,
+  "norm": 183,
+  "fp": "534fe51f4df2",
+  "md5": "fb96d794f1c439ab35ef4599868ce451"
+ },
+ {
+  "slug": "xiongchiamiov/ifixit-repairability-scores",
+  "branch": "gh-pages",
+  "spelling": "LICENSE",
+  "raw": 472,
+  "norm": 220,
+  "fp": "db3f6a313fb7",
+  "md5": "65c60638443f538e0a115dc9292b0779"
+ }
+]

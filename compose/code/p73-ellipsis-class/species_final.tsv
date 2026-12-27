@@ -1,0 +1,50 @@
+IABTechLab/AAMP	0	197	REFERRAL	will have the license in\s+its respective repository
+NBrain-Studio/nbrain-gs1-pharma-supply-mena	0	115	VACUOUS	(names a licence or nothing; points nowhere)
+TomLent1/GHScrunch	0	92	REFERRAL	licensed under (?:a|the) (?:\[)?(?:Creative Commons|Mozilla|
+gpRabie/pawnshop_management	0	12	VACUOUS	(names a licence or nothing; points nowhere)
+konfidas/TTC	0	199	RESERVED	does not follow any standard licen[cs]e
+pudo-attic/opensanctions-kyb-graph-old	0	75	VACUOUS	(names a licence or nothing; points nowhere)
+shyampandey1104/erpnext-exim-export-import-customs	0	51	VACUOUS	(names a licence or nothing; points nowhere)
+virbahu/returns-forecaster	0	42	VACUOUS	(names a licence or nothing; points nowhere)
+maraneta/GHS	6	6	VACUOUS	(names a licence or nothing; points nowhere)
+dppa-as/dppa-digital-product-passport	9	210	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+QizhiSu/fcmsafety	10	47	REFERRAL	^\s*YEAR:
+Reyanda/uknpm	10	64	REFERRAL	^\s*YEAR:
+USEPA/CompTox-ToxCast-tcpl	10	53	REFERRAL	^\s*YEAR:
+WangLabCSU/faers	10	43	REFERRAL	^\s*YEAR:
+datazoompuc/datazoom.amazonia	10	49	REFERRAL	^\s*YEAR:
+epinotes/injurymatrix	10	46	REFERRAL	^\s*YEAR:
+jherbykyle/textileCrystR	10	52	REFERRAL	^\s*YEAR:
+nemirsky/fieldRel	10	47	REFERRAL	^\s*YEAR:
+terminological/arear	10	44	REFERRAL	^\s*YEAR:
+openfoodfacts/openfoodfacts-python	16	16	REFERRAL	LICENSES/
+ejosterberg/opensalestax-medusa	51	241	REFERRAL	SPDX-License-Identifier
+kintlora/kintlora-for-woocommerce	58	158	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+Alpha-Park/genpark-agent-context-dynamic-compressor-skill	79	123	VACUOUS	(names a licence or nothing; points nowhere)
+DEFRA/epr-backend	95	330	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+DEFRA/epr-frontend	95	330	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+DEFRA/epr-packaging-data-archive	95	330	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+eu-digital-identity-wallet/av-doc-technical-specification	141	227	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+w3c/wcag	152	155	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+louisaxel-ambroise/epcis	183	560	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+poundifdef/ClassicUPS	183	581	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+uber/causalml	183	561	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+walmartlabs/gozer	183	563	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+stateset/stateset-icommerce	199	240	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+adminglobalcostdata/us-cbp-customs-rulings	209	282	REFERRAL	Public domain \(US Government work
+techtemplemy/mcp-myinvois	220	454	COMPLETE-SHORT	DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+xiongchiamiov/ifixit-repairability-scores	220	472	COMPLETE-SHORT	DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+elastic/elasticsearch	230	669	REFERRAL	(?:triple|dual)[- ]licen[cs]e
+Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill	241	827	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+DoubleH10/zatca-mcp	241	738	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+shyampandey1104/frappe-ecommerce-returns-reverse-logistics	280	348	COMPLETE-SHORT	Permission to use, copy, modify,? and distribute this softwa
+mhsu2112/reg-mystery-shopper	302	805	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+gflohr/e-invoice-eu	316	654	COMPLETE-SHORT	DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+PrestaShop/PrestaShop	325	383	REFERRAL	LICENSES/
+Augmented-Nature/PubChem-MCP-Server	343	383	RESERVED	strictly prohibited
+phax/phoss-smp	344	347	REFERRAL	(?:https?://|www\.)\S*(?:licen[cs]e|creativecommons|gnu\.org
+torvalds/linux	353	496	REFERRAL	SPDX-License-Identifier
+my788525/us-tenant-statutes-2026	368	437	VACUOUS	(names a licence or nothing; points nowhere)
+sachindaluja/neiss-analyze	372	448	RESERVED	all rights reserved
+visa/trusted-agent-protocol	398	398	RESERVED	you agree to the terms and conditions
+Albabit/MixMyCloud	399	528	RESERVED	all rights reserved

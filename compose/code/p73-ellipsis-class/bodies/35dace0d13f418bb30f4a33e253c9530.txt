@@ -1,0 +1,11 @@
+Copyright © 2026 MixMyCloud. All rights reserved.
+
+This source code is published for transparency and portfolio purposes
+only. No license, express or implied, is granted to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of this
+software, or any portion of it, without prior written permission from
+the copyright holder.
+
+You are welcome to view and study the code. You may not reuse,
+redistribute, or incorporate it — in whole or in part — into your own
+projects without explicit permission.

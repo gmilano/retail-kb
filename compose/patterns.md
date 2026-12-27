@@ -11063,3 +11063,176 @@ while absent from the remote (`72-D2`). Separately, the pass's **pre-seal channe
 `woocommerce/woocommerce/trunk/license.txt` (**200, 19,288 B**) and its **census** later reported the same
 repository as having no grant at 6 spellings (`72-D1`). 🔑 **Both defects were found by one habit: making
 two instruments answer for the same object and reading the disagreement instead of the convenient number.**
+
+## Pattern P73-1 — "Read the candidates, don't count them: a sealed bar can be false and right at once"
+
+**Problem.** A prevalence bar — *"under 1 % of our rows carry a grant shorter than 400 B"* — is cheap to
+measure and expensive to believe. The threshold is a **proxy** for the thing you care about, and a proxy
+fails in whichever direction nobody checked.
+
+**Recipe.**
+1. Measure the bar exactly as sealed. Publish the number even when it loses.
+2. **Then read every candidate by hand** and ask what the proxy actually selected for.
+3. Partition the candidates into **species with opposite consequences**, and generate the partition in code
+   (`species_axis2.sh`) so the table is not typed from memory — a hand-read is for the narrative.
+4. Report both: the bar's verdict **and** the verdict on the proposition the bar was standing in for.
+
+**Measured, retail pass 73.** `73-P1` sealed *"fewer than 1.0 % of reachable grants are under 400 B
+normalised"*. Measured **50 of 1,418 = 3.526 % — REFUTED by 3.5×**. Reading all 49 by hand split them four
+ways: **REFERRAL 33 (66.0 %)** — the file names a real licence and says where it is, so the repository *is*
+licensed; **VACUOUS 8 (16.0 %)**; **RESERVED 5 (10.0 %)** — rights expressly withheld, a refusal rather than
+an incomplete grant; **COMPLETE-SHORT 4 (8.0 %)** — a whole recognised licence that is simply short (three
+WTFPL, one ISC). 🔑 **On the proposition the nomination MEANT — how much of this corpus conveys nothing? —
+the answer is 8 of 1,418 = 0.564 %, and the 1 % bar HOLDS.** The slot is scored **REFUTED** because that is
+what it said; the finding is that **"short" and "conveys nothing" are different propositions and only one
+of them matters.**
+
+## Pattern P73-2 — "Ask what the grant COVERS, not how long it is — one noun defeats six checks"
+
+**Problem.** Every licence check a team is likely to own answers *"which licence is this?"*. None answers
+*"does this licence cover the thing I am shipping?"*
+
+**Recipe.** For every dependency whose licence matters, diff the **normalised grant** against the canonical
+anchor for its family, **character by character**, and read any replacement. Specifically: list every noun
+the grant attaches rights to (*the Software*, *the Work*, *the Metadata*, *the Content*, *the Data*) and
+check it against **what is actually in the repository**. The anchors this KB has measured:
+**MIT `56959050891f` @ 1,020** · **Apache-2.0 `633e88218309` @ 8,383** · **GPL-3.0 `96565667858d` @ 29,003**.
+
+**Measured, retail pass 73.** `agentcentral-to/agent-central-mcp` (7★, `main`, pushed 2026-12-05) ships a
+`LICENSE` in perfect MIT form with **every one of 7 occurrences of "Software" replaced by "Metadata"** and
+**zero occurrences of "Software"**. The grant conveys rights to *"the Metadata"*. **The repository is an MCP
+server; its code is not metadata.**
+
+🔴 **SIX CHECKS PASS IT:** GitHub's licence classifier (**MIT**) · the filename (`LICENSE`) · the raw size
+(**1,069 B**, inside the canonical MIT range of 1,062–1,138 B measured over nine observations) · **this KB's
+own rows, in two files** · a badge audit · **and the NORMALISED GRANT LENGTH — 1,020 B, byte-for-byte
+canonical, because *software* and *metadata* are both eight characters.** **Only the fingerprint fails it**
+(`473b6f26042d` vs `56959050891f`). 🔑 **And the bar that found this plane could never have caught it: at
+1,020 B it is not a candidate.** It surfaced as the lone outlier when a *different* instrument grouped
+grants by length.
+
+## Pattern P73-3 — "Length is not identity either, and it fails in both directions at the same value"
+
+**Problem.** Pass 65 retired the **raw** byte count as a licence identity and replaced it with the
+normalised grant. It is tempting to treat the normalised **length** as the cheap version of the
+fingerprint. It is not a weaker signal; it is a **differently wrong** one.
+
+**Recipe.** Group every normalised grant by **length** and print each length carrying more than one
+**fingerprint**. That list is simultaneously your **false-split** candidates (same licence, two
+fingerprints) and — by inspecting the minority member — your **false-identity** candidates (same length,
+different grant). One pass over the corpus yields both. `false_split.py` does this in 30 lines.
+
+**Measured, retail pass 73.** Over 1,418 grants: **9 of 241 lengths carry more than one fingerprint, holding
+941 repositories (66.4 %).**
+
+| Failure mode | Specimen | Normalised length | Fingerprint | The grant |
+|---|---|---|---|---|
+| **FALSE DISCRIMINATION** | `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` vs `anthropics/commerce-agents` | **both exactly 8,383** | **differs** | **identical Apache-2.0** — the whole normalised difference is `"[]"` → `"{}"` in *"APPENDIX: How to apply the Apache License"*, **an instruction to the publisher**. Merged, canonical Apache-2.0 here is **215**, not 196. |
+| **FALSE IDENTITY** | `agentcentral-to/agent-central-mcp` vs canonical MIT | **both exactly 1,020** | **differs** | **materially narrowed** — covers *"the Metadata"*, not the software. |
+
+🔑 **Same statistic, opposite failures, one corpus, one pass — and both at a canonical length.** The
+fingerprint is right to be sensitive; its blind region is now **named**: for Apache-2.0 it adjudicates on an
+appendix that conveys nothing. **Neither statistic alone is a licence identity. The grant text is.**
+
+## Pattern P73-4 — "A subset that finds more than its superset is the cheapest contradiction you will ever get"
+
+**Problem.** A parallel fetch census reports absences. A dropped request and a missing file look identical
+in the output, and the figure is published as a count.
+
+**Recipe.** Run a **narrower** probe set over the **same** population and compare. The narrow set is a
+strict subset, so it **cannot** find more than the wide one; if it does, the difference is your false-absence
+set, handed to you for free. Then **re-probe every reported absence with retries** before publishing it, and
+confirm existence on a **second channel** (`66-D3`). Never widen the probe set and keep the old count.
+
+**Measured, retail pass 73.** The repaired **12**-spelling census reported **446** repositories with no
+grant; pass 72's sealed **6**-spelling set — a strict subset, same 1,833 repositories — reported **432**.
+All **31** in the difference returned **HTTP 200** on a serial re-probe, **29 at the first spelling**. A
+retrying re-probe over all 446 recovered **exactly the same 31** — **two independent methods, the identical
+set.** Among them: **`apache/superset`, `qdrant/qdrant`, `run-llama/llama_index`, `matomo-org/matomo`,
+`ckan/ckan`, `prebid/prebid-server`, `keplergl/kepler.gl`, `openhab/openhab-core`.** 🔴 **Pass 72 ran this
+instrument at `-P 8` and published its absences, so every no-licence figure this KB has published from a
+parallel census is an upper bound.** 🔑 **The contradiction cost one extra run and corrected 2.2 % of the
+corpus.**
+
+## Pattern P73-5 — "`NOASSERTION` means nobody classified it, not that nobody owns it"
+
+**Problem.** A badge of `NOASSERTION` reads as *unclassified* — a gap in metadata. Sometimes it is a licence
+file that **expressly withholds rights**, and the row sits in a catalogue beside permissive ones with no
+visible difference.
+
+**Recipe.** Treat `NOASSERTION` and `NONE` as **"unread", never as "unrestricted"**, and read the body.
+Then classify on **polarity**: does the file **grant** or does it **withhold**? A withholding file belongs in
+a different column from a missing one, with the clause quoted in the row so the reader does not have to
+trust the classification.
+
+**Measured, retail pass 73.** Five of the fifty candidates withhold rights, and one of them is in the
+protocol tier this KB has called the differentiator of the year:
+**`visa/trusted-agent-protocol` (229★)** — *"By using, downloading, or installing this code, you agree to
+the terms and conditions contained in the Visa Developer Center Terms of Use… If you do not agree to such
+terms, do not download, use or install this code."* 🔴 **It appears in EIGHT rows across four files of this
+KB and not one says it is not open source.** Also: `Augmented-Nature/PubChem-MCP-Server` (*non-commercial
+only, redistribution strictly prohibited*), `sachindaluja/neiss-analyze` (*All Rights Reserved*),
+`Albabit/MixMyCloud` (*no license, express or implied, is granted*), and `konfidas/TTC` — *"This project
+does not follow any standard license… please contact"* — **the honest one, which says plainly what the other
+four leave to a badge.**
+
+## Pattern P73-6 — "When the metadata API is refused, clone the repository: a star count is not a reading"
+
+**Problem.** A gap recorded as *"the content is unread"* tends to stay unread, because the obvious channel —
+`gh api repos/{slug}/contents` — is refused, and the team substitutes a **proxy** (stars, pushes, badge) for
+the reading it owes.
+
+**Recipe.** `git clone --depth 1` is a different channel from the REST API and is frequently available when
+the API is not. Clone into **its own empty directory**, read the files by path, and report **counts of
+things that exist in the bytes** — test functions, normative keywords, schema-validation imports — rather
+than attention metrics. Never run an interpreter or build tool from inside the clone.
+
+**Measured, retail pass 73.** `gh api repos/{slug}` is **HTTP 403** on this session (22nd consecutive pass),
+so `72-G1` — *"the conformance suite's CONTENT is unread; 29★ is a count, not a reading"* — had stood open.
+One shallow clone closed it: **`Universal-Commerce-Protocol/conformance` = 177 files · 77 `*_test.py` ·
+979 `def test_` functions · 71 files referencing `MUST`/`SHALL`/`REQUIRED` · `pydantic` ·
+`jsonschema==4.26.0` · a `UcpProfile.validate()` capability-profile mechanism**, with assertions quoting the
+specification **by clause**. 🔑 **The commercial conclusion INVERTED: pass 72 read 29★ against the spec's
+3,576 as "the industry is not testing"; the content says 29★ measures ATTENTION, and a vendor who passes
+this suite holds something almost nobody has bothered to obtain.** ⚠️ **What is still owed is COVERAGE —
+979 tests against how many of UCP's MUSTs — because a count is not a coverage figure** (`73-G8`).
+
+## Pattern P73-7 — "An error message carrying a disjunction is not a measurement of either arm"
+
+**Problem.** An API refuses and explains itself with an **or**: *"the resources do not exist **or** you do
+not have permission to view them."* Recorded as data, that becomes "does not exist", and a live dependency
+is published as dead.
+
+**Recipe.** Any error whose text contains a disjunction of causes is **resolved on a second channel before
+it is recorded**, and the arm that resolved it is written **into the row**. Keep a **negative control** —
+something you know does not exist — so the pair can be shown to discriminate.
+
+**Measured, retail pass 73.** `repo:facebook/Ax` on `search/repositories` returns **HTTP 422** with exactly
+that disjunction, while **`git ls-remote https://github.com/facebook/Ax` returns exit 0.** Same result for
+`pytorch/torchrec`, `great-expectations/great_expectations`, `xuri/excelize` and `ever-co/ever-gauzy`:
+**five repositories this KB publishes are search-REFUSED on this session, not absent.** The control
+`gmilano/pass30-negative-control-abc` is **422 on search AND exit 128 on `ls-remote`**, so the pair
+discriminates. 🔑 **And the same disjunction splits pass 72's "12 search-invisible" population into two
+kinds that it recorded as one: 9 return an EMPTY result set with exit 0, 3 return 422.** ✅ **Separately
+asserted before it mattered: one 422 qualifier does NOT poison a batched query — a four-qualifier query
+containing `facebook/Ax` still returned the other three.**
+
+## Pattern P73-8 — "A completion signal from outside your own code is not a measurement of your own code"
+
+**Problem.** `Pattern P72-6` established that an exit code read **through a pipe** is the pipe's. The same
+failure has a second, less visible form: an exit code read from **the environment that ran your job** —
+a scheduler, a background-task harness, a CI step — which reports how the *process* ended, not whether the
+*work* finished.
+
+**Recipe.** Make every long-running script **print its own terminal summary as its last line** (`processed=N
+of M`) and **write a sentinel output file**. Then believe the script, not the runner: if the summary line is
+absent or the sentinel file is missing, the job did not finish, **whatever exit code you were handed**.
+
+**Measured, retail pass 73.** A 1,857-slug census was launched with `nohup … &`; the harness reported
+**"completed (exit code 0)"**. The log's last line read **`batched 160/1857`** — **8.6 % of the work** — the
+script's own `returned=… not_returned=…` summary never printed, and `notreturned.txt` was never written.
+🔑 **Only the missing output file revealed it.** Re-run in the foreground: **1,857 of 1,857.** Had the exit
+code been believed, a **158-row** census would have been published as an **1,857-row** one. 🔴 **And this
+pass then reproduced `72-D2`'s original pipe form anyway** — `git ls-remote … | head -3; echo "rc=$?"`
+printed **`rc=0`** for a command that failed with `could not read Username` — **one command after quoting
+the rule that forbids it in its own sealed envelope.** **A rule in a file is not a rule in a habit.**

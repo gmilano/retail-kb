@@ -6939,3 +6939,63 @@ in `compose/code/p71-sharded-farm/grant_axis.sh`, never assumed. → `Pattern P7
 - 🆕 **`72-G5` — the 12 search-invisible repositories are now NAMED** (see `intel/trends.md` §6); their
   stars and push dates remain unreadable on every channel this session has. **The gap is narrowed from
   "12 unnamed" to "12 named, metadata unread" — a gap a later pass can actually close.**
+
+## Added 2026-12-27 (pass 73) — the foundation layer re-read at the bytes: `72-G1` closed by a clone, and the ERP whose licence the trade press gets wrong
+
+> **`gh api repos/{slug}` is HTTP 403 on this session for the 22nd consecutive pass, but `git clone
+> --depth 1` is not** — and the clone is the channel that closed `72-G1`. Where a repository's *contents*
+> must be read and the API refuses, **clone it shallow and read the files.** Every grant below was read
+> from the bytes on the **measured** default branch.
+
+### Layer 0 — the conformance layer, now READ instead of counted (`72-G1` CLOSED)
+
+| Repo | Grant, READ | ★ | Branch | What the BYTES say |
+|---|---|---|---|---|
+| [Universal-Commerce-Protocol/conformance](https://github.com/Universal-Commerce-Protocol/conformance) | ✅ **Apache-2.0 canonical** — 11,358 B → `633e88218309` @ 8,383 | **29** | `main` | 🥇 **177 files · 77 `*_test.py` · 979 `def test_` functions · 71 files referencing `MUST`/`SHALL`/`REQUIRED`.** Schema validation is real: `pydantic`, `jsonschema==4.26.0`, and a `UcpProfile.validate()` capability-profile mechanism in `framework/platform.py`. Assertions **quote the specification by clause** — *"Overview, Business Requirements 4: businesses MUST include the `ucp`…"*, *"`cursor` MUST be present when `has_next_page` is true"*. Suites: `catalog`, `checkout` (idempotency · totals · eligibility · escalation · nested line items · credential response), `order` (webhooks · webhook structure · **simulation-URL security**), `fulfillment`, `validation` (incl. invalid input). Fixtures ship a worked `flower_shop` merchant (products, inventory, discounts, promotions, shipping rates, payment instruments, addresses, customers). |
+
+🔑 **PASS 72's READING OF THE 0.8 % STAR RATIO WAS THE WRONG READING, AND THIS PASS SAYS SO PLAINLY.**
+Pass 72 published *"the suite that decides whether your implementation is correct has 29★ against the
+spec's 3,576 — the industry is reading the standard and not testing against it"* and declared the content
+unread. **The content is now read: 29★ measures ATTENTION, not sufficiency.** The commercial conclusion
+inverts — **a studio CAN be told this suite is adequate, because it tests the normative clauses by name**,
+and the 0.8 % ratio becomes an *opportunity* rather than a *warning*: a vendor who passes it holds
+something almost nobody has bothered to obtain.
+
+### Layer 1 — the ERP substrate, with the licence the trade press reports wrongly
+
+| Repo | Grant, READ FROM THE BYTES | ★ | Branch | Spelling | Reading |
+|---|---|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴🔴 **GNU GPL v3** — 35,149 B → `96565667858d` @ **29,003** | **42,545** | 🔴 **`develop`** | 🔴 **`license.txt`** | ⛔ **THE TRADE PRESS IS WRONG ABOUT THIS ONE.** A 2026 retail-ERP comparison calls ERPNext *"100% open-source (MIT License)"*; another source in the same search calls it GPLv3. **The bytes say GPL-3.0.** 🔑 **TWO independent probe errors had to coincide for this to be missed — a case-sensitive spelling set AND a `main` assumption — and it is a 42,545★ ERP, a larger specimen than the WooCommerce row that opened `72-D1`.** **Do not vendor into a proprietary client deliverable.** |
+| [frappe/hrms](https://github.com/frappe/hrms) | **GPL-family** — 34,916 B at `license.txt` on `develop` | — | `develop` | `license.txt` | The workforce module beside ERPNext. Same trap, same branch, same spelling. |
+| [frappe/lending](https://github.com/frappe/lending) | 🔴 **GPL v3, BYTE-IDENTICAL to ERPNext's** — 35,149 B → `96565667858d` @ 29,003 | — | `develop` | `license.txt` | Consumer-credit module. **Same file, same md5.** |
+| [resilient-tech/india-compliance](https://github.com/resilient-tech/india-compliance) | 🔴 **GPL v3, BYTE-IDENTICAL** — 35,149 B → `96565667858d` @ 29,003 | — | `develop` | `license.txt` | **GST/e-invoicing compliance for the Indian market.** 🔑 **An APAC regulatory module on a copyleft substrate — the licence and the geography are the same decision.** |
+
+### Layer 2 — the index and catalogue layer
+
+| Repo | Grant, READ | ★ | Branch | Spelling | Reading |
+|---|---|---|---|---|---|
+| [MentionNetwork/awesome-agentic-commerce](https://github.com/MentionNetwork/awesome-agentic-commerce) | **CC0-1.0** — 7,048 B at lowercase **`license`** | 53 | `main` | 🔴 **`license`** | 🔴 **Found again only by the 12-spelling set** — `72-D1`'s second specimen, reproduced. Last push **2026-07-20**: five months stale, so treat it as an archive, not a feed. |
+| [sthamann/awesome-open-commerce](https://github.com/sthamann/awesome-open-commerce) | ✅ **MIT canonical** — 1,129 B → `56959050891f` @ 1,020 | 492 | `main` | `LICENSE` | **The live index**, pushed 2026-12-21. ⚠️ **A listicle's licence column is exactly what this KB has refuted four passes running — use it to DISCOVER and then read the bytes yourself.** |
+| [rdkit/rdkit](https://github.com/rdkit/rdkit) | **BSD-family** — 1,580 B at lowercase **`license.txt`** on `master` | — | `master` | 🔴 **`license.txt`** | Cheminformatics substrate behind product-safety and formulation work. **Third `72-D1` specimen in this section.** |
+
+### Gaps and limits declared for this section
+
+- 🔴 **`73-G1` — the 415 CONFIRMED absences are not species-classified.** After the retrying re-probe,
+  **415 of 1,833** live repositories carry no licence file at any of twelve spellings on their measured
+  default branch — **22.4 % of this corpus**. **Absence of a licence FILE is not absence of a LICENCE:** a
+  README can grant, a `pyproject.toml` can declare, a package registry can hold terms. **None of that was
+  read.** This is the single largest unexamined population in the KB.
+- 🔴 **`73-G2` — `72-G2` survives in substance, FOURTH consecutive pass.** A reference implementation and
+  now a substantive conformance suite exist, but **no government or standards body publishes either.** The
+  protocol layer remains entirely vendor-published — Google, OpenAI+Stripe, Anthropic, NVIDIA, Visa.
+- 🔴 **`73-G8` — the conformance suite's COVERAGE is unmeasured.** 979 test functions is a **count**.
+  **Which fraction of UCP's normative clauses they exercise is not known**, and a studio asking *"does
+  passing this mean I am compliant?"* still cannot be answered. **Nominated for pass 74.**
+- ⚠️ **`73-G4` — `72-G4` reproduced verbatim: the NVIDIA blueprint's SAMPLE-DATA licence was not read.**
+  **The repository is Apache-2.0; the data beside it is not, and the data terms remain uncited here.**
+- ⚠️ **`73-G5` — the `"[]"` → `"{}"` Apache finding was measured on TWO files and generalised to 215 by
+  length-grouping.** **The other 17 repositories at `e065c33824ef` were not individually diffed.**
+- 🔴 **`73-G3` — `vendure-ecommerce/vendure`'s stars and push date are still unread**, fourth consecutive
+  pass (**422** to `repo:`, live on `ls-remote`).
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates.

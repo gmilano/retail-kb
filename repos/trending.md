@@ -10,6 +10,75 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 73: `72-G1` closed by a shallow clone — 979 tests behind a 29★ conformance suite, ERPNext's licence settled at the bytes, and 31 licences this method had already lost
+
+**Unit = repositories. Denominator BY REF `f7ad4c4` (`70-R0`): 1,857 distinct published slugs.** Channel
+note first, because it is the finding that unlocked the rest: **`gh api repos/{slug}` is HTTP 403 on this
+session for a 22nd consecutive pass, but `git clone --depth 1` is not.**
+
+**🥇 `72-G1` IS CLOSED. [Universal-Commerce-Protocol/conformance](https://github.com/Universal-Commerce-Protocol/conformance)
+(29★, `main`, Apache-2.0 canonical `633e88218309` @ 8,383), read from the bytes:**
+
+| Measured in the clone | Value |
+|---|---|
+| Files | **177** |
+| `*_test.py` files | **77** |
+| `def test_` functions | **979** |
+| Files referencing `MUST` / `SHALL` / `REQUIRED` | **71** |
+| Schema validation | `pydantic` · `jsonschema==4.26.0` · `UcpProfile.validate()` in `framework/platform.py` |
+| Suites | `catalog` · `checkout` (idempotency · totals · eligibility · escalation · nested line items · credential response) · `order` (webhooks · structure · **simulation-URL security**) · `fulfillment` · `validation` |
+| Fixtures | a worked `flower_shop` merchant — products, inventory, discounts, promotions, shipping rates, payment instruments, addresses, customers |
+
+Assertions **quote the specification by clause**: *"Overview, Business Requirements 4: businesses MUST
+include the `ucp`…"*, *"`cursor` MUST be present when `has_next_page` is true"*. 🔑 **Pass 72 read the 0.8 %
+star ratio as "the industry is reading the standard and not testing against it". The content says 29★
+measures ATTENTION, not sufficiency — and a vendor who passes this suite holds something almost nobody has
+bothered to obtain.** ⚠️ **COVERAGE is still owed: 979 tests against how many of UCP's MUSTs?** (`73-G8`)
+
+**🔴🔴 THE PLATFORM TIER, re-probed at TWELVE spellings on the MEASURED branch — and the trade press is
+wrong about ERPNext:**
+
+| Repo | Grant, READ FROM THE BYTES | ★ | Branch | Spelling |
+|---|---|---|---|---|
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 🔴 **GNU GPL v3** 35,149 B → `96565667858d` @ **29,003** | **42,545** | 🔴 **`develop`** | 🔴 **`license.txt`** |
+| [frappe/lending](https://github.com/frappe/lending) | 🔴 **GPL v3, BYTE-IDENTICAL to ERPNext's** | — | `develop` | `license.txt` |
+| [resilient-tech/india-compliance](https://github.com/resilient-tech/india-compliance) | 🔴 **GPL v3, BYTE-IDENTICAL** — GST/e-invoicing for India | — | `develop` | `license.txt` |
+| [frappe/hrms](https://github.com/frappe/hrms) | **GPL-family** 34,916 B | — | `develop` | `license.txt` |
+| [PrestaShop/PrestaShop](https://github.com/PrestaShop/PrestaShop) | ⚠️ **A REFERRAL, not a grant** — *"Core is licensed under OSL-3.0 and Modules under AFL-3.0"* | **9,308** | `main` | `LICENSE.md` |
+| [rdkit/rdkit](https://github.com/rdkit/rdkit) | **BSD-family** 1,580 B | — | `master` | 🔴 `license.txt` |
+
+⛔ **A 2026 retail-ERP comparison calls ERPNext *"100% open-source (MIT License)"*. It is GPL-3.0.** 🔑 **Two
+independent probe errors had to coincide for pass 72 to miss it — a case-sensitive spelling set AND a `main`
+assumption — and the specimen is a 42,545★ ERP, larger than the WooCommerce row that opened `72-D1`.**
+
+**`73-P5`: the 12-spelling both-case set finds a grant for 17 repositories the sealed 6-spelling
+case-sensitive set calls grant-less** (bar was ≥ 5). Named in full: `frappe/erpnext` · `frappe/hrms` ·
+`frappe/lending` · `resilient-tech/india-compliance` · `woocommerce/woocommerce` ·
+`MentionNetwork/awesome-agentic-commerce` · `rdkit/rdkit` · `ERPGulf/myinvois` · `BrainWise-DEV/POSNext` ·
+`SAT-CFDI/python-satcfdi` · `aerele/gurukrupa_erpnext` · `fiskaly/fiskaly-sdk-php` ·
+`gpRabie/pawnshop_management` · `muhashi/health-star-rating` · `openforis/sepal` ·
+`sara-lai/awesome-jewelry-tech` · `ucraft-com/POS-Awesome`. ⚠️ **The spellings that actually earned their
+place: `license.txt` (13) and `license` (4). Lowercase `licence`, lowercase `copying`, `license.md` and
+`LICENSE-APACHE` won NOTHING across 1,833 repositories.**
+
+**WHAT THIS CORPUS IS MADE OF, now that it can be read:** 1,857 slugs = **1,855 repositories**
+(`Sylius/Sylius`, `sylius/Sylius`, `sylius/sylius` are 3 slugs, 1 repo) · **1,801 (97.0 %)** returned by
+batched `repo:` search · **1,418 (76.4 %)** with a reachable grant · **415** confirmed absent after a
+retrying re-probe · **24 (1.29 %)** unreachable, one of which is this KB's own negative control ·
+**254** distinct grants across **241** lengths · **modal grant canonical MIT `56959050891f` @ 1,020 = 695
+(49.0 %)**, Apache-2.0 `633e88218309` @ 8,383 = **196 (215 merged)**.
+
+🔑 **`66-R7` IS TIER-LOCAL AND BOTH READINGS WERE RIGHT.** `72-P7` refuted *"MIT is modal"* on 22
+institution-written protocol artefacts (Apache 11, MIT 6). **Over the whole corpus MIT beats Apache 695–215,
+a factor of 3.2.** Different denominators: **institutions publishing a standard with patent exposure choose
+Apache; everyone else writes MIT** (`70-R4`).
+
+🔴 **`search/repositories` IS PERMISSION-SCOPED HERE AND ITS REFUSAL IS A DISJUNCTION.** `repo:facebook/Ax`
+→ **422** *"do not exist **or** you do not have permission"*, while `ls-remote` → **exit 0**. Same for
+`pytorch/torchrec`, `great-expectations/great_expectations`, `xuri/excelize`, `ever-co/ever-gauzy`:
+**five repositories this KB publishes are search-REFUSED, not absent.** → `Pattern P73-7`.
+
+
 ## 2026-12-27 — pass 72: the protocol tier is Apache-2.0 two to one, the conformance suite has 0.8 % of the spec's stars, and FOUR of seven platforms do not default to `main`
 
 **What is new this week in the INFRASTRUCTURE / PROTOCOL / PLATFORM tier.** Licences **read from the bytes**

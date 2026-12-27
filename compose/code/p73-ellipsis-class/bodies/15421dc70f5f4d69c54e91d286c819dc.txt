@@ -1,0 +1,2 @@
+Copyright (c) 2022 OpenSanctions.org
+Copyright (c) 2023 datenkombinat GmbH
