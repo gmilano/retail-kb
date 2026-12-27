@@ -5150,3 +5150,80 @@ and the audit-pack PDF are sold.** 🔑 **That is `Pattern 64` inverted.** Pass 
 the arithmetic and build only the judgement*; here the arithmetic is free and **the DOCUMENT is the product**.
 A studio's build-versus-buy line on this plane therefore sits at the **filing artefact**, not at the
 calculation — and the maintainer's incentive is to keep it there.
+
+## Added 2026-12-27 (pass 70) — the retail AI-agent tier: a 165× ceiling the declared probes could not see, 15 of 15 canonical MIT, and 17 slop shards outranking the whole genuine field
+
+> **Every row verified on 2026-12-27**: existence by `git ls-remote --symref` with the three-state
+> classifier (`EXISTS` / `EXISTS-EMPTY` / `UNREACHABLE`, `70-R5`); file counts by blobless checkout-less
+> depth-1 clone + `git ls-tree -r HEAD`; **licence read from the bytes on the MEASURED `default_branch`**,
+> never a hardcoded `/main/`, and fingerprinted with `grant_fingerprint.py` / `pass32_licfp.py` — the API's
+> `license.spdx_id` is a badge, not the bytes (`66-R7`). Stars are point-in-time.
+
+### The institutional tier — found by NAME, invisible to the declared topic probes (`70-R3`)
+
+| Artefact | Repo | Licence (bytes, fingerprinted) | Stars | Branch | What it is |
+|---|---|---|---|---|---|
+| **Reference blueprint for shopping + merchant agents** | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** — 11,358 B raw; operative `7b2ba0abe66a` @ 7,694 (**= `pass32_licfp.py`'s anchor**), whole-file `ddacef491153` @ 8,641 | **3,627★** | `main` | 🥇🥇 **The plane's ceiling, and 165× the ceiling the declared probes returned.** A blueprint, not a product: a shopping agent and a merchant agent to build from |
+| **AI-engineering foundation framework for business apps** | [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** — 1,088 B raw | **2,068★** | `main` | Modular CRM/ERP framework (Next.js + TypeScript). A framework to build a retail system **on**, not a finished suite |
+| Enterprise AI-engineering skills | [open-mercato/skills](https://github.com/open-mercato/skills) | **MIT** — 1,070 B raw | 291★ | `main` | The skills layer of the same stack |
+| **Platform vendor's implementation of the blueprint** | [Shopify/claude-for-commerce-examples](https://github.com/Shopify/claude-for-commerce-examples) | **Apache-2.0** — 11,358 B; operative `7b2ba0abe66a` @ 7,694 | 156★ | `main` | Shopify's storefront/backend implementations of Anthropic's blueprint — **the reference read for a Shopify engagement** |
+| **Agentic Commerce Protocol reference implementation** | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — 11,348 B; operative `7b2ba0abe66a` @ 7,694, **whole-file `9b30382c337b` @ 8,634** | 94★ | `main` | ACP reference stack. ⚠️ **Its whole-file digest differs from the other four by 7 characters and its OPERATIVE digest is identical — NVIDIA typed its name into the appendix blank.** Exactly the case pass 32's operative digest exists to separate |
+| Embeddable shopping + merchant agent for any store | [DanikVR/effective-commerce-agents](https://github.com/DanikVR/effective-commerce-agents) | **Apache-2.0** — 11,358 B; operative `7b2ba0abe66a` @ 7,694 | 2★ | `main` | Independent re-implementation of the blueprint |
+| Magento 2 / Adobe Commerce implementation | [angeo-dev/claude-for-commerce-magento](https://github.com/angeo-dev/claude-for-commerce-magento) | **Apache-2.0** — 11,358 B; operative `7b2ba0abe66a` @ 7,694 | 2★ | `main` | The blueprint ported to Magento — the one path for an Adobe Commerce estate |
+
+🔑 **Licence splits by OWNER KIND, not by plane: every institution above ships Apache-2.0 (patent grant and
+contributor terms included); every individual in the table below ships MIT.** A studio choosing a base is
+choosing a legal posture, and on this plane the posture is predictable from who wrote it.
+
+### The individual tier — all fifteen grants read from the bytes, all fifteen canonical MIT
+
+| Artefact | Repo | Licence (bytes) | Stars | Branch | Files / source | What it is |
+|---|---|---|---|---|---|---|
+| **Shopline Open API as 143 agent tools** | [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | **MIT** — 1,075 B → `56959050891f` @ 1,020 | **22★** | `main` | 97 / **82** | 🥇 Ceiling of `topic:ai-agent`+`retail`. **143 AI-callable tools, 75 read + 68 write** — the widest genuine write surface on the plane. ⚠️ Owner pushed **40 of its 55** repositories on 2026-12-15 and is 69.1 % zero-star — **a burst account that nonetheless ships real code** |
+| **Convenience-store stock + living info, no API key** | [hmmhmmhm/daiso-mcp](https://github.com/hmmhmmhm/daiso-mcp) | **MIT** — 1,068 B → `56959050891f` @ 1,020 | **362★** | `main` | 1,248 / **984** | 🥇🥇 **The genuine star ceiling of the retail MCP tier and the largest tree in it.** Daiso + convenience-store inventory for Korean consumers; public MCP needing **no install and no API key**, plus CLI and skill |
+| 1C accounting/ERP over OData | [evilbruce666/1c-odata-mcp](https://github.com/evilbruce666/1c-odata-mcp) | **MIT** — 1,069 B → `56959050891f` @ 1,020 | 77★ | `main` | — | Claude/ChatGPT/Cursor answering over 1С Бухгалтерия 3.0 and УТ 11 — **the CIS retail back office** |
+| **VTEX retail agent in Spanish** | [StephCastrof001/cli_plazavea1](https://github.com/StephCastrof001/cli_plazavea1) | **MIT** — 1,073 B → `56959050891f` @ 1,020 | 8★ | **`master`** | 73 / **58** | 🌎 **LATAM.** MCP server over VTEX: search, add-to-cart, per-store stock, spend analysis — named for a Peruvian grocery chain. ⚠️ **Not on `main`** |
+| Automotive parts conversational lookup | [aws-samples/bedrock-agent-carpart-lookup](https://github.com/aws-samples/bedrock-agent-carpart-lookup) | **MIT-0** (API badge; bytes not read — `aws-samples` holds 9,741 repositories) | 9★ | — | — | Bedrock + OpenSearch agent over an aftermarket parts catalogue |
+| RetailCRM orders/customers/analytics | [theYahia/retailcrm-mcp](https://github.com/theYahia/retailcrm-mcp) | **MIT** — 1,065 B → `56959050891f` @ 1,020 | 2★ | `main` | 37 / **26** | RetailCRM (Russia) as agent tools. ⚠️ Owner pushed **33 of its 88** repositories on one date |
+| Yango Tech Retail store/catalogue/price/stock | [A1-x-Tech/mcp-yango-retail](https://github.com/A1-x-Tech/mcp-yango-retail) | **MIT** — 1,066 B → `56959050891f` @ 1,020 | 0★ | `main` | 64 / **25** | Manage stores, catalogue, prices, stock and orders from an AI app. ⚠️ Owner: **13 of 26** repositories on one date, 73.1 % zero-star |
+| Retail inventory planning on real sales data | [Mustafa-elsherif/StockLoom](https://github.com/Mustafa-elsherif/StockLoom) | **MIT** — 1,073 B → `56959050891f` @ 1,020 | 1★ | `main` | — | Forecast orders, allocate deliveries, test stock strategies |
+| Messy retail data → trusted metrics + AI analyst | [samiulhuda360/retail-data-ai](https://github.com/samiulhuda360/retail-data-ai) | **MIT** — 1,068 B → `56959050891f` @ 1,020 | 0★ | `main` | — | dbt models plus an analyst agent answering from the semantic layer |
+| Retail Reason thin clients | [RetailReason/retail-reason-plugins](https://github.com/RetailReason/retail-reason-plugins) | **MIT** — 1,080 B → `56959050891f` @ 1,020 | 0★ | `main` | 22 / **2** | A Claude Code plugin, a Codex CLI config and a public capability manifest. ⚠️ **2 source files in 22** — a client, not a system |
+| **Multi-tenant WhatsApp service-agent engine** | [rafaelbarrosleite/whatsapp-agent-core](https://github.com/rafaelbarrosleite/whatsapp-agent-core) | **MIT** — 1,079 B → `56959050891f` @ 1,020 | 4★ | `main` | — | 🌎 **LATAM, and the region's actual architecture.** LangGraph + Claude + FastAPI + Supabase, multi-tenant |
+| **Retail service agent with guardrails in code** | [nukansec/agente-atendimento-varejo](https://github.com/nukansec/agente-atendimento-varejo) | **MIT** — 1,079 B → `56959050891f` @ 1,020 | 1★ | `main` | — | 🌎 **LATAM, and the most interesting row here:** tool calling with **CPF handling, prompt-injection and authorisation guardrails written as code**, not as prompt text. `varejo` = retail |
+| Configurable service agent for any business | [luizrenatodc/agente-atendimento](https://github.com/luizrenatodc/agente-atendimento) | **MIT** — 1,077 B → `56959050891f` @ 1,020 | 1★ | `main` | — | 🌎 LATAM. Panel to configure tone, hours, FAQ |
+| Music-store service agent | [SamuelMauli/music-store-agent](https://github.com/SamuelMauli/music-store-agent) | **MIT** — 1,069 B → `56959050891f` @ 1,020 | 1★ | `main` | — | 🌎 LATAM. LangGraph + DuckDB medallion — a **specialty-retail** worked example |
+| **Grocery ordering by natural language (MCP)** | [Luispitik/mercadona-skill](https://github.com/Luispitik/mercadona-skill) | **MIT** — 1,091 B → `56959050891f` @ 1,020 | 1★ | `main` | — | 🇪🇸 **EMEA.** Mercadona ordering for Claude Code: natural-language basket, prioritises own-brand |
+| Commerce/retail APIs for agents | [OrbisAPI/commerce-mcp](https://github.com/OrbisAPI/commerce-mcp) | ⛔ **NO GRANT FILE** | 3★ | `main` | **4 / 0** | 🔴 500+ commerce APIs claimed; **four files, no source, no licence.** Named here so a studio does not find it twice |
+| Live physical-retail inventory bridge | [marvo-bd/muse-commerce-mcp](https://github.com/marvo-bd/muse-commerce-mcp) | **MIT** — 1,072 B → `56959050891f` @ 1,020 | 1★ | **`master`** | **13 / 0** | 🔴 Bridges Meta Muse / Llama / Claude agents to physical retail inventory — **but zero source files in the tree.** ⚠️ **Not on `main`** |
+
+🥇🥇 **15 of 15 grants read from the bytes are canonical MIT at 1,020 normalised bytes — the first tier this
+KB has measured with NO runner-up at all** (pass 69's best was 14 of 22 = 63.6 %). Their **11 distinct raw
+sizes** — 1,065 · 1,066 · 1,068 · 1,069 · 1,072 · 1,073 · 1,075 · 1,077 · 1,079 · 1,080 · 1,091 — are one
+grant plus eleven spellings of somebody's name. **The raw byte count stays retired as a licence identity**,
+now at 11 spellings against a previous record of 8.
+
+### 🔴🔴 The slop tier — 17 e-commerce shards, each outranking the genuine field (`70-R1`, `70-R2`)
+
+**DO NOT VENDOR THESE.** Catalogued so a studio recognises the shape, not so it uses them.
+
+| Repo | Licence (bytes, 6 spellings tried) | Stars | Pushed | Files / source | What it is |
+|---|---|---|---|---|---|
+| [MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce](https://github.com/MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce) | ⛔ **NO GRANT FILE** | 51★ | 2026-04-28 | **18 / 0** | 🔴 Re-publication of [iannuttall/claude-agents](https://github.com/iannuttall/claude-agents) — **whose own grant is canonical MIT, `56959050891f` @ 1,020, and is NOT retained** |
+| [BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce](https://github.com/BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce) | ⛔ **NO GRANT FILE** | 44★ | 2026-04-28 | **18 / 0** | 🔴 Same shape, different upstream |
+
+**TWO rows, because two are what was opened to the bytes — and the count is stated rather than padded
+(`69-R0`). The series is 88 repositories under 88 accounts sharing ONE push date, 17 of them targeting
+e-commerce; the full census is in `intel/trends.md` §2 and
+`compose/code/p70-owner-axis/farm_census.sh`. The other 15 e-commerce shards are deliberately NOT rows
+here: this pass read two of them and will not publish thirteen it did not open.**
+
+### Audited: this KB's own rows, at last (`70-R6`)
+
+`sample_published.sh` drew **31 of the 814 distinct slugs in this file** (every 27th, in code). Result:
+**30 `EXISTS` · 1 `EXISTS-EMPTY` · 0 `UNREACHABLE`**, and **5 carry zero source files — of which FOUR are
+already correctly described in this file's own prose** as a specification, a ZIP-distributed rulepack, a
+curated list and an empty repository, **and the fifth
+([mdata-group/invoice-mcp](https://github.com/mdata-group/invoice-mcp)) is a REMOTE MCP server's
+distribution manifest** whose `server.json` points at `streamable-http` on the vendor's host. **Rows
+misdescribing their artefact: 0 of 31.**

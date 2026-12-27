@@ -6760,3 +6760,53 @@ byte count.**
 - ⚠️ **`govt`-published foundations were NOT found on the reclaim half.** Pass 42 measured a deep
   government-published estate on the import half (`hmrc/*`, `ReceitaFederal/*`). The reclaim half has **no
   equivalent**: no CBP, no DG TAXUD, no GACC repository was reachable or found this pass.
+
+## Added 2026-12-27 (pass 70) — foundations for the retail agent layer: the blueprint tier is Apache-2.0, the ERP tier is not on `main`, and the protocol tier is a reference implementation
+
+> All verified 2026-12-27: existence by the three-state classifier (`70-R5`), licence **read from the bytes
+> on the MEASURED `default_branch`**. 🔴 **Read this before writing any fetch path: 4 of 31 sampled published
+> slugs in this KB are NOT on `main`** — `apache/ofbiz-framework` on **`trunk`**, `ucraft-com/POS-Awesome` on
+> **`develop`**, `CacheControl/json-rules-engine` and `wbond/vat-moss.js` on **`master`**. **A hardcoded
+> `/main/` is a ~13 % false-404 rate on this corpus**, and a false 404 reads exactly like a missing licence.
+
+### Layer 1 — the agent blueprint you build on top of rather than reinvent
+
+| Repo | Licence (bytes, fingerprinted) | Stars | Branch | Why it is a foundation |
+|---|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** — operative `7b2ba0abe66a` @ 7,694 | **3,627★** | `main` | 🥇🥇 The shopping-agent / merchant-agent split, published as a blueprint. **Start an agentic-commerce engagement by reading this, not by designing the split again** |
+| [Shopify/claude-for-commerce-examples](https://github.com/Shopify/claude-for-commerce-examples) | **Apache-2.0** — operative `7b2ba0abe66a` @ 7,694 | 156★ | `main` | The blueprint realised against a real platform's storefront and backend. **The fastest orientation for a Shopify estate** |
+| [angeo-dev/claude-for-commerce-magento](https://github.com/angeo-dev/claude-for-commerce-magento) | **Apache-2.0** — operative `7b2ba0abe66a` @ 7,694 | 2★ | `main` | The same, for Magento 2 / Adobe Commerce. Thin, but it is the only Adobe path catalogued |
+
+### Layer 2 — the protocol layer, which in 2026 is where the interoperability actually sits
+
+| Repo | Licence (bytes) | Stars | Branch | Why it is a foundation |
+|---|---|---|---|---|
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — operative `7b2ba0abe66a` @ 7,694; whole-file `9b30382c337b` @ 8,634 | 94★ | `main` | Reference implementation of the **Agentic Commerce Protocol**. ⚠️ Whole-file digest differs from its four siblings by 7 characters, **operative digest identical** — the appendix blank is filled in, the grant is untouched |
+| [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | **MIT** — 1,062 B → `eaf9b7a559ea` @ **859** (= `fe2a9817987f` @ 1,020; see `70-R8`) | 180★ | `main` | Agent identity and intent signalling for fraud decisioning at checkout. **Carried in this KB since pass 34 under a fingerprint that is now explained** |
+
+### Layer 3 — the commerce/ERP substrate an agent layer sits beside
+
+| Repo | Licence | Stars | Branch | Why it is a foundation |
+|---|---|---|---|---|
+| [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** — 1,088 B | **2,068★** | `main` | 🥇 Modular CRM/ERP framework (Next.js + TypeScript) designed for AI engineering from the start. **Permissive at the framework layer, which Odoo/Dolibarr/ERPNext are not** |
+| [open-mercato/skills](https://github.com/open-mercato/skills) | **MIT** — 1,070 B | 291★ | `main` | The skills layer of that stack |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | — | **`trunk`** | ERP + CRM + e-commerce + supply chain + MRP under a genuinely permissive grant. ⚠️ **Default branch is `trunk`** — the single most common fetch-path mistake against this repository |
+| [hmmhmmhm/daiso-mcp](https://github.com/hmmhmmhm/daiso-mcp) | **MIT** — 1,068 B → `56959050891f` @ 1,020 | **362★** | `main` | 1,248 files, 984 source. **The largest real tree in the retail MCP tier** and a working example of a public MCP that needs no API key |
+| [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | **MIT** — 1,075 B → `56959050891f` @ 1,020 | 22★ | `main` | 143 tools over Shopline, **75 read / 68 write**. The widest genuine write surface catalogued on this plane |
+
+### Declared absences and bounds of this pass — stated, not filled
+
+- 🔴 **`apache/ofbiz-framework`'s star count was NOT read.** `gh api repos/{slug}` is **403** on this session
+  (19th consecutive pass: *"GitHub access to this repository is not enabled for this session"*), and the
+  figure did not appear in a search result this pass retrieved. **A dash is printed rather than a number
+  from memory** (`69-D5`: nine rows typed from memory in another industry's pass were 44.4 % wrong).
+- 🔴 **`aws-samples/bedrock-agent-carpart-lookup`'s licence is the API badge, NOT the bytes.** It is
+  recorded as `MIT-0` and marked as unread. **A badge is not a grant** (`66-R7`).
+- 🔴 **No government-published foundation exists on this plane.** Pass 42 measured a deep state-published
+  estate on the customs import half (`hmrc/*`, `ReceitaFederal/*`). **Searched this pass and not found:**
+  no consumer-protection authority, no standards body and no regulator publishes an agentic-commerce
+  reference implementation. **The protocol layer is entirely vendor-published** — Anthropic, NVIDIA, Forter,
+  Shopify — **and that is a governance fact, not only a code fact.** `70-G2`.
+- ⚠️ **`topic:agent-skill` holds 10,263 repositories and only its top 20 by stars was read.** Zero of those
+  20 are retail (`70-P5`). **That bounds the ceiling, not the tail**, and the retail population inside that
+  tier is **unmeasured**. `70-G3`.

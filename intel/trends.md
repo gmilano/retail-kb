@@ -14569,3 +14569,273 @@ still ships NO licence file for its own 7,265 table rows — twenty-three passes
   GPL-3.0 file** (`69-R5`). **Caught by reading the title line before writing the row.**
 - ✅ **Zero outward actions — 37th consecutive pass.** No issue, PR, comment or email, on any artefact named
   here, including the two with broken grants and the six with none.
+
+## Added 2026-12-27 (pass 70) — the owner axis of retail's AI-agent supply: a factory of 88 accounts that scores PERFECTLY on this KB's farm detector, a probe set that missed the plane's ceiling by 165×, and a five-pass fingerprint debt paid
+
+> Plane nominated by pass 69 §9 with its probe set declared in advance. Sealed in
+> `compose/predictions_pass70.md` (commit `4e746bb`, pushed and verified on the remote **before the first
+> research search**); scored in `compose/predictions_pass70_scored.md`. **7 HIT · 3 REFUTED · 0 unscorable.**
+> Every figure below carries its **denominator and its unit** (`69-R0`). Instruments in
+> `compose/code/p70-owner-axis/`.
+
+### 1. `70-R0` 🔴🔴 The nomination's own evidence was already false in the file that published it, and the publishing pass is what made it false
+
+Pass 69 §9 printed seven owner figures as this plane's justification, unit **files containing
+`github.com/<owner>/`**. Re-measured at pass-70 start with the identical command, denominator **51 markdown
+files**: **four of the seven had moved** — `hanzili` 3→4, `julxxy` 2→3, `kgeyyas` 1→2, and the headline
+figure **`leogregianin` 0→3**.
+
+- [measured, unit = FILES, denominator = 51 `.md` files at `99787c6`]: every new occurrence sits **inside
+  pass 69's own appended sections** — `leogregianin` at `compose/patterns.md:10472`,
+  `repos/foundations.md:6717`, `repos/trending.md:45`, **and nowhere else in the repository.**
+- 🔑 **The nomination's claim — "six of seven owners were already in this KB while one of nineteen slugs
+  was" — rests on `leogregianin` = 0, and in the committed file that publishes it the same command returns
+  3.** The figures were correct when measured and false when published.
+- 📌 **The rule, and it is now enforced in code:** a measurement whose denominator is **this repository**
+  must be addressed **by ref**, not by working tree. `compose/code/p70-owner-axis/spine_owner.sh` takes a
+  commit as its first argument and prints it, because **a spine check run against a dirty tree is
+  unfalsifiable — the pass is inside its own population.** (`#266`)
+
+### 2. `70-R1` 🥇🥇🥇 A FARM OF 88 ACCOUNTS THAT SCORES 2.3 % ON THIS KB'S OWN FARM DETECTOR — and retail is one of its five target verticals
+
+`70-P3` predicted ≥ 30 % top-2-owner concentration on at least one nominated topic and **measured 10.0 % on
+all three** — `topic:ai-agent`+`retail` (316 repositories), `topic:mcp-server`+`retail` (56),
+`topic:agent-skill` (10,263). In every one of the three top-20s **each owner holds exactly one row**, the
+minimum a 20-row ranking can show. That was nearly published as a healthy, dispersed field. Then the probe
+`"skill suite derived from"` was run:
+
+| Measurement | Value | Unit / denominator |
+|---|---|---|
+| Repositories | **88** | repositories, `total_count`, all 88 retrieved |
+| Distinct owners | **88** | logins → **1.00 repos/owner** |
+| Max held by any one owner | **1** | repositories |
+| **Top-2-owner share of the whole set** | **2.3 %** | 2 of 88 |
+| Distinct `pushed_at` dates | **1** | **2026-04-28 holds 88/88 = 100.0 %** |
+| Carrying **no grant file** | **88 = 100.0 %** | repositories (API badge, then bytes on two) |
+| Trailing vertical token in the name | security 20 · seo 17 · datascience 17 · devops 17 · **ecommerce 17** | repositories |
+| Stars | max **74** · median **47** · min **36** | stargazers |
+
+- 🔴🔴 **`68-R6` DETECTS ONLY THE CONCENTRATED SPECIES.** It was written against `virbahu` — 401
+  repositories, 6 of one top-20. **A sharded farm drives top-2 concentration to its FLOOR by construction:
+  one repository per account per vertical.** The 10.0 % that refuted `70-P3` is not the absence of
+  manufacture. **It is the signature of it.**
+- 🔑 **What a factory cannot hide is that it RAN ONCE.** 88 unrelated-looking accounts
+  (`MoonWeaponsmith`, `Quakedudone94`, `macrohelpclippers`, `HemomancerRepair`, `RestraintSound`,
+  `sparkfinderoven`, `timenavigatorrage`, `Gravityaespot`, `guardtrailclip`, `JaguarPillage`, …) share
+  **one push date**. The naming scheme is a matrix: `r<NN>-<upstream-owner>-<upstream-repo>-<vertical>`,
+  **~18 upstreams × 5 verticals**.
+- 🔴 **The 17 e-commerce shards sit at 36–74★ — every one of them ABOVE the entire genuine retail agent
+  tier, whose ceiling on `topic:ai-agent`+`retail` is 22★.** On this plane the slop outranks the field by
+  **up to 3.4×**. (`#267`)
+
+### 3. `70-R2` 🥇🥇 The factory STRIPS the licence of the work it copies — measured at the bytes, upstream and downstream
+
+Two of the 17 e-commerce shards were probed to the bytes, with their upstream:
+
+- `MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce` — **18 files, 0 source, 18 markdown**,
+  **NO grant file at 6 spellings** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `COPYING`,
+  `LICENSE-MIT`) on the **measured** `default_branch`.
+- `BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce` — **18 files, 0 source, 18 markdown**,
+  **NO grant file at 6 spellings.**
+- **The upstream `iannuttall/claude-agents` carries canonical MIT** — `56959050891f` @ 1,020 normalised,
+  1,068 raw, read from the bytes.
+- 🔑 **MIT's operative condition is that the notice be retained in all copies or substantial portions.
+  88 repositories re-publish other people's skill collections and NOT ONE retains a grant.** The factory is
+  not merely low-quality; **it removes the one clause the upstream attached.**
+- 📌 **Directly actionable for a studio:** a skills repository at 40–70★ with **no LICENSE file** and a
+  *"derived from"* line in its description is a **licence-laundering hazard**. Vendoring it does not import
+  MIT code — **it imports an MIT violation.** → `Pattern P70-2`. (`#268`)
+
+### 4. `70-R3` 🥇🥇 The declared probe set missed this plane's ceiling by 165×, because TOPICS ARE VOLUNTARY and the biggest artefacts do not need them
+
+Pass 69 declared the probe set in advance, which is correct practice and is why the miss is measurable.
+Searching by **name** instead of by topic:
+
+| Artefact | Stars | Licence, read from the bytes | Found by the declared topics? |
+|---|---|---|---|
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **3,627★** | **Apache-2.0**, operative `7b2ba0abe66a` @ 7,694 | 🔴 **NO** |
+| [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **2,068★** | **MIT** | 🔴 **NO** |
+| [Shopify/claude-for-commerce-examples](https://github.com/Shopify/claude-for-commerce-examples) | 156★ | **Apache-2.0**, operative `7b2ba0abe66a` @ 7,694 | 🔴 **NO** |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | 94★ | **Apache-2.0**, operative `7b2ba0abe66a` @ 7,694 | 🔴 **NO** |
+| `topic:ai-agent`+`retail` ceiling | **22★** | MIT | ✅ (it is the ceiling) |
+
+- 🔴🔴 **3,627 ÷ 22 = 165×.** The plane's ceiling was **not in the declared result set at all**.
+- 🔑 **`67-R4` said: probe hyphenated sibling topics, never assume one topic is THE topic. This generalises
+  it one level up — a TOPIC IS A VOLUNTARY METADATA FIELD, and an artefact with 3,627 stars has no need to
+  advertise.** Topic search ranks the population that needed discovery; **the ceiling is found by NAME.**
+  → `Pattern P70-1`. (`#269`)
+
+### 5. `70-R4` 🥇 Licence correlates with the KIND of owner, not with the plane — and pass 32's anchor reproduced 14 passes later
+
+**23 grants read from the bytes** on the **measured** `default_branch` (4 of 31 sampled published slugs are
+not on `main`: `ucraft-com/POS-Awesome` on `develop`, `apache/ofbiz-framework` on `trunk`,
+`CacheControl/json-rules-engine` and `wbond/vat-moss.js` on `master` — **a hardcoded `/main/` is a ~13 %
+false-404 rate on this corpus**).
+
+- **MIT = 18 of 23 = 78.3 %**, against **Apache-2.0 5**. Mode by **3.6×**. `66-R7` confirmed on a **fifth**
+  consecutive plane.
+- 🥇 **15 of 15 retail-agent grants are canonical MIT at 1,020 normalised bytes — a FIRST for this KB: a
+  tier with NO runner-up at all** (pass 69's best was 14 of 22 = 63.6 %). Their **11 distinct raw sizes**
+  — 1,065 · 1,066 · 1,068 · 1,069 · 1,072 · 1,073 · 1,075 · 1,077 · 1,079 · 1,080 · 1,091 — **collapse to
+  one grant.** The previous record was 8 spellings. **The raw byte count stays retired.**
+- 🔑 **The split is by owner KIND, not by plane:** every **individual** ships MIT; **every institution**
+  (Anthropic, Shopify, NVIDIA, and two independent re-implementers of Anthropic's blueprint) ships
+  **Apache-2.0** — patent grant and contributor terms included.
+- 🥇🥇 **`pass32_licfp.py`'s anchor reproduced EXACTLY, 38 passes after it was measured:** all five
+  Apache-2.0 grants return operative `7b2ba0abe66a` @ **7,694**, the value recorded in that file's own
+  comment block. Four share whole-file `ddacef491153` @ 8,641; **NVIDIA's whole-file digest differs
+  (`9b30382c337b` @ 8,634) while its OPERATIVE digest is identical** — NVIDIA typed its name into the
+  appendix blank. **That is precisely the case the operative digest was built to separate, and it fired
+  correctly on first contact with a new corpus.** (`#270`)
+
+### 6. `70-R5` 🔴🔴 Two fresh instruments disagreed about one repository, NEITHER was right, and this KB's own prose had the answer
+
+`70-P7` predicted ≥ 2 of 31 sampled published slugs would be unreachable. The `ls-remote` sweep returned
+**1 unreachable**; the manifest probe returned the **same slug** as *"ZERO SOURCE FILES — BROCHURE"*.
+
+- The repository is **`asalomon-cpsc/saferproducts`**. It is **neither**. `git clone --filter=blob:none
+  --no-checkout --depth 1` exits **0** with *"warning: You appear to have cloned an empty repository"*, and
+  `git ls-remote … HEAD` prints **nothing and exits 0**. **It EXISTS and has ZERO COMMITS.**
+- 🔑 **`ls-remote` prints nothing for an empty repository because an empty repository has no refs** — a
+  check that reads *no output* as *no repository* converts an EMPTY repo into an ABSENT one. The manifest
+  probe, conversely, reads an unborn `HEAD` as an empty tree and calls it a brochure. **Neither instrument
+  had a state for `exists ∧ no commits`.**
+- 🔴🔴 **And this KB ALREADY KNEW.** `agents/top.md:4143` reads *"🔴🔴 **AN EMPTY REPOSITORY.**"* — published
+  by an earlier pass. **The PROSE was right and both FRESH INSTRUMENTS were wrong.** Eleventh consecutive
+  pass in which a defect was in the measurer and not the corpus.
+- ✅ **Closed in code, not in prose:** `existence.sh` adjudicates **three** states — `EXISTS`,
+  `EXISTS-EMPTY`, `UNREACHABLE` — separated by `ls-remote`'s **exit code** rather than its output, with
+  **one positive control of each state asserted before the run** (`odoo/odoo` → EXISTS,
+  `asalomon-cpsc/saferproducts` → EXISTS-EMPTY, a fresh random slug → UNREACHABLE; **3/3 fired**).
+- 📌 **`66-D3` is NARROWED by this:** it applies to `UNREACHABLE`, not to `EXISTS-EMPTY`. **An empty
+  repository is a positive, citable fact; an unreachable one is still four things at once.** Corrected
+  figure: **30 EXISTS · 1 EXISTS-EMPTY · 0 UNREACHABLE of 31.** `70-D1`. (`#271`)
+
+### 7. `70-R6` 🥇🥇 This KB's own published rows audited at last — and the alarming number was the one this pass nearly invented
+
+Nomination 2 of pass 69, which pass 69 declared it could not run because it would be marking its own work.
+Sample drawn **in code** (`sample_published.sh`): **814 distinct slugs** in `agents/top.md`, every 27th
+taken, **n = 31**.
+
+- **5 of 31 = 16.1 % carry zero source files**, which scores `70-P2` **HIT** on its sealed wording. 🔴 **And
+  the sealed wording is the defect.** Read one by one:
+  - `0PN-lab/specs` — 73 files, 49 markdown. A **specification**. KB prose already says *"not an
+    implementation"*. ✅
+  - `YucongDuan/Open-Supply-Chain-…` — 3 tree files, **code inside a 4.4 MB ZIP holding 106 entries**. KB
+    prose already says so. ✅ **A tree probe cannot see into an archive.**
+  - `sara-lai/awesome-jewelry-tech` — CC0-1.0 list. KB prose already says *"a list is not an
+    implementation"*. ✅
+  - `mdata-group/invoice-mcp` — `server.json` declares `"remotes": [{"type": "streamable-http", "url":
+    "https://mdata-mcp.invos.com.tw/invoice/mcp"}]`. **A REMOTE MCP server's distribution manifest: the
+    service runs on the vendor's host and the code is not distributed at all.** Zero source is **correct**
+    and the row is **accurate**. ✅
+  - `asalomon-cpsc/saferproducts` — `EXISTS-EMPTY`, already recorded by this KB. ✅
+- 🥇🥇 **ZERO of the five flags is a brochure, and the rate of rows that MISDESCRIBE their artefact is
+  0 of 31.** `69-R3` read *"21.4 % of this plane is a brochure"* off this probe; run against this KB's own
+  corpus the brochure rate is **nil**.
+- 🔑 **THE PROBE MEASURES THE ABSENCE OF SOURCE IN A TREE. "Brochure" is an INTERPRETATION** — and on a
+  plane where servers ship as **remotes**, skills ship as **markdown** and specifications ship as
+  **documents**, the absence of source in the tree is the **normal, correct shape**. `70-D3`. (`#272`)
+
+### 8. `70-R7` 🔴 The owner axis did NOT generalise, and the reason is structural
+
+`70-P1` sealed that owner-level continuity would exceed slug-level continuity. Measured at pinned ref
+`99787c6` over **20 candidates**: **slug axis 0 already / 20 new · owner axis 0 already / 20 new.**
+**REFUTED — 0 is not strictly greater than 0.**
+
+- ✅ **The instrument was verified before the zero was believed** (`69-D2`): on a control set of owners pass
+  69 proved present, it returns **owner-already 4 / slug-already 2** — reproducing pass 69's inversion
+  exactly. **The instrument works; the plane is simply new.**
+- 🔑 **So the owner axis is not a property of this KB. It is a property of ADJACENCY.** The duty-reclaim
+  plane was a *delta* on ground censused twice, so its owners were inherited — 6 of 7. The agent plane is
+  genuinely new ground: **0 of 20 on both axes.** **A pass cannot know in advance which it is standing on,
+  and that is the only thing the two axes together can tell it.**
+- 🔴 `70-D2`: the two axes **anchor differently** — the slug axis matches `owner/repo` anywhere, the owner
+  axis requires the `github.com/owner/` prefix. Observed on `kgeyyas/landed-cost-calculator` (slug **4**
+  files, owner **2**) and `Alpha-Park/x` (slug **0**, owner **4**). **Comparing their counts compares two
+  matching rules.** Recorded, not repaired — it does not move this pass's verdict, since both axes returned
+  0 on all 20. (`#273`)
+
+### 9. 📌 Nomination for pass 71 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **THE SHARDED-FARM DETECTOR, BUILT AND TURNED ON THIS KB'S OWN 814 PUBLISHED SLUGS.** This pass proved
+that `owner_concentration.sh` **cannot** see a farm that shards, and that the signature it misses is a
+**shared `pushed_at` date across unrelated accounts** (88/88 on one date, 1.00 repos/owner, 2.3 % top-2).
+
+- [measured, unit = REPOSITORIES, denominator = 88 retrieved of `total_count` 88]: **1 distinct push date,
+  88 distinct owners, 100.0 % with no grant file, 17 targeting e-commerce at 36–74★** against a genuine
+  tier ceiling of **22★**.
+- **The probe set for pass 71, declared now** (`67-R4`): `"derived from"` crossed with `awesome`,
+  `skill-suite`, `agent-skills`; the **date axis** — for every owner behind a published row, the modal
+  `pushed_at` date and its share; and the **grant axis** — the share of a naming series with no grant file
+  at 6 spellings.
+- 🔴 **The commercial question, and this pass is the one that CAN ask it honestly because it found the
+  factory rather than being measured by it:** of this KB's **814 published slugs in `agents/top.md` alone**,
+  how many sit in a naming series whose members share a single push date? **`farm_census.sh` exists and the
+  measurement has NOT been run over this KB's own corpus — only over the factory.**
+- 🔑 **`70-R3` applies before any probe set is declared:** a topic is voluntary, so **a plane's ceiling must
+  be sought by NAME as well as by topic, or the figure published is the ceiling of the population that
+  needed discovering.**
+
+**Also nominated:** **(1) 🔴 GIVE `manifest_probe.sh` AN ARCHIVE AXIS** — `YucongDuan`'s 106 source files
+are inside a ZIP and the probe calls the repository empty of source; found by this pass, **recorded and NOT
+repaired**. **(2) 🔴 UNIFY THE TWO SPINE AXES' ANCHORING** (`70-D2`) — until then the comparison in `70-P1`
+is between two matching rules. **(3) RE-RUN `existence.sh` OVER ALL 814 PUBLISHED SLUGS** — this pass
+sampled 31 and found one `EXISTS-EMPTY` that the KB had already recorded; the other 783 are unaudited.
+**(4) A METRIC THAT SELECTS FOR LEGITIMACY IS WORSE THAN NO METRIC** (`70-D4`): repository count put
+`aws-samples` (9,741, 0 % zero-star) and `Shopify` (601, 0 % zero-star) in the farm bucket and left the
+88-account factory out of it, because each of its accounts holds **one** repository. **(5) ✅ `eaf9b7a559ea`
+@ 859 is RECONSTRUCTED and the debt is CLOSED after five passes** — see `70-R8`; the standing obligation is
+**struck**, not carried. **Heredadas: `152-R0` DECLINED a 38th pass** (nothing filed, mailed or reported, on
+any artefact named here — **including the 88 that strip their upstream's licence**), and **`gmilano/retail-kb`
+still ships NO licence file for its own table rows — twenty-four passes old, and this pass did not fix it
+either.**
+
+### 10. `70-R8` Hygiene, instruments, and this pass's own defects
+
+- 🥇🥇🥇 **`eaf9b7a559ea` @ 859 IS RECONSTRUCTED. A FIVE-PASS DEBT IS PAID, BY MEASUREMENT.** Sealed as
+  `70-P9` so it could not be promised a sixth time. `reconstruct_859.py` applies a **16-variant grid** —
+  title/copyright `keep|drop` × whitespace `delete|fold` × case `as-is|lower` × punctuation `keep|strip` —
+  to each of the four bodies this KB published under that label. **All four reconstruct the pair exactly at
+  `drop / DELETE whitespace / as-is / punctuation KEPT`.**
+  🔑 **So `eaf9b7a559ea` @ 859 and `fe2a9817987f` @ 1,020 ARE THE SAME GRANT**, and the 161-character
+  difference is **exactly the inter-word spaces.** Two identities this KB has carried as distinct for five
+  passes are one canonical MIT under two whitespace policies.
+- 🔴 **And the grid printed a near-miss that vindicates the rule never to match on length:**
+  `drop/del/LOWER/keep` also returns **859** with digest **`93e319e41bc7`** — **same length, different
+  digest, differing only by case folding.** A pass matching on length alone would have declared a
+  relicence. `forter`'s `keep/del/as-is/strip` lands at **857**. **Three distinct digests within 2
+  characters of 859 across 64 computed variants.** The byte count is not merely retired; **it collides.**
+- ✅ **Instruments RUN before the commit, not after:** `grant_fingerprint.py --self-test` **7/7**
+  (controls: party-only SILENT, curly quotes SILENT, reflow+CRLF SILENT, altered grant DETECTED, empty
+  grant FLAGGED, asserted pre-scan) · `pass57_mitnorm.py --self-test` **7/7** · `pass63_mdnorm.py
+  --self-test` **4/4** · `reconstruct_859.py` exit **0** on reconstruction · `existence.sh` **3/3** controls
+  · `latam_probe.sh` **8/8 positive controls fired**, fresh negative control at **0** and its token not
+  printed (`68-D8`).
+- ✅ **Canonical MIT's published fingerprints `fe2a9817987f` / `56959050891f` @ 1,020 B DID NOT MOVE**, and
+  **`pass32_licfp.py`'s Apache-2.0 operative anchor `7b2ba0abe66a` @ 7,694 reproduced exactly** on five
+  grants from five owners it had never seen.
+- 🔴 **`70-D1` — TWO INSTRUMENTS, TWO WRONG ANSWERS, ONE REPOSITORY.** Observed on
+  **`asalomon-cpsc/saferproducts`** (`EXISTS-EMPTY`, reported `UNREACHABLE` by the `ls-remote` sweep and
+  `BROCHURE` by the manifest probe) and verified against **`0PN-lab/specs`** (reachable, 73 files,
+  genuinely source-free). **Closed with a three-state classifier and three controls.**
+- 🔴 **`70-D2` — THE TWO SPINE AXES ANCHOR DIFFERENTLY.** Observed on
+  **`kgeyyas/landed-cost-calculator`** (slug 4 files, owner 2) and **`Alpha-Park/x`** (slug 0, owner 4).
+  Recorded, not repaired.
+- 🔴 **`70-D3` — A SEALED METRIC READ AS IF IT MEASURED A FAULT.** Observed on
+  **`mdata-group/invoice-mcp`** (a remote-MCP manifest — zero source is correct) and
+  **`YucongDuan/Open-Supply-Chain-…`** (106 source files inside a ZIP). **"16.1 % of this KB's rows are
+  brochures" was one sentence from publication; the true rate of rows misdescribing their artefact is
+  0 of 31.**
+- 🔴 **`70-D4` — A METRIC THAT SELECTS FOR LEGITIMACY.** `70-P4`'s bar was "≥ 1 owner with ≥ 100
+  repositories". Observed on **`aws-samples`** (9,741 repositories, **0 %** of a 100-repo sample at 0 stars
+  — the most legitimate owner on the plane, and the one that **satisfies** the slot) and
+  **`MoonWeaponsmith`** (**1** repository, a member of the 88-account factory). **Repository count selected
+  FOR legitimacy and AGAINST the farm. The slot is scored HIT and the metric is retired.**
+- ⚠️ **One primary-text attempt made and recorded** (`66-R9`, `64-G1` stays RETIRED):
+  `eur-lex.europa.eu` **does not resolve** on this session — outside its allowed network domains. **No
+  regional instrument below is quoted from primary text; all four are sourced to trade press, law-firm
+  alerts and consultancy reports, and are marked accordingly in `intel/market.md`.**
+- ✅ **Zero outward actions — 38th consecutive pass.** No issue, PR, comment or email, on any artefact named
+  here, **including the 88 repositories that re-publish an MIT collection with no grant file.** (`#274`,
+  `#275`)

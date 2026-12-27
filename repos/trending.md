@@ -3,12 +3,58 @@ industry: retail
 region: Global
 updated: 2026-12-27
 ---
-
 # 📈 Repos Trending — Retail & Consumer
 
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **infrastructure,
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
+
+
+## 2026-12-27 — pass 70: the protocol tier is entirely vendor-published, Apache-2.0 is the institutional grant, and 4 of 31 published slugs are not on `main`
+
+**Infrastructure, protocol and platform repos.** Agents and agent-facing tooling are in `agents/trending.md`.
+
+### The protocol and framework layer
+
+| Repo | Licence (bytes, fingerprinted) | Stars | Branch | Note |
+|---|---|---|---|---|
+| [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** — 1,088 B | **2,068★** | `main` | 🥇 MIT CRM/ERP framework built for AI engineering. **Permissive at the core, which Odoo, Dolibarr and ERPNext are not** |
+| [open-mercato/skills](https://github.com/open-mercato/skills) | **MIT** — 1,070 B | 291★ | `main` | Its skills layer |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — operative `7b2ba0abe66a` @ 7,694; whole-file **`9b30382c337b` @ 8,634** | 94★ | `main` | Agentic Commerce Protocol reference stack |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | — (not read: `repos/{slug}` is 403) | **`trunk`** | ERP+CRM+e-commerce+supply chain, permissive |
+
+🥇🥇 **`pass32_licfp.py`'s Apache-2.0 operative anchor `7b2ba0abe66a` @ 7,694 REPRODUCED EXACTLY** on five
+grants from five owners it had never seen (Anthropic, Shopify, NVIDIA, DanikVR, angeo-dev), **38 passes after
+it was measured.** Four share whole-file `ddacef491153` @ 8,641; **NVIDIA's whole-file digest differs by 7
+characters while its operative digest is identical** — it typed its name in the appendix blank. **That is
+precisely the case the operative digest was built to separate, and it fired correctly on first contact.**
+
+### 🔴 The branch finding, and it is a licence-reading hazard
+
+**4 of 31 sampled published slugs are NOT on `main`:** `apache/ofbiz-framework` → **`trunk`**,
+`ucraft-com/POS-Awesome` → **`develop`**, `CacheControl/json-rules-engine` and `wbond/vat-moss.js` →
+**`master`**; plus `StephCastrof001/cli_plazavea1` and `marvo-bd/muse-commerce-mcp` on `master` among this
+pass's new rows, and `odoo/odoo` on **`20.0`**. **A hardcoded `/main/` is a ~13 % false-404 rate on this
+corpus — and on `raw.githubusercontent.com` a false 404 reads exactly like a missing licence file.**
+
+### Declared absence: nobody public owns this layer
+
+🔴 **No government, regulator or standards body publishes an agentic-commerce reference implementation.**
+Pass 42 measured a deep state-published estate on the customs import half (`hmrc/*`, `ReceitaFederal/*`).
+Searched this pass and not found on the agent plane. **The protocol layer is entirely vendor-published —
+Anthropic, NVIDIA, Forter, Shopify.** That is a governance fact as much as a code fact: the interoperability
+rules for agents that buy are being written by the parties that sell. `70-G2`.
+
+### Channels measured this session (19th consecutive pass with the same refusal)
+
+✅ `gh api search/repositories` · ✅ `gh api search/users` · ✅ `git ls-remote --symref` ·
+✅ `raw.githubusercontent.com` (200) · ✅ `git clone --filter=blob:none --no-checkout --depth 1` + `ls-tree`
+(**0.42 s** on a 5-file repo — cheap at sample scale).
+🔴 **REFUSED: `gh api repos/{slug}`** — *"GitHub access to this repository is not enabled for this session"*.
+🔴 **`curl -sI` is USELESS, not merely 403:** it returns `HTTP/1.1 200 Connection Established`, which is the
+**proxy's CONNECT reply, not the origin's status**; `curl -s -D - -o /dev/null` returns the origin's **403**.
+**A pass that reads `curl -sI`'s 200 as existence is reading the proxy.** 🔴 `WebFetch` on
+`eur-lex.europa.eu` **does not resolve** — outside this session's allowed network domains.
 
 ## 2026-12-27 — pass 69: LATAM's reclaim layer is named after a PORTAL, nine of ten acronyms on this plane return the wrong industry, and AGPL-3.0 turns out to be SMALLER than GPL-3.0
 

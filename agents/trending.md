@@ -3,12 +3,67 @@ industry: retail
 region: Global
 updated: 2026-12-27
 ---
-
 # 📈 Agents Trending — Retail & Consumer
 
 > **Append-only.** Newest dated section on top; history preserved below. This file tracks **agents and
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
+
+
+## 2026-12-27 — pass 70: the retail agent tier's real ceiling is 165× what the declared topic probes returned, and 17 slop shards outrank the entire genuine field
+
+**Agents and agent-facing tooling.** Infrastructure, protocol and platform repos are in `repos/trending.md`.
+Every licence below is read from the bytes on the **measured** `default_branch`; existence by the
+three-state classifier (`70-R5`).
+
+🥇🥇 **THE CEILING WAS NOT IN THE DECLARED RESULT SET.** Pass 69 declared this pass's probe set in advance —
+`topic:ai-agent`+`retail`, `topic:mcp-server`+`retail`, `topic:agent-skill` — which is correct practice and
+is exactly why the miss is measurable.
+
+| Found by | Artefact | Stars | Licence (bytes) |
+|---|---|---|---|
+| **NAME** | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **3,627★** | **Apache-2.0**, operative `7b2ba0abe66a` @ 7,694 |
+| **NAME** | [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **2,068★** | **MIT**, 1,088 B |
+| **NAME** | [Shopify/claude-for-commerce-examples](https://github.com/Shopify/claude-for-commerce-examples) | 156★ | **Apache-2.0** |
+| **NAME** | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | 94★ | **Apache-2.0** |
+| declared TOPIC | `topic:ai-agent`+`retail` ceiling: [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | **22★** | **MIT**, 1,075 B |
+
+🔴🔴 **3,627 ÷ 22 = 165×.** `67-R4` said probe sibling topics; this generalises it — **a topic is a VOLUNTARY
+metadata field and an artefact with 3,627 stars has no need to advertise.** Topic search ranks the
+population that needed discovering.
+
+### New this week on the genuine agent tier
+
+| Repo | Licence (bytes) | Stars | Files/src | Note |
+|---|---|---|---|---|
+| [hmmhmmhm/daiso-mcp](https://github.com/hmmhmmhm/daiso-mcp) | **MIT** → `56959050891f` @ 1,020 | **362★** | 1,248/**984** | 🥇 Genuine ceiling of the retail MCP tier. Convenience-store stock, **no install, no API key** |
+| [evilbruce666/1c-odata-mcp](https://github.com/evilbruce666/1c-odata-mcp) | **MIT** → `56959050891f` @ 1,020 | 77★ | — | 1С Бухгалтерия 3.0 / УТ 11 over OData. Owner holds **exactly one** repository |
+| [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | **MIT** → `56959050891f` @ 1,020 | 22★ | 97/**82** | **143 tools, 75 read + 68 write** — widest genuine write surface measured |
+| [nukansec/agente-atendimento-varejo](https://github.com/nukansec/agente-atendimento-varejo) | **MIT** → `56959050891f` @ 1,020 | 1★ | — | 🌎 LATAM. **Guardrails as CODE** (CPF, prompt injection, authorisation), not as prompt text |
+| [rafaelbarrosleite/whatsapp-agent-core](https://github.com/rafaelbarrosleite/whatsapp-agent-core) | **MIT** → `56959050891f` @ 1,020 | 4★ | — | 🌎 LATAM. Multi-tenant WhatsApp engine: LangGraph + Claude + FastAPI + Supabase |
+| [Luispitik/mercadona-skill](https://github.com/Luispitik/mercadona-skill) | **MIT** → `56959050891f` @ 1,020 | 1★ | — | 🇪🇸 EMEA. Grocery **ordering** by natural language — a capability almost nothing else here has |
+| [OrbisAPI/commerce-mcp](https://github.com/OrbisAPI/commerce-mcp) | ⛔ **NO GRANT FILE** | 3★ | **4/0** | 🔴 Claims 500+ commerce APIs; four files, no source |
+| [marvo-bd/muse-commerce-mcp](https://github.com/marvo-bd/muse-commerce-mcp) | **MIT** → `56959050891f` @ 1,020 | 1★ | **13/0** | 🔴 Zero source in the tree; on **`master`** |
+
+🥇🥇 **15 of 15 grants read from the bytes are canonical MIT at 1,020 normalised bytes — the first tier this
+KB has measured with NO runner-up**, across **11 distinct raw sizes** (1,065–1,091).
+
+### 🔴🔴 And the week's real story: a slop factory that scores 2.3 % on this KB's own farm detector
+
+`"skill suite derived from"` → **88 repositories · 88 distinct owners (1.00 repos/owner) · ONE push date
+(2026-04-28, 88/88 = 100.0 %) · 100.0 % with no grant file · verticals: security 20, seo 17, datascience 17,
+devops 17, ecommerce 17 · stars max 74 / median 47 / min 36.**
+
+- 🔴 **The 17 e-commerce shards at 36–74★ each outrank the entire genuine retail agent tier, whose ceiling
+  is 22★** — by up to **3.4×**.
+- 🔴🔴 **They strip the licence they copy.** [MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce](https://github.com/MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce)
+  and [BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce](https://github.com/BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce)
+  carry **no grant file at 6 spellings**, while upstream [iannuttall/claude-agents](https://github.com/iannuttall/claude-agents)
+  is **canonical MIT** (`56959050891f` @ 1,020). **MIT requires the notice be retained. Vendoring one of
+  these imports an MIT violation, not MIT code.**
+- 🔑 **`68-R6` cannot see this.** One repository per account per vertical drives top-2-owner concentration
+  to **2.3 %** — better than any genuine population this KB has measured. **What a factory cannot hide is
+  that it ran once: the shared push date.**
 
 ## 2026-12-27 — pass 69: the agent tier on the duty-reclaim plane is one 35-line engine, and the only agentic drawback skill ships MIT with its warranty disclaimer deleted
 

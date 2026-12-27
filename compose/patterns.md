@@ -10573,3 +10573,206 @@ compare the fingerprint against canonical MIT's `fe2a9817987f` / `56959050891f` 
 a formatting difference, it is a missing clause**; refuse any grant under 200 normalised bytes or at 0;
 refuse any whose operative text is a URL; **and check the OWNER's other repositories, because a truncated
 grant is a template** — `Alpha-Park` shipped it twice and this KB carried one of them as a row for 25 days.
+
+## Pattern P70-1 — "Find the ceiling by NAME before you declare a probe set, because a topic is voluntary"
+
+**The failure this prevents, measured:** pass 69 declared this pass's probe set in advance — correct practice,
+and the reason the miss is provable. `topic:ai-agent`+`retail` returns 316 repositories with a **22★**
+ceiling. The plane's actual ceiling is
+[anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) at **3,627★**, Apache-2.0,
+**and it carries neither nominated topic. 3,627 ÷ 22 = 165×.**
+
+**Recipe, in order:**
+
+1. **Name search first.** `gh api 'search/repositories?q=<plane words>&sort=stars'` on the plane's plain
+   English words — `commerce agents`, `agentic commerce`, `retail agent` — **before** any `topic:` query.
+2. **Then the topic queries**, hyphenated siblings included (`67-R4`).
+3. **Print both ceilings side by side.** If the name ceiling exceeds the topic ceiling by more than ~2×, the
+   topic set is describing the population that **needed discovering**, not the field.
+4. **Then owner concentration** (`68-R6`), **then the manifest** (`69-R3`), **then the grant** — unchanged.
+
+🔑 **Why it works:** a topic label is a **voluntary metadata field**. An artefact with 3,627 stars has no
+need to advertise, and a shard farm has every reason to. **Topic search is therefore biased toward the two
+ends you least want: the obscure and the manufactured.**
+
+## Pattern P70-2 — "Refuse any agent-skill repository with no LICENSE file and a 'derived from' line"
+
+**The hazard, measured to the bytes.** `"skill suite derived from"` returns **88 repositories under 88
+distinct accounts, all pushed on 2026-04-28, 100.0 % with no grant file**, in a matrix of ~18 upstreams × 5
+verticals — **17 of them e-commerce, at 36–74★ against a genuine retail-agent ceiling of 22★.**
+
+Two were opened:
+[MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce](https://github.com/MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce)
+and
+[BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce](https://github.com/BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce)
+— **18 files, 0 source, 18 markdown, no grant file at 6 spellings.** The upstream
+[iannuttall/claude-agents](https://github.com/iannuttall/claude-agents) is **canonical MIT**,
+`56959050891f` @ 1,020.
+
+**Gate, as code — three cheap tests, any one of which rejects:**
+
+```bash
+# 1. no grant file at six spellings on the MEASURED default branch
+br=$(git ls-remote --symref "https://github.com/$slug" HEAD | awk '/^ref:/{print $2}' | sed 's|refs/heads/||')
+for f in LICENSE LICENSE.md LICENSE.txt LICENCE COPYING LICENSE-MIT; do
+  curl -s -o /dev/null -w '%{http_code}\n' "https://raw.githubusercontent.com/$slug/$br/$f"; done | grep -q 200 || echo REJECT
+
+# 2. the description claims descent
+gh api "search/repositories?q=repo:$slug" | grep -qi 'derived from' && echo REJECT
+
+# 3. the owner holds ~1 repository and the series shares ONE push date
+./compose/code/p70-owner-axis/farm_census.sh "\"$(echo "$slug" | sed 's|.*/||; s|-[a-z]*$||')\""
+```
+
+🔴 **The legal point, which is the whole pattern:** MIT's operative condition is that the notice be
+**retained in all copies or substantial portions**. **Vendoring one of these does not import MIT code — it
+imports an MIT violation,** and the studio becomes the distributor of it.
+
+## Pattern P70-3 — "A sharded farm scores BEST on owner concentration; detect it by the shared PUSH DATE"
+
+**The inversion, measured.** `owner_concentration.sh` implements `68-R6` and was written against `virbahu`
+— 401 repositories, 6 of one top-20. Against a **sharded** farm it returns the opposite of an alarm:
+
+| Population | Top-2-owner concentration | Verdict the instrument gives |
+|---|---|---|
+| `virbahu` on `topic:reverse-logistics` (pass 68) | 6 of 20 = **30 %** | 🔴 FARM RISK — correct |
+| `topic:ai-agent`+`retail` (pass 70) | 2 of 20 = **10.0 %** | ✅ "acceptable" |
+| `topic:mcp-server`+`retail` (pass 70) | 2 of 20 = **10.0 %** | ✅ "acceptable" |
+| **The 88-repository factory** | 2 of 88 = **2.3 %** | ✅ **"acceptable" — the BEST score in this table** |
+
+🔑 **One repository per account per vertical drives top-2 concentration to its floor BY CONSTRUCTION.**
+The instrument is not wrong; it detects only the **concentrated** species.
+
+**Recipe:** run `farm_census.sh` beside `owner_concentration.sh`, never instead of it, and read **four**
+numbers: **repos-per-owner** (→1.00 is a shard signature), **distinct push dates** (→1 is conclusive),
+**grant-file share** (→0 % corroborates), and **the star band** (a 36–74 plateau with no tail is
+manufactured; organic populations are power-law).
+
+📌 **The rule in one line:** *concentration catches a farm that grew; the push date catches a farm that
+**ran**.*
+
+## Pattern P70-4 — "Record, for every MCP dependency, whether YOU host it or THEY do — read from server.json, not the README"
+
+**The trap, measured on a row this KB has carried for passes.** `mdata-group/invoice-mcp` has **20 files and
+zero source**, and nothing is wrong with it: its `server.json` declares
+
+```json
+"remotes": [{ "type": "streamable-http", "url": "https://mdata-mcp.invos.com.tw/invoice/mcp" }]
+```
+
+**The service runs on the vendor's host. The code is not distributed at all.** The repository carries the
+manifest, the auth instructions, a `SKILL.md` and the docs — and an **MIT licence over the manifest**.
+
+**Two meanings of "open source MCP server", and the licence looks identical in both:**
+
+| | You host it | **They** host it |
+|---|---|---|
+| Examples | `daiso-mcp`, `mcp-shopline`, `1c-odata-mcp` | `invoice-mcp` |
+| What the grant covers | **code you run** | **a manifest** |
+| If the vendor withdraws it | you fork and continue | 🔴 **you have nothing that runs** |
+| Availability owner | you | 🔴 the vendor |
+
+**Recipe, as a week-one deliverable:** for every MCP dependency, fetch `server.json` on the **measured**
+`default_branch` and record `remotes[].type`. **Absent `remotes` → you host it. Present → they do, and the
+licence protects almost nothing.** Put the answer in the dependency register beside the licence, because
+**the licence does not distinguish them and the README will not tell you.**
+
+## Pattern P70-5 — "Three states, not two: EXISTS, EXISTS-EMPTY, UNREACHABLE — and the exit code, not the output, separates the first two"
+
+**The failure, measured on one repository by two instruments in one pass.** `asalomon-cpsc/saferproducts`:
+the `ls-remote` sweep called it **UNREACHABLE**; the manifest probe called it **ZERO SOURCE FILES —
+BROCHURE**. It is **neither** — it **exists and has zero commits**, and **this KB's own prose at
+`agents/top.md:4143` already said so.**
+
+```bash
+out=$(git ls-remote --symref "https://github.com/$slug" HEAD 2>/dev/null); rc=$?
+if   [ "$rc" -ne 0 ];  then echo UNREACHABLE    # 66-D3 applies HERE ONLY
+elif [ -z "$out" ];    then echo EXISTS-EMPTY   # exit 0, NO refs: zero commits
+else                        echo EXISTS; fi
+```
+
+🔑 **`ls-remote` prints nothing for an empty repository because an empty repository has no refs.** A check
+that reads *no output* as *no repository* converts an EMPTY repo into an ABSENT one — **and a decay audit
+then counts it as death. It is not death. It was never alive.**
+
+📌 **`66-D3` is NARROWED by this pattern:** it applies to `UNREACHABLE` only. **An empty repository is a
+positive, citable fact; an unreachable one is still four things at once** (absent, private, renamed,
+mistyped). **Assert one positive control of each of the three states before trusting the sweep** —
+`existence.sh` does, 3/3.
+
+## Pattern P70-6 — "Zero source files is a SHAPE, not a fault: classify it before you call it a brochure"
+
+**The finding that nearly became a false headline.** Running the manifest probe over **31 of this KB's own
+814 published slugs** returned **5 with zero source files = 16.1 %**. One sentence from publication as
+*"16.1 % of this KB's rows are brochures"*. Read one by one, **none of the five is a brochure**:
+
+| Slug | Shape | Correctly described in this KB already? |
+|---|---|---|
+| `0PN-lab/specs` | **Specification** (73 files, 49 md) | ✅ "not an implementation" |
+| `YucongDuan/Open-Supply-Chain-…` | **Code inside a 4.4 MB ZIP** (106 entries) | ✅ stated — **a tree probe cannot see into an archive** |
+| `sara-lai/awesome-jewelry-tech` | **Curated list**, CC0-1.0 | ✅ "a list is not an implementation" |
+| `mdata-group/invoice-mcp` | **Remote-MCP distribution manifest** | ✅ row is accurate (see `P70-4`) |
+| `asalomon-cpsc/saferproducts` | **`EXISTS-EMPTY`** | ✅ "AN EMPTY REPOSITORY" |
+
+**Rows misdescribing their artefact: 0 of 31.**
+
+**Recipe — the five-way classifier to run before the word "brochure" is written:**
+
+1. `ls-tree` count **0** and `ls-remote` exit 0 with no refs → **EXISTS-EMPTY**, not brochure.
+2. Any `.zip`/`.tar.gz`/`.pyz` in the tree → **ARCHIVE-DISTRIBUTED**; the probe is blind, say so.
+3. `server.json` with a `remotes` key → **REMOTE SERVICE**; zero source is correct.
+4. Name or description says *awesome* / *list* / *specs* / *spec* → **DOCUMENT**; check the row claims no
+   more than that.
+5. **Only then**, if the row claims a running capability and none of 1–4 holds → **brochure.**
+
+🔑 **The probe measures the absence of source in a tree. "Brochure" is an interpretation** — and on a plane
+where servers ship as **remotes**, skills ship as **markdown** and specifications ship as **documents**, the
+absence of source in the tree is the **normal, correct shape.**
+
+## Pattern P70-7 — "Pin a self-referential measurement to a COMMIT, because the publishing pass is inside its own population"
+
+**Measured on the nomination that created this pass.** Pass 69 §9 published seven owner figures, unit *files
+in this KB containing `github.com/<owner>/`*. Re-measured at pass-70 start with the identical command,
+**four of the seven had moved**, headline figure `leogregianin` **0 → 3** — and every new occurrence sits
+**inside pass 69's own appended sections** and nowhere else.
+
+**The nomination's figures were correct when measured and false when published, because publishing them
+changed the corpus they measure.**
+
+```bash
+# WRONG: measures a tree the pass is about to edit
+grep -rloF --include=*.md "github.com/$owner/" .
+# RIGHT: addresses the corpus by ref, and PRINTS the ref
+git grep -l -F -- "github.com/$owner/" "$ref" -- '*.md'
+```
+
+**Recipe:** any count whose denominator is **this repository** takes the commit as an argument, prints it
+beside the figure, and is re-derivable by someone who was not there. **A spine check run against a dirty
+working tree is unfalsifiable.** `spine_owner.sh` requires the ref as `$1`.
+
+📌 **The general form, which is not about git:** *when the measurer is inside the population, the
+measurement needs a timestamp — and "now" is not one.*
+
+## Pattern P70-8 — "Four regions, four legal KINDS: build four artefacts, not four configurations of one"
+
+**Measured this pass across the four regions** (⚠️ no primary text read — `eur-lex.europa.eu` does not
+resolve on this session; every date is *"reported as"*):
+
+| Region | Named instrument | KIND | The artefact it demands |
+|---|---|---|---|
+| North America | **UETA §14** (+ Reg E / Reg Z) | **Contract validity** | An **agent-intent and authorisation audit trail** |
+| EMEA | **EU AI Act Art. 50** (+ revised PLD) | **Disclosure duty** | A **two-part disclosure**: *it is an AI* **and** *whose behalf* |
+| APAC | **CAC/NDRC/MIIT AI-agent Guidelines (8 May 2026)** + Labelling Measures | **Labelling + filing** | A **per-market label/filing matrix**, resolved at runtime |
+| LATAM | **Peru Law 31814** (Brazil PL 2338 pending) | **Sectoral phase-in** | A **sector classification** memo |
+
+🔑🔑 **Only North America's instrument says the agent's purchase is VALID.** The other three say what it must
+disclose, label or file. **And the asymmetry runs opposite to the market:** EMEA has the most developed AI
+rule *and* an unresolved question about whether an agent may acknowledge a payment obligation at all.
+
+**Recipe:** start from `forter/trusted-agentic-commerce-protocol` (MIT) for agent identity and intent at the
+checkout boundary — it serves North America's evidence trail and EMEA's second disclosure from **one**
+signal. Then add the APAC label matrix and the LATAM sector memo as **separate deliverables**.
+
+🔴 **Anti-pattern, stated plainly:** *"AI Act compliance"* offered as the global answer is **wrong in three
+of four regions** — and in the one region with real 2026 transaction figures it answers a question nobody
+asked, because UETA already settled it.

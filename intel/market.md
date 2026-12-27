@@ -16238,3 +16238,216 @@ anything it does implement.
   controls) · ✅ **`pass57_mitnorm.py --self-test` 7/7** (new this pass, `68-D4`).
 - ✅ **Canonical MIT's published fingerprint `fe2a9817987f` @ 1,020 B DID NOT MOVE** across the
   `pass57_mitnorm.py` repair — asserted as a regression control inside the self-test.
+
+## Market size — pass 70 addendum: the agentic-commerce number is not one number, and the 14× spread is entirely DEFINITIONAL
+
+`70-P10` required **≥ 2 independent sources** (one figure echoed by its own author and paraphrased by a
+third party counts as **one** — scored that way in `69-P7`). Cleared, and the result is more useful than a
+range:
+
+| 2026 figure, US retail | Value | What it actually counts | Source |
+|---|---|---|---|
+| End-to-end agentic commerce | **$1.44 bn** | **The agent COMPLETED the purchase** | eMarketer |
+| AI-originated retail purchases | **≈ $9.0 bn** | **An AI assistant ORIGINATED it** — and the same report finds agents themselves submit only a small minority of those orders, because assistants mostly route shoppers to the retailer's own checkout | Research & Markets / GlobeNewswire, 24 Nov 2026 |
+| AI platforms' share of retail e-commerce | **$19.74–20.57 bn** (1.4–1.5 %) | **An AI platform was INVOLVED** | eMarketer |
+
+- 🔑🔑 **These are not a range. They are three different definitions of "the agent's act", and they differ by
+  14×.** A client who asks "how big is agentic commerce" is asking three questions. **Establish which one
+  before quoting a number** — the gap between $1.44 bn and $20.57 bn is the gap between *the agent bought
+  it* and *the agent was in the room*.
+- ⚠️ **Independence check, run as `70-P10`'s floor requires:** eMarketer and Research & Markets are not
+  republishing one another — different methods, different months, different definitions. **Counted as 2.**
+  The $20.9 bn variant seen elsewhere is a reproduction of eMarketer's figure and is **not** a third source.
+- ⚠️ **NOT CITABLE:** one source carries a 2030 figure of **$2.17 tn** alongside the $1.44 bn 2026 figure for
+  the same measure. **That is a ~1,500× five-year growth rate and is almost certainly a units error.**
+  Excluded. Longer-range forecasts (Morgan Stanley $190–385 bn US by 2030; McKinsey $900 bn–$1 tn US and
+  $3–5 tn worldwide agent-orchestrated by 2030) are **outside this pass's sealed subject** and are recorded
+  here only so a later pass does not mistake them for 2026 figures.
+- 📌 **Gap `70-G4`, declared not filled:** **no 2026 figure for agentic commerce OUTSIDE the United States
+  was found.** Every figure above is US retail. EMEA, APAC and LATAM have adoption percentages but **no
+  transaction value**.
+
+## Opportunities by region — pass 70 (2026-12-27): four regions govern the agent that buys through four different NAMED instruments, and only ONE of them says the purchase is valid
+
+⚠️ **Sourcing bound, stated before the regions:** `eur-lex.europa.eu` **does not resolve** on this session,
+so **no instrument below is quoted from primary text.** All four are sourced to trade press, law-firm alerts
+and consultancy reports, and several of those sources **conflict on dates**. Treat every date as
+*"reported as"* and verify against the Official Journal or the national gazette before advising a client.
+
+### North America
+
+- **The named instrument: the Uniform Electronic Transactions Act (UETA), §14 — electronic agents.** Reported
+  to validate contracts formed by electronic agents, with **Regulation E** and **Regulation Z** applying in
+  part to the payment leg. 🔑🔑 **This is the ONLY one of the four instruments that AFFIRMATIVELY EMPOWERS the
+  agent** — the other three only say what it must disclose, label or file. **As of early 2026 no US
+  jurisdiction has enacted regulation specifically addressing agentic commerce** (reported).
+- **Market:** the only region with 2026 transaction figures at all — **$1.44 bn end-to-end / ≈$9.0 bn
+  AI-originated / $19.74–20.57 bn AI-platform-involved** (see the addendum above). Retail media is where the
+  money is concentrated: **Amazon Ads and Walmart Connect reported to capture $12.85 bn of $13.94 bn in
+  incremental 2026 retail-media ad spend — 92.2 %.**
+- **Adoption:** generative implementation reported to outpace predictive and agentic; **agentic AI still
+  early-adoption.** Retailers reported to **overestimate** meaningful impact.
+- 🥇 **The opportunity:** **the capacity-to-contract deliverable.** Because UETA validates the agent's act,
+  North America is the one region where *"can the agent legally buy?"* has a settled answer and the open
+  question is *"what did it agree to?"* — **sell the audit trail of agent intent and authorisation, built on
+  [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol)
+  (MIT) at the checkout boundary.** ⚠️ **Watch:** state-level AI bills and the federal AI action plan were
+  reported as the live regulatory question at mid-2026 industry events; **a clear federal timeline was
+  searched for and NOT found** (`70-G1`).
+
+### EMEA
+
+- **The named instrument: EU AI Act Article 50 (transparency).** In force, with the Commission's
+  **non-binding Article 50 guidelines of July 2026** reported to require that an agent interacting with
+  people disclose **that it is an AI system and on whose behalf it acts**. Penalties reported at **up to
+  €15 m or 3 % of turnover**. Supporting: the **revised Product Liability Directive** (software and AI
+  brought within "product"; transposition reported due **December 2026**) and the proposed **Digital
+  Fairness Act** (reported **11 November 2026**). The withdrawn AI Liability Directive leaves the
+  **allocation of loss** between consumer, agent provider and trader largely unaddressed.
+- **Adoption:** consumer side ahead of merchant side — **56 % of European consumers reported to have used AI
+  to shop at least once**, against **24 % of retailers using AI for autonomous decision-making** (TCS).
+  Larger retailers moving faster; smaller firms blocked on integration and investment capacity.
+- 🔴 **The unresolved question that blocks deployment:** EU law requires the consumer to **explicitly
+  acknowledge a payment obligation**, and **whether an agent can do so on the consumer's behalf is reported
+  as unresolved.** **This is the inverse of North America:** there the agent's purchase is valid and the
+  evidence is the problem; here **the validity itself is open.**
+- 🥇 **The opportunity:** **the Article 50 disclosure layer as a product.** Two disclosures, not one — *this
+  is an AI system* **and** *this is whose behalf it acts on*. Agent-identity signalling is the second half,
+  and it already has a permissive implementation. **Sell it as a compliance artefact with a deadline
+  attached, not as a feature.**
+
+### APAC
+
+- **The named instrument: China's Guidelines on AI agents, reported issued by CAC, NDRC and MIIT on
+  8 May 2026** — tiered governance with **filing for sensitive sectors** — on top of the **Labelling
+  Measures** in force since **1 September 2025**, which require **visible and embedded labels** on all
+  AI-generated text, image, audio and video. Korea: the **AI Framework Act**, with MSIT reported to treat
+  **2026 as a pilot year** and a **one-year grace period on penalties**. Japan: the **AI Promotion Act** —
+  **no penalties**, governance by guidance and naming. Singapore: **voluntary, accountability-based
+  governance** rather than prescriptive rules, and reported to set the clearest expectations for agents
+  acting on a customer's behalf.
+- **Market:** Deloitte reports APAC will drive **about two-thirds of the world's new retail sales over the
+  next five years** and names **Alibaba, Lazada and super-apps such as Grab** as agentic-commerce leaders.
+  **No 2026 transaction value found for the region.**
+- 🔑 **The structural fact a studio must design for: APAC's instrument governs the ARTEFACT, not the act.**
+  China labels and files the *output*; Korea labels it with enforcement deferred; Japan has no penalty at
+  all. **A deployment that is compliant in Singapore can be non-compliant in China on a labelling detail and
+  face no consequence in Japan.** 🔴 **`70-G1`, declared not filled: whether CONSUMER RETAIL counts as a
+  "sensitive sector" under the 8 May 2026 Guidelines was NOT established.** That single classification
+  decides whether a retail agent must be filed, and it was not resolvable from the sources reached.
+- 🥇 **The opportunity:** **the per-market labelling and disclosure matrix, as an engineering artefact** —
+  one agent, eight markets, different label obligations per market, resolved at runtime rather than at
+  design time.
+
+### LATAM
+
+- **The named instrument: Peru's Law 31814 — the region's only AI statute in force**, with duties reported to
+  **phase in by sector from September 2026** and a development-oriented rather than risk-tiered design.
+  Brazil's **PL 2338/2023** passed the Senate (Dec 2024) and is **still pending in the Chamber of Deputies**
+  (reported fast-tracked 16 December; amended text must return to the Senate), with penalties drafted at
+  **up to 2 % of global revenue**. Chile: bill 16821-19 in committee, plus **Law 21,719** on personal data
+  (profiling and automated decisions) with entry into force reported for **December 2026**. Colombia:
+  **PL 025/2026** awaiting first debate. **Baker McKenzie: no Latin American country currently has a fully
+  mature, harmonised AI regime.** 🔑 **What is MANDATORY in LATAM today is data protection, not AI law.**
+- **Adoption, and it is fast on the consumer side:** AI-assistant use in Mexico reported at **42 % of
+  consumers, up from 15 % a year earlier** (Adyen). Regionally **38 % of companies have implemented
+  generative AI** but **only 23 % generate measurable economic value**. **80 % of major LATAM e-commerce
+  platforms show critical deficiencies in technical performance and AI adoption** (Google Cloud / R/GA).
+  Euromonitor projects Mexican retail sales **+40 % over five years, 15 points above the regional average**.
+- 🥇🥇 **The measurement that changes the regional thesis.** Pass 69 concluded LATAM "names the plane in
+  English" after six Spanish/Portuguese probes returned **zero**. On the agent plane, with **8/8 positive
+  controls fired** and a fresh unprinted negative control at 0, **all eight declared probes in the region's
+  own languages are NON-ZERO**: `"agente de atendimento"` **288** · `"agente de ventas"` **95** ·
+  `"asistente de compras"` **68** · `"carrinho inteligente"` **49** · `"agente de compras"` **40** ·
+  `"vendedor virtual"` **15** · `"recomendador de productos"` **15** · `"comercio agentico"` **4**.
+  🔑 **The difference is not the region — it is that commerce-agent vocabulary is VERNACULAR while customs-
+  drawback vocabulary is STATUTORY.** `Pattern P69-6` generalises: **probe the WORK, not the LAW.** And the
+  calque `"comercio agentico"` at **4** against `"agente de atendimento"` at **288** says the region has the
+  **practice** without the **imported term**.
+- 🥇 **The opportunity, and it is architectural:** **in LATAM the retail agent IS a WhatsApp agent** — the
+  channel appears in **7 of the top 20** of `"agente de atendimento"`. The permissive base exists today:
+  [rafaelbarrosleite/whatsapp-agent-core](https://github.com/rafaelbarrosleite/whatsapp-agent-core) (MIT,
+  multi-tenant, LangGraph + Claude + FastAPI + Supabase) and
+  [nukansec/agente-atendimento-varejo](https://github.com/nukansec/agente-atendimento-varejo) (MIT, **retail-
+  specific, with CPF handling and prompt-injection guardrails written as CODE**). ⚠️ **The whole tier's
+  ceiling is 7★ across 288 repositories** — there is **no community consensus to inherit**, so **ranking by
+  stars ranks noise**, and the selection must be made by reading code.
+
+## Pass 70 (2026-12-27) — cross-region reading
+
+🥇🥇 **ONE REGION SAYS THE PURCHASE IS VALID; THREE SAY WHAT THE AGENT MUST DISCLOSE.** The four instruments
+are four different legal KINDS, and the kind — not the stringency — is what a studio must design against:
+
+| Region | Named instrument | Legal KIND | What it regulates |
+|---|---|---|---|
+| North America | **UETA §14** (+ Reg E / Reg Z) | **Contract validity** | **The agent's CAPACITY to bind** — it empowers |
+| EMEA | **EU AI Act Article 50** (+ revised PLD, proposed DFA) | **Disclosure duty** | What the agent must **say**, and on whose behalf |
+| APAC | **CAC/NDRC/MIIT AI-agent Guidelines (8 May 2026)** + Labelling Measures | **Labelling + filing** | What the **output** must carry, and who must file |
+| LATAM | **Peru Law 31814** (Brazil PL 2338 pending) | **Sectoral phase-in** | **Which sectors** are reached, and when |
+
+- 🔑 **The engineering consequence:** the same agent needs **a contract-evidence trail** for North America, a
+  **two-part disclosure** for EMEA, a **per-market label and filing posture** for APAC, and a **sector
+  classification** for LATAM. **These are four different artefacts, not four configurations of one.** Any
+  proposal that offers "AI Act compliance" as the global answer is wrong in three regions.
+- 🔑 **And the asymmetry runs the opposite way to the market:** **North America has the settled legal
+  capacity and the only transaction figures; EMEA has the most developed AI rule and an UNRESOLVED question
+  about whether an agent can acknowledge a payment obligation at all.** The region with the strongest AI law
+  is the region where it is least clear the agent may buy.
+- 📌 **Consumer adoption outruns merchant readiness in every region measured, and by a similar ratio** — EMEA
+  56 % of consumers vs 24 % of retailers on autonomous decisioning; Mexico 42 % of consumers (from 15 %) vs
+  23 % of LATAM companies generating measurable value; North America's retailers reported to overestimate
+  impact. **Four regions, four legal regimes, one identical gap.** That gap — not the regulation — is the
+  commercial opening, and it is the same deliverable everywhere: **make the merchant side ready for the
+  demand that already exists.**
+
+## Citability & gaps — pass 70 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- Every repository, star count, file count, branch, licence byte count and fingerprint in this pass:
+  **measured in code on 2026-12-27**, with the instrument committed in `compose/code/p70-owner-axis/`.
+- **The 88-repository farm census** — 88 owners, one push date, 100.0 % without a grant file, 17 e-commerce
+  shards — `total_count` 88 with all 88 retrieved.
+- **`eaf9b7a559ea` @ 859 = `fe2a9817987f` @ 1,020**, the same canonical MIT grant under two whitespace
+  policies, reconstructed on **four independent bodies** by a committed 16-variant grid.
+- **The eight LATAM probe counts**, with 8/8 positive controls fired and a fresh unprinted negative control
+  at 0.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **Every regulatory date and penalty figure above.** No primary text was read (`eur-lex.europa.eu` does
+  not resolve on this session); sources are trade press, law-firm alerts and consultancy reports, and they
+  **conflict on dates** — one lists Annex III high-risk from **2 December 2027**, another **August 2026**.
+  **Verify against the Official Journal or national gazette before advising.**
+- 🔴 **The $2.17 tn 2030 figure** paired with $1.44 bn for 2026 — almost certainly a units error. Excluded.
+- ⚠️ **All adoption percentages** are vendor and consultancy estimates, not audited figures.
+- ⚠️ **`apache/ofbiz-framework`'s star count** — not read (`gh api repos/{slug}` is 403); a dash is printed
+  rather than a number from memory.
+- ⚠️ **`aws-samples/bedrock-agent-carpart-lookup`'s `MIT-0`** — API badge, bytes not read.
+
+### 🪦 Declared gaps of this pass
+
+- **`70-G1`** — whether **consumer retail is a "sensitive sector"** under China's 8 May 2026 AI-agent
+  Guidelines was not established; that one classification decides whether a retail agent must be filed. A
+  clear US federal regulatory timeline was likewise searched for and not found.
+- **`70-G2`** — **no government, regulator or standards body publishes an agentic-commerce reference
+  implementation.** The protocol layer is entirely vendor-published. Also: **the 88-account factory's
+  operator is NOT identified**, and no attribution is published without evidence.
+- **`70-G3`** — `topic:agent-skill`'s **10,263** repositories were ranked only by stars; the top 20 contains
+  **zero** retail artefacts, which **bounds the ceiling and says nothing about the tail**.
+- **`70-G4`** — **no 2026 agentic-commerce transaction figure exists for any region outside the United
+  States.** EMEA, APAC and LATAM have adoption percentages and no money.
+
+### 🔧 Hygiene of this pass
+
+- ✅ **Seal committed and pushed BEFORE the first research search** (`4e746bb`, verified on the remote by
+  `ls-remote`), **pointer advanced and pushed before the first search — 29th consecutive.**
+- ✅ **`grant_fingerprint.py --self-test` 7/7** · **`pass57_mitnorm.py --self-test` 7/7** ·
+  **`pass63_mdnorm.py --self-test` 4/4** · **`existence.sh` 3/3 controls (one of each state)** ·
+  **`latam_probe.sh` 8/8 positive controls** · **`reconstruct_859.py` exit 0.**
+- ✅ **Canonical MIT `fe2a9817987f` / `56959050891f` @ 1,020 B DID NOT MOVE**; **Apache-2.0 operative anchor
+  `7b2ba0abe66a` @ 7,694 reproduced on five unseen grants.**
+- 🔴 **Four defects, all named with the TWO artefacts each was observed on** (`69-R4`): `70-D1`, `70-D2`,
+  `70-D3`, `70-D4` — see `intel/trends.md` §10.
+- ✅ **Zero outward actions — 38th consecutive pass**, including on the 88 repositories that strip their
+  upstream's licence. **`152-R0` DECLINED a 38th time, recorded as a refusal and not an oversight.**

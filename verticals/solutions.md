@@ -3472,3 +3472,47 @@ ERP for stock, and put the identity-matching engine beside it** — which is exa
 working reclaim artefacts on earth (`givemethatsewon/as-is`, FIFO over lots; `hanzili/…-cli`, 7501 ↔ AES
 reconciliation). **Both are standalone. Neither is a plug-in. That is the plane telling you where the
 boundary is.**
+
+## Added 2026-12-27 (pass 70) — the platforms an agent can actually transact against, and the licence posture that comes with each
+
+> **Every licence read, not inferred.** This pass measured a new rule for this layer: on the agent plane
+> **the grant is predictable from the KIND of owner** — every institution ships Apache-2.0, every individual
+> ships MIT (`70-R4`). That matters here, because the platform you customise determines which of the two
+> you inherit.
+
+| Platform | Repo / project | Licence | Agent surface measured this pass | How to put an agent layer on it |
+|---|---|---|---|---|
+| **Shopify** | [Shopify/claude-for-commerce-examples](https://github.com/Shopify/claude-for-commerce-examples) | **Apache-2.0** (bytes; operative `7b2ba0abe66a` @ 7,694) | ✅ **Vendor-published storefront + backend implementations of Anthropic's blueprint** | 🥇 The one platform on this list whose **vendor** has published the agent pattern. Read it before designing anything |
+| **Shopline** | [asgard-ai-platform/mcp-shopline](https://github.com/asgard-ai-platform/mcp-shopline) | **MIT** (1,075 B → `56959050891f` @ 1,020) | ✅ **143 tools: 75 read + 68 write**, 97 files / 82 source | **The widest genuine write surface catalogued.** Treat the 68 write tools as the risk register: an agent that can write is an agent that can refund |
+| **Magento 2 / Adobe Commerce** | [angeo-dev/claude-for-commerce-magento](https://github.com/angeo-dev/claude-for-commerce-magento) | **Apache-2.0** (bytes) | ⚠️ Thin (2★) but real | The only Adobe path catalogued. **Expect to extend it, not adopt it** |
+| **Apache OFBiz** | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | ⛔ **No agent layer published** | ERP + CRM + e-commerce + supply chain in one permissive stack. ⚠️ **Default branch `trunk`.** The agent layer is yours to build — nobody has |
+| **Open Mercato** | [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** (1,088 B) | ✅ Designed for it; [open-mercato/skills](https://github.com/open-mercato/skills) MIT, 291★ | 🥇 **The only CRM/ERP framework here that is MIT at the core AND ships a skills layer.** Build on it when the client needs to own the whole stack |
+| **VTEX** | [StephCastrof001/cli_plazavea1](https://github.com/StephCastrof001/cli_plazavea1) | **MIT** (1,073 B → `56959050891f` @ 1,020) | ✅ Search, add-to-cart, per-store stock, spend analysis | 🌎 **The LATAM platform play.** ⚠️ **On `master`, not `main`** |
+| **RetailCRM** | [theYahia/retailcrm-mcp](https://github.com/theYahia/retailcrm-mcp) | **MIT** (1,065 B → `56959050891f` @ 1,020) | ✅ Orders, customers, analytics | CIS-region CRM. 37 files / 26 source — small but real |
+| **1С (Бухгалтерия 3.0, УТ 11)** | [evilbruce666/1c-odata-mcp](https://github.com/evilbruce666/1c-odata-mcp) | **MIT** (1,069 B → `56959050891f` @ 1,020) | ✅ OData bridge, 77★ | The CIS retail back office made agent-readable. **The owner holds exactly one repository** — unusually, not a farm signal but a focus signal |
+| **Yango Tech Retail** | [A1-x-Tech/mcp-yango-retail](https://github.com/A1-x-Tech/mcp-yango-retail) | **MIT** (1,066 B → `56959050891f` @ 1,020) | ✅ Stores, catalogue, prices, stock, orders | ⚠️ Owner pushed 13 of 26 repositories on one date, 73.1 % zero-star. **Read the code before the README** |
+| **Mercadona** (grocery, 🇪🇸) | [Luispitik/mercadona-skill](https://github.com/Luispitik/mercadona-skill) | **MIT** (1,091 B → `56959050891f` @ 1,020) | ✅ Natural-language basket via MCP | 🇪🇸 EMEA. A worked example of **ordering**, which almost nothing else here does |
+| **Daiso / convenience stores** (🇰🇷) | [hmmhmmhm/daiso-mcp](https://github.com/hmmhmmhm/daiso-mcp) | **MIT** (1,068 B → `56959050891f` @ 1,020) | ✅ **No install, no API key**, plus CLI + skill | 🥇 **The reference for a public, zero-friction retail MCP.** 1,248 files / 984 source |
+
+### 🔴 The platform-layer trap this pass measured
+
+**An MCP server's repository is not necessarily the server.** `mdata-group/invoice-mcp` — carried in this
+KB since an earlier pass and re-audited this pass — has **20 files and zero source**, because its
+`server.json` declares `"remotes": [{"type": "streamable-http", "url":
+"https://mdata-mcp.invos.com.tw/invoice/mcp"}]`. **The service runs on the vendor's host and the code is
+not distributed at all.** The repository carries the manifest, the auth instructions, a `SKILL.md` and the
+docs.
+
+🔑 **So "open source MCP server" has two distinct meanings on this layer, and a client engagement must
+settle which one it is buying:**
+
+1. **A server you HOST** — `daiso-mcp`, `mcp-shopline`, `1c-odata-mcp`. The grant governs code you run. You
+   own availability, and you can fork.
+2. **A manifest for a server THEY host** — `invoice-mcp`. The grant governs a manifest. **You own nothing
+   that runs**, the vendor can withdraw the endpoint, and an MIT licence on the manifest gives you no right
+   to the service. ⚠️ **The licence looks identical in both cases, and in case 2 it protects almost
+   nothing.**
+
+📌 **Deliverable for week one of any agentic-commerce engagement:** for every MCP dependency, record whether
+it is **hosted-by-you** or **hosted-by-them**, read from `server.json`'s `remotes` key — not from the
+README, and not from the licence. → `Pattern P70-4`.
