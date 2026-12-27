@@ -10,6 +10,61 @@ updated: 2026-12-27
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-27 — pass 69: LATAM's reclaim layer is named after a PORTAL, nine of ten acronyms on this plane return the wrong industry, and AGPL-3.0 turns out to be SMALLER than GPL-3.0
+
+**Plane:** the duty-reclaim half of cross-border returns. **Noise series #256–#265.** Every repo **LIVE** by
+`git ls-remote --symref`; **default branch measured — 6 of 28 are not `main`** (`master` ×5, **`19.0`** ×1),
+so a hardcoded `/main/` mis-reads **21.4 %** of this plane; every licence **read from the bytes** on that
+branch through a blobless shallow clone, which also yields the **complete file manifest** (`69-R3`).
+
+🥇🥇 **`69-R6` — THE TOKEN CHANNEL ON THIS PLANE IS CLOSED, AND LATAM IS THE ONLY EXCEPTION.** Ten acronym and
+statute-number probes, every non-zero read:
+
+| id | Token | Repos | What comes back |
+|---|---|---|---|
+| **#256** | `drawback` | **757** | `molyswu/hand_detection` **292★**, a TensorFlow hand detector — the token is the English noun *disadvantage*. #2 is an **HTML5 drawing framework**. **No customs in the top three** |
+| **#257** | `CAPE` | **16,071** | `kevoreilly/CAPEv2` **3,773★** — **malware payload extraction**. The acronym of a system holding **$121.75 bn** of US refunds |
+| **#258** | `RGR` | **6,457** | streaming GraphQL, **radiology report generation** |
+| **#259** | `DUIMP` | **48** | 🥇 **the only on-plane acronym of the ten** — `marcelofecchio/siscomex-sdk`, `raphahgomes/duimp-consultas` |
+| **#260** | `NCM` | **4,797** | `taurusxin/ncmdump` **5,203★** — a **Netease Cloud Music DRM** converter |
+| **#261** | `HTS` | **4,754** | a Russian speech synthesiser, **high-throughput sequencing** (reproduces pass 42) |
+| **#262** | `bonded` | **874** | bonding curves; `badtuxx/BondeDoCKA` **397★**, Portuguese slang |
+| **#263** | `"inward processing"` | **0** | 🔴 **TRUE ZERO** — the EU's inward-processing procedure has **no implementation on GitHub** |
+| **#264** | `7501` | **586** | a **Dell Inspiron 7501 Hackintosh**, a maths course |
+| **#265** | `1313` | **4,280** | **`CVE-2020-1313`** |
+
+📌 **A plane whose vocabulary is statute numbers and three-letter acronyms is structurally unsearchable.
+`DUIMP` is the exception because it is recent, government-coined and has no English homograph. Ask whether
+the regulator gave the plane a WORD or a NUMBER before you probe it.**
+
+🥇🥇 **LATAM's tier, invisible to the sealed vocabulary and the pass's largest discovery.** All six declared
+Spanish/Portuguese probes returned **0**; the same channel returned `"siscomex"` **64** and `"aduana"` **906**.
+
+| Repo | Licence, from the bytes | ★ | Branch | Files/src/tests |
+|---|---|---|---|---|
+| [leogregianin/siscomex-ncm](https://github.com/leogregianin/siscomex-ncm) | **MIT** 1,075 → **1,020** | 26 | `main` | 17 / 7 / 3 |
+| [marcelofecchio/siscomex-sdk](https://github.com/marcelofecchio/siscomex-sdk) | **MIT** 1,072 → **1,020** | 1 | `main` | 185 / 150 / **47** |
+| [samuelfac/portalunico.siscomex.gov.br](https://github.com/samuelfac/portalunico.siscomex.gov.br) | **MIT** 1,075 → **1,020** | 14 | **`master`** | 1,285 / 1,279 / **0** |
+| [raphahgomes/duimp-consultas](https://github.com/raphahgomes/duimp-consultas) | **MIT** 1,069 → **1,020** | 2 | `main` | 51 / 29 / 0 |
+| [FabioLeitao/poc-api-siscomex-rfb](https://github.com/FabioLeitao/poc-api-siscomex-rfb) | **BSD-3-Clause** 1,498 → **1,444** | 2 | `main` | 9 / 1 / 0 |
+| [nbrasilio/Michelin-Drawback](https://github.com/nbrasilio/Michelin-Drawback) | 🔴 **NO GRANT FILE** | 0 | **`master`** | 61 / 14 / 1 |
+| [akretion/siscomexlib](https://github.com/akretion/siscomexlib) | **MIT** 1,065 → **1,020** **over nothing** | 2 | **`master`** | 8 / **0** / 0 |
+| [OCA/intrastat-extrastat](https://github.com/OCA/intrastat-extrastat) | **AGPL-3.0** 34,523 → **33,449** | 47 | **`19.0`** | 231 / 67 / 15 |
+| [NaN-tic/trytond-account_invoice_customs](https://github.com/NaN-tic/trytond-account_invoice_customs) | **GPL-3.0** 35,147 → **34,041** | 0 | `main` | 28 / 8 / 3 |
+| [prakashpp/trytond-customs-value](https://github.com/prakashpp/trytond-customs-value) | **BSD-3-Clause** 1,571 → **1,424** | 0 | **`master`** | 17 / 6 / 3 |
+| [shyampandey1104/erpnext-exim-export-import-customs](https://github.com/shyampandey1104/erpnext-exim-export-import-customs) | 🔴 **51-byte "MIT" NORMALISING TO ZERO** | 1 | **`master`** | 63 / 43 / 3 |
+
+🥇 **`69-R5` — "BIGGER MEANS MORE COPYLEFT" IS RETIRED.** Read on the measured branch:
+**AGPL-3.0 is 34,523 B** (`OCA`, title *GNU AFFERO…, 19 November 2007*) and **GPL-3.0 is 35,147 B**
+(`NaN-tic`, title *GNU GENERAL…, 29 June 2007*) — **the AGPL file is 624 bytes SMALLER**, and both badges are
+**correct**. `NaN-tic`'s three *"Affero"* hits are **GPLv3's own §13**. 📌 **A hypothesis carried in from
+another industry's headline was refuted by reading the title line** (`69-D4`).
+
+🔴 **`69-R3` — 21.4 % OF THIS PLANE IS A BROCHURE, and the manifest proves it in one call.** 6 of 28 probed
+artefacts contain **zero source files**, including one *"Biblioteca Python"* with no Python and
+**`kgeyyas/landed-cost-calculator`, published by pass 15 and carried as a row for 25 days**. Pass 68 reached
+the same kind of verdict by guessing five filenames; the manifest cannot be fooled that way.
+
 ## 2026-12-27 — pass 68: two licence files of identical size that are not the same licence, and a grant that is a hyperlink
 
 **Plane:** the returns / reverse-logistics plane. **Noise series #246–#255.** Every repo **LIVE** by

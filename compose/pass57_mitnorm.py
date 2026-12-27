@@ -62,7 +62,8 @@ present, (2) file absent, (3) declared in prose with non-OSI riders
 worse than any reading; here the FILE says MIT and the truth is that no licence
 was granted at all.
 
-Usage:  python3 -I pass57_mitnorm.py LICENCE_FILE [LICENCE_FILE ...]
+Usage:  python3 -I pass57_mitnorm.py --self-test
+        python3 -I pass57_mitnorm.py LICENCE_FILE [LICENCE_FILE ...]
 No network, no third-party imports, standard library only.
 """
 import hashlib
@@ -73,7 +74,22 @@ import unicodedata
 EMPTY = hashlib.sha256(b"").hexdigest()[:12]   # e3b0c44298fc
 
 TITLE = re.compile(r"(the\s+)?mit\s+licen[cs]e\s*\(?(mit)?\)?", re.I)
-COPYR = re.compile(r"^copyright\s*(\(c\)|\u00a9)?\s*\d{4}", re.I)
+# PASS 69 -- `68-D4` / `67-R2` REPAIRED.  The year is now OPTIONAL.
+# Pass 67 found, and pass 68 reproduced out of sample, that `mage-os/module-rma`
+# fingerprints 34 B above canonical MIT for exactly one reason: its party line reads
+# `Copyright (c) Mage-OS Association` with NO YEAR, and the \d{4} below refused to
+# strip it.  The instrument then called canonical MIT "UNRECOGNISED", which is why
+# `67-R2` put its negative verdicts under embargo.
+#
+# The naive fix -- deleting \d{4} -- OVER-STRIPS: MIT's own operative condition
+# ("The above copyright notice and this permission notice shall be included in all
+# copies...") and variants that open "Copyright notice shall be retained" would be
+# swallowed, silently NARROWING the grant the gate is meant to protect.  So a party
+# line is: begins with "copyright", and does NOT speak about a *notice*.
+# The controls below assert BOTH halves, and assert that canonical MIT's published
+# fingerprint `fe2a9817987f` @ 1,020 B DID NOT MOVE.
+COPYR = re.compile(r"^copyright\b(?!\s+notice\b)", re.I)
+NOTICE = re.compile(r"\bnotice\b", re.I)
 
 
 def normalise(raw: bytes):
@@ -88,14 +104,72 @@ def normalise(raw: bytes):
             continue
         if TITLE.fullmatch(s):
             continue
-        if COPYR.match(s):
+        if COPYR.match(s) and not NOTICE.search(s):
             continue
         kept.append(s)
     words = " ".join(" ".join(kept).split())
     return hashlib.sha256(words.encode()).hexdigest()[:12], len(words)
 
 
+CANON_FP, CANON_LEN = "fe2a9817987f", 1020
+
+_MIT_BODY = (
+    "Permission is hereby granted, free of charge, to any person obtaining a copy\n"
+    "of this software and associated documentation files (the \"Software\"), to deal\n"
+    "in the Software without restriction, including without limitation the rights\n"
+    "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n"
+    "copies of the Software, and to permit persons to whom the Software is\n"
+    "furnished to do so, subject to the following conditions:\n\n"
+    "The above copyright notice and this permission notice shall be included in all\n"
+    "copies or substantial portions of the Software.\n\n"
+    "THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n"
+    "IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n"
+    "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n"
+    "AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n"
+    "LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n"
+    "OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n"
+    "SOFTWARE.\n"
+)
+
+
+def _self_test() -> int:
+    """`68-D4`: this was the only instrument in the repository without one."""
+    cases = [
+        ("canonical MIT, year present", "MIT License\n\nCopyright (c) 2026 Alice\n\n" + _MIT_BODY, CANON_FP),
+        ("YEARLESS holder (67-R2, mage-os)", "MIT License\n\nCopyright (c) Mage-OS Association\n\n" + _MIT_BODY, CANON_FP),
+        ("year range", "MIT License\n\nCopyright 2018-2026 Acme Ltd\n\n" + _MIT_BODY, CANON_FP),
+        ("(C) upper, no year", "MIT License\n\nCopyright (C) Some Foundation\n\n" + _MIT_BODY, CANON_FP),
+        ("no title line at all", "Copyright (c) 2026 Alice\n\n" + _MIT_BODY, CANON_FP),
+    ]
+    ok = 0
+    print(f"{'control':<40}{'fingerprint':<16}{'len':>6}  verdict")
+    for label, text, want in cases:
+        fp, ln = normalise(text.encode())
+        good = fp == want and ln == CANON_LEN
+        ok += good
+        print(f"{label:<40}{fp:<16}{ln:>6}  {'OK' if good else 'WRONG (wanted ' + want + ')'}")
+
+    # NEGATIVE controls: the repair must NOT over-strip, and must still see a change.
+    neg = [
+        ("MIT with the DISCLAIMER DELETED must differ",
+         "MIT License\n\nCopyright (c) 2026 X\n\n" + _MIT_BODY.split("THE SOFTWARE IS PROVIDED")[0]),
+        ("'Copyright notice shall be retained' is KEPT, not stripped",
+         "MIT License\n\nCopyright (c) 2026 X\n\nCopyright notice shall be retained.\n\n" + _MIT_BODY),
+    ]
+    for label, text in neg:
+        fp, ln = normalise(text.encode())
+        good = fp != CANON_FP
+        ok += good
+        print(f"{label:<40}{fp:<16}{ln:>6}  {'OK (differs)' if good else 'WRONG (collided with canonical)'}")
+
+    total = len(cases) + len(neg)
+    print(f"\nself-test: {ok}/{total} passed")
+    return 0 if ok == total else 1
+
+
 if __name__ == "__main__":
+    if "--self-test" in sys.argv[1:]:
+        sys.exit(_self_test())
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     groups = {}

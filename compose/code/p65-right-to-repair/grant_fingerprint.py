@@ -123,6 +123,25 @@ _MIT_CURLY = _MIT_A.replace(b'"AS IS"', '\u201cAS IS\u201d'.encode())
 
 _EMPTY = b"MIT License\n\nCopyright (c) 2026 Nobody\n"
 
+# PASS 69: THE REFLOW CONTROL, added to close `68-D3` -- WHICH IS A MISDIAGNOSIS.
+# Pass 68 recorded: "grant_fingerprint.py reports a relicence between two identical
+# licences because its normaliser does not collapse line-wrapping", and prescribed
+# "one re.sub(r'\s+', ' ', ...)".  THAT SUBSTITUTION HAS BEEN AT LINE 85 SINCE PASS 65.
+# Pass 69 tested the claim instead of applying the prescription: one grant body
+# re-wrapped at 72 and 96 columns, re-wrapped with CRLF line endings, and collapsed
+# onto a single line with three trailing newlines -- 3 distinct RAW sizes -- all four
+# produce ONE fingerprint.  The property the defect says is missing already holds.
+#
+#   68-D3 did not name the two files it was observed on, so it cannot be reproduced
+#   and cannot be retired.  A defect entry without its corpus is unfalsifiable.
+#
+# The repair for a misdiagnosis is a CONTROL, not a second copy of the fix: this locks
+# the property shut so no later pass re-prescribes it.
+_MIT_REFLOW = _MIT_A.replace(
+    b"Permission is hereby granted, free of charge, to any person obtaining a copy\nof this software, to deal in the Software without restriction.",
+    b"Permission is hereby granted, free of charge,\nto any person obtaining a copy of this software,\nto deal in the Software without restriction.")
+_MIT_CRLF = _MIT_A.replace(b"\n", b"\r\n")
+
 
 def _controls() -> None:
     """Asserted BEFORE any corpus read.  Misfire => AssertionError, no verdict."""
@@ -146,12 +165,21 @@ def _controls() -> None:
     assert c == a, f'typographic quotes must be SILENT, got {c} vs {a}'
     assert lc == la, 'normalised length must survive quote folding'
 
+    # REFLOW control (pass 69, closing 68-D3): line-wrapping is not a relicence.
+    r, lr, _ = normalise(_MIT_REFLOW)
+    w, lw, _ = normalise(_MIT_CRLF)
+    assert len(_MIT_REFLOW) != len(_MIT_A) or len(_MIT_CRLF) != len(_MIT_A), \
+        'reflow controls must differ in RAW size'
+    assert r == a, f're-wrapping must be SILENT, got {r} vs {a}'
+    assert w == a, f'CRLF line endings must be SILENT, got {w} vs {a}'
+    assert lr == la and lw == la, 'normalised length must survive reflow'
+
     # EMPTINESS control: a title+copyright file grants nothing.
     assert le == 0 and e == hashlib.sha256(b'').hexdigest()[:12], \
         'a file with no grant must normalise to EMPTY'
 
-    print('controls: party-only SILENT, curly quotes SILENT, altered grant '
-          'DETECTED, empty grant FLAGGED (asserted pre-scan)')
+    print('controls: party-only SILENT, curly quotes SILENT, REFLOW+CRLF SILENT, '
+          'altered grant DETECTED, empty grant FLAGGED (asserted pre-scan)')
 
 
 def _self_test() -> int:
@@ -162,6 +190,8 @@ def _self_test() -> int:
         ('grant removed entirely', _MIT_A, _EMPTY, 'CHANGED'),
         ('identical bytes', _MIT_A, _MIT_A, 'SAME'),
         ('canonical MIT, typographic quotes', _MIT_A, _MIT_CURLY, 'SAME'),
+        ('same grant, re-wrapped at a different width', _MIT_A, _MIT_REFLOW, 'SAME'),
+        ('same grant, CRLF line endings', _MIT_A, _MIT_CRLF, 'SAME'),
     ]
     ok = 0
     for label, old, new, want in rows:

@@ -3444,3 +3444,31 @@ but the permissive tier is large — and it is large precisely because Adobe wit
 Source.** 📌 **A studio's permissive route into returns was created by a vendor's paywall, which means it
 tracks that paywall: if Adobe ever ships RMA in the free edition, the community tier loses its reason to
 exist.** That is a supply risk no licence audit will show.
+
+## Added 2026-12-27 (pass 69) — the platforms that can carry a duty-reclaim layer, and the one tier that is proprietary by default
+
+**Noise series #256–#265.** Every licence below **read from the bytes or from the module manifest** on the
+**measured** `default_branch`. The question this section answers is the usual one — *which real system can a
+studio put an AI layer on top of?* — and on this plane the answer divides the platform layer cleanly in two:
+**every open platform models the duty flowing OUT, and none models the duty flowing BACK.**
+
+| Platform | The customs/reclaim layer, as licensed | Branch | Reading |
+|---|---|---|---|
+| **Odoo — community (OCA)** | `OCA/intrastat-extrastat` **AGPL-3.0** (34,523 B → canonical **33,449**, `22331a444a84`), 47★, 231 files / 67 source / 15 tests | **`19.0`** | 🔑 **The only maintained, properly licensed customs-adjacent module in the open Odoo tier — and it files a STATISTICAL declaration, not a customs declaration.** Intrastat/Extrastat reports movements for statistics; it neither clears goods nor reclaims a duty. 🔴 **`org:OCA landed cost` and `org:OCA customs` both return ZERO**: the community association does not carry this layer at all. |
+| **Odoo — App Store** | 🔴 **predominantly `OPL-1`, Odoo's proprietary licence** — not Apache, not MIT | n/a | The duty layer Odoo users actually install is a **paid proprietary add-on tier**: modules that auto-generate a Customs Duties tab from each received product's HS code and the shipment's import country, CIF calculators, tariff trackers. A forum answer records *why* they exist — **standard Odoo landed costs cannot apply different duty rates to different products in one shipment.** ⚠️ **A studio that assumes "Odoo is open source" and inherits this tier inherits OPL-1.** The one community alternative found, `abdullahil-islam/advance-landed-cost`, has **NO licence file**. |
+| **ERPNext / Frappe** | Core GPL-3.0; the EXIM app read here is a **51-byte "MIT" that normalises to ZERO** (`shyampandey1104/erpnext-exim-export-import-customs`) | **`master`** | 🔴 **The whole grant file is `MIT License` and `Copyright (c) 2026 Shyam Kumar Pandey`, and nothing else** — title plus holder, fingerprinting to the **SHA-256 of the empty string**. It is real software (63 files, 43 source, 3 tests) covering customs clearing, letters of credit, bills of lading and duty. 📌 **This owner is ALREADY IN THIS KB**: pass 68 read its Frappe *returns* app as **abridged ISC at 348 B**. **Same author, two retail apps, two different broken grants** — and `excise_tools`, the only other ERPNext customs app, has **no licence at all**. |
+| **Tryton** | `NaN-tic/trytond-account_invoice_customs` **GPL-3.0** (35,147 B → **34,041**); `prakashpp/trytond-customs-value` **BSD-3-Clause** (1,571 B → **1,424**); `tryton/customs` **GPL-3.0** on branch `develop` | mixed | The only platform whose customs layer is **entirely licensed and entirely copyleft-or-permissive with no gaps** — and also the smallest, at 0★ across the tier. 🔑 **Tryton puts customs value on the PRODUCT and customs data on the INVOICE, which is the correct data model for a reclaim** (you must prove the identity of the exported unit) **and it still implements no reclaim.** |
+| **Siscomex / Portal Único (a government surface, not a platform)** | `leogregianin/siscomex-ncm` **MIT** (1,075 → **1,020**), `marcelofecchio/siscomex-sdk` **MIT** (1,072 → **1,020**, 47 tests), `samuelfac/portalunico.siscomex.gov.br` **MIT** (1,075 → **1,020**, 1,285 files) | `main`, `main`, **`master`** | 🥇🥇 **LATAM is the only region where the government's own customs surface has a permissive client tier — three independent MIT clients, one with 47 tests.** This is the closest thing on the plane to a platform a studio can build a reclaim product on, **and it is an integration surface, not a platform**: it carries no stock, no order and no return object. |
+| **Thread Futures (carried from pass 68)** | 🔴 **NO GRANT FILE** | `main` | Named again only to record the adjacency: it routes unsold stock to its best **legal** home, which is the disposition decision immediately upstream of a cross-border return. **Still no licence, 0 days of change since pass 68 recorded it.** |
+
+**Six platform tiers, every grant read.** 🔑 **The architectural decision this plane forces is new to this KB
+and it is not a licence decision — it is a DATA-MODEL decision.** Every region's reclaim turns on **proving
+the identity of the unit** between an import entry and a later export: the US on `§1313(j)(1)` direct
+identification or `(j)(2)` 8-digit HTSUS substitution, the EU on demonstrating the goods are the ones
+exported, China on *original condition within six months*. **Of the platforms above, only Tryton carries
+customs value on the product and customs data on the invoice — the two fields a matching engine needs — and
+Tryton has 0 stars on this tier.** 📌 **So the realistic composition is not "extend the ERP". It is: keep the
+ERP for stock, and put the identity-matching engine beside it** — which is exactly the shape of the only two
+working reclaim artefacts on earth (`givemethatsewon/as-is`, FIFO over lots; `hanzili/…-cli`, 7501 ↔ AES
+reconciliation). **Both are standalone. Neither is a plug-in. That is the plane telling you where the
+boundary is.**

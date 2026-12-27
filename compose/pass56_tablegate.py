@@ -80,12 +80,39 @@ def controls():
 
 
 def main(root='.'):
+    """`68-D1` REPAIRED, pass 69 -- THE ARGUMENT CONTRACT.
+
+    Pass 68 found that invoking this gate with a FILE path scanned NOTHING and printed
+    a clean bill of health: `rglob('*.md')` on a non-directory yields an empty iterator,
+    so every counter stayed 0 and the gate returned 0 = PASS.  A gate that reports
+    "0 defects" over 0 rows is indistinguishable from a gate that works, and this KB had
+    no way to tell the two apart.
+
+    The contract, now enforced:
+      * a FILE argument is accepted and scanned as one file (the natural reading),
+      * a path that does not exist is a USAGE ERROR (exit 2), never a pass,
+      * the number of FILES SCANNED is printed next to the row count, and
+      * scanning zero files is refused outright (exit 2), because no corpus is not a
+        clean corpus.  `66-D1`'s rule -- print the denominator -- applied to a gate.
+    """
     controls()
     print('controls: 3 positive FIRE, 3 negative SILENT (asserted pre-scan)')
+    target = pathlib.Path(root)
+    if not target.exists():
+        print(f'USAGE ERROR: {root!r} does not exist. Refusing to report a verdict.',
+              file=sys.stderr)
+        return 2
+    files = [target] if target.is_file() else sorted(target.rglob('*.md'))
+    if not files:
+        print(f'USAGE ERROR: {root!r} matched 0 Markdown files. '
+              'An empty corpus is NOT a clean corpus (68-D1). Refusing a verdict.',
+              file=sys.stderr)
+        return 2
     tot = dict(data=0, headers=0, separators=0, empty=0, marker_as_data=0, transposed=0)
-    for p in sorted(pathlib.Path(root).rglob('*.md')):
-        for k, v in scan(p.read_text()).items():
+    for p in files:
+        for k, v in scan(p.read_text(encoding='utf-8')).items():
             tot[k] += v
+    print(f"scanned {len(files)} file(s) under {root}")
     print(f"{tot['data']} data rows · {tot['headers']} headers · {tot['separators']} separators")
     print(f"  empty data rows : {tot['empty']}")
     print(f"  marker-as-data  : {tot['marker_as_data']}")

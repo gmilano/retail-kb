@@ -10440,3 +10440,136 @@ name** — `shyampandey1104/frappe-…` uses the ISC *"with or without fee"* for
 whose normalised grant is **< 200 B** or **0**; refuse any file whose operative text is a **URL**; and
 **never** infer the licence from the title line — 2 of 4 known MIT spellings did not appear at all this pass,
 and a fifth shape, **no title line**, was as common as either variant that did.
+
+## Pass 69 (2026-12-27) — recipes for the duty-reclaim plane: one identity engine built once, four filings built four times, and an irreversible decision nobody has modelled
+
+**Noise series #256–#265.** Every repository named below is **verified LIVE this pass** by
+`git ls-remote --symref`, its **default branch measured**, its **manifest read** by blobless shallow clone and
+its **licence read from the bytes** on that branch (`69-R3`). **Every candidate was put through the spine
+check before a row was written** (`68-R1` §2): 1 already published, 18 new.
+
+## Pattern P69-1 — "Build the identity engine ONCE and the filing four times, because the instruments diverge and the evidence does not"
+
+**The finding it rests on:** four regions recover the duty through four different *kinds* of legal act — a
+refund claim (US `§1313`), a relief at re-entry (UCC Returned Goods Relief), a time-boxed exemption by
+supervision code (China, Announcement No. 16 of 2026) and an export-conditioned suspension regime (Brazil
+`drawback`) — **and three of the four pay only if you can prove the identity of the unit** across the border
+and back.
+
+**Wire it:**
+1. **Identity core** — take [`givemethatsewon/as-is`](https://github.com/givemethatsewon/as-is) (**MIT**,
+   1,066 B → canonical **1,020**, branch `main`, 72 files / 36 source / **14 tests**). Its FIFO allocation over
+   import lots, ordered on declaration date → declaration number → line → row, **is** the matching problem;
+   the Korean field names are a relabelling job, not a rewrite.
+2. **US filing** — compose [`hanzili/cbp-1313-section301-duty-drawback-cli`](https://github.com/hanzili/cbp-1313-section301-duty-drawback-cli)
+   (**MIT**, 1,064 → **1,020**, `main`, 43 tests) as a **library, not a CLI**. It already carries `(j)(1)`,
+   `(j)(2)`, `(a)`, `(b)`, `(c)`, the TFTEA lesser-of rule, the USMCA `19 CFR 182.44/45` caps and the MPF
+   asymmetry.
+3. **Entry capture** — [`hellomik2/stitched-entry-draft`](https://github.com/hellomik2/stitched-entry-draft)
+   (**MIT**, 1,066 → **1,020**, 73 tests) drafts the **CBP Form 7501** with every value stitched to its source
+   document, which is the provenance a `(j)(1)` claim is audited on.
+4. **LATAM filing** — [`marcelofecchio/siscomex-sdk`](https://github.com/marcelofecchio/siscomex-sdk)
+   (**MIT**, 1,072 → **1,020**, 47 tests) or [`leogregianin/siscomex-ncm`](https://github.com/leogregianin/siscomex-ncm)
+   (**MIT**, 26★).
+5. **Do NOT** put this inside the ERP. The two artefacts that work are standalone, and the only platform with
+   the right data model (Tryton: customs value on the product, customs data on the invoice) has 0★ on that tier.
+
+🔑 **The invoice follows the architecture:** one identity engine is a build, four filings are a configuration
+each, and the client pays per jurisdiction while you amortise the hard part once.
+
+## Pattern P69-2 — "Sell the entry-level refund ROUTER, because the choice is irreversible and no open-source artefact models it"
+
+🔴 **The sharpest commercial gap this pass found.** In the US an entry can take `§1313` drawback **or** a
+**CAPE** refund of IEEPA duties, **not both**, and CBP is reported to advise filing **CAPE first** — an entry
+designated on a drawback claim is reported **ineligible** for CAPE. [measured] **`CAPE` appears ZERO times in
+the source of either engine on this plane**, and `IEEPA` zero times in any source file.
+
+**Wire it:** per-entry router over (a) the `§1313` eligibility matrix from `hanzili`'s engine, (b) the IEEPA
+duty lines on the same entry, (c) the **5-year** drawback statute against the CAPE phase calendar, emitting a
+decision **and the reason**, append-only, per entry. **Refunds land 60–90 days after CAPE acceptance, with
+interest, ACH only; Post Summary Corrections may not be used for IEEPA refunds.**
+
+⚠️ **Gate on evidence grade before you sell it:** the exclusivity is reported by brokers and law firms, **not
+read from a CBP CSMS message**, and one vendor blog argues the two stack. **Verify against CSMS first**
+(`intel/market.md`, citability).
+
+## Pattern P69-3 — "In the EU, the product is the EVIDENCE CHAIN, because the relief is lost on documents and not on law"
+
+UCC Returned Goods Relief gives duty- and VAT-free re-entry for goods returned unimproved, within a reported
+three-year window, by or for the exporter. Every source agrees on the failure mode: **returns without proof
+of the original export get no returned-goods status and pay full double duty**, and one records a broker
+unable to link returns to exports, so the relief went unclaimed.
+
+**Wire it:** the `as-is` identity core (P69-1) plus **`OCA/intrastat-extrastat`** (**AGPL-3.0**, 34,523 B →
+**33,449**, 47★, branch **`19.0`**) for the movement record — 🔴 **and treat AGPL as a boundary: run it as a
+separate service, never linked into a proprietary codebase.** ⚠️ **Scope the engagement per member state**:
+the import-VAT exemption's administrative process varies, so one relief is 27 procedures. ⚠️ **Do not promise
+recovery of the €3 low-value levy** (in force 1 July 2026) — **the sources directly contradict each other on
+whether it is refundable**, and the legal basis itself is cited as both Article 203 and Article 117.
+
+## Pattern P69-4 — "In China, compute the eligibility, because it is a CODE and a DATE and therefore decidable"
+
+Announcement No. 16 of 2026 (MOF + GACC + STA, issued 6 February 2026): goods exported under **1210 / 9610 /
+9710 / 9810** between **1 Jan 2026 and 31 Dec 2027** and returned **within six months in original condition**
+are exempt from import duty, import VAT and consumption tax, and **export duty already collected may be
+refunded**. **Food excluded.** From **1 April 2026** returns may be processed at **any** customs port
+nationwide instead of only the original export office.
+
+**Wire it:** the test is a supervision code plus two dates, so it is a pure function — put it beside the
+identity core as a per-unit eligibility flag with the six-month clock as a countdown, and use
+[`julxxy/chinaport-data-signature`](https://github.com/julxxy/chinaport-data-signature) (**GPL-3.0**, 35,152 B
+→ **34,045**, 161★ — the plane's genuine star ceiling) for the declaration signing. 🔴 **GPL-3.0: service
+boundary, not a link.** ⚠️ One source says cross-warehouse returns are **not** eligible, contradicting the
+general exemption; another publishes an uncorroborated 9.1 % VAT rate. **Neither is used here.**
+
+## Pattern P69-5 — "In Brazil, do NOT sell drawback to a retailer — sell the IBS/CBS clearance gap instead"
+
+🔴 **Brazil's `drawback` requires an export commitment, so a retailer handling consumer returns cannot use
+it.** Selling it is selling a regime the client is ineligible for.
+
+**Sell this instead:** **`Decreto nº 12.955/2026`** conditioned IBS/CBS suspension on a new habilitação;
+**`Ato Conjunto RFB/CGIBS nº 17/2026`** waives it until **30 June 2027** on a valid `ato concessório`; and
+**DI and DUIMP still do not calculate or charge CBS or IBS at clearance in 2026.** 🥇 **A decree in force, a
+government system that cannot yet compute it, and a deadline — against the only permissively licensed
+government API tier on the plane** (`marcelofecchio/siscomex-sdk` MIT/47 tests, `leogregianin/siscomex-ncm`
+MIT/26★, `samuelfac/portalunico.siscomex.gov.br` MIT/1,285 files on branch **`master`**). For unsold stock
+abroad use **`Ato Conjunto nº 16/2026`**'s 360-day return window — ⚠️ **whose conditions this KB has not
+read** (`69-G3`).
+
+## Pattern P69-6 — "Probe the PORTAL, not the STATUTE, when the region is LATAM"
+
+[measured] All six declared Spanish/Portuguese probes returned **ZERO** — `"regime de drawback"`,
+`"drawback suspensao"`, `"devolucao de impostos"`, `"reintegro de derechos"`, `"devolución de aranceles"`,
+`"draubaque"` — while the same channel returned `"siscomex"` **64**, `"aduana"` **906**, `"nota fiscal"`
+**1,708** and `"ato concessorio"` **2**. **The region's code is named after the government system, not the
+legal regime.**
+
+**Run it in this order:** (1) the **portal or system** name (`siscomex`, `duimp`, `pucomex`); (2) the
+**document** name (`nota fiscal`, `ato concessorio`); (3) the **regime** name — last, and expect zero.
+🔴 **And assert a POSITIVE control**: on a probe set that returns all zeros a negative control proves nothing,
+which is `69-D2`.
+
+## Pattern P69-7 — "Read the MANIFEST before you write the row, because 21.4 % of this plane is a brochure"
+
+[measured] `git clone --depth 1 --filter=blob:none` then `git ls-files` prints a repository's **complete**
+manifest for the price of one tree fetch; `git show HEAD:LICENSE` then pulls exactly one blob, which is the
+grant **read from the bytes on the measured branch** with no URL guessed.
+
+**6 of 28 artefacts probed this pass contain ZERO source files** — including `kgeyyas/hs-code-classifier`
+(canonical MIT over a changelog, a roadmap and a logo) and `akretion/siscomexlib` (a *"Biblioteca Python"*
+with no Python). **Pass 68 reached the same verdict by guessing five filenames; that method cannot tell "no
+source" from "a name I did not guess".** 📌 **Stars and a licence cannot distinguish a library from a
+brochure. The manifest can, in one call.** Use `compose/code/p69-duty-reclaim/substance_probe.sh`.
+
+## Pattern P69-8 — "Never vendor a grant whose DISCLAIMER you have not read to the end"
+
+🔴 **`Alpha-Park`'s two GenPark skills ship a 643-byte MIT with the entire warranty-and-liability paragraph
+deleted** — 1,020 → **559** normalised bytes, confirmed by two independent normalisers
+(`06902386a1d4`, `0326f6675abd`). Every other `NOASSERTION` shape this KB has catalogued withheld something
+the **licensee** needed; **this one removes the only clause protecting the LICENSOR.**
+
+**Gate, as code:** fetch the grant on the **measured** `default_branch` through the manifest; **normalise and
+compare the fingerprint against canonical MIT's `fe2a9817987f` / `56959050891f` @ 1,020 B — a short MIT is not
+a formatting difference, it is a missing clause**; refuse any grant under 200 normalised bytes or at 0;
+refuse any whose operative text is a URL; **and check the OWNER's other repositories, because a truncated
+grant is a template** — `Alpha-Park` shipped it twice and this KB carried one of them as a row for 25 days.

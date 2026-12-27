@@ -5067,3 +5067,86 @@ actually needs — driving a retailer's returns UI, and evidencing the destructi
 (108★) extracts refunds on the consumer's behalf; the retailer-side equivalent is 1★. **Every other plane this
 KB has censused found the agent layer serving the operator. Here the operator is the target.** A studio
 building returns tooling is therefore building against an adversary that is better starred than its own tier.
+
+## Added 2026-12-27 (pass 69) — the duty-reclaim half of cross-border returns: an agent tier of one 35-line engine, and the first MIT grant this KB has read with its warranty disclaimer deleted
+
+**Plane:** duty drawback, import-VAT reclaim and returned-goods relief — the money a **government** gives back
+when a retail good crosses a border *backwards*. **Noise series #256–#265.** Existence by
+`git ls-remote --symref` (28/28 reachable; the `66-D3` caveat applies to every absence). Default branch
+**measured, never assumed** — **6 of 28 are not `main`** (`master` ×5, `19.0` ×1), so a hardcoded `/main/`
+would have mis-read **21.4 %** of this table. Every licence below **read from the bytes** on that measured
+branch, via a **blobless shallow clone** (`69-R3`), never from the API field and never by guessing a URL.
+
+🔴🔴 **READ THIS BEFORE THE TABLE — THE NOMINATION THAT SENT THIS PASS HERE WAS WRONG ABOUT ITS OWN EVIDENCE.**
+Pass 68 nominated this plane with "`customs` **10**, `HS code` **0**, `tariff` **9**" over this KB's body. The
+true figures at pass-67 close are **106**, **16** and **141** — a **10.6×** undercount, a **false zero** and a
+**15.7×** undercount. The *import* half was censused **twice**: `pass 15` (2026-12-02, landed cost &
+tariff classification) and `pass 42` (2026-12-13, tariff classification), each across all eight content files
+and all four regions. 🔑 **What survived re-measurement is the gap, not the evidence:** `duty drawback`,
+`VAT reclaim`, `bonded` and `customs district` are **true zeros over 67,975 lines**, and all four are on the
+**reclaim** side. **This KB had measured the duty a retailer PAYS twice and the duty a government PAYS BACK
+never.** Full pre-seal accounting in `compose/predictions_pass69.md` §0.1.
+
+| Agent / artefact | Repo | Licence, read from the bytes | ★ | Branch | What it is |
+|---|---|---|---|---|---|
+| **CBP §1313 drawback CLI** | [hanzili/cbp-1313-section301-duty-drawback-cli](https://github.com/hanzili/cbp-1313-section301-duty-drawback-cli) | **MIT** canonical (1,064 B → norm **1,020**, `56959050891f`) | 0 | `main` | 🥇🥇 **The one complete reclaim engine on this plane.** Zero-dependency offline Node CLI + ESM library over **19 U.S.C. §1313**: all five provisions (`j1`, `j2`, `a`, `b`, `c`), the **TFTEA lesser-of** rule, **USMCA 19 CFR 182.44/45** caps, MPF at 99 % on `j`/`c` and 0 % on `a`/`b` per 19 CFR 190.3(a), Section 232 and AD/CVD excluded at 0 %, and the 5-year statute clock. **12 files, 4 source, 43 tests.** |
+| **Customs refund FIFO matcher** | [givemethatsewon/as-is](https://github.com/givemethatsewon/as-is) | **MIT** canonical (1,066 B → **1,020**) | 1 | `main` | 🥇 **The reclaim half's hardest problem, solved, in Korean.** Replaces a 원상태수출 ("export in original condition") Excel macro with an import-lot ↔ export FIFO matching workbench, FIFO ordered on 신고일자 → 수입신고번호 → 란번호 → 행번호, one SQLite transaction per confirm-or-revert, originals retained and **VBA never executed**. **72 files, 36 source, 14 tests.** |
+| **Trade-compliance decision engine** | [sssammyboyyy/trade-systems-studio](https://github.com/sssammyboyyy/trade-systems-studio) | **MIT** canonical (1,071 B → **1,020**) | 1 | `main` | Deterministic Python-`Decimal` engine over **19 U.S.C. 1401a / 1592 / 1313**, a WCO GRI classifier and an OFAC 50 %-rule DAG. **173 files, 119 source, 18 tests** — the largest on-plane codebase that is not a generated API client. |
+| **CBP Form 7501 entry drafter** | [hellomik2/stitched-entry-draft](https://github.com/hellomik2/stitched-entry-draft) | **MIT** canonical (1,066 B → **1,020**) | 0 | `main` | Drafts a **CBP Form 7501** entry summary from mixed PDFs, scans, photos and Excel, with **every value stitched to its source document** and totals checked by construction. The 7501 is the entry a drawback claim designates, so this is the reclaim chain's upstream half. **197 files, 127 source, 73 tests.** |
+| **GenPark drawback-recapture skill** | [Alpha-Park/genpark-agentic-commerce-customs-duty-drawback-recapture-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-customs-duty-drawback-recapture-skill) | 🔴🔴 **MIT WITH THE WARRANTY DISCLAIMER DELETED** — 643 B → norm **559** (`0326f6675abd` / `06902386a1d4`), against canonical **1,020** | 0 | `main` | 🔴 **Read this row twice.** The only *agentic-commerce* drawback skill in existence (`skill.json`, MCP `server.py`). The README advertises "export proof match, tariff 301/232 refund eligibility, and accelerated payment claim ledger". **`core.py` is 35 lines and contains none of them**: two static methods computing `tariff × ratio × 0.99` and a bond figure, with `"status": "READY_FOR_ACE_SUBMISSION"` hardcoded as a string. See the licence note below. |
+| **Enterprise trade-compliance SaaS** | [imranbru99/import-export-compliance-manager-global-customs-compliance-saas](https://github.com/imranbru99/import-export-compliance-manager-global-customs-compliance-saas) | **MIT** canonical (1,069 B → **1,020**) | 2 | `main` | Multi-tenant Laravel 12 + Filament trade-compliance platform with automated OFAC/EU sanctions screening. **348 files, 289 source, 10 tests** — the star leader among *declared* on-plane agents, at two stars. |
+| **India–UAE clearing copilot** | [ac12644/LaneCheck](https://github.com/ac12644/LaneCheck) | 🔴 **NO GRANT FILE** at 12 spellings | 1 | `main` | Documentation copilot for India–UAE clearing agents: extracts shipment-document fields with Claude, then cross-checks them against deterministic rules. **109 files, 68 source, 24 tests — real software with no licence at all.** |
+| **Bilingual consolidation lookup** | [spidertrans-labs/international-shipping-customs](https://github.com/spidertrans-labs/international-shipping-customs) | **MIT** canonical (1,102 B → **1,020**) | 1 | `main` | English/中文 customs lookup and CLI for consolidation shipments into Australia, the US, Canada and the UK. **45 files, 12 source, 1 test.** |
+| **HS-code classifier** | [kgeyyas/hs-code-classifier](https://github.com/kgeyyas/hs-code-classifier) | **MIT** canonical (1,069 B → **1,020**) **over nothing** | 0 | `main` | 🔴 **A canonical MIT grant over a logo.** Advertised as "An Open-Source HS Code Classification and Commodity Search Tool". **The repository is 5 files — `CHANGELOG.md`, `LICENSE`, `README.md`, `ROADMAP.md`, `assets/logo.png` — and ZERO source files.** It ships a changelog and a roadmap for software that does not exist. |
+
+**Nine rows, nine real repositories, nine grants read from the bytes or from their absence.**
+
+### 🔑 `69-R1` — THE FIRST GRANT THIS KB HAS READ WHOSE DELETION FAVOURS THE LICENSEE, AND IT IS A TEMPLATE
+
+`Alpha-Park`'s 643-byte `LICENSE` is MIT's title, copyright, grant paragraph and notice-retention condition,
+and it **stops there**. Diffed against canonical MIT in code, the **entire final paragraph is absent** —
+*THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND … IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY*. **1,064 − 643 = 421 raw bytes, 1,020 − 559 = 461
+normalised bytes, and every one of them is the warranty exclusion and the liability cap.**
+
+🥇 **Every prior `NOASSERTION` shape this KB has catalogued removed or withheld something the LICENSEE needed**
+— a hyperlink instead of terms, all holder and no grant, an abridged ISC, a deleted Apache appendix. **This one
+removes the only part of MIT that protects the LICENSOR, and it is therefore the first deletion this KB has
+measured that is OPERATIVE and that favours the person taking the code.** Pass 68's OpenEPCIS finding removed
+the *appendix* — instructions, not terms. This removes *terms*.
+
+🔴 **And it is systemic, not a typo.** `Alpha-Park/genpark-agentic-commerce-freight-forwarder-customs-hs-code-classifier-skill`
+— **already published in this file by pass 15, on 2026-12-02** — carries the **byte-identical** 643 B → 559 B
+grant. **Two skills, one truncated template, and this KB has carried one of them for 25 days without
+recording the defect.** Confirmed by **two independent normalisers** agreeing on the 559-byte body
+(`pass57_mitnorm.py` → `06902386a1d4`, `grant_fingerprint.py` → `0326f6675abd`), and by a relicence check
+reporting the two files as **the same grant, +0 B apart**. Any other skill in that fleet carries it too.
+
+### 🔑 `69-R2` — THE OPEN TIER COMPUTES THE REFUND AND NOT ONE ARTEFACT MODELS THE SEQUENCING, WHICH IS WHERE THE MONEY IS LOST
+
+In the United States a return-driven refund now has **two mutually exclusive routes on the same entry**:
+**§1313 drawback**, and a **CAPE declaration** for IEEPA duties. Brokers and counsel report that an entry
+**designated on a drawback claim is not eligible for a CAPE refund**, and that CBP advises filing CAPE
+**first**. **The order is irreversible per entry.** Measured against the two engines that exist:
+
+| Engine | `CAPE` in README | `CAPE` in source | `IEEPA` in README | `IEEPA` in source | Section 232 in source |
+|---|---|---|---|---|---|
+| `hanzili/cbp-1313-section301-duty-drawback-cli` | **0** | **0** | 1 | **0** | 39 |
+| `Alpha-Park/…duty-drawback-recapture-skill` | **0** | **0** | **0** | **0** | **0** |
+
+🥇🥇 **The one engine that models §1313 to the sub-provision — including the lesser-of rule and the USMCA caps
+— does not contain the string `CAPE` anywhere, and neither does the only agentic skill.** The open tier has
+automated the **arithmetic**, which is the part a spreadsheet already did, and has not touched the
+**irreversible filing-order decision**, which is the part that costs real money. ⚠️ **The exclusivity is
+reported by brokers and law firms, not read from a CBP CSMS message** — see `intel/market.md`'s citability
+block before putting it in a SOW.
+
+### ⚠️ `69-R4` — THE AGENT TIER'S STAR LEADER IS A FUNNEL, AND THAT IS NOT A CRITICISM OF THE CODE
+
+`hanzili`'s MIT CLI is genuinely complete and genuinely free. Its README is also a **commercial funnel**:
+Stripe checkout links at **$29 one-time** and **$299/yr**, a 20 % discount code, and nine sibling
+"local-first" products on `*.hanzilla.co`. **The arithmetic is given away; the 5-tab CBP Form 7551 workbook
+and the audit-pack PDF are sold.** 🔑 **That is `Pattern 64` inverted.** Pass 15 told a studio to *configure
+the arithmetic and build only the judgement*; here the arithmetic is free and **the DOCUMENT is the product**.
+A studio's build-versus-buy line on this plane therefore sits at the **filing artefact**, not at the
+calculation — and the maintainer's incentive is to keep it there.

@@ -16039,3 +16039,202 @@ plane's best permissive artefact. **EMEA has the strongest duty and one unlicens
 - ⚠️ **Brazil's 28 October 2026 consultation close is unconfirmed**, and China's March-2026 article dates
   **conflict with their own publication metadata** — verify against the GAC announcement before use.
 - ⚠️ **Japan's "no general equivalent" rests on one comparative paper whose text extracted badly.** Tentative.
+
+## Market size — pass 69 addendum: the plane where the counterparty is a government, and the only honest number is one vendor's
+
+**Noise series #256–#265.** 🔴 **Every figure below is SECONDARY-SOURCED. No primary text was read**: one
+primary-text attempt was made and recorded per `66-R9` (see the citability block). This plane is the first in
+this KB whose revenue event is a **payment FROM a state**, which changes what "market size" even means — the
+addressable number is not what retailers spend, it is **what they fail to reclaim**.
+
+- 🔴 **US unclaimed duty refunds: an estimated `$11–15 bn` a year, with ~80 % of eligible importers never
+  filing.** ⚠️ **This is ONE source, not two.** The figure appears across **Zollback's** own blog posts —
+  a company that **sells duty-drawback services** — and a second guide attributes a similar estimate to
+  unnamed *"CBP / industry estimates"* without naming the document. **A figure echoed by its author and
+  paraphrased by a third party is one source.** 📌 **Do not put `$15 bn` in a deck as a market size.** It is
+  a vendor's TAM claim for its own product.
+- 🟢 **`$121.75 bn` in potential and certified refunds accepted into CBP's CAPE system**, cited to a
+  declaration by CBP's **Executive Director of Trade Programs**. **This is the best-sourced number on the
+  plane** — a sworn figure from the agency that pays — **but it is NOT a drawback figure.** CAPE handles
+  **IEEPA** duty refunds, a separate and temporary stream. ⚠️ **Do not conflate the two.**
+- **Refund mechanics, consistently reported:** drawback returns **99 %** of eligible duties, taxes and fees
+  under `19 U.S.C. §1313`, CBP retaining 1 %; **all drawback refunds have been paid by ACH since
+  6 February 2026**; with an approved accelerated-payment privilege and bond, payment is usually within
+  **three weeks**, otherwise at liquidation.
+- **Why the money is left on the table, in the sources' own words:** the process *"requires sifting through
+  thousands of trade documents and matching imports to exports line by line"*, and several providers set
+  minimum thresholds that exclude anyone recovering under **$100 K/yr**. 🥇 **That is a software description,
+  not a market description — and it is precisely the function the two MIT engines on this plane implement.**
+- 🪦 **`69-G1` — NO FIGURE OF ANY GRADE EXISTS FOR EMEA, APAC OR LATAM RECLAIM VALUE.** Searched this pass
+  across the returned-goods-relief, import-VAT and drawback vocabularies in four languages. **Three of four
+  regions are unsized, and that is declared, not filled.**
+
+## Opportunities by region — pass 69 (2026-12-27): four regions recover the duty through four different NAMED instruments, and only one of them is a refund
+
+Sealed as `69-P8` and **HIT**: no two regions use the same named instrument, and they are not merely different
+names — they are **different kinds of legal act**.
+
+### North America
+
+**Instrument: `19 U.S.C. §1313` duty drawback — a REFUND CLAIM the retailer files.** Five provisions:
+`(j)(1)` direct identification of unused merchandise (19 CFR 190.31), `(j)(2)` 8-digit HTSUS substitution
+(190.32), `(a)` direct manufacturing (190.21), `(b)` substitution manufacturing (190.22), `(c)` rejected or
+nonconforming merchandise (190.41) — **`(c)` is the returns provision.** 99 % of Column-1 MFN duties and
+Section 301 China tariffs; MPF recoverable at 99 % on `(j)`/`(c)` and **0 %** on `(a)`/`(b)`; Section 232 and
+AD/CVD excluded; **five-year statute**.
+
+🔴🔴 **THE OPPORTUNITY IS THE SEQUENCING, AND IT IS IRREVERSIBLE.** A second refund route now exists — a
+**CAPE declaration** for IEEPA duties — and the two are **mutually exclusive on the same entry**: brokers and
+counsel report that an entry **designated on a drawback claim is not eligible for a CAPE refund**, and that
+CBP advises filing **CAPE first**. Refunds land **60–90 days** after CAPE acceptance, **with interest**, ACH
+only; **Post Summary Corrections may not be used** for IEEPA refunds. 🥇 **No open-source artefact models this
+decision** — `CAPE` appears **zero times** in the source of either engine on the plane (`agents/top.md`,
+`69-R2`). **A studio's product here is an entry-level router that decides, per entry, which refund to claim
+and in what order, and then evidences the choice.**
+
+⚠️ **Dated changes to carry into any engagement, all secondary:** a narrow **manufacturing drawback path for
+qualifying metal articles opened in April 2026** under Section 232; **CAPE Phase 1 launched 20 April 2026**
+with a further phase referenced from **6 October** — *the sources disagree on the phase calendar*; and the
+August-2026 ACE validation change on forced-labour Section 301 lines is reported **both** as a rejection from
+**12 August** **and** as a correction on **18 August**. **Both readings are preserved; neither is settled.**
+
+### EMEA
+
+**Instrument: Union Customs Code Returned Goods Relief — a RELIEF AT RE-IMPORT, not a refund.** Goods
+returned in the same condition, not advanced in value or improved while abroad, generally re-enter free of
+duty and import VAT; sources describe a **three-year** window and a requirement that the goods be re-imported
+by or for the person who exported them. ⚠️ **The legal basis is cited inconsistently across sources — most say
+Article 203, one says Article 117** — and the conflict is preserved rather than resolved, because **no
+EUR-Lex text was read this pass.**
+
+**The opportunity is EVIDENCE, because the relief is lost on documentation and not on law.** Sources are
+unanimous: returns without proof of the original export get no returned-goods status and pay **full double
+duty**, and one records a case where a broker could not link returns to original exports, so the relief went
+unclaimed and import VAT was paid. 🥇 **The product is the export↔return identity chain, which is the same
+artefact North America needs and the same one `givemethatsewon/as-is` built for Korea.**
+
+⚠️ **The €3 flat duty on low-value parcels applies from 1 July 2026** and **sources directly contradict each
+other on whether it is recoverable on a return** — one says it is not refunded, another that it is recoverable
+in principle *only if the documentation chain holds from original entry through return processing*. 🔴 **For a
+high-volume, low-value returns flow this is the whole question, and it is unsettled.** Note also that **the
+import-VAT exemption's administrative process varies by member state**, so a pan-EU returns flow faces 27
+procedures over one relief.
+
+### APAC
+
+**Instrument: Announcement No. 16 of 2026 — a TIME-BOXED EXEMPTION keyed to export supervision codes.**
+Issued **6 February 2026** by the Ministry of Finance, the General Administration of Customs and the State
+Taxation Administration: goods exported under codes **1210, 9610, 9710 and 9810** between **1 January 2026 and
+31 December 2027** and returned to China **within six months in original condition** are **exempt from import
+duty, import VAT and consumption tax**, and **export duty already collected may be refunded**. **Food is
+excluded.**
+
+🥇 **And the operational constraint moved this year:** from **1 April 2026** the GACC expanded the cross-customs
+return model so retail export parcels may be processed at **any customs port nationwide**, rather than only at
+the customs office that handled the original export — reported as **Announcement 24 of 2026**, with one source
+restricting it to the **9610** retail-export model. **That single change is what makes a returns network in
+China buildable at all**, because the old rule pinned every return to one port.
+
+**The opportunity is the six-month clock against the supervision code.** The eligibility test is not
+commercial, it is **a code and a date**, so it is computable — and `julxxy/chinaport-data-signature`
+(**GPL-3.0**, 161★, the plane's genuine star ceiling, already held by this KB) is the signing layer that same
+declaration needs. ⚠️ **One source states that cross-warehouse returns are NOT eligible for tax recovery,
+which contradicts the general six-month exemption; another publishes a 9.1 % VAT rate that no other source
+corroborates.** Both are flagged and neither is used.
+
+🪦 **`69-G2` — APAC outside China is BLANK on the reclaim half.** No India, Japan or ASEAN instrument was
+established this pass. **Korea appears only as code, not as law**: `givemethatsewon/as-is` evidences a
+**원상태수출** regime that this pass did not locate in a statute. **An informed gap, not coverage.**
+
+### LATAM
+
+**Instrument: the `drawback` regime — a SUSPENSION/EXEMPTION/RESTITUTION regime conditioned on an EXPORT
+COMMITMENT.** SECEX grants the regime by `ato concessório` in Siscomex; the Receita Federal controls,
+audits and assesses, and **`restituição` — cash back — is the only modality RFB itself administers.**
+
+🔴🔴 **AND THIS IS THE REGION'S DECISIVE FINDING: BRAZIL'S DRAWBACK IS STRUCTURALLY UNAVAILABLE TO RETAIL.**
+The regime requires an **export commitment** as the consideration for the tax benefit; sources state plainly
+that for an importer operating in the **domestic market** the regime **does not apply**. 🥇 **So the one
+region on earth that names this plane in English — *drawback* is the Brazilian statutory term — is the region
+where a retailer handling consumer returns cannot use the instrument at all.** The retail-relevant instrument
+is instead **`Ato Conjunto nº 16/2026`, a 360-day window for the return of goods unsold abroad**, whose
+conditions this pass did not read.
+
+**Dated changes:** **`Decreto nº 12.955/2026`** conditioned the suspension of **IBS and CBS** on a
+habilitação by joint act of the RFB and the **Comitê Gestor do IBS**; **`Ato Conjunto RFB/CGIBS nº 17/2026`**
+**temporarily waives that habilitação until 30 June 2027**, a valid `ato concessório` sufficing in the
+interim. ⚠️ **And the systems have not caught up: DI and DUIMP still do not calculate or charge CBS or IBS at
+clearance in 2026.** 🥇 **That gap between a decree in force and a system that cannot compute it is a
+26-month integration window, and LATAM is the only region whose government API tier is permissively licensed
+and ready for it** (three independent MIT Siscomex clients, one with 47 tests — `repos/foundations.md`).
+
+## Pass 69 (2026-12-27) — cross-region reading
+
+| Region | Named instrument | Legal shape | What the retailer must PROVE | Who pays |
+|---|---|---|---|---|
+| North America | `19 U.S.C. §1313` drawback (+ CAPE for IEEPA) | a **refund claim you file** | identity or 8-digit substitution between an import entry and an export | CBP, 99 %, ACH, 5-year statute |
+| EMEA | UCC **Returned Goods Relief** | a **relief granted at re-entry** | that these are the goods exported, unimproved, within 3 years | nobody — the duty is never charged |
+| APAC (China) | **Announcement No. 16 of 2026** | a **time-boxed exemption by supervision code** | export under 1210/9610/9710/9810 and return within 6 months in original condition | exemption, plus refund of export duty already paid |
+| LATAM (Brazil) | the **`drawback`** regime; `Ato Conjunto nº 16/2026` for unsold goods | a **suspension/restitution regime conditioned on exporting** | an `ato concessório` and a fulfilled **export commitment** — which retail does not have | SECEX grants, RFB restitutes; **retail is excluded** |
+
+🥇🥇🥇 **THE READING THAT MATTERS: FOUR DIFFERENT INSTRUMENTS, ONE IDENTICAL EVIDENTIAL BURDEN.** Three of the
+four regions pay only if the retailer can **prove the identity of the unit** across the border and back — US
+direct identification or substitution, EU "the goods you exported", China "original condition within six
+months". **The legal instruments do not converge; the DATA they demand does.** 📌 **A studio should therefore
+build the identity-matching layer ONCE and the filing layer four times** — which is the exact inverse of how
+this KB's earlier compliance planes decomposed, where the data was local and the duty was shared.
+
+🔑 **And the second reading is commercial:** on this plane the counterparty is a **state**, so there is no
+customer to lose and no churn — **the only failure mode is an unfiled claim and an expired clock.** That makes
+it the first plane in this KB where the product's value can be stated as a **recovered amount**, which is why
+the open tier's gap — **nobody models the irreversible CAPE-before-drawback ordering** — is worth more than
+anything it does implement.
+
+## Citability & gaps — pass 69 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- Every repository, licence, byte count, fingerprint, star count, default branch and file/source/test count in
+  `agents/top.md`, `repos/foundations.md` and `verticals/solutions.md` — **measured in code this pass**,
+  licences read from the bytes on the measured branch, reproducible with
+  `compose/code/p69-duty-reclaim/substance_probe.sh`.
+- The GitHub population counts and owner-concentration figures (`topic:duty-drawback` = **5 worldwide**,
+  top-2-owner **60.0 %**; `"inward processing"` = **0**; `"ato concessorio"` = **2**, both one owner).
+- **`$121.75 bn` accepted into CAPE**, as *a figure cited to a declaration by CBP's Executive Director of
+  Trade Programs* — cite it with that attribution and that scope, never as a drawback figure.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **`$11–15 bn` of unclaimed US duty refunds and the ~80 % non-filing rate.** Vendor TAM, one source,
+  no published methodology. **This is the kind of figure that ends up in a deck. Do not put it there.**
+- 🔴 **The CAPE/drawback mutual exclusivity and the "file CAPE first" sequencing** — the pass's single most
+  commercially useful finding — is reported by **brokers and law firms**, not read from a CBP CSMS message.
+  **Verify against CSMS before it enters a SOW.** One vendor blog argues the opposite (that the two stack).
+- ⚠️ **The EU legal basis**: Article 203 versus Article 117 is **unresolved**, and the **€3 levy's
+  recoverability is directly contradicted** between sources.
+- ⚠️ **China's Announcement 16/24 numbering and the 1 April 2026 scope** rest on secondary English-language
+  reporting; one source limits cross-customs returns to 9610, another does not.
+- ⚠️ **Brazil's `Ato Conjunto nº 16/2026` 360-day window** is reported without its conditions, and the
+  retail-exclusion reading, though stated plainly by multiple consultancies, **was not read in the decree.**
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **`69-G1` — EMEA, APAC and LATAM reclaim value are UNSIZED.** No figure of any grade was found.
+- 🔴 **`69-G2` — APAC outside China is blank**, and Korea is evidenced only by code.
+- 🔴 **`69-G3` — no primary normative text was read, for the plane's entire legal content.** `64-G1` stays
+  **retired, not re-promised** (`66-R9`). **One attempt was made this pass and it is recorded in one line:
+  `curl -sI` remains 403 for every host (18th consecutive pass) and `WebFetch` is unavailable, so
+  `eur-lex.europa.eu`, `www.gov.br` and `gov.cn` were reached only through search snippets.**
+- 🔴 **`69-G4` — the `$11–15 bn` figure has no independent corroboration and this pass could not find one.**
+  `69-P7` was sealed on exactly this and **lost**.
+
+### 🔧 Hygiene of this pass
+
+- ✅ **`pass56_tablegate.py` RUN before the commit**, over the repository root, with its **new argument
+  contract** (`68-D1`, repaired): controls asserted pre-scan (3 positive FIRE, 3 negative SILENT),
+  **49 files scanned, 7,265 data rows, 0 empty, 0 marker-as-data, 0 transposed.** **The file count is now
+  printed next to the row count, so "0 defects over 0 rows" can no longer pass as a clean bill of health.**
+- ✅ **`pass63_mdnorm.py --self-test` 4/4** · ✅ **`grant_fingerprint.py --self-test` 7/7** (two new reflow
+  controls) · ✅ **`pass57_mitnorm.py --self-test` 7/7** (new this pass, `68-D4`).
+- ✅ **Canonical MIT's published fingerprint `fe2a9817987f` @ 1,020 B DID NOT MOVE** across the
+  `pass57_mitnorm.py` repair — asserted as a regression control inside the self-test.

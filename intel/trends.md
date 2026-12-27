@@ -14322,3 +14322,250 @@ pass** (nothing filed, mailed or reported), and **`gmilano/retail-kb` still ship
   assert the control, record that it was asserted, and do not print the token.**
   ✅ **Caught by running this pass's own new instrument on this pass's own output before committing — the
   same defence that caught `68-D5`, now two for two in one pass.**
+
+## Added 2026-12-27 (pass 69) — the duty-reclaim half of cross-border returns: a nomination wrong by 15.7×, an MIT grant with its warranty disclaimer deleted, and a defect that could not be reproduced because nobody wrote down where it was
+
+**Noise series #256–#265.** Plane: duty drawback, import-VAT reclaim and returned-goods relief. Measurements
+marked **[measured]** are reproducible from `compose/code/p69-duty-reclaim/substance_probe.sh` and
+`compose/code/p68-returns/body_probe.sh`; the rest are sourced claims with their grade stated in
+`intel/market.md`.
+
+### 1. `69-R0` 🔴🔴 The nomination was wrong about its evidence by 15.7×, right about its gap, and this is the SECOND CONSECUTIVE PASS a nomination has certified censused ground as virgin
+
+[measured] Pass 68 nominated this plane over **the body**, per its own `68-R1`, and printed `customs` **10**,
+`HS code` **0**, `tariff` **9**. Measured against **`567a313`** — pass 67's close, the corpus as it stood when
+the nomination was written — over the eight content files, case-insensitive:
+
+| Token | Nomination | Measured at `567a313` | Error |
+|---|---|---|---|
+| `customs` | 10 | **106** | **10.6× undercount** |
+| `tariff` | 9 | **141** | **15.7× undercount** |
+| `HS code` | 0 | **16** | **false zero** |
+| `duty drawback` · `VAT reclaim` · `bonded` · `customs district` | 0 | **0** | ✅ all four correct |
+
+The import half was censused **twice** — `pass 15` (2026-12-02) and `pass 42` (2026-12-13) — each across all
+eight content files and all four regions, with `Pattern 64` and a government-published estate (`hmrc/*`,
+`ReceitaFederal/*`) already in the file.
+
+🔴 **THE MECHANISM IS NOT DETERMINED AND THIS PASS REFUSES TO INVENT ONE.** The closest reproduction is the
+**FILE count**: `git grep -l` over `*.md` at `567a313` returns `customs` = **10**, exactly the nomination's
+figure — but it fails on `tariff` (10 against 9) and `HS code` (7 against 0). **No scope, case or file-subset
+combination tried reproduces all seven cells.** Recorded as a **candidate, explicitly unconfirmed.**
+
+🥇🥇 **What this costs the fleet is precise: `68-R1` moved the probe from headings to the body and the SCOPE
+defect simply moved with it.** Pass 67 probed the wrong *lines*; pass 68 probed the right lines and reported
+the wrong *unit*. **Three consecutive passes have now mis-certified a plane, each time with an instrument
+written to prevent exactly that, and each time the instrument was right and its READING was wrong.**
+📌 **The rule that follows is not another probe. It is: print the denominator AND the unit beside every
+figure a nomination carries, because a bare integer cannot be audited by the pass that inherits it.**
+
+### 2. `69-R1` 🥇🥇🥇 The first grant this KB has read whose deletion favours the LICENSEE — and it is a template, not a typo
+
+[measured] `Alpha-Park/genpark-agentic-commerce-customs-duty-drawback-recapture-skill` ships a **643-byte**
+`LICENSE`: MIT's title, copyright, grant paragraph and notice-retention condition, and **nothing after it**.
+Diffed in code against canonical MIT, the **whole final paragraph is absent** — *THE SOFTWARE IS PROVIDED
+"AS IS" … IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE*. **421 raw bytes, 461 normalised
+bytes, and all of them are the warranty exclusion and the liability cap.**
+
+Every `NOASSERTION` shape this KB has catalogued until now withheld something the **licensee** needed: a
+hyperlink instead of terms (`kintlora`, 158 B), all holder and no grant (`virbahu`, 42 B; and this pass,
+`shyampandey1104/erpnext-exim`, **51 B normalising to zero**), an abridged ISC, a deleted Apache appendix.
+🥇 **This is the first deletion that is OPERATIVE and that favours the person TAKING the code** — the
+permissions are granted in full and the author's shield is gone. Pass 68's OpenEPCIS case removed the
+appendix, which is instructions; this removes terms.
+
+🔴 **Systemic.** `Alpha-Park/genpark-agentic-commerce-freight-forwarder-customs-hs-code-classifier-skill` —
+**already published in `agents/top.md` by pass 15, on 2026-12-02** — carries the **byte-identical** grant.
+Two independent normalisers agree on the 559-byte body (`pass57_mitnorm.py` → `06902386a1d4`,
+`grant_fingerprint.py` → `0326f6675abd`) and a relicence check reports the two files as the **same grant,
++0 B apart**. **This KB has shipped one of them as a row for 25 days without recording the defect**
+(`69-D3`).
+
+### 3. `69-R2` 🥇🥇 The open tier automated the arithmetic and left the irreversible decision untouched
+
+[measured] A US return-driven refund now has **two mutually exclusive routes on the same entry** — `§1313`
+drawback and a **CAPE** declaration for IEEPA duties — and brokers and counsel report that an entry
+**designated on a drawback claim is not eligible for a CAPE refund**, with CBP advising **CAPE first**.
+**The order is irreversible per entry.** Measured in the source of both engines on the plane: the string
+`CAPE` appears **0 times in `hanzili/cbp-1313-section301-duty-drawback-cli`** (README and `src/engine.mjs`)
+and **0 times in `Alpha-Park`'s skill**; `IEEPA` appears **once in one README and never in any source file**;
+`232` appears **39 times** in `hanzili`'s engine.
+
+🔑 **The engine that models `§1313` to the sub-provision — `(j)(1)`, `(j)(2)`, `(a)`, `(b)`, `(c)`, the TFTEA
+lesser-of rule, the USMCA caps, the MPF asymmetry and the five-year clock — does not know the other refund
+exists.** The plane's open tier has automated the part a spreadsheet already did and has not touched the part
+where a wrong choice is unrecoverable. 📌 **That gap is the product.**
+
+### 4. `69-R3` The blobless shallow clone is a strictly better channel than guessing filenames, and it answers a question stars and licences cannot
+
+[measured] Pass 68 certified `virbahu/ai-returns-processor` as "a canonical MIT grant over nothing" by
+**guessing five filenames** and reading five 404s. It was right, and the method cannot distinguish *no source
+file* from *a source file I did not guess*. `git clone --depth 1 --filter=blob:none` fetches the commit and
+the **tree** and no contents, so `git ls-files` prints the **complete manifest**, and `git show HEAD:LICENSE`
+then lazily fetches exactly one blob — **the licence read from the bytes on the measured branch, with no URL
+guessed and no spelling assumed.**
+
+**Channels measured this session** — record them, they differ between sessions: **WORKING**
+`gh api search/repositories`, `git ls-remote --symref`, `git clone --depth 1 --filter=blob:none`,
+`raw.githubusercontent.com`. **REFUSED** `gh api repos/{slug}` and `gh api repos/{slug}/git/trees` (**HTTP
+403**, *"GitHub access to this repository is not enabled for this session"* — second session in this fleet),
+and **`curl -sI` is 403 for everything, 18th consecutive pass.** `search/repositories` still returns
+`default_branch`, so the **measured** branch survives the loss of `gh api repos/{slug}`.
+
+🥇 **And the manifest answers a question this KB has never been able to ask: is the repository SOFTWARE?**
+**6 of 28 artefacts probed this pass contain ZERO source files** — `kgeyyas/hs-code-classifier` (5 files: a
+changelog, a roadmap, a logo, a README and a canonical MIT grant), `kgeyyas/landed-cost-calculator`
+(**published by pass 15 and carried for 25 days**), `akretion/siscomexlib` (*"Biblioteca Python"* with no
+Python), plus three freight-forwarder brochures. **21.4 % of this plane's "repositories" are documents.**
+
+### 5. `69-R4` 🔴🔴 `68-D3` IS A MISDIAGNOSIS — and the reason it survived a pass is that nobody wrote down where it was seen
+
+[measured] Pass 68 recorded `68-D3`: *"`grant_fingerprint.py` reports a relicence between two identical
+licences because its normaliser does not collapse line-wrapping"*, prescribed *"one
+`re.sub(r'\s+', ' ', …)`"*, and embargoed the gate's 3-byte deltas until it was closed.
+**That substitution has been at line 85 of the file since pass 65.** Tested rather than trusted: one grant
+body re-wrapped at **72** and **96** columns, re-wrapped with **CRLF**, and collapsed to **one line with three
+trailing newlines** — **3 distinct raw sizes — all four produce the identical fingerprint
+`e23d10cd2431` @ 329 B.** The property the defect says is missing **already held**.
+
+🥇🥇 **The transferable finding is not about whitespace. It is that `68-D3` NAMED NO ARTEFACTS.** It says
+"two identical AGPL files" and does not say which two. **A defect recorded without its corpus can be neither
+reproduced nor retired**, so it propagates as an embargo forever. **This pass closes it the only way a
+misdiagnosis can honestly be closed — by adding a REFLOW CONTROL and a CRLF CONTROL to the gate's own
+self-test (now 7/7), so the property is locked and no later pass re-prescribes the fix** — and records the
+rule: **a defect entry must name the two artefacts it was observed on, or it is unfalsifiable.**
+
+🔴 **And this pass then sealed `69-P9` on the strength of that defect** — *"the whitespace fix will reconcile
+≥ 1 already-published pair"* — **which was vacuous by construction, because the action had already been
+performed.** `69-D1`, and it reproduces the shape the fleet recorded one industry over: **a sealed clause
+whose action and metric cannot interact.**
+
+### 6. `69-R5` AGPL-3.0 is 624 bytes SMALLER than GPL-3.0, and a hypothesis carried in from another industry was refuted by the bytes
+
+[measured] This pass expected to reproduce a cross-industry finding — a `GPL-3.0` badge over a **35,147 B**
+file that is really AGPL — and **read the title line instead of assuming.**
+**`OCA/intrastat-extrastat` @ 34,523 B** opens *GNU AFFERO GENERAL PUBLIC LICENSE, Version 3, 19 November
+2007* and is badged **AGPL-3.0**: correct. **`NaN-tic/trytond-account_invoice_customs` @ 35,147 B** opens
+*GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007* and is badged **GPL-3.0**: also correct. Its three
+occurrences of *"Affero"* are **GPLv3's own §13**, which cross-references the AGPL.
+
+🥇 **So here the AGPL file is the SMALLER one.** Anyone reasoning "larger copyleft file = stronger copyleft"
+gets this plane backwards. 📌 **Recorded as a measurement and NOT as a correction of another pass**: a
+different artefact in a different session may genuinely have been mis-badged. **The transferable rule is the
+one that worked — read the title line on the measured branch, never infer from size, and never carry another
+pass's byte count as an identity.**
+
+### 7. `69-R6` 🥇🥇 Of ten acronym probes on this plane, NINE return off-plane populations — and the exception is LATAM's, because a government coined a weird word
+
+[measured] **Noise series #256–#265**, every non-zero read per `127-R4`:
+
+| id | Token | Repos | What actually comes back |
+|---|---|---|---|
+| **#256** | `drawback` | **757** | 🥇 **`molyswu/hand_detection` 292★ — a TensorFlow hand detector.** The token is the ordinary English noun *disadvantage*. #2 is `LearnBoost/drawback` 38★, an **HTML5 2D drawing framework** — a pun on *draw*. **Not one of the top three is customs.** The seal's ban on the bare token, declared before searching, is vindicated by measurement |
+| **#257** | `CAPE` | **16,071** | `kevoreilly/CAPEv2` **3,773★** — **malware Configuration And Payload Extraction**. The acronym of a system holding **$121.75 bn** of US refunds collides with a famous malware sandbox |
+| **#258** | `RGR` | **6,457** | Returned Goods Relief's acronym returns streaming GraphQL (223★) and **region-guided radiology report generation** (218★) |
+| **#259** | `DUIMP` | **48** | 🥇 **THE ONLY ONE OF TEN THAT IS ON-PLANE**: `raphahgomes/duimp-consultas`, `marcelofecchio/siscomex-sdk` |
+| **#260** | `NCM` | **4,797** | **`taurusxin/ncmdump` 5,203★ — a Netease Cloud Music DRM converter.** LATAM's tariff nomenclature is outranked by a Chinese music format |
+| **#261** | `HTS` | **4,754** | A Russian speech synthesiser (1,881★) and **high-throughput sequencing** (`broadinstitute/picard`, 1,088★). **Reproduces pass 42's reading of `HTS` exactly** |
+| **#262** | `bonded` | **874** | Bonding curves, and `badtuxx/BondeDoCKA` 397★ — Portuguese slang, not *bonded* |
+| **#263** | `"inward processing"` | **0** | 🔴 **A TRUE ZERO.** The EU's inward-processing procedure has **no implementation on GitHub**, with the channel proven live by nine non-zero siblings |
+| **#264** | `7501` | **586** | CBP's entry-summary form number returns a **Dell Inspiron 7501 Hackintosh** (28★) and a university maths course |
+| **#265** | `1313` | **4,280** | The drawback statute's section number returns **`CVE-2020-1313`** (121★) |
+
+🔑 **A plane whose vocabulary is STATUTE NUMBERS (`1313`, `7501`) and THREE-LETTER ACRONYMS (`CAPE`, `RGR`,
+`HTS`, `NCM`) is structurally unsearchable, and the one exception proves why: `DUIMP` is recent,
+government-coined and phonetically unusual, so it has no English homograph.** 📌 **Before probing a
+regulatory plane, ask whether the regulator gave it a WORD or a NUMBER. If a number, the token channel is
+closed and only the topic and the portal name will work.**
+
+### 8. `69-R7` The region whose statute names this plane in English is the region where retail cannot use it
+
+Brazil's statutory term **is** `drawback`. [sourced, consultancy-grade] The regime is granted by SECEX
+through an `ato concessório` in Siscomex, the Receita Federal controls and assesses it, and **`restituição`
+is the only modality RFB itself administers**. **And it is conditioned on an export commitment**: for an
+importer operating in the domestic market the regime **does not apply**.
+
+🥇 **So the plane's clearest legal vocabulary and its least accessible instrument are in the same
+jurisdiction.** A retailer processing consumer returns in Brazil cannot claim drawback; the retail-relevant
+instrument is **`Ato Conjunto nº 16/2026`'s 360-day window for goods unsold abroad**, whose conditions this
+pass did not read (`69-G3`). Meanwhile **`Decreto nº 12.955/2026`** conditioned IBS/CBS suspension on a new
+habilitação that **`Ato Conjunto RFB/CGIBS nº 17/2026` waives until 30 June 2027** — while **DI and DUIMP
+still do not calculate CBS or IBS at clearance.** 🔑 **A decree in force, a system that cannot compute it, and
+the only permissively licensed government API tier on the plane: that is an integration window with a date on
+it.**
+
+### 9. 📌 Nomination for pass 70 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **THE OWNER AXIS OF THE SPINE CHECK, TESTED AS A PLANE: RETAIL'S AI-SLOP SUPPLY, AND WHO MANUFACTURES
+IT.** `69-P1` predicted ≥ 3 of this pass's artefacts would already be in this KB and was **REFUTED at the
+slug level — 1 already, 18 new.** Then the same question was asked of **owners** and inverted:
+
+- [measured, denominator = 7 owners behind this pass's candidates, unit = OWNERS, matched by
+  `grep -rloF "github.com/<owner>/"`]: **`Alpha-Park` already in 4 files · `hanzili` 3 · `shyampandey1104` 2 ·
+  `julxxy` 2 · `kgeyyas` 1 · `OCA` 5 · `leogregianin` 0.** **Six of seven owners were already in this KB
+  while ONE of nineteen slugs was.**
+- 🔑 **The spine check matches slugs and the continuity on these planes is at the OWNER.** And the owners
+  repeat with their defects attached: `Alpha-Park` ships the same truncated MIT twice, `kgeyyas` ships a
+  zero-code brochure twice, `shyampandey1104` ships two retail apps with two different broken grants.
+- **The probe set for pass 70, declared now** (`67-R4`, sibling topics, never one): `topic:ai-agent` +
+  `retail`, `topic:mcp-server` + `retail`, `topic:agent-skill`, and the owner axis itself — for each owner,
+  the repository count, the share pushed in one day, the share at 0 stars, and the share with **zero source
+  files** per `69-R3`'s manifest probe.
+- 🔴 **`68-R6` and `69-R3` apply before any ranking**: owner concentration in the top 20 first, then the
+  manifest, then the grant. **And the UNIT of every figure must be printed beside it** (`69-R0`).
+- 🔑 **The commercial question:** this KB has published rows from owners it now knows to be farms. **How many
+  of its own ~7,265 table rows are brochures, and does the rate differ between passes that ran a manifest
+  probe and passes that did not?** The honest expectation is that it is non-trivial and that **this pass
+  cannot be the one to measure it**, because it would be marking its own work.
+
+**Also nominated:** **(1) 🔴 GIVE `body_probe.sh --spine` AN OWNER AXIS** — found by this pass, **recorded and
+NOT repaired**, per §5, because it is this pass's own finding; one `grep -rloF "github.com/<owner>/"` per
+candidate, printed beside the slug verdict. **(2) 🔴 AUDIT THIS KB'S OWN PUBLISHED ROWS WITH THE MANIFEST
+PROBE** — `kgeyyas/landed-cost-calculator` and `Alpha-Park`'s hs-code skill have been live as rows for
+**25 days** with, respectively, no source file and a truncated grant; **both were published before the
+instruments that catch them existed**, and nobody has gone back. **(3) `69-R0`'s rule, as a fleet obligation:
+print the DENOMINATOR and the UNIT beside every figure a nomination carries.** **(4) A defect entry MUST name
+the two artefacts it was observed on** (`69-R4`) — `68-D3` cost a pass an embargo and a sealed slot for want
+of two slugs. **(5) RECONSTRUCT OR FORMALLY RETIRE `eaf9b7a559ea` @ 859 — carried unpaid for a FIFTH pass.**
+**Heredadas: `152-R0` DECLINED a 40th pass** (nothing filed, mailed or reported), and **`gmilano/retail-kb`
+still ships NO licence file for its own 7,265 table rows — twenty-three passes old.**
+
+### 10. `69-R8` Hygiene, instruments, and this pass's own defects
+
+- ✅ **`pass56_tablegate.py` RUN before the commit, over the repository root, with the argument contract
+  `68-D1` asked for**: controls asserted pre-scan (3 positive FIRE, 3 negative SILENT), **49 files scanned,
+  7,265 data rows, 0 empty, 0 marker-as-data, 0 transposed.** 🔑 **The file count is now printed next to the
+  row count and an empty corpus EXITS 2 instead of passing** — invoked with a file path it used to scan
+  nothing and print a clean bill of health; invoked with `compose/patterns.md` it now reports **349 rows**.
+- ✅ **`pass57_mitnorm.py` REPAIRED (`68-D4`) and given the `--self-test` it was the only instrument in this
+  repository to lack**: 7/7, the yearless holder `Copyright (c) Mage-OS Association` now reconciles to
+  canonical MIT (was `5873c1f92c66` @ 1,054 B, **exactly 34 B above canonical**), and the repair is guarded
+  **both ways** — a negative control asserts that *"Copyright notice shall be retained"* is **kept, not
+  stripped**, so making the year optional cannot silently swallow MIT's operative condition. ✅ **Canonical
+  MIT's published fingerprint `fe2a9817987f` @ 1,020 B DID NOT MOVE.** 🥇 **`67-R2`'s embargo on this
+  instrument's negative verdicts is LIFTED after three passes, by measurement.**
+- ✅ **`grant_fingerprint.py --self-test` 7/7** with the two new reflow controls (`69-R4`).
+  ✅ **`pass63_mdnorm.py --self-test` 4/4.**
+- ✅ **8 distinct RAW byte counts — 1,064 · 1,065 · 1,066 · 1,069 · 1,071 · 1,072 · 1,075 · 1,102 — resolve to
+  ONE canonical MIT grant at 1,020 normalised bytes**, across 14 of 22 grants read. **The byte count stays
+  retired as a licence identity, for the second time in this KB and now with 8 spellings of the same grant.**
+- 🔴 **`69-D1` — A SEALED SLOT THAT WAS VACUOUS BY CONSTRUCTION.** `69-P9` sealed that adding whitespace
+  normalisation to `grant_fingerprint.py` would reconcile ≥ 1 published pair. **The normalisation had been
+  in the file since pass 65**, so the action could not interact with the metric. **Caught by testing the
+  inherited defect instead of applying its prescription** (`69-R4`).
+- 🔴 **`69-D2` — A NEGATIVE CONTROL THAT COULD NOT DISCRIMINATE, AND WAS NEARLY READ AS A RESULT.** All six
+  declared Spanish/Portuguese probes returned **0** — **and so did the freshly generated control**, so the
+  control proved nothing. **Ten positive controls were then asserted and nine fired** (`"nota fiscal"`
+  1,708 · `"aduana"` 906 · `"drawback"` 757 · `"comercio exterior"` 426 · `"logistica reversa"` 106 ·
+  `"siscomex"` 64 · `"ato concessorio"` 2 · `"regime aduaneiro"` 1), proving the channel live and the six
+  zeros true. 🔑 **`68-D8` fixed how a control is GENERATED; it did not say that a negative control alone
+  cannot certify a zero. On a probe set that returns all zeros, only a POSITIVE control can.**
+- 🔴 **`69-D3` — THIS KB PUBLISHED TWO DEFECTIVE ARTEFACTS 25 DAYS AGO AND DID NOT RECORD EITHER.**
+  `Alpha-Park`'s hs-code skill (truncated MIT) and `kgeyyas/landed-cost-calculator` (zero source files) have
+  been live rows in `agents/top.md` since pass 15. **Both defects are invisible to the instruments that
+  existed then and obvious to the ones that exist now**, which is the argument for nomination 2.
+- 🔴 **`69-D4` — A HYPOTHESIS IMPORTED FROM ANOTHER INDUSTRY'S HEADLINE, NEARLY PUBLISHED AS A FINDING.**
+  This pass went to the bytes expecting a 35,147 B AGPL file badged GPL-3.0 and **found a correctly badged
+  GPL-3.0 file** (`69-R5`). **Caught by reading the title line before writing the row.**
+- ✅ **Zero outward actions — 37th consecutive pass.** No issue, PR, comment or email, on any artefact named
+  here, including the two with broken grants and the six with none.

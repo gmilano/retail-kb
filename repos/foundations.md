@@ -6687,3 +6687,76 @@ Over the **16 MIT-family files** read this pass:
 16** here. **The one variant present that cost passes 66 and 67 their reconciliation work is 1 of 16 = 6.2 % of this
 corpus, and a fifth shape — no title line — is exactly as common.** 📌 **A title-spelling allow-list is the wrong
 instrument; dropping the title before hashing, which both normalisers already do, is the right one.**
+
+## Added 2026-12-27 (pass 69) — foundations for the duty-reclaim plane: the layer exists in LATAM, is named after a PORTAL, and nowhere implements a reclaim
+
+**Noise series #256–#265.** Every repository below **LIVE this pass** by `git ls-remote --symref`; every
+licence **read from the bytes** on the **measured** `default_branch` through a blobless shallow clone
+(`69-R3`). **6 of 28 artefacts probed this pass do not default to `main`** — `master` ×5 and **`19.0`** on
+the OCA module — so obligation 4's trap is live at **21.4 %** on this plane.
+
+### Tier 1 — the reclaim engines themselves, and there are three
+
+| Repo | Licence (bytes → normalised) | ★ | Branch | Files / source / tests | Layer |
+|---|---|---|---|---|---|
+| [hanzili/cbp-1313-section301-duty-drawback-cli](https://github.com/hanzili/cbp-1313-section301-duty-drawback-cli) | **MIT** 1,064 → **1,020** | 0 | `main` | 12 / 4 / **43 passing** | US §1313, all five provisions, lesser-of, USMCA caps, MPF asymmetry, 5-year clock |
+| [givemethatsewon/as-is](https://github.com/givemethatsewon/as-is) | **MIT** 1,066 → **1,020** | 1 | `main` | 72 / 36 / 14 | Korea 원상태수출 — import-lot ↔ export **FIFO identity matching**, the evidential core of any claim |
+| [sssammyboyyy/trade-systems-studio](https://github.com/sssammyboyyy/trade-systems-studio) | **MIT** 1,071 → **1,020** | 1 | `main` | 173 / 119 / 18 | 19 U.S.C. 1401a/1592/1313 valuation + penalty + drawback, WCO GRI, OFAC DAG |
+
+### Tier 2 — LATAM's government-portal tier, which is the deepest permissive estate on this plane
+
+🥇🥇 **This tier was invisible to the sealed vocabulary and is the pass's largest single discovery.** All six
+declared Spanish/Portuguese probes — `"regime de drawback"`, `"drawback suspensao"`,
+`"devolucao de impostos"`, `"reintegro de derechos"`, `"devolución de aranceles"`, `"draubaque"` — returned
+**ZERO**, while positive controls on the same channel fired (`"nota fiscal"` **1,708**, `"aduana"` **906**,
+`"drawback"` **757**, `"comercio exterior"` **426**). **The region does not name its code after the statute.
+It names it after the government system.**
+
+| Repo | Licence (bytes → normalised) | ★ | Branch | Files / source / tests | What it is |
+|---|---|---|---|---|---|
+| [leogregianin/siscomex-ncm](https://github.com/leogregianin/siscomex-ncm) | **MIT** 1,075 → **1,020** | 26 | `main` | 17 / 7 / 3 | 🥇 **The LATAM ceiling, and it is properly engineered.** API access to the **NCM** (Mercosur Common Nomenclature) via Siscomex |
+| [marcelofecchio/siscomex-sdk](https://github.com/marcelofecchio/siscomex-sdk) | **MIT** 1,072 → **1,020** | 1 | `main` | 185 / 150 / **47** | 🥇 **The best-tested artefact on the whole plane.** PHP 8.4 SDK for the Portal Único público API — IMPEXP authentication, Cadastro de Atributos |
+| [samuelfac/portalunico.siscomex.gov.br](https://github.com/samuelfac/portalunico.siscomex.gov.br) | **MIT** 1,075 → **1,020** | 14 | **`master`** | 1,285 / 1,279 / **0** | Generated client classes for the whole Portal Único de Comércio Exterior surface. Enormous, and with no test at all |
+| [raphahgomes/duimp-consultas](https://github.com/raphahgomes/duimp-consultas) | **MIT** 1,069 → **1,020** | 2 | `main` | 51 / 29 / 0 | Django application for **DUIMP** queries and DI processing through Portal Único |
+| [FabioLeitao/poc-api-siscomex-rfb](https://github.com/FabioLeitao/poc-api-siscomex-rfb) | **BSD-3-Clause** 1,498 → **1,444** | 2 | `main` | 9 / 1 / 0 | Proof-of-concept consumption of the Siscomex APIs on the Receita Federal portal |
+| [nbrasilio/Michelin-Drawback](https://github.com/nbrasilio/Michelin-Drawback) | 🔴 **NO GRANT FILE** at 12 spellings | 0 | **`master`** | 61 / 14 / 1 | 🔴 **The only artefact on earth that registers NCMs against drawback `atos concessórios` — and it is unlicensed.** `"ato concessorio"` returns exactly **2** repositories worldwide, **both** this owner's, **both** without a grant: top-2-owner concentration **100 %** |
+| [akretion/siscomexlib](https://github.com/akretion/siscomexlib) | **MIT** 1,065 → **1,020** **over nothing** | 2 | **`master`** | 8 / **0** / 0 | 🔴 "Biblioteca Python para integração da API do Siscomex" — **a Python library containing no Python** |
+
+### Tier 3 — the platform layer, which implements the duty going OUT and not the duty coming BACK
+
+| Repo | Licence (bytes → normalised) | ★ | Branch | Files / source / tests | What it is |
+|---|---|---|---|---|---|
+| [OCA/intrastat-extrastat](https://github.com/OCA/intrastat-extrastat) | **AGPL-3.0** 34,523 → **33,449** (`22331a444a84`) | 47 | **`19.0`** | 231 / 67 / 15 | The only maintained, properly licensed customs-adjacent module in the open Odoo tier — and it files a **statistical** declaration, not a customs one |
+| [NaN-tic/trytond-account_invoice_customs](https://github.com/NaN-tic/trytond-account_invoice_customs) | **GPL-3.0** 35,147 → **34,041** (`090b1c71132f`) | 0 | `main` | 28 / 8 / 3 | Customs data on the Tryton account invoice |
+| [prakashpp/trytond-customs-value](https://github.com/prakashpp/trytond-customs-value) | **BSD-3-Clause** 1,571 → **1,424** | 0 | **`master`** | 17 / 6 / 3 | A customs-value field on the Tryton product |
+| [shyampandey1104/erpnext-exim-export-import-customs](https://github.com/shyampandey1104/erpnext-exim-export-import-customs) | 🔴 **51-byte "MIT" THAT NORMALISES TO ZERO** | 1 | **`master`** | 63 / 43 / 3 | ERPNext EXIM: customs clearing, letter of credit, bill of lading, duty. The whole `LICENSE` is `MIT License` + `Copyright (c) 2026 Shyam Kumar Pandey` and **no grant whatsoever** |
+
+### 🔑 `69-R5` — AGPL-3.0 IS 624 BYTES SMALLER THAN GPL-3.0, WHICH RETIRES "BIGGER MEANS MORE COPYLEFT"
+
+This pass went looking for a cross-industry reproduction — a `GPL-3.0` badge over a **35,147 B** file that is
+really AGPL — and **the bytes refuted the hypothesis.** Read on the measured branch:
+
+- **`OCA/intrastat-extrastat` @ 34,523 B** opens `GNU AFFERO GENERAL PUBLIC LICENSE / Version 3, 19 November 2007`. Badged **AGPL-3.0**. **Correct.**
+- **`NaN-tic/trytond-account_invoice_customs` @ 35,147 B** opens `GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007`. Badged **GPL-3.0**. **Correct.** Its three occurrences of *"Affero"* are **GPLv3's own §13**, which cross-references the AGPL — they are not evidence of an AGPL body.
+
+🥇 **So on this plane the AGPL file is the SMALLER one, by 624 raw bytes and 592 normalised.** A reviewer
+reasoning that a larger copyleft file is the more restrictive one gets it backwards here. 📌 **`69-R5` is
+recorded as a MEASUREMENT, not as a correction of another industry's pass**: a different artefact in a
+different session may well have been mis-badged. **The transferable rule is the one this pass used — read the
+title line on the measured branch; never infer the licence from the size, and never from another pass's
+byte count.**
+
+### 🪦 Declared absences, so that silence is not read as coverage
+
+- 🔴 **`"inward processing"` returns ZERO repositories on GitHub** (noise #263). The EU's inward-processing
+  procedure — the instrument a brand uses to repair and re-export under suspension — **has no open-source
+  implementation anywhere.** A true zero, with the channel proven live by nine non-zero siblings.
+- 🔴 **`org:OCA landed cost` and `org:OCA customs` both return ZERO.** The Odoo community association does
+  not carry a landed-cost or customs module; what exists on the Odoo side is the **App Store**, predominantly
+  **OPL-1** (Odoo's proprietary licence), not Apache or MIT.
+- 🔴 **No open ERP implements a reclaim.** Across Odoo/OCA, ERPNext, Tryton and the App Store listings read
+  this pass, every customs artefact models **landed cost** — the duty flowing out. **Not one models drawback,
+  returned-goods relief or an import-VAT reclaim.**
+- ⚠️ **`govt`-published foundations were NOT found on the reclaim half.** Pass 42 measured a deep
+  government-published estate on the import half (`hmrc/*`, `ReceitaFederal/*`). The reclaim half has **no
+  equivalent**: no CBP, no DG TAXUD, no GACC repository was reachable or found this pass.
