@@ -5381,3 +5381,88 @@ series) and **`mattbusel`** (3 — `apify-restricted-party-screen`, `hermes-coun
 **Both multi-row owners return `total_count` 0 on `user:<login>` — the accounts are gone, and every row this
 KB published from them went at once.**
 📌 **A KB's decay exposure is its OWNER concentration, not its row count.** → `Pattern P71-5`.
+
+## Added 2026-12-27 (pass 72) — the agentic-commerce agent tier read at the bytes: Apache-2.0 breaks MIT's six-plane streak, and one 136-repository series ships FOUR legal holders
+
+> **Plane:** the nominated debt of pass 71 §9 — the **122 unread grants** of `Alpha-Park`'s
+> `genpark-agentic-commerce` series — plus the genuine agent tier beside it. **Existence for every row
+> below is `git ls-remote --symref` exit codes; every licence is READ FROM THE BYTES** on the
+> **measured** `default_branch` (`raw.githubusercontent.com`, 200). ⚠️ **`curl -sI` was NOT used:** it is
+> not a verification channel on this session (see `intel/trends.md` §10). `repos/{slug}` is **403 for the
+> 21st consecutive pass**, so stars and push dates come from `search/repositories` and a **dash is printed
+> rather than a number from memory** where that channel refuses (`69-D5`).
+
+### The protocol tier — and the reason MIT lost this plane
+
+| Agent / artefact | Repo | Licence (READ FROM BYTES) | ★ | Branch | Note |
+|---|---|---|---|---|---|
+| Universal Commerce Protocol | [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | **Apache-2.0** — 11,358 B → `633e88218309` @ **8,383** | **3,576★** | `main` | 🥇 Google's UCP, announced at **NRF 2026**. **The plane's ceiling, and it is a specification.** |
+| UCP samples | [Universal-Commerce-Protocol/samples](https://github.com/Universal-Commerce-Protocol/samples) | **Apache-2.0** — 11,358 B → `633e88218309` @ 8,383 | 244★ | `main` | Reference implementations. The tier a studio actually copies. |
+| UCP conformance | [Universal-Commerce-Protocol/conformance](https://github.com/Universal-Commerce-Protocol/conformance) | **Apache-2.0** — 11,358 B → `633e88218309` @ 8,383 | 29★ | `main` | ⚠️ **29★ against the spec's 3,576 — the conformance suite is 1.2 % as attended-to as the spec.** |
+| UCP Python SDK | [Universal-Commerce-Protocol/python-sdk](https://github.com/Universal-Commerce-Protocol/python-sdk) | **Apache-2.0** — 11,342 B → `633e88218309` @ 8,383 | 90★ | `main` | Same grant at a **different raw size** — the anchor holds. |
+| UCP JS SDK | [Universal-Commerce-Protocol/js-sdk](https://github.com/Universal-Commerce-Protocol/js-sdk) | **Apache-2.0** — 11,358 B → `633e88218309` @ 8,383 | 50★ | `main` | — |
+| Agentic Commerce Protocol | [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | **Apache-2.0** — 10,947 B → `633e88218309` @ 8,383 | 1,622★ | `main` | OpenAI + Stripe. **411 B smaller raw, identical grant.** |
+| Agent Payments Protocol | [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | **Apache-2.0** — 11,359 B → `4c55fe322588` @ **8,384** | 3,310★ | `main` | 🔑 **The ONLY normalised-length departure in the tier, and it is ONE BYTE: `http://` → `https://`** in the Apache URL. |
+| a2a-x402 | [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | **Apache-2.0** — 11,357 B → `633e88218309` @ 8,383 | 577★ | `main` | Stablecoin/x402 payment extension. |
+| Commerce agents | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** — 11,358 B → `633e88218309` @ 8,383 | 3,627★ | `main` | — |
+| Retail Agentic Commerce blueprint | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — 11,348 B → `e065c33824ef` @ 8,383 | 94★ | `main` | 🔑 **Same normalised LENGTH as canonical, different fingerprint: the appendix is FILLED IN** — `[]`→`{}` and `Copyright [yyyy] [name of copyright owner]` → **`Copyright 2020 NVIDIA Corporation`**, in a blueprint pushed **2026-12-16**. ⚠️ Sample data is under a separate **NVIDIA Data License**, not Apache. |
+
+### The MIT tier — smaller, individual, and outnumbered 11 to 6
+
+| Agent / artefact | Repo | Licence (READ FROM BYTES) | ★ | Branch | Note |
+|---|---|---|---|---|---|
+| Trusted Agentic Commerce Protocol | [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | **MIT** canonical — 1,062 B → `56959050891f` @ **1,020** | 179★ | `main` | Holder **Forter**. Agent-identity / trust signalling for merchants. |
+| Agent Commerce Kit | [agentcommercekit/ack](https://github.com/agentcommercekit/ack) | **MIT** canonical — 1,091 B → `56959050891f` @ 1,020 | 157★ | `main` | Holder **Catena Labs, Inc. and contributors**. Identity + payments primitives. |
+| commerce-agent-bench | [harukiseller-droid/commerce-agent-bench](https://github.com/harukiseller-droid/commerce-agent-bench) | **MIT** canonical — 1,090 B → `56959050891f` @ 1,020 | 96★ | `main` | 🥇 **An evaluation harness for commerce agents — the only benchmark this KB has found on the plane.** |
+| agentic-commerce skills/plugins | [OrcaQubits/agentic-commerce-skills-plugins](https://github.com/OrcaQubits/agentic-commerce-skills-plugins) | **MIT** canonical — 1,103 B → `56959050891f` @ 1,020 | 44★ | `main` | Skill bundle. Contrast with the `Alpha-Park` series below: **same object class, complete grant.** |
+| Wocart | [bighadj22/Wocart](https://github.com/bighadj22/Wocart) | **Apache-2.0** — 11,358 B → `633e88218309` @ 8,383 | 451★ | `main` | An individual publishing under **Apache**, against `70-R4`'s split. **Named rather than smoothed.** |
+
+### The `Alpha-Park` / GenPark series — 136 repositories, 8 bodies, 4 holders, 61.0 % incomplete
+
+**All 136 probed at 6 spellings on the measured `default_branch`. All 136 default to `main`. All 136 carry a
+`LICENSE` at the FIRST spelling — the no-grant rate INSIDE the series is 0.0 %.** Representative rows:
+
+| Repo (representative of its template) | Licence (READ FROM BYTES) | n of 136 | Holder named in the file | Verdict |
+|---|---|---|---|---|
+| [Alpha-Park/genpark-agentic-commerce-rma-reverse-logistics-triage-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-rma-reverse-logistics-triage-skill) | 🔴🔴 **TRUNCATED MIT** — 643 B → `0326f6675abd` @ **559** (canonical 1,020) | **52** | `GenPark AI` | ⛔ **DO NOT IMPORT — the entire final paragraph is deleted: warranty disclaimer AND liability limitation.** |
+| [Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill) | 🔴🔴 **APACHE NOTICE ONLY** — 827 B → `eb757686f78d` @ **241** | **30** | `GenPark Inc.` | ⛔ **GRANTS NOTHING. This is the Apache "how to apply" header, not the licence: no permission grant, no patent grant, no terms — the licence is incorporated by URL and never shipped.** |
+| [Alpha-Park/genpark-agentic-commerce-whop-creator-membership-engine-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-whop-creator-membership-engine-skill) | 🔴 **ONE-LINE-DISCLAIMER MIT** — 695 B → `7472681ecd15` @ **623** | **1** | `GenPark AI` | ⛔ A **third** truncation species: the disclaimer is cut to `THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.` and the liability clause is gone. |
+| [Alpha-Park/genpark-agentic-commerce-warehouse-slotting-cube-utilization-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-warehouse-slotting-cube-utilization-skill) | ✅ **MIT canonical** — 1,113 B → `56959050891f` @ 1,020 | **30** | `GenPark AI` | Complete. **Same series, same month, same account — a complete grant.** |
+| [Alpha-Park/genpark-agentic-commerce-freight-port-congestion-rerouting-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-freight-port-congestion-rerouting-skill) | ✅ **MIT canonical** — 1,138 B → `56959050891f` @ 1,020 | **12** | `GenPark Inc.` | Complete, **different holder**. |
+| [Alpha-Park/genpark-agentic-commerce-ucp-catalog-resolver-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-ucp-catalog-resolver-skill) | ✅ **MIT canonical** — 1,071 B → `56959050891f` @ 1,020 | **5** | **`AlphaPark Inc.`** | 🔑 **The ONLY template that leaves the commerce slice** — 9 further instances outside it. |
+| [Alpha-Park/genpark-agentic-commerce-dynamic-escrow-milestone-releaser-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-dynamic-escrow-milestone-releaser-skill) | ⚠️ **MIT + 138 B** — 1,214 B → `0b57af22fe58` @ **1,158** | **5** | **`GenPark AI Research`** | Complete MIT; the surplus is a **contact block inside the notice**, carrying a typo'd URL (`llinkedin.com`). |
+| [Alpha-Park/genpark-agentic-commerce-intent-cart-checkout-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-intent-cart-checkout-skill) | ✅ **MIT canonical** — 1,088 B → `56959050891f` @ 1,020 | **1** | `GenPark AI` (**no `www.`**) | Complete. The holder string differs from the 52-row template **by three characters**. |
+
+🔑 **FOUR HOLDER ENTITIES IN ONE SERIES, measured over all 136:** `GenPark AI` **84** · `GenPark Inc.`
+**42** · `GenPark AI Research` **5** · `AlphaPark Inc.` **5**. **A studio vendoring from this series cannot
+say which entity granted it anything**, and the account is named a fifth thing (`Alpha-Park`).
+📌 **61.0 % (83 of 136) carry an incomplete grant; 39.0 % (53) are complete canonical MIT.** → `Pattern P72-1`.
+
+### The boundary, and the one body that crosses it
+
+⚠️ **Outside the commerce slice the estate is not badly licensed — it is UNLICENSED.** Of **100**
+non-commerce `genpark-*` repositories drawn by stride in code, **81 (81.0 %) carry NO grant file at any of
+6 spellings**, against **0 of 136 inside**. The 123-byte specimen below is the sharpest object on the plane:
+
+| Repo | Licence (READ FROM BYTES) | n | Verdict |
+|---|---|---|---|
+| [Alpha-Park/genpark-agent-context-dynamic-compressor-skill](https://github.com/Alpha-Park/genpark-agent-context-dynamic-compressor-skill) | 🔴🔴🔴 **123 B**, norm **79** — `96f43b8ced80` | **4** | ⛔⛔ **THE GRANT SENTENCE ENDS IN A LITERAL ELLIPSIS:** `Permission is hereby granted, free of charge, to any person obtaining a copy...` **This is a PREVIEW of a licence, not a licence. It conveys nothing.** |
+| [Alpha-Park/genpark-screen-context](https://github.com/Alpha-Park/genpark-screen-context) | ✅ **MIT canonical** — 1,071 B → `56959050891f` @ 1,020 | **9** | Holder **`AlphaPark Inc.`** — the crossing template. Branch is **`master`**, not `main`. |
+| [Alpha-Park/genpark-hub](https://github.com/Alpha-Park/genpark-hub) | ✅ **MIT canonical** — 1,080 B → `56959050891f` @ 1,020 | **1** | Holder **`GenPark (AlphaPark Inc)`** — a **fifth** holder spelling, outside the series. |
+
+### Corrections and limits for this section
+
+- 🔴 **`72-D1`, found by cross-reading this pass's own instruments:** the 6-spelling set is
+  **CASE-SENSITIVE** and has no lowercase form. It reported *no grant at 6 spellings* for
+  **`woocommerce/woocommerce`**, whose `license.txt` this very pass had already fetched as its channel
+  control (**200, 19,288 B**), and for **`MentionNetwork/awesome-agentic-commerce`** (`license`, 7,048 B).
+  **2 of 3 no-grant verdicts in the on-plane set were FALSE.** ✅ **Containment measured before publication:
+  0 of 136 inside the series and 0 of the 10 re-probed of the 81 outside are affected** — the boundary
+  figures above stand.
+- ⚠️ **`vendure-ecommerce/vendure` stars and push date remain UNREAD** (`71-G3` reproduced, **422** to
+  `repo:` while `ls-remote` returns `refs/heads/master`). **A dash, not a number from memory.**
+- ✅ **The MIT anchor did not move for an EIGHTH plane** — `56959050891f` @ 1,020 across raw
+  1,062 · 1,071 · 1,078 · 1,088 · 1,090 · 1,091 · 1,103 · 1,113 · 1,138 B, confirmed against an
+  out-of-corpus control (`facebook/react`, 1,088 B).
+- 🆕 **A SECOND anchor is recorded this pass:** canonical **Apache-2.0** is `633e88218309` @ **8,383**,
+  reproduced across **8 artefacts and 4 distinct raw sizes** (10,947 · 11,342 · 11,357 · 11,358 B).

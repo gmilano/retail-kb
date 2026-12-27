@@ -16666,3 +16666,172 @@ as far:
 - ✅ **Zero outward actions — 39th consecutive pass.** `152-R0` **DECLINED a 39th time**, recorded as a
   refusal and not an oversight, including on the 88 repositories that strip their upstream's licence and on
   the 136-repository series shipping incomplete grants.
+
+## Market size — pass 72 addendum: the LATAM gap is closed with FOUR independent sources, and two of them disagree by 2.5×
+
+Pass 71 closed `70-G4` by finding a 2026 figure for all four regions, and noted that **only two of the four
+were observations.** This pass went at **LATAM specifically**, in Spanish, and the region is no longer the
+thin one:
+
+| Figure | Source | Year | Unit | Observation or model? |
+|---|---|---|---|---|
+| **80–85 %** of adults would let an AI agent **compare prices**; **39–52 %** would let it **complete and pay** | **Visa**, five-country survey (AR, BR, CO, DO, MX) | 2026 | % of surveyed adults | **Survey observation** (vendor-run) |
+| **21 %** of consumers would let an agent **complete a purchase** without approval | **Global Payments** | 2026 | % of surveyed consumers | **Survey observation** (vendor-run) |
+| Willingness to buy via AI agents **39 % → 72 %** year on year (Brazil) | report cited by **VTEX** | 2025→2026 | % of surveyed consumers | **Survey observation** (vendor-cited) |
+| **16 %** of Brazilian acquirers plan to actively accelerate agentic adoption in three years | acquirer survey via **Fintech Hub MX** | 2026 | % of acquirers | **Survey observation** |
+| Mexican e-commerce **MXN 941 bn**, **+19.2 %**, **77.2 m** digital buyers | **AMVO** | 2025 | currency / buyers | **Observation** (trade body) |
+| **$3 tn–$5 tn** orchestrated by agentic commerce globally by 2030 | **McKinsey** | 2030 | GMV orchestrated | **Model** |
+| **€240 bn–€320 bn** of value at stake across European retail over five years | **McKinsey** | 2026–31 | economic value | **Model** |
+| **US$1 tn** US goods / **$5 tn** global retail opportunity by 2030 | **McKinsey** via Yahoo Finance | 2030 | sales opportunity | **Model** |
+| AI-driven US e-commerce traffic **+758 % YoY** (1 Nov – 1 Dec) | **Adobe** via Retail Dive | 2026 | traffic index | **Observation** (panel) |
+| AI search visits in Europe **4 % (early 2024) → 8 % (early 2025) → 25 % projected** | **BCG** | to end-2026 | % of organic visits | **Mixed: two observations, one projection** |
+| **29 %** of APAC retailers adopting agentic AI now, **76 %** expected within two years | **Deloitte** | 2026 | % of retailers/brands | **Observation + model** |
+
+🔴🔴 **TWO SURVEYS, ONE QUESTION, A 2.5× SPREAD.** Visa reports **39–52 %** of LATAM adults would let an
+agent complete and pay; Global Payments reports **21 %** of consumers would. **Both are 2026, both are
+consumer surveys, both are vendor-run, and both are about the same act.** The spread is not definitional
+this time — it is **sampling and framing** — which makes it harder to reconcile than pass 70's 14× and
+pass 71's 5.3× definitional gaps. 📌 **Quote the range and name both houses; a single number here is a
+choice of vendor, not a measurement.**
+
+🔑 **The definitional spread has NOT gone away either:** *"$3–5 tn orchestrated"* (McKinsey, GMV influenced)
+against *"$8 bn transaction value"* (Juniper, pass 71) is **three orders of magnitude** describing one
+phenomenon at two boundaries. **`70-D2`'s lesson holds for a third consecutive pass: in this market the
+UNIT is the finding.**
+
+## Opportunities by region — pass 72 (2026-12-27): every region now has a NAMED legal instrument, and only one of them is in force
+
+### North America
+
+- **Named instrument: none in force.** The closest thing to governance is **industry self-rule** — AI
+  companies, card networks, banks, merchants and acquirers negotiating protocols for fraud, mistaken orders
+  and chargebacks. 🔴 **Searched explicitly for US federal or state rules on AI agents in payments and found
+  none reported.** *An informed gap, not coverage.*
+- **Adoption, observed:** an **NRF 2026** live audience poll put **~75 %** of attendees implementing or
+  actively planning agentic commerce. Adobe measured **+758 %** AI-driven e-commerce traffic YoY.
+- **Players, named:** Google (**UCP**, endorsed by Shopify and Walmart), Microsoft (**Copilot Checkout**),
+  Mastercard (**Agent Pay**, joining UCP and Copilot Checkout), Stripe (**Agentic Commerce Suite**),
+  OpenAI+Stripe (**ACP**), retailers **Etsy, Target, Walmart** on Gemini and Copilot.
+- 🥇 **Opportunity for the studio:** **conformance, not connection.** `Universal-Commerce-Protocol/conformance`
+  has **29★ against the spec's 3,576**. Every North American merchant integrating UCP this year is doing so
+  **untested against the normative suite**. A productised conformance-and-regression service is a
+  differentiated offer that needs no proprietary IP — the suite is Apache-2.0.
+- ⚠️ **Risk to brief clients on:** Retail Dive reports data ownership and **disintermediation of the
+  retailer** as the chief risks; Deloitte found **81 %** of retail executives expect generative AI to weaken
+  brand loyalty by 2027. **The integration that wins the agent may lose the customer.**
+
+### EMEA
+
+- **Named instruments, and this region has the most advanced ones:**
+  - **EU AI Act, transparency obligations** — reported as applying from **August 2026**: online marketplaces
+    must tell users when they are interacting with an AI system. **The only instrument in this entire
+    regional table reported as actually IN FORCE.**
+  - **Digital Fairness Act** — the measure written *for* agentic commerce, still a **proposal**; Freshfields
+    describes the Commission's approach as deliberately targeted at enabling agentic commerce.
+  - **Revised Product Liability Directive** — the **liability** track. 🔑 Freshfields' point is the one a
+    studio must carry: *the AI Act governs how a system is designed, placed on the market and used — it does
+    not say who compensates whom when it fails.* **Those are two different workstreams on one engagement.**
+- **Adoption:** Deloitte's May 2026 European consumer survey reports adoption **highly uneven across Europe**
+  with **trust** as the binding constraint. McKinsey: **€240–320 bn** of value at stake over five years.
+  BCG: AI search visits **4 %→8 %**, projected **25 %** by end-2026.
+- 🔴 **Counter-signal, recorded rather than smoothed:** eMarketer expects the EU regulatory environment to
+  **hinder** investment in agentic commerce in 2026. **Two credible houses, opposite directional calls.**
+- 🥇 **Opportunity for the studio:** **the compliance layer is the product here.** An Article-50-style
+  disclosure surface, a liability-allocation record between merchant / agent / platform, and a
+  Digital-Fairness-readiness assessment are billable before the DFA passes — and nothing in the open stack
+  implements them. ⚠️ **`72-G2`: no government body publishes a reference implementation of any of this.**
+- 🔴 **"EMEA" here means EUROPE. No 2026 agentic-retail figure for Africa or the Middle East was found —
+  the fourth consecutive pass to report this. The E and the A of the acronym are NOT MEASURED.**
+
+### APAC
+
+- **Named instrument: IMDA's Model AI Governance Framework (Singapore), published January 2026**, described
+  by a vendor as the first structured guide for responsible agentic AI deployment. ⚠️ **Vendor
+  characterisation; the framework text itself was not read on this session.** **Voluntary framework, not
+  binding law.**
+- **Adoption, observed:** Deloitte — **~29 %** of APAC retailers/brands adopting agentic AI now, **76 %**
+  expected within two years; the region is projected to drive **~two-thirds of the world's new retail sales**
+  over five years.
+- **Players, named:** **Alibaba**, **Lazada**, super-apps (**Grab**); on payments **Mastercard Agent Pay**
+  and **Visa** transacting with **DBS** and **UOB**; in **May 2026 HSBC + SourceSage + FortyTwo** completed
+  an **end-to-end B2B agentic transaction** on Mastercard Agent Pay. 🥇 **B2B, not retail — and it is the
+  most concrete completed transaction in any region.**
+- 🥇 **Opportunity for the studio:** **the B2B agentic transaction is further ahead here than the consumer
+  one**, and B2B is where Globant's delivery model fits best. A procurement-side agent wired to UCP/ACP with
+  Agent Pay settlement has a **live reference transaction** to point at in this region and nowhere else.
+- 🔴 **Gap stated: no regulatory mapping was found for China, Japan or Australia.** Singapore is standing in
+  for a region of very different legal systems, and **that substitution is a weakness of this row, not a
+  finding about those markets.**
+
+### LATAM
+
+- **Named instrument: explicitly NONE, and this is now SOURCED rather than assumed.** The **Banco Central do
+  Brasil** has signalled **no formal AI rules before the end of 2026**. No specific framework for agentic
+  payments was found for **Mexico**. 🔑 **An informed, dated absence — the strongest form this row has ever
+  taken in this KB.**
+- **Adoption, observed, with four independent houses:** **Visa**'s five-country survey (AR, BR, CO, DO, MX)
+  — **80–85 %** would let an agent compare prices, **39–52 %** would let it pay; **Global Payments** — **21 %**
+  would let it pay (see the 2.5× spread above); **VTEX**-cited report — Brazil willingness **39 % → 72 %** in
+  a year; **AMVO** — Mexican e-commerce **MXN 941 bn**, **+19.2 %**, **77.2 m** buyers (2025).
+- **First transactions, named and dated:** 🥇 **Mexico — Getnet + Neivor + Mastercard completed the
+  country's first agentic payment in June 2026.** **Brazil — Visa ran three controlled pilots with Livelo,
+  Getnet and Cluster**, and launched **Visa Agentic Ready** across Latin America and the Caribbean in
+  **April 2026**.
+- 🔴 **The supply side is the brake, not the demand side:** only **16 %** of Brazilian acquirers plan to
+  actively accelerate agentic adoption within three years, against **72 %** consumer willingness in the same
+  market. 🔑 **A 4.5× gap between what shoppers will accept and what the payment rails will carry — and the
+  rails are the constraint.**
+- 🥇 **Opportunity for the studio:** **acquirer-side enablement.** The demand is measured, the regulation is
+  absent by the central bank's own signal, and the acquirers say they are not moving. **That is precisely an
+  integration-services market**, and it is the one region where a studio can ship before the rules arrive —
+  ⚠️ **which is also the risk: build the audit trail now, because Brazil's rules land after 2026 and will
+  apply to systems already in production.**
+- ✅ **Pass 71's LATAM reading is CORRECTED by this pass, not repeated.** Pass 71 reported *"0 of 75 sites
+  agent-transactable"* and generic 76 %/70 % business-adoption figures. **With region-specific probes in
+  Spanish, LATAM has named pilots, named first transactions, a named central-bank position and four
+  independent surveys. The earlier reading understated the region because it was probed in English.**
+  → `Pattern P72-5`.
+
+## Pass 72 (2026-12-27) — cross-region reading
+
+🥇🥇 **EVERY REGION NOW HAS A NAMED LEGAL INSTRUMENT, AND EXACTLY ONE IS IN FORCE.** EMEA has the EU AI
+Act's transparency duty (reported in force from August 2026), a proposed Digital Fairness Act and a revised
+liability directive; APAC has a **voluntary** Singapore framework; LATAM has a **dated, sourced absence**;
+North America has **industry self-rule and no reported statute**. 🔑 **The regulatory gradient is the exact
+inverse of the adoption gradient:** APAC and LATAM move fastest and are governed least, EMEA is governed
+most and is called the region where regulation will *hinder* investment. **A studio's compliance workstream
+is therefore not portable between regions — it is four different deliverables**, which is `Pattern P70-8`
+confirmed on a second plane.
+
+🔑 **THE SUPPLY SIDE IS THE BINDING CONSTRAINT IN EVERY REGION, AND IT IS A DIFFERENT SUPPLY SIDE EACH
+TIME.** LATAM: acquirers (16 % vs 72 %). EMEA: consumer trust. APAC: organisational readiness ("the
+technology is ready, organisations are not"). North America: conformance testing (29★ on the suite that
+defines correctness). **Nobody's constraint is the model.**
+
+📌 **One sentence for an engagement deck:** *the standards are settled and permissive (Apache-2.0, three of
+them), the implementations are young, the conformance suite is unattended, and in three of four regions the
+law has not arrived — so the differentiated work is assurance, not integration.*
+
+## Citability & gaps — pass 72 addendum
+
+- ✅ **Every regional figure above carries its source, its year, its unit and whether it is an OBSERVATION or
+  a MODEL**, per `71-P10`'s scoring rule. **11 figures, 8 observations, 3 models**, counted.
+- 🔴 **`72-G6` — NO PRIMARY LEGAL TEXT WAS READ THIS PASS, for the 7th consecutive pass.** `eur-lex.europa.eu`
+  does not resolve on this session (`66-R9`) and **`WebFetch` is unavailable for every non-GitHub host (48th
+  pass)**. **The EU AI Act's August 2026 transparency date, the Digital Fairness Act's status, the revised
+  Product Liability Directive and IMDA's framework are ALL sourced to law-firm alerts, consultancy reports
+  and trade press — not one was verified against the instrument itself.** Every such claim above is marked.
+- 🔴 **`72-G7` — Africa and the Middle East have no 2026 agentic-retail figure at all**, fourth consecutive
+  pass. "EMEA" in this file means **Europe**.
+- 🔴 **`72-G8` — no regulatory mapping for China, Japan or Australia.** Singapore stands in for APAC.
+- ⚠️ **`72-G9` — the 2.5× Visa/Global Payments spread is UNRECONCILED.** Neither survey's sample size,
+  field dates or question wording was obtained; both are vendor-run. **The range is published; the
+  reconciliation is owed.**
+- ⚠️ **`72-G10` — the Adobe +758 % and the NRF ~75 % poll are single-source and self-interested** (a
+  measurement vendor and a trade show's own audience). **Directional.**
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates, and reporting them here would be reporting a command
+  that was never run.
+- ✅ **Zero outward actions — 40th consecutive pass.** `152-R0` **DECLINED a 40th time**, recorded as a
+  refusal and not an oversight, **including on a 136-repository series shipping 83 incomplete grants and on
+  four repositories whose grant sentence ends in an ellipsis.**

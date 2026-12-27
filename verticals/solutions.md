@@ -3550,3 +3550,30 @@ for every platform **and every skills/agent repository beside it**, record (1) h
 hosted-by-them, (2) the grant **read from the bytes on the measured default branch**, and (3) **whether a
 second file carves anything out** (`ENTERPRISE-LICENSE.md`, `COPYRIGHT`, `NOTICE.md`). **Three of nine
 platforms here are governed by a second file that the LICENSE itself points to.** → `Pattern P71-2`.
+
+## Added 2026-12-27 (pass 72) — the platform tier re-read at the bytes, and the listicle that is wrong about Vendure
+
+> Seven commerce/ERP platforms an agent layer can sit on, **every licence read from the bytes on the
+> MEASURED `default_branch`**. 🔑 **The branch rule earned its keep decisively this pass: FOUR of the seven
+> do not default to `main`** — a hardcoded `/main/` would have returned 404 and been published as
+> "no licence" for Odoo, Medusa, Bagisto and WooCommerce.
+
+| Platform | Repo | Grant (READ FROM BYTES) | ★ | **Measured branch** | What you may do with it |
+|---|---|---|---|---|---|
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-family**, 43,529 B → `0ab022b207e0` @ 35,803 | **56,708★** | 🔴 **`20.0`** | The ERP/POS substrate. **LGPL — linking is fine, modifying the core and shipping it closed is not.** ⚠️ Its `LICENSE` defers to a separate **`COPYRIGHT`** file (`Pattern P71-2`). |
+| **Medusa** | [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT + carve-out**, 1,402 B → `71dc42c48867` @ **1,119** | 37,935★ | 🔴 **`develop`** | 🔑 **The 99-byte surplus over canonical MIT is a CARVE-OUT PREAMBLE:** *"Except for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md…"*. **`Pattern P71-2` reproduced at the bytes** — a second file governs part of the repository. |
+| **Bagisto** | [bagisto/bagisto](https://github.com/bagisto/bagisto) | ✅ **MIT canonical**, 1,078 B → `56959050891f` @ 1,020 | 28,673★ | 🔴 **`2.5`** | 🥇 **The cleanest grant in the tier.** Holder **Webkul Software**, Laravel stack. **No second file, no carve-out, no enterprise tier in the LICENSE.** |
+| **Saleor** | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause**, 1,562 B → `56e38f705b01` @ 1,420 | 23,687★ | `main` | Permissive, attribution + no-endorsement. Holder **Saleor Commerce**. Python/GraphQL; needs Redis + Celery. |
+| **Spree** | [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause**, 1,628 B → `e67a28b98bc4` @ 1,423 | 15,910★ | `main` | Rails. Permissive. |
+| **WooCommerce** | [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-family**, 19,288 B at lowercase **`license.txt`** | 10,649★ | 🔴 **`trunk`** | Copyleft — **do not vendor into a proprietary client deliverable.** 🔴 **This row is `72-D1`'s specimen: a 6-spelling case-sensitive probe published it as grant-less.** |
+| **Vendure** | [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | 🔴🔴 **GPL-3.0 + Vendure Commercial Licence (dual)** — `LICENSE.md`, 1,861 B → `5ad09d948274` @ 1,243 | — | `master` | ⛔ **THE TRADE PRESS IS WRONG ABOUT THIS ONE.** A 2026 platform round-up states Vendure's *"core is MIT"*. **The bytes say otherwise:** *"This software is available under two different licenses: GNU General Public License version 3 (GPLv3) as Vendure Community Edition / Vendure Commercial License (VCL)… The default Vendure license, without a valid Vendure Commercial License agreement, is the Open-Source GPLv3 license."* ⭐ unread (`71-G3`). |
+
+🔑 **`71-G3` IS CLOSED ON THE AXIS THAT MATTERS.** Pass 71 could not read Vendure's stars and left the row
+dashed. **Stars are still unreadable — but the LICENCE was never the unreadable part, and it is the part a
+studio is exposed by.** 📌 **Reading the grant did not need the metadata channel at all.** → `Pattern P72-4`.
+
+📌 **Deliverable for week one, carried from `Pattern P70-4` / `P71-2` and now extended by `72-D1`:** for
+every platform record (1) hosted-by-you vs hosted-by-them, (2) the grant **read from the bytes on the
+MEASURED default branch**, (3) whether a **second file** carves anything out (`ENTERPRISE-LICENSE.md`,
+`COPYRIGHT`, VCL) — **2 of 7 here are** — and (4) **the probe's spelling set, case included**, because a
+case-sensitive probe turned the largest GPL platform in retail into a licence-free one.

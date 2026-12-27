@@ -15094,3 +15094,286 @@ press, law-firm alerts or consultancy reports and **marked accordingly**.
 corpus proved exists (archive-bearing) with a control for it; `owner_date_axis.sh` was corrected because its
 sort **manufactured** a figure, and the before/after is published in the file itself; `p68-returns/body_probe.sh`
 and `p70-owner-axis/*` were left untouched. (`#284`)
+
+## Added 2026-12-27 (pass 72) — the 122 unread grants read at series scale: a boundary that answers NO in both directions, four legal holders in one series, and a licence whose grant sentence ends in an ellipsis
+
+> **The nominated debt of pass 71 §9, paid in full.** All 136 of `Alpha-Park`'s `genpark-agentic-commerce`
+> series probed at 6 spellings on the measured `default_branch`, every body md5'd at the raw bytes, plus a
+> 100-repository stride sample drawn outside the slice to test the boundary. **Predictions sealed in
+> `compose/predictions_pass72.md`, commit `065a93e`, pushed and verified on the remote by `ls-remote`
+> before the first research query.**
+
+### 1. The named boundary answers NO in both directions — and the second NO is the bigger one
+
+The nomination asked two questions. Both were sealed as predictions and both measured:
+
+| Question | Prediction | Measured | Verdict |
+|---|---|---|---|
+| Does the 643-byte body appear **OUTSIDE** `agentic-commerce`? | `72-P1`: zero | **0 of 100** non-commerce `genpark-*`, positive control asserted first | ✅ **NO** |
+| Does **"no licence at all"** appear **INSIDE** the series? | `72-P2`: zero | **0 of 136** — every one carries `LICENSE` at the **first** spelling | ✅ **NO** |
+
+🥇🥇 **The boundary is not a tendency, it is a partition — and the two sides are licensed in OPPOSITE
+directions.** Inside the commerce slice: **136 of 136 carry a grant (0.0 % unlicensed), 61.0 % of them
+incomplete.** Outside it: **81 of 100 carry NO grant at any of 6 spellings (81.0 % unlicensed).**
+
+🔑 **Pass 71 saw this with a 14-repository sample and read it as "the defect is concentrated in the commerce
+slice". At scale the finding inverts into something sharper: the commerce slice is the ONLY part of a
+2,026-repository estate that licenses anything at all.** Whoever generates this estate turned grant-emission
+**on** for the vertical with money in it and left it **off** everywhere else. **The licence is a
+go-to-market artefact, not a legal one.** (`#285`)
+
+### 2. FOUR copyright holders in one 136-repository series, and a fifth name on the account
+
+Measured over all 136 bodies, holder string read from the file:
+
+| Holder named in the `LICENSE` | Repositories | Share |
+|---|---|---|
+| `GenPark AI` | **84** | 61.8 % |
+| `GenPark Inc.` | **42** | 30.9 % |
+| `GenPark AI Research` | **5** | 3.7 % |
+| `AlphaPark Inc.` | **5** | 3.7 % |
+
+🔴🔴 **Four distinct legal entities grant rights to one series published in one month from one account —
+and the account itself is named a fifth thing, `Alpha-Park`.** Two further spellings appear outside the
+slice (`GenPark (AlphaPark Inc)`, `OpenClaw & GenPark Ecosystem`), bringing the estate to **six holder
+strings**. 🔑 **"Who granted you this?" has no answer here.** A studio that vendors three skills from this
+series has three counterparties, and none of them is the GitHub account it downloaded from. **An
+indemnity clause cannot name a party that the grant does not identify.** → `Pattern P72-2`. (`#286`)
+
+### 3. A LICENSE file whose grant sentence ends in a literal ellipsis
+
+The sharpest single object this pass found sits **outside** the commerce slice, in the 19 % of the estate
+that licenses anything. `Alpha-Park/genpark-agent-context-dynamic-compressor-skill` and **three** siblings
+ship a **123-byte** `LICENSE` (normalised grant: **79 bytes**) reading, in its entirety:
+
+```
+MIT License
+
+Copyright (c) 2026 GenPark AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy...
+```
+
+🔴🔴🔴 **The operative sentence of the MIT licence is truncated mid-clause with three dots.** It does not
+say what is granted, to whom, or on what conditions. **This is a PREVIEW of a licence — the kind of snippet
+a listing page renders — committed as the grant itself.** 🔑 **And it would pass every licence check this
+KB owned before today:** the file exists, it is named `LICENSE`, it says "MIT License", and a badge-reader
+or a filename-existence probe calls it licensed. **Only reading the bytes finds it.** → `Pattern P72-3`.
+(`#287`)
+
+### 4. `66-R7` BREAKS ON ITS SEVENTH PLANE: Apache-2.0 beats MIT two to one, and a second anchor is recorded
+
+`72-P7` predicted MIT the modal bytes-read grant on a seventh consecutive plane. **REFUTED.** Among **22**
+on-plane artefacts outside `Alpha-Park` with a grant read from the bytes on the measured branch:
+
+| Family | Count | Share |
+|---|---|---|
+| **Apache-2.0** | **11** | 50.0 % |
+| MIT-family | 6 | 27.3 % |
+| BSD-3-Clause | 2 | 9.1 % |
+| LGPL / GPL / CC0 | 3 | 13.6 % |
+
+🔑 **The streak did not break randomly — it broke on the first plane whose artefacts are written by
+INSTITUTIONS.** Google (UCP, AP2, a2a-x402), OpenAI+Stripe (ACP), Anthropic, NVIDIA: **every protocol-tier
+artefact is Apache-2.0**, and Apache-2.0 is the licence with an **express patent grant**. Every MIT row is
+a smaller, individually- or startup-published tool. **`70-R4`'s institution/individual split is not merely
+confirmed on a seventh plane — it is the mechanism that refuted `66-R7`.** Where the standard carries
+patent risk, the publisher picks the licence that grants patents.
+
+🆕 **A SECOND ANCHOR, recorded for the fleet:** canonical **Apache-2.0** normalises to **`633e88218309` @
+8,383 B**, reproduced across **8 artefacts and 4 distinct raw sizes** (10,947 · 11,342 · 11,357 · 11,358 B).
+Two departures, both named rather than flagged:
+- **`google-agentic-commerce/AP2` → `4c55fe322588` @ 8,384.** 🔑 **The entire one-byte difference is
+  `http://` → `https://`** in the Apache licence URL. **A fingerprint is sensitive to a URL scheme that is
+  not part of the operative grant.**
+- **`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` → `e065c33824ef` @ 8,383** — **the same normalised length
+  with different content**, because the **appendix is filled in**: `[]`→`{}` and
+  `Copyright [yyyy] [name of copyright owner]` → **`Copyright 2020 NVIDIA Corporation`**, in a repository
+  pushed **2026-12-16**. 🔑 **Equal length is not identity, and this is the control case that proves a
+  length-only comparison is unsafe** — the retired byte-count heuristic (`65`) would have called these two
+  files the same grant. (`#288`)
+
+### 5. The conformance suite has 0.8 % of the specification's attention
+
+| Artefact | ★ | Ratio to spec |
+|---|---|---|
+| `Universal-Commerce-Protocol/ucp` (the specification) | **3,576** | 1.00 |
+| `Universal-Commerce-Protocol/samples` | 244 | 0.068 |
+| `Universal-Commerce-Protocol/python-sdk` | 90 | 0.025 |
+| `Universal-Commerce-Protocol/js-sdk` | 50 | 0.014 |
+| **`Universal-Commerce-Protocol/conformance`** | **29** | **0.008** |
+
+🥇 **The repository that decides whether an implementation is CORRECT is starred 123× less than the
+repository that says what correct MEANS.** Every merchant integrating UCP this season is doing so against
+a suite almost nobody is watching. ⚠️ **Bound stated honestly: stars measure attention, not use, and
+`72-G1` records that the suite's CONTENT was not read — whether it actually tests UCP's normative clauses
+is unmeasured.** The ratio is a prompt for a question, not an answer. 📌 **It is also the clearest
+commercial opening in this pass's whole regional table.** (`#289`)
+
+### 6. `71-G4` IS NAMED — and the gap was unclosable as pass 71 wrote it
+
+Pass 71 published *"12 search-invisible but live repositories"* and **named not one of them**. 🔴🔴
+**`72-D4`: a population recorded only as a COUNT cannot be re-examined by any later pass**, so `72-P8` —
+sealed to ask whether those 12 had become visible — **is UNSCORABLE on its sealed wording.** 🔑 **Pass 69
+had already learned this exact lesson** (*"a defect that could not be reproduced because nobody wrote down
+where it was"*, `69-D5`) **and pass 71 reproduced it one layer across, in a GAP rather than a defect.**
+
+The population was therefore **re-derived** at `09ce785` with a new committed instrument
+(`invisible_census.sh`) and the reproduction is exact:
+
+| Quantity | Pass 71 | Pass 72 (re-derived) |
+|---|---|---|
+| Published slugs in `agents/top.md` | 839 | **860 rows / 839+ slugs** |
+| Not returned by `search/repositories` | — | **26** |
+| **Search-invisible but LIVE** | **12** | ✅ **12** |
+| **UNREACHABLE** | **14** | ✅ **14** |
+| `veristack-tech` / `Mattbusel` share of the dead | 4 / 3 | ✅ **4 / 3** |
+
+**THE 12, NAMED so that pass 73 can score what pass 72 could not:** `Gulshan614/jewellery-shop-management-system` ·
+`ManojRam7/SRM_TPO_Portfolio_Project` · `Mickeyzer/tariffsense` · `ScottLogic/InferESG` · `Setupad/salesagent` ·
+`SteveKravchenko/tariff-engine` · `bogdanovich/renpho-mcp-server` · `dwahdany/eufylife-scale-mcp` ·
+`kinti/a11y-toolkit` · `navapbc/ai-chatbot` · `opening-hours/opening_hours.js` · `ratsam93/jewelry-ERP-platform`.
+
+🔑 **Search-invisibility is NOT a quality signal.** `opening-hours/opening_hours.js` is the reference parser
+this KB identified at pass 63 as the one artefact generated by a trading-hours statute, and `ScottLogic/InferESG`
+is a consultancy's published work. **`search/repositories` is a DISCOVERY channel, not an existence oracle**
+(`71-P6` confirmed), and 12 of this KB's most substantive rows are outside it. ✅ **`Pattern P71-5`
+reproduced exactly: 7 of the 14 dead sit in two owners whose accounts are gone.** (`#290`)
+
+### 7. The trade press is wrong about Vendure's licence, and the bytes took one request to say so
+
+A 2026 headless-commerce round-up states that Vendure's *"core is MIT"*. `vendure-ecommerce/vendure`'s
+`LICENSE.md` (**1,861 B**, `5ad09d948274` @ 1,243) says:
+
+> *"This software is available under two different licenses: GNU General Public License version 3 (GPLv3)
+> as Vendure Community Edition / Vendure Commercial License (VCL)… The default Vendure license, without a
+> valid Vendure Commercial License agreement, is the Open-Source GPLv3 license."*
+
+🔴 **GPL-3.0 by default, not MIT.** A studio that believed the round-up would vendor copyleft into a
+proprietary client deliverable. 🔑 **And the pass-71 gap was mis-scoped:** `71-G3` recorded Vendure as
+unreadable because `repos/{slug}` is 403 and `repo:` returns 422 — **but those channels carry STARS, and
+the licence was never on them.** One `raw.githubusercontent.com` request answered the question that
+mattered while the unanswerable one stayed unanswered. 📌 **Record which FIELD a gap is about, not which
+repository** — stars are still unread (`72-G3`), and that is now the whole of the gap. → `Pattern P72-4`.
+(`#291`)
+
+### 8. LATAM was understated because it was probed in English
+
+Pass 71 wrote LATAM as *"76 %/70 % generative-AI business adoption + 0 of 75 sites agent-transactable"* —
+a region with demand and no transactions. **Re-probed this pass in Spanish** (`"comercio agéntico"`,
+`"pagos agénticos"`, `varejo`), the same region returns **four independent houses with region-specific 2026
+figures, two named first transactions and a dated central-bank position**: Mexico's first agentic payment
+(**Getnet + Neivor + Mastercard, June 2026**), Visa's **three Brazilian pilots** (Livelo, Getnet, Cluster),
+**Visa Agentic Ready** across LAC from **April 2026**, and **Banco Central do Brasil** signalling **no formal
+AI rules before end-2026**.
+
+🔴 **`72-P10` HIT, and it was declared most likely to lose.** 🔑 **The finding is not that LATAM improved in
+six days — it is that the probe language was the measurement instrument.** A region described in English as
+"not transacting" is, in its own language, **already transacting and publishing which companies did it.**
+→ `Pattern P72-5`. ⚠️ **And the new data contains its own contradiction:** Visa says **39–52 %** of LATAM
+adults would let an agent pay, Global Payments says **21 %** — **a 2.5× spread between two 2026 vendor
+surveys of the same act**, unreconciled and published as a range (`72-G9`). (`#292`)
+
+### 9. 📌 Nomination for pass 73 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **THE ELLIPSIS CLASS: HOW MUCH OF THIS KB'S OWN PUBLISHED CORPUS IS LICENSED BY A FILE THAT CONVEYS
+NOTHING?** This pass found a `LICENSE` whose grant sentence ends in `...` (123 B raw, **79 B normalised**),
+and **four** repositories shipping it. Every licence check this KB owned before today — badge, filename,
+existence, even raw byte size against a *lower* bound — passes that file.
+
+- [measured, unit = repositories, denominator = 100 drawn outside the commerce slice]: **4 carry the
+  79-byte-normalised ellipsis grant**; [denominator = 136 inside]: **0**. [denominator = 22 on-plane
+  artefacts outside `Alpha-Park`]: **0**.
+- **The probe set for pass 73, declared now** (`67-R4`): run `grant_fingerprint.py` over **every licence
+  body this KB can reach for its own published rows** at a pinned ref, and report the distribution of
+  **normalised grant length**, flagging every body whose normalised grant is **< 400 B** as
+  `CONVEYS-NOTHING-CANDIDATE` — then read each candidate by hand. **`grant_census.sh` and `classify.sh`
+  both exist and now run at series scale; neither has been turned on this KB's own corpus.**
+- 🔑 **The bar, sealed in advance so it cannot be moved:** the claim to test is *"fewer than 1 % of this
+  KB's published rows with a reachable grant carry a normalised grant under 400 B"*. **State the
+  denominator BY REF (`70-R0`) before the first probe.**
+
+**Also nominated:** **(1) 🔴 ADD LOWERCASE AND SPELL THE SPELLING SET IN FULL** (`72-D1`) — a
+case-sensitive 6-spelling probe published **WooCommerce**, the largest GPL platform in retail, as
+grant-less, and this pass's own channel control had already read that file. **Twelve spellings minimum,
+both cases, and the set printed in the output.** **(2) 🔴 NEVER READ AN EXIT CODE THROUGH A PIPE**
+(`72-D2`) — `git push … | tail -3; echo $?` printed **success for a push that failed with HTTP 500**.
+**Use `PIPESTATUS`, or capture then test.** **(3) 🔴 NAME THE POPULATION, NOT ITS CARDINALITY** (`72-D4`) —
+`71-G4`'s "12" cost this pass a sealed slot; the 12 are named in §6 and the rule is now a standing
+obligation. **(4) READ THE CONFORMANCE SUITE** (`72-G1`) — the 0.8 % ratio is this pass's strongest
+commercial signal and its content is unread. **(5) THE NVIDIA SAMPLE-DATA LICENCE** (`72-G4`) — the
+repository is Apache-2.0 and the data beside it is not. **Heredadas: `152-R0` DECLINED a 40th pass**, and
+**`gmilano/retail-kb` still ships NO licence file for its own table rows — twenty-seven passes old, and
+this pass did not fix it either, while publishing 83 incomplete grants of someone else's.**
+
+### 10. `72-R1` Hygiene, instruments, and this pass's own defects
+
+✅ **Seal `065a93e` committed in its own commit and pushed BEFORE the first research search**, verified on
+the remote by `ls-remote` (`065a93ee…` == local HEAD), `git log` showing **exactly one** commit touching it,
+**never annotated**. ✅ **Pointer advanced and pushed before the first search — 31st consecutive.**
+✅ **Controls, all asserted BEFORE the measurements they guard (`69-D2`):** `grant_fingerprint.py
+--self-test` **7/7** · `pass57_mitnorm.py --self-test` **7/7** · the 643-byte positive control matched its
+target md5 before any zero was believed · an **out-of-corpus** canonical-MIT control (`facebook/react`,
+1,088 B) folded to the anchor · the boundary pool asserted to contain **0** commerce members ·
+`slugs_at_ref.sh` reproduced pass 71's population counts (**26 not-returned, 12 live, 14 dead**) exactly.
+✅ **Two independent normalisers cross-read over all 8 series bodies and AGREE on the partition** —
+`grant_fingerprint.py` (case-folding, `56959050891f`) and `pass57_mitnorm.py` (not case-folding,
+`fe2a9817987f`) assign the same four bodies to canonical MIT and the same four to departures. **The two
+hashes of one 1,020-byte grant are a known, documented pair (`68-R4`); a pass quoting one as "the" anchor
+should quote both.** 🔴 **There is no `Makefile` in this repository**, so no `make gate` / `make accuse` /
+`make coverage180` was run or reported.
+
+**FOUR DEFECTS, EACH NAMING THE TWO ARTEFACTS IT WAS OBSERVED ON** (`69-R4`). 🔴🔴 **Three of the four are
+in code or commands this pass wrote, and all three were caught by cross-reading two instruments over one
+sample — `70-R5`'s "cheapest control this KB owns", now vindicated in four consecutive passes:**
+
+- 🔴🔴 **`72-D1` — A CASE-SENSITIVE SPELLING SET TURNED THE LARGEST GPL PLATFORM IN RETAIL INTO AN
+  UNLICENSED ONE.** `grant_census.sh` probes 6 spellings, all upper-case-initial, and reported
+  `NONE-AT-6` for **`woocommerce/woocommerce`** — whose `license.txt` **this same pass had already fetched
+  as its pre-seal channel control (200, 19,288 B)** — and for **`MentionNetwork/awesome-agentic-commerce`**
+  (lowercase `license`, 7,048 B, CC0). **2 of 3 no-grant verdicts in the on-plane set were FALSE.**
+  🔑 **Caught only because the channel control at the top of the pass and the census at the bottom
+  disagreed about one repository.** ✅ **Containment measured and published BEFORE the headline figures:
+  0 of 136 inside the series, 0 of 10 re-probed of the 81 outside** — `72-P1` and `72-P2` are unaffected.
+- 🔴🔴 **`72-D2` — AN EXIT CODE READ THROUGH A PIPE REPORTED A FAILED PUSH AS A SUCCESS.** The seal push ran
+  `git push … 2>&1 | tail -3; echo "push_exit=$?"`, which reports **`tail`'s** status. It printed
+  **`push_exit=0`** while the remote had **rejected the push with `! [remote rejected] HEAD -> main
+  (Internal Server Error)`**. Observed on that push and on the census probe's `probed=` line, which reads a
+  piped `wc -l` the same way. **A pass that trusted it would have reported a sealed envelope as published
+  when it was not on the remote at all.** Corrected by capturing output and testing `$?` directly; the seal
+  was then re-pushed and verified by `ls-remote`. **`71-D2`'s shape — test the parsed field, never the
+  convenient one — reproduced one pass later in this pass's own shell.**
+- 🔴 **`72-D3` — A CROSS-READ TABLE THAT PRINTED ITS OWN HEADER AS DATA AND READ A HASH OUT OF A FILENAME.**
+  The first two-normaliser comparison used `awk 'NR==2'`, which is `grant_fingerprint.py`'s **header row**,
+  and parsed `pass57_mitnorm.py`'s output with `grep -oE '[0-9a-f]{12}'` — which matched the **md5 in the
+  filename** rather than the instrument's verdict. Observed on **`21025fbe0431`** (printed the literal
+  string `grant-fp`) and on **`_CONTROL_canonical_mit`** (printed its own filename's hash back). **The
+  table looked plausible: every row had a 12-hex value in the right column.** Fixed with neutral filenames
+  and `NR==3`; the corrected table is the one published in §4.
+- 🔴 **`72-D4` — A GAP RECORDED AS A CARDINALITY CANNOT BE CLOSED.** `71-G4` published "12 search-invisible
+  repositories" and named none, so `72-P8` — sealed against that population — **is UNSCORABLE**. Observed on
+  `71-G4` itself and on `72-P8`'s scoring. **`69-D5`'s lesson, reproduced one layer across.** Paid: the 12
+  are named in §6 and `invisible_census.sh` is committed so the derivation is repeatable.
+
+🔴 **SOURCE LIMITS:** `gh api repos/{slug}` **403 for the 21st consecutive pass**. 🆕 **`181-R1`'s FAILURE
+MODE CHANGED and is recorded before it can be misquoted:** for twenty passes `curl -sI https://github.com/…`
+returned **`HTTP/1.1 200 Connection Established`** (the proxy's CONNECT reply) while `curl -s -D -` returned
+the origin's 403. **Measured at pass-72 start: both forms now return `HTTP/1.1 403 Forbidden`.** The rule's
+conclusion stands — **`curl -sI` is not a verification channel, because 403 is not non-existence** — but its
+stated *mechanism* no longer reproduces, and **a pass quoting "`-sI` returns the proxy's 200" would now be
+quoting a false measurement.** ⚠️ **The task brief's instruction to verify every URL with `curl -sI` is
+therefore still wrong on this session and was deliberately not followed:** existence came from
+`ls-remote --symref` **exit codes**, licences from `raw.githubusercontent.com` (200). **WORKING:
+`search/repositories` (incl. batched `repo:`, ~40/query used here), `search/users`, `ls-remote --symref`,
+`raw.githubusercontent.com`. REFUSED: `repos/{slug}`, `users/{login}`, `repo:vendure-ecommerce/vendure`
+(422).** ⚠️ **`WebFetch` unavailable for every non-GitHub host (48th pass)** and **no primary legal text was
+read** (`66-R9`, 7th pass): every regional instrument in `intel/market.md` is sourced to trade press,
+law-firm alerts or consultancy reports and **marked accordingly**. 🔴 **And `gmilano/retail-kb` had to be
+attached with `add_repo(access:push)` before the push would go through — the git proxy refuses an
+unattached repo with HTTP 403; budget that step.**
+
+✅ **No instrument was patched to make this pass's corpus pass.** `grant_census.sh` **keeps** the 6-spelling
+set it was sealed with and the `72-D1` correction is published as a **re-probe at 12 spellings reported
+separately**, so the sealed population and the corrected one are both legible; `polarity_axis.sh` **narrows**
+pass 71's marker set and prints both counts rather than replacing one with the other;
+`owner_date_axis.sh` and `p71-sharded-farm/*` were left untouched. (`#293`, `#294`, `#295`)

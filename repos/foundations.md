@@ -6887,3 +6887,55 @@ in `compose/code/p71-sharded-farm/grant_axis.sh`, never assumed. → `Pattern P7
   proves it live. **A dash is printed rather than a number from memory** (`69-D5`).
 - ⚠️ **`71-G4` — the 12 search-invisible repositories' metadata is unread.** They exist; their stars,
   licences and push dates are not retrievable on any channel this session has.
+
+## Added 2026-12-27 (pass 72) — foundations for the agentic-commerce layer: the protocol tier is Apache-2.0 by a factor of two, and the conformance suite nobody stars
+
+> All grants below **read from the bytes** on the **measured** `default_branch`; existence from
+> `git ls-remote --symref` exit codes. `repos/{slug}` is **403, 21st consecutive pass**.
+
+### Layer 1 — the protocol specifications (the layer you implement, not vendor)
+
+| Repo | Grant (bytes-read) | ★ | Branch | Why it is a foundation |
+|---|---|---|---|---|
+| [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | **Apache-2.0** `633e88218309` @ 8,383 (11,358 B) | **3,576★** | `main` | Google's UCP, launched at NRF 2026; Shopify and Walmart publicly endorsed it. **The plane's star ceiling.** |
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | **Apache-2.0** `633e88218309` @ 8,383 (10,947 B) | 1,622★ | `main` | OpenAI + Stripe's ACP. **The two standards are now direct competitors and carry the SAME grant.** |
+| [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | **Apache-2.0** `4c55fe322588` @ 8,384 (11,359 B) | 3,310★ | `main` | The **payment-authorisation** layer UCP plugs into. Separate from UCP and separately starred. |
+| [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | **Apache-2.0** `633e88218309` @ 8,383 (11,357 B) | 577★ | `main` | x402 / stablecoin settlement extension for agent-to-agent payment. |
+| [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | **MIT** `56959050891f` @ 1,020 (1,062 B) | 179★ | `main` | Agent-identity and trust signalling. **The one protocol-tier artefact that is MIT, and its holder is a fraud-prevention vendor, not a platform.** |
+
+### Layer 2 — reference implementations and conformance (the layer you actually copy)
+
+| Repo | Grant (bytes-read) | ★ | Branch | Why it is a foundation |
+|---|---|---|---|---|
+| [Universal-Commerce-Protocol/samples](https://github.com/Universal-Commerce-Protocol/samples) | **Apache-2.0** `633e88218309` @ 8,383 | 244★ | `main` | Worked examples. **`70-G2` is now PARTIALLY CLOSED: a reference implementation exists — but it is published by a vendor-led consortium, still not by a government or standards body.** |
+| [Universal-Commerce-Protocol/python-sdk](https://github.com/Universal-Commerce-Protocol/python-sdk) | **Apache-2.0** `633e88218309` @ 8,383 (11,342 B) | 90★ | `main` | First-party SDK. |
+| [Universal-Commerce-Protocol/js-sdk](https://github.com/Universal-Commerce-Protocol/js-sdk) | **Apache-2.0** `633e88218309` @ 8,383 | 50★ | `main` | First-party SDK. |
+| [Universal-Commerce-Protocol/conformance](https://github.com/Universal-Commerce-Protocol/conformance) | **Apache-2.0** `633e88218309` @ 8,383 | **29★** | `main` | 🔴 **The suite that decides whether your implementation is correct has 29★ against the spec's 3,576 — 0.8 %.** The ratio is the finding: **the industry is reading the standard and not testing against it.** |
+| [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** `e065c33824ef` @ 8,383 (11,348 B) | 94★ | `main` | A production-shaped reference architecture implementing **both** ACP and UCP on NeMo Agent Toolkit. ⚠️ **Sample data carries a separate NVIDIA Data License — the repo is not uniformly Apache.** |
+| [agentcommercekit/ack](https://github.com/agentcommercekit/ack) | **MIT** `56959050891f` @ 1,020 (1,091 B) | 157★ | `main` | Identity + payment primitives, holder **Catena Labs, Inc.** |
+| [harukiseller-droid/commerce-agent-bench](https://github.com/harukiseller-droid/commerce-agent-bench) | **MIT** `56959050891f` @ 1,020 (1,090 B) | 96★ | `main` | 🥇 **The only EVALUATION harness on this plane.** Without it, "our agent works" is untestable. |
+
+### Layer 3 — the catalogues (and what they do and do not grant)
+
+| Repo | Grant (bytes-read) | ★ | Branch | Note |
+|---|---|---|---|---|
+| [Merit-Systems/awesome-agentic-commerce](https://github.com/Merit-Systems/awesome-agentic-commerce) | ⛔ **NO GRANT FILE** — re-probed at **12 spellings** including lowercase | 156★ | `master` | **The best-starred catalogue on the plane conveys nothing.** The absence is confirmed, not inferred (`66-D3`). |
+| [sthamann/awesome-agentic-commerce](https://github.com/sthamann/awesome-agentic-commerce) | **CC0-1.0** — 7,049 B → `dcba0917679f` @ 6,594 | 130★ | `main` | A **public-domain dedication**, not a software licence: fine for the list, irrelevant to any code. |
+| [MentionNetwork/awesome-agentic-commerce](https://github.com/MentionNetwork/awesome-agentic-commerce) | **CC0-1.0** — 7,048 B at lowercase **`license`** | 53★ | `main` | 🔴 **Found only on the re-probe — `72-D1`.** The 6-spelling set would have published this as grant-less. |
+
+### Gaps and limits declared for this section
+
+- 🔴 **`72-G1` — the conformance suite's CONTENT is unread.** 29★ is a count, not a reading; **whether the
+  suite actually tests the normative clauses of UCP is not measured.** A studio cannot be told it is
+  sufficient on this evidence.
+- 🔴 **`72-G2` — `70-G2` survives in substance.** A reference implementation now exists
+  (`Universal-Commerce-Protocol/samples`), but **no government or standards body publishes one.** The
+  protocol layer remains entirely vendor-published, now in its **third** consecutive pass.
+- ⚠️ **`72-G3` — `vendure-ecommerce/vendure`'s stars and push date are still unread** (`71-G3`, third
+  consecutive pass): **422** to `repo:` while `ls-remote` proves it live on `refs/heads/master`.
+- ⚠️ **`72-G4` — the NVIDIA blueprint's SAMPLE-DATA licence was not read**, only its existence noted from
+  the vendor's own page. **The repository is Apache-2.0; the data beside it is not, and the data terms are
+  uncited here.**
+- 🆕 **`72-G5` — the 12 search-invisible repositories are now NAMED** (see `intel/trends.md` §6); their
+  stars and push dates remain unreadable on every channel this session has. **The gap is narrowed from
+  "12 unnamed" to "12 named, metadata unread" — a gap a later pass can actually close.**

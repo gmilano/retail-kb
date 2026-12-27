@@ -10957,3 +10957,109 @@ pass's first marker set (`⛔|🔴|…`) returned **163 of 844 rows (19.5 %)** b
 **licence-cell FIELD VALUES**, not verdicts on the artefact. **The defensible count is 2** (`71-D1`).
 *"19.5 % of this KB's rows are warnings"* was one sentence from publication — **`70-D3`'s shape-framed-as-fault,
 reproduced one pass later in the measurement that was auditing it.**
+
+## Pattern P72-1 — "Probe the whole series, because a 14-of-136 sample reads the boundary backwards"
+
+**Problem.** Pass 71 sampled 14 of a 136-repository series, found 11 incomplete grants, and concluded *"the
+defect is concentrated in the commerce slice"*. At series scale that sentence is true and its implication is
+wrong.
+
+**Recipe.**
+1. `gh api -X GET search/repositories -f q='user:<account> "<series-prefix>" in:name' -f per_page=100 -f page=N`
+   — **no `sort=`** (`71-D3`), paginate to the full `total_count`, and assert `retrieved == total_count`.
+2. For **every** member, read `default_branch` from the API and fetch `LICENSE` at the spelling set on
+   **that** branch. **Never hardcode `/main/`** — and **include lowercase** (`72-D1`).
+3. md5 the **raw bytes**; count distinct bodies; name a representative of each; read each by hand.
+4. Draw a **stride sample outside the series** from the same account and run the identical probe.
+
+**Measured, retail pass 72.** Inside the commerce slice: **136/136 carry a grant, 0.0 % unlicensed, 61.0 %
+(83) incomplete, 8 distinct bodies.** Outside it: **81 of 100 (81.0 %) carry NO grant at 6 spellings.**
+🔑 **The slice is not where the defect concentrates — it is the only part of a 2,026-repository estate that
+licenses anything at all.** The grant tracks the vertical with revenue in it. **Sample the series and you
+measure the quality of the licences; sample the boundary and you discover the licence is a go-to-market
+artefact.**
+
+## Pattern P72-2 — "Ask who granted it, not what the licence says — one series can carry four holders"
+
+**Problem.** A studio vendoring open-source skills records the licence and not the licensor. If the holder
+differs row by row, the licence family tells you nothing about your counterparty.
+
+**Recipe.** Extract the `Copyright` line from **every** grant body, not a representative, and tabulate the
+**holder strings verbatim** — do not normalise them, because the variation is the finding. Then ask: *can an
+indemnity clause name this party?*
+
+**Measured, retail pass 72**, over all 136 bodies of one account's commerce series:
+`GenPark AI` **84** · `GenPark Inc.` **42** · `GenPark AI Research` **5** · `AlphaPark Inc.` **5** — plus
+`GenPark (AlphaPark Inc)` and `OpenClaw & GenPark Ecosystem` outside the slice, and the account itself named
+`Alpha-Park`. **Six holder strings, one estate, one month.** 🔑 **Three skills vendored from this series is
+three counterparties, none of which is the account you downloaded from.** 📌 **Deliverable: a holder column
+in the vendoring register, filled from the bytes.**
+
+## Pattern P72-3 — "Read the bytes, because a file named LICENSE that says 'MIT License' can convey nothing"
+
+**Problem.** Every cheap licence check — badge, SPDX field, filename existence, even a raw-size *lower*
+bound — passes a file that grants nothing.
+
+**Recipe.** Normalise the grant (strip title and copyright party, fold whitespace) and **measure the
+normalised grant length**. Flag anything under ~400 B as `CONVEYS-NOTHING-CANDIDATE` and read it by hand.
+
+**Measured, retail pass 72.** Four repositories ship a **123-byte** `LICENSE` — normalised grant **79 B** —
+reading `MIT License` / `Copyright (c) 2026 GenPark AI` / `Permission is hereby granted, free of charge, to
+any person obtaining a copy...` 🔴🔴 **The operative sentence ends in a literal ellipsis.** It names no
+rights, no recipient and no conditions. **The badge said MIT, the filename said LICENSE, the first line said
+MIT License, and the grant is a truncated preview.** Companion thresholds measured on the same corpus:
+**559 B** normalised = MIT with warranty **and** liability deleted (52 repos); **241 B** = the Apache *"how
+to apply"* header shipped as the licence (30 repos); **623 B** = a one-line disclaimer (1 repo);
+**1,020 B** = canonical MIT; **8,383 B** = canonical Apache-2.0.
+
+## Pattern P72-4 — "A gap names a FIELD, not a repository — the channel that is refused may not be the one you need"
+
+**Problem.** Pass 71 recorded `vendure-ecommerce/vendure` as unreadable because `repos/{slug}` is 403 and
+`repo:` returns 422, and left the whole row dashed for three passes.
+
+**Recipe.** When a channel refuses, **enumerate the fields you wanted and ask which channel each one lives
+on.** Stars and push dates live on the metadata API. **Licence bytes live on `raw.githubusercontent.com`,
+and existence lives in an `ls-remote` exit code.** Re-scope the gap to the fields that are genuinely
+unreachable.
+
+**Measured, retail pass 72.** One `raw.githubusercontent.com` request returned Vendure's `LICENSE.md`
+(**1,861 B**): **GPL-3.0 by default, dual-licensed with a Vendure Commercial Licence** — contradicting a
+2026 trade round-up that calls the core MIT. 🔑 **The unreadable field was stars; the field that could
+expose a client was the licence, and it was never on the refused channel.** The gap is now correctly scoped
+to *"stars unread"* (`72-G3`) rather than *"repository unread"*.
+
+## Pattern P72-5 — "Probe the region in the region's language, or publish its absence as a fact about your probe"
+
+**Problem.** A region searched in English returns the English-language coverage of that region, which for
+LATAM is thin, late and written from outside.
+
+**Recipe.** Run the regional probe in the region's own languages with **word-anchored** phrases
+(`"comercio agéntico"`, `"pagos agénticos"`, `varejo`, `"agente de compras"`), assert a **positive control**
+before believing any zero (`69-D2`), and compare the result with the English-language reading of the same
+region **in the same pass**.
+
+**Measured, retail pass 72.** Pass 71, in English: LATAM = *"0 of 75 sites agent-transactable"* plus generic
+business-adoption percentages. Pass 72, in Spanish, six days later: **four independent houses with
+region-specific 2026 figures** (Visa five-country, Global Payments, VTEX-cited, AMVO), **two named first
+transactions** (Mexico's first agentic payment — Getnet + Neivor + Mastercard, June 2026; Visa's three
+Brazilian pilots with Livelo, Getnet and Cluster), **a named programme** (Visa Agentic Ready, LAC, April
+2026) and **a dated regulator position** (Banco Central do Brasil: no formal AI rules before end-2026).
+🔑 **The region did not change in six days. The instrument did.** 📌 **And the richer data brought its own
+contradiction — Visa 39–52 % vs Global Payments 21 % on the same act — so publish the range and name both
+houses.**
+
+## Pattern P72-6 — "Never read an exit code through a pipe, and never let a control run only at the start"
+
+**Problem.** `cmd 2>&1 | tail -3; echo "ok=$?"` reports **`tail`'s** status. It is the most convenient way
+to keep output short and it silently converts failure into success.
+
+**Recipe.** Capture, then test: `out=$(cmd 2>&1); rc=$?; printf '%s\n' "$out" | tail -3; echo "rc=$rc"` — or
+read `${PIPESTATUS[0]}`. And **re-run your channel controls at the END of the pass, not only before the
+seal**, because a control that only ever runs first cannot contradict the work that follows it.
+
+**Measured, retail pass 72.** A seal push printed **`push_exit=0`** while the remote had answered
+**`! [remote rejected] HEAD -> main (Internal Server Error)`** — a sealed envelope reported as published
+while absent from the remote (`72-D2`). Separately, the pass's **pre-seal channel control** fetched
+`woocommerce/woocommerce/trunk/license.txt` (**200, 19,288 B**) and its **census** later reported the same
+repository as having no grant at 6 spellings (`72-D1`). 🔑 **Both defects were found by one habit: making
+two instruments answer for the same object and reading the disagreement instead of the convenient number.**

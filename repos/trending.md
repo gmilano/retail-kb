@@ -10,6 +10,34 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 72: the protocol tier is Apache-2.0 two to one, the conformance suite has 0.8 % of the spec's stars, and FOUR of seven platforms do not default to `main`
+
+**What is new this week in the INFRASTRUCTURE / PROTOCOL / PLATFORM tier.** Licences **read from the bytes**
+on the **measured** `default_branch`.
+
+| Repo | Licence (bytes-read) | ★ | **Measured branch** | Note |
+|---|---|---|---|---|
+| [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | **Apache-2.0** `633e88218309` @ 8,383 | **3,576★** | `main` | 🥇 Google's UCP, launched at NRF 2026; Shopify and Walmart endorsed. **The plane's ceiling.** Pushed 2026-12-22. |
+| [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | **Apache-2.0** `633e88218309` @ 8,383 (10,947 B) | 1,622★ | `main` | OpenAI + Stripe's ACP. **411 B smaller raw, identical grant.** |
+| [Universal-Commerce-Protocol/samples](https://github.com/Universal-Commerce-Protocol/samples) | **Apache-2.0** `633e88218309` @ 8,383 | 244★ | `main` | Reference implementations — **`70-G2` partially closed**, still vendor-published. |
+| [Universal-Commerce-Protocol/python-sdk](https://github.com/Universal-Commerce-Protocol/python-sdk) | **Apache-2.0** `633e88218309` @ 8,383 (11,342 B) | 90★ | `main` | First-party SDK. |
+| [Universal-Commerce-Protocol/js-sdk](https://github.com/Universal-Commerce-Protocol/js-sdk) | **Apache-2.0** `633e88218309` @ 8,383 | 50★ | `main` | First-party SDK. |
+| [Universal-Commerce-Protocol/conformance](https://github.com/Universal-Commerce-Protocol/conformance) | **Apache-2.0** `633e88218309` @ 8,383 | **29★** | `main` | 🔴 **0.8 % of the spec's stars.** The suite that defines *correct* is the least-watched artefact on the plane. |
+| [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-family** 43,529 B → `0ab022b207e0` @ 35,803 | **56,708★** | 🔴 **`20.0`** | ERP/POS substrate. `LICENSE` defers to a separate **`COPYRIGHT`** file. |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT + carve-out** 1,402 B → `71dc42c48867` @ **1,119** | 37,935★ | 🔴 **`develop`** | 🔑 The 99-B surplus is a preamble excepting **`ENTERPRISE-LICENSE.md`** materials. |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | ✅ **MIT canonical** 1,078 B → `56959050891f` @ 1,020 | 28,673★ | 🔴 **`2.5`** | 🥇 **Cleanest grant in the platform tier.** Holder Webkul Software. |
+| [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** 1,562 B → `56e38f705b01` @ 1,420 | 23,687★ | `main` | Holder Saleor Commerce. |
+| [spree/spree](https://github.com/spree/spree) | **BSD-3-Clause** 1,628 B → `e67a28b98bc4` @ 1,423 | 15,910★ | `main` | Rails. |
+| [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **GPL-family** 19,288 B at lowercase **`license.txt`** | 10,649★ | 🔴 **`trunk`** | 🔴 **`72-D1`'s specimen — a case-sensitive 6-spelling probe published it as grant-less.** |
+| [vendure-ecommerce/vendure](https://github.com/vendure-ecommerce/vendure) | 🔴🔴 **GPL-3.0 + Vendure Commercial Licence (dual)** `LICENSE.md` 1,861 B → `5ad09d948274` @ 1,243 | — | `master` | ⛔ **The trade press calls this "core is MIT". The bytes say GPLv3 by default.** ★ unread (`72-G3`). |
+| [Merit-Systems/awesome-agentic-commerce](https://github.com/Merit-Systems/awesome-agentic-commerce) | ⛔ **NO GRANT FILE** (re-probed at 12 spellings) | 156★ | `master` | The best-starred catalogue on the plane conveys nothing. |
+
+🆕 **A SECOND ANCHOR FOR THE FLEET:** canonical **Apache-2.0** = **`633e88218309` @ 8,383 B**, reproduced
+across **8 artefacts and 4 distinct raw sizes** (10,947 · 11,342 · 11,357 · 11,358 B). ✅ **The MIT anchor
+`56959050891f` @ 1,020 did not move for an EIGHTH plane**, confirmed against an out-of-corpus control.
+🔑 **`NVIDIA` and `AP2` show that equal normalised LENGTH is not identity** — one filled in the Apache
+appendix (`Copyright 2020 NVIDIA Corporation`), the other changed one URL scheme. → `Pattern P72-4`.
+
 ## 2026-12-27 — pass 71: the agent tier that redistributes other people's skills, and the three ways it handles the inherited grant
 
 > **New this pass.** Every row verified: existence by `git ls-remote --symref` **exit code**, licence read

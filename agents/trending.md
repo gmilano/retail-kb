@@ -10,6 +10,34 @@ updated: 2026-12-27
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-27 — pass 72: the agent tier read at the bytes — Apache-2.0 breaks MIT's six-plane streak, and a `LICENSE` whose grant sentence ends in an ellipsis
+
+**What is new this week in the AGENT tier.** All grants **read from the bytes** on the **measured**
+`default_branch`; existence from `git ls-remote --symref` exit codes. `repos/{slug}` **403, 21st pass**.
+
+| Agent / artefact | Repo | Licence (bytes-read) | ★ | Note |
+|---|---|---|---|---|
+| Commerce agents | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** `633e88218309` @ 8,383 | **3,627★** | Pushed 2026-12-11. |
+| Agent Payments Protocol | [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | **Apache-2.0** `4c55fe322588` @ **8,384** | 3,310★ | 🔑 The 1-byte departure is `http://`→`https://` in the Apache URL. |
+| a2a-x402 | [google-agentic-commerce/a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) | **Apache-2.0** `633e88218309` @ 8,383 | 577★ | x402 / stablecoin settlement for agent-to-agent payment. Pushed 2026-12-23. |
+| Trusted Agentic Commerce Protocol | [forter/trusted-agentic-commerce-protocol](https://github.com/forter/trusted-agentic-commerce-protocol) | **MIT** `56959050891f` @ 1,020 | 179★ | Agent-identity / trust signalling. Holder **Forter**. |
+| Agent Commerce Kit | [agentcommercekit/ack](https://github.com/agentcommercekit/ack) | **MIT** `56959050891f` @ 1,020 | 157★ | Holder **Catena Labs, Inc.** Pushed 2026-12-26. |
+| commerce-agent-bench | [harukiseller-droid/commerce-agent-bench](https://github.com/harukiseller-droid/commerce-agent-bench) | **MIT** `56959050891f` @ 1,020 | 96★ | 🥇 **The only evaluation harness on this plane.** |
+| Retail Agentic Commerce blueprint | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** `e065c33824ef` @ 8,383 | 94★ | Implements ACP **and** UCP. ⚠️ Sample data under a separate NVIDIA Data License. |
+| agentic-commerce skills/plugins | [OrcaQubits/agentic-commerce-skills-plugins](https://github.com/OrcaQubits/agentic-commerce-skills-plugins) | **MIT** `56959050891f` @ 1,020 | 44★ | Complete grant — the control case against the series below. |
+| GenPark commerce skills (×52) | [Alpha-Park/genpark-agentic-commerce-rma-reverse-logistics-triage-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-rma-reverse-logistics-triage-skill) | 🔴🔴 **TRUNCATED MIT** 643 B → `0326f6675abd` @ **559** | 0 | ⛔ Warranty disclaimer **and** liability limitation deleted. **52 of 136.** |
+| GenPark commerce skills (×30) | [Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill](https://github.com/Alpha-Park/genpark-agentic-commerce-recurring-billing-proration-midcycle-amendment-skill) | 🔴🔴 **APACHE NOTICE ONLY** 827 B → `eb757686f78d` @ **241** | 0 | ⛔ **Grants nothing** — the "how to apply" header, licence incorporated by URL and never shipped. |
+| GenPark context compressor (×4) | [Alpha-Park/genpark-agent-context-dynamic-compressor-skill](https://github.com/Alpha-Park/genpark-agent-context-dynamic-compressor-skill) | 🔴🔴🔴 **123 B**, norm **79** — `96f43b8ced80` | 0 | ⛔⛔ **The grant sentence ENDS IN AN ELLIPSIS.** A preview of a licence, committed as the licence. |
+
+🥇 **`66-R7` BREAKS ON ITS SEVENTH PLANE.** Among 22 on-plane artefacts outside `Alpha-Park` with
+bytes-read grants: **Apache-2.0 11 · MIT 6 · BSD-3 2 · LGPL/GPL/CC0 3.** **Every protocol-tier artefact is
+Apache-2.0** — the licence with an express patent grant — and every MIT row is an individual or a startup.
+**`70-R4`'s institution/individual split is the mechanism that refuted the streak.**
+
+🔑 **136 repositories, 8 licence bodies, FOUR copyright holders** (`GenPark AI` 84 · `GenPark Inc.` 42 ·
+`GenPark AI Research` 5 · `AlphaPark Inc.` 5), **61.0 % incomplete**, and **0.0 % unlicensed** — against
+**81.0 % unlicensed** in a 100-repository sample drawn outside the slice. → `Pattern P72-1`, `P72-2`, `P72-3`.
+
 ## 2026-12-27 — pass 71: the agent tier that redistributes other people's skills, and the three ways it handles the inherited grant
 
 > **New this pass.** Every row verified: existence by `git ls-remote --symref` **exit code**, licence read
