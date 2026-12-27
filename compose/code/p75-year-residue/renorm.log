@@ -1,0 +1,10 @@
+# year_patch controls, asserted BEFORE the corpus read (69-D2):
+#   R convention: 10 B unpatched -> 0 B patched                 10 -> 0  OK
+#   canonical MIT unchanged by the patch                     203 -> 203  OK
+#   "a period of one year:" is NOT a party line                70 -> 70  OK
+#   YEAR: beside a real grant: line goes, grant stays        150 -> 139  OK
+#   empty body -> the canonical EMPTY fingerprint                0 -> 0  OK
+#   controls: 5/5 passed
+# CONTROL: 1418/1418 rows reproduce pass 73 norm_len AND fingerprint exactly
+# bodies=1418  UNCHANGED=1409  CHANGED-TO-ZERO=9  CHANGED-NONZERO=0
+# CONVEYS-NOTHING (0 B): before=8  after=17

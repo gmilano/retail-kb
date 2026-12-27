@@ -3672,3 +3672,71 @@ KB owns reports it as "not canonical MIT" without saying why.** Only the diff sa
 - 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`) and **is not a platform a studio can
   customise at all** — recorded here because it appears in this KB's protocol rows and a reader scanning
   tables could mistake it for one.
+
+## Added 2026-12-27 (pass 75) — the platform tier's carve-out MAPPED to three directories, and an ERP platform restored to the tier after being published as non-existent
+
+**Every licence below was FETCHED on the MEASURED default branch this pass and normalised with the
+committed gate** — the badge is recorded only where it DISAGREES with the body.
+
+### 🔑 The Medusa question a studio actually has to answer, and it is now answerable
+
+`74-G3` asked which directories Medusa's Enterprise carve-out reaches. **Answered.**
+`ENTERPRISE-LICENSE.md` is reachable at **`develop`** (3,520 B, sha256 `f7f84d2626d7`), **404 at `main`**,
+and names **exactly three paths**:
+
+| Scoped by the Enterprise licence | Package | The ask it corresponds to |
+|---|---|---|
+| `packages/modules/audit/` | `@medusajs/audit` | *"we need an audit trail"* |
+| `packages/modules/providers/auth-oidc/` | `@medusajs/auth-oidc` | *"it has to use our SSO"* |
+| `packages/modules/rbac/` | `@medusajs/rbac` | *"store managers can't see finance"* |
+
+**Everything else in `medusajs/medusa` (37,935★) is MIT**, body read at 1,119 B last pass and unchanged.
+🔴 **Read the right-hand column again: those three asks arrive in the first week of an enterprise retail
+engagement.** The practical rule for a studio: **Medusa's MIT core is genuinely permissive for the
+storefront and the commerce domain, and the enterprise-governance layer is a commercial conversation.**
+Plan for it at architecture time, not at security review. (`#323`)
+
+### The platform tier, as it stands after this pass
+
+| Platform | Repo | License **(body read)** | ★ | Branch | What a studio can put AI on top of |
+|---|---|---|---|---|---|
+| ERP / commerce / POS | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **LGPL-3.0** — badge `NOASSERTION` | 56,709 | **`20.0`** | The broadest functional surface in the tier. 🔴 **Community vs Enterprise module split is STILL UNMAPPED — the Medusa question, unanswered on 4× the stars. Nomination 5 for pass 76.** |
+| ERP | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** canonical, in `license.txt` | 42,545 | **`develop`** | Strong inventory/manufacturing model. Copyleft: a derivative storefront inherits it. |
+| Headless commerce | [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT core + Enterprise carve-out over 3 named directories** (above) | 37,935 | **`develop`** | The cleanest agent-facing domain model in the tier, now with a **bounded** commercial surface. |
+| Headless GraphQL commerce | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** body read | 23,687 | `main` | **No copyleft obligation into a client's proprietary integration** — still the cleanest large platform for a regulated or audit-heavy build. |
+| Modular ERP/CRM | [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** canonical | 2,069 | `main` | Next.js/TypeScript; lightest path from "replatform" to "agent surface" in one stack. |
+| OMS / WMS / finance middle platform | [FJ-OMS/oms-erp](https://github.com/FJ-OMS/oms-erp) | **Apache-2.0** canonical, read on `main` **and** `master` (8,383 B · `633e88218309`) | **1,937** | `main` | 🥇 **Restored to this tier.** Order management + WMS + SAP finance for omni-channel retail. 🔴 **Last push 2025-12-24: treat as a REFERENCE ARCHITECTURE for omni-channel order flow, not as a maintained dependency to build on.** |
+| POS | [Blair2004/NexoPOS](https://github.com/Blair2004/NexoPOS) | **GPL-3.0** canonical, body read (35,149 B raw → **29,003 B** · `96565667858d`) | 1,325 | `master` | Laravel/Vue POS with registers and inventory. 🔑 **Its normalised grant is byte-identical to `frappe/erpnext`'s** — the same GPL-3.0, two different retail platforms, **one grant.** Copyleft: a derivative till inherits it. |
+
+### 🔴 The licensing traps this pass adds to the tier's map
+
+Retail's permissive platform layer remains genuinely lucky, but **this pass found three trap SHAPES that a
+licence badge cannot show**, all of them live in this KB's own corpus:
+
+1. 🥇 **"Open source" by badge, permission-by-negotiation in the file.** `konfidas/TTC`'s entire `LICENSE`
+   reads *"This project does not follow any standard license. In case you would like to use this software
+   or parts of it, please contact …"* **There is no grant. It cannot be customised, forked or shipped
+   without an individual agreement.** Its contact address is deliberately not reproduced here
+   (`152-R0` — nothing was sent to it).
+2. **A grant that exists in a file nobody looks for.** 9 of 9 R-ecosystem repositories declare
+   `License: MIT + file LICENSE` in **`DESCRIPTION`**, with a party-only `LICENSE`. **A platform-tier
+   licence census keyed on filenames mis-reads this whole class.**
+3. **A grant that exists in a DIRECTORY.** `openfoodfacts/openfoodfacts-python`'s `LICENSE` is the 16-byte
+   path `LICENSES/MIT.txt`; the grant is REUSE-style, 1,096 B, at that path.
+
+🔑 **The operational rule for the platform tier, stated as a check rather than a warning:** before calling a
+platform's licence, read (a) the licence file, (b) **the package manifest**, (c) **a `LICENSES/`
+directory**, and (d) **any `*-LICENSE.md` beside it** — Medusa's carve-out is in (d) and only on `develop`.
+**Four reads, and this pass needed all four on four different repositories.**
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **Odoo's Community/Enterprise split is STILL unmapped** after 75 passes of publishing Odoo. The Medusa
+  method — read the `*-LICENSE.md` on the measured branch and list the paths — is now proven and has **not**
+  been applied here.
+- ✅ **`Blair2004/NexoPOS` was a badge and is now a body.** Dashing the cells was the honest move; **reading the file was the better one** — 35,149 B on `master`, normalising to **29,003 B at `96565667858d`**, the **identical fingerprint** to `frappe/erpnext`. **One grant, two platforms, and neither was taken from its badge.**
+- ⚠️ **`apache/ofbiz`'s real cadence is unverified**, 4th pass: the GitHub mirror reads 2020 and the project
+  does not develop there.
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`) and **is not a platform a studio can
+  customise at all** — recorded here because it appears in this KB's protocol rows and a reader scanning
+  tables could mistake it for one.

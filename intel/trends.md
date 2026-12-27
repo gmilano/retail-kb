@@ -15979,3 +15979,335 @@ taxonomy declared before its corpus was read; a raw-byte check keyed by a finger
 a word-substitution test; a bare `#NNN` grep as a noise-series reader; `$?` after a pipe (third pass);
 a trade aggregator's repository name as evidence of a repository; `NOASSERTION` read as `NONE`; and a 200
 from the first spelling read as the answer rather than as the first answer.
+
+## Added 2026-12-27 (pass 75) — the `YEAR:` residue stripped: a whole population whose grant lives in a file no licence sweep can name, a title regex that deletes paragraphs, and a 1,937★ repository pass 74 recorded as a phantom
+
+**Plane:** the `YEAR:` residue pass 74 §12 nominated as its 🥇🥇 headline debt. **Population pinned `BY REF`
+(`70-R0`) at `71f9c4df3508f176b68b8d833d19b484969fcf7f`** (pass-74 HEAD, `ls-remote origin HEAD` verified
+equal to local at seal time) and named by its extraction rule, not its size: the rows of the
+already-committed `compose/code/p73-ellipsis-class/norm_final.tsv`. **1,418 reachable grant bodies · 8
+already at 0 B · 20 at ≤ 40 B · 9 at exactly 10 B · 50 below 400 B.** **Sealed in `0897e21`, in its own
+commit, before the first search of this pass.**
+
+### 1. 🥇🥇 THE WHOLE POPULATION'S GRANT WAS IN A FILE NO LICENCE SWEEP CAN NAME — AND IT IS THERE 9 TIMES OUT OF 9
+
+The nine repositories at normalised length 10 are **R packages**, and their `LICENSE` is exactly two lines
+because **CRAN requires it to be**:
+
+```
+YEAR: 2024
+COPYRIGHT HOLDER: Some Person
+```
+
+The grant is declared in the package manifest `DESCRIPTION`, as `License: MIT + file LICENSE`. **Every
+probe this KB has ever run looks for files NAMED like a licence**, so for this entire population the grant
+sits in a file the census **structurally cannot reach**.
+
+**Measured, 9 of 9, each fetched on its recorded branch** (`compose/code/p75-year-residue/manifest_probe.sh`,
+output committed as `manifest.tsv`): **every one returns HTTP 200 and every one reads
+`License: MIT + file LICENSE`** — `fcmsafety` · `uknpm` · `CompTox-ToxCast-tcpl` · `faers` ·
+`datazoom.amazonia` · `injurymatrix` · `textileCrystR` · `fieldRel` · `arear`.
+
+🔑 **This REFUTES `74-G1`.** Pass 74 published `Reyanda/uknpm` and `jherbykyle/textileCrystR` as granting
+*"NOTHING, anywhere this pass could reach"* after probing **4** `.md` spellings. This pass probed **24**
+spellings and reproduced the 404 — **and then read one file with a different name and found the grant.**
+**The absence was a property of the probe's vocabulary, not of the repositories.** (`#312`)
+
+⚠️ **BOUND:** that a CRAN-style `License:` declaration with a party-only `LICENSE` file is *legally*
+sufficient is **not** adjudicated here and is not this KB's to adjudicate. What is measured is that **the
+declaration exists, in a named file, for 9 of 9** — which is a different and much better-founded statement
+than *"grants nothing."*
+
+### 2. 🥇 `75-P2` AND `75-P3` BOTH HIT EXACTLY — AND THE FIX MAKES THE GATE HONEST ABOUT THE FILE WHILE MAKING IT WRONG ABOUT THE PROJECT
+
+The patch is **one alternative** added to `_COPYRIGHT` in a **COPY** (`year_patch.py`); the committed gate
+`p65-right-to-repair/grant_fingerprint.py` **was not touched** (`67-R4`).
+
+| Measured over all 1,418 bodies | Figure |
+|---|---|
+| bodies re-fetched and re-normalised [unit = bodies] | **1,418 / 1,418** |
+| bodies whose fingerprint the patch CHANGES | **9** — `75-P2` **HIT at exactly 9** |
+| of those, bodies that collapse to **0 B** | **9 / 9** — `75-P3` **HIT** |
+| bodies that change fingerprint WITHOUT collapsing | **0** |
+| CONVEYS-NOTHING population, before → after | **8 → 17** |
+
+🔑 **And the result that matters is the one the nomination did not ask for.** The patch is **correct about
+the file** — `year: 2024` is a party line and never was a grant. Applied as a **repository-level** verdict
+it would have converted **9 correct MIT rows into 9 false "no grant" rows**, in a KB that publishes 7 of
+those 9 as MIT today and is right to. **A normaliser adjudicates a FILE. A licence is a property of a
+PROJECT.** ⇒ `Pattern P75-1`. (`#313`)
+
+**ADOPTION, stated plainly so a later pass is not left guessing:** the `year:` alternative **should** be
+adopted in the committed gate, and **this pass did not adopt it**, because the sealed probe set said *"in a
+COPY, never in the committed gate"* and changing the gate mid-pass would have changed the denominator under
+the measurement. **Nomination 1 for pass 76 is to land it, together with the control that forbids reading
+its verdict as a repository verdict.**
+
+### 3. 🥇🥇 `75-D2` — THE COMMITTED GATE'S TITLE REGEX DELETES PROSE PARAGRAPHS, AND THAT IS WHY SOME "NO GRANT" VERDICTS ARE WRONG
+
+Found by **reading a body**, not by counting one. `IABTechLab/AAMP`'s `LICENSE` is **197 raw bytes of
+prose** and the gate normalises it to **0 B — "no grant at all."** The verdict happens to be right; **the
+mechanism is not.** `_TITLE` is
+`^\s*(?:#+\s*)?(?:>\s*)?(?:the\s+)?[a-z0-9 .\-]*licen[cs]e\b.*$` — **unbounded in length**, so **any** line
+whose text up to the word *license* uses only letters, digits, spaces, dots and hyphens is deleted
+**entirely, however long and whatever it says after that word.**
+
+**Measured on the committed gate, 6 cases** (`compose/code/p75-year-residue/title_defect.py`), **3 show a
+whole paragraph deleted:**
+
+| Case | raw | norm | outcome |
+|---|---|---|---|
+| `This software is released under the MIT license.` | 48 B | **0 B** | 🔴 **a real one-line GRANT, deleted** |
+| `Permission is granted to all, under this license.` | 49 B | 49 B | kept — the **comma** saves it |
+| AAMP's actual referral paragraph | 196 B | **0 B** | 🔴 deleted |
+| `This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 Unported License.` | 91 B | **0 B** | 🔴 deleted |
+| `MIT License` | 11 B | 0 B | ✅ correct — the regex's actual job |
+| a grant sentence with no title word | 60 B | 60 B | kept |
+
+🔑 **The consequence is specific and it is in this KB's own tables:** the CONVEYS-NOTHING class is
+**contaminated with licences that grant BY REFERENCE in one line.** A studio reading *"0 B — no grant"* for
+a repository that in fact says *"released under the MIT license"* would reach the **opposite** conclusion
+from the truth. ⇒ `Pattern P75-2`. **The gate was NOT patched for this**: the sealed probe set covered
+`year:` only, and a second edit would have been an unsealed change to the measurer. **Nomination 2 for pass
+76.** (`#314`)
+
+### 4. `75-P1` REFUTED — 8 of 20, against a transcribed bar of 12, and the refutation produces a taxonomy
+
+The bar was transcribed **verbatim** from pass 74 §12 so it could not be moved: *"at least 12 of the 20
+repositories at ≤ 40 B carry a full, canonical grant in a file this KB has never fetched."* Operationalised
+**before the probe** as: HTTP 200 at some spelling on the **recorded branch**, body normalising **≥ 400 B**
+under the **unpatched** gate.
+
+**Measured: 8 of 20** by the declared 24-spelling set; **9 of 20** if the REUSE directory path found by
+reading a body is counted (§5). **Either way the falsifier — "11 or fewer" — fired.**
+
+🔑 **Why it failed is the finding.** Pass 74 generalised from the length-10 slice, where the rate is 7 of 9
+(77.8 %). **The ≤ 40 B population is not one population.** Reading all eleven previously-unprobed bodies
+gives **seven distinct legal shapes**, and the normalised length cannot tell them apart:
+
+| Shape | Repository | raw | What the file actually is |
+|---|---|---|---|
+| **Grant one spelling away** | `shyampandey1104/erpnext-exim-export-import-customs` | 51 B | MIT title + copyright; **canonical MIT at `license.txt`** (1,020 B) — the only NEW yes |
+| **Referral, in prose** | `IABTechLab/AAMP` | 197 B | *"Each specification or code repository listed in Readme file will have the license in its respective repository"* — **the grant is per-listed-repo and is not here at all** |
+| **Referral to a non-code licence** | `TomLent1/GHScrunch` | 92 B | CC BY-SA 3.0 **by one-line reference** |
+| **Referral to a non-code licence** | `dppa-as/dppa-digital-product-passport` | 210 B | CC BY 4.0 **by URL** |
+| **A badge in a file** | `gpRabie/pawnshop_management` | 12 B | the entire licence is `License: MIT` |
+| **Truncated grant** | `NBrain-Studio/nbrain-gs1-pharma-supply-mena` | 115 B | MIT title + copyright line, **grant paragraph simply absent** |
+| **Truncated grant** | `virbahu/returns-forecaster` | 42 B | `MIT License - Copyright 2019 …` and nothing else |
+| 🔴 **Explicitly NOT open source** | `konfidas/TTC` | 199 B | *"This project does not follow any standard license. In case you would like to use this software or parts of it, please contact …"* — **permission by negotiation** |
+| **Party lines only, abandoned** | `pudo-attic/opensanctions-kyb-graph-old` | 75 B | two copyright lines, no grant; owner `-attic`, name `-old` |
+| 🥇 **Not a licence at all** | `maraneta/GHS` | 6 B | the entire file is the word **`foobar`** |
+| **A POINTER** | `openfoodfacts/openfoodfacts-python` | 16 B | the file's whole content is the path **`LICENSES/MIT.txt`** |
+
+⚠️ **`konfidas/TTC` is the one with a consequence a studio can be hurt by**, and it is in this KB's corpus.
+**Its contact address is deliberately not reproduced here** (`152-R0`: nothing was sent to it). (`#315`)
+
+### 5. `75-P4` HIT — and the pointer that no spelling set can guess
+
+`75-P4` predicted that a **majority** of the repositories the patch newly marks CONVEYS-NOTHING would carry
+a canonical grant at another spelling. **Measured 7 of 9 (77.8 %) — HIT**, all seven at `LICENSE.md`, all
+seven normalising to **exactly 1,020 B** at fingerprint **`56959050891f`**, the canonical MIT identity.
+Counting `DESCRIPTION` it is **9 of 9**.
+
+🔑 **`openfoodfacts/openfoodfacts-python` is the shape a spelling set cannot reach.** Its `LICENSE` is 16
+bytes containing the string `LICENSES/MIT.txt` — the **REUSE** convention, where licences live in a
+**directory**. Probed on `develop`: **`LICENSES/MIT.txt` is 200, 1,182 B raw, 1,096 B normalised,
+fingerprint `35bb05518f59`** — a full grant, and **not** canonical MIT's 1,020 B, because the REUSE form
+carries an SPDX header. 🔴 **The `LICENSES/` directory convention is UNPROBED across this corpus — `75-G3`,
+1 of 1 probed, prevalence unknown.** (`#316`)
+
+### 6. `75-D3` — `74-D5` IS WRONG: THE "PHANTOM" IS A 1,937★ APACHE-2.0 REPOSITORY
+
+Pass 74 recorded `74-D5`: *"`oms-erp` IS NOT PUBLISHED HERE. A trade aggregator named it… `search/repositories`
+returns ZERO items and `ls-remote` is 128 at the guessed owner. **A 404 is not a finding.**"*
+
+The **same aggregator named it again** in this pass's own mandated sweep. Re-probed:
+
+- `ls-remote` **exit 128** at `oms-erp/oms-erp`, `fjoms/oms-erp`, `jmsmall/oms-erp`, `oms-erp/FJ-OMS`.
+- `ls-remote` **exit 0** at **`FJ-OMS/oms-erp`** — `ref: refs/heads/main`, HEAD `34d8852bc51a`.
+- `search/repositories q='oms-erp in:name' sort=stars` returns it as the **FIRST** hit: **1,937★ · 367
+  forks · pushed 2025-12-24 · badge `Apache-2.0` · default branch `main`**.
+- **Licence body FETCHED on both `main` and `master`:** 11,357 B raw → **8,383 B normalised, fingerprint
+  `633e88218309`** — byte-identical to canonical Apache-2.0 after normalisation.
+
+🔑 **A 128 at a GUESSED OWNER is a measurement of the guess, not of the repository.** Pass 74 probed five
+owners it invented and published a non-existence; one **name** search resolves it as the top result. ⇒
+`Pattern P75-3`. ⚠️ **The aggregator was wrong too:** it said **354★** against a measured **1,937★**, a
+**5.5×** understatement — and the **Apache-2.0** it reported is **correct**. **Both halves of the
+aggregator's claim had to be checked separately; one was right.** 🔴 **And the repository's last push is
+2025-12-24 — over a year old. It is real, permissive, and not currently maintained.** (`#317`)
+
+### 7. `75-P6` HIT — Medusa's Enterprise carve-out is MAPPED, and it is three directories
+
+`74-G3` is paid. **`medusajs/medusa`'s `ENTERPRISE-LICENSE.md` is reachable at `develop`** — 3,520 B,
+sha256 `f7f84d2626d7` — and **404 on `main`** and on five other spellings, which reproduces pass 74's
+measured-default-branch finding on a second file.
+
+**It names exactly three repository paths**, and therefore three packages:
+
+| Path | Package |
+|---|---|
+| `packages/modules/audit/` | `@medusajs/audit` |
+| `packages/modules/providers/auth-oidc/` | `@medusajs/auth-oidc` |
+| `packages/modules/rbac/` | `@medusajs/rbac` |
+
+🔑 **For a studio this converts an unbounded risk into a bounded one:** on a **37,935★** platform, the MIT
+core is everything **except** audit logging, OIDC authentication and role-based access control. 🔴 **Those
+three are exactly what an enterprise retail client asks for on day one**, so the carve-out is not
+peripheral — it is the compliance surface. (`#318`)
+
+### 8. `75-P7` HIT — exactly at the bar of 6, and the homograph that nearly made it 7
+
+**41 repositories** cleared ≥ 100★ / pushed-within-30-days; **16** are not already published at `71f9c4d`
+(gated by the committed `p71-sharded-farm/slugs_at_ref.sh` over **1,869** published slugs). **Every licence
+below was FETCHED and NORMALISED on the measured default branch, never badged.**
+
+**Genuinely commerce: 6 — `75-P7` HIT exactly at its bar.** `filtalgo/Filtmall-Shopping-Skill` ·
+`Snaplii-Inc/agent-to-merchant-payments` · `xjli360/sealeap-ecommerce-skills` ·
+`xianyu110/ecommerce-video-skills` · `dlazy-ai/ecommerce-skills` · `abracadabra50/open-supermarkets`.
+
+🔴 **`stencil-hq/ovnfs` (399★, MIT, canonical 1,020 B) is NOT one of them, and it is this pass's homograph.**
+It answered a `checkout agent` query with *"Checkouts for agents"* — and its README's next sentence is
+*"isolated, copy-on-write views of any folder, a git repository or not… One daemon serves every checkout as
+a folder of a single mount: NFSv3 on macOS, FUSE on Linux."* **`checkout` is a homograph between retail and
+version control**, and only the README's second sentence separates them. ⇒ `Pattern P75-4`. Also excluded:
+three general agent catalogues, a robotics sim-to-real framework matched on *"agent-native"*, a search MCP
+server, and a React component library. (`#319`)
+
+### 9. `75-G4` — an 1,150★ "Apache-2.0" that differs from canonical by 127 normalised bytes over 18 edits, and NONE of them narrows the grant
+
+`WeWorker/WeWorker` is badged `Apache-2.0`; its body normalises to **8,256 B** against canonical
+Apache-2.0's **8,383 B** — fingerprint **`fe9ed232d394`**, not `633e88218309`. Diffed against a canonical
+body **fetched in the same pass** (`Snaplii-Inc/agent-to-merchant-payments`), the 18 edits fall into three
+classes:
+
+1. **Two inserted articles in §1 definitions** — `to licensor` → `to the licensor`, `by licensor` → `by the
+   licensor`.
+2. **One synonym in §4(d) attribution** — `excluding those notices that do not pertain` → `excluding any
+   notices that do not pertain`.
+3. **A trimmed APPENDIX** — most of the 127 bytes: the *"we recommend that a file or class name and
+   description of purpose be included on the same printed page as the copyright notice"* instruction is
+   abbreviated. **That is guidance on how to apply the licence, not a term of it.**
+
+🔑 **This is pass 73's `agent-central-mcp` finding with the sign reversed.** There, a difference invisible
+to the length was legally decisive (`software → metadata`). Here, differences visible at **127 bytes and 18
+edits** appear to change **no term at all**. **A fingerprint mismatch tells you to read; it does not tell
+you what you will find.** ⚠️ **Whether the §4(d) substitution changes a term is a legal question this pass
+does not answer** — it is flagged, bounded and left open. (`#320`)
+
+### 10. `74-G2` CLOSED — the two CC0 bodies differ by 158 B, and 78 of them are a CLAUSE OF THE WAIVER
+
+Nomination 6 of pass 74. Both bodies fetched this pass and diffed after normalisation:
+
+| Repository | raw | normalised | fingerprint |
+|---|---|---|---|
+| `kangise/ecommerce-ai-skills` | 6,468 B | **5,936 B** | `546cd391e9f1` |
+| `0xNyk/awesome-agent-cortex` | 6,555 B | **6,094 B** | `230b4ee9a92e` |
+
+**Delta +158 B over 9 edits**, and they are **not** cosmetic in equal measure:
+
+- **+85 B** is the trailing *"For more information, please see <creativecommons.org/publicdomain/zero/1.0/>"* —
+  **cosmetic**.
+- 🔴 **+78 B is a clause: `" copyright and related rights in the work or (ii) assert any associated claims"`.**
+  **`kangise/ecommerce-ai-skills` is missing part of CC0's own waiver-and-non-assert language.**
+- The remaining 7 edits are short truncations consistent with a differently-cut copy of the same text.
+
+⚠️ **Two points are not a distribution.** `74-G2` asked for the CC0 variant space; what this closes is the
+**specific pair**, and the pass 74 figure of **158 normalised bytes over 9 edits is reproduced exactly**
+from an independent fetch. **The space itself remains unmeasured.** (`#321`)
+
+### 11. `75-R1` Hygiene, instruments, and this pass's own defects
+
+**CONTROLS, all asserted BEFORE any corpus body was read (`69-D2`):** `grant_fingerprint.py --self-test`
+**7/7** · `pass57_mitnorm.py --self-test` **7/7** · `year_patch.py --self-test` **5/5**, including the
+**negative** control that canonical MIT is byte-identical under the patch and the **blast-radius** control
+that the phrase *"a period of one year:"* inside a grant sentence is **not** treated as a party line.
+
+🥇 **THE REPRODUCTION FIGURE OF THIS PASS: 1,418 of 1,418 bodies re-fetched, and 1,418 of 1,418 md5 sums
+match the value pass 73 stored.** Zero bodies changed, zero fetch failures, **24 seconds of wall clock**.
+Pass 74 verified **22**; this is the same check at **64×** the scale. **And `normalise_orig` — a verbatim
+copy of the committed gate — reproduces pass 73's stored `norm_len` AND `fingerprint12` for 1,418 of 1,418
+rows**, which is what makes the patched/unpatched comparison attributable to the one-line edit and nothing
+else.
+
+**DEFECTS, all printed by the controls or by reading this pass's own output:**
+
+- 🔴 **`75-D1` — a control contaminated the data file it guards.** `year_patch._controls()` prints to
+  stdout, and in `renorm.py` stdout **is** the TSV. The first run wrote **7 lines of control text into
+  `renorm.tsv` as if they were corpus rows.** Caught by reading the output file, not by a gate. Fixed by
+  capturing the control's stdout and re-emitting it on stderr; the fix is documented in the source.
+- 🔴 **`75-D2` — the `_TITLE` prose defect** (§3), in the **committed** gate, 3 of 6 control cases.
+- 🔴 **`75-D3` — `74-D5` is wrong** (§6): a real 1,937★ repository published as non-existent.
+- 🔴 **`75-D4` — the first supply sweep used `in:name,description,readme`.** A README match is matched by
+  **every awesome-list that MENTIONS the term**: **40 of 47** hits were curated lists, and `public-apis`
+  came back for *"shopping agent"* at **506,644★**. **A README is not a subject.** Re-run on
+  `in:name,description`; the 47-row and 41-row sets are both reproducible from the committed scripts.
+- 🔴 **`75-D5` — pass 74 called the R `LICENSE` file *"an unfilled field"*** (`agents/top.md`, the
+  `textileCrystR` row). It is a **filled** field, filled **exactly as CRAN specifies**. The characterisation
+  is corrected in this pass's own rows rather than edited out of pass 74's.
+- ⚠️ **`75-D6` — `verify_new.sh` exits 1** on the `while read` loop's EOF even when every row verified.
+  **Its exit code must not be read as a verdict**; the TSV is the verdict. Recorded rather than papered
+  over, because a later pass wiring it into a gate would get a false failure.
+
+**SOURCE LIMITS, measured this session:** ✅ **WORKING** — `gh api search/repositories`, `gh api
+search/users`, `raw.githubusercontent.com`, `git ls-remote`. 🔴 **REFUSED** — `curl -sI` is **403** for
+every GitHub URL (**16th pass**; `curl -D -`/`-w '%{http_code}'` used throughout); `gh api repos/{slug}` is
+**403** (*"sessions are bound to their configured repositories"*, **24th consecutive pass**). 🔴 **And
+`gmilano/retail-kb` had to be attached with `add_repo(access:push)` before the push would go through —
+budget that step.** 🔴 **There is NO `Makefile` in this repository**: no `make gate`, `make accuse` or
+`make coverage180` was run or reported — those are another industry's gates.
+
+🔑 **THE HIGHEST-YIELD INSTRUMENT OF THIS PASS WAS `cat`.** Every one of §3, §4, §5 and §6 came from
+**reading a body or a README that the pass already had on disk**, after the counting instruments had
+finished and reported clean. **The 1,418-row census answered the sealed question exactly; the eleven
+hand-read bodies answered the question that mattered.**
+
+✅ **Zero outward actions — 43rd consecutive pass.** `152-R0` **DECLINED a 43rd time**, recorded as a
+refusal and not an oversight — **including on a repository whose licence file says to contact its owner for
+permission, a repository whose entire licence is the word `foobar`, a CC0 missing part of its own waiver,
+an 1,150★ Apache-2.0 with 18 edits in its text, and two repositories this KB had published as granting
+nothing.** Nothing was filed, mailed, opened as an issue or reported to any third party.
+
+### 12. 📌 Nomination for pass 76 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **LAND THE `year:` PATCH IN THE COMMITTED GATE, AND LAND THE `_TITLE` BOUND WITH IT — THEN RE-CENSUS AND
+COUNT HOW MANY "NO GRANT" VERDICTS SURVIVE.** This pass measured both defects and patched **neither** in the
+committed gate, by design: the seal said *"in a COPY"*, and a second unsealed edit to the measurer would
+have moved the denominator under the measurement.
+
+- [measured, unit = bodies, denominator = the 1,418 rows of `compose/code/p73-ellipsis-class/norm_final.tsv`
+  at `71f9c4d`, **BY REF**]: the `year:` patch moves CONVEYS-NOTHING from **8 to 17**; the `_TITLE` defect
+  is demonstrated on **3 of 6** control cases, **including a real one-line grant by reference**.
+- **The probe set for pass 76, declared now (`67-R4`):** (a) add `^\s*year\s*:` to `_COPYRIGHT` **in the
+  committed gate**, with the existing 7 controls plus a new control asserting canonical MIT is unchanged;
+  (b) **bound `_TITLE`** — a title line is short, so cap the pre-`licen[cs]e` run (a length bound, or an
+  anchor requiring the line to END within a few words of the title) and add the three failing cases of
+  `title_defect.py` as **regression controls**; (c) re-normalise all 1,418 and report **how many bodies
+  leave the 0 B class** because a referral grant is no longer deleted.
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"bounding `_TITLE` moves at least 3 bodies OUT
+  of the 0 B class in the 1,418-row census."* **3 is the number of prose-referral shapes hand-read in §4
+  (`AAMP`, `GHScrunch`, `dppa-digital-product-passport`), so the bar is set AT the observed floor and will
+  be refuted if the census holds no others.** **State the denominator BY REF before the first probe.**
+
+**Also nominated:** **(1) 🔴 CENSUS THE `LICENSES/` DIRECTORY CONVENTION** (`75-G3`) — found by accident on
+`openfoodfacts/openfoodfacts-python`, **1 of 1 probed**, and no spelling set can reach it; probe
+`LICENSES/MIT.txt`, `LICENSES/Apache-2.0.txt` and the REUSE `.reuse/dep5` across all 1,418.
+**(2) 🔴 PROBE `DESCRIPTION`, `package.json`, `pyproject.toml`, `Cargo.toml` AND `composer.json` ACROSS THE
+WHOLE CORPUS** — §1 shows the manifest carries the grant declaration for an entire population; this KB has
+**never** probed a manifest at scale, and the R result is **9 of 9**. **(3) MEASURE THE CONFORMANCE SUITE'S
+COVERAGE, NOT ITS SIZE** (`73-G8`, **reproduced a 3rd pass**) — 979 tests against how many of UCP's
+normative MUSTs? **(4) 🔴 THE NVIDIA SAMPLE-DATA LICENCE** (`72-G4`, **reproduced a 4th pass, now with the
+probe set printed**) — `LICENSE` is canonical Apache-2.0 at 11,348 B / 8,383 B normalised, and
+`data/LICENSE`, `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md` and `NOTICE` are **all 404**: the data
+terms are not in the repository under any licence filename. **(5) ODOO'S COMMUNITY/ENTERPRISE SPLIT** —
+`75-P6` mapped Medusa's carve-out to three directories; the same question on **56,709★** is still open.
+**(6) ⚠️ THE CC0 VARIANT SPACE AS A DISTRIBUTION** (`75-G5`) — the pair is closed, the space is not.
+**Heredadas: `152-R0` DECLINED a 43rd pass** (nothing filed, mailed, published as an issue or reported to
+any third party), and **`gmilano/retail-kb` still ships NO licence file for its own table rows —
+thirty passes old, and this pass did not fix it either.**
+
+**Unusable tokens added by retail pass 75:** a licence FILENAME as the vocabulary of a licence search; a
+normaliser's file verdict as a project verdict; `in:readme` as a subject qualifier; a `128` at a guessed
+owner as a non-existence; a trade aggregator's star count (wrong by 5.5× beside a licence it got right); a
+control that prints to stdout when stdout is the data file; `checkout` as a retail word; a title regex with
+no length bound; and a `while read` loop's exit code as a verdict.

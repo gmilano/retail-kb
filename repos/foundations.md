@@ -7100,3 +7100,69 @@ comply with is the one nobody edits.
   as abandonment — and the release cadence on Apache's own infrastructure was NOT checked this pass.**
 - 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180`
   was run or reported. Those are another industry's gates.
+
+## Added 2026-12-27 (pass 75) — the foundation layer read at the GRANT and at the MANIFEST, and the ERP foundation this KB published as non-existent
+
+**Every row below was verified this pass**: existence by `git ls-remote --symref` **exit code on its own
+line**, stars and push date from `gh api search/repositories`, and **the licence body FETCHED and
+NORMALISED on the measured default branch** — never from the badge. ⚠️ **`gh api repos/{slug}` is 403 on
+this session (24th consecutive pass)** and `curl -sI` is **403** (16th), so neither was used.
+
+### The ERP/OMS layer — one row restored, measured, and bounded
+
+| Layer | Repo | License **(body read)** | ★ | Branch | Normalised grant | Role |
+|---|---|---|---|---|---|---|
+| OMS + WMS + finance middle platform | [FJ-OMS/oms-erp](https://github.com/FJ-OMS/oms-erp) | **Apache-2.0** canonical | **1,937** | `main` (also resolves on `master`) | **8,383 B** · `633e88218309` | Java order-management, inventory/WMS and SAP-finance integration for omni-channel retail. 🥇 **Published by pass 74 as a repository that does not exist.** 🔴 **Last push 2025-12-24 — real, permissive, and over a year stale.** Usable as a reference architecture, **not** as a maintained dependency. |
+| Protocol — reference impl | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** canonical | — (not re-read this pass) | `main` | **8,383 B** · `e065c33824ef` | Re-fetched this pass. **The 8,383 B normalised length is identical to `anthropics/commerce-agents` and to `FJ-OMS/oms-erp`, at a DIFFERENT fingerprint** — pass 74's `[]`/`{}` false split, **reproduced exactly from an independent fetch**. 🔴 **The sample-data terms are still absent at every licence filename probed.** |
+| Payment rail — agent → merchant | [Snaplii-Inc/agent-to-merchant-payments](https://github.com/Snaplii-Inc/agent-to-merchant-payments) | **Apache-2.0** canonical | 807 | `main` | **8,383 B** · `633e88218309` | Merchant-acquirer-side rail for agent-initiated payment. Sits beside AP2 (mandate/consent) and x402 (per-request), not instead of them. |
+| Grocery catalogue + MCP | [abracadabra50/open-supermarkets](https://github.com/abracadabra50/open-supermarkets) | **MIT** canonical | 161 | `main` | 1,020 B · `56959050891f` | CLI + **MCP server** over supermarket catalogues. The only new grocery-specific foundation this pass, and the only one exposing a typed tool surface rather than a prompt pack. |
+| Data/reference — food product attributes | [openfoodfacts/openfoodfacts-python](https://github.com/openfoodfacts/openfoodfacts-python) | **MIT**, 1,096 B at **`LICENSES/MIT.txt`** | — (not re-read this pass) | `develop` | **1,096 B** · `35bb05518f59` | 🥇 **The REUSE-convention row.** Its `LICENSE` is **16 bytes** containing the path `LICENSES/MIT.txt`; the grant is in a **directory**, which **no spelling set can guess**. The 1,096 B (not 1,020 B) is MIT **with an SPDX header**. |
+
+### 🥇🥇 The foundation-layer fact of this pass: for a whole ecosystem, the grant is in the MANIFEST
+
+**9 of 9 R-package repositories in this KB's corpus declare `License: MIT + file LICENSE` in `DESCRIPTION`**
+(HTTP 200 on every one, on its recorded branch, 527–3,229 B). Their `LICENSE` files contain **only**
+`YEAR:` and `COPYRIGHT HOLDER:`, **because CRAN requires that**.
+
+🔑 **The structural consequence for every foundation census this KB runs:** a licence sweep keyed on
+**filenames** cannot see a grant declared in a **package manifest**, and for the R ecosystem that is where
+the grant always is. The same question is open and unmeasured for `package.json` (`license` field),
+`pyproject.toml` (`project.license`), `Cargo.toml` and `composer.json` — **this KB has never probed a
+manifest at scale.** ⇒ **Nomination 2 for pass 76.** (`#322`)
+
+### 🔴 The platform carve-out, now MAPPED instead of named — `74-G3` paid
+
+**`medusajs/medusa`'s `ENTERPRISE-LICENSE.md` is reachable at `develop`** (3,520 B, sha256 `f7f84d2626d7`)
+and **404 at `main`** and on five other spellings. It names **three repository paths and no others**:
+
+| Path | Package | What a retail client calls it |
+|---|---|---|
+| `packages/modules/audit/` | `@medusajs/audit` | audit logging |
+| `packages/modules/providers/auth-oidc/` | `@medusajs/auth-oidc` | enterprise SSO |
+| `packages/modules/rbac/` | `@medusajs/rbac` | role-based access control |
+
+🔑 **Everything else in the 37,935★ repository is MIT.** 🔴 **And these three are exactly the modules an
+enterprise retail engagement specifies on day one**, so the carve-out is not peripheral — it is the
+compliance surface. A studio that needs audit + SSO + RBAC on Medusa is in a commercial conversation,
+and now knows that **before** the architecture is drawn rather than after.
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **`75-D2` — the committed grant gate deletes PROSE PARAGRAPHS.** `_TITLE` has **no length bound**, so
+  any line reading *"This software is released under the MIT license."* normalises to **0 B — no grant**.
+  Measured on 3 of 6 control cases. **The 0 B class in every table this KB has published is contaminated
+  with licences that grant BY REFERENCE in one line.** Not patched this pass (the seal said `year:` only).
+  **Nomination 2 for pass 76.**
+- 🔴 **`75-G3` — the `LICENSES/` directory convention is UNPROBED** across the 1,418-body corpus: 1 of 1.
+- 🔴 **`72-G4` NOT PAID, reproduced a FOURTH pass**, now with the probe set printed: `LICENSE` is canonical
+  Apache-2.0; **`data/LICENSE`, `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md`, `NOTICE` are all 404**.
+- 🔴 **`73-G8` reproduced a THIRD pass** — the UCP conformance suite's **979 tests** remain a **count**, not
+  **coverage**; which fraction of UCP's normative MUSTs they exercise is unknown.
+- ⚠️ **`73-G3` — `vendure-ecommerce/vendure` remains search-refused** (**422** to `repo:`, live on
+  `ls-remote`), **sixth** consecutive pass. **A dash, not a number from memory.**
+- ⚠️ **`apache/ofbiz`'s GitHub last push still reads 2020-04-27 at 804★** — a property of the **MIRROR**,
+  not of the project, which develops on Apache infrastructure. **The release cadence on Apache's own
+  infrastructure was NOT checked this pass either** (carried, 4th pass).
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates, and reporting them here would be reporting a command
+  that was never run.

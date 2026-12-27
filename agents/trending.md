@@ -10,6 +10,80 @@ updated: 2026-12-27
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-27 — pass 75: the agent tier at the grant — six genuinely-new commerce agents, a 399★ "checkout agent" that mounts a filesystem, and an 1,150★ Apache-2.0 with eighteen edits in its text
+
+**41 repositories cleared the sweep bar** (≥ 100★, pushed within 30 days); **16 are not a published slug at
+`71f9c4d`**, gated against **1,869** published slugs by the committed `p71-sharded-farm/slugs_at_ref.sh`.
+**6 are genuinely commerce** — **`75-P7` HIT exactly at its bar of 6** — and the other 10 are named below
+with the reason each is excluded, because a star count is not relevance.
+
+**Every licence below was FETCHED and NORMALISED this pass** on the measured default branch
+(`compose/code/p75-year-residue/verify_new.sh`), never badged. Existence by `git ls-remote --symref`
+**exit code read on its own line**; ⚠️ **`curl -sI` is 403 for every GitHub URL on this session (16th pass)
+and was deliberately not used.**
+
+| Agent | License **(read)** | ★ | Push | Normalised grant |
+|---|---|---|---|---|
+| [filtalgo/Filtmall-Shopping-Skill](https://github.com/filtalgo/Filtmall-Shopping-Skill) | **Apache-2.0** canonical, in `LICENSE.txt` | 1,282 | 2026-12-27 | **8,383 B** · `633e88218309` |
+| [Snaplii-Inc/agent-to-merchant-payments](https://github.com/Snaplii-Inc/agent-to-merchant-payments) | **Apache-2.0** canonical | 807 | 2026-12-23 | **8,383 B** · `633e88218309` |
+| [xianyu110/ecommerce-video-skills](https://github.com/xianyu110/ecommerce-video-skills) | **MIT** canonical | 226 | 2026-12-23 | 1,020 B · `56959050891f` |
+| [xjli360/sealeap-ecommerce-skills](https://github.com/xjli360/sealeap-ecommerce-skills) | **MIT** canonical | 211 | 2026-12-06 | 1,020 B · `56959050891f` |
+| [abracadabra50/open-supermarkets](https://github.com/abracadabra50/open-supermarkets) | **MIT** canonical | 161 | 2026-12-24 | 1,020 B · `56959050891f` |
+| [dlazy-ai/ecommerce-skills](https://github.com/dlazy-ai/ecommerce-skills) | **MIT** canonical | 116 | 2026-12-21 | 1,020 B · `56959050891f` |
+
+🔴 **The composition of the six is itself the trend: four of the six are PROMPT PACKS, not engines.**
+`sealeap` (198 skills for Shopify/Etsy/eBay/TikTok), `ecommerce-video-skills` (12 short-video skills),
+`dlazy-ai/ecommerce-skills` (26 visual-production skills) and `Filtmall-Shopping-Skill` ship **instructions
+for a model**, not code that runs a commerce domain. **Only `open-supermarkets` exposes a typed tool surface
+(MCP), and only `agent-to-merchant-payments` implements a rail.** The agent tier is getting **wider and
+shallower** at the 100–1,500★ band.
+
+🔴 **And three of those four generate product content and none emits a provenance marker** — in the quarter
+when content labelling came into force in a fifth jurisdiction. See `intel/market.md` pass 75 cross-region
+reading and `Pattern P75-5`.
+
+### 🥇 Named and NOT published as retail agents
+
+- **`stencil-hq/ovnfs` — 399★, MIT canonical (1,020 B) — the homograph of this pass.** First sentence:
+  *"Checkouts for agents."* Second sentence: *"isolated, copy-on-write views of any folder, a git repository
+  or not… NFSv3 on macOS, FUSE on Linux."* **`checkout` is a homograph between retail and version control.**
+  ⇒ `Pattern P75-4`.
+- **`WeWorker/WeWorker` — 1,150★, badged `Apache-2.0`, body normalises to 8,256 B at `fe9ed232d394`** —
+  **127 normalised bytes and 18 edits from canonical.** Published in `agents/top.md` **with the caveat
+  attached**: two inserted articles in §1 definitions, one synonym in §4(d) attribution (`those` → `any`
+  notices), and a trimmed APPENDIX. **No observed edit narrows the grant; the §4(d) substitution is
+  characterised and NOT adjudicated** (`75-G4`).
+- **`castacks/AirStack`** (103★, `BSD-3-Clause-Clear`, 1,493 B) — robotics sim-to-real, matched on
+  *"agent-native"*.
+- **Three general catalogues**, named but not published as agents: `ashishpatel26/500-AI-Agents-Projects`
+  (41,499★, MIT canonical) · `AgriciDaniel/claude-seo` (37,066★, MIT canonical) ·
+  `0xNyk/awesome-agent-cortex` (245★, **CC0-1.0, 6,094 B** — the body that closes `74-G2`, see below).
+- **Four general dev/agent tools:** `team-telnyx/ai` (244★) · `Hash-7777/HashCortX` (225★) ·
+  `marcopesani/mcp-server-serper` (172★) · `nazmijavier/uistacks` (144★) — all MIT canonical, none commerce.
+
+### `74-G2` CLOSED — the two CC0 bodies differ by a CLAUSE, not a URL
+
+| Repository | raw | normalised | fingerprint |
+|---|---|---|---|
+| `kangise/ecommerce-ai-skills` | 6,468 B | **5,936 B** | `546cd391e9f1` |
+| `0xNyk/awesome-agent-cortex` | 6,555 B | **6,094 B** | `230b4ee9a92e` |
+
+**+158 B over 9 edits, reproduced EXACTLY from pass 74's figure on an independent fetch.** Of those,
+**+85 B is the trailing "For more information, please see <…/publicdomain/zero/1.0/>"** (cosmetic) and
+🔴 **+78 B is `" copyright and related rights in the work or (ii) assert any associated claims"` — a clause
+of CC0's own waiver-and-non-assert language, ABSENT from `kangise/ecommerce-ai-skills`.** ⚠️ **Two points
+are not a distribution: the PAIR is closed, the CC0 variant space is not** (`75-G5`).
+
+### 🥇🥇 The agent-tier correction this pass makes to its own KB
+
+**`74-G1` is REFUTED.** Pass 74 published `Reyanda/uknpm` and `jherbykyle/textileCrystR` as granting
+*"NOTHING, anywhere this pass could reach."* This pass reproduced the 404 across **24** licence spellings
+and then read **one file that is not named like a licence**: **9 of 9 R-package repositories return HTTP 200
+on `DESCRIPTION` and all nine read `License: MIT + file LICENSE`.** **The absence was a property of the
+probe's vocabulary, not of the repositories.** ⇒ `Pattern P75-1`.
+
+---
+
 ## 2026-12-27 — pass 74: the agent tier at the grant — four MIT licences that are the SAME licence, a 139★ "NOASSERTION" that forbids commercial use, and 174★ with no grant at all
 
 **11 repositories cleared the sweep bar** (≥100★, pushed within 30 days, not a published slug at `ece7ff3`)

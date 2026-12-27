@@ -1,0 +1,41 @@
+retail agent	ashishpatel26/500-AI-Agents-Projects	41499	MIT	2026-12-27	main	The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcas
+agentic commerce	medusajs/medusa	37935	NOASSERTION	2026-12-27	develop	The world's most flexible commerce platform for agents and developers
+agentic commerce	AgriciDaniel/claude-seo	37066	MIT	2026-12-24	main	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GE
+agentic commerce	apify/apify-mcp-server	22764	MIT	2026-12-27	master	The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerc
+agentic commerce	internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	main	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 
+shopping agent	anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	main	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, commerce, telec
+commerce protocol	Universal-Commerce-Protocol/ucp	3576	Apache-2.0	2026-12-22	main	Specification and documentation for the Universal Commerce Protocol (UCP)
+commerce protocol	alsk1992/CloddsBot	3203	MIT	2026-12-11	main	Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kalshi, Binance, Hy
+ecommerce agent	beikeshop/beikeshop	2012	NOASSERTION	2026-12-25	master	Free and Open-Source, Easy-to-Use Laravel eCommerce Platform,It supports multiple languages and currencies, In
+ecommerce agent	feichanggege/ecommerce-visual-copywriting-skill	1958	MIT	2026-12-22	main	电商视觉文案设计SOP Skill - 让电商设计小白也能一键做出5年资深设计经验的商品图片.兼容 Claude / Codex / Cursor / Workbuddy 等 SKILL.md Agent. AI-pow
+shopping agent	nexscope-ai/eCommerce-Skills	1945	MIT	2026-12-04	main	E-commerce skills for AI agents — product research, marketing automation, supply chain optimization, and busin
+shopping agent	filtalgo/Filtmall-Shopping-Skill	1282	Apache-2.0	2026-12-27	main	Agent-native shopping for extreme value: verifiable same-product price evidence, checkout, orders, delivery, a
+shopping agent	WeWorker/WeWorker	1150	Apache-2.0	2026-12-25	main	Open-source desktop AI agent that takes real actions on websites — 33 adapters for mail, shopping, social, and
+merchant agent	Snaplii-Inc/agent-to-merchant-payments	807	Apache-2.0	2026-12-23	main	Payments are broken for AI agents. Snaplii provides a secure, tokenized payment layer that enables AI agents t
+commerce protocol	innocommerce/innoshop	674	NOASSERTION	2026-12-22	main	InnoShop is an AI-powered open source e-commerce system built on Laravel 13. It supports multiple AI models an
+agentic commerce	ziguishian/MxPage	614	MIT	2026-12-02	main	开源 AI 电商图片工作台：商品主图与详情页、批量图片翻译、小红书图文、LangGraph Agent。支持 Windows / macOS 和本地部署，使用自己的模型 API。Open-source e-commerc
+commerce protocol	google-agentic-commerce/a2a-x402	577	Apache-2.0	2026-12-23	main	The A2A x402 Extension brings cryptocurrency payments to the Agent-to-Agent (A2A) protocol, enabling agents to
+agentic commerce	sthamann/awesome-open-commerce	492	MIT	2026-12-21	main	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalability, partne
+agentic commerce	bighadj22/Wocart	453	Apache-2.0	2026-12-24	main	Wocart :The open-source, COD-first e-commerce platform for Algeria  built agentic-ready.
+checkout agent	stencil-hq/ovnfs	399	MIT	2026-12-27	main	Checkouts for agents: isolated, copy-on-write copies of any folder
+agentic commerce	linbei0/EcomGen	291	MIT	2026-12-13	main	Local-first AI e-commerce image suite generator for individual sellers. Pi Agent storyboards, 25 templates + r
+agentic commerce	spurtcommerce/spurtcommerce	288	MIT	2026-12-24	master	Open-source B2C and B2B commerce for developers and AI agents. Spurtcommerce is built with TypeScript, Node.js
+commerce protocol	0xNyk/awesome-agent-cortex	245	CC0-1.0	2026-12-27	main	Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluation, and c
+shopping agent	team-telnyx/ai	244	MIT	2026-12-26	main	Official one-stop shop for AI Agents and developers building with Telnyx.
+commerce protocol	Universal-Commerce-Protocol/samples	244	Apache-2.0	2026-12-15	main	Samples for UCP
+shopping agent	xianyu110/ecommerce-video-skills	226	MIT	2026-12-23	main	12 个电商短视频 Agent Skills：3秒钩子、卖点分镜、图生视频提示词、edge-tts 配音、字幕花字、ffmpeg 自动成片、抖音/TikTok Shop/视频号导出、直播切片、多语言配音、封面A/B · 
+shopping agent	Hash-7777/HashCortX	225	MIT	2026-12-26	main	A local-first AI workspace for Mac and Windows: chat with 22 providers or local models, HashGentic the coding 
+shopping agent	xjli360/sealeap-ecommerce-skills	211	MIT	2026-12-06	main	198 MIT-licensed Agent Skills for Shopify, Etsy, eBay, TikTok Shop, Walmart, Mercado Libre, OZON and Wayfair. 
+agentic commerce	omnimux-ai/omnimux-client	187	AGPL-3.0	2026-12-27	main	Open-source local AI video studio & editor for e-commerce product videos, UGC ads & AI agent workflows (macOS/
+merchant agent	forter/trusted-agentic-commerce-protocol	179	MIT	2026-12-02	main	A secure authentication and data encryption protocol for AI agents, merchants and merchant vendors.
+agentic commerce	WangWeiqiang-UCAS/E-commerce-Smart-Agent	174	null	2026-12-14	main	基于 LangGraph 和 FastAPI 的电商 AI Agent 框架。从 RAG 知识库到复杂的退货业务流的智能客服系统。
+shopping agent	marcopesani/mcp-server-serper	172	MIT	2026-12-21	main	Serper MCP server: Google Search, Maps, Scholar, News, Images, Shopping and web scraping for Claude, Cursor, V
+checkout agent	abracadabra50/open-supermarkets	161	MIT	2026-12-24	main	CLI, MCP and Skills for the world's supermarkets. Search, compare, basket and checkout across 9 providers in 6
+agentic commerce	agentcommercekit/ack	157	MIT	2026-12-26	main	The Agent Commerce Kit (ACK)
+agentic commerce	KaelLee335/enterprise-support-agent-v2	150	MIT	2026-12-07	main	Full-stack Python agent for e-commerce after-sales: FastAPI, PostgreSQL + pgvector, LangChain/LangGraph, RAG, 
+ecommerce agent	kangise/ecommerce-ai-skills	146	CC0-1.0	2026-12-21	main	Cross-border e-commerce AI knowledge base, read by people and installed by agents: 69 trilingual guides, 878 p
+checkout agent	nazmijavier/uistacks	144	MIT	2026-12-23	main	Animated React components for AI agents, dashboards and checkout. Free set, MIT. Tailwind CSS + Motion.
+commerce protocol	sthamann/awesome-agentic-commerce	130	CC0-1.0	2026-12-27	main	Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, payment providers, ope
+shopping agent	NVIDIA-AI-Blueprints/retail-shopping-assistant	117	Apache-2.0	2026-12-11	main	The Retail Shopping Assistant is an AI-powered blueprint that provides a comprehensive interface for an intell
+ecommerce agent	dlazy-ai/ecommerce-skills	116	MIT	2026-12-21	main	面向电商视觉生产的 Agent 技能库：26 个可组合的 skill.md，覆盖平铺图 → 模特上身 → 裂变套图 → 详情页 → 主图视频 → 投前质检 → 平台合规校验。不锁后端，dLazy / OpenAI / G
+checkout agent	castacks/AirStack	103	BSD-3-Clause-Clear	2026-12-26	main	Agent-native framework for rapid sim-to-real deployment of embodied AI for field robotics. Closed-loop, one-to

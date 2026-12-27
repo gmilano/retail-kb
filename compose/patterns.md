@@ -11445,3 +11445,167 @@ tier — with no copyleft surprise reaching the client's proprietary code.
 🔑 **Every repo in steps 1–4 was fetched and normalised in pass 74, not read from a badge.** Four of them
 share the **identical fingerprint `56959050891f`** — four authors, four copyright lines, raw sizes spanning
 **1,061–1,163 B, one grant.**
+
+## Pattern P75-1 — "A normaliser adjudicates a FILE. A licence is a property of a PROJECT. Never publish the first as the second"
+
+**Where it came from.** Pass 74 nominated stripping the `YEAR:` residue from `grant_fingerprint.py`, on the
+ground that the gate's promise — *"what survives is the GRANT"* — is false for the R-package convention.
+**The patch was correct and the conclusion it invites is wrong.** Measured over the 1,418-body census:
+**9 bodies change fingerprint, 9 of 9 collapse to 0 B, and 9 of 9 of those repositories declare
+`License: MIT + file LICENSE` in `DESCRIPTION`.** Read as a repository verdict, the correct patch turns
+**9 correct MIT rows into 9 false "no grant" rows.**
+
+**The recipe.** Before publishing any licence cell, read **four** places, in this order, and **write down
+which one answered**:
+
+```
+1. the licence FILE on the MEASURED default branch   -> grant_fingerprint.py
+      odoo/odoo is `20.0`, frappe/* is `develop`, openfoodfacts/* is `develop`
+2. the PACKAGE MANIFEST                              -> DESCRIPTION | package.json |
+      R: `License: MIT + file LICENSE` is the CANONICAL form, not a defect
+                                                        pyproject.toml | Cargo.toml | composer.json
+3. a LICENSES/ DIRECTORY (REUSE)                     -> LICENSES/MIT.txt, .reuse/dep5
+      openfoodfacts/openfoodfacts-python's LICENSE is 16 B: the PATH `LICENSES/MIT.txt`
+4. any *-LICENSE.md BESIDE it                        -> ENTERPRISE-LICENSE.md
+      medusajs/medusa: present on `develop`, 404 on `main`
+```
+
+**Wire it.** `python3 -I compose/code/p75-year-residue/renorm.py fetched.tsv BODY_DIR` gives (1) at corpus
+scale under both normalisers; `compose/code/p75-year-residue/manifest_probe.sh` gives (2);
+`spelling_probe.sh` gives the spelling sweep and **will not find (3)**, which is the point.
+
+🔑 **The publishable rule:** a 0 B normalised grant is a statement that **this file** carries no grant. It
+is **never** a statement that the project is unlicensed, and this KB has published it as one.
+
+## Pattern P75-2 — "Bound the title regex, or it will delete the grant it was meant to skip"
+
+**Where it came from.** `IABTechLab/AAMP`'s `LICENSE` is 197 bytes of prose and the committed gate
+normalises it to **0 B**. The cause is `_TITLE`:
+
+```python
+_TITLE = re.compile(r'^\s*(?:#+\s*)?(?:>\s*)?(?:the\s+)?[a-z0-9 .\-]*licen[cs]e\b.*$', re.I)
+#                                                        ^^^^^^^^^^^^^^^^^ unbounded
+```
+
+Any line whose text **up to the word *license*** uses only letters, digits, spaces, dots and hyphens is
+deleted **entirely** — however long, and whatever it says afterwards.
+
+**Measured, 6 cases, `compose/code/p75-year-residue/title_defect.py`:**
+
+| Input | norm | |
+|---|---|---|
+| `This software is released under the MIT license.` | **0 B** | 🔴 a real one-line GRANT, deleted |
+| `Permission is granted to all, under this license.` | 49 B | kept — the **comma** is what saves it |
+| `This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 Unported License.` | **0 B** | 🔴 deleted |
+| `MIT License` | 0 B | ✅ the regex's actual job |
+
+**The fix, declared for pass 76 and deliberately NOT applied mid-pass:** cap the pre-`licen[cs]e` run (a
+title is short) **or** require the line to END within a few words of the title, and add the three failing
+cases above as **regression controls**. 🔑 **The generalisable form: a regex written to skip a HEADING must
+be bounded in LENGTH, because the only thing distinguishing a heading from a paragraph is that a heading is
+short.**
+
+## Pattern P75-3 — "A `128` at a guessed owner measures your guess. Search the NAME"
+
+**Where it came from.** Pass 74 recorded `74-D5`: a trade aggregator named `oms-erp`; `ls-remote` returned
+**128** and `search/repositories` returned zero items, so the repository was published as **non-existent**
+under the KB's own correct maxim *"a 404 is not a finding."* **The repository is real.**
+
+```sh
+# WRONG -- probes owners you invented; every 128 is a measurement of your invention
+for slug in oms-erp/oms-erp fjoms/oms-erp jmsmall/oms-erp; do
+    git ls-remote "https://github.com/$slug" HEAD >/dev/null 2>&1; echo "$? $slug"
+done                                       # 128, 128, 128  ->  "does not exist"
+
+# RIGHT -- ask for the NAME and let the index supply the owner
+gh api -X GET search/repositories -f q='oms-erp in:name' -f sort=stars \
+  --jq '.items[] | "\(.full_name)\t★\(.stargazers_count)\t\(.license.spdx_id)"'
+# FJ-OMS/oms-erp  ★1937  Apache-2.0      <- FIRST hit
+```
+
+**Then verify the three claims separately**, because the aggregator got one right and one wrong: existence
+(`ls-remote --symref` exit **0**, `ref: refs/heads/main`), licence (body fetched: **8,383 B ·
+`633e88218309`**, canonical Apache-2.0 — **the aggregator was RIGHT**), and stars (**1,937** measured
+against the aggregator's **354** — **wrong by 5.5×**). 🔑 **A source that is wrong about one field is not
+thereby wrong about the others, and the cheapest of the three to check is the one with legal consequences.**
+
+## Pattern P75-4 — "Read the second sentence: `checkout` is a homograph"
+
+**Where it came from.** `stencil-hq/ovnfs` (399★, MIT canonical 1,020 B) answered a `checkout agent` sweep
+query with a first sentence that reads like retail — *"Checkouts for agents"* — and a second that does not:
+*"isolated, copy-on-write views of any folder, a git repository or not… One daemon serves every checkout as
+a folder of a single mount: NFSv3 on macOS, FUSE on Linux."*
+
+**The gate, as a shell step rather than a warning:**
+
+```sh
+# After the sweep and BEFORE publication: read the README's first ~700 bytes of every row.
+curl -sS -L "https://raw.githubusercontent.com/$slug/$branch/README.md" | head -c 700
+# Reject on the SECOND sentence, not the description field.
+```
+
+**Retail's known homographs, collected across passes:** `checkout` (payment ⇄ version control / filesystem),
+`RMA` (returns ⇄ Rate-Monotonic Analysis ⇄ Remote Memory Access, pass 68), `cart`, `basket`, `POS`
+(point of sale ⇄ part of speech), `SKU`-adjacent `stock` (inventory ⇄ equities), `agent` itself (software
+agent ⇄ sales agent). 🔑 **Every one of them is a word retail shares with a *larger* software community, so
+the noise always outranks the signal by stars.**
+
+## Pattern P75-5 — "The labelled-generation stack: ship product content that says a machine made it"
+
+**Why this pattern exists now.** `intel/market.md` pass 75 measures one obligation in force across **five
+jurisdictions in three regions** — **"say when a machine made this"**: China since **September 2025**, India
+since **20 February 2026**, the EU's **AI Act Article 50** since **2 August 2026** (content-marking grace
+period expired **2 December 2026**), Australia's automated-decision disclosure from **10 December 2026**,
+and a Mexican bill written **specifically for e-commerce images**. Meanwhile the EU's **high-risk** duties
+moved out to **2 December 2027**. 🔴 **And this KB's own pass-75 agent tier added three MIT skill packs that
+generate commerce imagery and video and emit no provenance marker.** The gap between those two facts is the
+engagement.
+
+**The stack, every licence read at the bytes in pass 74 or 75:**
+
+```
+[ Saleor (BSD-3-Clause, 23,687*) | Medusa (MIT except audit/, auth-oidc/, rbac/ -- P75-6 mapped)
+  | open-mercato (MIT, 2,069*) ]                      <- commerce core, no copyleft into client code
+            |
+            v  generate listing content
+[ xjli360/sealeap-ecommerce-skills (MIT, 1,020 B, 211*)   -- Shopify/Etsy/eBay/TikTok ops
+  xianyu110/ecommerce-video-skills (MIT, 1,020 B, 226*)   -- short-form video
+  dlazy-ai/ecommerce-skills        (MIT, 1,020 B, 116*)   -- visual production
+  ziguishian/MxPage (MIT, 614*) | linbei0/EcomGen (MIT, 291*) ]
+            |
+            v  THE STEP NONE OF THEM SHIPS
+[ provenance + disclosure layer ]
+   - stamp every generated asset at creation, not at publication
+   - carry the marker through the PIM/catalogue write, or it is lost at the first re-encode
+   - surface a human-readable disclosure in the storefront template AND in the feed
+            |
+            v  expose to agents
+[ MCP server over catalogue/inventory/cart/order ]
+   + UCP (Apache-2.0) and ACP (Apache-2.0) -- protocol-neutral per Pattern 1
+   + Snaplii-Inc/agent-to-merchant-payments (Apache-2.0, 8,383 B, 807*) on the acquirer side
+```
+
+**Concrete wiring notes, from this pass's measurements:**
+
+1. **Stamp at creation.** The three skill packs are **prompt-layer**: they produce assets through whatever
+   model the agent is holding, so the only place a marker can be attached reliably is the pipeline step
+   that **receives** the asset. Put it in the tool that writes to the PIM, not in the prompt.
+2. **The catalogue write is where markers die.** Any resize, re-encode or CDN transform drops metadata that
+   is not explicitly preserved. Test the round trip **before** choosing a marker format.
+3. 🔴 **Do not build the disclosure on `omnimux-ai/omnimux-client` (AGPL-3.0, 187★) in a hosted
+   deployment** — §13 reaches the client (carried from pass 74).
+4. **Platform choice follows the audit requirement, not the feature list.** If the engagement has to show a
+   regulator *how* a listing was produced, **`saleor/saleor` (BSD-3)** carries no copyleft obligation into
+   the proprietary integration that holds the provenance records; **Medusa** is equally clean **except** the
+   three Enterprise directories, and **audit logging is one of them** — which is the exact capability an
+   Article 50 programme asks for. **Read that sentence twice before specifying Medusa for a compliance build.**
+5. **Before shipping, run the licence gate over the whole dependency closure**:
+   `python3 -I compose/code/p65-right-to-repair/grant_fingerprint.py --fingerprint <files>`, treat **any
+   normalised grant below 400 B as unresolved**, and then resolve it with the **four reads of
+   `Pattern P75-1`** — file, manifest, `LICENSES/` directory, sibling `*-LICENSE.md` — before recording it
+   as grant-less. ⚠️ **And know the gate's two measured defects while you use it**: it leaks `year:` into
+   the grant (`Pattern P75-1`) and its title regex deletes one-line referral grants (`Pattern P75-2`).
+
+🔑 **Every repository named in this pattern had its licence body fetched and normalised in pass 74 or 75 —
+none is cited from a badge.** Four of them share the identical fingerprint **`56959050891f`**: four authors,
+four copyright lines, **one grant**.

@@ -17291,3 +17291,245 @@ filed, mailed, opened as an issue or reported to any third party.
 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
 run or reported. Those are another industry's gates, and reporting them here would be reporting a command
 that was never run.
+
+## Market size — pass 75 addendum: the two North American figures are still two measurements, and the only number that moved this pass is a DATE
+
+**No new market-size instrument was obtained this pass.** The figures below are the ones the mandated sweep
+returned, and the sweep returned **pass 74's own figures almost verbatim** — see `## Citability & gaps —
+pass 75 addendum` for what that saturation means.
+
+| Figure | Value | Source grade |
+|---|---|---|
+| America AI-in-retail market, 2026 | **USD 6.43 bn** | market-research vendor (Mordor) — ⚠️ directional |
+| North America AI-in-retail market, 2026 | **USD 5.90 bn** | a second aggregator — ⚠️ **a different number for a differently-drawn region; the two are NOT the same measurement** |
+| AI platforms' share of US retail e-commerce sales, 2026 | **1.4 %** | eMarketer — 🔑 **the most specific and most citable figure in this file: a SHARE, not a market size** |
+| North American retailers using AI for marketing | **70 %** | consultancy survey — the most common use case named |
+| European consumers who have used AI to shop at least once | **56 %** | Deloitte — unchanged from pass 74 |
+| European retailers using AI for **autonomous decision-making** | **24 %** | TCS — unchanged from pass 74 |
+| APAC share of new global retail sales, next five years | **~two-thirds** | Deloitte, March 2026 — **a projection, not a measurement**; unchanged |
+| LATAM GenAI: implemented / earning measurable value | **38 % / 23 %** | unchanged from pass 74 |
+| Mexican consumers using AI assistants when shopping | **42 %**, from **15 %** a year earlier | Adyen — ⚠️ vendor survey, but **a dated year-on-year delta**, which is rarer and more useful than a level |
+| LATAM e-commerce platforms with critical technical/AI deficiencies | **80 %** | Google Cloud / R/GA Retail Garage 2026 — unchanged |
+
+🔑 **The one quantity that changed between pass 74 and pass 75 is not a market size. It is a compliance
+deadline, and it moved by sixteen months.** See EMEA below.
+
+## Opportunities by region — pass 75 (2026-12-27): the high-risk deadline moved out by 16 months, the LABELLING duty is already in force in every region, and two of this file's three regional gaps are paid
+
+### North America
+
+**Regulation — the status is STILL unresolved, second consecutive pass.** The mandated sweep returned the
+same three items pass 74 recorded — the **Great American Artificial Intelligence Act**, executive action
+under **America's AI Action Plan**, and **state-level bills** — and ⚠️ **again gave the status of none of
+them.** A market-research summary again lists data-privacy and AI-audit regulation as a growth restraint,
+this time quantified as a **−1.3 % impact on the CAGR forecast** — ⚠️ a vendor's own model, not an
+observation. 🔴 **No regulatory detail was obtained for Canada, in two passes.** **This region's instrument
+axis is the one that has not moved, and saying so is the finding.**
+
+**Adoption.** Generative AI leads and **agentic AI is still early**; **70 %** of North American retailers
+use AI for marketing — the most common use. One survey's own caution is worth more than its headline:
+retailers **may be overestimating meaningful impact**.
+
+**Players.** **Amazon, Walmart, Target**; **Amazon Ads** and **Walmart Connect** in retail media;
+**Salesforce Agentforce** named in this pass's results as an enterprise rollout.
+
+**Opportunity for a studio.** 🔑 **eMarketer's 1.4 % is the number to build the business case on, because
+it is a SHARE and it is small.** It says agent-mediated commerce in the US is **real and early** — which is
+exactly when protocol and feed work is cheap and defensible. The verified, reachable pieces remain
+**`anthropics/commerce-agents`** (Apache-2.0) and **`Shopify/ucp-cli`** (MIT), and this pass adds
+**`Snaplii-Inc/agent-to-merchant-payments`** (Apache-2.0, 807★, body read) on the merchant-acquirer side.
+🔴 **Do not build on `visa/trusted-agent-protocol`: it is NOT open source.**
+
+### EMEA
+
+🥇🥇 **THE DATE MOVED, AND IT IS THE DATE EVERY RETAIL AI PROGRAMME IN EUROPE WAS PLANNED AROUND.**
+Pass 74 recorded, correctly for what it had read, that *"the EU AI Act begins enforcing key provisions on
+2 August 2026"* and called EMEA **the only region with a date in force**. The **Digital Omnibus on AI**
+changed that date:
+
+| Obligation | Pass 74 recorded | Measured this pass |
+|---|---|---|
+| **Annex III high-risk** (stand-alone systems) | 2 August 2026 | 🔴 **2 December 2027** |
+| **Annex I high-risk** (AI embedded in regulated products) | — | **2 August 2028** |
+| **Article 50 transparency** (AI-generated / manipulated content) | August 2026 | ✅ **NOT delayed — applies since 2 August 2026** |
+| Content-marking grace period | — | **2 December 2026** (i.e. **already passed**) |
+| National regulatory sandboxes | — | 2 August 2027 |
+
+**Legislative trail, as reported:** provisional co-legislator deal **7 May 2026**; Parliament approved
+**16 June 2026**; Council final approval **29 June 2026**; published in the Official Journal **24 July 2026**
+as **Regulation (EU) 2026/1744**, **in force 27 July 2026**. ⚠️ **ALL OF THIS IS LAW-FIRM AND TRADE
+COMMENTARY. The Official Journal text was NOT read** (`66-R9`), and the sources disagree on minor dates;
+the regulation number and OJ date are **single-sourced** and are flagged as such.
+
+🔑 **The consequence for a retail engagement is the opposite of relief.** The obligations that moved out by
+**sixteen months** are the ones a retailer would have needed a conformity-assessment programme for. The
+obligation that **did not move** — Article 50 transparency on AI-generated content — is the one that
+touches **product imagery, listing copy and synthetic models**, which is precisely what retail AI is
+actually shipping. **The deadline that slipped is the one everyone planned for; the one in force is the one
+nobody built for.**
+
+**Opportunity for a studio.** **Provenance and labelling on generated commerce content, now** — and the
+decision-support-with-an-audit-trail build becomes a **2027** programme rather than a Q3-2026 scramble.
+**BSD-3-Clause `saleor/saleor` (23,687★) remains the cleanest large platform to carry it**, and `75-P6`
+now makes **`medusajs/medusa`** safely scopeable: MIT except `audit/`, `auth-oidc/` and `rbac/`.
+
+### APAC
+
+🥇 **`74-G6` PAID — the country-by-country axis pass 74 could not obtain.** Four jurisdictions, and **they
+are not on one timeline**:
+
+| Jurisdiction | Instrument | State |
+|---|---|---|
+| **China** | mandatory **labelling of AI-generated content** | **in force since September 2025** |
+| **China** | amended **Cybersecurity Law**, with an AI clause; penalties to **RMB 10 m** | **in force 1 January 2026** |
+| **China** | Network Data Security Risk Assessment Measures | **took effect 20 August 2026** |
+| **India** | **IT Rules** amendments: platforms must label *"synthetically generated information"* | **in force 20 February 2026** |
+| **India** | substantive data-protection obligations | **deferred to May 2027** |
+| **Japan** | **AI Promotion Act** (light-touch, **no penalties**) | passed May 2025 |
+| **Australia** | no dedicated AI statute; **automated-decision disclosure duty** under the Privacy Act | **commences 10 December 2026** — **already in force** |
+| **Singapore** | voluntary, accountability-based governance | unchanged |
+
+⚠️ **Explicitly written down:** the sweep returned **no retail- or e-commerce-SPECIFIC AI rule for any of
+China, Japan, India or Australia.** Every instrument above is **general**, and its reach into retail is an
+inference — a well-founded one for content labelling, a weaker one elsewhere. **An informed gap, not
+coverage.**
+
+**Scale and players.** Deloitte's **~two-thirds of new global retail sales over five years** stands,
+unchanged and still a projection. **Alibaba, Lazada** and super-apps such as **Grab** remain the named
+agentic-commerce leaders; KPMG adds **AI-based loss prevention** in Singapore as an operational driver and
+names **fragmented omnichannel data** and a **talent gap** as limits.
+
+**Opportunity for a studio.** 🔑 **APAC is where the labelling duty is OLDEST** — China has been labelling
+since September 2025, more than a year before the EU's grace period expired. A build that treats
+**AI-content provenance as a first-class feature rather than a compliance bolt-on** is the regionally
+differentiated engagement, and it is the same build EMEA now needs under Article 50. **Checkout control
+remains the stated adoption constraint** (Adyen, Hong Kong), which is a UI-and-protocol problem.
+
+### LATAM
+
+**Brazil — pass 74's unconfirmed vote is CORROBORATED, and the merits vote did NOT happen.** The
+**16 December 2026** urgency approval on **PL 2338/2023** — **298 votes to 154** — is confirmed by a second
+source this pass, closing pass 74's explicit reservation. 🔴 **And the bill did not advance past it:** the
+Chamber's own news service reported the vote **postponed to 21 December** with recess from **23 December**;
+a legislative monitor records the **rapporteur's opinion as not filed**, the official status still reading
+*"awaiting the rapporteur's report"*; and industry requests for **15 days between the opinion and the vote**
+would push a floor vote past **1 February 2027**. **The Senate approved its text on 10 December 2024; if
+the Chamber alters it, it returns to the Senate.** 🔴 **It is still not law**, and **as of this pass Brazil
+has no AI statute in force** — the **LGPD** applies, its regulator renamed **Agência Nacional de Proteção
+de Dados** in February 2026.
+
+🥇 **Mexico — `74-G5` PAID. Two searches returned nothing last pass; a search in Spanish returned a
+structured answer.**
+
+- 🔴 **There is NO general AI law in force.** Senate initiatives exist and none has passed: a **constitutional
+  reform of Article 73** filed **3 February 2026** (Sen. Saúl Monreal), and a Senate AI-Commission text with
+  a **three-tier risk classification**. One source reports the ordinary session closed without it reaching
+  the floor and expects debate to run through **2027**.
+- **A federal AI STRATEGY — not a law — was adopted on 1 April 2026** by the **Agencia de Transformación
+  Digital y Telecomunicaciones**.
+- 🥇 **The one instrument aimed directly at retail:** an initiative in the **Chamber of Deputies** to amend
+  the **Ley Federal de Protección al Consumidor** so that online providers must **expressly flag
+  AI-generated images**. **Referred to the Comisión de Economía, Comercio y Competitividad.** ⚠️ **Status
+  after referral unknown — `75-G6`.**
+- **What actually applies today** to a Mexican e-commerce deployment: the **LFPDPPP** (personal data,
+  including data used to train models), **PROFECO** consumer-protection rules, copyright law, and the
+  Código Civil Federal / Código de Comercio for electronic contracting.
+- ⚠️ **AMITI has warned that a new AI law could complicate the T-MEC review** — a trade-association position,
+  recorded as such.
+
+**Adoption.** Unchanged and still the sharpest pair of numbers in this file: **42 % of Mexican consumers use
+AI assistants when shopping, against 15 % a year earlier**, while **80 % of major LATAM e-commerce platforms
+show critical technical and AI deficiencies**, and **38 % implemented / 23 % earning** across the region.
+
+**Opportunity for a studio.** 🔑 **Mexico's labelling initiative points at the same build as EMEA's
+Article 50 and China's 2025 rule — and it is the ONLY instrument in this file written specifically for
+e-commerce.** A studio that builds **generated-content provenance into a replatform** is serving three
+regions with one piece of engineering, and in Mexico it is serving the exact text of a pending bill.
+**MIT `open-mercato/open-mercato` (2,069★) and BSD-3-Clause `saleor/saleor` carry no copyleft obligation
+into a client's proprietary integration.** ⚠️ **Brazilian deployments should assume PL 2338's risk-tier
+structure arrives within the engagement's lifetime and must NOT assume its text is final — the merits vote
+has not happened and the text can still change in either chamber.**
+
+## Pass 75 (2026-12-27) — cross-region reading
+
+🥇🥇 **ONE OBLIGATION IS IN FORCE IN ALL FOUR REGIONS, AND IT IS NOT THE ONE ANYBODY PREPARED FOR.**
+
+| Region | The in-force duty that reaches retail | Since |
+|---|---|---|
+| APAC (China) | labelling of AI-generated content | **September 2025** |
+| APAC (India) | labelling of *"synthetically generated information"* | **20 February 2026** |
+| EMEA | **AI Act Article 50** transparency — content marking grace period expired | **2 August 2026** / **2 December 2026** |
+| APAC (Australia) | automated-decision disclosure under the Privacy Act | **10 December 2026** |
+| LATAM (Mexico) | AI-generated **image** labelling in e-commerce — **bill, in committee** | pending |
+| North America | — 🔴 **nothing with a confirmed status, two passes running** | — |
+
+🔑 **The reading:** the **high-risk** conformity duties — the ones with conformity assessments, technical
+files and notified bodies — **just moved sixteen months out in the EU**, and were never in force elsewhere.
+The duty that **is** in force, in five jurisdictions across three regions, is **"say when a machine made
+this."** And it lands on exactly what retail AI ships most of: **product imagery, listing copy and
+synthetic models**.
+
+🔴 **The uncomfortable corollary, because this KB publishes both halves:** this pass's own agent tier added
+**three MIT skill packs whose entire purpose is generating commerce imagery and short-form video**
+(`xianyu110/ecommerce-video-skills`, `dlazy-ai/ecommerce-skills`, `xjli360/sealeap-ecommerce-skills`).
+**None of them emits a provenance marker.** The supply of generation tooling is growing in the same quarter
+the labelling duty came into force in a fifth jurisdiction, and **the gap between them is a studio's
+engagement.**
+
+⚠️ **North America is the outlier and the gap is genuine, not a search failure:** two passes, two sweeps,
+and **no confirmed status for any named US federal instrument**. A North American engagement cannot be
+planned around a date, because this file does not have one. **That is written down rather than filled
+with a plausible one.** (`#324`)
+
+## Citability & gaps — pass 75 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every licence fact in this pass.** 1,418 bodies re-fetched and **1,418 of 1,418 md5 sums match the
+  value pass 73 stored**; every new row's licence body fetched and normalised on the measured default
+  branch; existence by `ls-remote` exit code.
+- **`medusajs/medusa`'s Enterprise carve-out = three directories** (`packages/modules/audit/`,
+  `packages/modules/providers/auth-oidc/`, `packages/modules/rbac/`) — read from the file at `develop`.
+- **`FJ-OMS/oms-erp` exists**: 1,937★, Apache-2.0 canonical (8,383 B · `633e88218309`), pushed 2025-12-24.
+- **9 of 9 R-package repositories declare `License: MIT + file LICENSE` in `DESCRIPTION`.**
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- **Regulation (EU) 2026/1744, its Official Journal date and the 7 May / 16 June / 29 June legislative
+  dates** — law-firm and trade commentary only; **the OJ text was not read**, and sources disagree on
+  details. The **direction** (Annex III high-risk → 2 December 2027, Article 50 **not** delayed) is
+  multi-sourced; **the specific numbers are not.**
+- **Every market-size figure above**, and every adoption percentage: vendor and consultancy surveys with
+  non-comparable instruments.
+- **Mexico's and Brazil's bill statuses** — secondary sources; neither the Gaceta del Senado, the Diario
+  Oficial nor the Câmara's own tramitação page was fetched.
+- **Deloitte's two-thirds APAC projection** — a projection.
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **`75-G6` — the status of Mexico's e-commerce AI-labelling initiative after committee referral.**
+- 🔴 **No Canadian regulatory detail, two passes running.** No US federal instrument status, two passes.
+- 🔴 **No retail-SPECIFIC AI rule found for China, Japan, India or Australia** — the instruments are general
+  and their reach into retail is an inference.
+- 🔴 **`75-G7` — the EU Official Journal text is unread**; `WebFetch` remains unavailable for non-GitHub
+  hosts on this session.
+- ⚠️ **The mandated regional web sweep returned pass 74's own figures** — 56 %/24 %, two-thirds, 42 %/15 %,
+  80 %, 38 %/23 % all came back unchanged. **The four mandated regional queries are SATURATED; the three
+  results this pass actually added came from queries it chose itself** — one in **Portuguese**, one in
+  **Spanish**, and one naming four APAC countries explicitly. 🔑 **The mandated sweep is now a control, not
+  a source: it tells you the ground has not moved, which is worth running and is not worth quoting.**
+
+### 🔧 Hygiene of this pass
+
+✅ **Zero outward actions — 43rd consecutive pass.** `152-R0` **DECLINED a 43rd time**, recorded as a refusal
+and not an oversight — **including on a repository whose licence file invites readers to contact its owner
+for permission (its address is deliberately not reproduced here), a repository whose entire licence is the
+word `foobar`, a CC0 missing part of its own waiver text, and two repositories this KB had published as
+granting nothing.** Nothing was filed, mailed, opened as an issue or reported to any third party.
+
+🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+run or reported. Those are another industry's gates, and reporting them here would be reporting a command
+that was never run.
+
+🔴 **`gmilano/retail-kb` still ships NO licence file for its own table rows — thirty passes old.** Reported
+again, unfixed again; publishing one is an operator decision, not this session's to take.

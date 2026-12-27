@@ -10,6 +10,78 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 75: the infrastructure tier at the grant — an ERP this KB published as non-existent is 1,937★ and Apache-2.0, a platform carve-out mapped to three directories, and a gate that deletes paragraphs
+
+**Infrastructure, protocol and platform tier.** Every licence fetched and normalised this pass on the
+**measured default branch** — which is `master`, `develop`, `20.0` or `main`, measured and not assumed.
+⚠️ **`gh api repos/{slug}` is 403 on this session (24th consecutive pass)**; stars and push dates come from
+`gh api search/repositories`, existence from `git ls-remote --symref` **exit code read on its own line**.
+
+| Layer | Repo | License **(read)** | ★ | Branch | Normalised grant |
+|---|---|---|---|---|---|
+| OMS/WMS/finance middle platform | [FJ-OMS/oms-erp](https://github.com/FJ-OMS/oms-erp) | **Apache-2.0** canonical | **1,937** | `main` *(also resolves `master`)* | **8,383 B** · `633e88218309` |
+| Platform — headless, carve-out **MAPPED** | [medusajs/medusa](https://github.com/medusajs/medusa) | **MIT** core + Enterprise over **3 named directories** | 37,935 | **`develop`** | carve-out file 3,520 B · sha256 `f7f84d2626d7` |
+| Protocol — reference impl | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** canonical | — | `main` | **8,383 B** · `e065c33824ef` |
+| Payment rail — agent → merchant | [Snaplii-Inc/agent-to-merchant-payments](https://github.com/Snaplii-Inc/agent-to-merchant-payments) | **Apache-2.0** canonical | 807 | `main` | **8,383 B** · `633e88218309` |
+| Grocery catalogue + MCP | [abracadabra50/open-supermarkets](https://github.com/abracadabra50/open-supermarkets) | **MIT** canonical | 161 | `main` | 1,020 B · `56959050891f` |
+| Data/reference — REUSE convention | [openfoodfacts/openfoodfacts-python](https://github.com/openfoodfacts/openfoodfacts-python) | **MIT** at **`LICENSES/MIT.txt`** | — | `develop` | **1,096 B** · `35bb05518f59` |
+| POS | [Blair2004/NexoPOS](https://github.com/Blair2004/NexoPOS) | **GPL-3.0** canonical, body read | 1,325 | **`master`** | **29,003 B** · `96565667858d` |
+
+### 🥇🥇 `74-D5` REVERSED — the "phantom" is real, permissive, and a year stale
+
+Pass 74 published `oms-erp` as a repository that does not exist, after probing **five owners it invented**
+and reading a `128` as non-existence. Re-probed this pass: **exit 128** at all five invented owners,
+**exit 0** at **`FJ-OMS/oms-erp`** (`ref: refs/heads/main`, HEAD `34d8852bc51a`), and a **name** search
+(`q='oms-erp in:name' sort=stars`) returns it as the **FIRST** hit. **1,937★ · 367 forks · badge
+`Apache-2.0` · licence body read on `main` AND `master`: 11,357 B → 8,383 B normalised · `633e88218309`,
+canonical Apache-2.0.** 🔴 **Last push 2025-12-24 — over a year old.** ⚠️ **The aggregator said 354★
+(wrong by 5.5×) and `Apache-2.0` (right): both halves needed checking separately.** ⇒ `Pattern P75-3`.
+
+### 🥇 `74-G3` PAID — Medusa's Enterprise carve-out is exactly three directories
+
+`ENTERPRISE-LICENSE.md` is **200 on `develop`** and **404 on `main`** and on five other spellings. It names
+`packages/modules/audit/` (`@medusajs/audit`), `packages/modules/providers/auth-oidc/`
+(`@medusajs/auth-oidc`) and `packages/modules/rbac/` (`@medusajs/rbac`) — **and no other path.**
+**Everything else in the 37,935★ repository is MIT.** 🔴 **Audit logging, enterprise SSO and RBAC are the
+first three asks of an enterprise retail engagement**, so the carve-out is the compliance surface, not a
+peripheral.
+
+### 🥇🥇 `75-D2` — the committed grant gate deletes PROSE PARAGRAPHS, and the 0 B class is contaminated
+
+`_TITLE` in `compose/code/p65-right-to-repair/grant_fingerprint.py` is **unbounded in length**: any line
+whose text up to the word *license* uses only letters, digits, spaces, dots and hyphens is dropped
+**entirely**. Measured on 6 control cases, **3 show a whole paragraph deleted** — including
+`This software is released under the MIT license.` → **0 B**, i.e. **a real grant reported as no grant.**
+🔑 **Every "0 B — no grant" verdict this KB has published may be a licence that grants BY REFERENCE in one
+line.** Not patched this pass: the seal's probe set covered `year:` only, and a second unsealed edit to the
+measurer would have moved the denominator under the measurement. **Nomination 2 for pass 76.** ⇒
+`Pattern P75-2`.
+
+### The reproduction figure, at 64× pass 74's scale
+
+**1,418 of 1,418 bodies re-fetched** at the exact `slug/branch/path` the committed census recorded, in
+**24 seconds**, with **1,418 of 1,418 md5 sums matching the value pass 73 stored** — **zero bodies changed,
+zero fetch failures.** And a **verbatim copy** of the committed normaliser reproduces pass 73's stored
+`norm_len` **and** `fingerprint12` for **1,418 of 1,418** rows, which is what makes the patched/unpatched
+comparison attributable to one line of regex and nothing else.
+
+### 🪦 Gaps reproduced, with the probe set printed
+
+- 🔴 **`72-G4`, FOURTH pass:** the NVIDIA blueprint's `LICENSE` is canonical Apache-2.0 (11,348 B raw /
+  **8,383 B** normalised) and **`data/LICENSE`, `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md` and
+  `NOTICE` are all 404.** The sample-data terms are not in the repository under any licence filename probed.
+- 🔴 **`73-G8`, THIRD pass:** the UCP conformance suite's **979 tests** are a **count**, not **coverage**.
+- 🔴 **`75-G3`:** the **`LICENSES/` directory convention is UNPROBED** across the 1,418-body corpus — **1 of
+  1**, found by accident.
+- ⚠️ **`73-G3`, SIXTH pass:** `vendure-ecommerce/vendure`'s stars and push date remain **UNREAD** (422 to
+  `repo:`, live on `ls-remote`). **A dash, not a number from memory.**
+- ⚠️ **`apache/ofbiz`'s GitHub push date still reads 2020-04-27** — a property of the **mirror**; the
+  project develops on Apache infrastructure, and its cadence there was **not** checked this pass either.
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180`
+  was run or reported.
+
+---
+
 ## 2026-12-27 — pass 74: `73-G5` closed by two reads instead of seventeen — Anthropic and NVIDIA differ by one pair of brackets, and two of retail's three biggest platforms ship a `NOASSERTION` badge
 
 **Infrastructure, protocol and platform tier**, every licence fetched and normalised this pass on the

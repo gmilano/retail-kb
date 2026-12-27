@@ -5592,3 +5592,69 @@ be quoted as *"there is only one narrowed grant in retail."*
   pass (**422** to `repo:`, live on `ls-remote`). **A dash, not a number from memory.**
 - 🔴 **`73-G9` PAID IN THE ROWS AT LAST:** `visa/trusted-agent-protocol` **is not open source**, and this
   pass says so in every file that carries it rather than only in the trends prose.
+
+## Added 2026-12-27 (pass 75) — the agent tier at the GRANT, plus the repository pass 74 published as a phantom and the "checkout agent" that mounts a filesystem
+
+**Every licence below was FETCHED and NORMALISED this pass on the MEASURED default branch**
+(`compose/code/p75-year-residue/verify_new.sh`), never read from a badge. Existence by
+`git ls-remote --symref` **exit code read on its own line**; ⚠️ **`curl -sI` is 403 for every GitHub URL on
+this session and was deliberately not used.** **41 repositories cleared the sweep bar** (≥ 100★, pushed
+within 30 days); **16 are not already published at `71f9c4d`**, gated against **1,869** published slugs by
+the committed `p71-sharded-farm/slugs_at_ref.sh`; **6 are genuinely commerce** — `75-P7` **HIT exactly at
+its bar of 6**.
+
+| Agent / Engine | Repo | License **(body read)** | ★ | Push | Normalised grant | What it does |
+|---|---|---|---|---|---|---|
+| Filtmall Shopping Skill | [filtalgo/Filtmall-Shopping-Skill](https://github.com/filtalgo/Filtmall-Shopping-Skill) | **Apache-2.0** canonical, in `LICENSE.txt` | 1,282 | 2026-12-27 | **8,383 B** · `633e88218309` | Agent-native shopping skill aimed at verifiable same-product price comparison. The highest-starred genuinely-new commerce agent this pass. |
+| Agent-to-merchant payments | [Snaplii-Inc/agent-to-merchant-payments](https://github.com/Snaplii-Inc/agent-to-merchant-payments) | **Apache-2.0** canonical | 807 | 2026-12-23 | **8,383 B** · `633e88218309` | A payment rail for agent-initiated purchases — the same problem AP2 and x402 address, from a merchant-acquirer angle. Used in this pass as the canonical Apache-2.0 reference body. |
+| Sealeap e-commerce skills | [xjli360/sealeap-ecommerce-skills](https://github.com/xjli360/sealeap-ecommerce-skills) | **MIT** canonical | 211 | 2026-12-06 | 1,020 B · `56959050891f` | 198 agent skills for Shopify, Etsy, eBay and TikTok Shop. A marketplace-operations skill pack, not an engine. |
+| E-commerce video skills | [xianyu110/ecommerce-video-skills](https://github.com/xianyu110/ecommerce-video-skills) | **MIT** canonical | 226 | 2026-12-23 | 1,020 B · `56959050891f` | 12 short-video commerce skills (hook, selling points, script). Chinese-language; the listing-content layer for social commerce. |
+| E-commerce visual skills | [dlazy-ai/ecommerce-skills](https://github.com/dlazy-ai/ecommerce-skills) | **MIT** canonical | 116 | 2026-12-21 | 1,020 B · `56959050891f` | 26 composable skills for e-commerce visual production. Pairs with the row above; both are prompt-layer, not code-layer. |
+| Open Supermarkets | [abracadabra50/open-supermarkets](https://github.com/abracadabra50/open-supermarkets) | **MIT** canonical | 161 | 2026-12-24 | 1,020 B · `56959050891f` | CLI, **MCP server** and skills for supermarket catalogues and search. The only new row that is grocery-specific, and the only one exposing a typed tool surface. |
+| OMS / omni-channel ERP | [FJ-OMS/oms-erp](https://github.com/FJ-OMS/oms-erp) | **Apache-2.0** canonical, read on `main` **and** `master` | **1,937** | 🔴 **2025-12-24** | **8,383 B** · `633e88218309` | Java order-management + WMS + SAP-finance middle platform for omni-channel retail. 🥇 **This is the repository pass 74 published as a phantom (`74-D5`) after probing five GUESSED owners.** It exists, it is permissive — **and its last push is over a year old.** |
+| Desktop web-action agent | [WeWorker/WeWorker](https://github.com/WeWorker/WeWorker) | ⚠️ **Apache-2.0 VARIANT** — 127 normalised bytes and 18 edits from canonical | 1,150 | 2026-12-25 | ⚠️ **8,256 B** · `fe9ed232d394` | Desktop agent that takes real actions on websites, so it reaches storefronts that expose no API. **Published with the licence caveat attached**: two inserted articles in §1, one synonym in §4(d), and a trimmed APPENDIX — see `intel/trends.md` pass 75 §9. **No edit observed narrows the grant; whether §4(d)'s change alters a term is not adjudicated here.** |
+
+### 🔴 Named here and NOT published as retail agents
+
+- 🥇 **`stencil-hq/ovnfs` (399★, MIT canonical 1,020 B) — the homograph of this pass.** It answered a
+  `checkout agent` query with *"Checkouts for agents"*; the next sentence of its README is *"isolated,
+  copy-on-write views of any folder, a git repository or not… NFSv3 on macOS, FUSE on Linux."*
+  **`checkout` is a homograph between retail and version control.** A studio shortlisting on the first
+  sentence would ship a filesystem.
+- `castacks/AirStack` (103★, `BSD-3-Clause-Clear`, 1,493 B normalised) — robotics sim-to-real, matched on
+  *"agent-native"*. Not commerce.
+- Three general agent catalogues, **named but not published as agents**, because a curated list is not an
+  agent and a star count is not relevance: `ashishpatel26/500-AI-Agents-Projects` (41,499★, MIT canonical) ·
+  `AgriciDaniel/claude-seo` (37,066★, MIT canonical) · `0xNyk/awesome-agent-cortex` (245★, **CC0-1.0,
+  6,094 B** — see `intel/trends.md` pass 75 §10, where it closes `74-G2`).
+- `team-telnyx/ai` (244★) · `Hash-7777/HashCortX` (225★) · `marcopesani/mcp-server-serper` (172★) ·
+  `nazmijavier/uistacks` (144★) — general agent/dev tooling, all MIT canonical, none commerce-specific.
+
+### 🪦 Corrections this pass makes to rows published in earlier passes
+
+- 🔴 **`75-D5` — pass 74's `jherbykyle/textileCrystR` row calls its `LICENSE` *"a 52 B template stub… an
+  unfilled field."*** **It is a FILLED field, filled exactly as CRAN requires.** The R convention writes
+  `YEAR:` / `COPYRIGHT HOLDER:` **by mandate**, and declares the grant in `DESCRIPTION` as
+  `License: MIT + file LICENSE`. **Probed this pass: 9 of 9 R repositories return HTTP 200 on `DESCRIPTION`
+  and all nine read `MIT + file LICENSE`** — `textileCrystR` and `Reyanda/uknpm` included.
+- 🔴 **`74-G1` is REFUTED.** Those two repositories were published as granting *"NOTHING, anywhere this pass
+  could reach."* This pass reproduced the 404 across **24** licence spellings and then found the grant
+  declaration in a file that is not named like a licence. **The absence was a property of the probe's
+  vocabulary.**
+- ⚠️ **`74-D5` is REVERSED** (`75-D3`): see the `FJ-OMS/oms-erp` row above. The aggregator's **star count
+  was wrong by 5.5×** and its **licence was right** — both halves needed checking separately.
+
+### 🪦 Declared gaps of this pass, carried forward
+
+- 🔴 **`75-G3` — the `LICENSES/` directory convention is UNPROBED** across this KB's 1,418-body corpus.
+  Found by accident on `openfoodfacts/openfoodfacts-python`, whose entire `LICENSE` is the 16-byte string
+  `LICENSES/MIT.txt`; the real grant is **1,096 B at `LICENSES/MIT.txt`**, fingerprint `35bb05518f59`.
+  **1 of 1 probed. Prevalence unknown.**
+- 🔴 **`75-G4` — `WeWorker/WeWorker`'s §4(d) word substitution is characterised, not adjudicated.**
+- ⚠️ **`73-G3` — `vendure-ecommerce/vendure`'s stars and push date remain UNREAD**, **sixth** consecutive
+  pass (**422** to `repo:`, live on `ls-remote`). **A dash, not a number from memory.**
+- 🔴 **`72-G4` reproduced a FOURTH pass, now with the probe set printed:** the NVIDIA retail blueprint's
+  `LICENSE` is canonical Apache-2.0 (11,348 B raw / **8,383 B** normalised) and **`data/LICENSE`,
+  `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md` and `NOTICE` are all 404.** The sample-data terms are
+  not in the repository under any licence filename probed.
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`), carried into this pass's rows unchanged.
