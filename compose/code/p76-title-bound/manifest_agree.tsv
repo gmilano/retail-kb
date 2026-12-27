@@ -1,0 +1,91 @@
+slug	branch	manifest	declared	grant_norm	grant_fp	verdict
+AlexxIT/go2rtc	master	package.json	-	1020	56959050891f	MANIFEST-SILENT
+Automattic/woocommerce-services	trunk	package.json	GPL-2.0	13189	67c515600778	MANIFEST-DECLARES
+Accio-org/CommerceAgentBench	main	pyproject.toml	-	8383	633e88218309	MANIFEST-SILENT
+Alpha-Park/genpark-agentic-commerce-ofac-denied-party-sanctions-screener-skill	main	pyproject.toml	-	559	0326f6675abd	MANIFEST-SILENT
+Automattic/woocommerce-services	trunk	composer.json	-	13189	67c515600778	MANIFEST-SILENT
+CodeFormers-it/ksefnik	main	package.json	-	1020	56959050891f	MANIFEST-SILENT
+CatchTheTornado/open-agents-builder	main	package.json	-	1020	56959050891f	MANIFEST-SILENT
+ERPGulf/zatca_erpgulf	main	pyproject.toml	license = {file = "LICENSE"}	1020	56959050891f	MANIFEST-DECLARES
+GIScience/openrouteservice	main	package.json	-	29003	96565667858d	MANIFEST-SILENT
+HyVoid/landed-cost-calculator-excel	main	package.json	-	8383	633e88218309	MANIFEST-SILENT
+Junkz3/wrench-board	main	pyproject.toml	license = { file = "LICENSE" }	3077	92760d78a881	MANIFEST-DECLARES
+KhaledBinAmir/biometric_integration	develop	pyproject.toml	license = "MIT"	1020	56959050891f	MANIFEST-DECLARES
+LarrySnyder/stockpyl	main	pyproject.toml	-	1020	56959050891f	MANIFEST-SILENT
+MehmetHilmiEmel/fastucp	main	pyproject.toml	-	1020	56959050891f	MANIFEST-SILENT
+PrestaShop/PrestaShop	develop	composer.json	OSL-3.0	325	f6ad9985b600	MANIFEST-DECLARES
+SlateGitOrg/allergen-labeler	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+StephCastrof001/cli_plazavea1	master	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+Technika11y/allergen-validator	main	pyproject.toml	license = { text = "Apache-2.0" }	8394	d818fa2cc8b4	MANIFEST-DECLARES
+UKHomeOffice/explosives-precursors-poisons	master	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+USEPA/useeio-widgets	master	package.json	CC0-1.0	6021	f66e8f425d1a	MANIFEST-DECLARES
+aashishvashisht6/EasyPOS	develop	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+Universal-Commerce-Protocol/ucp	main	pyproject.toml	-	8383	633e88218309	MANIFEST-SILENT
+aashishvashisht6/EasyPOS	develop	pyproject.toml	-	1020	56959050891f	MANIFEST-SILENT
+afeld/sodapy	main	pyproject.toml	license = "MIT"	1020	56959050891f	MANIFEST-DECLARES
+appleJax/pawn-shopify	master	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+amphibian-dev/toad	master	pyproject.toml	license = {file = "LICENSE"}	1020	56959050891f	MANIFEST-DECLARES
+beikeshop/beikeshop	master	package.json	-	9638	0894f7ebd290	MANIFEST-SILENT
+amphibian-dev/toad	master	Cargo.toml	license = "MIT"	1020	56959050891f	MANIFEST-DECLARES
+artiso-ai/dppvalidator	main	pyproject.toml	license = { text = "MIT" }	1020	56959050891f	MANIFEST-DECLARES
+auroraextensions/simplereturns	master	composer.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+azaharizaman/nexus-tax	main	composer.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+beikeshop/beikeshop	master	composer.json	MIT	9638	0894f7ebd290	MANIFEST-DECLARES
+bogdanovich/renpho-mcp-server	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+brenobaptista/apr-service	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+budna-marketplace/recommerce	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+codeforboston/boston-liquor-license-tracker	main	package.json	ISC	1020	56959050891f	MANIFEST-DECLARES
+crafter-research/legalize-pe-engine	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+castorini/pyserini	master	pyproject.toml	license = "Apache-2.0"	7915	710892fee59d	MANIFEST-DECLARES
+cyanheads/sanctions-screening-mcp-server	main	package.json	Apache-2.0	8383	633e88218309	MANIFEST-DECLARES
+dequelabs/axe-core-npm	develop	package.json	MPL-2.0	11313	e479edd8e6b1	MANIFEST-DECLARES
+dbenaventep/sii-chile-cert	main	pyproject.toml	license = {text = "MIT"}	1020	56959050891f	MANIFEST-DECLARES
+dpfines/dpfines-app	main	package.json	-	29003	96565667858d	MANIFEST-SILENT
+dpfines/dpfines-app	main	composer.json	MIT	29003	96565667858d	MANIFEST-DECLARES
+evilbruce666/1c-odata-mcp	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+francodesystems/n8n-nodes-sourevo	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+google/meridian	main	pyproject.toml	license-files = ["LICENSE"]	8383	633e88218309	MANIFEST-DECLARES
+hmmhmmhm/daiso-mcp	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+harukiseller-droid/commerce-agent-bench	main	pyproject.toml	license = {text = "MIT"}	1020	56959050891f	MANIFEST-DECLARES
+iFurySt/open-computer-use	main	package.json	-	1020	56959050891f	MANIFEST-SILENT
+inventree/InvenTree	master	pyproject.toml	-	1020	56959050891f	MANIFEST-SILENT
+itlubber/scorecardpipeline	main	pyproject.toml	license = {text = "MIT"}	1020	56959050891f	MANIFEST-DECLARES
+jeffersongoncalves/laravel-quebec-minors	main	composer.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+kobotoolbox/kpi	main	package.json	AGPL-3.0	28311	364a67647352	MANIFEST-DECLARES
+kobotoolbox/kpi	main	pyproject.toml	-	28311	364a67647352	MANIFEST-SILENT
+lealhugui/node-dfe	master	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+manea/empcokit	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+maaz-asmat/ihm-material-declaration-tracker	main	pyproject.toml	license = { text = "MIT" }	1020	56959050891f	MANIFEST-DECLARES
+marcmarine/eprel-api-proxy	main	package.json	-	1020	56959050891f	MANIFEST-SILENT
+meilisearch/meilisearch	main	Cargo.toml	license = "MIT"	419	be96c7f319f7	MANIFEST-DECLARES
+mikel-brostrom/boxmot	master	pyproject.toml	license         = { text = "AGPL-3.0" }	28428	3f8e8da4b6e7	MANIFEST-DECLARES
+mledoze/countries	master	package.json	[{"type": "ODbL-1.0", "url": "https://op	20021	79733389b803	MANIFEST-DECLARES
+navapbc/ai-chatbot	main	package.json	-	7731	7dd02f19bb6d	MANIFEST-SILENT
+mr-tanta/ndpr-toolkit	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+mledoze/countries	master	composer.json	ODbL-1.0	20021	79733389b803	MANIFEST-DECLARES
+nutritionix/nutrition-label	master	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+nfephp-org/sped-nfe	master	composer.json	["LGPL-3.0-or-later", "GPL-3.0-or-later"	7293	856f345f37cc	MANIFEST-DECLARES
+oie-mines-paristech/lca_algebraic	main	pyproject.toml	license = { text = "BSD" }	1232	a63ef1112ebb	MANIFEST-DECLARES
+openboxes/openboxes	develop	package.json	EPL-1.0	11012	519cc1036870	MANIFEST-DECLARES
+openepcis/openepcis-dpp-ready	main	package.json	-	7919	ee4b6b473a44	MANIFEST-SILENT
+openforis/collect-earth-online	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+opensanctions/datapatch	main	pyproject.toml	license = { text = "MIT" }	1020	56959050891f	MANIFEST-DECLARES
+oxygensuite/digital-client-list	master	composer.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+pipe23-org/zk-age-verifier	main	pyproject.toml	license = "Apache-2.0"	8383	633e88218309	MANIFEST-DECLARES
+pymupdf/PyMuPDF	main	pyproject.toml	-	28310	2e544a95fb5a	MANIFEST-SILENT
+procivis/one-core	main	Cargo.toml	license      = "Apache-2.0"	8383	633e88218309	MANIFEST-DECLARES
+recommenders-team/recommenders	main	pyproject.toml	-	1019	d35ebc01e61c	MANIFEST-SILENT
+roboflow/supervision	develop	pyproject.toml	license = "MIT"	1020	56959050891f	MANIFEST-DECLARES
+routingpy/routingpy	master	pyproject.toml	license = { text = "Apache-2.0" }	8383	633e88218309	MANIFEST-DECLARES
+shipmindlabs/a11ytrail	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+slicedearth/breachgazette	main	pyproject.toml	license = { text = "MIT" }	1020	56959050891f	MANIFEST-DECLARES
+sodadata/soda-core	main	pyproject.toml	license = {text = "Proprietary"}	3458	f882374668b1	MANIFEST-DECLARES
+spruceid/isomdl	main	Cargo.toml	license = "Apache-2.0 OR MIT"	1020	56959050891f	MANIFEST-DECLARES
+tailwindlabs/headlessui	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+thereforejs/foodlabel	main	package.json	MIT	1020	56959050891f	MANIFEST-DECLARES
+uncefact/spec-untp	main	package.json	-	29003	96565667858d	MANIFEST-SILENT
+upsidelab/enthusiast	main	pyproject.toml	-	1020	56959050891f	MANIFEST-SILENT
+w3c/wcag	main	package.json	W3C	152	bdaf01556a8d	MANIFEST-DECLARES
+vidar808/OpenVehicleLab	main	pyproject.toml	license = "MIT"	1020	56959050891f	MANIFEST-DECLARES
+webofthings/epcis2.js	master	package.json	Apache-2.0	8383	633e88218309	MANIFEST-DECLARES
+wri/gfw	develop	package.json	MIT	941	2a8cb3df6509	MANIFEST-DECLARES

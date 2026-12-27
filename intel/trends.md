@@ -16311,3 +16311,270 @@ normaliser's file verdict as a project verdict; `in:readme` as a subject qualifi
 owner as a non-existence; a trade aggregator's star count (wrong by 5.5× beside a licence it got right); a
 control that prints to stdout when stdout is the data file; `checkout` as a retail word; a title regex with
 no length bound; and a `while read` loop's exit code as a verdict.
+
+---
+
+## Added 2026-12-27 (pass 76) — both gate patches landed: a title regex that had been deleting *"Grant of Copyright License"* from 287 Apache-2.0 bodies, a 2,012★ "MIT" storefront whose licence forbids selling it, and the fix for a bookkeeping rule that caused the collision it was written to prevent
+
+**Plane:** land `75-D2` and `74-P8` in the **committed** gate (`compose/code/p65-right-to-repair/grant_fingerprint.py`),
+with regression controls, and re-census. Pre-declared by pass 75 §12 as the 🥇🥇 headline debt; `76-P1` is
+that nomination's bar **transcribed verbatim**, so it could not be moved. Seal: `compose/predictions_pass76.md`,
+committed and **pushed** in its own commit (`1bc4ac6`) **before the first search of this pass**.
+
+### 1. 🥇🥇 `76-P1` HIT, EXACTLY AT ITS BAR — AND THE BAR NEEDED A BODY NO PASS HAD READ
+
+Sealed: *"bounding `_TITLE` moves at least 3 bodies OUT of the 0 B class in the 1,418-row census."*
+**Measured: exactly 3 of 8.**
+
+| slug | path | raw B | 0 B → |
+|---|---|---|---|
+| `IABTechLab/AAMP` | `LICENSE` | 197 | **195 B** |
+| `TomLent1/GHScrunch` | `LICENSE` | 92 | **91 B** |
+| **`konfidas/TTC`** | `LICENSE` | 199 | **161 B** |
+
+🔑 **`konfidas/TTC` is the one that matters.** §3.3 of this pass's seal established *before the probe* that
+only **2** of the three prose-referral shapes pass 75 hand-read are in the 0 B class at all —
+`dppa-as/dppa-digital-product-passport` normalises to **9 B, not 0 B**, because its CC BY 4.0 referral is a
+**URL** and a URL contains characters outside `[a-z0-9 .\-]`, so `_TITLE` never matched that line. **The bar
+of 3 therefore sat ONE ABOVE the observed floor of 2, not at it, and could not be met by the hand-read bodies
+alone.** It was met by a body nobody had read. **The bar was better than the justification its own author
+gave it.** **Noise series #341.**
+
+**Five bodies remain grant-less after both patches, NAMED (`72-D4`):**
+`NBrain-Studio/nbrain-gs1-pharma-supply-mena` (115 B), `gpRabie/pawnshop_management` (12 B),
+`pudo-attic/opensanctions-kyb-graph-old` (75 B), `shyampandey1104/erpnext-exim-export-import-customs` (51 B),
+`virbahu/returns-forecaster` (42 B).
+
+### 2. 🥇🥇 THE HEADLINE: A TITLE REGEX WAS DELETING THE CLAUSE THAT IS THE GRANT, IN 287 BODIES, FOR ELEVEN PASSES
+
+`76-P3` was **REFUTED by 23×** — and the refutation is the result. Sealed: *"bounding `_TITLE` changes the
+fingerprint of fewer than 25 of the 1,410 non-zero bodies."* **Measured: 583.** The slot assumed a narrow bug
+fix. **What the bound actually repaired:**
+
+| clause the unbounded `_TITLE` deleted | bodies | share of 583 |
+|---|---|---|
+| Apache-2.0 **"2. Grant of Copyright License"** | **287** | 49.2 % |
+| Apache-2.0 **"3. Grant of Patent License"** | **287** | 49.2 % |
+| Apache-2.0 `"AS IS" BASIS` disclaimer | 271 | 46.5 % |
+| Apache-2.0 *"may not use this file except in compliance"* | 270 | 46.3 % |
+| GPL operative `this License` clause | 182 | 31.2 % |
+| **lost ≥ 1 of the five** | **480** | **82.3 %** |
+
+**1,021 distinct lines, 18,876 deletions, and 148 bodies lost 70 or more lines each** — the entire operative
+body of Apache-2.0 or GPL-3.0. The gate's own docstring promises *"what survives is the GRANT and the warranty
+disclaimer."* **For 287 bodies it was deleting the clause headed *Grant of Copyright License*.** The mechanism
+is that `[a-z0-9 .\-]*` and `.*$` were **both** unbounded, so any line whose text up to the word
+*licence/license* used only letters, digits, spaces, dots and hyphens was dropped entirely — and the body of
+Apache-2.0 is full of such lines. ⇒ `Pattern P76-2`. **Noise series #342.**
+
+- 🔴 **`8,383 B` IS A DEFECT THIS KB PUBLISHED AS DATA.** Canonical Apache-2.0: **`633e88218309` @ 8,383 B**
+  pre-patch, **`406b7e107ef1` @ 9,713 B** post-patch — **1,330 bytes of grant text missing**. Pass 75
+  published *"11,348 B raw / 8,383 B normalised"* for the NVIDIA blueprint as a precise pair. **The raw
+  figure was right; the normalised one was the measurer printing its own bug.** **Noise series #343.**
+- 🔑 **169 of 254 published fingerprints (66.5 %) retired in one commit**; 595 of 1,418 bodies (42.0 %) moved;
+  the fingerprint **space** went 254 → 248. **The space barely moved and every point in it did.** **Noise series #344.**
+
+### 3. BOTH BOUNDS EARNED THEIR PLACE, AND THE ONE THE NOMINATION OFFERED AS OPTIONAL DID MOST OF THE WORK
+
+Pass 75 offered *"a length bound, **or** an anchor requiring the line to END within a few words of the title"*.
+**Measured, you need both:**
+
+| bound that rescued the line | rescues | share |
+|---|---|---|
+| **tail > 30 chars** after the title word | **12,346** | **65.4 %** |
+| prefix > 30 chars before it | 6,530 | 34.6 % |
+
+The prefix bound separates a title from a sentence — longest real title prefix catalogued here is
+`GNU AFFERO GENERAL PUBLIC ` (26), shortest prose prefix measured is
+`This software is released under the MIT ` (40), and **30 sits in that gap**. The tail bound catches the
+referral whose prefix is **short**: `See the LICENSE file in the root of this repository for the full license
+text.` has a prefix of **8**. **The prefix bound alone leaves that grant deleted.** **Noise series #345.**
+
+**Pass 75's own `title_defect.py`, unmodified, re-run against the patched gate: 3 of 6 defective cases →
+0 of 6.** The instrument that found the defect is the instrument that certifies the fix.
+
+### 4. `76-P2` HIT — AND THE TWO PATCHES INTERACT, WHICH A TWO-ARM TEST WOULD HAVE HIDDEN
+
+Sealed: the `year:` edit **in the committed gate** yields **exactly 17** bodies at 0 B. **Measured: 17** —
+pass 75's copy-measured figure reproduced by the landed patch. But: `orig` **8** → `year` **17** → `title`
+**5** → `both` **14**. **17 − 14 = 3**, and those three are precisely the bodies `year:` pushes to 0 B and the
+title bound rescues back. **A single before/after would have reported `8 → 14` and credited neither edit.**
+⇒ `Pattern P76-3`. **Noise series #346.**
+
+### 5. 🥇🥇 THE FLAGSHIP LICENCE FINDING: A 2,012★ STOREFRONT WHOSE MANIFEST SAYS MIT AND WHOSE LICENCE FORBIDS SELLING IT
+
+Found by paying pass 75's **nomination 2** — probe package manifests at scale, something this KB had **never**
+done.
+
+**`beikeshop/beikeshop`**, **2,012★**, pushed **2026-12-25**, an open-source e-commerce/storefront platform.
+`composer.json` declares **`MIT`**. GitHub's API reads **`NOASSERTION`**. `master/LICENSE` is **12,456 bytes**
+opening `版权说明:` — *Copyright Description* — assigning copyright to **成都光大网络科技有限公司**
+(Chengdu GuangDa Network Technology Co., Ltd.). **Clause 2 forbids any individual, unit or organisation from
+selling, leasing or profiting from the system or its derivatives as a commodity without the company's written
+permission.** Clause 3 makes removal of the notice subject to the company's authorisation.
+
+**Verified at the bytes: zero occurrences of `Permission is hereby granted`, `free of charge`,
+`without restriction`, `MIT` or `Apache`.**
+
+🔑 **The detection path is the finding.** No filename spelling set reaches it — the file is at the ordinary
+`LICENSE`. No badge reaches it — GitHub says `NOASSERTION`. **The manifest reaches it and is wrong in the
+dangerous direction**, and a manifest is read by **dependency resolvers and SBOM generators**, which do not
+discount it the way a human discounts a badge. ⇒ `Pattern P76-1`. **Noise series #347.**
+
+### 6. THE MANIFEST DISAGREES WITH THE GRANT FILE 14.3 % OF THE TIME
+
+Probed set: every 9th row of the committed census = **158 slugs**, 11 paths each. **31 slugs carry a manifest;
+90 manifest files; 66 declare a licence; 24 silent.** Of **49** single permissive declarations, **7 sit over a
+body that cannot be the licence named — 14.3 %.** Besides `beikeshop`: `dpfines/dpfines-app` (MIT →
+**GPL-3.0**, 35,149 B), **`mikel-brostrom/boxmot` (MIT → AGPL-3.0, 34,715 B)**, `meilisearch/meilisearch`
+(MIT → parts under **BUSL-1.1**), `castorini/pyserini` (Apache → 7,915 B, not canonical),
+`Technika11y/allergen-validator` (Apache → 8,394 B), `oie-mines-paristech/lca_algebraic` (BSD → 1,232 B),
+`wri/gfw` (MIT → 941 B).
+
+🔴 **`boxmot` is the one that would actually hurt a studio:** a `pyproject.toml` reading `MIT` over an
+**AGPL-3.0** body, in a computer-vision tracking library — the exact layer a shelf-detection or loss-prevention
+engagement sits on. **AGPL is the one licence that reaches a hosted service.** **Noise series #348.**
+
+✅ **And the counter-example corrects this KB's own method:** `spruceid/isomdl` declares `Apache-2.0 OR MIT`,
+has **no `LICENSE`** (404), and ships `LICENSE-APACHE` **and** `LICENSE-MIT`, both 200. The census recorded it
+from `LICENSE-MIT` and published **half of a dual grant**. **The manifest was right; the one-flat-file
+assumption was wrong.** ⇒ `Pattern P76-6`. **Noise series #349.**
+
+### 7. `76-P4` PARTIAL — the `LICENSES/` directory is not a singleton, and the prescribed probe is already stale
+
+**Found: `SAP-samples/aicore-multioutput-regression-restaurant-inspections`** — `LICENSES/Apache-2.0.txt`
+(11,357 B, 200) **and** `.reuse/dep5` (1,931 B, 200), a repository no pass had probed. But
+**`openfoodfacts/openfoodfacts-python` was not in the 158-slug sample** (the sample's openfoodfacts row is
+`noot-app/openfoodfacts-mcp-server`, a different repository), so the probed set holds **exactly 1** carrier —
+which **meets `76-P4`'s falsifier arithmetic** while answering its actual question (*is openfoodfacts a
+singleton?*) **NO**. **Scored PARTIAL. The falsifier's parenthetical contradicted its own arithmetic: that is
+`76-D1`, a defect of this pass's own seal.**
+
+🥇 **And the prescription is stale for the repository that generated it.** Re-probing
+`openfoodfacts/openfoodfacts-python` on `develop`: **`.reuse/dep5` is now 404; `REUSE.toml` is 200.** Pass 75
+prescribed `dep5` only. **Two known carriers, two mutually exclusive spellings, one each.** ⇒ `Pattern P76-5`.
+**Noise series #350.**
+
+### 8. `76-P7` HIT — fourteen new repositories, every licence body read
+
+14 of 14 exist (`git ls-remote` exit code on its own line), 14 of 14 carry a reachable grant file, 14 of 14
+permissive, against a bar of 5. Tabled in `agents/trending.md`. **`75-D4`'s constraint honoured** —
+`in:name,description` only — but 🔴 **it is necessary and not sufficient**: the two highest-starred "new" hits
+are still curation (`ashishpatel26/500-AI-Agents-Projects`, **41,500★**; `AgriciDaniel/claude-seo`,
+**37,074★**, an SEO skill), both matching on name and description alone. **Noise series #351.**
+
+🆕 **`inventory` RETIRED AS A RETAIL WORD, after `checkout`.** **8 of 10** hits on the shelf-stock query are
+**AI-agent inventories** — registries of which agents run in an enterprise — and none is retail.
+⇒ `Pattern P76-4`. **Noise series #352.**
+
+### 9. `76-P6` HIT — EMEA's duty is in force, LATAM's nearest date is a vote, and all four regions are now dated
+
+- **EMEA:** EU AI Act **Article 50 applies from 2 August 2026** (in force, **147 days**); the
+  machine-readable-marking deadline for generative systems already on the market **passed 2 December 2026**
+  (**25 days**). The Digital Omnibus moved **Annex III to 2 December 2027** and **Annex I to 2 August 2028**
+  and **did not move Article 50**. `[sourced, not fetched]`
+- **LATAM — the gap this pass closes, as a NEGATIVE:** Brazil's **PL 2338/2023 is not law**. The Chamber
+  approved **urgency 298–154 on 16 December 2026** and **five days later postponed the vote to February
+  2027**. Real effect estimated **2027–2029**. **A vote is not a duty.**
+- **APAC:** Singapore's 2026 budget **co-funds** SME retail AI adoption with a **400 % tax deduction** — an
+  **incentive**, not an obligation. 🔴 No binding APAC retail-AI obligation with a date in force was found.
+- **North America:** the most legislative activity and the **fewest confirmed dates** — the Great American
+  Artificial Intelligence Act, America's AI Action Plan, state bills, **none verified against a primary
+  source this pass**.
+
+🥇 **ADOPTION AND REGULATION ARE ANTI-CORRELATED ACROSS THE FOUR.** The region with the binding duty (EMEA)
+reports the **lowest consumer trust** (35 % vs 48 % globally, Ipsos). The region with the steepest consumer
+adoption — **Mexico, 15 % → 42 % in one year**, a 2.8× rise, the largest regional delta this pass — has **no
+duty for at least five months**, while **80 % of its major e-commerce platforms show critical technical and
+AI-adoption deficiencies** (Google Cloud / R/GA *Retail Garage 2026*). **Demand at 42 %, readiness at 20 %:
+the widest supply/demand gap in this file, and the commercial opening.** **Noise series #353.**
+
+### 10. 🥇 THE FIX FOR A BOOKKEEPING TRAP CAUSED THE COLLISION IT WAS WRITTEN TO PREVENT
+
+Measured at seal time, **zero network calls**, and **struck from the seal as a slot** under `74-D1` because it
+was already true when the envelope was written.
+
+Pass 74 ruled that noise ids must be read from the **anchored** `Noise series #NNN` phrase, *"never a bare
+`#NNN` grep"* — a **correct** rule, and it was written against a real false positive (`ACP #334`, an upstream
+GitHub issue number quoted in three files). **But in the same pass, pass 74 switched its own id notation to a
+bare trailing `` (`#NNN`) ``.** Pass 75 obeyed the anchoring rule, read the maximum as **#311**, and published
+from **#312** — which pass 74 had already used.
+
+**`#312`, `#313`, `#314`, `#315` and `#316` each appear TWICE in `intel/trends.md`, once in the pass 74 section
+and once in the pass 75 section.** Five ids collided.
+
+🔑 **The rule was one-sided: it protected against false positives and was blind to notation drift by the very
+pass that wrote it.** The stale-field trap now has an **eighth** fleet reproduction (`retail` field reads
+**225** against a true local maximum of **#324** — 99 ids below) *and* a new failure mode on top of it.
+**This pass publishes #325–#353 — 29 ids, contiguous, no duplicate within the pass — and publishes them in the ANCHORED form**, so the next pass's anchored grep
+can see them. **The rule, corrected: read BOTH notations, take the maximum of the field and the local maximum
+over BOTH, and write new ids in the form your own successor will grep for.**
+
+### 11. Hygiene — controls asserted before every corpus read, and three defects of this pass's own making
+
+- **Gate self-test after both patches: 10/10**, including the four new referral-grant regression controls and
+  11 negative title controls.
+- **All five frozen seal-time denominators reproduced EXACTLY**, zero network (**6th consecutive pass**).
+- **Census blob byte-identical at `71f9c4d` and `4d31c6f`**: `45a45e7653de9482d6cd2bfafe33de48c50c0179`;
+  `seal_census.sh` **exits 1** if not.
+- **1,418/1,418 bodies re-fetched HTTP 200, md5 SAME** against pass 73's stored column.
+- **Arm A of the four-arm re-census reproduces the stored `norm_len` and `fingerprint12` for 1,418/1,418.**
+- **`75-D1` honoured:** every control's output captured and re-emitted on **stderr**, because in `recensus.py`
+  stdout **is** the data file. **`75-D6` honoured:** no script's exit code was read as a verdict.
+- **`152-R0` DECLINED a 44th pass** — nothing filed, mailed, opened as an issue or reported to any third
+  party, **including for `beikeshop/beikeshop`**, whose licence this pass contradicts in public.
+
+| id | Defect of pass 76 | How it was caught |
+|---|---|---|
+| `76-D1` | `76-P4`'s falsifier said *"exactly 1 (only `openfoodfacts`)"* over a **sampled** denominator that need not contain `openfoodfacts` — **the parenthetical contradicts the arithmetic**, so the slot could be simultaneously met and refuted | scoring it honestly against the probed set |
+| `76-D2` | **`76-P5` WAS VACUOUS BY CONSTRUCTION.** It asked for repositories declaring a licence in a manifest *"while carrying no grant file"*, over a census that holds **only** repositories **with** a reachable grant file (1,221 `LICENSE` + 81 `.md` + 69 `.txt` + 18 `COPYING` + …). **No row can satisfy it.** The clause and its denominator sit four paragraphs apart in the same seal | reading the census's own `path` column before running the probe |
+| `76-D3` | the contradiction probe fetched `beikeshop/beikeshop` and `spruceid/isomdl` at `main/LICENSE`, got **404**, and that reads like a removed grant file. **Both are a path error of mine** — the census records `master/LICENSE` and `main/LICENSE-MIT`, and the full fetch had already returned **200, md5 SAME**, for both | comparing against the census's own recorded path, and against this pass's own earlier fetch |
+
+**`76-D2` is the same shape as media pass 187's `187-P4`** — a sealed clause whose action and metric cannot
+interact — reproduced here **in a different industry, by a different mechanism** (there the action could not
+move the metric; here the denominator excludes the population by definition). **The common repair is one
+line: before sealing a prevalence slot, print one row that WOULD satisfy it.**
+
+### 12. 📌 Nomination for pass 77 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **RE-CENSUS THE WHOLE CORPUS UNDER THE PATCHED GATE AND REPUBLISH THE FINGERPRINT COLUMN, THEN COUNT HOW
+MANY *DISTINCT GRANTS* THIS KB ACTUALLY HOLDS.** This pass **retired** 169 of 254 fingerprints and **did not
+republish** the column — by design, because `75-D5` forbids retyping rows from memory and the pass's budget
+went to establishing *that* they were wrong.
+
+- [measured, unit = fingerprints, denominator = the 1,418 rows of
+  `compose/code/p73-ellipsis-class/norm_final.tsv` at `4d31c6f`, **BY REF**]: `orig` **254** distinct →
+  `both` **248**; **595 of 1,418 bodies (42.0 %) move**; **169 of 254 (66.5 %) of the published fingerprints
+  no longer match any body.**
+- **The probe set for pass 77, declared now (`67-R4`):** (a) regenerate `norm_final.tsv`'s `norm_len` and
+  `fingerprint12` columns from `compose/code/p76-title-bound/recensus.tsv`'s `both_fp`/`both_len`,
+  **generated, never typed**; (b) report the **new** distinct-fingerprint count and the **largest** class;
+  (c) re-run the **fingerprint-collision** question — under the pre-patch gate, four repositories shared
+  `56959050891f`; **does the patched gate merge or split that class?**
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"under the patched gate the largest single grant
+  class holds MORE bodies than it did under the pre-patch gate."* **Rationale, stated with it: the patch adds
+  text that is IDENTICAL across all canonical Apache-2.0 bodies, so it should MERGE near-duplicates rather
+  than split them — distinct classes already fell 254 → 248. The falsifier is that the largest class holds
+  the same number or fewer.** **State the denominator BY REF before the first probe.**
+
+**Also nominated:** **(1) 🔴 ISOLATE THE ONE BYTE BETWEEN THE TWO MIT FINGERPRINTS** — `56959050891f` @ 1,020 B
+and `d35ebc01e61c` @ 1,019 B, the latter shared **exactly** by two Microsoft-authored bodies, so it is a house
+style and not a typo; **1 B apart and this gate calls them different grants.** **(2) 🔴 PROBE THE SUFFIXED
+LICENCE FAMILY ACROSS THE WHOLE CORPUS** (`Pattern P76-6`) — `spruceid/isomdl` proves this KB publishes **half
+of a dual grant**; probe `LICENSE-APACHE`, `LICENSE-MIT`, `LICENSE-BSD` and read the manifest's `OR`/`AND`
+expression, over all 1,418, and count how many rows are halves. **(3) THE `LICENSES/` DIRECTORY AT FULL CORPUS
+SCALE WITH BOTH REUSE SPELLINGS** — this pass sampled 158 of 1,418 and found 1 carrier; probe all 1,418 with
+`.reuse/dep5` **and** `REUSE.toml`. **(4) MEASURE THE CONFORMANCE SUITE'S COVERAGE, NOT ITS SIZE** (`73-G8`,
+**reproduced a 4th pass**) — 979 tests against how many of UCP's normative MUSTs? **(5) 🔴 ODOO'S
+COMMUNITY/ENTERPRISE SPLIT** — nomination 5 of pass 75, **unpaid, now 2 passes open on 56,709★**.
+**(6) 🔴 THE NVIDIA SAMPLE-DATA LICENCE** (`72-G4`, **5th pass**), whose normalised figure is **restated this
+pass as 9,713 B, not 8,383 B**. **(7) MEXICO'S AI-REGULATION STATUS** — searched this pass and not found.
+**Heredadas: `152-R0` DECLINED a 44th pass**, and **`gmilano/retail-kb` still ships NO licence file for its
+own table rows — thirty-one passes old, and this pass did not fix it either.**
+
+**Unusable tokens added by retail pass 76:** a prevalence clause whose denominator excludes its own
+population by construction; a falsifier whose parenthetical contradicts its arithmetic; a 404 at a path **you**
+chose as a statement about the repository; `inventory` as a retail word; **an anchored-phrase grep as a
+complete id census when the anchor's own author changed notation**; one arm of a dual licence as the licence;
+a package manifest as a licence verdict; `8,383 B` as the normalised size of Apache-2.0; and a two-arm
+before/after over two edits that act on the same stream.

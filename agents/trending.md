@@ -10,6 +10,67 @@ updated: 2026-12-27
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-27 — pass 76: the agent tier read at the bytes — fourteen genuinely-new commerce repos verified, a 2,012★ "MIT" storefront whose licence forbids selling it, and `inventory` joins `checkout` as a retail homograph
+
+**Sweep constraint, carried from `75-D4` and honoured:** `in:name,description` **only**, never `in:readme`.
+Pass 75's sweep used `in:name,description,readme` and **40 of 47 hits were awesome-lists**, with
+`public-apis` returning at 506,644★ for *"shopping agent"*. **This sweep: 12 queries, 360 rows, 321 distinct
+repositories, every published row read before publishing.**
+
+### `76-P7` — HIT. Fourteen new repositories, every licence body FETCHED AND NORMALISED, none cited from a badge
+
+Existence by `git ls-remote --symref` **exit code on its own line** (`181-R1`); licence body over 8 spellings
+× 2 branches; fingerprint by the **patched** gate landed this pass.
+
+| repo | ★ | licence (READ) | grant-fp @ norm B | pushed | what it is |
+|---|---|---|---|---|---|
+| [filtalgo/Filtmall-Shopping-Skill](https://github.com/filtalgo/Filtmall-Shopping-Skill) | 1,287 | Apache-2.0 | `406b7e107ef1` @ 9,713 | 2026-12-27 | Agent-native shopping skill: verifiable same-product price comparison |
+| [xjli360/sealeap-amazon-skills](https://github.com/xjli360/sealeap-amazon-skills) | 507 | MIT | `56959050891f` @ 1,020 | 2026-12-06 | Agent skills for Amazon product research, listings, advertising |
+| [xianyu110/ecommerce-video-skills](https://github.com/xianyu110/ecommerce-video-skills) | 226 | MIT | `56959050891f` @ 1,020 | 2026-12-23 | 12 e-commerce short-video agent skills (hook, selling-point storyboard) |
+| [xjli360/sealeap-ecommerce-skills](https://github.com/xjli360/sealeap-ecommerce-skills) | 211 | MIT | `56959050891f` @ 1,020 | 2026-12-06 | 198 agent skills for Shopify, Etsy, eBay, TikTok Shop, Walmart |
+| [aronhy/tiktok-agent-skills](https://github.com/aronhy/tiktok-agent-skills) | 210 | MIT | `56959050891f` @ 1,020 | 2026-08-03 | TikTok Shop operations skills, paired with a KSS MCP server |
+| [KhanCold/merchantbench](https://github.com/KhanCold/merchantbench) | 174 | Apache-2.0 | `406b7e107ef1` @ 9,713 | 2026-10-09 | **365-day, order-level benchmark** for long-horizon merchant agents |
+| [QwenLM/E-CommerceBench](https://github.com/QwenLM/E-CommerceBench) | 142 | Apache-2.0 | `406b7e107ef1` @ 9,713 | 2026-09-13 | Long-horizon benchmark: 18 LLM agents given ¥100,000 each to run a shop |
+| [ankush850/ShopIQ-AI-Retail-Intelligence-Platform](https://github.com/ankush850/ShopIQ-AI-Retail-Intelligence-Platform) | 140 | MIT | `56959050891f` @ 1,020 | 2026-05-01 | Retail intelligence platform |
+| [Azure-Samples/postgres-agentic-shop](https://github.com/Azure-Samples/postgres-agentic-shop) | 104 | MIT | `d35ebc01e61c` @ 1,019 | 2026-09-28 | Solution accelerator: agentic storefront on Postgres |
+| [nitin27may/e-commerce-agents](https://github.com/nitin27may/e-commerce-agents) | 42 | MIT | `56959050891f` @ 1,020 | 2026-12-23 | End-to-end multi-agent e-commerce application |
+| [zaughterCoding/OrderWeave](https://github.com/zaughterCoding/OrderWeave) | 36 | MIT | `56959050891f` @ 1,020 | 2026-12-23 | **Stateful** multi-agent retail support on LangGraph + MCP |
+| [KXHXK/opercerta](https://github.com/KXHXK/opercerta) | 36 | Apache-2.0 | `406b7e107ef1` @ 9,713 | 2026-08-12 | Auditable AI operations agent for inventory exceptions |
+| [microsoft/MCP-Server-and-PostgreSQL-Sample-Retail](https://github.com/microsoft/MCP-Server-and-PostgreSQL-Sample-Retail) | 22 | MIT | `d35ebc01e61c` @ 1,019 | 2026-12-24 | MCP server over a retail Postgres schema |
+| [GoogleCloudPlatform/cortex-framework](https://github.com/GoogleCloudPlatform/cortex-framework) | 20 | Apache-2.0 | `406b7e107ef1` @ 9,713 | 2026-12-17 | Cortex Framework v7 solution accelerators |
+
+**14 of 14 exist, 14 of 14 carry a reachable grant file, 14 of 14 permissive. Bar was 5.** **Noise series #325.**
+
+🔑 **Two MIT fingerprints, one byte apart.** `56959050891f` @ 1,020 B (11 repos) and `d35ebc01e61c` @ 1,019 B
+(both Microsoft-authored: `Azure-Samples/postgres-agentic-shop`, `microsoft/MCP-Server-and-PostgreSQL-Sample-Retail`).
+**A one-byte difference in the normalised grant is a different grant by this gate's definition**, and the
+two Microsoft bodies share it exactly — so it is a house style, not a typo. **Which byte was not isolated
+this pass; flagged, bounded, left open.** **Noise series #326.**
+
+### 🆕 `inventory` IS A HOMOGRAPH, AND IN 2026 THE NON-RETAIL SENSE IS WINNING
+
+`75-D4` retired `checkout` as a retail word (version control vs. paying). **`inventory` is the same trap and
+it is newer.** Of the sweep's `inventory agent` hits, these are **agent inventories** — registries of which
+AI agents are running in an enterprise — and **none is retail**:
+
+`Atomburstofficial/geiger` (174★), `DeepAgentLabs/agenticops-control-tower` (60★),
+`trustabl/shadow-ai` (27★), `den-vasyliev/agentregistry-inventory` (27★),
+`Defend-AI-Tech-Inc/agent-discover-scanner` (24★), `microsoft/copilot-agent-inventory-samples` (30★),
+`tonbistudio/hermes-my-skills` (19★), `HarshShah0203/homedex` (79★, a homelab inventory).
+
+**8 repositories on the shelf-stock query, zero shelves.** The retail senses that did return —
+`KXHXK/opercerta` (inventory **exceptions**) and `Maarckz/Inventory` (a Wazuh API panel) — are 2 of 10.
+⇒ `Pattern P76-4`. **Noise series #327.**
+
+### 🔴 THE SWEEP STILL RETURNS CURATION AT THE TOP, EVEN WITH `in:readme` REMOVED
+
+`75-D4`'s fix **reduced** the contamination; it did not remove it. The two highest-starred "new" hits are
+`ashishpatel26/500-AI-Agents-Projects` (**41,500★**, MIT, a curated collection of use cases) and
+`AgriciDaniel/claude-seo` (**37,074★**, MIT, an SEO skill — not retail). **Both match on `name` and
+`description` alone.** A subject qualifier narrowed to name+description is **necessary and not sufficient**;
+star rank remains an inversion on this plane. **Noise series #328.**
+
+
 ## 2026-12-27 — pass 75: the agent tier at the grant — six genuinely-new commerce agents, a 399★ "checkout agent" that mounts a filesystem, and an 1,150★ Apache-2.0 with eighteen edits in its text
 
 **41 repositories cleared the sweep bar** (≥ 100★, pushed within 30 days); **16 are not a published slug at

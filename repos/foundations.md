@@ -7166,3 +7166,71 @@ and now knows that **before** the architecture is drawn rather than after.
 - 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
   run or reported. Those are another industry's gates, and reporting them here would be reporting a command
   that was never run.
+
+---
+
+## Pass 76 (2026-12-27) — the foundation tier, and the manifest as a second opinion on the licence
+
+### 🥇 THE MANIFEST AND THE GRANT FILE DISAGREE 14.3 % OF THE TIME, AND THE DISAGREEMENTS ARE NOT COSMETIC
+
+Pass 75 nominated probing **package manifests at scale** — something this KB had **never** done. Probed set:
+every 9th row of the committed census, **158 slugs**, each over `package.json`, `pyproject.toml`,
+`Cargo.toml`, `composer.json` and `DESCRIPTION`.
+
+- **31 of 158 slugs** carry at least one manifest; **90 manifest files** found; **66 declare a licence**,
+  **24 are silent**.
+- Of **49** single permissive declarations, **7 sit over a body that cannot be the licence named: 14.3 %.**
+
+| slug | ★ | the manifest declares | the grant file actually is | usable by a studio? |
+|---|---|---|---|---|
+| [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | 2,012 | `composer.json`: **MIT** | **12,456 B Chinese proprietary notice**; copyright 成都光大网络科技有限公司; **clause 2 forbids selling, leasing or profiting from it or its derivatives** without written permission | 🔴 **NO** |
+| [dpfines/dpfines-app](https://github.com/dpfines/dpfines-app) | — | `composer.json`: **MIT** | **GNU GENERAL PUBLIC LICENSE Version 3**, 35,149 B | ⚠️ copyleft, not MIT |
+| [mikel-brostrom/boxmot](https://github.com/mikel-brostrom/boxmot) | — | `pyproject.toml`: **MIT** | **GNU Affero General Public License v3**, 34,715 B | 🔴 **AGPL — the network clause** |
+| [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | — | `Cargo.toml`: **MIT** | parts under **Business Source License 1.1** (Enterprise Edition), 468 B referral | ⚠️ **not open source for those parts** |
+| [castorini/pyserini](https://github.com/castorini/pyserini) | — | `pyproject.toml`: **Apache-2.0** | 7,915 B — **not** canonical Apache (9,713 B patched / 8,383 B pre-patch) | ⚠️ read it |
+| [Technika11y/allergen-validator](https://github.com/Technika11y/allergen-validator) | — | `pyproject.toml`: **Apache** | 8,394 B, fp `d818fa2cc8b4` — 11 B off canonical | ⚠️ read it |
+| [oie-mines-paristech/lca_algebraic](https://github.com/oie-mines-paristech/lca_algebraic) | — | `pyproject.toml`: **BSD** | 1,232 B, fp `a63ef1112ebb` | ⚠️ which BSD is unstated |
+| [wri/gfw](https://github.com/wri/gfw) | — | `package.json`: **MIT** | 941 B — **79 B short** of canonical MIT | ⚠️ read it |
+
+🔑 **`mikel-brostrom/boxmot` is the one that would actually hurt.** A `pyproject.toml` reading `MIT` over an
+**AGPL-3.0** body, in a computer-vision tracking library — exactly the layer a retail shelf-detection or
+loss-prevention engagement sits on. **AGPL is the one licence that can reach a hosted service.** A dependency
+resolver reads the manifest. **Noise series #336.**
+
+### ✅ THE COUNTER-EXAMPLE, AND IT CORRECTS THIS KB'S OWN METHOD
+
+[`spruceid/isomdl`](https://github.com/spruceid/isomdl): `Cargo.toml` declares **`Apache-2.0 OR MIT`**, there
+is **no `LICENSE` file at all** (404 on `main/LICENSE`), and it ships **`LICENSE-APACHE` (200)** and
+**`LICENSE-MIT` (200)**. This KB's census recorded it from `LICENSE-MIT` and therefore published **half of a
+dual grant**. **The manifest was right and the one-flat-file assumption was wrong.** A dual licence is a
+*choice* offered to the licensee, and recording only one arm removes the choice from the record.
+⇒ `Pattern P76-6`. **Noise series #337.**
+
+### ⚠️ A MANIFEST THAT UNDERSTATES, FOR ONCE
+
+[`sodadata/soda-core`](https://github.com/sodadata/soda-core): `pyproject.toml` declares
+**`Proprietary`**, and the `LICENSE` file is the **Elastic License 2.0** (3,804 B). Every other disagreement
+in this table runs the *other* way — a permissive declaration over a restrictive body. **This one is the only
+manifest in the set that is more pessimistic than its own licence file**, and it is still not OSI-approved.
+**Both readings agree a studio cannot treat it as open source**, which is why it is recorded as a disagreement
+of direction rather than of consequence. **Noise series #338.**
+
+### 🔴 THE FOUNDATION ROWS' FINGERPRINTS ARE RETIRED, NOT CORRECTED
+
+Every Apache-2.0 and GPL-family fingerprint in this file was computed by a gate that deleted the grant
+clause — see `agents/top.md` pass 76 for the clause-by-clause count. **Canonical Apache-2.0:
+`633e88218309` @ 8,383 B → `406b7e107ef1` @ 9,713 B.** The figures in older rows are left in place as the
+historical record of what the gate said, **not** retyped; the regenerable mapping is
+`compose/code/p76-title-bound/recensus.tsv`. **`75-D5` binds: nine rows typed from memory in pass 75 were
+4-of-9 wrong against 0-of-100 generated ones. Nothing here is typed from memory.**
+
+### Carried, unpaid
+
+- ⚠️ **`apache/ofbiz`'s GitHub last push still reads 2020-04-27 at 804★** — a property of the **MIRROR**.
+  The cadence on Apache's own infrastructure was **not** checked this pass (carried, **5th pass**).
+- 🔴 **`72-G4`, 5th pass, probe set unchanged:** the NVIDIA retail blueprint's `LICENSE` is canonical
+  Apache-2.0 and `data/LICENSE`, `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md` and `NOTICE` are **all
+  404**. **Its normalised size is restated this pass as 9,713 B, not 8,383 B** — the old figure was the
+  gate's defect.
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported.

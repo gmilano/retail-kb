@@ -1,0 +1,5 @@
+# landed-gate controls, asserted BEFORE the corpus read (69-D2, 75-D1):
+#   controls: party-only SILENT, curly quotes SILENT, REFLOW+CRLF SILENT, altered grant DETECTED, empty grant FLAGGED, YEAR: STRIPPED + MIT grant intact (p76/1), 11 titles stripped + 4 referral grants KEPT (p76/2) (asserted pre-scan)
+# arm A = pre-patch regexes, arm D = landed regexes (asserted)
+# corpus rows: 1418
+# control arm A vs pass 73 stored: 1418/1418 reproduce

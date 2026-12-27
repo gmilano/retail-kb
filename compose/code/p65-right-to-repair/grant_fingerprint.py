@@ -43,9 +43,18 @@ import re
 import sys
 
 # Lines that carry a PARTY, not a GRANT.  These are the whole raw-byte spread.
+# PASS 76 PATCH 1, landing `74-P8` in the GATE rather than in a copy: `year:` is
+# a PARTY line, not a GRANT line.  The R-package convention writes a whole LICENSE
+# as two lines -- `YEAR: 2024` / `COPYRIGHT HOLDER: Some Person`.  `copyright\b`
+# matched the second and NOTHING matched the first, so the surviving "grant" was
+# the ten characters `year: 2024` and this KB published 9 such bodies as carrying
+# a grant.  The gate's own docstring promises "what survives is the GRANT and the
+# warranty disclaimer"; for that shape the promise was FALSE.  Anchored on a line
+# that STARTS with `year:`, never on the word, so "a period of one year:" inside a
+# grant sentence survives -- control 7 below.
 _COPYRIGHT = re.compile(
     r'^\s*(?:#+\s*)?(?:>\s*)?'
-    r'(?:copyright\b|\(c\)|\u00a9|all rights reserved\b).*$',
+    r'(?:copyright\b|\(c\)|\u00a9|all rights reserved\b|year\s*:).*$',
     re.I,
 )
 # PASS 65 DEFECT, found by this gate's OWN first adversarial corpus run and
@@ -64,7 +73,34 @@ _PUNCT = str.maketrans({
     '\u00a0': ' ',
 })
 
-_TITLE = re.compile(r'^\s*(?:#+\s*)?(?:>\s*)?(?:the\s+)?[a-z0-9 .\-]*licen[cs]e\b.*$', re.I)
+# PASS 76 PATCH 2, landing `75-D2`.  THE UNBOUNDED FORM WAS:
+#     r'^\s*(?:#+\s*)?(?:>\s*)?(?:the\s+)?[a-z0-9 .\-]*licen[cs]e\b.*$'
+# `[a-z0-9 .\-]*` and `.*$` are BOTH unbounded, so a regex whose only job is to
+# drop a TITLE LINE dropped any PROSE PARAGRAPH whose text up to the word
+# licence/license used only letters, digits, spaces, dots and hyphens -- however
+# long, and whatever it said afterwards.  Pass 75 measured 3 of 6 control cases
+# deleted entirely, INCLUDING A REAL ONE-LINE GRANT BY REFERENCE
+# ("This software is released under the MIT license.").  A title regex was
+# deleting grants and the resulting 0 B verdict was right by accident.
+#
+# TWO BOUNDS, because one is not enough and they do DIFFERENT work:
+#   * the PRE-run {0,30} separates a title from a sentence.  The longest real
+#     licence-title prefix this KB has catalogued is "GNU AFFERO GENERAL PUBLIC "
+#     (26 chars); the shortest prose prefix measured is "This software is
+#     released under the MIT " (40).  30 sits in that gap.
+#   * the TAIL bound {0,30} catches the referral shape whose PREFIX is short:
+#     "See the LICENSE file in the root of this repository for the full license
+#     text." has a prefix of 8 and must NOT be deleted -- it is a grant by
+#     reference.  The prefix bound alone keeps that line DELETED.
+# KNOWN AND MEASURED COST, recorded rather than hidden: a long-form Creative
+# Commons title ("Creative Commons Attribution 4.0 International License",
+# prefix 46) is now KEPT, and so is a merged title+copyright line
+# ("MIT License Copyright (c) 2021 Alice Ashford", tail 32).  Both are
+# UNDER-stripping.  Under-stripping splits one grant into two fingerprints; the
+# unbounded form DELETED grants outright.  The failure directions are not
+# symmetric and the bound deliberately chooses the recoverable one.
+_TITLE = re.compile(
+    r'^\s*(?:#+\s*)?(?:>\s*)?(?:the\s+)?[a-z0-9 .\-]{0,30}licen[cs]e\b.{0,30}$', re.I)
 
 
 def normalise(raw: bytes) -> tuple[str, int, str]:
@@ -142,6 +178,47 @@ _MIT_REFLOW = _MIT_A.replace(
     b"Permission is hereby granted, free of charge,\nto any person obtaining a copy of this software,\nto deal in the Software without restriction.")
 _MIT_CRLF = _MIT_A.replace(b"\n", b"\r\n")
 
+# PASS 76 CONTROLS for the two patches landed above.  Asserted BEFORE any corpus
+# read, like every other control in this gate, because the defect has been in the
+# MEASURER for six consecutive passes of this KB.
+#
+# The R-package convention, verbatim in shape.  This is the body PATCH 1 exists
+# for: unpatched it normalises to the ten characters `year: 2024`.
+_R_LICENSE = b"YEAR: 2024\nCOPYRIGHT HOLDER: Some Person\n"
+# BLAST-RADIUS control for PATCH 1: the word "year" inside a GRANT SENTENCE, with
+# a colon after it, must SURVIVE.  The patch anchors on a line START, not a word.
+_YEAR_IN_GRANT = b"""Some License
+
+Copyright (c) 2021 Alice Ashford
+
+Permission is granted for a period of one year: after that it expires.
+"""
+# The three bodies PATCH 2 exists for -- all three were DELETED ENTIRELY by the
+# unbounded `_TITLE`, and the first is a REAL GRANT BY REFERENCE.  These are pass
+# 75's `title_defect.py` failing cases, landed here as regression controls so no
+# later pass can re-introduce the unbounded form without a red test.
+_REFERRAL_MIT = b"This software is released under the MIT license.\n"
+_REFERRAL_AAMP = (
+    b"This repository is a direfctory of Protocols and SDKs listed under AAMP "
+    b"initiative. Each specificaiton or code repository listed in Readme file "
+    b"will have the license in  its respective repository.\n")
+_REFERRAL_CC = (
+    b"This work is licensed under a Creative Commons Attribution-ShareAlike "
+    b"3.0 Unported License.\n")
+# The SHORT-PREFIX referral: prefix is 8 chars, so the prefix bound alone would
+# still delete it.  This is why `_TITLE` carries a TAIL bound as well.
+_REFERRAL_SEE = (
+    b"See the LICENSE file in the root of this repository for the full license "
+    b"text.\n")
+# NEGATIVE controls for PATCH 2: these are TITLES and must STILL be deleted.
+_TITLES_STILL_STRIPPED = [
+    b"MIT License", b"The MIT License (MIT)", b"MIT Licence",
+    b"Apache License, Version 2.0", b"GNU LESSER GENERAL PUBLIC LICENSE",
+    b"GNU AFFERO GENERAL PUBLIC LICENSE", b"BSD 3-Clause License",
+    b"## License", b"ISC License", b"Mozilla Public License Version 2.0",
+    b"GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+]
+
 
 def _controls() -> None:
     """Asserted BEFORE any corpus read.  Misfire => AssertionError, no verdict."""
@@ -178,8 +255,42 @@ def _controls() -> None:
     assert le == 0 and e == hashlib.sha256(b'').hexdigest()[:12], \
         'a file with no grant must normalise to EMPTY'
 
+    # PASS 76 / PATCH 1 -- `year:` is a party line.
+    ry, lry, _ = normalise(_R_LICENSE)
+    assert lry == 0, \
+        f'the R convention grants NOTHING; got {lry} B of "grant"'
+    assert ry == hashlib.sha256(b'').hexdigest()[:12], \
+        'the R convention must carry the canonical EMPTY fingerprint'
+
+    # PASS 76 / PATCH 1 BLAST RADIUS -- canonical MIT is byte-for-byte unchanged.
+    # `_MIT_A` carries `Copyright (c) 2021`, i.e. a YEAR, and must be untouched.
+    assert la > 0, 'canonical MIT must still carry a grant after PATCH 1'
+    assert 'permission is hereby granted' in normalise(_MIT_A)[2], \
+        'PATCH 1 must not touch the MIT grant sentence'
+    g, lg, gt = normalise(_YEAR_IN_GRANT)
+    assert 'one year:' in gt, \
+        '"a period of one year:" is a GRANT, not a party line -- PATCH 1 over-reached'
+
+    # PASS 76 / PATCH 2 -- a TITLE regex must not eat a GRANT BY REFERENCE.
+    for _label, _body in (('MIT by reference', _REFERRAL_MIT),
+                          ('AAMP referral paragraph', _REFERRAL_AAMP),
+                          ('CC BY-SA by reference', _REFERRAL_CC),
+                          ('"See the LICENSE file" referral', _REFERRAL_SEE)):
+        _, _ln, _ = normalise(_body)
+        assert _ln > 0, \
+            f'75-D2 REGRESSION: _TITLE deleted a grant by reference ({_label})'
+
+    # PASS 76 / PATCH 2 NEGATIVE -- real titles must STILL be stripped, or the
+    # bound has broken the only job the regex has.
+    for _t in _TITLES_STILL_STRIPPED:
+        _, _ln, _ = normalise(_t)
+        assert _ln == 0, f'_TITLE no longer strips a real title: {_t!r}'
+
     print('controls: party-only SILENT, curly quotes SILENT, REFLOW+CRLF SILENT, '
-          'altered grant DETECTED, empty grant FLAGGED (asserted pre-scan)')
+          'altered grant DETECTED, empty grant FLAGGED, '
+          'YEAR: STRIPPED + MIT grant intact (p76/1), '
+          f'{len(_TITLES_STILL_STRIPPED)} titles stripped + 4 referral grants KEPT (p76/2) '
+          '(asserted pre-scan)')
 
 
 def _self_test() -> int:
@@ -192,6 +303,9 @@ def _self_test() -> int:
         ('canonical MIT, typographic quotes', _MIT_A, _MIT_CURLY, 'SAME'),
         ('same grant, re-wrapped at a different width', _MIT_A, _MIT_REFLOW, 'SAME'),
         ('same grant, CRLF line endings', _MIT_A, _MIT_CRLF, 'SAME'),
+        ('R convention vs an empty body (p76/1)', _R_LICENSE, _EMPTY, 'SAME'),
+        ('MIT vs a one-line MIT BY REFERENCE (p76/2)', _MIT_A, _REFERRAL_MIT, 'CHANGED'),
+        ('two different referral grants (p76/2)', _REFERRAL_AAMP, _REFERRAL_CC, 'CHANGED'),
     ]
     ok = 0
     for label, old, new, want in rows:

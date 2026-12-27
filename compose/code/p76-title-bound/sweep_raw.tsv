@@ -1,0 +1,361 @@
+query	slug	stars	license	pushed	description
+shopping agent	anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, commerce, telec
+shopping agent	cirosantilli/china-dictatorship	3427	CC-BY-SA-4.0	2026-02-05	反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造
+shopping agent	gege-circle/.github	2181	NONE	2025-10-04	这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙伴们在此讨论趣事。This is GitHub grassland, and the community p
+shopping agent	nexscope-ai/eCommerce-Skills	1946	MIT	2026-12-04	E-commerce skills for AI agents — product research, marketing automation, supply chain optimization, and busin
+shopping agent	filtalgo/Filtmall-Shopping-Skill	1287	Apache-2.0	2026-12-27	Agent-native shopping for extreme value: verifiable same-product price evidence, checkout, orders, delivery, a
+shopping agent	WeWorker/WeWorker	1150	Apache-2.0	2026-12-25	Open-source desktop AI agent that takes real actions on websites — 33 adapters for mail, shopping, social, and
+shopping agent	ru-yee/Life-Agent-RU-YEE	796	MIT	2026-03-27	Life Agent RU YEE — An AI-powered life management agent that autonomously        handles daily routines includ
+shopping agent	YYHDBL/shopping-grpo-longhorizon	662	NONE	2026-11-03	面向长程购物 Agent 的可复现后训练
+shopping agent	cirosantilli/china-dictatroship-7	403	CC-BY-SA-4.0	2026-02-05	反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中
+shopping agent	ivorpad/mercadona-cli	341	NONE	2026-10-06	Unofficial, agent-friendly Mercadona shopping CLI (Go) — search products, read prices, build a cart and prepar
+shopping agent	team-telnyx/ai	245	MIT	2026-12-26	Official one-stop shop for AI Agents and developers building with Telnyx.
+shopping agent	danderfer/Comp_Sci_Sem_2	242	NONE	2023-04-03	According to all known laws of aviation, there is no way that a bee should be able to fly. Its wings are too s
+shopping agent	xianyu110/ecommerce-video-skills	226	MIT	2026-12-23	12 个电商短视频 Agent Skills：3秒钩子、卖点分镜、图生视频提示词、edge-tts 配音、字幕花字、ffmpeg 自动成片、抖音/TikTok Shop/视频号导出、直播切片、多语言配音、封面A/B · 
+shopping agent	mRFWq7LwNPZjaVv5v6eo/cihna-dictattorshrip-8	226	CC-BY-SA-4.0	2026-02-05	反中共政治宣传库。Anti Chinese government propaganda. https://github.com/cirosantilli/china-dictatorship 的备份backup. 住在中
+shopping agent	Hash-7777/HashCortX	225	MIT	2026-12-26	A local-first AI workspace for Mac and Windows: chat with 22 providers or local models, HashGentic the coding 
+shopping agent	panbinibn/OpenPacketFix_	218	MIT	2022-08-12	大陆修宪香港恶法台湾武统朝鲜毁约美中冷战等都是王沪宁愚弄习思想极左命运共同体的大策划中共窃国这半个多世纪所犯下的滔天罪恶，前期是毛泽东策划的，中期6.4前后是邓小平策划的，黄牛数据分析后期是毛的极左追随者三朝罪恶元凶王沪
+shopping agent	xjli360/sealeap-ecommerce-skills	211	MIT	2026-12-06	198 MIT-licensed Agent Skills for Shopify, Etsy, eBay, TikTok Shop, Walmart, Mercado Libre, OZON and Wayfair. 
+shopping agent	aronhy/tiktok-agent-skills	210	MIT	2026-08-03	搭配 KSS MCP 使用的 TikTok Shop 运营 Skill，支持商品选品、店铺分析、爆款视频发现、达人匹配、字幕提取和行动方案生成。
+shopping agent	marcopesani/mcp-server-serper	172	MIT	2026-12-21	Serper MCP server: Google Search, Maps, Scholar, News, Images, Shopping and web scraping for Claude, Cursor, V
+shopping agent	TemporaryLooker22/Stud-UI-Clean-Roblox	166	MIT	2026-10-19	Stud UI Clean Roblox: Agent Skill + tested Luau kit to build Roblox UI in the chunky 3D stud simulator style: 
+shopping agent	spring-ai-alibaba/spring-ai-alibaba-multi-agent-demo	162	Apache-2.0	2025-10-27	Cloud-Side Beverage Shop Smart Order Assistant - A distributed multi-agent system built using Spring AI Alibab
+shopping agent	Shopify/claude-for-commerce-examples	156	Apache-2.0	2026-11-24	Shopify implementations of Anthropic's commerce-agents blueprint: a storefront shopping agent over UCP and Sig
+shopping agent	zpc1314521/PCL2	145	MIT	2022-08-12	[stays mad] 反PCL宣传库。Anti PCL propaganda. 大陆修宪香港恶法台湾武统朝鲜毁约美中冷战等都是王沪宁愚弄习思想极左命运共同体的大策划中共窃国这半个多世纪所犯下的滔天罪恶，前期是毛泽东策划
+shopping agent	NVIDIA-AI-Blueprints/retail-shopping-assistant	117	Apache-2.0	2026-12-11	The Retail Shopping Assistant is an AI-powered blueprint that provides a comprehensive interface for an intell
+shopping agent	ashishpatel26/AIAgentWorkshop	117	MIT	2025-09-26	AI Agent Work shop include Agent from Corepython, using CrewAI and Using SmolAgent
+shopping agent	RK0731/Deep-MARL-for-Dynamic-JSP	99	NONE	2025-03-18	COR paper: A Deep Multi-Agent Reinforcement Learning Approach to Solve Dynamic Job Shop Scheduling Problem
+shopping agent	bensafifatima57-svg/coregold-usdt-vcc-amazon-meta-ai-shopping-cross-border-guide	97	NONE	2026-11-28	With Amazon and Meta discussing AI shopping agent access on November 26, 2026 alongside new live-shopping AI s
+shopping agent	modswawa-netizen/coregold-usdt-vcc-amazon-meta-ai-shopping-cross-border-guide	97	NONE	2026-11-28	With Amazon and Meta discussing AI shopping agent access on November 26, 2026 alongside new live-shopping AI s
+shopping agent	ShopAgent-Team/ShopSimulator	95	NONE	2026-10-19	[ACL2026 Main] ShopSimulator: Evaluating and Exploring RL-Driven LLM Agent for Shopping Assistants
+shopping agent	lashbrookauda-design/coregold-usdt-vcc-fortune-brainstorm-ai-2026-agentic-shopping-ecommerce-guide	94	NONE	2026-12-08	第 6 届《财富》Brainstorm AI 峰会在旧金山举行，多位科技 CEO 预测下一购物季绝大多数消费者将使用 AI 智能体比价下单——深度解析跨境电商卖家与数字营销团队怎么用 CoreGold 虚拟卡 抢占智能体
+retail agent	ashishpatel26/500-AI-Agents-Projects	41500	MIT	2026-12-27	The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcas
+retail agent	anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, commerce, telec
+retail agent	NVIDIA-AI-Blueprints/retail-shopping-assistant	117	Apache-2.0	2026-12-11	The Retail Shopping Assistant is an AI-powered blueprint that provides a comprehensive interface for an intell
+retail agent	AzureCosmosDB/banking-multi-agent-workshop	116	MIT	2026-11-24	A multi-agent sample and workshop for a retail banking scenario. Implemented in both C# and Python, using Angu
+retail agent	Azure-Samples/postgres-agentic-shop	104	MIT	2026-09-28	AgenticShop is a solution accelerator that demonstrates how to build an intelligent, multi-agent retail experi
+retail agent	NVIDIA-AI-Blueprints/Retail-Agentic-Commerce	94	Apache-2.0	2026-12-16	Reference implementation of the Agentic Commerce Protocol (ACP) and Universal Commerce Protocol (UCP)- enablin
+retail agent	MoonWeaponsmith/r19-iannuttall-claude-agents-ecommerce	51	NONE	2026-04-28	🛒 E-commerce & Retail skill suite derived from iannuttall/claude-agents.
+retail agent	JiRaska/open-bank-oss	49	Apache-2.0	2026-12-27	Open-source retail banking platform: 70+ Kotlin/Quarkus microservices, double-entry ledger, PSD2, ISO 20022, T
+retail agent	BanSailmakerDitch/r16-voltagent-awesome-agent-skills-ecommerce	44	NONE	2026-04-28	🛒 E-commerce & Retail skill suite derived from VoltAgent/awesome-agent-skills.
+retail agent	aws-samples/agentsforbedrock-retailagent	37	MIT-0	2024-03-15	End to end example of a Retail Agent implemented with agents for Amazon Bedrock
+retail agent	zaughterCoding/OrderWeave	36	MIT	2026-12-23	Stateful multi-agent retail support agent on LangGraph + MCP. Verifies identity, then executes order changes v
+retail agent	aws-samples/sample-store-manager-agent-for-retail-tech	33	MIT-0	2026-10-16	
+retail agent	gradient-divergence/agentic-retail-foundations	27	MIT	2026-10-27	Companion code for Foundations of Agentic AI for Retail, Third Edition (2026): agent architectures, decision f
+retail agent	Kirazul/wow-retail-backport	25	NONE	2026-10-11	Agent Skill + Python toolkit that backports any retail World of Warcraft item, set or whole expansion to a Wot
+retail agent	itsjwill/humanizer-x	25	MIT	2026-03-12	4-pass AI text humanizer + voice agent humanization engine. 30 severity-ranked patterns, statistical fingerpri
+retail agent	MSFT-Innovation-Hub-India/VoiceAgent-Avatar-Retail	23	NONE	2026-05-06	End-to-end reference implementation for building multimodal AI agents with Azure Voice Live, showcasing real-t
+retail agent	schullegerhard/500-AI-Agent-Projects	20	MIT	2025-12-07	The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcas
+retail agent	Asti-Z/leek	19	NOASSERTION	2026-07-17	🥬 A stock market simulator for AI agents. Experience the life of a retail investor.
+retail agent	lshariprasad/Stock-Trading-Agent	18	NONE	2026-05-01	🤖 AI-powered NSE India stock analyzer. One command, full 11-indicator analysis. Free for Indian retail investo
+retail agent	MoTahaAboHeiba/retail-lakehouse-pipeline	16	NONE	2026-09-06	End-to-end retail lakehouse on Databricks: dual-path ingestion from PostgreSQL and S3, dbt-modeled galaxy sche
+retail agent	ronitg1/alpha-terminal	15	NOASSERTION	2026-07-15	Retail-investor research dashboard. AI agent panels score your stocks, a real-fill options backtester checks y
+retail agent	Azure-Samples/holiday-peak-hub	14	MIT	2026-08-07	Hub for peak‑season retail AI: adapters, agent orchestration, accuracy/latency metrics, ACP‑aligned data contr
+retail agent	Vanguard-Comercio-inc/vanguard-Comercio-inc	14	Apache-2.0	2023-04-25	  Vanguard Comercio īnC is a trusted authority in the digital currency investment domain. Our platform allows 
+retail agent	salesforce-misc/DataCloudAndAgentForceForRetail	13	Apache-2.0	2026-07-28	A E2E Sample App showcasing how Data Cloud powers Agentforce for the retail industry
+retail agent	microsoft/Build26-BRK231-deploy-observe-learn-reinforcement-learning-for-production-agents	13	MIT	2026-08-19	Sample code for improving multi-tool AI agents using SFT distillation and reinforcement fine-tuning — Qwen3-32
+retail agent	levanduy093-work/agentic-retail-ops	13	MIT	2026-09-07	
+retail agent	microsoft/AKS-Lab-GitHubCopilot	11	MIT	2026-11-26	ZavaShop multi-agent retail demo on AKS + ACA. Specs, MCP servers, agents, tests, Bicep/Helm and CI are all au
+retail agent	mayank-cse/EcommerceMerchandizerBot	10	NONE	2022-09-01	Go To Market bot is an Enterprise AI Chatbot, a conversation agent that manages the on field staff (e-commerce
+retail agent	myacep/bigtraderapp	9	NONE	2022-07-04	Saxo Bank Review Info Update 2022  otoxs  July 03, 2022   Saxo bank is considered one of the most relied on na
+retail agent	rajanm/retail-enterprise-agents	8	Apache-2.0	2026-11-23	Declarative Google Agent Development Kit (ADK) agents for Gemini Enterprise powered by BigQuery Conversational
+commerce agent	medusajs/medusa	37936	NOASSERTION	2026-12-27	The world's most flexible commerce platform for agents and developers
+commerce agent	AgriciDaniel/claude-seo	37074	MIT	2026-12-24	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GE
+commerce agent	apify/apify-mcp-server	22770	MIT	2026-12-27	The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerc
+commerce agent	internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 
+commerce agent	anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, commerce, telec
+commerce agent	alsk1992/CloddsBot	3203	MIT	2026-12-11	Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kalshi, Binance, Hy
+commerce agent	feichanggege/ecommerce-visual-copywriting-skill	1958	MIT	2026-12-22	电商视觉文案设计SOP Skill - 让电商设计小白也能一键做出5年资深设计经验的商品图片.兼容 Claude / Codex / Cursor / Workbuddy 等 SKILL.md Agent. AI-pow
+commerce agent	nexscope-ai/eCommerce-Skills	1946	MIT	2026-12-04	E-commerce skills for AI agents — product research, marketing automation, supply chain optimization, and busin
+commerce agent	agentic-commerce-protocol/agentic-commerce-protocol	1623	Apache-2.0	2026-07-18	The Agentic Commerce Protocol (ACP) is an interaction model and open standard for connecting buyers, their AI 
+commerce agent	Accio-org/CommerceAgentBench	1320	Apache-2.0	2026-08-29	CommerceAgentBench: Benchmarking Long-Horizon Agents in High-Fidelity, Stateful, and Reproducible Replicas of 
+commerce agent	daydreamsai/daydreams	623	MIT	2026-10-09	Daydreams is a set of tools for building agents for commerce
+commerce agent	ziguishian/MxPage	614	MIT	2026-12-02	开源 AI 电商图片工作台：商品主图与详情页、批量图片翻译、小红书图文、LangGraph Agent。支持 Windows / macOS 和本地部署，使用自己的模型 API。Open-source e-commerc
+commerce agent	google-agentic-commerce/a2a-x402	577	Apache-2.0	2026-12-23	The A2A x402 Extension brings cryptocurrency payments to the Agent-to-Agent (A2A) protocol, enabling agents to
+commerce agent	sthamann/awesome-open-commerce	492	MIT	2026-12-21	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalability, partne
+commerce agent	bighadj22/Wocart	453	Apache-2.0	2026-12-24	Wocart :The open-source, COD-first e-commerce platform for Algeria  built agentic-ready.
+commerce agent	linbei0/EcomGen	291	MIT	2026-12-13	Local-first AI e-commerce image suite generator for individual sellers. Pi Agent storyboards, 25 templates + r
+commerce agent	spurtcommerce/spurtcommerce	288	MIT	2026-12-24	Open-source B2C and B2B commerce for developers and AI agents. Spurtcommerce is built with TypeScript, Node.js
+commerce agent	0xNyk/awesome-agent-cortex	245	CC0-1.0	2026-12-27	Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluation, and c
+commerce agent	visa/trusted-agent-protocol	229	NOASSERTION	2025-10-28	Establishing a universal standard of trust between AI agents and merchants for the next phase of agentic comme
+commerce agent	daydreamsai/lucid-agents	199	MIT	2026-07-26	Lucid Agents Commerce SDK. Bootstrap AI agents in 60 seconds that can pay, sell, and participate in agentic co
+commerce agent	omnimux-ai/omnimux-client	187	AGPL-3.0	2026-12-27	Open-source local AI video studio & editor for e-commerce product videos, UGC ads & AI agent workflows (macOS/
+commerce agent	CatchTheTornado/open-agents-builder	182	MIT	2025-12-08	AI Agents are missing the UI! We're here to change it. Build Business AI Agents for your company: business wor
+commerce agent	jettbrains/-L-	182	GPL-3.0	2021-08-18	W3C Strategic Highlights  September 2019  This report was prepared for the September 2019 W3C Advisory Committ
+commerce agent	forter/trusted-agentic-commerce-protocol	179	MIT	2026-12-02	A secure authentication and data encryption protocol for AI agents, merchants and merchant vendors.
+commerce agent	WangWeiqiang-UCAS/E-commerce-Smart-Agent	174	NONE	2026-12-14	基于 LangGraph 和 FastAPI 的电商 AI Agent 框架。从 RAG 知识库到复杂的退货业务流的智能客服系统。
+commerce agent	KhanCold/merchantbench	174	Apache-2.0	2026-10-09	MerchantBench is a 365-day, order-level benchmark for evaluating the long-term coherence of LLM agents in sell
+commerce agent	PeNgzzzzz/AI-Commerce-Agent	161	NONE	2026-12-22	
+commerce agent	agentcommercekit/ack	157	MIT	2026-12-26	The Agent Commerce Kit (ACK)
+commerce agent	Merit-Systems/awesome-agentic-commerce	156	NONE	2026-07-29	Curated resources for the agentic commerce ecosystem
+commerce agent	Shopify/claude-for-commerce-examples	156	Apache-2.0	2026-11-24	Shopify implementations of Anthropic's commerce-agents blueprint: a storefront shopping agent over UCP and Sig
+agentic commerce	medusajs/medusa	37936	NOASSERTION	2026-12-27	The world's most flexible commerce platform for agents and developers
+agentic commerce	AgriciDaniel/claude-seo	37074	MIT	2026-12-24	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GE
+agentic commerce	apify/apify-mcp-server	22770	MIT	2026-12-27	The Apify MCP server enables your AI agents to extract data from social media, search engines, maps, e-commerc
+agentic commerce	internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 
+agentic commerce	anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, commerce, telec
+agentic commerce	google-agentic-commerce/AP2	3310	Apache-2.0	2026-06-17	Building a Secure and Interoperable Future for AI-Driven Payments.
+agentic commerce	alsk1992/CloddsBot	3203	MIT	2026-12-11	Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kalshi, Binance, Hy
+agentic commerce	feichanggege/ecommerce-visual-copywriting-skill	1958	MIT	2026-12-22	电商视觉文案设计SOP Skill - 让电商设计小白也能一键做出5年资深设计经验的商品图片.兼容 Claude / Codex / Cursor / Workbuddy 等 SKILL.md Agent. AI-pow
+agentic commerce	nexscope-ai/eCommerce-Skills	1946	MIT	2026-12-04	E-commerce skills for AI agents — product research, marketing automation, supply chain optimization, and busin
+agentic commerce	agentic-commerce-protocol/agentic-commerce-protocol	1623	Apache-2.0	2026-07-18	The Agentic Commerce Protocol (ACP) is an interaction model and open standard for connecting buyers, their AI 
+agentic commerce	Accio-org/CommerceAgentBench	1320	Apache-2.0	2026-08-29	CommerceAgentBench: Benchmarking Long-Horizon Agents in High-Fidelity, Stateful, and Reproducible Replicas of 
+agentic commerce	daydreamsai/daydreams	623	MIT	2026-10-09	Daydreams is a set of tools for building agents for commerce
+agentic commerce	ziguishian/MxPage	614	MIT	2026-12-02	开源 AI 电商图片工作台：商品主图与详情页、批量图片翻译、小红书图文、LangGraph Agent。支持 Windows / macOS 和本地部署，使用自己的模型 API。Open-source e-commerc
+agentic commerce	google-agentic-commerce/a2a-x402	577	Apache-2.0	2026-12-23	The A2A x402 Extension brings cryptocurrency payments to the Agent-to-Agent (A2A) protocol, enabling agents to
+agentic commerce	sthamann/awesome-open-commerce	492	MIT	2026-12-21	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalability, partne
+agentic commerce	bighadj22/Wocart	453	Apache-2.0	2026-12-24	Wocart :The open-source, COD-first e-commerce platform for Algeria  built agentic-ready.
+agentic commerce	linbei0/EcomGen	291	MIT	2026-12-13	Local-first AI e-commerce image suite generator for individual sellers. Pi Agent storyboards, 25 templates + r
+agentic commerce	spurtcommerce/spurtcommerce	288	MIT	2026-12-24	Open-source B2C and B2B commerce for developers and AI agents. Spurtcommerce is built with TypeScript, Node.js
+agentic commerce	0xNyk/awesome-agent-cortex	245	CC0-1.0	2026-12-27	Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluation, and c
+agentic commerce	visa/trusted-agent-protocol	229	NOASSERTION	2025-10-28	Establishing a universal standard of trust between AI agents and merchants for the next phase of agentic comme
+agentic commerce	daydreamsai/lucid-agents	199	MIT	2026-07-26	Lucid Agents Commerce SDK. Bootstrap AI agents in 60 seconds that can pay, sell, and participate in agentic co
+agentic commerce	omnimux-ai/omnimux-client	187	AGPL-3.0	2026-12-27	Open-source local AI video studio & editor for e-commerce product videos, UGC ads & AI agent workflows (macOS/
+agentic commerce	CatchTheTornado/open-agents-builder	182	MIT	2025-12-08	AI Agents are missing the UI! We're here to change it. Build Business AI Agents for your company: business wor
+agentic commerce	jettbrains/-L-	182	GPL-3.0	2021-08-18	W3C Strategic Highlights  September 2019  This report was prepared for the September 2019 W3C Advisory Committ
+agentic commerce	forter/trusted-agentic-commerce-protocol	179	MIT	2026-12-02	A secure authentication and data encryption protocol for AI agents, merchants and merchant vendors.
+agentic commerce	WangWeiqiang-UCAS/E-commerce-Smart-Agent	174	NONE	2026-12-14	基于 LangGraph 和 FastAPI 的电商 AI Agent 框架。从 RAG 知识库到复杂的退货业务流的智能客服系统。
+agentic commerce	KhanCold/merchantbench	174	Apache-2.0	2026-10-09	MerchantBench is a 365-day, order-level benchmark for evaluating the long-term coherence of LLM agents in sell
+agentic commerce	agentcommercekit/ack	157	MIT	2026-12-26	The Agent Commerce Kit (ACK)
+agentic commerce	Merit-Systems/awesome-agentic-commerce	156	NONE	2026-07-29	Curated resources for the agentic commerce ecosystem
+agentic commerce	Shopify/claude-for-commerce-examples	156	Apache-2.0	2026-11-24	Shopify implementations of Anthropic's commerce-agents blueprint: a storefront shopping agent over UCP and Sig
+retail ai assistant	ankush850/ShopIQ-AI-Retail-Intelligence-Platform	140	MIT	2026-05-01	ShopIQ is an AI-powered retail intelligence platform built for  analyzes shopping data to predict trends, disc
+retail ai assistant	NVIDIA-AI-Blueprints/retail-shopping-assistant	117	Apache-2.0	2026-12-11	The Retail Shopping Assistant is an AI-powered blueprint that provides a comprehensive interface for an intell
+retail ai assistant	AmirLayegh/procurement-ai-assistant	38	MIT	2026-01-26	🏆 AI Procurement Assistant - Google Cloud Sweden Hackathon Winner. Natural language search for retail buyers u
+retail ai assistant	microsoft/MCP-Server-and-PostgreSQL-Sample-Retail	22	MIT	2026-12-24	A Model Context Protocol (MCP) server that provides comprehensive customer sales database access for Zava Reta
+retail ai assistant	twilio-samples/ai-assistant-demo-owl-shoes	13	MIT	2025-04-02	Twilio AI Assistant Quick Deploy Retail Demo
+retail ai assistant	raibatroyc-prog/Redefining-Retail	12	NONE	2026-10-05	Smart inventory intelligence for retail — combining explainable analytics with a grounded AI assistant to dete
+retail ai assistant	rasa-customers/starterpack-retail-banking-en	11	NONE	2026-07-21	A Rasa starter pack for building AI assistants in retail banking with the Rasa CALM framework. Our Retail Bank
+retail ai assistant	aws-samples/ai-retail-assistant	4	MIT-0	2024-04-08	
+retail ai assistant	SK-Leonidas/RetailOps-A2A-Assistant	4	Apache-2.0	2026-08-19	Multi-agent retail operations assistant built on Google's A2A protocol — a host agent routes queries to specia
+retail ai assistant	Nikhil-creat/RetailPulse	4	MIT	2026-12-01	End-to-end retail analytics and guarded AI platform: SQL star-schema warehouse, RFM, cohorts & market basket a
+retail ai assistant	taazkareem/walmart-mcp	4	NOASSERTION	2026-01-20	Walmart MCP Server: Connect AI agents (e.g. Claude Desktop, Gemini CLI) to Walmart via Model Context Protocol.
+retail ai assistant	atleekumaar/VyaparMitra	3	MIT	2026-12-27	VyaparMitra — AI-Powered Business Assistant for Indian Retail Merchants.
+retail ai assistant	Kr1shnadev/AI_Chotu_Retail_Assistant	3	MIT	2025-02-24	An AI-powered virtual assistant for retail shop owners to manage inventory efficiently. It tracks stock levels
+retail ai assistant	JX-76/ai-agent-retail-assistant	3	NONE	2026-03-13	基于 Dify 的零售运营智能助手，支持设备报修、库存查询、销售报表等场景
+retail ai assistant	AI-Ocean-UXMM-2026/Team-16	3	NONE	2026-10-23	StockSense is an AI-powered inventory assistant for small food and retail businesses, helping teams track batc
+retail ai assistant	walia-saksham/Retail-Product-Sales-Analytics-AI-Dashboard	3	NONE	2026-04-26	An end-to-end data analytics and visualization project that analyzes 200,000+ retail transactions (2023–2024) 
+retail ai assistant	kkrishnan90/Live-Travel-Search-Assistant	3	Apache-2.0	2025-05-06	This repository contains a React-based starter application demonstrating how to build a **conversational trave
+retail ai assistant	NightTalkerMY/FinalYearProject	3	NONE	2026-08-18	An intelligent hologram-based AI assistant for retail, developed as a Final Year Project to deliver interactiv
+retail ai assistant	chandrakiranmalkapuram/retail-ai-assistant	2	NONE	2026-12-02	Conversational AI shopping assistant with an LLM tool registry (search, compare, basket, orders) and live prod
+retail ai assistant	niteshxe/Retail-AI-Assistant-backend	2	NONE	2026-04-23	
+retail ai assistant	haquenam/enel-retail-ai-assistant	2	NONE	2026-09-04	Enel Retail AI Assistant demo for the AI Integrator Bangla Lab
+retail ai assistant	archana117/RetailIQ-AI-Powered-FMCG-Business-Insights-Assistant	2	NONE	2026-06-17	RetailIQ is a conversational analytics platform designed for business users to ask natural language questions 
+retail ai assistant	arrow-data-ai/Arrow-Retail-Shopping-Assistant	2	NOASSERTION	2026-04-28	Arrow Retail Shopping Assistant based on NVIDIA Blueprint
+retail ai assistant	Cheptoo-dev/SmartKiosk-AI-AI-Inventory-Demand-Assistant-for-Micro-Retailers	2	MIT	2026-07-22	This system provides a voice-and-USSD inventory management assistant. A shopkeeper can call a toll-free number
+retail ai assistant	siyuan-zou/Repository_RetailX	2	NONE	2024-11-24	A MVP (Minimum Viable Product) Prototype of RetailX, an intelligent AI assistant powered by Mistral AI designe
+retail ai assistant	gaowanyu2027/Retail_assistant_v4	2	NONE	2026-10-24	面向线下门店的智能零售 AI Agent 系统｜CV 感知（YOLO+ByteTrack）→ 结构化数据 → LangGraph Agent 归因问答 → 网页 + 微信小程序双端。v4 补齐登录鉴权与多角色权限（管理员
+retail ai assistant	Quadrelix/quadrelix-voice	2	NONE	2026-12-27	Voice-based AI billing assistant for small retail and service businesses
+retail ai assistant	Manpreets1002/RetailPilot	2	NONE	2026-10-18	RetailPilot is an AI-powered retail intelligence platform that helps laptop retailers compare competitor price
+retail ai assistant	WaleedBinUmer11624/Retail-Performance-Root-Cause-Analytics	2	NONE	2026-10-27	Root-cause analytics for a €731K retail revenue decline: Python, SQL, Power BI, early warning, 13-week forecas
+retail ai assistant	ttadev24/FreshMesh	2	GPL-3.0	2026-10-17	Open-source decision support for fresh-food retail: demand forecasting, inventory optimization, delivery routi
+product catalog agent	GoogleCloudPlatform/cortex-framework	20	Apache-2.0	2026-12-17	Google Cloud Cortex Framework v7 provides solution accelerators that help you build trusted, high-quality data
+product catalog agent	DevCreate-Studio/catalog-kit	9	MIT	2026-08-30	Agent-ready open-source starter kit for the Shopify Global Catalog — clone to live cross-merchant product sear
+product catalog agent	releasebot-io/releasebot	9	MIT	2026-10-18	Lightweight command-line and MCP access to the Releasebot catalog: read release notes, changelogs, and product
+product catalog agent	ibm-self-serve-assets/Agentrix	8	NONE	2026-01-23	Agentrix is a multi-agent catalog designed for real and hard enterprise problems. With Agentrix, you can lift 
+product catalog agent	Know4Fun/smart-shopping-copilot	7	Apache-2.0	2026-12-01	A Python agent queries a Java catalog over MCP and keeps product recommendations in sync with the cards shown 
+product catalog agent	camposped/submitdock	6	MIT	2026-08-21	Submit your product to web directories with your coding agent, and verify which ones actually linked back. Shi
+product catalog agent	mage-os-lab/module-ai-shopping-assistant	6	OSL-3.0	2026-11-06	A shopping assistant for Hyvä storefronts on Magento 2 and Mage-OS. Ports Anthropic's open-source shopping age
+product catalog agent	product-on-purpose/writing-style-catalog	5	NOASSERTION	2026-12-26	Composable writing instructions for AI agents on four orthogonal axes (Voice, Tone, Style, Format). Early/expe
+product catalog agent	viktorbezdek/awesome-ai-productivity	4	NONE	2026-03-11	The most comprehensive catalog of Claude Code skills, plugins, agents, MCP servers & tools. 500+ hand-curated 
+product catalog agent	huizhi-ai/Agent-for-Catalog-Curation	4	Apache-2.0	2026-12-22	Open-source AI agent for product catalog content curation: draft, human review, safe write-back, readback.
+product catalog agent	unopim/unopim-mcp	4	MIT	2026-10-26	Model Context Protocol (MCP) server for UnoPim — let ChatGPT, Claude, Copilot, Cursor and other AI agents sear
+product catalog agent	aws-samples/sample-bedrock-multi-agent-deployment-assistant	4	MIT-0	2026-09-01	A generalized, AI-powered product deployment assistant. Uses a multi-agent pipeline (Strands + Amazon Bedrock)
+product catalog agent	EnzoVezzaro/rea-faang	4	NOASSERTION	2026-12-06	We don't need FAANG anymore. Use your agent to build any of their products. RAE FAANG catalogs products from M
+product catalog agent	The-Swarm-Corporation/swarms-marketplace-cli	4	Apache-2.0	2026-08-08	The official command-line interface for the Swarms Marketplace. Publish agents, prompts, and tokens, browse th
+product catalog agent	olivertar/m2_feed_ai	4	OSL-3.0	2025-11-30	Magento 2 module that generates AI-optimized product feeds in JSON format. Designed for AI crawlers and LLMs, 
+product catalog agent	Aisha1124/Shopping_Agent	3	NONE	2026-03-05	An intelligent shopping assistant built with CrewAI that helps users search for products, add them to a cart, 
+product catalog agent	Agentic-Income/awesome-agentic-income	3	CC0-1.0	2026-12-25	Curated catalog of agent-product delivery, metering, billing, attribution, and governance resources.
+product catalog agent	buildinternet/releases-cli	3	MIT	2026-10-08	Agent-friendly CLI for searching the Release Index catalog of release notes, changelogs, and product announcem
+product catalog agent	sam-anthony/shift-left-ci-cd-intro	3	NONE	2026-10-14	Introductory investigation of an MCP server for a product catalog using an AI coding agent. Here is the repo f
+product catalog agent	ANURAGYADAV008/amazon_ecommerce	3	NONE	2026-12-10	End-to-end Agentic RAG platform and intelligent shopping assistant for Amazon product catalogs. Combines hybri
+product catalog agent	mdzaheerjk/Gen-AI-Powered-Clothing-Store-with-Pydantic-AI	3	MIT	2026-08-25	Develop a Gen AI-powered clothing store that leverages Pydantic AI for intelligent product retrieval and custo
+product catalog agent	chunli0x/hermes-in-production	2	NONE	2026-09-16	Run Hermes Agent in production: VPS deployment, integration catalog, and SOUL profile frameworks. From someone
+product catalog agent	Amara4681/hermes-in-production	2	NONE	2026-12-27	Run Hermes Agent in production: VPS deployment, integration catalog, and SOUL profile frameworks. From someone
+product catalog agent	Working-in-IT/product-metrics	2	MIT	2026-11-05	Agent plugin for product metric catalogs and systems: four skills, shared templates, Codex and Claude Code.
+product catalog agent	commerce-agentic/agentic-commerce-tools	2	MIT	2026-05-10	CLI + SDK for the agentic-commerce spec: score any product/catalog, run audits, generate reports — programmati
+product catalog agent	adrianohenriqueuna-pixel/printkk-agent-skill	2	MIT	2026-10-12	Connect AI coding agents to the PrintKK API to automate image management, design creation, order fulfillment, 
+product catalog agent	benildadumaine-rgb/kakobuy-spreadsheet-catalog	2	NONE	2026-11-20	Kakobuy Spreadsheet Catalog — a browsable index of 1,148 Kakobuy and Taobao products (14,535 style rows), with
+product catalog agent	thesagarjain9-cpu/ucp-onboard	2	MIT	2026-10-13	Enable AI agents to fully onboard merchants to Universal Commerce Protocol by automating product catalog, chec
+product catalog agent	luv-jeri/luv-jeri	2	NONE	2026-12-27	⚡ This profile builds itself — a 1996 product catalog selling one engineer. Hand-cut SVG + an agentic Actions 
+product catalog agent	DanikVR/tiktok-sales-agent	2	Apache-2.0	2026-09-06	AI sales agent for TikTok: a public TikTok profile becomes a product catalog (yt-dlp + Gemini transcription), 
+merchandising ai	mayank-cse/EcommerceMerchandizerBot	10	NONE	2022-09-01	Go To Market bot is an Enterprise AI Chatbot, a conversation agent that manages the on field staff (e-commerce
+merchandising ai	bitsenzes/How-can-we-use-SMO-for-great-lead-generation-	10	NONE	2019-04-20	Leads generation strategies require development of marketing strategies which are generally implemented as cam
+merchandising ai	cyber-albsecop/AI-Music-Success-Toolkit	9	GPL-3.0	2026-10-14	A curated collection of AI music tools, production resources, DJ platforms, music distribution, promotion, mar
+merchandising ai	algorima/trade-safety	6	Apache-2.0	2026-12-24	AI-powered safety analysis for K-pop merchandise trading - Helps international fans overcome language barriers
+merchandising ai	Cross-Border-E-Commerce-AI/Cross-Cultural-Merchandising-Expert	5	Apache-2.0	2025-05-13	This research proposes an ​​"AI-Driven Cross-Cultural Commodity Expert" framework​​, which addresses three cri
+merchandising ai	arielcoro/dealer-ai-skills	4	MIT	2026-10-21	AI solutions for car dealerships: open-source agent skills for AI readiness, dealer SEO/AEO/GEO, BDC, fixed op
+merchandising ai	KOJ12/custyle-ai	4	NONE	2026-10-12	👕 Create unique custom merchandise in minutes with Custyle's AI MerchAgent™, transforming ideas into designs f
+merchandising ai	aws-samples/sample-brand-knowledge-graph-for-retail-and-cpg-ai	4	MIT-0	2026-12-23	Brand knowledge graph for retail and CPG AI on AWS. An apparel ontology grounds LLMs and vision models on Amaz
+merchandising ai	LewisHinton/IPilot	4	MIT	2026-06-14	IPilot is a human-in-the-loop AI workflow for transforming existing IP characters into consistent, brand-safe,
+merchandising ai	farCyTHON/factory_brain_LANDING-page	2	NONE	2026-11-09	Factory_Brain is an AI-powered management ecosystem for Bangladesh’s Ready-Made Garment industry. It connects 
+merchandising ai	passiveincomeschool4-star/Neural-cycle	1	NONE	2026-05-17	Ai merchandise
+merchandising ai	lautarosolis024-ai/onlych-landing	1	NONE	2026-05-29	OnlyCH - Merchandising & Productos Publicitarios Landing Page
+merchandising ai	musfikurzony/AI-Merchandising-ERP	1	NONE	2026-09-30	
+merchandising ai	kshyam/ai-use-case-merchandising-intelligence-agent	1	NONE	2026-10-03	CodeCrux AI use case reference workflow for merchandising intelligence agent.
+merchandising ai	fashion-looks/Textile-AI-Automation	1	MIT	2026-12-01	AI-powered textile merchandising automation for buyer communication, PO tracking, fabric TC follow-up, approva
+merchandising ai	Lao-Young/merchandising-planning-skills	1	MIT	2026-12-01	Open-source AI skills for multi-channel retail merchandising: market & trend review, top-down financial and in
+merchandising ai	herheishen/POD-Prompt-Generator-	1	NONE	2025-12-01	Transform your ideas into print-ready AI prompts for merchandise.
+merchandising ai	Suizer98/potato-merch-ai	1	NONE	2026-08-17	Mock e-commerce platform for selling Potato merchandise, integrating Stripe Sandbox, Twenty CRM, and LLM-power
+merchandising ai	nalinijain2028-cloud/retailfashionstoresaiplannogrammingstrategy	1	NONE	2026-08-25	GitHub Repository Description  AI-powered physical retail intelligence platform that helps fashion brands opti
+merchandising ai	shahadat-stitchflow/StitchFlow-By-Shahadat-	1	NONE	2026-01-16	Stitch  Flow is an app that could help apparels merchandisers job more easier with AI powered
+merchandising ai	Pevin-ai/Avengers_Sales_Report-	1	NONE	2026-02-26	- "Monthly sales report of Avengers merchandise with charts and totals." - "Excel dataset tracking Avengers pr
+merchandising ai	Mahadevan2005/AI_Merch_Maker_Lite	1	NONE	2025-07-25	This repository contains the implementation of the AI Merchandise Maker Lite project, which simulates a daily 
+merchandising ai	ashburn-young/buyerscompanion	1	MIT	2026-07-01	An end-to-end AI-powered merchandising assistant that automates the Monday morning review process for retail b
+merchandising ai	Itxaadii/Pixby-Store	1	NONE	2026-08-27	Full-stack anime merchandise e-commerce platform with advanced admin dashboard, order fulfillment, custom pric
+merchandising ai	vlatkorun/product-lens	1	NONE	2026-05-21	ProductLens is a multitenant Shopify product audit platform. It fetches products from collections or webhook e
+merchandising ai	pebira/pebira	1	NONE	2026-07-02	AI Culture Meets Wearable Commerce. Pebira is an AI culture and apparel brand creating wearable meme artifacts
+merchandising ai	Alex2Yang97/pocket-curator-template	1	NONE	2025-06-09	A template repository for building your own Pocket Curator - an AI-powered web app for art lovers to curate, a
+merchandising ai	KUNAL-DEV-009/piccopilot	1	GPL-3.0	2025-04-05	Virtual Try On Simply upload a product image, and our AI model will instantly show how the clothing looks when
+merchandising ai	Naveed233/AI.MD	0	NONE	2025-10-30	AI Merchandising  system
+merchandising ai	mumtajpathandev/googleaistudio.retailforgeai	0	NONE	2026-10-15	Retail Merchandising AI solution
+inventory agent	tholian-network/scout	590	AGPL-3.0	2026-12-10	:computer: Automated Inventory Agent
+inventory agent	xjli360/sealeap-amazon-skills	507	MIT	2026-12-06	Reusable Agent Skills for Amazon product research, listings, advertising, inventory, and operations.
+inventory agent	OCSInventory-NG/WindowsAgent	181	NOASSERTION	2025-05-23	 OCS Inventory NG Agent for Windows
+inventory agent	Atomburstofficial/geiger	174	MIT	2026-09-21	A Geiger counter for AI agents — one read-only command that inventories every agent, MCP server, plugin, and A
+inventory agent	QwenLM/E-CommerceBench	142	Apache-2.0	2026-09-13	Long-horizon benchmark where 18 LLM agents got ¥100,000 each and ran simulated online stores for 365 days on r
+inventory agent	auto-agent-protocol/auto-agent-protocol	116	NOASSERTION	2026-12-14	The open automotive contract for MCP, A2A and Personal Agent Protocol: dealer discovery, inventory, evidence, 
+inventory agent	OptMLGroup/DeepBeerInventory-RL	92	BSD-3-Clause	2023-03-24	The code for the SRDQN algorithm to train an agent for the beer game problem
+inventory agent	glpi-project/android-inventory-agent	88	GPL-3.0	2026-12-18	GLPI Android Inventory Agent
+inventory agent	cocoonstack/sandbox-operator	88	AGPL-3.0	2026-12-25	Aggregated Kubernetes apiserver and e2b-compatible data plane for warm-pooled agent sandboxes on microVMs. San
+inventory agent	ciceroyang/agentgate	80	AGPL-3.0	2026-12-27	Control plane for the tools agents run: inventory, evidence, policy, enforcement. Clean is only emitted when e
+inventory agent	HarshShah0203/homedex	79	MIT	2026-10-29	The missing inventory for your homelab: services, ports, routes and expiry dates discovered from Docker, Proxm
+inventory agent	Abishek-kk/AutoMart-AI	72	NONE	2026-07-22	Developed an AI-powered supermarket analytics system using LSTM, K-Means, and Apriori to predict sales, segmen
+inventory agent	Maarckz/Inventory	66	Apache-2.0	2026-10-24	 INVENTORY é um painel web que exibe dados extraídos da API do Wazuh, via SysCollector. A solução oferece aces
+inventory agent	xiaotianliu01/Multi-Agent-Deep-Reinforcement-Learning-on-Multi-Echelon-Inventory-Management	66	NONE	2022-11-08	Official codes for "Multi-Agent Deep Reinforcement Learning for Multi-Echelon Inventory Management: Reducing C
+inventory agent	DeepAgentLabs/agenticops-control-tower	60	MIT	2026-11-26	Unified control plane and operations console for agent inventory, capability discovery, fleet status, and gove
+inventory agent	Sensrey/Sensreys-windows-computer-use-pro	59	MIT	2026-11-25	High-precision, zero-lockout Windows desktop automation MCP server & Agent Skill kit (Enhanced Windows-MCP v3.
+inventory agent	zefang-liu/InvAgent	47	Apache-2.0	2024-07-17	InvAgent: A LLM-based Multi-Agent System for Inventory Management in Supply Chains
+inventory agent	KXHXK/opercerta	36	Apache-2.0	2026-08-12	Auditable AI operations agent for inventory exceptions, equipment alerts, and human-approved workflows.
+inventory agent	OCSInventory-NG/AndroidAgent	31	GPL-2.0	2022-07-08	OCS Inventory NG Android Agent
+inventory agent	glpi-project/ios-inventory-agent	30	NOASSERTION	2020-05-29	Flyve MDM Inventory Agent
+inventory agent	microsoft/copilot-agent-inventory-samples	30	MIT	2026-12-16	Sample solutions leveraging the Microsoft Graph API that provide an inventory of Copilot Agents in a given ten
+inventory agent	schorschii/OCO-Agent	28	GPL-3.0	2026-11-27	Open Source Computer Orchestration Agent - Endpoint Management Solution: Client & Server Inventory, Configurat
+inventory agent	jvogan/obsidian-molbio	28	MIT	2026-12-24	Open-source molecular biology workbench plugin for Obsidian. Plasmid maps, cloning, primers, MSA, lab notebook
+inventory agent	den-vasyliev/agentregistry-inventory	27	Apache-2.0	2026-07-01	The Control Plane for AI Infrastructure Kubernetes-native registry for MCP servers, agents, skills & models
+inventory agent	trustabl/shadow-ai	27	Apache-2.0	2026-12-23	Discover: detects shadow AI agents, scores risk and builds an agent inventory.
+inventory agent	Dandi41/ntnroute	26	MIT	2026-11-25	Pure-bash network device engine + AI-agent skills: manage Cisco, MikroTik, Huawei, Juniper & more over plain O
+inventory agent	Defend-AI-Tech-Inc/agent-discover-scanner	24	MIT	2026-07-28	The industry-standard Agentic Identity & Inventory Scanner. Automatically inventory autonomous agents (LangCha
+inventory agent	woraphol-j/lineshopping-api-mcp	23	NONE	2026-11-19	Model Context Protocol (MCP) server for the LINE SHOPPING API. Enables AI agents and tools to manage products,
+inventory agent	tonbistudio/hermes-my-skills	19	MIT	2026-09-14	Inventory, export, and safely merge learned skills across Hermes Agent profiles
+inventory agent	k1LoW/koma	19	MIT	2021-01-20	Koma is an inventory monitoring tool that doesn’t require agent installation on the sever side.
+storefront agent	komako-workshop/stringers	2411	MIT	2026-12-27	The open-source indie mobile app stack for AI agents: 300+ iOS UI styles, 100 60fps SwiftUI/Expo motions, 160 
+storefront agent	Shopify/claude-for-commerce-examples	156	Apache-2.0	2026-11-24	Shopify implementations of Anthropic's commerce-agents blueprint: a storefront shopping agent over UCP and Sig
+storefront agent	Shopify/shop-chat-agent	151	NOASSERTION	2026-10-13	A reference app for storefront chat agent
+storefront agent	Weaverse/shopify-hydrogen-skills	99	NONE	2026-12-25	Dedicated agent skills for building, upgrading, and maintaining Shopify Hydrogen storefronts — works with Clau
+storefront agent	nitin27may/e-commerce-agents	42	MIT	2026-12-23	A complete, end-to-end multi-agent e-commerce application on Microsoft Agent Framework, in Python and .NET: st
+storefront agent	elevenlabs/eleven.shopping	22	NONE	2025-11-14	ElevenLabs Agent with Storefront MCP UI Server & MCP UI client
+storefront agent	aa2246740/CC-lineart	21	MIT	2026-10-14	Bilingual hand-drawn ink + watercolor SVG & full-page Web design system for AI coding agents (Icons, Hero Page
+storefront agent	nirholas/bitrefill-plugin	16	NOASSERTION	2026-12-26	Bitrefill plugin for SperaxOS: TypeScript edge API handlers that let an AI agent buy gift cards, eSIMs and pho
+storefront agent	jillesme/webmcp-coffee-store	11	MIT	2026-08-14	A WebMCP coffee storefront where people and browser agents share the same cart
+storefront agent	hiberus-magento/ai-tools	11	NOASSERTION	2026-04-06	AI-powered skills for Magento 2. This collection extends AI assistants with expert knowledge for Magento, PHP,
+storefront agent	stoa-hq/stoa	10	Apache-2.0	2026-03-27	Stoa is an open-source commerce engine for humans and agents. Built on Go for raw performance — ships with a S
+storefront agent	whiteknightonhorse/APIbase	10	MIT	2026-12-27	One MCP + REST endpoint to APIbase's live tool catalog (counts: https://apibase.pro/llms.txt), plus Integrator
+storefront agent	sonnysangha/ai-storefront-sanity-context-clerk-demo	8	NONE	2026-08-14	AI-powered storefront with Sanity Context, Clerk & Next.js 16 — a shopping agent that writes one GROQ query co
+storefront agent	nirholas/x402-storefront	8	Apache-2.0	2026-12-26	x402-storefront is a self-hosted TypeScript store: AI agents and browsers pay per item in USDC on Base or Sola
+storefront agent	tobi/shopify-storefront-ux-sdk	7	MIT	2026-11-20	Accessible, agent-ready storefront components for Shopify's Storefront API, built on ui-sdk
+storefront agent	mage-os-lab/module-ai-shopping-assistant	6	OSL-3.0	2026-11-06	A shopping assistant for Hyvä storefronts on Magento 2 and Mage-OS. Ports Anthropic's open-source shopping age
+storefront agent	sanketbisne/adk-webmcp-storefront	5	NONE	2026-11-23	Browser-Native AI Agents: Building WebMCP-Powered Agents with Google ADK (navigator.modelContext + Declarative
+storefront agent	Teloz1870/cartwright-template	5	MIT	2026-12-21	Cartwright — the open-source, WebMCP-native Next.js + Stripe commerce engine. Scaffold agent-ready storefronts
+storefront agent	avalonreset/legends-jev	5	MIT	2026-12-26	Python OCR, original-image screenshot pixel coordinates, Street View storefront signage verification & UI acti
+storefront agent	wake-engineering/ai-plugin	4	MIT	2026-10-14	AI-powered development assistance for Wake Commerce Storefront. Agents, skills, workflows, and tools for build
+storefront agent	agentic-commerce-lab/PageAgentShopwareBridge	4	MIT	2026-07-07	Shopware storefront bridge for the Page Agent
+storefront agent	bnomei/emdash-mika	4	MIT	2026-10-09	EmDash CMS agent-ready commerce primitives for content-led storefronts.
+storefront agent	40RTY-ai/40rty-ams-webmcp-playground	4	Apache-2.0	2026-12-23	WebMCP × AMS — a Steve Madden storefront that composes itself around what an agent asks for. One command, 19 d
+storefront agent	melbis/melbis-shop	4	NOASSERTION	2026-12-19	Self-hosted e-commerce platform with an AI agent on staff: Windows back-office, PHP storefront, MCP server wit
+storefront agent	BankrBot/bankr-skill-shopify	3	MIT	2026-05-04	Shopify Admin & Storefront GraphQL skill, adapted for the Bankr ecosystem with x402, identity, and webhook bri
+storefront agent	ianwieds/awesome-agentic-commerce	2	CC0-1.0	2026-12-27	Protocols, payment rails, storefront integrations and tools that let AI agents discover, buy and pay.
+storefront agent	skuio/storefront	2	MIT	2026-12-24	Headless storefront kit for coding agents: a store core with checkout, orders, buyer/partner/owner portals and
+storefront agent	lroy-stack/ai-pod-store	2	NONE	2026-10-26	Early working copy of Skapara: a print-on-demand store with a chat storefront and autonomous AI agents.
+storefront agent	Abteeeen/Fable-5-StorefrontForge	2	NONE	2026-07-02	agent finds business owners asking for help on Facebook and builds each one exactly what they asked for, on au
+storefront agent	MuhammadAhmadZia/storefront-vitals	2	MIT	2026-12-05	Core Web Vitals for online stores, page type by page type. Free, open source (npm), with an agent skill for Cl
+price optimization retail	Azure/cortana-intelligence-price-optimization	92	NONE	2017-09-05	Retail industry solutions for product price optimization using the Cortana Intelligence Suite with end-to-end 
+price optimization retail	samarthmistry/Retail-Forecasting-Optimal-Pricing	42	NONE	2019-09-16	End-to-end automated pipeline in Python that forecasts weekly demand for products & recommends corresponding o
+price optimization retail	sukesh-reddy/Retail-Price-Optimization-	21	NONE	2020-07-15	n this machine learning pricing project, we implement a retail price optimization algorithm using regression t
+price optimization retail	bodapi/e-commerce-data-acquisition-and-scraping-hub	16	MIT	2026-05-28	Enterprise-level API fusion for global e-commerce data acquisition. Professional product scraping and real-tim
+price optimization retail	ayush714/retail-price-optimization	9	NONE	2023-07-29	retail-price-optimization
+price optimization retail	sumeetk123/Dynamic-Pricing-Strategies-for-Retail-A-Data-Driven-Approach	6	MIT	2024-07-20	 Optimize retail pricing with our project by leveraging machine learning models to adjust prices based on seas
+price optimization retail	ayush714/retail-price-optimization-mlops	5	NONE	2023-07-30	retail-price-optimization-mlops
+price optimization retail	aws-samples/sample-agentic-retail-dynamic-pricing-demo	5	MIT-0	2026-12-26	Multi-agent AI system for autonomous retail pricing optimization using Amazon Bedrock AgentCore. 6 specialized
+price optimization retail	shoreyarchit/Black-Friday-Sales-Analysis	5	NONE	2019-04-24	We all eagerly wait for Black Friday sales and plan ahead in order to make most out of it. Similar is the obje
+price optimization retail	dgiri1/Pricing-Opt	4	NONE	2021-04-01	Price Optimization for Retail Data
+price optimization retail	bijay-odyssey/Retail-Price-Optimization-with-ML-Regression-Elasticity-Profit-Maximization	4	NONE	2025-12-02	Retail Price Optimization with ML Regression + Elasticity + Profit Maximization
+price optimization retail	hossain-sanowar/Retail-Price-Optimization	4	Apache-2.0	2022-09-26	Machine Learning project for Retail Price Optimisation
+price optimization retail	prxdyu/retail_price_optimization	4	NONE	2024-06-13	Retail price optimization of food products in a Burger restaurant
+price optimization retail	Grav-D-Scientist-08/retail-price-optimization	4	MIT	2025-04-14	
+price optimization retail	KrsnaYadav07/Retail-Price-Optimization-using-ML	4	NONE	2025-08-12	This college mini-project leverages machine learning to optimize retail pricing. By analyzing historical sales
+price optimization retail	sundeep-14/LLM-Powered-Dynamic-Pricing-Engine-with-Causal-Inference-for-Retail-and-E-Commerce	4	NONE	2026-07-29	An AI-powered dynamic pricing engine that uses causal inference to understand why demand changes and recommend
+price optimization retail	bijay-odyssey/Retail-Price-Optimization-and-Demand-Modeling	4	NONE	2025-11-26	Retail Price Optimization — Elasticity, Demand Modeling & Profit Maximization, This notebook performs end-to-e
+price optimization retail	cinntra/Food-and-Beverage-ERP-Software-SAP-Business-One-Cinnta-Infotech	4	NONE	2020-08-13	Food and Beverage Business operations are complex, hectic, chaotic, and very specific. Nowadays the consumers 
+price optimization retail	VedankWakalkar/Retail-price-optimization	3	NONE	2024-09-21	Retail Prize Optimization Mlops
+price optimization retail	Mohshaikh23/Retail-Price-Optimization	3	MIT	2023-08-14	Retail Price Optimization using Python
+price optimization retail	ssjiyobindas/Retail-Price-Optimisation-based-on-Price-Elasticity-of-Demand	3	NONE	2023-11-24	Unlock profit potential with dynamic pricing! This machine learning project optimizes retail prices using regr
+price optimization retail	Niroop8305/Sparkathon-2025---website	3	MIT	2026-10-06	AI-driven retail analytics platform with predictive inventory management, dynamic pricing, and marketing optim
+price optimization retail	tongwu45/Return-on-Investment-Assessment-of-Retail-Promotions	3	MIT	2026-02-04	Return on Investment for retail promotions using the SCAN*PRO model in R. Build a log-linear demand model on S
+price optimization retail	jyotidabass/Retail-price-optimization-	2	NONE	2023-06-28	
+price optimization retail	suddhasheel333/retail-price-optimization	2	NONE	2025-12-04	ML-based dynamic pricing system for retail optimization using Python, achieving 129% projected revenue increas
+price optimization retail	ishandutta2007/Awesome-Retail-Price-Optimization	2	MIT	2026-09-10	Top Retail Price Optimization (Opensource) 🌟 Star if you like it! 🌟
+price optimization retail	Nhowmitha-suresh/Retail-Forecasting-Price-Optimization-Platform	2	NONE	2025-12-26	End-to-end retail analytics platform featuring sales aggregation, demand forecasting, price optimization, and 
+price optimization retail	PercyMayaba/Retail-Price-Optimization-using-Deep-Reinforcement-Learning	2	NONE	2025-11-15	This project implements a Deep Reinforcement Learning (DRL) solution for dynamic pricing optimization in retai
+price optimization retail	nawaz-kmr/Retail-Prize-Optimization-based-on-Prize-Elasticity	2	NONE	2021-11-17	In this machine learning pricing project, we implement a retail price optimization algorithm using regression 
+price optimization retail	rithvik123/retail-pricing-optimization	2	NONE	2026-06-05	Profit-aware retail pricing optimization platform using the Dunnhumby Complete Journey dataset, CatBoost deman
+planogram	Alijanloo/Retail-Shelf-Monitoring	17	MIT	2025-11-06	A real-time Retail Shelf Monitoring System using computer vision and machine learning. Detects out-of-stock pr
+planogram	laitalaj/cvpce	12	MIT	2021-06-24	Computer vision based planogram compliance evaluation
+planogram	niickkk11212/planogram	9	NONE	2018-10-31	A simple planogram for displaying FMCG goods on racks. 
+planogram	ritvik03/Planogram-Detection	5	NONE	2020-08-27	Detection of objects in store shelf. This repository consists of 3 different approaches : Selective Search, Wa
+planogram	ankit10101/Planogram-Analysis	5	NONE	2025-07-15	
+planogram	verkawacreates/VendTrack	5	NONE	2026-12-24	Monitor live coil planograms, reconcile QR & cash ledgers, dispatch restock routes, and resolve hardware ticke
+planogram	PET-X/PETL	4	MIT	2026-05-01	Planogram Emission Tomography Library (PETL)
+planogram	vazen/toml	4	Apache-2.0	2026-12-20	An open file format for planogram data
+planogram	hesamuel/planogram	3	NONE	2020-06-30	Python program to place products into the fixture, maximizing product profit subject to the usual knapsack pro
+planogram	SidneyPhoon/azure-openai-planogram-analysis	3	NONE	2024-10-14	
+planogram	hyposlasher/planogram	2	NONE	2017-04-21	
+planogram	Sneider22/planogramsystem	2	NONE	2026-12-08	Plataforma interactiva de gestión de planogramas en 3D para la optimización de espacios, control de inventario
+planogram	Skulltulaidm/planogram-validation	2	NONE	2025-05-19	
+planogram	luis-codex/planogram-compliance	2	NONE	2026-09-29	PoC de cumplimiento de planogramas en góndolas retail con Ultralytics YOLO26: detección de productos y huecos,
+planogram	meyucel/Grocery-Planogram-Control-Dataset	2	NONE	2023-03-25	
+planogram	arutsudar/DETECTION-OF-PLANOGRAM-DEVIATION-IN-SUPERMARKETS-	2	NONE	2017-09-22	
+planogram	aws-solutions-library-samples/guidance-for-managing-planograms-with-amazon-bedrock	2	MIT-0	2026-01-08	This Guidance demonstrates how to streamline retail planogram creation and compliance using Amazon Bedrock. It
+planogram	kaushalg47/Product-management-AI	2	NONE	2024-01-26	A module which detects products on the rack and finds misplaced, understock and overstock based on the planogr
+planogram	Thanghuynh2808/Retail-Insight-Pipeline	2	NONE	2026-02-26	Automated Planogram Compliance system for retail shelves. Features: Panorama Stitching, Zero-shot SKU Detectio
+planogram	rahulorihiki/Customer_Behaviour_Analysis_using_BigData	2	MIT	2024-08-07	This project leverages big data techniques to perform a comprehensive analysis of customer behavior. The analy
+planogram	patrickmaliwatiq/planogram	1	NONE	2013-04-30	Display Planogram
+planogram	PWAckerman/spaceage	1	NONE	2017-05-15	React Native Planogram Application
+planogram	Bashanka/planogram	1	NONE	2018-07-16	Рабочий проект для помощи работы мерчендайзерам.
+planogram	ifpebj-ti/frontend-planogram	1	MIT	2025-02-19	Este repositório contém o frontend do sistema Planograma de Farmácias
+planogram	mightyBearArthur/unityplanogram	1	NONE	2018-08-20	Unity planogram test
+planogram	arabro15/planogram-nomenclature	1	NONE	2023-08-07	Mircoservice, Clean architecture, Java, Spring (Boot, MVC, Data), PosgreSQL, REST API, Test (JUnit, Mocikto, I
+planogram	rifai29/PLANOGRAM-ASSISTANT	1	NONE	2026-04-25	
+planogram	Majesticlord4314/Planogram_Project	1	NONE	2025-09-29	Intern Project
+planogram	maniiyer7/Planogram-Automation	1	NONE	2017-11-01	Template matching with count and displays name of the object detected
+planogram	SimSaladin/planogramming-workshop	1	NONE	2018-02-06	Workshop materials for the Haskell and Elm Feb 2018 meetup in Helsinki
+shelf detection	sayakpaul/Grocery-Product-Detection	99	Apache-2.0	2021-04-06	This repository builds a product detection model to recognize products from grocery shelf images.
+shelf detection	yinjunbo/CenterPoint-Fusion	97	MIT	2021-05-27	The proposed approach enhances the CenterPoint baseline with a multimodal fusion mechanism. First, inspired by
+shelf detection	chikitang/A	81	NONE	2022-06-08	!DOCTYPE html> <html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark" data-a11
+shelf detection	jaschadub/VectorSmuggle	74	NOASSERTION	2026-12-16	Research framework that quantifies how steganographic obfuscation of embeddings defeats off-the-shelf statisti
+shelf detection	NhaPhatHanh/github	71	NONE	2024-07-26	   <!DOCTYPE html> <html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark">   <
+shelf detection	kishan-vk/Face-Mask-Dectection	32	MIT	2021-08-28	The new Coronavirus disease (COVID-19) has seriously affected the world. By the end of November 2020, the glob
+shelf detection	bobquest33/dlib_obj_count	30	NONE	2021-12-06	The Shelf Detector System For Retail Stores Using Object Detection
+shelf detection	svenja-ryan/MHW_detection	10	NONE	2021-02-18	Jupyer notebook for marine heatwave (MHW) detection algorithm written by Eric Oliver and published by Hobday e
+shelf detection	abhinav2301/Object_Detection-Empty-Shelf-Issue	9	NONE	2020-11-03	Object Detection Module
+shelf detection	michele98/cv_product_recognition_project	9	NONE	2022-05-26	Computer Vision project for object detection. Grocery items are detected on a store shelf from single model im
+shelf detection	satyajeetkr7/Shopping-Assistance-for-Visually-Impaired-People	9	NONE	2019-06-03	Recognition of grocery products in store shelves poses peculiar challenges. Firstly, the task mandates the rec
+shelf detection	meharkhurana03/cm3d	8	NONE	2024-10-30	Official implementation of "Shelf-Supervised Cross-Modal Pre-Training for 3D Object Detection". Presented at C
+shelf detection	m1237/automatic-cybersickness-detection	8	MIT	2026-03-12	Automatic Cybersickness Detection by Deep Learning of Augmented Physiological Data from Off-the-Shelf Consumer
+shelf detection	K-saif/Empty-Shelf-Alert-System	7	NONE	2026-01-21	Real-time YOLO11-based empty shelf detection and analytics with interval inference for cameras and retail dash
+shelf detection	ptientho/RB-1-warehouse-navigation	6	NONE	2024-04-10	Autonomous Shelf Detection for RB-1 robot using BehaviorTree CPP
+shelf detection	pattyish/price-tag-detection-system	6	NONE	2026-04-25	a production-ready computer vision pipeline that detects retail shelf price tags with YOLO and extracts struct
+shelf detection	ArpanSM/Product-s-Name-and-Price-Recognition-on-Store-Shelf	6	NONE	2019-10-17	High accuracy image classification model was trained to identify whether a shelf is empty or not. Tensorflow O
+shelf detection	mvmdev/Fruit-Shelf-Life-Detection	5	NONE	2020-11-24	
+shelf detection	VNSHANPR/Visual_Inspector	5	NONE	2022-05-26	contains a sample project using Yolo V4 tiny custom object detection to detect and count boxes in a warehouse 
+shelf detection	karanguptaneo/Product-Detection-From-Grocery-Shelf	5	NONE	2021-04-22	
+shelf detection	krishshah249/Retail-Shelf-Monitoring-and-Product-Detection	5	NONE	2024-03-04	
+shelf detection	ritvik03/Planogram-Detection	5	NONE	2020-08-27	Detection of objects in store shelf. This repository consists of 3 different approaches : Selective Search, Wa
+shelf detection	Htet-ThuAung/sku110k-yolov8-shelf-detector	5	NONE	2026-10-29	Real-time retail shelf-item detection and counting using YOLOv8 and FastAPI, trained on the SKU110K dataset.
+shelf detection	anshuman-raina/FAI_Fall24	4	NONE	2024-12-08	Project on Empty Shelf Detection and product recommendation 
+shelf detection	arpytanshu/ssd-object-detection	4	NONE	2020-05-05	Implements a Single Shot MultiBox Detector to detect products in shelf images. - https://arxiv.org/abs/1512.02
+shelf detection	sayansaha934/WebMarket	4	NONE	2023-04-26	Analysis of images of retail shelf displays and detection the object on shelf
+shelf detection	thom1178/supermarket-shelf-detection	3	NONE	2019-06-01	This project builds multiple Deep Neural networks to predict empty supermarket shelves. The project I worked d
+shelf detection	thisishardik/product-detection-in-retail	3	GPL-3.0	2023-03-13	Shelf Auditing in Retail Businesses using Object Detection
+shelf detection	Sunil4423/Object_Detection	3	NONE	2020-06-12	Recognition of product positions on shelf images using neural networks
+shelf detection	Thirumurugan240/Shelf_Detection_For_Retail_Shop	3	NONE	2026-06-21	

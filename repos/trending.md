@@ -10,6 +10,85 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 76: the infrastructure tier — a 2,012★ storefront declared MIT by its own manifest over a licence that forbids reselling it, and 169 of this KB's 254 published fingerprints retired in one commit
+
+### 🥇🥇 `beikeshop/beikeshop` — 2,012★, `composer.json` SAYS MIT, THE `LICENSE` FILE IS A CHINESE PROPRIETARY NOTICE THAT FORBIDS THE ONE THING A STUDIO WOULD DO WITH IT
+
+Found by probing **package manifests at scale** — a thing this KB had **never** done (pass 75 nomination 2).
+
+- **The repository:** `beikeshop/beikeshop`, **2,012★**, pushed **2026-12-25** (actively maintained), an
+  open-source e-commerce/storefront platform. GitHub's own API reads the licence as **`NOASSERTION`**.
+- **The manifest:** `composer.json` declares **`MIT`**.
+- **The file:** `master/LICENSE`, **12,456 raw bytes**, normalising to **9,638 B** under the pre-patch gate,
+  fingerprint `0894f7ebd290`. **It is not MIT and it is not any OSI licence.** It opens
+  `版权说明:` — *Copyright Description* — and assigns copyright to **成都光大网络科技有限公司**
+  (Chengdu GuangDa Network Technology Co., Ltd.). **Clause 2 forbids any individual, unit or organisation
+  from selling, leasing or otherwise profiting from the system or its derivatives as a commodity without
+  the company's written permission.** Clause 3 requires the copyright notice to be retained and makes its
+  removal subject to the company's authorisation.
+- **Verified at the bytes:** the body contains **zero** occurrences of `Permission is hereby granted`,
+  `free of charge`, `without restriction`, `MIT` or `Apache`.
+
+🔑 **This is the single most decision-relevant licence finding this KB has published.** A studio that reads
+the manifest — or runs any SBOM tool, which reads the manifest — classifies this as MIT-permissive and ships
+it to a client. **The licence prohibits exactly that.** **NOT USABLE for a Globant engagement under any
+reading.** **Noise series #329.**
+
+### `76-P4` — PARTIAL. The `LICENSES/` directory is not a singleton, and the convention has already changed spelling
+
+`75-G3` found the REUSE-style `LICENSES/` directory **by accident** on `openfoodfacts/openfoodfacts-python`,
+**1 of 1 probed**, reachable by **no** flat-filename spelling set this KB has ever run. Pass 75 nominated a
+census of it and **printed the probe set**: `LICENSES/MIT.txt`, `LICENSES/Apache-2.0.txt` and `.reuse/dep5`.
+
+- **Probed set (named, deterministic):** every 9th row of the committed census = **158 slugs**, 11 paths each.
+- **Found: `SAP-samples/aicore-multioutput-regression-restaurant-inspections`** — `LICENSES/Apache-2.0.txt`
+  (11,357 B, **200**) **and** `.reuse/dep5` (1,931 B, **200**). A repository **no pass had probed**.
+- 🔴 **`openfoodfacts/openfoodfacts-python` was NOT in the probed set.** The sample's one openfoodfacts row is
+  `noot-app/openfoodfacts-mcp-server`, a different repository. **So the probed set holds exactly 1 carrier,
+  which meets `76-P4`'s falsifier arithmetic — while the question the slot was asking (*is openfoodfacts a
+  singleton?*) is answered NO**, by a second, independent carrier. **Scored PARTIAL; the falsifier's
+  parenthetical contradicted its own arithmetic. That is `76-D1`, a defect of this pass's seal.**
+- 🥇 **AND THE PRESCRIBED PROBE SET IS ALREADY STALE FOR THE REPOSITORY THAT GENERATED THE FINDING.**
+  Re-probing `openfoodfacts/openfoodfacts-python` on `develop`: **`.reuse/dep5` is now 404** and
+  **`REUSE.toml` is 200**. The REUSE convention migrated from `dep5` to `REUSE.toml`, and pass 75's
+  prescription named only `dep5`. **The two known carriers use two mutually exclusive spellings — one each.**
+  ⇒ `Pattern P76-5`. **Noise series #330.**
+
+### `76-P3` — REFUTED BY 23×, AND THE REFUTATION IS THE RESULT
+
+Sealed: *"bounding `_TITLE` changes the fingerprint of fewer than 25 of the 1,410 non-zero bodies."*
+**Measured: 583.** The slot assumed the bound was a narrow fix. It is a **repair of 41.3 % of the corpus**.
+
+| arm | distinct fingerprints over 1,418 bodies |
+|---|---|
+| `orig` (pre-patch, what this KB has published) | **254** |
+| `year` only | 249 |
+| `title` only | 253 |
+| `both` (the landed gate) | **248** |
+
+🔑 **The fingerprint SPACE barely moves; every fingerprint IN it does.** 254 → 248 distinct classes, while
+**595 of 1,418 bodies (42.0 %) change fingerprint** and **169 of the 254 published fingerprints (66.5 %) no
+longer correspond to any body in the corpus.** This is not an alarm storm — it is a **retirement**. Every
+grant fingerprint this KB published before `1bc4ac6` was computed over text with the Apache and GPL grant
+clauses deleted. ⇒ `Pattern P76-2`. **Noise series #331.**
+
+- 🔴 **`8,383 B` IS WRONG AND THIS KB HAS PUBLISHED IT REPEATEDLY.** Canonical Apache-2.0 normalises to
+  **`633e88218309` @ 8,383 B** under the pre-patch gate and **`406b7e107ef1` @ 9,713 B** under the landed
+  one. **1,330 bytes of grant text were missing.** Pass 75 published *"11,348 B raw / 8,383 B normalised"*
+  for the NVIDIA blueprint's Apache-2.0 as a precise figure. The raw count was right; the normalised one was
+  the gate's own defect printed as data. **Noise series #332.**
+
+### `76-P2` — HIT, and the two patches DO interact
+
+Sealed: the `year:` edit **in the committed gate** yields **exactly 17** bodies at 0 B. **Measured: 17** —
+pass 75's copy-measured figure reproduced by the landed patch.
+
+**But the arms are not additive:** `orig` **8** → `year` **17** → `title` **5** → `both` **14**.
+**17 − 14 = 3** — the three bodies the `year:` patch pushes to 0 B are the same three the title bound
+rescues. A single combined before/after would have reported **8 → 14** and attributed it to neither edit.
+⇒ `Pattern P76-3`. **Noise series #333.**
+
+
 ## 2026-12-27 — pass 75: the infrastructure tier at the grant — an ERP this KB published as non-existent is 1,937★ and Apache-2.0, a platform carve-out mapped to three directories, and a gate that deletes paragraphs
 
 **Infrastructure, protocol and platform tier.** Every licence fetched and normalised this pass on the

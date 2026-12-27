@@ -5658,3 +5658,68 @@ its bar of 6**.
   `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md` and `NOTICE` are all 404.** The sample-data terms are
   not in the repository under any licence filename probed.
 - 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`), carried into this pass's rows unchanged.
+
+---
+
+## Pass 76 (2026-12-27) — the agent tier, re-fingerprinted by a gate that had been deleting the grant
+
+**Fourteen new agent/commerce repositories verified this pass** are tabled in `agents/trending.md` under
+`2026-12-27 — pass 76`, with existence by `git ls-remote --symref` exit code, licence body over 8 spellings ×
+2 branches, and fingerprint by the gate **patched this pass**. They are not repeated here; what belongs here
+is what the patch does to **every row already in this file**.
+
+### 🔴 EVERY APACHE-2.0 AND GPL ROW IN THIS FILE CARRIES A FINGERPRINT COMPUTED WITHOUT ITS GRANT CLAUSE
+
+The committed gate's `_TITLE` regex was unbounded on **both** ends. A regex whose only job is to drop a
+**title line** was dropping any line whose text up to the word *licence/license* used only letters, digits,
+spaces, dots and hyphens — **however long, and whatever it said afterwards**. Measured over this KB's own
+1,418-body census:
+
+| clause the unbounded regex deleted | bodies | share of the 583 affected |
+|---|---|---|
+| Apache-2.0 **"2. Grant of Copyright License"** | **287** | 49.2 % |
+| Apache-2.0 **"3. Grant of Patent License"** | **287** | 49.2 % |
+| Apache-2.0 `"AS IS" BASIS` disclaimer | 271 | 46.5 % |
+| Apache-2.0 *"may not use this file except in compliance"* | 270 | 46.3 % |
+| GPL operative `this License` clause | 182 | 31.2 % |
+| **lost at least one of the five** | **480 of 583** | **82.3 %** |
+
+**The gate's docstring promises *"what survives is the GRANT and the warranty disclaimer"*. For 287 bodies it
+was deleting the clause headed *Grant of Copyright License*.** 1,021 distinct lines were being deleted,
+18,876 deletions in total across 583 bodies; **148 bodies lost 70 or more lines each** — the whole operative
+body of GPL-3.0 or Apache-2.0.
+
+**Consequence for every table in this KB, stated plainly:** canonical Apache-2.0 normalises to
+**`633e88218309` @ 8,383 B** before this pass and **`406b7e107ef1` @ 9,713 B** after it. **169 of the 254
+fingerprints this KB has published (66.5 %) no longer correspond to any body in its own corpus.** Rows are
+**not** retyped from memory (`75-D5`: 4 of 9 hand-typed rows were wrong against 0 of 100 generated ones);
+the mapping is regenerable from `compose/code/p76-title-bound/recensus.tsv` at any time. **Noise series #334.**
+
+### What this does NOT change
+
+- **MIT is untouched.** Canonical MIT is `56959050891f` @ 1,020 B under both gates: an MIT body's only
+  `licen[cs]e` line is its title, and the title is short at both ends. Every MIT row in this file stands.
+- **No body ENTERED the 0 B class**, and this is arithmetic rather than a result: a bound can only **keep**
+  lines the unbounded form deleted, so normalised length is monotonically non-decreasing. Stated in the seal
+  before the probe so it could not be claimed as a finding.
+
+### 🔴 `inventory` RETIRED AS A RETAIL WORD, after `checkout` (`75-D4`)
+
+Of the sweep's `inventory agent` hits, **8 are AI-agent inventories** — registries of which agents run in an
+enterprise — and **none is retail**: `Atomburstofficial/geiger` (174★),
+`HarshShah0203/homedex` (79★), `DeepAgentLabs/agenticops-control-tower` (60★),
+`microsoft/copilot-agent-inventory-samples` (30★), `trustabl/shadow-ai` (27★),
+`den-vasyliev/agentregistry-inventory` (27★), `Defend-AI-Tech-Inc/agent-discover-scanner` (24★),
+`tonbistudio/hermes-my-skills` (19★). **2 of 10 hits on a shelf-stock query were about shelves.**
+⇒ `Pattern P76-4`. **Noise series #335.**
+
+### Carried, unpaid
+
+- ⚠️ **`apache/ofbiz`'s GitHub last push still reads 2020-04-27 at 804★** — a property of the **MIRROR**, not
+  the project, which develops on Apache infrastructure. **The cadence on Apache's own infrastructure was NOT
+  checked this pass either** (carried, **5th pass**).
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`), carried into this pass's rows unchanged.
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates, and reporting them here would be reporting a command
+  that was never run. **The gate that WAS run is `grant_fingerprint.py --self-test`: 10/10, and its output is
+  quoted in `compose/predictions_pass76_scored.md`.**

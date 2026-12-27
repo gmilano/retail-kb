@@ -11609,3 +11609,157 @@ engagement.
 🔑 **Every repository named in this pattern had its licence body fetched and normalised in pass 74 or 75 —
 none is cited from a badge.** Four of them share the identical fingerprint **`56959050891f`**: four authors,
 four copyright lines, **one grant**.
+
+## Pattern P76-1 — "Read the manifest AND the file, and when they disagree believe the file"
+
+**The case that produced it:** `beikeshop/beikeshop`, 2,012★, pushed 2026-12-25. `composer.json` declares
+`MIT`. GitHub's API says `NOASSERTION`. `master/LICENSE` is 12,456 bytes of Chinese-language copyright notice
+assigning copyright to 成都光大网络科技有限公司 and **forbidding sale, lease or profit from the system or its
+derivatives without written permission**. Zero occurrences of `Permission is hereby granted`, `free of
+charge`, `without restriction`, `MIT` or `Apache`.
+
+**The recipe, for any platform-tier selection:**
+
+1. `curl` the grant file at **the repository's own recorded path and branch**, not a path you chose
+   (`76-D3`: `main/LICENSE` 404s on this repository; it is `master/LICENSE`).
+2. Normalise it with `compose/code/p65-right-to-repair/grant_fingerprint.py --fingerprint`. A canonical
+   permissive grant has a **known** fingerprint: MIT `56959050891f` @ 1,020 B, Apache-2.0 `406b7e107ef1`
+   @ 9,713 B. **Anything else is unread until you read it.**
+3. `curl` the manifests — `package.json`, `composer.json`, `pyproject.toml`, `Cargo.toml`, `DESCRIPTION` —
+   and extract the declared id.
+4. **If the manifest declares permissive and the fingerprint is not canonical, STOP and read the body.**
+   This fires on **7 of 49** single permissive declarations — **14.3 %**.
+5. **If the body is not in English, translate the operative clauses before deciding.** Three of the
+   disagreements are only legible at the bytes, and the worst one is only legible in Chinese.
+
+**Why the manifest is the dangerous artefact rather than the badge:** a badge is read by humans, who
+discount it. **A manifest is read by dependency resolvers and SBOM generators**, which do not.
+
+## Pattern P76-2 — "A fingerprint is only an identity while the normaliser is unchanged — so version the normaliser, not just the corpus"
+
+**The case:** this pass landed two patches in the committed gate and **169 of this KB's 254 published grant
+fingerprints (66.5 %) stopped corresponding to any body in its own 1,418-body corpus.** 595 of 1,418 bodies
+(42.0 %) moved. The fingerprint **space** barely changed (254 → 248 distinct classes); **every fingerprint in
+it did.**
+
+**The recipe:**
+
+1. **Never compare a stored fingerprint to a fresh one without pinning the normaliser that produced each.**
+   A fingerprint is a function of (body, normaliser). This KB published it as a function of body alone for
+   eleven passes.
+2. **Keep the pre-patch normaliser retrievable.** Here it is retrievable **by git**, at the pinned ref, which
+   is why `recensus.py` can run a four-arm comparison without a second file drifting out of step. Arm A must
+   **reproduce the stored column for every row** or the comparison is void: **1,418/1,418 reproduced**.
+3. **Publish the retirement, do not silently recompute.** Old rows are left as the historical record of what
+   the gate said; the regenerable mapping is `compose/code/p76-title-bound/recensus.tsv`.
+4. 🔑 **Expect the corpus-wide effect to exceed your estimate by an order of magnitude.** `76-P3` predicted
+   fewer than 25 bodies would move and 583 did — **23× the bar**. The prediction assumed a bug fix; it was a
+   repair.
+
+## Pattern P76-3 — "Two patches, four arms: a single before/after attributes a change to neither edit"
+
+**The case:** `76-P2` asked whether the `year:` edit still yields exactly 17 grant-less bodies **when
+`_TITLE` is bounded at the same time**. It does. But the arms are **not additive**:
+
+| arm | bodies at 0 B |
+|---|---|
+| `orig` (neither patch) | **8** |
+| `year` only | **17** |
+| `title` only | **5** |
+| `both` | **14** |
+
+**17 − 14 = 3**, and those three are exactly the bodies the `year:` patch pushes to 0 B and the title bound
+rescues back out. **A single combined before/after would have reported `8 → 14` and credited it to neither
+edit.**
+
+**The recipe:** when two edits act on the **same stream**, run **2ⁿ arms**, not two. Name each arm for the
+edit it isolates, assert that the all-off arm reproduces the stored data, and report the interaction term
+explicitly. It costs one extra loop over the corpus and it is the difference between a measurement and a
+guess.
+
+## Pattern P76-4 — "`inventory` is a homograph, and in 2026 the non-retail sense outranks the retail one"
+
+**The case:** `75-D4` retired `checkout` as a retail search word (version control vs. paying). `inventory` is
+the same trap, newer and worse: an **agent inventory** is a registry of which AI agents are running in an
+enterprise. Of the sweep's `inventory agent` hits, **8 of 10 are agent inventories and none is retail** —
+`Atomburstofficial/geiger` (174★), `HarshShah0203/homedex` (79★),
+`DeepAgentLabs/agenticops-control-tower` (60★), `microsoft/copilot-agent-inventory-samples` (30★),
+`trustabl/shadow-ai` (27★), `den-vasyliev/agentregistry-inventory` (27★),
+`Defend-AI-Tech-Inc/agent-discover-scanner` (24★), `tonbistudio/hermes-my-skills` (19★).
+
+**The recipe:** for retail stock, query the **thing**, not the **function** — `planogram`, `shelf detection`,
+`stock replenishment`, `cycle count`, `SKU` — and treat `inventory`, `checkout`, `cart`, `basket` and
+`fulfilment` as **contaminated tokens requiring a second qualifier**. **Retired tokens so far:**
+`checkout` (`75-D4`), `inventory` (this pass).
+
+## Pattern P76-5 — "A convention has spellings, and the spelling moves faster than the prescription"
+
+**The case:** pass 75 found the REUSE `LICENSES/` directory on `openfoodfacts/openfoodfacts-python` and
+prescribed probing `LICENSES/MIT.txt`, `LICENSES/Apache-2.0.txt` and **`.reuse/dep5`**. Re-probing that very
+repository this pass: **`.reuse/dep5` is 404, `REUSE.toml` is 200.** The second carrier found this pass,
+`SAP-samples/aicore-multioutput-regression-restaurant-inspections`, carries **`.reuse/dep5` (200)** and not
+`REUSE.toml`. **Two known carriers, two mutually exclusive spellings, one each.**
+
+**The recipe:** probe a convention by its **whole spelling family including deprecated forms**, re-probe the
+originating repository every pass, and **record which spelling answered in the row** — `Pattern P72-5`'s rule
+for regions applies to file conventions. A prescription that names one spelling is a prescription with an
+expiry date.
+
+## Pattern P76-6 — "A dual licence is a CHOICE; recording one arm deletes the choice"
+
+**The case:** `spruceid/isomdl` declares `Apache-2.0 OR MIT` in `Cargo.toml`, has **no `LICENSE` file at all**
+(404), and ships `LICENSE-APACHE` **and** `LICENSE-MIT`, both 200. This KB's census recorded the row from
+`LICENSE-MIT` and published **half of a dual grant**.
+
+**The recipe:** when the flat spelling sweep returns `LICENSE-MIT`, `LICENSE-APACHE`, `LICENSE-BSD` or any
+suffixed form, **do not stop at the first 200** (`Pattern P74-3` on spelling ORDER, generalised): probe the
+whole suffixed family, read the manifest for an `OR`/`AND` expression, and **record the expression, not one
+arm**. For a studio the dual case is strictly good news — it is an election the licensee makes — and
+recording one arm turns a choice into a constraint.
+
+## Pattern P76-7 — "The agentic-commerce retail stack, every licence re-read under the patched gate"
+
+Every repository below had its licence **body fetched and normalised by the gate as patched in this pass** —
+not a badge, not a manifest, and not a pre-patch fingerprint.
+
+**Layer 1 — the platform you sit on.** [`apache/ofbiz`](https://github.com/apache/ofbiz) (Apache-2.0,
+canonical) or [`frappe/erpnext`](https://github.com/frappe/erpnext) (GPL-3.0, fp `96565667858d` @ 29,003 B —
+**copyleft: a client deliverable derived from it inherits the obligation**).
+🔴 **NOT `beikeshop/beikeshop`** despite its 2,012★ and its `MIT` manifest — see `Pattern P76-1`.
+🔴 **NOT `odoo/odoo`** until its Community/Enterprise split is mapped (open 2 passes).
+
+**Layer 2 — the agent runtime.** [`anthropics/commerce-agents`](https://github.com/anthropics/commerce-agents)
+(Apache-2.0) for the customer-facing and merchant-facing halves. **It ships no payment integration**, which is
+a scoping fact, not a defect.
+
+**Layer 3 — the catalogue/data surface.**
+[`microsoft/MCP-Server-and-PostgreSQL-Sample-Retail`](https://github.com/microsoft/MCP-Server-and-PostgreSQL-Sample-Retail)
+(MIT, fp `d35ebc01e61c` @ 1,019 B) or
+[`Azure-Samples/postgres-agentic-shop`](https://github.com/Azure-Samples/postgres-agentic-shop) (MIT, same
+fingerprint) to expose a retail schema over MCP.
+
+**Layer 4 — stateful orchestration.** [`zaughterCoding/OrderWeave`](https://github.com/zaughterCoding/OrderWeave)
+(MIT, fp `56959050891f` @ 1,020 B) — multi-agent retail support on LangGraph + MCP that **verifies** rather
+than asserts, which is the property that distinguishes a support agent from a chatbot.
+
+**Layer 5 — the skills shelf.** [`xjli360/sealeap-ecommerce-skills`](https://github.com/xjli360/sealeap-ecommerce-skills)
+(MIT, 198 skills for Shopify/Etsy/eBay/TikTok Shop/Walmart) and
+[`xjli360/sealeap-amazon-skills`](https://github.com/xjli360/sealeap-amazon-skills) (MIT), both fp
+`56959050891f`.
+
+**Layer 6 — the thing almost nobody wires in, and should.** Evaluate before you ship:
+[`KhanCold/merchantbench`](https://github.com/KhanCold/merchantbench) (Apache-2.0, fp `406b7e107ef1` @ 9,713 B)
+is a **365-day, order-level** benchmark for long-horizon merchant agents, and
+[`QwenLM/E-CommerceBench`](https://github.com/QwenLM/E-CommerceBench) (Apache-2.0, same fingerprint) ran **18
+LLM agents with ¥100,000 each**. **Both are long-horizon by construction**, which is the failure mode a
+demo never surfaces: an agent that is right for a week and wrong for a quarter.
+
+**Layer 7 — the EMEA compliance layer, billable TODAY.** EU AI Act **Article 50 has applied since
+2 August 2026** and the machine-readable marking deadline for generative systems already on the market
+**passed on 2 December 2026**. Product content generated at layers 2–5 needs marking. **Scope this as a
+delivered obligation in EMEA and as a replaceable module in North America**, where no date is confirmed.
+
+🔑 **Every fingerprint in this pattern is post-patch.** The same repositories read `633e88218309` @ 8,383 B
+for Apache-2.0 in every earlier pattern in this file; that figure was the gate deleting *"2. Grant of
+Copyright License"* and *"3. Grant of Patent License"*. **If you are comparing to an older pattern, compare
+the normaliser first** (`Pattern P76-2`).

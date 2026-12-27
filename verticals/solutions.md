@@ -3740,3 +3740,67 @@ directory**, and (d) **any `*-LICENSE.md` beside it** — Medusa's carve-out is 
 - 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`) and **is not a platform a studio can
   customise at all** — recorded here because it appears in this KB's protocol rows and a reader scanning
   tables could mistake it for one.
+
+---
+
+## Pass 76 (2026-12-27) — the platform tier: a 2,012★ storefront whose own manifest misreports its licence
+
+### 🔴 `beikeshop/beikeshop` — THE FIRST PLATFORM THIS KB HAS FOUND WHOSE LICENCE FORBIDS COMMERCIAL REUSE OUTRIGHT
+
+| platform | repo | licence (**body READ, not badged**) | ★ | last push | verdict for a studio |
+|---|---|---|---|---|---|
+| E-commerce / storefront | [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | 🔴 **PROPRIETARY — all rights reserved, commercial reuse prohibited.** `composer.json` declares **`MIT`**; GitHub's API reads **`NOASSERTION`**; `master/LICENSE` is **12,456 B of Chinese-language copyright notice** assigning copyright to 成都光大网络科技有限公司 (Chengdu GuangDa Network Technology Co., Ltd.) | 2,012 | **2026-12-25** | 🔴 **DO NOT USE.** Clause 2 forbids any individual, unit or organisation from **selling, leasing or profiting from the system or its derivatives** as a commodity without the company's written permission. Clause 3 makes removal of the notice subject to the company's authorisation. |
+
+**Why this belongs in the platform tier and not in a footnote:** every other licensing trap this KB has
+catalogued on this tier was a question of *which* open licence — Odoo's LGPL-3.0 behind a `NOASSERTION`
+badge, ERPNext's GPL-3.0, NexoPOS sharing ERPNext's exact grant fingerprint `96565667858d`. **This is a
+different category.** The platform is presented as open source by its own package manifest, and the licence
+in the repository **prohibits the single activity a consultancy exists to perform**: building a derivative
+and selling it to a client.
+
+**Verified at the bytes, not inferred:** the 12,456-byte body contains **zero** occurrences of
+`Permission is hereby granted`, `free of charge`, `without restriction`, `MIT` or `Apache`. The English
+translation is in the file itself, beneath the Chinese, beginning *"Copyright Description: 1. The copyright
+of this system belongs to Chengdu GuangDa Network Technology Co., Ltd."*
+
+🔑 **The detection path matters as much as the finding.** No licence-filename spelling set finds this — the
+file is at the ordinary `LICENSE`. No badge finds it — GitHub says `NOASSERTION`. **The manifest finds it,
+and the manifest is WRONG in the dangerous direction.** What found it was reading the body.
+⇒ `Pattern P76-1`. **Noise series #339.**
+
+### The platform tier re-ranked by licence clarity, with this pass's figures
+
+`74-P8` ranked this tier by licence clarity and expected the order to invert. It does again:
+
+| rank by **clarity** | platform | licence as READ | where the badge/manifest disagrees |
+|---|---|---|---|
+| 1 | [apache/ofbiz](https://github.com/apache/ofbiz) | Apache-2.0, canonical | none — but the **mirror's** push date reads 2020 (5th pass carried) |
+| 2 | [frappe/erpnext](https://github.com/frappe/erpnext) | GPL-3.0, fp `96565667858d` @ 29,003 B | badge agrees |
+| 3 | [Blair2004/NexoPOS](https://github.com/Blair2004/NexoPOS) | **identical grant to ERPNext** — same fp `96565667858d` | pass 74 dashed the cells; pass 75 read the file |
+| 4 | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **LGPL-3.0**, badge `NOASSERTION` | **Community vs Enterprise module split STILL UNMAPPED — nomination 5 of pass 75, UNPAID this pass, now 2 passes old on 56,709★** |
+| 5 | [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | 🔴 **PROPRIETARY** | **`composer.json` says MIT.** Worst disagreement on the tier. |
+
+### 🔴 `aureusdevs/aureus-erp` IS NOT REACHABLE AT THE GUESSED OWNER — and `75-D3` is why this heading does not say "does not exist"
+
+A 2026 vendor round-up names **Aureus ERP** as an MIT-licensed retail ERP. `git ls-remote` on
+`https://github.com/aureusdevs/aureus-erp` returns **rc=128**. **`75-D3` forbids publishing that as a
+non-existence: a 128 at a guessed owner measures the guess, not the repository.** Searching the **name**
+instead — `aureus erp in:name` — returns five repositories, and **every one is at 0★**:
+`hello-truth/AureusERP` (MIT, 2025-10-19), `asadshaa/AureusERP` (MIT, 2026-10-20),
+`asadshaa/AureusERP_HndOvr` (MIT, 2026-11-16), `rizalabulfata/aureus-erp` (MIT, 2025-04-26),
+`abdurrahmannouh-commits/aureus-erp` (**no licence**, 2026-10-26).
+
+**The honest finding is not "it does not exist" but "the canonical repository is not locatable by name, and
+every copy that is has no community at all."** A listicle naming it beside Odoo (56,709★) and ERPNext places
+a 0★ project in a tier it has not entered. **Not recommended as a foundation; recorded so the next pass does
+not re-probe it.** **Noise series #340.**
+
+### Carried, unpaid
+
+- ⚠️ **`apache/ofbiz`'s real cadence is unverified**, **5th pass**: the GitHub mirror reads 2020 and the
+  project does not develop there.
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`) and **is not a platform a studio can
+  customise at all** — recorded here because it appears in this KB's protocol rows and a reader scanning
+  tables could mistake it for one.
+- 🔴 **ODOO'S COMMUNITY/ENTERPRISE SPLIT, nomination 5 of pass 75, NOT PAID THIS PASS.** `75-P6` mapped
+  Medusa's carve-out to three directories; the same question on **56,709★** is now **2 passes** open.

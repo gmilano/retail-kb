@@ -17533,3 +17533,188 @@ that was never run.
 
 🔴 **`gmilano/retail-kb` still ships NO licence file for its own table rows — thirty passes old.** Reported
 again, unfixed again; publishing one is an operator decision, not this session's to take.
+
+---
+
+## Market size — pass 76 addendum: the figures did not move, the LEGAL CALENDAR did, and the gap this pass closes is LATAM's
+
+No market-size figure is restated this pass. The two North American measurements stand as two measurements
+(**USD 6.43 bn** for "America AI retail" and **USD 5.90 bn at a 39.4 % share** are *not* the same scope and
+are not reconciled by any source read here). What moved is a **date**, and the dates are below.
+
+**Source quality, stated before the figures are used:** every regional figure in this addendum comes from
+**consultancy or trade press**, not from a regulator or a filing. **`WebFetch` is unavailable for every
+non-GitHub host on this session — 48th consecutive pass of this fleet limit** — so **no primary legal text
+was fetched this pass**. Dates below are **as reported by the sources named**, and are marked `[sourced, not
+fetched]`. They are good enough to *plan* against and **not** good enough to *advise* on.
+
+## Opportunities by region — pass 76 (2026-12-27): EMEA's duty is IN FORCE, LATAM's is NOT, and the asymmetry is now dated on both sides
+
+`Pattern P74-5` binds every cell below: **a regulatory claim is keyed on a DATED TRANSITION, never on a new
+NAME.**
+
+### North America
+
+- **Adoption, with the disagreement left visible:** one compilation reports active retail AI deployment at
+  **58 % in 2026, up 16 points year over year**; another claims **92 % of retail marketers** report active
+  adoption. `[sourced, not fetched]` **These are vendor and marketing estimates with incompatible
+  denominators, and they are published here as a RANGE AND A DISAGREEMENT, not averaged into a number
+  nobody measured.**
+- **Players named by the sources:** Amazon, Walmart and Target on the retailer side; **Amazon Ads and
+  Walmart Connect** named specifically in retail media.
+- **Legal calendar — NO SINGLE FEDERAL DATE IN FORCE.** NRF reporting names the **Great American Artificial
+  Intelligence Act**, executive action under **America's AI Action Plan**, and state-level bills.
+  🔴 **The current status of every one of those was NOT verified against a primary source this pass.**
+  **North America is the region with the most legislative activity and the fewest confirmed dates — the
+  opposite shape to EMEA.**
+- **Opportunity:** retail media and agentic checkout integration, where the buyers are concentrated in three
+  retailers and the compliance surface is still unfixed. **Engagements here should be scoped so the
+  compliance layer is replaceable**, because the date that will bind is not yet known.
+
+### EMEA
+
+- 🥇 **THE ONLY REGION WITH A BINDING AI OBLIGATION ALREADY IN FORCE ON 2026-12-27.** `[sourced, not fetched]`
+  - **EU AI Act Article 50 transparency obligations apply from 2 August 2026** — **in force, 147 days ago.**
+  - **Generative systems already on the market had until 2 December 2026** to meet the machine-readable
+    marking requirement — **in force, 25 days ago.**
+  - **The Digital Omnibus on AI (reported as Regulation (EU) 2026/1744) moved the Annex III high-risk rules
+    to 2 December 2027 and the Annex I rules to 2 August 2028 — and did NOT move Article 50.**
+- **What that means for a retail engagement, concretely:** a marketplace must tell users when they are
+  dealing with an AI system, and AI-generated product content must carry machine-readable marking.
+  **A typical recommendation engine is treated as limited or minimal risk and does not trigger the
+  high-risk duties** — so the near-term retail obligation is **labelling, not risk classification**.
+- **The industry is contesting the scope, and that is itself the signal:** EuroCommerce has argued that
+  everyday AI-enabled tools such as product recommendations should not face stringent obligations, and
+  trade groups have asked for **commercial AI content to be carved out of the labelling rules** — reported
+  in June 2026, with no carve-out in force.
+- **Adoption:** Zalando's AI assistant reported at **10 million users in Q1 2026**. Consumer trust is the
+  regional constraint: **35 % of European consumers** trust companies with their data for AI versus
+  **48 % globally** (Ipsos).
+- **Opportunity:** **the labelling/provenance layer, and it is billable now rather than in 2027.** This is
+  the one region where a studio can sell compliance against a date that has already passed.
+
+### APAC
+
+- **The largest growth claim of the four regions, from a single house:** Deloitte reports APAC will drive
+  about **two-thirds of new global retail sales over the next five years**; **29 % of consumer businesses**
+  in the region report adopting agentic AI, projected to **76 % within two years**; **almost three-quarters
+  of consumers** already use AI to discover and compare products. 🔴 **Nearly every APAC figure returned this
+  pass is Deloitte's. One house is not a consensus, and the optimistic framing is theirs.**
+- **Independent counter-reads, published because they cut the other way:** only **28 % of Hong Kong
+  consumers** are willing to rely on AI for retail purchases (East Asia Forum); **three in four Southeast
+  Asian e-commerce sellers** say they still need support to adopt AI (Lazada).
+- **Players:** Alibaba, Lazada, and super-apps such as Grab, with marketplaces, fintechs and logistics firms
+  collaborating on cross-border trade.
+- **Legal calendar:** **Singapore's 2026 budget co-funds AI adoption for small and medium retailers and
+  offers a 400 % tax deduction on AI expenditure** — an **incentive**, not an obligation.
+  🔴 **No binding APAC retail-AI obligation with a date in force was found this pass.** An eMarketer page
+  frames 2027 around governments tightening oversight but gives no specifics. **This is a declared gap, not
+  a finding of absence** — China, Australia and Korea were not searched individually.
+- 🥇 **APAC is also where this pass's flagship licence finding sits:** `beikeshop/beikeshop` (2,012★), a
+  storefront platform whose `composer.json` declares MIT over a **Chinese-language proprietary notice
+  forbidding commercial resale** (Chengdu GuangDa Network Technology Co., Ltd.). **A regional engagement
+  that sources its platform layer from the regional ecosystem must read the licence body in the original
+  language.** See `verticals/solutions.md` pass 76.
+- **Opportunity:** cross-border commerce tooling, with **licence due diligence in-language as a priced line
+  item rather than an assumption.**
+
+### LATAM
+
+- 🥇 **THE REGIONAL GAP THIS PASS CLOSES, AND IT CLOSES AS A NEGATIVE.** Pass 75 and earlier passes recorded
+  LATAM AI regulation as unresearched. It is now **dated**: `[sourced, not fetched]`
+  - **Brazil's PL 2338/2023 is NOT law.** The Senate passed it in **December 2024**. The Chamber of Deputies
+    approved **urgency by 298 to 154 on 16 December 2026**, and then — **five days later — postponed the
+    vote to February 2027** (Agência Brasil, via ppc.land).
+  - If the Chamber approves a text differing from the Senate's, **it returns to the Senate** before any
+    presidential signature or veto. One outlet estimates real-world effect in **2027–2029**.
+  - The bill as drafted would **require payment for content used to train generative AI** and allow fines of
+    **up to 2 % of global group revenue**.
+  - 🔴 **Mexico's AI-regulation status was searched and NOT found.** An explicit gap, below.
+- **So the regional asymmetry is now measured on both sides, with dates:** **EMEA has a duty in force since
+  2026-08-02. LATAM's nearest binding date is a VOTE in February 2027, which is not a duty at all.**
+  **That is a ~5-month floor before LATAM has anything to comply with, and the floor is a vote, not a
+  deadline.**
+- **Adoption, which runs AHEAD of the regulation:** in Mexico **42 % of consumers now use AI assistants
+  while shopping, up from 15 % a year earlier** (Adyen Retail Report 2026) — **a 2.8× rise in one year, the
+  steepest consumer-adoption delta in any region this pass**. Argentina, Brazil and Mexico generated
+  **over 80 % of regional retail e-commerce sales in 2025**.
+- 🔴 **And the platform layer runs BEHIND it:** Google Cloud and R/GA's *Retail Garage 2026* found
+  **80 % of major Latin American e-commerce platforms show critical deficiencies in technical performance
+  and AI adoption.** **Consumer demand at 42 % against platform readiness at 20 % is the widest
+  supply/demand gap in this file**, and it is the commercial opening.
+- **Players and deployments named:** **Liverpool** integrating commercetools' agentic commerce platform;
+  **Instacart's acquisition of Instaleap** to scale fulfilment tech across the region; Pix, MercadoLibre and
+  Amazon named in the ResearchAndMarkets AI-commerce analysis.
+- **Opportunity:** **platform modernisation ahead of regulation, not compliance.** It is the only region of
+  the four where a studio can build without a labelling duty already attached — and the window is dated:
+  **February 2027 at the earliest, 2027–2029 for real effect.**
+
+## Pass 76 (2026-12-27) — cross-region reading
+
+1. 🥇 **THE FOUR REGIONS ARE NOW IN FOUR DIFFERENT LEGAL STATES, AND ALL FOUR ARE DATED.** EMEA: **duty in
+   force (2026-08-02, 2026-12-02)**. LATAM: **a vote scheduled (February 2027)**. APAC: **an incentive, no
+   obligation** (Singapore's 400 % deduction). North America: **activity without a confirmed date**. Until
+   this pass, three of those four were "to research" or a name without a date. **`Pattern P74-5` is what
+   made this comparable: every cell is keyed on a transition, so the regions can be ranked by how far away
+   their obligation is rather than by how loud their legislature is.**
+2. **ADOPTION AND REGULATION ARE ANTI-CORRELATED ACROSS THE FOUR.** The region with the binding duty (EMEA)
+   reports the **lowest consumer trust** (35 % vs 48 % globally). The region with the steepest consumer
+   adoption (**LATAM, 15 % → 42 % in Mexico in one year**) has **no duty for at least five months**.
+   **A studio planning capacity should not assume the regulated market is the ready market.**
+3. 🔴 **EVERY REGIONAL FIGURE IN THIS FILE IS CONSULTANCY OR TRADE PRESS, AND NO PRIMARY LEGAL TEXT WAS
+   FETCHED — 48th consecutive pass of the `WebFetch` limit.** APAC is the worst case: **near-single-source
+   (Deloitte)**, and recorded as such rather than laundered through a citation count.
+4. **The licence plane and the regional plane met this pass, in APAC.** The flagship finding —
+   `beikeshop/beikeshop`, MIT in the manifest, proprietary in the file — is only visible if the licence body
+   is read **in Chinese**. `Pattern P72-5` said *probe the region in the region's language, or publish its
+   absence as a fact about your probe*. **This pass found the reverse case: the repository is in English on
+   GitHub and its licence is not.**
+
+## Citability & gaps — pass 76 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **EU AI Act Article 50 applies from 2 August 2026**, and the **2 December 2026** machine-readable-marking
+  deadline for generative systems already on the market — **both in force on 2026-12-27**. Consistent across
+  several independent sources this pass.
+- **`beikeshop/beikeshop` is not usable by a studio.** Licence body read at the bytes; zero permissive grant
+  vocabulary present. This is a reading, not a report.
+- **Brazil's PL 2338/2023 is not law as of 2026-12-27**, and the Chamber vote stands postponed to
+  **February 2027**.
+- **Every repository figure in this pass's tables**: existence by `git ls-remote` exit code, licence body
+  fetched and normalised, **1,418/1,418 md5 SAME** against the stored census column.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- **Every market-size figure in this file.** The two North American numbers have different scopes and are
+  not reconciled.
+- **All APAC adoption percentages** — effectively single-source (Deloitte).
+- **The 58 % / 92 % North American adoption pair** — incompatible denominators, published as a disagreement.
+- **The exact Digital Omnibus regulation number (reported as (EU) 2026/1744)** — **not fetched from EUR-Lex**.
+  The *dates* are corroborated; the *citation* is not.
+
+### 🪦 Declared gaps of this pass
+
+1. 🔴 **MEXICO'S AI-REGULATION STATUS. Searched, not found.** The query returned only Brazilian sources. An
+   **informed gap**: Mexico is named in no AI-regulation result this pass, and silence in a search is not
+   evidence of no law.
+2. 🔴 **CHINA, AUSTRALIA AND KOREA were not searched individually.** APAC's "no binding obligation" is a
+   statement about **this pass's probe**, not about the region.
+3. 🔴 **No primary legal text fetched** (48th pass of the `WebFetch` limit).
+4. 🔴 **North America's three named instruments have unverified status.**
+5. ⚠️ **Odoo's Community/Enterprise split** — nomination 5 of pass 75, **unpaid, 2 passes old on 56,709★**.
+
+### 🔧 Hygiene of this pass
+
+- **All five frozen seal-time denominators reproduced EXACTLY** from the committed census with **zero network
+  calls** (1,418 bodies / 8 at 0 B / 20 ≤ 40 B / 9 at 10 B / 50 < 400 B), **sixth consecutive pass**.
+- **The census blob is byte-identical at the ref the transcribed bar was written against (`71f9c4d`) and the
+  ref it was scored against (`4d31c6f`)**: `45a45e7653de9482d6cd2bfafe33de48c50c0179`.
+  `seal_census.sh` **exits 1** if they differ.
+- **1,418/1,418 bodies re-fetched at HTTP 200 with md5 SAME** against pass 73's stored column.
+- **Arm A of the four-arm re-census reproduces pass 73's stored `norm_len` and `fingerprint12` for
+  1,418/1,418 rows** — the control that makes the comparison admissible.
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates.
+- 🔴 **`gmilano/retail-kb` still ships NO licence file for its own table rows — thirty-one passes old.**
+  Reported again, unfixed again; publishing one is an operator decision, not this session's to take.
