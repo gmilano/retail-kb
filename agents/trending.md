@@ -10,6 +10,60 @@ updated: 2026-12-27
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-27 — pass 77: thirteen genuinely-new commerce repositories, eleven of them the SAME MIT grant to the byte, and `retail` turns out to be a homograph too
+
+**Noise series #354.** Channel: `gh api search/repositories`, 12 queries × 2 pages, `pushed:>2026-06-01`.
+**1,636 rows returned; 68 were already in this KB's 1,804 published slugs; 1,568 were new.** Every row below
+was **existence-verified** by `git ls-remote --symref` (which is also where the branch comes from — never
+guessed) and its **licence body fetched and fingerprinted by this KB's own gate**, self-test 10/10.
+
+| Repo | Licence (read at the bytes) | ★ | Last push | What it is |
+|---|---|---|---|---|
+| [visa/ai](https://github.com/visa/ai) | MIT | 50 | 2026-09-30 | Integration toolkit connecting AI agents to the Visa Intelligent Commerce platform |
+| [nazmijavier/uistacks](https://github.com/nazmijavier/uistacks) | MIT | 144 | 2026-12-23 | Animated React components for AI agents, dashboards and checkout (Tailwind + Motion) |
+| [aaadanzghe/ecommerce-content-agent](https://github.com/aaadanzghe/ecommerce-content-agent) | MIT | 126 | 2026-08-20 | Full-chain e-commerce content agent: product understanding → copy, images, short video |
+| [tempoxyz/mpp](https://github.com/tempoxyz/mpp) | ⚠️ see note | 102 | 2026-12-27 | Machine Payments Protocol: HTTP 402 payments for APIs and agents; docs + service directory |
+| [wanglevy9/vidforge](https://github.com/wanglevy9/vidforge) | MIT | 92 | 2026-10-21 | AI pipeline for short-form commerce video: multimodal analysis, RAG scripts, multi-agent orchestration |
+| [popcorn8912/oict](https://github.com/popcorn8912/oict) | Apache-2.0 | 85 | 2026-11-03 | Open Immersive Commerce Transaction Framework: transaction-integrity layer for real-world purchases |
+| [serendipityoneinc/zoodata-skills](https://github.com/serendipityoneinc/zoodata-skills) | MIT | 82 | 2026-12-17 | Agent skills for e-commerce data intelligence across Amazon, TikTok and open web |
+| [autoagc/linkpix-skills](https://github.com/autoagc/linkpix-skills) | MIT | 73 | 2026-12-22 | 85 e-commerce agent skills: product imagery, shoppable video, POD prints, cross-border sourcing |
+| [dannylydst/sorftime-seller-agent](https://github.com/dannylydst/sorftime-seller-agent) | MIT | 61 | 2026-12-18 | Amazon product research and marketplace intelligence agent |
+| [wmrbyy/mye-e-commerce-agents-full-process](https://github.com/wmrbyy/mye-e-commerce-agents-full-process) | MIT | 48 | 2026-12-21 | Open e-commerce workbench: product assets → listing content |
+| [agoragentic/agoragentic-integrations](https://github.com/agoragentic/agoragentic-integrations) | MIT | 48 | 2026-12-27 | Adapters and discovery catalog for agent frameworks over MCP / A2A / x402 |
+| [coupler-io/skills](https://github.com/coupler-io/skills) | MIT | 47 | 2026-12-18 | Agent skills for ecommerce, PPC, marketing and reporting analysis over live data |
+| [xjli360/awesome-design-md-ecommerce](https://github.com/xjli360/awesome-design-md-ecommerce) | MIT | 36 | 2026-09-30 | 1,632 real e-commerce brand design systems as DESIGN.md for coding agents |
+
+🔑 **ELEVEN OF THE TWELVE BODIES READ ARE THE SAME GRANT.** `56959050891f` @ **1,020 B normalised**, from a
+raw spread of **1,061–1,130 B**. The entire 69-byte raw spread is the copyright line — the holder's name and
+year — and nothing else. **A studio reviewing these eleven repositories is reviewing one licence, once.**
+
+🔑 **`visa/ai` IS GENUINELY MIT, AND THAT IS NEWS IN THIS KB.** Pass 73 recorded `visa/trusted-agent-protocol`
+as **NOT open source** (`73-G9`), and that row is still carried as a warning. **`visa/ai` is a different
+repository with a real MIT grant at `56959050891f` @ 1,020 B**, read this pass at the bytes. **Do not let the
+earlier finding tar this one, and do not let this one launder the earlier one.**
+
+⚠️ **`tempoxyz/mpp`: GitHub's manifest asserts `Apache-2.0` and NO licence file was located at FOURTEEN
+spellings** — `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `COPYING`, `license`, `LICENSE.rst`,
+`License`, `LICENSE-2.0.txt`, `docs/LICENSE`, `packages/LICENSE`, `NOTICE`, `LICENSES/Apache-2.0.txt`,
+`apache-2.0.txt`, all **HTTP 404** on `main`. **This is recorded as a DECLARED GAP, not as a verdict**:
+pass 76 added *"a 404 at a path **you** chose as a statement about the repository"* to this KB's list of
+unusable tokens, and that rule binds here. **Treat the licence as UNREAD and do not build on it until a
+human opens the repository.** ⇒ `Pattern P76-1`.
+
+🔑 **`retail` IS A HOMOGRAPH, joining `checkout` (`P75-4`) and `inventory` (`P76-4`).** **8 of the 1,568 new
+rows match `retail bank|banking`** — `jiraska/open-bank-oss` (49★, Apache-2.0, *"Open-source **retail
+banking** platform: 70+ Kotlin/Quarkus microservices, double-entry ledger, PSD2, ISO 20022"*),
+`abuwalid1998/credexis` (*"Agentic loan origination for **retail banking**"*),
+`22mis0246/manifest--agentic_customer_segmentation` (*"segments **retail banking** customers"*). **These are
+financial-services repositories that a retail sweep collects on the industry's own name.** ⇒ `Pattern P77-3`.
+
+📏 **AND THE HOMOGRAPH RATE IS A PROPERTY OF THE QUERY, NOT OF THE WORD.** Measured on the same 1,568 rows:
+**140 descriptions contain `checkout`, and only 15 of them (10.7 %) are the git sense** — `abendrothj/room`
+(*"copy-on-write git worktrees"*), `bazer/the-git-inn`, `iaduartec/project-bridge-oss`. **44 contain `store`
+and 0 (0.0 %) are the data-store sense.** Pass 75 called `checkout` a homograph on a general sweep and was
+right; **under a commerce-scoped query it is 89.3 % retail-sense.** The word did not change — the query did.
+**31.4 % of the 1,568 new rows (492) carry no retail or commerce token at all.**
+
 ## 2026-12-27 — pass 76: the agent tier read at the bytes — fourteen genuinely-new commerce repos verified, a 2,012★ "MIT" storefront whose licence forbids selling it, and `inventory` joins `checkout` as a retail homograph
 
 **Sweep constraint, carried from `75-D4` and honoured:** `in:name,description` **only**, never `in:readme`.

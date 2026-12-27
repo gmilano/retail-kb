@@ -5723,3 +5723,59 @@ enterprise — and **none is retail**: `Atomburstofficial/geiger` (174★),
   run or reported. Those are another industry's gates, and reporting them here would be reporting a command
   that was never run. **The gate that WAS run is `grant_fingerprint.py --self-test`: 10/10, and its output is
   quoted in `compose/predictions_pass76_scored.md`.**
+
+---
+
+## Pass 77 (2026-12-27) — the agent tier, thirteen new rows, every licence read at the bytes
+
+> **Verified this pass.** Existence and branch by `git ls-remote --symref` (the branch is *read*, never
+> guessed). Stars and last-push from the same `gh api search/repositories` call, so the two cross-check.
+> **Licence read from the file, then fingerprinted by this KB's own gate** — not taken from the manifest,
+> because pass 76 measured the manifest disagreeing with the grant file **14.3 %** of the time.
+
+| Agent / repo | Licence (read) | grant-fp | norm | ★ | Last push | Role in a retail engagement |
+|---|---|---|---|---|---|---|
+| [visa/ai](https://github.com/visa/ai) | MIT | `56959050891f` | 1,020 B | 50 | 2026-09-30 | Connects agents to Visa Intelligent Commerce — the card-network side of agentic checkout |
+| [nazmijavier/uistacks](https://github.com/nazmijavier/uistacks) | MIT | `56959050891f` | 1,020 B | 144 | 2026-12-23 | Checkout and dashboard React components for agent-facing UI |
+| [aaadanzghe/ecommerce-content-agent](https://github.com/aaadanzghe/ecommerce-content-agent) | MIT | `56959050891f` | 1,020 B | 126 | 2026-08-20 | Product understanding → copy, imagery, short video. Branch is **`master`** |
+| [tempoxyz/mpp](https://github.com/tempoxyz/mpp) | ⚠️ **UNREAD — see note** | — | — | 102 | 2026-12-27 | Machine Payments Protocol: HTTP 402 payments for APIs and agents |
+| [wanglevy9/vidforge](https://github.com/wanglevy9/vidforge) | MIT | `56959050891f` | 1,020 B | 92 | 2026-10-21 | Short-form commerce video: multimodal analysis, RAG scripts, multi-agent orchestration |
+| [popcorn8912/oict](https://github.com/popcorn8912/oict) | **Apache-2.0** | `406b7e107ef1` | **9,713 B** | 85 | 2026-11-03 | Transaction-integrity layer for real-world purchases in immersive channels |
+| [serendipityoneinc/zoodata-skills](https://github.com/serendipityoneinc/zoodata-skills) | MIT | `56959050891f` | 1,020 B | 82 | 2026-12-17 | Marketplace data intelligence skills (Amazon, TikTok, open web) |
+| [autoagc/linkpix-skills](https://github.com/autoagc/linkpix-skills) | MIT | `56959050891f` | 1,020 B | 73 | 2026-12-22 | 85 commerce content skills: imagery, shoppable video, POD, cross-border sourcing |
+| [dannylydst/sorftime-seller-agent](https://github.com/dannylydst/sorftime-seller-agent) | MIT | `56959050891f` | 1,020 B | 61 | 2026-12-18 | Amazon product research and marketplace intelligence |
+| [wmrbyy/mye-e-commerce-agents-full-process](https://github.com/wmrbyy/mye-e-commerce-agents-full-process) | MIT | `56959050891f` | 1,020 B | 48 | 2026-12-21 | Product assets → listing content, end to end |
+| [agoragentic/agoragentic-integrations](https://github.com/agoragentic/agoragentic-integrations) | MIT | `56959050891f` | 1,020 B | 48 | 2026-12-27 | Adapters/discovery across MCP, A2A and x402 |
+| [coupler-io/skills](https://github.com/coupler-io/skills) | MIT | `56959050891f` | 1,020 B | 47 | 2026-12-18 | Ecommerce/PPC/reporting skills over live connector data |
+| [xjli360/awesome-design-md-ecommerce](https://github.com/xjli360/awesome-design-md-ecommerce) | MIT | `56959050891f` | 1,020 B | 36 | 2026-09-30 | 1,632 brand design systems as `DESIGN.md` for coding agents |
+
+**Thirteen rows, thirteen real repositories, and that is the whole list.** No header row, no example row and
+no placeholder has been left in this table as data.
+
+🔑 **ELEVEN OF THE TWELVE READ BODIES ARE ONE GRANT.** `56959050891f` @ 1,020 B normalised over a raw spread
+of 1,061–1,130 B. **The 69-byte spread is the copyright line and nothing else.**
+
+⚠️ **`tempoxyz/mpp` — LICENCE UNREAD, NOT "UNLICENSED".** GitHub's manifest asserts `Apache-2.0`; **fourteen
+path spellings all returned HTTP 404 on `main`**. Pass 76 added *"a 404 at a path you chose as a statement
+about the repository"* to this KB's unusable tokens, so **this row carries no licence verdict**. Do not
+build on it until a human opens the repository.
+
+### Gate output, quoted (`77-R1`)
+
+```
+controls: party-only SILENT, curly quotes SILENT, REFLOW+CRLF SILENT, altered grant DETECTED,
+empty grant FLAGGED, YEAR: STRIPPED + MIT grant intact (p76/1),
+11 titles stripped + 4 referral grants KEPT (p76/2) (asserted pre-scan)
+self-test: 10/10 passed
+```
+
+### Carried warnings, unchanged
+
+- ⚠️ **`apache/ofbiz`'s GitHub last push still reads 2020-04-27 at 804★** — a property of the **MIRROR**, not
+  the project, which develops on Apache infrastructure. **The cadence on Apache's own infrastructure was NOT
+  checked this pass either** (carried, **6th pass**).
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`), carried unchanged — **and it is a
+  different repository from `visa/ai` above, which is genuinely MIT.**
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported. Those are another industry's gates. **The gate that WAS run is
+  `grant_fingerprint.py --self-test`: 10/10, quoted above.**

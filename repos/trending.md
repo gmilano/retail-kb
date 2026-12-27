@@ -10,6 +10,50 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 77: the fingerprint column republished — 169 retired identities replaced, 42.0 % of 1,418 bodies moved, and a freshly-fetched Apache body that lands exactly on the recomputed class
+
+**Noise series #355.** **ZERO network calls for the headline**: the whole republish is a join over two files
+already committed at pass-76 HEAD `006eab4`, pinned **by blob** (`45a45e76…` and `bb6cbee3…`) rather than by
+path, with `seal_inputs.sh` exiting 1 if either blob moves.
+
+| measurement | pre-patch | post-patch | unit |
+|---|---|---|---|
+| reachable grant bodies | 1,418 | 1,418 | bodies |
+| distinct fingerprints | **254** | **248** | fingerprints |
+| largest single grant class | **695** (49.0 %) | **696** (49.1 %) | bodies |
+| singleton classes (a "grant" held by one body) | 198 | **196** | fingerprints |
+| classes holding ≥ 2 bodies | — | **52** | fingerprints |
+| bodies whose (fingerprint, length) moved | — | **595 (42.0 %)** | bodies |
+| bodies normalising to **0 B** | **8** | **14** | bodies |
+
+🔑 **248 DISTINCT "GRANTS", OF WHICH 196 ARE SINGLETONS (79.0 %).** Only **52 classes hold two or more
+bodies**, and the **top three classes hold 946 of 1,418 bodies (66.7 %)**. **This KB does not hold 248
+distinct legal grants. It holds about fifty, plus 196 one-off texts** — most of them a real licence with
+somebody's formatting on it. **The honest headline number for "how many distinct grants does this KB hold"
+is 52, not 248.**
+
+🔑 **THE APACHE-2.0 IDENTITY MOVED AND THE CLASS DID NOT.** `633e88218309` @ 8,383 B → **`406b7e107ef1`
+@ 9,713 B**, and the class holds **196 bodies before and 196 after**. **Every fingerprint published for
+Apache-2.0 in this KB before pass 77 is retired.** Four of the top six pre-patch classes were **relabelled
+wholesale with their counts preserved exactly** (196→196, 54→54, 19→19, 23→23).
+
+✅ **AN UNPLANNED CROSS-CHECK CONFIRMS THE RECOMPUTED APACHE IDENTITY FROM THE NETWORK.**
+`popcorn8912/oict`'s `LICENSE`, fetched fresh this pass over `raw.githubusercontent.com` and fingerprinted,
+returns **`406b7e107ef1` @ 9,713 B** — the same identity the republish computes for canonical Apache-2.0
+from the committed corpus, by a completely independent route. **9,713 B is also the figure pass 76 restated
+for the NVIDIA blueprint's Apache body**, and it now has a second witness.
+
+🔴 **THE REAL MERGES ARE IN THE MID-TAIL, AND THERE ARE FIVE OF THEM.** Only **5 of 248 post-patch classes**
+are formed from more than one pre-patch class: `56959050891f` (695+1), **`0b43b103228d` = `a36ebfd50559`(23)
++ `22331a444a84`(21) → 44**, `e3b0c44298fc` (6 pre classes → 14), `bcc4f9eb3e5d` (4+3 → 7),
+`66633d71ab36` (1+1 → 2).
+
+📄 The republished column is committed as
+**`compose/code/p77-fingerprint-republish/norm_final_v2.tsv`** — 1,418 rows, same 7 columns as
+`norm_final.tsv`, **generated from `recensus.tsv`, never typed** (`75-D5`). The join was asserted **total**
+before a row was written: **1,418 keys on each side, 0 orphans in either direction**, and `recensus.tsv`'s
+`stored_*` columns reproduce the published columns **1,418/1,418 exactly**.
+
 ## 2026-12-27 — pass 76: the infrastructure tier — a 2,012★ storefront declared MIT by its own manifest over a licence that forbids reselling it, and 169 of this KB's 254 published fingerprints retired in one commit
 
 ### 🥇🥇 `beikeshop/beikeshop` — 2,012★, `composer.json` SAYS MIT, THE `LICENSE` FILE IS A CHINESE PROPRIETARY NOTICE THAT FORBIDS THE ONE THING A STUDIO WOULD DO WITH IT

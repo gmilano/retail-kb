@@ -7234,3 +7234,66 @@ historical record of what the gate said, **not** retyped; the regenerable mappin
   gate's defect.
 - 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
   run or reported.
+
+---
+
+## Pass 77 (2026-12-27) — the foundation layer, and the fingerprint column every earlier row was keyed on
+
+> **Every Apache-2.0 fingerprint published by this KB before today is retired.** The gate's title regex was
+> deleting *"2. Grant of Copyright License"* and *"3. Grant of Patent License"* from Apache bodies for eleven
+> passes; pass 76 patched it, pass 77 republished the column. **If you are comparing a repo's licence
+> identity to a figure in an earlier section of this file, compare the normaliser version first.**
+
+| Layer | Repo | Licence (read) | grant-fp (**post-patch**) | norm | Note |
+|---|---|---|---|---|---|
+| Protocol / payments | [tempoxyz/mpp](https://github.com/tempoxyz/mpp) | ⚠️ **UNREAD** | — | — | HTTP 402 machine payments; manifest says Apache-2.0, **14 spellings 404** |
+| Protocol / transaction integrity | [popcorn8912/oict](https://github.com/popcorn8912/oict) | **Apache-2.0** | `406b7e107ef1` | **9,713 B** | Immersive-commerce transaction integrity; **second witness for the recomputed Apache identity** |
+| Network / card rails | [visa/ai](https://github.com/visa/ai) | MIT | `56959050891f` | 1,020 B | Visa Intelligent Commerce agent toolkit. **Not** `visa/trusted-agent-protocol` |
+| Agent integration fabric | [agoragentic/agoragentic-integrations](https://github.com/agoragentic/agoragentic-integrations) | MIT | `56959050891f` | 1,020 B | MCP / A2A / x402 adapters + discovery catalog |
+| Agent-facing UI | [nazmijavier/uistacks](https://github.com/nazmijavier/uistacks) | MIT | `56959050891f` | 1,020 B | Checkout + dashboard components |
+
+**Five foundation rows this pass, all real, all existence-verified.** The minimum of five is met **with
+verified repositories and no filler**; where a licence could not be read it is marked UNREAD rather than
+guessed.
+
+### 🥇 The number this file has been getting wrong: how many distinct grants does this KB hold?
+
+**Published answer before today: 254 fingerprints. Republished answer: 248. Honest answer: about 52.**
+
+| | count | unit |
+|---|---|---|
+| distinct fingerprints, post-patch | **248** | fingerprints |
+| of those, **singletons** (one body only) | **196 (79.0 %)** | fingerprints |
+| classes holding **≥ 2** bodies | **52** | fingerprints |
+| bodies in the **top 3** classes | **946 of 1,418 (66.7 %)** | bodies |
+
+**A "fingerprint" with one body behind it is not a distinct legal grant — it is one repository's
+formatting.** Quote **52** to a client, not 248, and say what the other 196 are.
+
+### 🔴 Fourteen rows in this KB carry a licence PATH and no licence TEXT
+
+Bodies normalising to **0 B** went **8 → 14** under the patched gate: **9 newly emptied, 3 rescued, 5
+unchanged** (8 − 3 + 9 = 14). **Both directions are correct, and they are different populations.**
+
+- **The 9 newly emptied are all the R-package convention**, every one of them at **`orig_len` exactly 10 B** —
+  the `year: 2024` residue `74-P8` identified. `QizhiSu/fcmsafety`, `Reyanda/uknpm`,
+  `USEPA/CompTox-ToxCast-tcpl`, `WangLabCSU/faers`, `datazoompuc/datazoom.amazonia`, `epinotes/injurymatrix`,
+  `jherbykyle/textileCrystR`, `nemirsky/fieldRel`, `terminological/arear`. **The patch did exactly its job:
+  it stopped the gate publishing `year: 2024` as a grant. The correct result is 0 B, because the grant
+  genuinely is not in that file** — it lives in the R toolchain's `share/licenses`. **An honest zero
+  replaced a false ten.**
+- **The 3 rescued were being deleted ENTIRELY by the unbounded title regex** and now read: `IABTechLab/AAMP`
+  (0 → **195 B**, `bb3c59b964c7`), `TomLent1/GHScrunch` (0 → **91 B**, `b6b52bae9a2f`), `konfidas/TTC`
+  (0 → **161 B**, `fb261f89d4a5`). **All three were in pass 76's sealed 0 B class of eight.** `75-D2`'s patch
+  recovered three real grants from total erasure.
+
+### Carried warnings, unchanged
+
+- ⚠️ **`apache/ofbiz`'s GitHub last push still reads 2020-04-27 at 804★** — a property of the **MIRROR**.
+  The cadence on Apache's own infrastructure was **not** checked this pass (carried, **6th pass**).
+- 🔴 **`72-G4`, 6th pass, probe set unchanged:** the NVIDIA retail blueprint's `LICENSE` is canonical
+  Apache-2.0 and `data/LICENSE`, `data/LICENSE.md`, `DATA_LICENSE.md`, `LICENSE.md` and `NOTICE` are **all
+  404**. Its normalised size stands at **9,713 B**, and **this pass gives that figure a second,
+  independently-fetched witness** in `popcorn8912/oict`.
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+  run or reported.

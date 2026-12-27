@@ -3804,3 +3804,44 @@ not re-probe it.** **Noise series #340.**
   tables could mistake it for one.
 - 🔴 **ODOO'S COMMUNITY/ENTERPRISE SPLIT, nomination 5 of pass 75, NOT PAID THIS PASS.** `75-P6` mapped
   Medusa's carve-out to three directories; the same question on **56,709★** is now **2 passes** open.
+
+---
+
+## Pass 77 (2026-12-27) — the platform layer, and a licence-identity warning that applies to every row above
+
+> **Every Apache-2.0 fingerprint in the earlier sections of this file was computed by a gate that deleted the
+> grant clauses.** `633e88218309` @ 8,383 B is retired; canonical Apache-2.0 is **`406b7e107ef1` @ 9,713 B**.
+> The *licences did not change* — **the measurement did**. No platform below has relicensed.
+
+| Platform | Layer | Licence | What an AI layer sits on |
+|---|---|---|---|
+| [Odoo](https://github.com/odoo/odoo) | ERP / commerce suite | **LGPL-3.0** (Community) | 56,709★. **Community/Enterprise split still unmapped — 3 passes open** |
+| [Apache OFBiz](https://github.com/apache/ofbiz) | ERP + storefront | Apache-2.0 | Order, inventory, catalog, CRM. **GitHub mirror cadence is not the project's cadence** |
+| [ERPNext](https://github.com/frappe/erpnext) | SMB ERP | GPL-3.0 | Accounting, stock, selling. Copyleft reaches a hosted service |
+| [Medusa](https://github.com/medusajs/medusa) | Headless commerce | MIT (with a mapped carve-out) | Carve-out mapped to three directories by `75-P6` |
+| [popcorn8912/oict](https://github.com/popcorn8912/oict) | Transaction integrity | **Apache-2.0**, read at the bytes | **New this pass.** Integrity layer for purchases in immersive channels |
+
+🔑 **THE LICENCE-CLARITY ORDER IS STILL INVERTED AGAINST THE STAR ORDER** (`Pattern P74-8`): the two biggest
+platforms in this table are the two whose grant takes the most reading, and the clearest grants in the table
+belong to repositories with two orders of magnitude fewer stars.
+
+🔴 **THE SUFFIXED-LICENCE TRAP, NOW MEASURED RATHER THAN ASSERTED.** `77-P2` probed **120 named slugs × 7
+paths = 840 probes** and found **2 slugs (1.7 %)** carrying a suffixed grant file — **`DaneSlattery/hx711`
+carries BOTH `LICENSE-APACHE` and `LICENSE-MIT`, and this KB publishes only one arm**, and `Canner/WrenAI`
+carries `LICENSE-APACHE-2.0`. **A dual licence is a CHOICE; recording one arm deletes the choice**
+(`Pattern P76-6`). At 1.7 %, roughly **24 of this KB's 1,418 rows are expected to be halves of a dual
+grant** — worth one pass to clear, and **not** the 4.2 % the bar assumed.
+
+🔴 **THE REUSE CONVENTION IS EFFECTIVELY ABSENT AND THIS KB SHOULD STOP PROBING FOR IT.** `77-P6` found
+**0 of 120** slugs carrying `.reuse/dep5` or `REUSE.toml`. **Pooled with pass 76's sample: 1 carrier in 278
+slugs = 0.36 %.** Pass 76's nomination 3 is **closed with a measurement** rather than carried a third pass.
+
+### Carried, unpaid
+
+- ⚠️ **`apache/ofbiz`'s real cadence is unverified**, **6th pass**: the GitHub mirror reads 2020 and the
+  project does not develop there.
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`) and **is not a platform a studio can
+  customise at all.** Recorded here because it appears in this KB's protocol rows. **`visa/ai`, added to
+  `agents/top.md` this pass, is a different repository and is genuinely MIT.**
+- 🔴 **ODOO'S COMMUNITY/ENTERPRISE SPLIT, nomination 5 of pass 75, NOT PAID THIS PASS EITHER.** `75-P6`
+  mapped Medusa's carve-out to three directories; the same question on **56,709★** is now **3 passes** open.

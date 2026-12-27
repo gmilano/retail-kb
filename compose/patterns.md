@@ -11763,3 +11763,156 @@ delivered obligation in EMEA and as a replaceable module in North America**, whe
 for Apache-2.0 in every earlier pattern in this file; that figure was the gate deleting *"2. Grant of
 Copyright License"* and *"3. Grant of Patent License"*. **If you are comparing to an older pattern, compare
 the normaliser first** (`Pattern P76-2`).
+
+---
+
+## Pattern P77-1 — "Score the MECHANISM separately from the BAR: a correct prediction with a refuted rationale is not a validated model"
+
+**Measured this pass.** `77-P1`'s bar was *"the largest grant class holds MORE bodies post-patch"* — met,
+**695 → 696**. Its sealed rationale was *"the patch adds text identical across canonical Apache-2.0 bodies, so
+it should MERGE near-duplicates."* **The Apache-2.0 class merged nothing**: 196 bodies before, 196 after,
+relabelled wholesale. **4 of the top 6 pre-patch classes kept their cardinality exactly.** The `+1` came from a
+single MIT repository, `smukh/a11y-agent-skills`.
+
+**Recipe.** Write the bar and the mechanism as **two scored lines** in the envelope.
+```
+77-P1  bar:        largest class >= 696 bodies            -> HIT  (696)
+77-P1m mechanism:  Apache-2.0 class merges (count falls)  -> REFUTED (196 -> 196)
+```
+**Why it matters for an engagement.** A client asked to fund phase two on the strength of phase one's
+prediction is funding the *model*, not the *number*. If the number came in for an unrelated reason, phase two
+is unfunded. **Report both lines or neither.**
+
+## Pattern P77-2 — "A cardinality lifted out of its denominator: never carry a count across samples"
+
+**Measured this pass** (`77-D2`). Pass 76's nomination asked about a class it said held **four
+repositories**. The class holds **695 bodies** — a figure this KB had published twice. The nominator
+transcribed *"Four of the eight normalise to canonical MIT"* — **a count from a sub-sample of 8** — as the size
+of the class. **Wrong by 173.75×.**
+
+**Recipe.** Every count travels with its denominator in the same token, never alone:
+```
+BAD   "four repositories shared 56959050891f"
+GOOD  "4 of the 8 sampled bodies normalise to 56959050891f (the class itself holds 695 of 1,418)"
+```
+**Test before you quote a count you did not generate in the same command:** grep your own corpus for the
+figure. This KB's own files answered in two lines.
+
+## Pattern P77-3 — "A homograph rate is a property of the QUERY, not of the word"
+
+**Measured this pass.** Over 1,568 new rows from a **commerce-scoped** sweep: `checkout` appears in 140
+descriptions and **only 15 (10.7 %) are the git sense**; `store` appears in 44 and **0 (0.0 %)** are the
+data-store sense. Pass 75 called `checkout` a homograph on a **general** sweep and was right. **The word did
+not change. The query did.** And a third homograph appeared: **`retail` itself** — 8 rows match
+`retail bank|banking`, i.e. financial services collected on the industry's own name.
+
+**Recipe.** Record the homograph rate **with the query that produced it**, and re-measure it per sweep:
+```
+checkout  | query scope = commerce  | git-sense 15/140  (10.7 %)
+checkout  | query scope = general   | git-sense (pass 75: majority)
+retail    | query scope = commerce  | finance-sense 8/1568 (0.5 %)
+```
+Never carry a homograph verdict from one sweep's scope into another's. **31.4 % of this sweep's rows carried
+no retail token at all** — filter on the token, then read the second sentence (`P75-4`).
+
+## Pattern P77-4 — "A presentation date is not a compliance date, and a bill needing a constitutional amendment is not a calendar item"
+
+**Measured this pass** (`77-P4`). Mexico's *Ley General para Regular y Fomentar el Uso de la Inteligencia
+Artificial* was **presented 2026-12-10** and turned to committee. **The initiative itself states Article 73 of
+the Constitution must be reformed first.** The slot's bar — *a named instrument with a date* — was met, and
+**the honest reading costs it its force**: Mexico has **no general AI law in force**.
+
+**Recipe.** Classify every regulatory date into one of four kinds before it enters a market file:
+```
+PRESENTED   -> a bill exists            -> NOT a planning date
+IN FORCE    -> duty applies now         -> scope it
+DATED       -> duty applies from D      -> schedule it
+BLOCKED     -> needs a prior instrument -> watch, do not schedule
+```
+Mexico is **PRESENTED + BLOCKED**. EMEA Article 50 is **IN FORCE** (and under revision). Korea is **DATED
+2027-01-22**. **Four kinds, four different sentences in a proposal.**
+
+## Pattern P77-5 — "A nomination must name the bytes that do not yet exist, or it is a work item"
+
+**Measured this pass** (`77-D1`, declared at seal time, not after). Pass 76 nominated a bar whose deciding
+column it had **committed in the same commit as the nomination**. The verdict was a deterministic function of
+bytes already in the repository. **Third occurrence of this family in the fleet** (`74-D1` here,
+`186-D2`→`187-D1` in `media`), and the **second inside a nomination written for a successor pass**.
+
+**Recipe.** Add one required line to every nomination, and refuse the nomination without it:
+```
+BYTES-NOT-YET-EXISTING: <what must be fetched/generated before this can be scored>
+  "none"  ->  this is a WORK ITEM. Move it out of the prediction section.
+```
+Pass 78's own nomination in this file carries that line: the probe results for rows 121–1,418 have never been
+fetched. **Paying a debt is work; predicting is predicting. A pass that confuses them scores itself on
+bookkeeping.**
+
+## Pattern P77-6 — "Two patches, two populations: a net figure describes neither"
+
+**Measured this pass.** Bodies normalising to 0 B went **8 → 14**. Written as `+6`, that is wrong about
+everything. The gross movement is **9 newly emptied, 3 rescued, 5 unchanged** — and the two directions are
+**different populations produced by different patches**:
+
+| patch | population | direction | correct? |
+|---|---|---|---|
+| `YEAR:` strip | 9 bodies, all at `orig_len` **exactly 10 B** (R convention) | → 0 B | **yes** — the grant is in the R toolchain, not the repo. An honest zero replaced a false ten |
+| title bound | 3 bodies the unbounded regex deleted entirely | 0 B → 195 / 91 / 161 B | **yes** — three real grants recovered |
+
+**Recipe.** When two edits touch one stream, report **gross movement per population**, never the net:
+```
+pre0=8  rescued=3  newly=9  post0=14   # assert: pre0 - rescued + newly == post0
+```
+This pass's own instrument printed the net under a gross heading (`77-D3`) and was caught by that assertion.
+
+## Pattern P77-7 — "A fingerprint with one body behind it is formatting, not a grant: quote the class count, not the fingerprint count"
+
+**Measured this pass.** Post-patch: **248 distinct fingerprints**, **196 of them singletons (79.0 %)**, **52
+classes holding ≥ 2 bodies**, **top 3 classes = 946 of 1,418 bodies (66.7 %)**. Every earlier pass of this KB
+quoted the fingerprint count as a count of grants.
+
+**Recipe.** Publish three numbers wherever one was published before:
+```
+distinct fingerprints      248   # how many distinct TEXTS
+classes with >= 2 bodies    52   # how many plausibly distinct GRANTS  <- quote this one
+singletons                 196   # one repository's formatting, each
+```
+**For a client licence review:** the review cost scales with **52**, not 248 — and the 196 singletons are
+triaged by diffing each against its nearest class, not read from scratch (`P74-1`).
+
+## Pattern P77-8 — "The agentic-commerce retail stack, every licence re-read under the republished column"
+
+Every fingerprint below is **post-patch**. Earlier patterns in this file quote `633e88218309` @ 8,383 B for
+Apache-2.0; **that identity is retired** — canonical Apache-2.0 is **`406b7e107ef1` @ 9,713 B**, now with two
+independent witnesses. **Compare the normaliser before comparing to an older pattern** (`P76-2`).
+
+| Layer | Repo | Licence | grant-fp | norm |
+|---|---|---|---|---|
+| Storefront / ERP | [apache/ofbiz](https://github.com/apache/ofbiz) | Apache-2.0 | `406b7e107ef1` | 9,713 B |
+| Headless commerce | [medusajs/medusa](https://github.com/medusajs/medusa) | MIT + mapped carve-out | — | see `75-P6` |
+| Transaction integrity | [popcorn8912/oict](https://github.com/popcorn8912/oict) | Apache-2.0 | `406b7e107ef1` | **9,713 B** |
+| Card rails | [visa/ai](https://github.com/visa/ai) | MIT | `56959050891f` | 1,020 B |
+| Agent fabric | [agoragentic/agoragentic-integrations](https://github.com/agoragentic/agoragentic-integrations) | MIT | `56959050891f` | 1,020 B |
+| Content generation | [wanglevy9/vidforge](https://github.com/wanglevy9/vidforge) | MIT | `56959050891f` | 1,020 B |
+| Marketplace intelligence | [serendipityoneinc/zoodata-skills](https://github.com/serendipityoneinc/zoodata-skills) | MIT | `56959050891f` | 1,020 B |
+| Agent-facing UI | [nazmijavier/uistacks](https://github.com/nazmijavier/uistacks) | MIT | `56959050891f` | 1,020 B |
+
+**Wiring.** OFBiz or Medusa holds catalog, order and inventory. `oict` sits in front of the payment step as the
+integrity layer; `visa/ai` is the card-network adapter behind it. `agoragentic-integrations` is the MCP/A2A/x402
+fabric the agents speak over. `vidforge` and `zoodata-skills` are the content and marketplace-intelligence
+agents writing *into* the catalog. `uistacks` renders the agent-facing surface.
+
+🔑 **Six of the eight rows are ONE grant** — `56959050891f` @ 1,020 B. **A studio reviewing this stack reviews
+two licences, not eight: canonical MIT and canonical Apache-2.0**, plus Medusa's mapped carve-out and OFBiz's
+mirror caveat.
+
+⚠️ **`tempoxyz/mpp` is deliberately NOT in this stack** despite being the most-starred new protocol repo this
+pass (102★). Its manifest says Apache-2.0 and **fourteen path spellings return 404**. **UNREAD is not
+permissive.** Do not wire it until a human opens the repository.
+
+🔑 **Regional scoping for this stack, from `intel/market.md` pass 77:** EMEA ships the **disclosure layer as
+delivered scope** (Article 50 in force since August 2026, *under revision*); APAC ships a **deployer
+compliance posture** against the nearest binding date in any region (**Korea 2027-01-22**); North America
+ships the labelling module **replaceable**, because no US date binds a retailer; LATAM ships **none of it** —
+the sellable work there is the measured readiness gap (search relevance, performance, personalisation), since
+Mexico's bill is PRESENTED + BLOCKED behind a constitutional amendment.

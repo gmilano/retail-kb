@@ -16578,3 +16578,198 @@ chose as a statement about the repository; `inventory` as a retail word; **an an
 complete id census when the anchor's own author changed notation**; one arm of a dual licence as the licence;
 a package manifest as a licence verdict; `8,383 B` as the normalised size of Apache-2.0; and a two-arm
 before/after over two edits that act on the same stream.
+
+---
+
+## Added 2026-12-27 (pass 77) — the fingerprint column republished: a bar met by exactly one repository for a reason that is measurably not the reason given, a patch that made the gate erase nine more bodies and was right to, and a nomination that was never a prediction
+
+> Plane pre-declared by pass 76 §12. **Seal `c3b6d47` committed before the first search**; denominator pinned
+> **by blob** at pass-76 HEAD `006eab4`. **The headline cost zero network calls.**
+> Scorecard: `compose/predictions_pass77_scored.md` — **4 HIT · 2 REFUTED**.
+
+### 1. 🥇🥇 `77-P1` HIT AT EXACTLY ITS BAR — BY ONE REPOSITORY — AND THE RATIONALE SEALED WITH IT IS REFUTED
+
+**Noise series #356.** Bar: the largest post-patch grant class holds **≥ 696 bodies**. Measured: **696**.
+Pre-patch **695** → post-patch **696**, **delta `+1`** [unit = bodies].
+
+**The single body that met the bar is `smukh/a11y-agent-skills`**, whose `LICENSE` moves from
+`12125190f6bc` @ 926 B to canonical MIT `56959050891f` @ 1,020 B. **One repository decided a sealed
+prediction.**
+
+🔴 **And the mechanism the nomination gave for the bar did not happen.** The sealed rationale was *"the patch
+adds text that is IDENTICAL across all canonical Apache-2.0 bodies, so it should MERGE near-duplicates rather
+than split them."* Measured:
+
+| pre-patch class | bodies | what the patch did | post-patch |
+|---|---|---|---|
+| `56959050891f` | 695 | **identity unchanged**, +1 arrival | `56959050891f` (696) |
+| `633e88218309` | 196 | **relabelled wholesale, count preserved exactly** | `406b7e107ef1` (196) |
+| `96565667858d` | 54 | **relabelled wholesale** | `eb24cf3d3933` (54) |
+| `a36ebfd50559` | 23 | merged | `0b43b103228d` (44) |
+| `22331a444a84` | 21 | merged | `0b43b103228d` (44) |
+| `e065c33824ef` | 19 | **relabelled wholesale** | `fd81450cdea7` (19) |
+
+**The Apache-2.0 class merged nothing.** It kept its cardinality to the body and changed its name. **Only 5 of
+248 post-patch classes are formed from more than one pre-patch class.** ⇒ `Pattern P77-1`: *a correct
+prediction whose rationale is refuted is not a validated model — score the mechanism separately from the bar.*
+
+### 2. 🥇🥇 THE NOMINATION FOR THIS PASS WAS NEVER A PREDICTION, AND THAT WAS DECLARED AT SEAL TIME
+
+**Noise series #357.** `77-D1`, written into `compose/predictions_pass77.md` **before** the post-patch column
+was read: the `both_fp` column that decides `77-P1` **was committed by pass 76 itself**, in the same commit as
+the nomination. **The verdict was a deterministic function of bytes already in this repository.**
+
+`74-D1` forbids a slot whose bar is **already true** at seal time. **A slot already *decided* at seal time is
+the same defect wearing a different hat**, and it is now the **third occurrence of this family in the fleet** —
+`74-D1` here, `186-D2` reproduced by `187-D1` in `media` — and the **second** time it appears *inside a
+nomination a pass wrote for its successor*.
+
+🔑 **The rule this pass proposes, and the reason it is worth a headline:** *a nomination must state, when it is
+written, **which bytes do not yet exist** that will decide it. If the answer is "none", it is a work item, not
+a prediction.* ⇒ `Pattern P77-5`.
+
+### 3. 🥇 THE PATCH MADE THE GATE ERASE NINE MORE BODIES, AND IT WAS RIGHT TO
+
+**Noise series #358.** Bodies normalising to **0 B: 8 → 14**. The gross movement is not the net:
+**9 newly emptied, 3 rescued, 5 unchanged — 8 − 3 + 9 = 14.**
+
+- **All 9 newly emptied sat at `orig_len` exactly 10 B** — the `year: 2024` residue `74-P8` named. The
+  `YEAR:` patch stripped it, and **what remained was nothing, because the grant genuinely is not in that
+  file**: the R convention puts the licence text in the toolchain's `share/licenses`, not the repository.
+  **An honest zero replaced a false ten.** `QizhiSu/fcmsafety`, `Reyanda/uknpm`, `USEPA/CompTox-ToxCast-tcpl`,
+  `WangLabCSU/faers`, `datazoompuc/datazoom.amazonia`, `epinotes/injurymatrix`, `jherbykyle/textileCrystR`,
+  `nemirsky/fieldRel`, `terminological/arear`.
+- **The 3 rescued were being deleted entirely by the unbounded title regex**, and all three are from pass
+  76's sealed 0 B class of eight: `IABTechLab/AAMP` (0 → 195 B), `TomLent1/GHScrunch` (0 → 91 B),
+  `konfidas/TTC` (0 → 161 B).
+
+🔑 **Two patches, two disjoint populations, opposite directions, both correct.** A single net figure (`+6`)
+would have described neither. ⇒ `Pattern P77-6`.
+
+### 4. 🥇 THIS KB DOES NOT HOLD 248 DISTINCT GRANTS. IT HOLDS ABOUT 52
+
+**Noise series #359.** Post-patch: **248 distinct fingerprints**, of which **196 are singletons (79.0 %)**.
+**52 classes hold two or more bodies. The top three hold 946 of 1,418 bodies (66.7 %).**
+
+**A fingerprint with one body behind it is one repository's formatting, not a distinct legal grant.** Every
+earlier pass of this KB quoted the fingerprint count as though it were a count of grants. ⇒ `Pattern P77-7`.
+**Quote 52 to a client and say what the other 196 are.**
+
+### 5. ✅ AN UNPLANNED CROSS-CHECK CONFIRMED THE RECOMPUTED APACHE IDENTITY FROM THE NETWORK
+
+**Noise series #360.** `popcorn8912/oict`'s `LICENSE` (85★, fetched fresh over `raw.githubusercontent.com`
+this pass, 11,358 B raw) fingerprints to **`406b7e107ef1` @ 9,713 B** — **the identity the republish computes
+for canonical Apache-2.0 from the committed corpus, reached by a completely independent route.** 9,713 B is
+also pass 76's restated figure for the NVIDIA blueprint. **The retired `633e88218309` @ 8,383 B now has two
+independent witnesses against it.** The strongest evidence in this pass was not planned.
+
+### 6. `77-D2` — PASS 76'S NOMINATION MISSTATES ITS OWN CLASS BY 173.75×
+
+**Noise series #361.** §12 clause (c): *"under the pre-patch gate, **four repositories** shared
+`56959050891f`"*. **The class holds 695 bodies**, and **this KB published that figure twice itself** —
+line 15583 (*"Modal grant: canonical MIT `56959050891f` @ 1,020 | 695 = 49.0 %"*) and line 15900 (*"695 of
+1,418 rows share `56959050891f`"*). The nominator appears to have transcribed line 15836 — *"**Four of the
+eight** normalise to canonical MIT"* — **a count from a sub-sample of 8 — as the size of the class.**
+Measured at seal time, zero network. ⇒ `Pattern P77-2`: **a cardinality lifted out of its denominator.**
+
+### 7. `77-P2` REFUTED at 2 of 120 — and the refutation is the more useful result
+
+**Noise series #362.** **840 probes**, 7 paths × 120 named slugs. **2 slugs (1.7 %)** carry a suffixed grant;
+the bar was 5 (4.2 %), **2.5× the real rate**. **`DaneSlattery/hx711` carries BOTH `LICENSE-APACHE` and
+`LICENSE-MIT` and this KB publishes one arm** — `Pattern P76-6` reproduced on a second repository after
+`spruceid/isomdl`. At 1.7 %, **≈ 24 of 1,418 rows are expected halves of a dual grant**: small enough that the
+bar was wrong, large enough that the work is worth one pass. Controls: **3 × 200 and 837 × 404**, both present.
+
+### 8. `77-P6` REFUTED at 0 of 120 — and this KB should stop probing for REUSE
+
+**Noise series #363.** **0 of 120.** Pooled with pass 76's 1-in-158: **1 carrier in 278 slugs = 0.36 %.**
+Pass 76's nomination 3 is **closed with a measurement** instead of being carried a third pass. **An informed
+negative that retires a probe is worth more than a positive that adds one.**
+
+### 9. `retail` IS A HOMOGRAPH, AND THE HOMOGRAPH RATE BELONGS TO THE QUERY, NOT THE WORD
+
+**Noise series #364.** Over the **1,568 new rows**: **8 match `retail bank|banking`** — `jiraska/open-bank-oss`
+(49★, Apache-2.0), `abuwalid1998/credexis`, `22mis0246/manifest--agentic_customer_segmentation`. **A retail
+sweep collects financial-services repositories on the industry's own name.** `retail` joins `checkout`
+(`P75-4`) and `inventory` (`P76-4`).
+
+📏 **And the measured rate refines the earlier finding rather than repeating it:** **140 of the 1,568
+descriptions contain `checkout`, and only 15 (10.7 %) are the git sense**; **44 contain `store` and 0 (0.0 %)
+are the data-store sense**. Pass 75 called `checkout` a homograph on a general sweep and was right — **under a
+commerce-scoped query it is 89.3 % retail-sense.** The word did not change; the query did. ⇒ `Pattern P77-3`.
+**31.4 % (492) of the new rows carry no retail or commerce token at all.**
+
+### 10. The agent tier: 13 new repositories, and 11 of 12 read bodies are ONE grant
+
+**Noise series #365.** `77-P3` **HIT, 13 against a bar of 8.** **11 of the 12 bodies read are
+`56959050891f` @ 1,020 B** over a raw spread of 1,061–1,130 B — **the whole spread is the copyright line.**
+**`visa/ai` (50★) is genuinely MIT**, which matters because `73-G9` recorded `visa/trusted-agent-protocol` as
+**not** open source; **two different repositories, and neither finding should be read onto the other.**
+**`aaadanzghe/ecommerce-content-agent` is on `master`** — read from `--symref`, never guessed.
+
+⚠️ **`tempoxyz/mpp` (102★): manifest asserts Apache-2.0, fourteen spellings all 404.** Recorded as **UNREAD,
+not unlicensed** — pass 76 put *"a 404 at a path you chose as a statement about the repository"* on this KB's
+unusable-token list, and that rule binds its own author's successor.
+
+### 11. Hygiene — four defects, two of them in this pass's own code, all caught by controls
+
+**Noise series #366.**
+
+- **`77-D3` — this pass's own instrument printed the wrong label.** `mechanism.py` headed a listing *"the six
+  newly-emptied bodies"* and printed **nine rows**: the `+6` was the **net** change written as the **gross**.
+  Caught by cross-reading the transition map against the row listing; corrected before publication.
+- **`77-D4` — a positive control written from a GUESSED slug returned 0.**
+  `nvidia-ai-blueprints/retail-shopping-advisor` does not exist; the published slug is
+  `retail-shopping-assistant`. **A guessed control that fails is indistinguishable from a broken probe**
+  (`187-D4`). Caught by printing the matching slugs instead of trusting the count.
+- **Controls that held:** gate self-test **10/10**, controls asserted **pre-scan**; join **total**, 1,418 keys
+  each side, **0 orphans**; `recensus.tsv`'s `stored_*` reproduce the published columns **1,418/1,418**;
+  arm-A control **1,418/1,418 OK**; both inputs **pinned by blob** with `exit 1` on drift.
+- **`curl -sI` not used — 403 for everything, 16th pass.** Status from `curl -D -`, last line (`181-R1`).
+- **`WebFetch` was not available for non-GitHub hosts — 48th pass across the fleet.** Every web figure in this
+  pass's `intel/market.md` comes from search-result text, and is marked NOT CITABLE accordingly.
+
+### 12. 📌 Nomination for pass 78 — with the measurement attached, the UNIT stated, the instrument named, and the bytes that do not yet exist identified
+
+🥇🥇 **PROBE THE SUFFIXED DUAL-LICENCE FAMILY ACROSS THE WHOLE 1,418 AND COUNT HOW MANY PUBLISHED ROWS ARE
+HALVES OF A GRANT.** `77-P2` measured the rate at **2 of 120 = 1.7 %** on the first 120 slugs in byte order;
+`DaneSlattery/hx711` proves the shape is real and `spruceid/isomdl` proved it before that.
+
+- [measured, unit = repositories, denominator = the 1,418 rows of
+  `compose/code/p73-ellipsis-class/norm_final.tsv` at blob `45a45e7653de9482d6cd2bfafe33de48c50c0179`,
+  **BY REF**]: **2 of the first 120 slugs (1.7 %)** carry a suffixed grant file; **expected ≈ 24 over 1,418**.
+- **Probe set for pass 78, declared now (`67-R4`):** `LICENSE-APACHE`, `LICENSE-MIT`, `LICENSE-BSD`,
+  `LICENSE-APACHE-2.0`, `LICENSE-MIT.md` at each row's **own** `branch` (read, never guessed), over
+  `raw.githubusercontent.com`; **plus** the package manifest's `OR`/`AND` expression where one exists.
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"at least 12 of the 1,418 rows carry a suffixed
+  grant file this KB has never published."* **Falsifier: 11 or fewer.** Rationale stated with it: 1.7 % of
+  1,418 is ≈ 24, so a bar of 12 is **half** the point estimate and survives the first-120 sample being
+  unrepresentative in the favourable direction.
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST** (`77-D1`, `Pattern P77-5`): the probe results for rows
+  121–1,418 have never been fetched by any pass. **This nomination is a prediction, and that is stated here
+  deliberately because the last one was not.**
+
+**Also nominated:** **(1) 🔴 REPUBLISH `norm_final.tsv` ITSELF, OR RETIRE IT** — this pass wrote
+`norm_final_v2.tsv` beside it rather than over it, so the repository now holds **two** census files and the
+older one carries **169 retired fingerprints**. **A corpus with two spines is a corpus with none**; pick one
+and say which in the file. **(2) 🔴 ISOLATE THE ONE BYTE BETWEEN THE TWO MIT FINGERPRINTS** — carried from
+pass 76 nomination 1, unpaid: `56959050891f` @ 1,020 B vs `d35ebc01e61c` @ 1,019 B, the latter shared by two
+Microsoft-authored bodies, so **house style, not typo**. **(3) 🔴 ODOO'S COMMUNITY/ENTERPRISE SPLIT —
+nomination 5 of pass 75, now 3 PASSES OPEN on 56,709★.** **(4) THE UCP CONFORMANCE SUITE'S COVERAGE, NOT ITS
+SIZE** (`73-G8`, **5th pass**): 979 tests against how many normative MUSTs? **(5) BRAZIL — no retail-AI data
+and no AI instrument was returned by this pass's LATAM searches**, for the region's largest market; search it
+in Portuguese, as `media` pass 187 did, because that pass measured an English-only sweep missing 376
+organisations. **(6) THE EU AI OMNIBUS'S EFFECT ON THE AUGUST 2026 ARTICLE 50 DATES** — in force and under
+revision at once, and this pass did not settle it. **(7) `tempoxyz/mpp`'s LICENCE, READ BY A HUMAN** — 14
+spellings 404 against an Apache-2.0 manifest. **(8) `apache/ofbiz`'s REAL CADENCE on Apache infrastructure —
+6th pass.**
+
+**Heredadas: `152-R0` DECLINED a 45th pass**, and **`gmilano/retail-kb` still ships NO licence file for its
+own table rows — thirty-two passes old, and this pass did not fix it either.**
+
+**Unusable tokens added by retail pass 77:** a sealed rationale treated as validated because its bar was met;
+a net change written as a gross change in the heading of a listing that prints the gross; a positive control
+built from a guessed slug; a distinct-fingerprint count read as a count of distinct legal grants; a
+homograph rate quoted without the query that produced it; a manifest's SPDX id as a licence verdict when no
+file backs it; a presentation date read as a compliance date; and a second census file written beside the
+first without retiring either.
