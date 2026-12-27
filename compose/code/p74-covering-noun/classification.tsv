@@ -1,0 +1,13 @@
+1020	473b6f26042d	1	agentcentral-to/agent-central-mcp	NOUN SWAP	software->metadata x9	72	27	MAJORITY
+8383	e065c33824ef	19	A11yance/aria-query	TYPOGRAPHIC	punctuation/brackets only: []{}	2	1	MAJORITY
+28996	8a44b8d1e062	1	formbricks/formbricks	CLAUSE EDIT	18 insert/delete; 21 reword	5169	181	MAJORITY
+28996	6b60530268af	1	matomo-org/matomo	CLAUSE EDIT	2 reword	37	5	MAJORITY
+10	307ceed3612f	2	QizhiSu/fcmsafety	CLAUSE EDIT	1 reword	1	1	MAJORITY
+10	2cb15ea03292	2	datazoompuc/datazoom.amazonia	CLAUSE EDIT	1 reword	1	1	MAJORITY
+10	c8bff44ffb82	1	USEPA/CompTox-ToxCast-tcpl	CLAUSE EDIT	1 reword	1	1	MAJORITY
+10	013c11b4bef6	1	WangLabCSU/faers	CLAUSE EDIT	1 reword	1	1	MAJORITY
+14649	640c5ed032de	1	microsoft/autogen	TYPOGRAPHIC	punctuation/brackets only:  _	1	1	TIE
+1408	248137354406	1	kputnam/stupidedi	CLAUSE EDIT	1 reword	12	3	TIE
+1038	b6159769bb65	1	nopSolutions/nopCommerce	CLAUSE EDIT	4 insert/delete; 10 reword	1555	94	TIE
+1403	aa2d53e14e89	1	solidusio-contrib/solidus_tax_cloud	CLAUSE EDIT	1 insert/delete; 2 reword	45	8	TIE
+8379	ed5fec4adc77	1	tripledownab/tessio-verifier	CLAUSE EDIT	5 insert/delete; 4 reword	203	18	TIE

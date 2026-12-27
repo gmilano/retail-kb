@@ -10,6 +10,46 @@ updated: 2026-12-27
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-27 — pass 74: the agent tier at the grant — four MIT licences that are the SAME licence, a 139★ "NOASSERTION" that forbids commercial use, and 174★ with no grant at all
+
+**11 repositories cleared the sweep bar** (≥100★, pushed within 30 days, not a published slug at `ece7ff3`)
+— **`74-P10` HIT at 11 against a bar of 1**. **8 are genuinely commerce** and are below; **3 are general
+agent catalogues** (`0xNyk/awesome-agent-cortex` 245★ · `ashishpatel26/500-AI-Agents-Projects` 41,499★ ·
+`AgriciDaniel/claude-seo` 37,064★) and are **named here but NOT published as retail agents**, because a
+curated list is not an agent and a star count is not relevance.
+
+**Every licence below was FETCHED and NORMALISED this pass**, never badged
+(`compose/code/p74-covering-noun/verify_new.sh`). Existence by `ls-remote --symref` **exit code** read on
+its own line; ⚠️ **`curl -sI` is 403 for every GitHub URL on this session and was deliberately not used.**
+
+| Agent | License **(read)** | ★ | Push | Normalised grant |
+|---|---|---|---|---|
+| [ziguishian/MxPage](https://github.com/ziguishian/MxPage) | **MIT** canonical | 614 | 2026-12-02 | 1,020 B · `56959050891f` |
+| [linbei0/EcomGen](https://github.com/linbei0/EcomGen) | **MIT** canonical | 291 | 2026-12-13 | 1,020 B · `56959050891f` |
+| [spurtcommerce/spurtcommerce](https://github.com/spurtcommerce/spurtcommerce) | **MIT** canonical | 288 | 2026-12-24 | 1,020 B · `56959050891f` |
+| [omnimux-ai/omnimux-client](https://github.com/omnimux-ai/omnimux-client) | **AGPL-3.0** body read | 187 | 2026-12-27 | 28,315 B · `a36ebfd50559` |
+| [WangWeiqiang-UCAS/E-commerce-Smart-Agent](https://github.com/WangWeiqiang-UCAS/E-commerce-Smart-Agent) | 🔴 **NO GRANT FILE** (404 ×8 spellings) | 174 | 2026-12-14 | — |
+| [KaelLee335/enterprise-support-agent-v2](https://github.com/KaelLee335/enterprise-support-agent-v2) | **MIT** canonical | 150 | 2026-12-07 | 1,020 B · `56959050891f` |
+| [kangise/ecommerce-ai-skills](https://github.com/kangise/ecommerce-ai-skills) | **CC0-1.0** deed read | 146 | 2026-12-21 | 5,936 B · `546cd391e9f1` |
+| [jlcglobal/jlc-global-ozon-auto-listing](https://github.com/jlcglobal/jlc-global-ozon-auto-listing) | 🔴 **PolyForm Noncommercial 1.0.0** — badged `NOASSERTION` | 139 | 2026-12-27 | 2,949 B · `231d88966516` |
+
+🔑 **FOUR OF THE EIGHT CARRY THE IDENTICAL FINGERPRINT `56959050891f`** — four authors, four copyright
+lines, raw sizes **1,064–1,163 B**, **one grant**, and the same grant as **695** other repositories in this
+KB's corpus. **That is what a licence identity looks like when it is read instead of inferred.**
+
+🔴 **THE BADGE IS WRONG IN BOTH DIRECTIONS IN ONE TABLE.** `jlc-global-ozon-auto-listing` is badged
+`NOASSERTION` — *"nobody classified this"* — and is in fact **PolyForm Noncommercial 1.0.0**, a named,
+published licence that **forbids the only use a studio has for it**. `E-commerce-Smart-Agent` is badged
+`NONE` and that one is accurate. **`NOASSERTION` is not a synonym for `NONE`.**
+
+**Agent-tier plane result.** `74-P1` **REFUTED**: against a bar of **3**, exactly **1** of the **941**
+repositories on a shared normalised grant length carries a covering-noun substitution
+(`agentcentral-to/agent-central-mcp`, `software → metadata ×9`). **The KB nominated a class on a sample of
+one and its own corpus says one-off.** ⚠️ Bound: a noun swap that does not collide with another body's
+length is invisible to this method **by construction**. **Noise series #307.**
+
+---
+
 ## 2026-12-27 — pass 73: the agent tier audited at the grant — an MIT licence that covers "the Metadata", a protocol repo that is a terms-of-use acceptance, and 3,627★ arriving in one week
 
 **Unit = repositories. Denominator BY REF `f7ad4c4` (`70-R0`): 1,857 distinct published slugs, 1,418 with a

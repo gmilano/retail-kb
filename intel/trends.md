@@ -15695,3 +15695,287 @@ reproduced) — the repository is Apache-2.0 and the data beside it is not. **(6
 any third party), and **`gmilano/retail-kb` still ships NO licence file for its own table rows —
 twenty-eight passes old, and this pass did not fix it either, while publishing eight repositories whose
 licence files convey nothing and five that this KB calls MIT.**
+
+---
+
+## Added 2026-12-27 (pass 74) — the covering-noun class turned on this KB's own corpus: a class of ONE against a bar of three, a fourth class the taxonomy had to grow, and nine repositories whose real MIT licence was one spelling away
+
+**Plane:** the diff-and-classify step pass 73 §12 nominated and this KB did not own. **Population pinned
+`BY REF` (`70-R0`) at `ece7ff3`** and named by its extraction rule, not its size: the rows of the
+already-committed `compose/code/p73-ellipsis-class/norm_final.tsv`. **1,418 reachable grants · 241 distinct
+normalised lengths · 9 lengths carrying more than one fingerprint · 941 repositories on such a length.**
+**Sealed in `b81e5ee`, pushed and verified on the remote before the first search.**
+
+### 1. 🥇🥇 `74-P1` REFUTED — the KB wrote a 941-repository floor around a sample of one
+
+The bar was transcribed **verbatim** from pass 73 so it could not be moved: *"at least 3 of the 941 carry a
+NOUN SUBSTITUTION, not a typographic variant."*
+
+**Measured: exactly 1.** `agentcentral-to/agent-central-mcp`, **`software → metadata ×9`**, 72 differing
+characters over 27 edits — **the instance pass 73 already had.** No second instance exists among the 941.
+
+🔑 **The honest reading is not that the probe failed.** The probe ran, passed four controls, and answered
+cleanly. It is that **a single vivid specimen is not evidence of prevalence**, and pass 73 — in the same
+breath as admitting the specimen *"was found by accident"* — wrote a floor of 941 repositories around it.
+**`agent-central-mcp` is a one-off in this corpus.**
+
+⚠️ **BOUND, so the refutation is not over-read:** this method only sees a narrowed grant that **collides
+with another body's normalised length**. A noun swap occupying a length of its own is invisible **by
+construction**. **The covering-noun class outside the collision set is UNMEASURED**, and `74-P1` must never
+be quoted as *"there is only one narrowed grant in retail."* (`#307`)
+
+### 2. 🥇🥇 `74-P8` REFUTED — the fourth class, and it is a defect in this KB's own gate
+
+The three classes were declared **before any body had been read**. They do not cover the corpus.
+
+Five bodies at normalised length **10 B** were placed as **CLAUSE EDIT**, differing by **one character** at
+offset 9. They are not clauses. **In full, this is the entire file:**
+
+```
+YEAR: 2026
+COPYRIGHT HOLDER: Geoffrey Manda, Nutrition Research
+```
+
+`grant_fingerprint.py`'s `_COPYRIGHT` regex strips `COPYRIGHT HOLDER:` and **does not strip `YEAR:`**.
+The folded text is therefore **`year: 2026`** — **pure party metadata** — and the fingerprint **splits five
+grant-less files on the copyright year**, which is the exact quantity the gate was built in pass 65 to
+remove (*"the entire raw spread is the COPYRIGHT LINE — the holder's name and year — and nothing else"*).
+They normalise to **10, not 0**, so they **also evade the gate's own emptiness control**.
+
+**Required fourth class: `PARTY RESIDUE` — the difference is a copyright year or holder the normaliser
+failed to strip.** **5 bodies, 9 repositories.** ✅ **The gate was NOT patched** — the bug and its evidence
+are published together so the next pass inherits both. (`#312`)
+
+### 3. 🥇🥇 AND THE REAL LICENCE WAS ONE SPELLING AWAY: 7 of those 9 are CANONICAL MIT
+
+If those nine files grant nothing, what do those nine repositories actually ship? **They are R packages**,
+and `usethis::use_mit_license()` writes **exactly** that two-line `LICENSE` **beside a full `LICENSE.md`**.
+
+Probed this pass at four `.md` spellings (`compose/code/p74-covering-noun/residue_census.sh`):
+
+| Repository | `LICENSE.md` | raw | normalised | fingerprint |
+|---|---|---|---|---|
+| [QizhiSu/fcmsafety](https://github.com/QizhiSu/fcmsafety) | 200 | 1,076 B | **1,020** | **`56959050891f`** |
+| [datazoompuc/datazoom.amazonia](https://github.com/datazoompuc/datazoom.amazonia) | 200 | 1,078 B | **1,020** | **`56959050891f`** |
+| [USEPA/CompTox-ToxCast-tcpl](https://github.com/USEPA/CompTox-ToxCast-tcpl) | 200 | 1,082 B | **1,020** | **`56959050891f`** |
+| [WangLabCSU/faers](https://github.com/WangLabCSU/faers) | 200 | 1,072 B | **1,020** | **`56959050891f`** |
+| [epinotes/injurymatrix](https://github.com/epinotes/injurymatrix) | 200 | 1,094 B | **1,020** | **`56959050891f`** |
+| [nemirsky/fieldRel](https://github.com/nemirsky/fieldRel) | 200 | 1,076 B | **1,020** | **`56959050891f`** |
+| [terminological/arear](https://github.com/terminological/arear) | 200 | 1,073 B | **1,020** | **`56959050891f`** |
+| [Reyanda/uknpm](https://github.com/Reyanda/uknpm) | 🔴 404 ×4 | — | — | — |
+| [jherbykyle/textileCrystR](https://github.com/jherbykyle/textileCrystR) | 🔴 404 ×4 | — | — | — |
+
+**7 of 9 (77.8 %) carry CANONICAL MIT at the identical fingerprint `56959050891f`** — the same grant as the
+**695-repository majority** in this corpus. **2 of 9 genuinely grant nothing anywhere this pass could reach**
+(`74-G1`).
+
+🔑 **PASS 73 MEASURED THE SPELLING SET AND MISSED THE SPELLING ORDER.** Its twelve-spelling probe put
+`LICENSE` before `LICENSE.md` **and stopped at the first 200**. A 200 is not an answer — it is **the first
+answer**, and here the first answer was a year. **`72-D1`'s lesson repeats one layer across: last pass the
+probe's spelling set was part of the deliverable; this pass its ORDER is.** => `Pattern P74-3`. (`#313`)
+
+### 4. `74-P2` HIT — `73-G5` is CLOSED, and the two sides of the split are the tier's two flagships
+
+Pass 73 found **215** repositories sharing Apache-2.0's canonical **8,383 B** under **two** fingerprints,
+measured the difference on **2 files**, and recorded `73-G5`: *"the other 17 were not individually diffed."*
+
+**No further diffing was needed, because the fingerprint already did it.** Bodies sharing a fingerprint are
+byte-identical after normalisation, so **one diff per fingerprint covers every member: 196 + 19 = 215, in
+two reads.** The whole normalised difference is:
+
+```
+@7,846:  '[]'  ->  '{}'
+```
+
+**Two characters. One edit. Inside the appendix**, which begins at **offset 7,732** — measured, not assumed
+— in *"fields enclosed by brackets `[]` replaced with your own identifying information."* **An instruction
+to the publisher. It grants nothing and is not addressed to a licensee.**
+
+🔑 **And the two sides are the flagship pair of retail's agentic-commerce tier:**
+**`anthropics/commerce-agents` (3,627★) carries `633e88218309`; `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`
+carries `e065c33824ef`.** **A fingerprint-based relicence detector reports Anthropic's and NVIDIA's
+identical Apache-2.0 as different licences.** => `Pattern P74-2`. (`#308`)
+
+### 5. `74-P4` HIT twice, `74-P3` HIT — the nomination's own probe set would have missed its best targets
+
+The nomination keyed the probe on *"every body whose normalised length **matches** a canonical anchor
+(1,020 · 8,383 · 29,003)."* Measured against the 9 multi-fingerprint lengths:
+
+- 🔴 **`8,379` is 4 B short of Apache's anchor** and carries **2** fingerprints.
+- 🔴 **`28,996` is 7 B short of GPL-3.0's anchor** and carries **3** fingerprints over **11** repositories —
+  including **`formbricks/formbricks`** (a **5,169-character** insertion listing per-directory licensing)
+  and **`matomo-org/matomo`**.
+- ✅ **`29,003` itself — the anchor — carries exactly ONE fingerprint across all 54 repositories at that
+  length.**
+
+🔑 **The exact-match probe would have found NOTHING at the GPL anchor and MISSED the eleven repositories
+sitting 7 bytes away from it.** 🔑 **GPL-3.0 is the only anchor in this corpus with no variant at all: 54
+bodies, 54 identical grants.** MIT's anchor has a noun swap; Apache's has a bracket pair; **GPL-3.0 has
+nothing. The licence hardest to comply with is the one nobody edits.** (`#314`)
+
+### 6. `74-P6` HIT — "minority" is undefined at a tie, in 5 of the 9 lengths
+
+**Five of the nine multi-fingerprint lengths are 1-vs-1 ties** (1,038 · 1,403 · 1,408 · 8,379 · 14,649).
+At a tie there is **no majority, no anchor, and the direction of the diff is a free choice the method does
+not make** — `geopandas` vs `stupidedi` is the same measurement read either way, but **which one is reported
+as "the variant" is arbitrary**. **5 of the 13 minority bodies, 38.5 %, rest on that free choice.**
+=> `Pattern P74-4`.
+
+### 7. `74-P5` HIT — the anchor list names three families and the corpus holds five
+
+**`14,649 B` is `CC-BY-4.0`** — both bodies open *"Attribution 4.0 International"* — and one of them is
+**`microsoft/autogen` at 62,047★**, which differs from `checkbox-site/auto-renewal-laws` by **a single
+character at offset 2,367: a space becomes an underscore.** ✅ **This KB already records autogen's CC-BY-4.0
+badge honestly in `repos/foundations.md`** — no correction needed. **And `10 B` is not a licence family at
+all** (§2). **Two of the nine lengths fall outside the three families the nomination named.**
+
+### 8. The supply sweep still yields — `74-P10` HIT at 11 against a bar of 1
+
+**11** repositories ≥100★ pushed within 30 days that are **not** published slugs at `ece7ff3`. **8 are
+genuinely commerce** and are published in `agents/top.md`; **3 are general agent catalogues and are not.**
+**Four of the eight normalise to canonical MIT at `56959050891f`.** Two findings a studio can act on:
+
+- 🔴 **`jlcglobal/jlc-global-ozon-auto-listing` (139★) is badged `NOASSERTION` and is actually
+  `PolyForm Noncommercial License 1.0.0`** — **not open source.** A noncommercial licence forbids the only
+  use a studio has. 🔑 **`NOASSERTION` is not a synonym for `NONE`: the badge said "unclassified" and the
+  file said "you may not use this commercially."**
+- 🔴 **`WangWeiqiang-UCAS/E-commerce-Smart-Agent` (174★) has NO grant file on eight spellings.** (`#315`)
+
+### 9. The platform tier inverts when ranked by licence clarity
+
+**By stars: Odoo 56,709 · ERPNext 42,545 · Medusa 37,935.** **By whether a procurement reviewer can read the
+licence from metadata: two of those three are `NOASSERTION`, and the third is GPL-3.0.**
+
+- **`odoo/odoo`** — badge `NOASSERTION`; the file says **LGPLv3**. The largest repository this KB publishes
+  as a retail foundation **has no machine-readable licence**.
+- **`medusajs/medusa`** — badge `NOASSERTION`; canonical MIT **under one inserted clause**: *"Except for the
+  Enterprise Edition materials identified in `ENTERPRISE-LICENSE.md` …"*. Measured by this pass's classifier:
+  **CLAUSE EDIT, +99 normalised bytes, 1 edit.** 🔑 **Pass 73 found a grant narrowed by changing a noun
+  INSIDE the licence; this one is narrowed by a sentence placed ABOVE it** — and every length-, fingerprint-
+  and badge-based check this KB owns says only *"not canonical MIT"*, never *why*.
+- ➡️ **The most permissive large platform in retail is `saleor/saleor` (BSD-3-Clause, 23,687★) and it ranks
+  FOURTH.** A studio picking by popularity picks LGPLv3, GPL-3.0 or a carve-out. (`#309`)
+
+### 10. `74-P9` REFUTED — the regional instrument axis is saturated, and that is this pass's methodological result
+
+All four regional searches ran. **Not one returned a named instrument absent from `intel/market.md`** —
+which already names **AI Act ×80, ANPD ×21, APPI ×18, PL 2338 ×12, LGPD ×8, Great American ×6, DPDP ×6**.
+
+**What the sweep returned was a CHANGE OF STATE on an instrument already named:** Brazil's **PL 2338/2023**,
+**urgency approved in the Chamber 298–154 on 16 December 2026** (🔴 **single-source, unconfirmed, and in
+tension with October 2026 reporting this file also carries**). 🔑 **A prediction keyed on new NAMES is
+structurally blind to a change of STATE.** ➡️ **Pass 75's regional slot must be keyed on a DATED TRANSITION
+with the prior state quoted from this file.** => `Pattern P74-5`. (`#311`)
+
+Also placed, with the gaps named rather than left silent: **EMEA is the only region with a date in force
+(2 Aug 2026)**; **NA names three instruments and has a status for none (`74-G7`)**; **APAC is the only
+region where the ABSENCE of regulation is reported as a barrier, and only Singapore was reached
+(`74-G6`)**; **Mexico returned NOTHING across two searches, the second targeted (`74-G5`)**. 🔑 **Regulatory
+certainty and AI-decision autonomy run in opposite directions across the four — EMEA clearest rules and
+24 % autonomous decisioning, APAC loosest rules and a two-thirds-of-growth projection — and this KB does
+NOT claim causation**, because the figures come from different instruments on different populations.
+(`#310`, `#316`)
+
+### 11. `74-R1` Hygiene, instruments, and this pass's own defects
+
+✅ **Seal `b81e5ee` committed in its own commit and pushed BEFORE the first research search**, verified on
+the remote (`b81e5ee` == local HEAD), `git log` showing **exactly one** commit touching it, **never
+annotated**. ✅ **Pointer advanced and pushed before the first search — 33rd consecutive.**
+
+✅ **Controls, all asserted BEFORE the measurements they guard (`69-D2`):** `grant_fingerprint.py
+--self-test` **7/7** · `pass57_mitnorm.py --self-test` **7/7** · `classify.py`'s **four synthetic controls**
+(noun-swap positive → NOUN SWAP, bracket-swap negative → TYPOGRAPHIC, deleted-disclaimer → CLAUSE EDIT,
+identity → silent) · existence negative control **`gmilano/pass74-negative-control-xyz` rc=128** against
+rc=0 for every live row · the `LICENSE.md` probe deliberately run on repositories whose `LICENSE` had
+**already** returned 200, so a second 200 could not be mistaken for the first.
+
+🔴 **SIX DEFECTS, FIVE OF THEM IN THIS PASS'S OWN CODE OR COMMANDS:**
+
+- **`74-D1` — `72-D2` REPRODUCED A THIRD CONSECUTIVE PASS, BY THE PASS THAT RE-SEALED THE RULE AGAINST IT,
+  TWO COMMITS AFTER SEALING IT.** `grep … | head -2; echo "grep_rc=$?"` printed **`grep_rc=0`** for a grep
+  that matched nothing — `$?` was `head`'s. Re-run with the redirect form: **`1`**, `matches=0`.
+  🔑 **`Pattern P72-6` is three passes old, is quoted inside this pass's own sealed envelope, and was
+  violated anyway. A rule in a file is still not a rule in a habit.**
+- **`74-D2` — A RAW-BYTE CHECK KEYED BY THE FINGERPRINT WHOSE PURPOSE IS TO ERASE RAW BYTES.**
+  `verify_md5.py` v1 keyed stored `raw_md5` by **fingerprint**; **695 of 1,418 rows share `56959050891f`**,
+  so it compared one repository's bytes against another's md5 and reported **6 of 22 "DRIFT"** where there
+  was **none**. Re-keyed by `(slug, branch, path)`: **22/22, `74-P7` HIT.** 🔑 **The entire raw spread under
+  one fingerprint IS the copyright line — that is the gate's design — so `raw_md5` is not a function of the
+  fingerprint.** Caught by `70-R5`, **sixth consecutive pass** that habit has caught a defect.
+- **`74-D3` — THE CLASSIFIER COULD NOT SEE THE ONE THING THE PASS EXISTS TO FIND, AND ITS OWN CONTROL SAID
+  SO BEFORE ANY CORPUS BODY WAS READ.** v1 ran the covering-noun test on a **character** diff; `difflib`
+  keeps shared affixes, so `software → metadata` arrives as `softwar → metadat`, neither fragment is a
+  word, and the **noun-swap POSITIVE control classified as CLAUSE EDIT** — a false negative on the plane
+  itself. Repaired to a **token** diff **pre-scan**. ✅ **Exactly what `69-D2` exists for.**
+- **`74-D4` — THE NOISE-SERIES LOCAL MAXIMUM READ 28 IDS TOO HIGH FROM A NAIVE GREP.**
+  `grep -oE '#[0-9]{3}'` over the eight content files returns **#334** — which is **ACP issue #334**, an
+  upstream GitHub issue number quoted in three files, **not a noise id**. Publishing from it would have
+  **skipped #307–#333**. The anchored read gives **#306**. 🔑 **The fleet rule says read the local maximum
+  IN THE FILES; it does not say the files contain only your own ids.**
+- **`74-D5` — A NAMED REPOSITORY FROM A TRADE AGGREGATOR THAT EXISTS AT NO OWNER.** *"oms-erp, Java order
+  management and ERP for omni-channel retail, Apache-2.0, 354★."* `search/repositories` returns **ZERO
+  items**; the guessed owner returns **rc=128** against a negative control also at 128. **NOT published.**
+- **`74-D6` — `73-D6` REPRODUCED, AND PASS 73'S FIGURE FOR IT WAS WRONG.** Measured in code:
+  `git show origin/main:rotation.json` reads **`next: 4` / `healthcare` / `2026-12-24`** — not the
+  **`next: 5`** pass 73 printed. **The default branch is TWO recorded industries behind, not one.**
+
+**SOURCE LIMITS.** ⚠️ **`WebFetch` unavailable for every non-GitHub host (50th pass)** — not one underlying
+report PDF was opened. **No primary legal text read (`66-R9`, 9th pass).** 🔴 **`181-R1` re-probed at seal
+time: `curl -sI https://github.com/…` prints `HTTP/1.1 200 Connection Established` followed by
+`HTTP/1.1 403 Forbidden`, and `curl -s -o /dev/null -D -` prints the same pair** — **403 is not
+non-existence**, so **the task brief's instruction to verify every URL with `curl -sI` was deliberately not
+followed**; existence came from `ls-remote --symref` **exit codes** and licences from
+`raw.githubusercontent.com` **200s**. **WORKING this session: batched `repo:` on `search/repositories`
+(returns `default_branch`, stars, `license.spdx_id`), `search/repositories` free-text, `ls-remote --symref`,
+`raw.githubusercontent.com`. REFUSED: `gh api repos/{slug}` (403, 23rd consecutive pass),
+`repo:vendure-ecommerce/vendure` (422, 5th).** 🔴 **And `gmilano/retail-kb` had to be attached with
+`add_repo(access:push)` before the push would go through — budget that step.**
+
+✅ **No instrument was patched to make this pass's corpus pass.** `grant_fingerprint.py` and
+`pass57_mitnorm.py` were **not touched** — §2's `YEAR:` finding is published as a **named defect of the
+gate**. `false_split.py` was re-run **as-is** and reproduced pass 73's 9 lengths / 941 repositories exactly.
+`classify.py` was repaired **before** any corpus body was read, and the repair is documented in its own
+source.
+
+### 12. 📌 Nomination for pass 75 — with the measurement attached, the UNIT stated, and the instrument named
+
+🥇🥇 **STRIP `YEAR:` AND RE-CENSUS WHAT THE GATE HAS BEEN HIDING — THEN COUNT HOW MANY PUBLISHED ROWS CHANGE.**
+`74-P8` found that `grant_fingerprint.py` leaks a copyright **year** into the grant for the R convention,
+and §3 found that **7 of the 9 affected repositories are canonical MIT in a file the census never fetched.**
+**The gate's own promise — "what survives is the GRANT" — is false for a named, reproducible file shape.**
+
+- [measured, unit = repositories, denominator = 1,418 reachable grants at `ece7ff3`]: **9** at normalised
+  length 10 (**0.63 %**); **20** at normalised length **≤40 B** (**1.41 %**), of which **8 normalise to 0**.
+- **The probe set for pass 75, declared now (`67-R4`):** add `^\s*year\s*:` to `_COPYRIGHT` **in a COPY,
+  never in the committed gate**, re-normalise **all 1,418** bodies, and report (a) how many bodies change
+  fingerprint, (b) how many collapse to **0** and so become `CONVEYS-NOTHING`, and (c) **how many of this
+  KB's published licence CLAIMS change as a result.** Then, for every repository whose `LICENSE` normalises
+  below **400 B**, probe the **`.md` spellings as well** and report how many have a full grant one spelling
+  away. **Floor: all 20 repositories at ≤40 B.**
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"at least 12 of the 20 repositories at ≤40 B
+  carry a full, canonical grant in a file this KB has never fetched."* **7 of 9 (77.8 %) is the rate measured
+  at length 10; 12 of 20 is 60 %, so the bar is set BELOW the observed rate and will be refuted if the
+  ≤40 B population behaves worse than the length-10 slice.** **State the denominator BY REF before the
+  first probe.**
+
+**Also nominated:** **(1) 🔴 KEY THE REGIONAL SLOT ON A DATED TRANSITION, NOT A NEW NAME** (`74-P9`,
+`Pattern P74-5`) — the instrument axis is saturated and a name-keyed prediction cannot see PL 2338 moving.
+**(2) 🔴 FETCH `medusajs/medusa`'s `ENTERPRISE-LICENSE.md`** (`74-G3`) — the largest carve-out this pass
+found is named and unmapped on a **37,935★** platform, and the same question is open for **Odoo's
+Community/Enterprise split on 56,709★**. **(3) MEASURE THE CONFORMANCE SUITE'S COVERAGE, NOT ITS SIZE**
+(`73-G8`, **reproduced a 2nd pass**) — 979 tests against how many of UCP's MUSTs? **(4) THE NVIDIA
+SAMPLE-DATA LICENCE** (`72-G4`, **reproduced a 3rd pass**) — the repository is Apache-2.0 and the data
+beside it is not. **(5) MEXICO AND THE APAC COUNTRY AXIS** (`74-G5`, `74-G6`) — two searches returned
+nothing for Mexico and only Singapore was reached in APAC. **(6) ⚠️ THE CC0 VARIANT SPACE** (`74-G2`) — two
+`CC0-1.0` badges in this pass differ by **158 normalised bytes over 9 edits**.
+**Heredadas: `152-R0` DECLINED a 42nd pass** (nothing filed, mailed, published as an issue or reported to
+any third party), and **`gmilano/retail-kb` still ships NO licence file for its own table rows —
+twenty-nine passes old, and this pass did not fix it either, while publishing one repository that is
+noncommercial, one with no grant at all, and two of the three largest platforms in retail with a badge that
+says nobody classified them.**
+
+**Unusable tokens added by retail pass 74:** a sealed prevalence bar written around a sample of one; a
+taxonomy declared before its corpus was read; a raw-byte check keyed by a fingerprint; a character diff as
+a word-substitution test; a bare `#NNN` grep as a noise-series reader; `$?` after a pipe (third pass);
+a trade aggregator's repository name as evidence of a repository; `NOASSERTION` read as `NONE`; and a 200
+from the first spelling read as the answer rather than as the first answer.

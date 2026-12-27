@@ -1,0 +1,26 @@
+0xNyk/awesome-agent-cortex	245	2026-12-27	CC0-1.0	Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, ev
+AgriciDaniel/claude-seo	37064	2026-12-24	MIT	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-
+KaelLee335/enterprise-support-agent-v2	150	2026-12-07	MIT	Full-stack Python agent for e-commerce after-sales: FastAPI, PostgreSQL + pgvector, LangChain/L
+NVIDIA-AI-Blueprints/retail-shopping-assistant	117	2026-12-11	Apache-2.0	The Retail Shopping Assistant is an AI-powered blueprint that provides a comprehensive interfac
+WangWeiqiang-UCAS/E-commerce-Smart-Agent	174	2026-12-14	NONE	基于 LangGraph 和 FastAPI 的电商 AI Agent 框架。从 RAG 知识库到复杂的退货业务流的智能客服系统。
+agentcommercekit/ack	157	2026-12-26	MIT	The Agent Commerce Kit (ACK)
+alsk1992/CloddsBot	3203	2026-12-11	MIT	Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kals
+anthropics/commerce-agents	3627	2026-12-11	Apache-2.0	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, 
+apify/apify-mcp-server	22761	2026-12-27	MIT	The Apify MCP server enables your AI agents to extract data from social media, search engines, 
+ashishpatel26/500-AI-Agents-Projects	41499	2026-12-27	MIT	The 500 AI Agents Projects is a curated collection of AI agent use cases across various industr
+beikeshop/beikeshop	2012	2026-12-25	NOASSERTION	Free and Open-Source, Easy-to-Use Laravel eCommerce Platform,It supports multiple languages and
+bighadj22/Wocart	453	2026-12-24	Apache-2.0	Wocart :The open-source, COD-first e-commerce platform for Algeria  built agentic-ready.
+feichanggege/ecommerce-visual-copywriting-skill	1958	2026-12-22	MIT	电商视觉文案设计SOP Skill - 让电商设计小白也能一键做出5年资深设计经验的商品图片.兼容 Claude / Codex / Cursor / Workbuddy 等 SKILL.m
+forter/trusted-agentic-commerce-protocol	179	2026-12-02	MIT	A secure authentication and data encryption protocol for AI agents, merchants and merchant vend
+internet-court/internet-court-skill	7395	2026-12-25	NOASSERTION	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated per
+jlcglobal/jlc-global-ozon-auto-listing	139	2026-12-27	NOASSERTION	OZON / Wildberries / Yandex 俄语跨境电商自动化上架、报错急救 CLI（9048/8229/10096）、佣金算账与全链路选品工具 | Open-source Ru
+kangise/ecommerce-ai-skills	146	2026-12-21	CC0-1.0	Cross-border e-commerce AI knowledge base, read by people and installed by agents: 69 trilingua
+linbei0/EcomGen	291	2026-12-13	MIT	Local-first AI e-commerce image suite generator for individual sellers. Pi Agent storyboards, 2
+medusajs/medusa	37935	2026-12-27	NOASSERTION	The world's most flexible commerce platform for agents and developers
+medusajs/medusa-agent-skills	239	2026-12-15	NONE	Agent skills and commands for Medusa best practices and conventions.
+nexscope-ai/eCommerce-Skills	1945	2026-12-04	MIT	E-commerce skills for AI agents — product research, marketing automation, supply chain optimiza
+omnimux-ai/omnimux-client	187	2026-12-27	AGPL-3.0	Open-source local AI video studio & editor for e-commerce product videos, UGC ads & AI agent wo
+spurtcommerce/spurtcommerce	288	2026-12-24	MIT	Open-source B2C and B2B commerce for developers and AI agents. Spurtcommerce is built with Type
+sthamann/awesome-agentic-commerce	130	2026-12-27	CC0-1.0	Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, payment
+sthamann/awesome-open-commerce	492	2026-12-21	MIT	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scal
+ziguishian/MxPage	614	2026-12-02	MIT	开源 AI 电商图片工作台：商品主图与详情页、批量图片翻译、小红书图文、LangGraph Agent。支持 Windows / macOS 和本地部署，使用自己的模型 API。Open-s

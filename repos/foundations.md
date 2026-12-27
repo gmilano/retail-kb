@@ -6999,3 +6999,104 @@ something almost nobody has bothered to obtain.
   pass (**422** to `repo:`, live on `ls-remote`).
 - 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
   run or reported. Those are another industry's gates.
+
+---
+
+## Added 2026-12-27 (pass 74) — the foundation layer re-read at the grant, and the `[]`/`{}` false split turns out to sit between ANTHROPIC and NVIDIA
+
+**Method as in `agents/top.md` pass 74**: existence by **`ls-remote --symref` exit code** read on its own
+line; stars and push from **batched `repo:`**; **every licence fetched and normalised**, never badged.
+Instrument `compose/code/p74-covering-noun/verify_new.sh`.
+
+| Layer | Repo | License **(read)** | ★ | Last push | Normalised grant |
+|---|---|---|---|---|---|
+| Protocol — reference impl | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** — canonical | 3,627 | 2026-12-11 | **8,383 B · `633e88218309`** |
+| Protocol — blueprint | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** — canonical | 94 | 2026-12-16 | **8,383 B · `e065c33824ef`** |
+| Protocol — tooling | [Shopify/ucp-cli](https://github.com/Shopify/ucp-cli) | **MIT** — canonical | 86 | 2026-11-09 | 1,020 B · `56959050891f` |
+| Protocol — UCP sample | [agentic-commerce-lab/SwagUcp](https://github.com/agentic-commerce-lab/SwagUcp) | **MIT** — canonical | 12 | 2026-09-14 | 1,020 B · `56959050891f` |
+| Protocol — UCP on WooCommerce | [Redemptive-Software/woocommerce-ucp](https://github.com/Redemptive-Software/woocommerce-ucp) | **Apache-2.0** — canonical | 5 | 2026-01-24 | 8,383 B · `633e88218309` |
+| Platform — headless | [medusajs/medusa](https://github.com/medusajs/medusa) | 🔴 **MIT + an Enterprise Edition CARVE-OUT** — badged **`NOASSERTION`** | 37,935 | 2026-12-27 | 1,119 B · `71dc42c48867` |
+| Platform — headless | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** — body read | 23,687 | 2026-12-22 | 1,420 B · `56e38f705b01` |
+| Platform — modular ERP/CRM | [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** — canonical | 2,069 | 2026-12-27 | 1,020 B · `56959050891f` |
+| ERP — the biggest | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** — canonical, in **`license.txt`** | 42,545 | 2026-12-27 | **29,003 B · `96565667858d`** |
+| Commerce — agent-facing | [spurtcommerce/spurtcommerce](https://github.com/spurtcommerce/spurtcommerce) | **MIT** — canonical | 288 | 2026-12-24 | 1,020 B · `56959050891f` |
+| Protocol — payment network | [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) | 🔴 **NOT OPEN SOURCE** — badged `NOASSERTION` | 229 | **2025-10-28** | — |
+
+### 🥇🥇 `73-G5` IS CLOSED, AND THE TWO SIDES OF THE SPLIT ARE THE TIER'S TWO FLAGSHIPS
+
+Pass 73 found that **215 repositories** share the canonical Apache-2.0 normalised length of **8,383 B**
+while carrying **two different fingerprints**, measured the difference on **2 files**, and recorded
+`73-G5`: *"generalised to 215 by length-grouping; the other 17 were not individually diffed."*
+
+**`74-P2` closes it, and no further diffing was needed, because the fingerprint already did it.** Bodies
+sharing a fingerprint are **byte-identical after normalisation**, so **one** diff per fingerprint covers
+**all** its members: **196 + 19 = 215, fully covered by two reads.** The entire normalised difference is:
+
+```
+@7,846:  '[]'  ->  '{}'
+```
+
+**Two characters. One edit. Inside the Apache appendix**, which begins at offset **7,732** — measured, not
+assumed — in the sentence *"fields enclosed by brackets `[]` replaced with your own identifying
+information."* 🔑 **That sentence is an INSTRUCTION TO THE PUBLISHER. It grants nothing, restricts nothing,
+and is not addressed to a licensee at all.**
+
+🔑 **AND THE TWO SIDES ARE NOT OBSCURE.** `anthropics/commerce-agents` (**3,627★**) carries
+`633e88218309`; **`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` carries `e065c33824ef`** — the 19-member
+minority. **The flagship protocol reference implementation and the flagship vendor blueprint of retail's
+agentic-commerce tier differ by one pair of brackets in a comment**, and a fingerprint-based relicence
+detector reports them as **different licences**. **Noise series #308.**
+
+➡️ **Operational rule for a studio: compare the FINGERPRINT to decide whether to re-review, and the
+APPENDIX OFFSET to decide whether the difference is worth a lawyer.** => `Pattern P74-2`.
+
+### 🔴 The badge is empty on the two biggest platforms in this table
+
+- **`medusajs/medusa` — 37,935★, badge `NOASSERTION`, and the licence file opens with a CARVE-OUT.** Its
+  first clause reads *"Except for the Enterprise Edition materials identified in `ENTERPRISE-LICENSE.md`,
+  the repository is licensed under the MIT License below."* Measured against canonical MIT by this pass's
+  own classifier: **CLAUSE EDIT, exactly one inserted clause, +99 normalised bytes, 1 edit.** 🔑 **This is
+  the covering-noun probe finding something real on the second-largest platform in the tier — not a noun
+  swap, but an inserted scope boundary.** **A studio must map `ENTERPRISE-LICENSE.md` against the modules
+  it actually ships before quoting Medusa as MIT.** ⚠️ **`ENTERPRISE-LICENSE.md` was NOT fetched this
+  pass — `74-G3`.**
+- **`odoo/odoo` — 56,709★, badge `NOASSERTION`, and the file says LGPLv3.** Read at
+  `20.0/LICENSE`: *"Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3 (LGPLv3)."*
+  **The single largest repository this KB publishes as a retail foundation has no machine-readable
+  licence**, and three passes of tables have carried it on a badge that says *nobody classified this*.
+- 🔴 **`visa/trusted-agent-protocol` IS NOT OPEN SOURCE** — `73-G9` / nomination 4, **paid in the rows this
+  pass** rather than only in the prose. It is also **the only row in this table not pushed in 2026**: last
+  push **2025-10-28**, **425 days** before this pass.
+
+### `frappe/erpnext` reproduces the GPL anchor exactly, and `74-P3` is why that matters
+
+ERPNext's grant normalises to **29,003 B** — **the canonical GPL-3.0 anchor** — and `74-P3` measured that
+**every one of the 54 repositories in this KB's corpus at that length carries ONE fingerprint.** 🔑 **GPL-3.0
+is the one anchor in this corpus with NO variant at all**: 54 bodies, 54 identical grants. MIT has a noun
+swap at its anchor; Apache has a bracket pair; **GPL-3.0 has nothing.** The licence that is hardest to
+comply with is the one nobody edits.
+
+### Gaps
+
+- 🔴 **`74-D5` — `oms-erp` IS NOT PUBLISHED.** Named by a trade aggregator as *"Apache-2.0, 354★,
+  Java order management and ERP for omni-channel retail"*; `search/repositories` returns **ZERO items**.
+- 🔴 **`74-G4` — `Universal-Commerce-Protocol/specs` DOES NOT RESOLVE** (`ls-remote` **rc=128**, read on
+  its own line, against a negative control also at 128). 🔑 **This retroactively confirms `73-D5` was a
+  genuine FALSE SUCCESS and not a transient auth failure** — last pass the same URL printed `rc=0` through
+  a pipe for a command that failed. ✅ **The KB never published it as a row** (it appears only inside that
+  defect note), so no table needs correcting — **but the "three protocols" framing rests on a specs
+  repository this session cannot reach.** The reachable UCP surface is **tooling and samples**:
+  `Shopify/ucp-cli`, `SwagUcp`, `woocommerce-ucp`, all verified above.
+- 🔴 **`73-G8` NOT PAID, reproduced a SECOND pass** — the conformance suite's **979 test functions** is
+  still a **count**, not **coverage**; which fraction of UCP's normative MUSTs they exercise is unknown,
+  and `search/repositories` did not surface the suite again this pass.
+- 🔴 **`72-G4` NOT PAID, reproduced a THIRD pass** — the NVIDIA blueprint is **Apache-2.0** and **the
+  sample data beside it is not**; the data terms remain uncited here.
+- ⚠️ **`73-G3` — `vendure-ecommerce/vendure` remains search-refused** (**422** to `repo:`, live on
+  `ls-remote`), **fifth** consecutive pass. **A dash, not a number from memory.**
+- ⚠️ **`apache/ofbiz` shows a GitHub last push of 2020-04-27 at 804★** — this KB publishes OFBiz as a
+  foundation across four files. 🔑 **That date is a property of the GITHUB MIRROR, not of the project**:
+  OFBiz development runs on Apache infrastructure. **It is recorded here so no later pass reads the mirror
+  as abandonment — and the release cadence on Apache's own infrastructure was NOT checked this pass.**
+- 🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180`
+  was run or reported. Those are another industry's gates.

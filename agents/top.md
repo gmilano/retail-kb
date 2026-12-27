@@ -5526,3 +5526,69 @@ non-commerce `genpark-*` repositories drawn by stride in code, **81 (81.0 %) car
   `pytorch/torchrec`, `great-expectations/great_expectations`, `xuri/excelize` and `ever-co/ever-gauzy`.
   **Five repositories this KB publishes are search-refused, not absent.** A control (`gmilano/pass30-negative-control-abc`)
   is 422 **and** `ls-remote` 128, so the pair discriminates.
+
+---
+
+## Added 2026-12-27 (pass 74) — the agent tier read at the GRANT, with the covering-noun probe this KB lacked: four canonical MIT at the identical fingerprint, one noncommercial licence badged `NOASSERTION`, and one 174★ agent with no grant at all
+
+**Method.** Existence by **`git ls-remote --symref` EXIT CODE**, read on its own line and never through a
+pipe (`Pattern P72-6`). ⚠️ **`curl -sI` was re-probed at seal time and returns `HTTP/1.1 403 Forbidden`
+behind a `200 Connection Established` for every GitHub URL on this session, so the task brief's
+instruction to verify URLs that way was deliberately not followed** — it cannot distinguish a live
+repository from a dead one. Stars and push dates come from **batched `repo:` on `gh api
+search/repositories`**; **every licence below was FETCHED from `raw.githubusercontent.com` and NORMALISED**
+with the committed `compose/code/p65-right-to-repair/grant_fingerprint.py` — **the badge was not trusted
+anywhere in this table**, and in two rows the badge is wrong. Negative control
+`gmilano/pass74-negative-control-xyz` returns **rc=128** against **rc=0** for every live row, so the pair
+discriminates. Instrument: `compose/code/p74-covering-noun/verify_new.sh`.
+
+| Agent / repo | License **(read, not badged)** | ★ | Last push | Normalised grant | What it is |
+|---|---|---|---|---|---|
+| [spurtcommerce/spurtcommerce](https://github.com/spurtcommerce/spurtcommerce) | **MIT** — canonical | 288 | 2026-12-24 | **1,020 B · `56959050891f`** | B2C **and** B2B commerce "for developers **and AI agents**"; TypeScript. Default branch is **`master`**, not `main`. |
+| [ziguishian/MxPage](https://github.com/ziguishian/MxPage) | **MIT** — canonical | 614 | 2026-12-02 | **1,020 B · `56959050891f`** | AI e-commerce image workbench: listing hero images, detail pages, batch image translation, **LangGraph agent**. Windows/macOS, bring-your-own model API. |
+| [linbei0/EcomGen](https://github.com/linbei0/EcomGen) | **MIT** — canonical | 291 | 2026-12-13 | **1,020 B · `56959050891f`** | **Local-first** AI e-commerce image suite for individual sellers; storyboarding agent. |
+| [KaelLee335/enterprise-support-agent-v2](https://github.com/KaelLee335/enterprise-support-agent-v2) | **MIT** — canonical | 150 | 2026-12-07 | **1,020 B · `56959050891f`** | Full-stack Python **after-sales** agent: FastAPI, PostgreSQL + **pgvector**, LangChain. The returns tier pass 68 censused, as a running agent. |
+| [kangise/ecommerce-ai-skills](https://github.com/kangise/ecommerce-ai-skills) | **CC0-1.0** — deed read | 146 | 2026-12-21 | 5,936 B · `546cd391e9f1` | Cross-border e-commerce knowledge base "read by people and installed by agents"; trilingual skills. **A public-domain dedication, not a software licence** — there is no patent grant and no warranty disclaimer to rely on. |
+| [omnimux-ai/omnimux-client](https://github.com/omnimux-ai/omnimux-client) | **AGPL-3.0** — body read | 187 | 2026-12-27 | 28,315 B · `a36ebfd50559` | Local AI video studio for product videos and UGC ads. 🔴 **Network copyleft: a studio hosting this for a client triggers §13.** |
+| [WangWeiqiang-UCAS/E-commerce-Smart-Agent](https://github.com/WangWeiqiang-UCAS/E-commerce-Smart-Agent) | 🔴 **NO GRANT FILE** — 404 on **eight** spellings | 174 | 2026-12-14 | — | LangGraph + FastAPI e-commerce agent framework, RAG knowledge base through to a returns workflow. **174 stars and nobody has granted anything.** Not adoptable. |
+| [jlcglobal/jlc-global-ozon-auto-listing](https://github.com/jlcglobal/jlc-global-ozon-auto-listing) | 🔴 **PolyForm Noncommercial 1.0.0** — badged **`NOASSERTION`** | 139 | 2026-12-27 | 2,949 B · `231d88966516` | Ozon / Wildberries / Yandex cross-border listing automation, commission accounting, CLI. 🔴 **NOT OPEN SOURCE** — a noncommercial licence fails the OSD. **A studio cannot use this on a paid engagement at all.** |
+
+🔑 **FOUR OF THE EIGHT NORMALISE TO THE IDENTICAL FINGERPRINT `56959050891f`** — the same twelve hex
+characters carried by **695** other repositories in this KB's own corpus and, as pass 74 also measured, by
+**seven** repositories this KB had recorded as having a **10-byte** grant. **That is what a licence
+identity looks like when it is read instead of inferred:** four different authors, four different copyright
+lines, four raw sizes spanning **1,064–1,163 B**, and **one grant**.
+
+🔴 **AND THE BADGE IS WRONG IN BOTH DIRECTIONS IN THE SAME TABLE.** `jlc-global-ozon-auto-listing` is
+badged **`NOASSERTION`** — GitHub's *"nobody classified this"* — and is in fact a **named, published,
+noncommercial licence** that forbids the only use a studio has for it. `E-commerce-Smart-Agent` is badged
+**`NONE`** and that one is accurate. **`NOASSERTION` is not a synonym for `NONE`, and this pass is the
+second (`73-P2`) in which reading the file changed the commercial answer.**
+
+### The covering-noun probe, and what it says about this tier
+
+Pass 73 nominated a bar: **at least 3 of the 941 repositories** sitting on a shared normalised grant length
+carry a **covering-noun substitution** (an MIT licence whose every *Software* reads *Metadata*), proving
+`agentcentral-to/agent-central-mcp` is a **class**. **`74-P1` is REFUTED: exactly 1.** 🔑 **The KB wrote a
+941-repository floor around a sample of one, and its own corpus says one-off.** **Noise series #307.**
+
+⚠️ **Bound, stated so the refutation is not over-read:** the method only sees a narrowed grant that
+**collides with another body's length**. A noun swap landing on a length of its own is invisible **by
+construction**. **The covering-noun class outside the collision set is unmeasured**, and `74-P1` must never
+be quoted as *"there is only one narrowed grant in retail."*
+
+### Gaps and corrections of this pass
+
+- 🔴 **`74-G1` — `Reyanda/uknpm` and `jherbykyle/textileCrystR` grant NOTHING, anywhere this pass could
+  reach.** Both return **404 on all four `.md` spellings**; their entire `LICENSE` is `YEAR:` +
+  `COPYRIGHT HOLDER:`. **2 of the 9 are genuinely grant-less; the other 7 are canonical MIT.**
+- 🔴 **`74-D5` — `oms-erp` IS NOT PUBLISHED HERE.** A trade aggregator named it as *"Java order management
+  and ERP for omni-channel retail, Apache-2.0, 354★."* `search/repositories` returns **ZERO items** and
+  `ls-remote` is **128** at the guessed owner. **A 404 is not a finding.**
+- ⚠️ **`74-G2` — two `CC0-1.0` badges in this pass differ by 158 normalised bytes over 9 edits**
+  (`kangise/ecommerce-ai-skills` 5,936 B vs `0xNyk/awesome-agent-cortex` 6,094 B), both opening
+  `CC0 1.0 Universal / Statement of Purpose`. **The CC0 variant space is UNMEASURED.**
+- ⚠️ **`73-G3` — `vendure-ecommerce/vendure`'s stars and push date remain UNREAD**, **fifth** consecutive
+  pass (**422** to `repo:`, live on `ls-remote`). **A dash, not a number from memory.**
+- 🔴 **`73-G9` PAID IN THE ROWS AT LAST:** `visa/trusted-agent-protocol` **is not open source**, and this
+  pass says so in every file that carries it rather than only in the trends prose.

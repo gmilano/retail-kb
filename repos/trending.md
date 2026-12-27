@@ -10,6 +10,64 @@ updated: 2026-12-27
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-27 — pass 74: `73-G5` closed by two reads instead of seventeen — Anthropic and NVIDIA differ by one pair of brackets, and two of retail's three biggest platforms ship a `NOASSERTION` badge
+
+**Infrastructure, protocol and platform tier**, every licence fetched and normalised this pass on the
+**measured default branch** — which is `master`, `develop` or `20.0` as often as `main`.
+
+| Layer | Repo | License **(read)** | ★ | Branch | Normalised grant |
+|---|---|---|---|---|---|
+| Platform — ERP/commerce/POS | [odoo/odoo](https://github.com/odoo/odoo) | 🔴 **LGPL-3.0** — badge `NOASSERTION` | 56,709 | **`20.0`** | — (first clause read) |
+| ERP | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** canonical, in `license.txt` | 42,545 | **`develop`** | **29,003 B** · `96565667858d` |
+| Platform — headless | [medusajs/medusa](https://github.com/medusajs/medusa) | 🔴 **MIT + Enterprise carve-out** — badge `NOASSERTION` | 37,935 | **`develop`** | 1,119 B · `71dc42c48867` |
+| Platform — headless GraphQL | [saleor/saleor](https://github.com/saleor/saleor) | **BSD-3-Clause** body read | 23,687 | `main` | 1,420 B · `56e38f705b01` |
+| Protocol — reference impl | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | **Apache-2.0** canonical | 3,627 | `main` | **8,383 B** · `633e88218309` |
+| Platform — modular ERP/CRM | [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | **MIT** canonical | 2,069 | `main` | 1,020 B · `56959050891f` |
+| Protocol — payment network | [visa/trusted-agent-protocol](https://github.com/visa/trusted-agent-protocol) | 🔴 **NOT OPEN SOURCE** — badge `NOASSERTION` | 229 | `main` | — |
+| Protocol — blueprint | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** canonical | 94 | `main` | **8,383 B** · `e065c33824ef` |
+| Protocol — tooling | [Shopify/ucp-cli](https://github.com/Shopify/ucp-cli) | **MIT** canonical | 86 | `main` | 1,020 B · `56959050891f` |
+| Protocol — UCP sample | [agentic-commerce-lab/SwagUcp](https://github.com/agentic-commerce-lab/SwagUcp) | **MIT** canonical | 12 | `main` | 1,020 B · `56959050891f` |
+| Protocol — UCP on WooCommerce | [Redemptive-Software/woocommerce-ucp](https://github.com/Redemptive-Software/woocommerce-ucp) | **Apache-2.0** canonical | 5 | `main` | 8,383 B · `633e88218309` |
+
+### 🥇🥇 The 8,383 B false split runs between the tier's two flagships
+
+`anthropics/commerce-agents` carries **`633e88218309`** (196 repositories); **NVIDIA's blueprint carries
+`e065c33824ef`** (19 repositories). Both are **canonical Apache-2.0 at exactly 8,383 B normalised.** The
+entire difference:
+
+```
+@7,846:  '[]'  ->  '{}'          (appendix begins at offset 7,732 — measured)
+```
+
+**Two characters. One edit. Inside *"fields enclosed by brackets `[]` replaced with your own identifying
+information"* — an instruction to the publisher that grants nothing.** 🔑 **`73-G5` is CLOSED without
+diffing the other 17**, because bodies sharing a fingerprint are byte-identical after normalisation:
+**196 + 19 = 215 covered by two reads.** => `Pattern P74-1`, `Pattern P74-2`. **Noise series #308.**
+
+### 🔴 Rank by licence clarity and the order inverts
+
+**By stars** the top three are Odoo, ERPNext and Medusa; **two of those three carry `NOASSERTION`** and the
+third is GPL-3.0. **The most permissive large platform in retail is `saleor/saleor` (BSD-3-Clause) and it
+ranks FOURTH.** `medusajs/medusa`'s licence opens *"Except for the Enterprise Edition materials identified
+in `ENTERPRISE-LICENSE.md`…"* — **CLAUSE EDIT, +99 normalised bytes over canonical MIT, one inserted
+clause**; ⚠️ **`ENTERPRISE-LICENSE.md` itself was NOT fetched (`74-G3`).** `odoo/odoo`'s file says
+**LGPLv3** while its badge says nothing. => `Pattern P74-8`. **Noise series #309.**
+
+### Gaps carried from this tier
+
+🔴 **`74-G4` — `Universal-Commerce-Protocol/specs` does NOT resolve** (`ls-remote` **rc=128** on its own
+line, negative control also 128). 🔑 **This retroactively confirms `73-D5` was a genuine FALSE SUCCESS, not
+a transient auth failure** — last pass the same URL printed `rc=0` through a pipe. ✅ **It was never
+published as a row**, so no table needs correcting; the reachable UCP surface is **tooling and samples**,
+listed above. 🔴 **`73-G8` reproduced a 2nd pass** — 979 conformance tests is a **count**, not coverage.
+🔴 **`72-G4` reproduced a 3rd pass** — NVIDIA's repo is Apache-2.0 and **the sample data beside it is not**.
+🔴 **`74-D5` — `oms-erp` is NOT published**: a trade aggregator's *"Apache-2.0, 354★ omni-channel retail
+ERP"* returns **ZERO items** on `search/repositories`. **A 404 is not a finding.** ⚠️ **`73-G3` — `vendure`
+still search-refused (422), 5th pass.** ⚠️ **`apache/ofbiz` reads 804★ / last push 2020-04-27 — a property
+of the GITHUB MIRROR, not the project; its real cadence on Apache infrastructure was NOT checked.**
+
+---
+
 ## 2026-12-27 — pass 73: `72-G1` closed by a shallow clone — 979 tests behind a 29★ conformance suite, ERPNext's licence settled at the bytes, and 31 licences this method had already lost
 
 **Unit = repositories. Denominator BY REF `f7ad4c4` (`70-R0`): 1,857 distinct published slugs.** Channel

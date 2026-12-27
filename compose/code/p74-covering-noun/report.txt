@@ -1,0 +1,91 @@
+controls (asserted PRE-SCAN): noun swap DETECTED as NOUN SWAP | bracket swap DETECTED as TYPOGRAPHIC | deleted disclaimer DETECTED as CLAUSE EDIT | identity SILENT
+
+work set: 22 representative bodies over 9 multi-fingerprint lengths
+
+=== normalised length 1020 B  |  696 repositories  |  2 distinct bodies  |  majority n=695
+    anchor   56959050891f n=695  0xB10C/ofac-sanctioned-digital-currency-addresses
+    NOUN SWAP     473b6f26042d n=1    agentcentral-to/agent-central-mcp
+        why=software->metadata x9   differing_chars=72   edits=27
+        @85: 'sof' -> 'me'
+        @89: 'w' -> ''
+        @91: 're' -> 'data'
+
+=== normalised length 8383 B  |  215 repositories  |  2 distinct bodies  |  majority n=196
+    anchor   633e88218309 n=196  Accio-org/CommerceAgentBench
+    TYPOGRAPHIC   e065c33824ef n=19   A11yance/aria-query
+        why=punctuation/brackets only: []{}   differing_chars=2   edits=1
+        @7846: '[]' -> '{}'
+
+=== normalised length 28996 B  |  11 repositories  |  3 distinct bodies  |  majority n=9
+    anchor   86c6a6e8478d n=9    Code4HR/open-health-inspection-app
+    CLAUSE EDIT   8a44b8d1e062 n=1    formbricks/formbricks
+        why=18 insert/delete; 21 reword   differing_chars=5169   edits=181
+        @0: '' -> 'portions of this software are licensed as follows: - all content that resides under the "apps/web/modules/ee" directory of this repository, if these directories exist, is licensed under the license defined in "apps/web/modules/ee/license". - all content that resides under the "packages/js/", "packages/android/", "packages/ios/", "packages/api/", "packages/surveys/" and "packages/survey-ui/" directories of this repository, if that directories exist, is licensed under the "mit" license as declared in the "package.json" files of these packages. - content outside of the above mentioned directories or restrictions above is available under the "agplv3" license as defined below. '
+        @11: '2' -> '1'
+        @14: 'ju' -> ''
+    CLAUSE EDIT   6b60530268af n=1    matomo-org/matomo
+        why=2 reword   differing_chars=37   edits=5
+        @28093: '{pr' -> 'mat'
+        @28097: 'ject}' -> 'mo'
+        @28117: '{ye' -> '2007-2023 m'
+
+=== normalised length 10 B  |  9 repositories  |  5 distinct bodies  |  majority n=3
+    anchor   1a2ceae2f84c n=3    Reyanda/uknpm
+    CLAUSE EDIT   307ceed3612f n=2    QizhiSu/fcmsafety
+        why=1 reword   differing_chars=1   edits=1
+        @9: '6' -> '1'
+    CLAUSE EDIT   2cb15ea03292 n=2    datazoompuc/datazoom.amazonia
+        why=1 reword   differing_chars=1   edits=1
+        @9: '6' -> '0'
+    CLAUSE EDIT   c8bff44ffb82 n=1    USEPA/CompTox-ToxCast-tcpl
+        why=1 reword   differing_chars=1   edits=1
+        @9: '6' -> '5'
+    CLAUSE EDIT   013c11b4bef6 n=1    WangLabCSU/faers
+        why=1 reword   differing_chars=1   edits=1
+        @9: '6' -> '3'
+
+=== normalised length 14649 B  |  2 repositories  |  2 distinct bodies  |  TIE - NO MAJORITY, anchor is a FREE CHOICE
+    anchor   34f4dee22a0e n=1    checkbox-site/auto-renewal-laws
+    TYPOGRAPHIC   640c5ed032de n=1    microsoft/autogen
+        why=punctuation/brackets only:  _   differing_chars=1   edits=1
+        @2367: ' ' -> '_'
+
+=== normalised length 1408 B  |  2 repositories  |  2 distinct bodies  |  TIE - NO MAJORITY, anchor is a FREE CHOICE
+    anchor   5aed2355a7fa n=1    geopandas/geopandas
+    CLAUSE EDIT   248137354406 n=1    kputnam/stupidedi
+        why=1 reword   differing_chars=12   edits=3
+        @497: 'g' -> 'stupid'
+        @499: 'opan' -> ''
+        @504: 'as' -> 'i'
+
+=== normalised length 1038 B  |  2 repositories  |  2 distinct bodies  |  TIE - NO MAJORITY, anchor is a FREE CHOICE
+    anchor   d5f859854905 n=1    kfiku/LoanJS
+    CLAUSE EDIT   b6159769bb65 n=1    nopSolutions/nopCommerce
+        why=4 insert/delete; 10 reword   differing_chars=1555   edits=94
+        @0: '(th' -> '# \ufeffnopcommerc'
+        @5: 'm' -> 'publ'
+        @7: 't' -> 'c'
+
+=== normalised length 1403 B  |  2 repositories  |  2 distinct bodies  |  TIE - NO MAJORITY, anchor is a FREE CHOICE
+    anchor   28d053d67fb5 n=1    prakashpp/trytond-customs-value
+    CLAUSE EDIT   aa2d53e14e89 n=1    solidusio-contrib/solidus_tax_cloud
+        why=1 insert/delete; 2 reword   differing_chars=45   edits=8
+        @493: '' -> ' '
+        @494: ' of the copyright h' -> ''
+        @515: '' -> 'i'
+
+=== normalised length 8379 B  |  2 repositories  |  2 distinct bodies  |  TIE - NO MAJORITY, anchor is a FREE CHOICE
+    anchor   14114b7c5e0e n=1    terravic/pubchem-database-visualize-skill
+    CLAUSE EDIT   ed5fec4adc77 n=1    tripledownab/tessio-verifier
+        why=5 insert/delete; 4 reword   differing_chars=203   edits=18
+        @5855: 'reasonable and customary use in ' -> ''
+        @6828: '' -> 'cons'
+        @6829: 'x' -> 'qu'
+
+=== CLASSIFICATION, unit = minority bodies ===
+  CLAUSE EDIT   bodies=10   repositories=12
+  TYPOGRAPHIC   bodies=2    repositories=20
+  NOUN SWAP     bodies=1    repositories=1
+  TOTAL         bodies=13   repositories=33
+
+wrote classification.tsv (13 rows)

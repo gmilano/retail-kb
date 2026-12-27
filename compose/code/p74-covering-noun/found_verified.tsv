@@ -1,0 +1,9 @@
+slug	exists	default_branch	lic_file	http	raw_b	norm_b	fingerprint	verdict
+Universal-Commerce-Protocol/specs	NO(rc=128)	-	-	-	-	-	-	-
+anthropics/commerce-agents	YES	main	LICENSE	200	11358	8383	633e88218309	CANONICAL-APACHE-2.0
+NVIDIA-AI-Blueprints/Retail-Agentic-Commerce	YES	main	LICENSE	200	11348	8383	e065c33824ef	CANONICAL-APACHE-2.0
+open-mercato/open-mercato	YES	main	LICENSE	200	1088	1020	56959050891f	CANONICAL-MIT
+medusajs/medusa	YES	develop	LICENSE	200	1402	1119	71dc42c48867	read
+saleor/saleor	YES	main	LICENSE	200	1562	1420	56e38f705b01	read
+frappe/erpnext	YES	develop	license.txt	200	35149	29003	96565667858d	CANONICAL-GPL-3.0
+spurtcommerce/spurtcommerce	YES	master	LICENSE	200	1163	1020	56959050891f	CANONICAL-MIT

@@ -1,0 +1,4 @@
+slug	exists	default_branch	lic_file	http	raw_b	norm_b	fingerprint	verdict
+Shopify/ucp-cli	YES	main	LICENSE	200	1061	1020	56959050891f	CANONICAL-MIT
+agentic-commerce-lab/SwagUcp	YES	main	LICENSE	200	1077	1020	56959050891f	CANONICAL-MIT
+Redemptive-Software/woocommerce-ucp	YES	main	LICENSE	200	11357	8383	633e88218309	CANONICAL-APACHE-2.0

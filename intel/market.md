@@ -17074,3 +17074,220 @@ artefact, and the probe that reads it has to be regional too.**
   that this KB itself calls MIT, one whose MIT grant covers "the Metadata" instead of the software, and one
   payment network's protocol repository that is not open source at all.** Nothing was filed, mailed, opened
   as an issue or reported to any third party.
+
+---
+
+## Market size — pass 74 addendum: the two North American figures are not the same measurement, and the gap between "implemented" and "earning" is the only number that reproduces across all four regions
+
+⚠️ **`66-R9` binds every figure in this section, for a 9th consecutive pass: NO PRIMARY LEGAL OR STATISTICAL
+SOURCE WAS READ.** Every number below is trade press, a consultancy report or a vendor survey, attributed
+where it is used. **`WebFetch` is unavailable for every non-GitHub host (50th pass)**, so these come from
+search-result summaries and **not one underlying PDF was opened.**
+
+🔴 **The two North American market figures in circulation are NOT comparable and must not be averaged.**
+One source puts "the America AI Retail Market" at **USD 6.43 bn in 2026**; another puts North America at a
+**39.4 % share, valued at USD 5.90 bn in 2026**. **A 39.4 % share of a global total implies a global market
+of ~USD 15 bn, which the first figure's own scope does not describe.** Both are third-party estimates with
+unread methodology. **The range is published; neither is adjudicated, and the KB does not pick one.**
+
+🔑 **THE ONE PATTERN THAT REPRODUCES IN ALL FOUR REGIONS IS A GAP BETWEEN DEPLOYMENT AND RETURN**, and it
+is the figure most worth quoting to a client, because it is the engagement:
+
+| Region | "We have implemented AI" | "It is producing measurable value" | Source quality |
+|---|---|---|---|
+| North America | **92 %** of retail marketers report active AI adoption | BRG's North American survey finds retailers **may overestimate meaningful impact**; agentic AI **still early adoption** | vendor survey / advisory survey |
+| EMEA | share of organisations expected to **scale** AI use cases projected to reach **74 % by 2026** (KPMG) | **8 in 10** executives say it is **too early to measure AI's impact on EBITDA** (EuroCommerce/McKinsey) | consultancy |
+| APAC | shifting **from analytics and pilots into workflows and daily operations** | constrained by **fragmented omnichannel data** and **talent gaps in applied retail AI** (KPMG) | consultancy |
+| LATAM | **38 %** of companies have implemented generative AI | **only 23 %** generate measurable economic value | trade press |
+
+➡️ **LATAM is the only region that publishes BOTH halves as a matched pair of percentages (38 % / 23 %),
+and it is therefore the only region where the gap can be stated as a ratio rather than described in prose.**
+**That is a property of the region's trade press, not of the region's retailers** — and it is the opposite
+of the usual direction of this KB's regional data gaps. **Noise series #310.**
+
+## Opportunities by region — pass 74 (2026-12-27): every region's named instrument was ALREADY in this file, and what moved was a STATE, not a name
+
+### North America
+
+**Regulation — named, and status unresolved.** NRF points to the **Great American Artificial Intelligence
+Act** (introduced and moving), executive action under **America's AI Action Plan**, and **state-level bills**
+as the 2026 items to watch. ⚠️ **No source in this sweep gave the status of any of them**, and this file has
+carried the Great American AI Act's name since an earlier pass. **A market-research summary lists
+"increasing data-privacy and AI-audit regulations" as a growth restraint with a modest estimated impact** —
+directional only.
+
+**Players.** **Amazon, Walmart and Target** named as the large AI-active retailers; **Amazon Ads** and
+**Walmart Connect** named as dominant in **retail media**. One outlook expects **more than half of consumers
+to reach agent-based shopping through third-party apps rather than brand websites** — ⚠️ a vendor
+projection, unsourced to a survey instrument.
+
+**Opportunity for a studio.** 🔑 **The third-party-app projection is the engagement, if it holds.** It says
+a brand's own storefront is **not** where the agent arrives, which makes the **protocol and feed layer** —
+not the website — the surface to build. The verified, reachable pieces are
+**`anthropics/commerce-agents`** (Apache-2.0, 3,627★) and **`Shopify/ucp-cli`** (MIT, 86★). 🔴 **Do not
+build on `visa/trusted-agent-protocol`: it is NOT open source and was last pushed 2025-10-28.**
+
+### EMEA
+
+**Regulation — the only region with a DATE IN FORCE this pass.** The **EU AI Act** begins enforcing key
+provisions on **2 August 2026**, with **transparency requirements for certain AI-generated and
+AI-manipulated content** from the same month. One UK-focused source argues **UK retailers serving EU
+customers, running cross-border e-commerce, or using AI tools that influence EU consumer interactions are
+in scope regardless of establishment**. ⚠️ **Sourced to trade press and law-firm commentary; the Act's text
+and Commission guidance were NOT read (`66-R9`).**
+
+**Adoption and return.** **56 %** of European consumers have used AI to shop at least once (Deloitte);
+**only 24 %** of retailers use AI for **autonomous decision-making** (TCS). McKinsey's *Rewiring Retail in
+Europe*, researched early 2026, estimates **1–2 % EBITDA improvement from buying** and **2–4 % from
+merchandising** — ⚠️ against **8 in 10** executives saying it is **too early to measure EBITDA impact at
+all**. 🔑 **Those two findings are from the same consultancy and they do not sit comfortably together: a
+modelled range beside an admission that the thing is not yet measurable.** **Both are published; neither is
+adjudicated.**
+
+**Opportunity for a studio.** **The 56 % / 24 % split is the brief.** Consumers are already arriving via
+AI; retailers are not yet letting AI decide. The build is **decision support with an audit trail**, which is
+also what the AI Act's transparency provisions will ask for. **BSD-3-Clause `saleor/saleor` (23,687★) is the
+cleanest large platform to put that on** — see `verticals/solutions.md` pass 74.
+
+### APAC
+
+**Regulation — deliberately light, and named as a BARRIER by the same sources that praise it.** **Singapore**
+emphasises **voluntary, accountability-based AI governance** over prescriptive regulation (KPMG). Deloitte
+names **gaps in regulation, physical infrastructure and digital access** as things that **hinder progress**,
+and NRF's APAC event named **government regulation, infrastructure constraints and geopolitical
+uncertainty** together. 🔑 **APAC is the only region in this file where the absence of regulation is
+reported as a growth constraint rather than a growth enabler.** ⚠️ **No country-by-country breakdown was
+obtained for China, Japan, India or Australia — `74-G6`.**
+
+**Scale.** Deloitte (March 2026) projects APAC will drive **about two-thirds of new global retail sales over
+the next five years** — the largest single regional claim anywhere in this file, and **a projection, not a
+measurement**.
+
+**Players.** **Alibaba**, **Lazada** and super-apps such as **Grab** named as agentic-commerce leaders. The
+**2026 NRF APAC Innovators Showcase** featured **23 companies**. Adyen's Hong Kong report names **trust and
+shopper control at checkout** as *"the ultimate test for widespread adoption."*
+
+**Opportunity for a studio.** 🔑 **Checkout control, not discovery.** Every APAC source converges on the same
+constraint — the consumer must be able to see and stop what the agent is doing at the moment of payment —
+and that is a **UI and protocol** problem, not a model problem. **`anthropics/commerce-agents` and
+`Shopify/ucp-cli` both carry the checkout-negotiation surface**, and the **super-app** channel means the
+integration target is a third party's wallet, not the merchant's.
+
+### LATAM
+
+**Regulation — the only region where an instrument CHANGED STATE this pass, and it is a bill this file
+already names.** Brazil's **PL 2338/2023**: one source reports the **Chamber of Deputies approved urgency on
+16 December 2026 by 298 votes to 154**, with rapporteur **Aguinaldo Ribeiro** presenting a substitute
+creating a **General Artificial Intelligence Law** with **risk tiers, impacted-person rights, governance and
+liability**. 🔴 **IT IS STILL NOT LAW**: the merits require a floor vote, the text can change, and **if the
+Chamber approves a text different from the Senate's it returns to the Senate** before signature or veto.
+🔴 **THE 16 DECEMBER VOTE COULD NOT BE CONFIRMED FROM A SECOND SOURCE** and is published with that
+reservation; **earlier sources from ~October 2026 describe the bill as awaiting a rapporteur's report in a
+Câmara special committee**, which is a different posture. **As of October 2026 Brazil had no AI law in
+force**; the **LGPD** applies, and its regulator was **renamed Agência Nacional de Proteção de Dados in
+February 2026**. ⚠️ **Mexico returned NOTHING on AI regulation across two searches, one of them targeted —
+see `74-G5`.**
+
+**Adoption.** Medium-sized retailers are moving **from generative-AI pilots toward full deployment**, with
+**autonomous payment agents** a named focus; returns concentrate in **product discovery and customer-service
+optimisation**. **38 % implemented / 23 % earning.** In **Mexico**, Adyen reports **42 % of consumers now use
+AI assistants when shopping, against 15 % one year earlier** — ⚠️ a vendor survey, but **a dated
+year-on-year delta rather than a level, which is rarer and more useful than most figures in this file.**
+
+🔴 **And the region's own platforms are reported as not ready.** The **Google Cloud / R/GA Retail Garage 2026**
+study found **80 % of major e-commerce platforms in Latin America demonstrate critical deficiencies in
+technical performance and AI adoption**.
+
+**Opportunity for a studio.** 🔑 **The 80 % platform-deficiency finding and the 42 % consumer-assistant
+finding point at the same engagement from both ends: demand has arrived and the storefronts cannot serve
+it.** That is **replatforming with an agent surface**, not an AI pilot. **MIT `open-mercato/open-mercato`
+(2,069★) and BSD-3-Clause `saleor/saleor` carry no copyleft obligation into a client's proprietary
+integration**, which matters most in the region with the thinnest in-house engineering capacity.
+⚠️ **Brazilian deployments should assume PL 2338's risk-tier structure arrives within the engagement's
+lifetime and should not assume its text is final.**
+
+## Pass 74 (2026-12-27) — cross-region reading
+
+🥇 **THE REGIONAL INSTRUMENT AXIS IS SATURATED, AND THIS PASS MEASURED IT RATHER THAN ASSUMING IT.**
+`74-P9` sealed the claim that **at least one** of the four regional searches would return a **named**
+retail-AI instrument dated 2026/2027 **not already in this file**. **It returned ZERO.** Counted with `grep`
+at seal time, this file already names: **AI Act ×80 · ANPD ×21 · APPI ×18 · PL 2338 ×12 · LGPD ×8 ·
+Great American ×6 · DPDP ×6 · SB 68 ×5 · SB 478 ×5**, and more.
+
+🔑 **What the sweep returned instead was a CHANGE OF STATE on an instrument already named** — PL 2338's
+urgency vote. **A prediction keyed on new NAMES is structurally blind to that**, and after 74 passes the
+regional axis yields **state changes, not names**. ➡️ **Pass 75's regional slot must be keyed on a DATED
+TRANSITION of an instrument this file already carries, with the prior state quoted from this file.**
+=> `Pattern P74-5`. **Noise series #311.**
+
+**The four regions, placed against each other on the only axis all four reported:**
+
+- **Only EMEA has a date in force** (2 August 2026). **NA has three named instruments and no status for any
+  of them. APAC has light-touch governance named as a barrier. LATAM has a bill that moved in December and
+  is still not law.**
+- 🔑 **Regulatory certainty and AI-decision autonomy run in OPPOSITE directions.** EMEA has the clearest
+  rules and the **lowest** autonomous-decision rate reported anywhere this pass (**24 %**). APAC has the
+  loosest rules and the largest growth projection (**two-thirds of new global retail sales**). **This file
+  does not claim causation** — the sources are different instruments on different populations — **but a
+  studio pricing an EMEA engagement should expect the compliance surface to be the deliverable, and an APAC
+  one should expect it to be absent and argued about.**
+- ⚠️ **No region in this sweep produced a licence or procurement rule for open-source AI components** —
+  the constraint this KB keeps finding in the code (see pass 74's `NOASSERTION` platforms) **is not yet a
+  regulatory topic in any of the four.**
+
+## Citability & gaps — pass 74 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every licence, fingerprint, star count, default branch and push date in `agents/top.md`,
+  `repos/foundations.md` and `verticals/solutions.md` pass 74.** Fetched and normalised this pass with
+  committed instruments; reproducible by re-running `compose/code/p74-covering-noun/verify_new.sh`.
+- **`74-P2`'s result**: the Apache-2.0 difference between `anthropics/commerce-agents` and NVIDIA's
+  blueprint is **two characters inside the appendix**, offsets measured.
+- **`medusajs/medusa` carries an Enterprise Edition carve-out above a canonical MIT text** — read from the
+  file, quoted verbatim.
+- **`odoo/odoo` states LGPLv3 in its licence file while its badge reads `NOASSERTION`** — read from the file.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- **Every market-size figure, adoption percentage and regulatory status in this section.** Trade press,
+  consultancy and vendor surveys; **no primary source read (`66-R9`, 9th pass)**.
+- **The 16 December 2026 PL 2338 urgency vote (298–154)** — **single-source, unconfirmed**, and it conflicts
+  in posture with October 2026 reporting that this file also carries.
+- **The two North American market figures** — incompatible scopes, published as a range.
+- **"APAC will drive two-thirds of new global retail sales"** — a five-year projection, not a measurement.
+- **`ENTERPRISE-LICENSE.md`'s scope** and **Odoo's Community/Enterprise module split** — **named, not mapped.**
+
+### 🪦 Declared gaps of this pass
+
+- 🔴 **`74-G5` — MEXICO RETURNED NOTHING ON AI REGULATION ACROSS TWO SEARCHES**, the second one targeted at
+  it by name. This file elsewhere records *"Mexico's proposed federal AI law remains under Senate discussion
+  with passage expected in 2026"* **against another source saying Mexico still lacks AI-specific
+  legislation**, and **this pass could not break that tie.** 🔑 **An informed gap: the search ran, the region
+  was named, and the answer is absent — which is not the same as the region having no rules.**
+- 🔴 **`74-G6` — NO COUNTRY-BY-COUNTRY APAC REGULATORY BREAKDOWN.** Only Singapore was named. China, Japan,
+  India and Australia were not reached. **Australia's status is recorded as CONTRADICTORY in this file from
+  `73-G11` and this pass did not touch it.**
+- 🔴 **`74-G7` — NO 2026 STATUS FOR ANY US FEDERAL OR STATE AI BILL.** Three instruments are named for North
+  America and **not one has a status**.
+- 🔴 **`74-G3` — `medusajs/medusa`'s `ENTERPRISE-LICENSE.md` was not fetched**, so the largest carve-out
+  this pass found is **named and unmeasured**.
+
+### 🔧 Hygiene of this pass
+
+✅ **Seal `b81e5ee` committed in its own commit and pushed BEFORE the first research search**, verified on
+the remote by `ls-remote` (**`b81e5ee` == local HEAD**), `git log` showing **exactly one** commit touching
+it, **never annotated**. ✅ **Pointer advanced and pushed before the first search — 33rd consecutive**,
+🔴 **but `73-D6` REPRODUCED and pass 73's own figure for it was wrong: `origin/main` of `gmilano/globant-kb`
+reads `next: 4` / `healthcare` / `2026-12-24`, not the `next: 5` pass 73 printed. The default branch is TWO
+recorded industries behind.** Reported to the operator; pushing to `main` is not this session's to do.
+
+✅ **Zero outward actions — 42nd consecutive pass.** `152-R0` **DECLINED a 42nd time**, recorded as a
+refusal and not an oversight — **including on a 139★ repository badged `NOASSERTION` that is actually
+PolyForm Noncommercial, a 174★ agent with no grant file on eight spellings, a 56,709★ platform whose badge
+says nobody classified it, and nine repositories this KB itself recorded with a 10-byte grant.** Nothing was
+filed, mailed, opened as an issue or reported to any third party.
+
+🔴 **There is NO `Makefile` in this repository** — no `make gate`, `make accuse` or `make coverage180` was
+run or reported. Those are another industry's gates, and reporting them here would be reporting a command
+that was never run.

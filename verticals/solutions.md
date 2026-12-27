@@ -3613,3 +3613,62 @@ pass 72's sealed six-spelling case-sensitive set reports as grant-less — **and
 and **`license` (4)**. ⚠️ **Lowercase `licence`, lowercase `copying`, `license.md` and `LICENSE-APACHE` won
 NOTHING in 1,833 repositories — so the honest minimum set is the four uppercase spellings plus
 `license.txt`, `license` and `COPYING`, and the other five are cheap insurance rather than measured yield.**
+
+---
+
+## Added 2026-12-27 (pass 74) — the platform tier's licence at the FIRST CLAUSE, not the badge: two of the three largest carry `NOASSERTION`, and one of them is MIT only outside its Enterprise directory
+
+**Every licence below was fetched and normalised this pass** (`compose/code/p74-covering-noun/verify_new.sh`),
+on the **measured default branch** — which is `master`, `develop` or `20.0` as often as `main` in this tier.
+
+| Platform | What it is | License **(read at the bytes)** | ★ | Default branch | Agent layer on top? |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | Full ERP + e-commerce + POS | 🔴 **LGPL-3.0** — badge says **`NOASSERTION`** | 56,709 | **`20.0`** | Yes — but LGPL §4 governs how you link, and **Odoo Enterprise is proprietary** |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | ERP: stock, selling, buying, POS | **GPL-3.0** — canonical, **29,003 B**, in `license.txt` | 42,545 | **`develop`** | Yes, as a separate service — **not** linked in-process |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | Headless commerce, TypeScript | 🔴 **MIT + Enterprise Edition carve-out** — badge **`NOASSERTION`** | 37,935 | **`develop`** | Yes — **map `ENTERPRISE-LICENSE.md` to your modules first** |
+| [saleor/saleor](https://github.com/saleor/saleor) | Headless GraphQL commerce | **BSD-3-Clause** — body read, 1,420 B | 23,687 | `main` | Yes — the most permissive large platform here |
+| [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | Modular CRM/ERP, Next.js + TypeScript | **MIT** — canonical 1,020 B | 2,069 | `main` | Yes — MIT end to end |
+| [spurtcommerce/spurtcommerce](https://github.com/spurtcommerce/spurtcommerce) | B2C **and** B2B commerce, built for agents | **MIT** — canonical 1,020 B | 288 | **`master`** | Built for it — the README names AI agents as a consumer |
+| [apache/ofbiz](https://github.com/apache/ofbiz) | ERP, CRM, e-commerce, SCM, MRP | **Apache-2.0** | 804 | — | Yes — ⚠️ **GitHub mirror last push 2020-04-27; development is on Apache infrastructure, NOT checked this pass** |
+
+### 🔑 The finding a studio can act on this week
+
+**Rank this tier by LICENCE CLARITY and the order inverts.** By stars the top three are **Odoo (56,709)**,
+**ERPNext (42,545)** and **Medusa (37,935)**. By whether a procurement reviewer can read the licence from
+metadata, **two of those three carry `NOASSERTION`** — GitHub's *"nobody classified this"* — and the one
+that doesn't is **GPL-3.0**, the most demanding licence in the table.
+
+➡️ **The most permissive large platform in retail is `saleor/saleor` at 23,687★ (BSD-3-Clause), and it is
+the fourth-biggest, not the first.** A studio that picks by popularity picks LGPLv3, GPL-3.0 or a carve-out;
+a studio that picks by licence picks the fourth entry. **Noise series #309.**
+
+### The carve-out, stated precisely, because "Medusa is MIT" is in every listicle
+
+Measured by this pass's own classifier against canonical MIT: **CLAUSE EDIT, +99 normalised bytes, exactly
+one inserted clause, 1 edit**:
+
+> *"Except for the Enterprise Edition materials identified in `ENTERPRISE-LICENSE.md`, the repository is
+> licensed under the MIT License below. The Enterprise Edition materials are not licensed under the MIT
+> License and are governed by `ENTERPRISE-LICENSE.md` and, where applicable, a separate commercial
+> agreement with MedusaJS, Inc."*
+
+🔑 **The MIT text that follows is canonical and unmodified — the narrowing is entirely in a clause placed
+ABOVE it.** Pass 73 warned that a grant can be narrowed by changing a noun inside the licence; **this one is
+narrowed by a sentence outside it**, and **every length-based, fingerprint-based and badge-based check this
+KB owns reports it as "not canonical MIT" without saying why.** Only the diff says why.
+⚠️ **`ENTERPRISE-LICENSE.md` itself was NOT fetched (`74-G3`) — the boundary is named here, not mapped.**
+
+### What this tier still does not answer
+
+- 🔴 **`74-G3` — `medusajs/medusa`'s `ENTERPRISE-LICENSE.md` was not read.** The carve-out is **named** and
+  its **scope is unmeasured**. A studio cannot be told which directories are affected. **Nomination 3 for
+  pass 75.**
+- 🔴 **Odoo's own split is not mapped either.** This KB has published Odoo for 74 passes; the file says
+  LGPLv3 for Community, and **Odoo Enterprise is a separate proprietary product**. **Which modules a
+  client's deployment actually uses was never established**, and that is the question that decides the
+  engagement.
+- ⚠️ **`apache/ofbiz`'s real cadence is unverified.** The mirror reads 2020; the project does not run there.
+  **Recorded as a property of the mirror and nothing more.**
+- 🔴 **`visa/trusted-agent-protocol` is NOT OPEN SOURCE** (`73-G9`) and **is not a platform a studio can
+  customise at all** — recorded here because it appears in this KB's protocol rows and a reader scanning
+  tables could mistake it for one.

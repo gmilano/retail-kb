@@ -1,0 +1,10 @@
+control                                 fingerprint        len  verdict
+canonical MIT, year present             fe2a9817987f      1020  OK
+YEARLESS holder (67-R2, mage-os)        fe2a9817987f      1020  OK
+year range                              fe2a9817987f      1020  OK
+(C) upper, no year                      fe2a9817987f      1020  OK
+no title line at all                    fe2a9817987f      1020  OK
+MIT with the DISCLAIMER DELETED must differ06902386a1d4       559  OK (differs)
+'Copyright notice shall be retained' is KEPT, not stripped902572989671      1056  OK (differs)
+
+self-test: 7/7 passed

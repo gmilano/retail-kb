@@ -1,0 +1,10 @@
+controls: party-only SILENT, curly quotes SILENT, REFLOW+CRLF SILENT, altered grant DETECTED, empty grant FLAGGED (asserted pre-scan)
+same grant, 25 B apart in raw size           raw  252->274   SAME     as expected
+grant narrowed to documentation only         raw  252->267   CHANGED  as expected
+grant removed entirely                       raw  252->39    CHANGED  as expected
+identical bytes                              raw  252->252   SAME     as expected
+canonical MIT, typographic quotes            raw  252->256   SAME     as expected
+same grant, re-wrapped at a different width  raw  252->252   SAME     as expected
+same grant, CRLF line endings                raw  252->260   SAME     as expected
+
+self-test: 7/7 passed

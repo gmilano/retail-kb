@@ -11236,3 +11236,212 @@ code been believed, a **158-row** census would have been published as an **1,857
 pass then reproduced `72-D2`'s original pipe form anyway** — `git ls-remote … | head -3; echo "rc=$?"`
 printed **`rc=0`** for a command that failed with `could not read Username` — **one command after quoting
 the rule that forbids it in its own sealed envelope.** **A rule in a file is not a rule in a habit.**
+
+---
+
+## Pattern P74-1 — "Diff one body per fingerprint, not one per repository: the fingerprint already did the sampling"
+
+**Problem.** You have 941 repositories to audit and a nomination that says *"floor: all 941."* Auditing 941
+licence bodies by hand is a week, and it is also **wasted**, because most of them are the same file.
+
+**Recipe.**
+
+1. Run `compose/code/p74-covering-noun/split_enum.py` over a fingerprint census
+   (`slug · branch · path · raw_len · norm_len · fp12 · raw_md5`). It groups by **normalised length** and
+   emits one row per **distinct fingerprint**, tagged `MAJORITY` or `MINORITY`.
+2. Fetch **one representative per fingerprint** (`fetch_bodies.sh`) — not per repository.
+3. Diff and classify each `MINORITY` against its length's `MAJORITY` (`classify.py`).
+
+**Why it is coverage and not a sample.** Bodies sharing a fingerprint are **byte-identical after
+normalisation**. One diff per fingerprint is therefore a statement about **every** member, and that is a
+property of the hash, not an assumption about the population. **Say so explicitly in the output**, because
+a reader will otherwise assume 22 reads is a sample of 941.
+
+**Measured, retail pass 74.** **941 repositories collapsed to 22 distinct normalised bodies — 9 majority,
+13 minority — a 42.8× reduction with no loss of coverage.** Fetched in the foreground, **22/22 at HTTP 200**,
+all 22 reproducing pass 73's stored `raw_md5` exactly.
+
+---
+
+## Pattern P74-2 — "Compare the fingerprint to decide whether to re-review; compare the OFFSET to decide whether to call a lawyer"
+
+**Problem.** A relicence detector that hashes the grant will flag two identical licences as different if
+**one character** moved. Escalate every flag and you train the team to ignore it.
+
+**Recipe.** When two bodies share a normalised **length** but differ in **fingerprint**:
+
+1. Diff them and take the **character offset** of each edit.
+2. Locate the licence's **non-normative regions** by searching the folded text — for Apache-2.0,
+   `appendix: how to apply the apache license`.
+3. **Every edit after that offset is an instruction to the PUBLISHER and grants nothing.** Record the
+   fingerprint difference, close the review, and **write the offset into the row** so the next pass does
+   not re-open it.
+
+**Measured, retail pass 74.** `anthropics/commerce-agents` (**3,627★**, `633e88218309`, 196 repositories)
+against `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` (`e065c33824ef`, 19 repositories): **both 8,383 B
+normalised**, difference **`'[]' → '{}'` at offset 7,846**, appendix begins at **7,732**. **Two characters,
+one edit, entirely inside a sentence telling the publisher which brackets to replace with their own name.**
+🔑 **The flagship protocol reference implementation and the flagship vendor blueprint of retail's
+agentic-commerce tier, reported as different licences by a hash.** This closed `73-G5` — which had been
+measured on 2 files and generalised to 215 — **without diffing the other 17**, per `Pattern P74-1`.
+
+---
+
+## Pattern P74-3 — "A 200 is the FIRST answer, not THE answer: probe the spelling ORDER, not just the set"
+
+**Problem.** Pass 72 learned that a licence probe's **spelling set** is part of the deliverable. Pass 74
+learned the harder half: a probe that tries spellings **in order** and **stops at the first HTTP 200** will
+confidently report whatever the first file happens to contain.
+
+**Recipe.**
+
+1. Probe your spellings, but **do not stop at the first 200** when the body you get back is **suspiciously
+   small**. Set a floor — below **400 B** normalised is this KB's `CONVEYS-NOTHING-CANDIDATE` bar.
+2. Below that floor, **keep probing the remaining spellings**, especially the `.md` variants.
+3. Report the file you actually read **in the row**, never just the licence name.
+
+**Measured, retail pass 74.** Nine repositories were recorded with a **10-byte** grant whose entire content
+is `YEAR: 2026` + `COPYRIGHT HOLDER: …` — the file `usethis::use_mit_license()` writes for R packages
+**beside** a full `LICENSE.md`. Re-probed at four `.md` spellings: **7 of 9 (77.8 %) carry canonical MIT at
+normalised 1,020 B and fingerprint `56959050891f`** — the same grant as the corpus's **695-repository
+majority**. **2 of 9 grant nothing anywhere reachable.** 🔑 **The licence was one spelling away for seven of
+them, and the census had already returned 200 and moved on.**
+
+---
+
+## Pattern P74-4 — "At a tie there is no anchor: say which body you diffed FROM and that the choice was free"
+
+**Problem.** "Majority" and "minority" are only meaningful when the counts differ. At **1 vs 1** the method
+silently picks one body as the baseline and reports the other as "the variant" — and the reader believes the
+variant is the deviant.
+
+**Recipe.** Before reporting any majority/minority split, **test for a tie**. Where the top two counts are
+equal, label the group **TIE**, print **both** slugs, and state that the direction of the diff was a free
+choice. **Never let a tie be rendered as a deviation.**
+
+**Measured, retail pass 74.** **5 of the 9** multi-fingerprint lengths are 1-vs-1 ties (1,038 · 1,403 ·
+1,408 · 8,379 · 14,649), so **5 of the 13 minority bodies (38.5 %) rest on an arbitrary baseline.**
+`geopandas/geopandas` vs `kputnam/stupidedi` is the same measurement read either way; **which is "the
+variant" is a coin toss the instrument was making silently.**
+
+---
+
+## Pattern P74-5 — "Key a regulatory prediction on a DATED TRANSITION, never on a new NAME"
+
+**Problem.** A KB that has tracked a regulatory landscape for dozens of passes has already **named**
+everything. A prediction of the form *"the sweep will find an instrument not already in this file"* then
+measures **the file's completeness**, not the world's activity — and it will refute every time while the
+world keeps moving.
+
+**Recipe.**
+
+1. `grep` your own market file for the instruments it already names, **and print the counts**.
+2. Key the slot on a **transition**: *"instrument X will move from state A to state B by date D"*, with
+   **state A quoted verbatim from your own file** so the before-picture cannot be rewritten afterwards.
+3. Mark the confirmation level: a **single-source** state change is published **as single-source**.
+
+**Measured, retail pass 74.** `74-P9` sealed *"at least one region returns a named instrument not already in
+`intel/market.md`."* **It returned ZERO** against a file already naming **AI Act ×80 · ANPD ×21 · APPI ×18 ·
+PL 2338 ×12 · LGPD ×8 · Great American ×6 · DPDP ×6**. **What the sweep actually found was a state change:**
+Brazil's **PL 2338/2023**, urgency approved in the Chamber **298–154 on 16 December 2026**, where this KB
+records *"awaits Chamber approval … may slip to 2027."* 🔑 **The most valuable regional finding of the pass
+scored as a refutation, because the slot was keyed on names.** (Published single-source and unconfirmed.)
+
+---
+
+## Pattern P74-6 — "Never key a raw-byte check by a hash whose purpose is to erase raw bytes"
+
+**Problem.** You have a fingerprint that deliberately equates files differing only in their copyright line,
+and you want to check that the underlying bytes have not drifted. Keying the stored checksum by the
+fingerprint looks natural and is a **category error**.
+
+**Recipe.** Key a **raw** check by a **raw** identity — `(slug, branch, path)`. Key a **grant** check by the
+fingerprint. **Never cross them.** If a lookup table maps a many-to-one hash to a per-file value, the table
+keeps whichever row came last and you will compare one file against another file's checksum.
+
+**Measured, retail pass 74.** `verify_md5.py` v1 keyed stored `raw_md5` by fingerprint. **695 of 1,418 rows
+share `56959050891f`**, so it reported **6 of 22 bodies as "DRIFT"** where there was none. Re-keyed by
+`(slug, branch, path)`: **22 of 22 reproduced exactly.** 🔑 **The whole raw spread under one fingerprint IS
+the copyright line — that is the gate's entire design, documented in its own docstring since pass 65 — so
+`raw_md5` is not a function of the fingerprint.** Caught by cross-reading the output before publishing the
+figure (`70-R5`), **sixth consecutive pass that habit has caught a defect.**
+
+---
+
+## Pattern P74-7 — "Write the covering-noun probe anyway, and let your own control tell you it is broken"
+
+**Problem.** You are building a detector for *"every `Software` in this MIT licence reads `Metadata`"*. The
+obvious implementation diffs the two texts. It will silently never fire.
+
+**Recipe.** Run the substitution test on a **token** sequence (words and single punctuation marks as
+separate tokens), not on characters — `difflib` preserves shared affixes, so `software → metadata` arrives
+as the fragment pair `softwar → metadat`, and **neither fragment is a word.** Keep the **character** diff
+for the typographic test, where the edits are character-sized by nature. **Then assert a synthetic
+noun-swap POSITIVE control and a bracket-swap NEGATIVE control BEFORE reading one corpus body.**
+
+**Measured, retail pass 74.** The character-diff version classified its own synthetic noun-swap control as
+**CLAUSE EDIT** — a false negative **on the exact phenomenon the pass existed to find** — and said so before
+a single corpus body was read. Repaired to a token diff pre-scan; all four controls then passed.
+🔑 **Without the control, the pass would have reported "0 noun substitutions in 941 repositories" and the
+number would have been a property of `difflib`, not of retail.**
+
+---
+
+## Pattern P74-8 — "Rank the platform tier by licence clarity and expect the order to invert"
+
+**Problem.** A client asks which open-source commerce platform to build on. Star counts answer a different
+question than procurement will ask.
+
+**Recipe.** For each candidate: **read the licence file on the MEASURED default branch** (it is `master`,
+`develop` or `20.0` as often as `main`), **normalise it**, compare to the canonical anchors (1,020 MIT ·
+8,383 Apache-2.0 · 29,003 GPL-3.0), and **read the first clause ABOVE the licence text** — that is where a
+carve-out lives. Then rank by **what a reviewer can establish from metadata alone**.
+
+**Measured, retail pass 74.**
+
+| By stars | By licence clarity |
+|---|---|
+| `odoo/odoo` 56,709★ — badge **`NOASSERTION`**, file says **LGPLv3** | `saleor/saleor` — **BSD-3-Clause**, body read |
+| `frappe/erpnext` 42,545★ — **GPL-3.0**, canonical 29,003 B in `license.txt` | `open-mercato/open-mercato` — **MIT**, canonical 1,020 B |
+| `medusajs/medusa` 37,935★ — badge **`NOASSERTION`**, MIT **+ Enterprise carve-out** | `spurtcommerce/spurtcommerce` — **MIT**, canonical, built for agents |
+| `saleor/saleor` 23,687★ — **BSD-3-Clause** | `frappe/erpnext` — GPL-3.0, at least unambiguous |
+
+➡️ **The most permissive large platform in retail is the FOURTH-biggest.** A studio picking by popularity
+picks LGPLv3, GPL-3.0 or a carve-out whose scope (`ENTERPRISE-LICENSE.md`) **this pass named and did not
+map** (`74-G3`).
+
+---
+
+## Pattern P74-9 — "An agentic-commerce starting stack, with every licence read at the bytes"
+
+**Problem.** A retail engagement starts Monday and needs a protocol surface, a storefront, and an agent
+tier — with no copyleft surprise reaching the client's proprietary code.
+
+**Recipe — the wiring, all licences verified in retail pass 74.**
+
+1. **Protocol / checkout negotiation** — [`anthropics/commerce-agents`](https://github.com/anthropics/commerce-agents)
+   (**Apache-2.0**, canonical 8,383 B, 3,627★) for the ACP/UCP surface, with
+   [`Shopify/ucp-cli`](https://github.com/Shopify/ucp-cli) (**MIT**, canonical, 86★) as the exercise
+   harness. 🔴 **Do NOT reach for `visa/trusted-agent-protocol`: it is NOT open source and was last pushed
+   2025-10-28.**
+2. **Storefront / commerce core** — [`saleor/saleor`](https://github.com/saleor/saleor) (**BSD-3-Clause**,
+   23,687★) when the client needs GraphQL and maximum licence headroom, or
+   [`open-mercato/open-mercato`](https://github.com/open-mercato/open-mercato) (**MIT**, canonical 1,020 B,
+   2,069★) when they want ERP/CRM modules in the same codebase. **Choose Medusa only after mapping
+   `ENTERPRISE-LICENSE.md`.**
+3. **Agent tier** — [`KaelLee335/enterprise-support-agent-v2`](https://github.com/KaelLee335/enterprise-support-agent-v2)
+   (**MIT**, canonical, 150★: FastAPI + PostgreSQL/**pgvector** + LangChain) for after-sales and returns,
+   and [`spurtcommerce/spurtcommerce`](https://github.com/spurtcommerce/spurtcommerce) (**MIT**, canonical,
+   288★) when the storefront itself should expose an agent-facing API.
+4. **Media generation**, if the brief includes listing content —
+   [`ziguishian/MxPage`](https://github.com/ziguishian/MxPage) (**MIT**, canonical, 614★) or
+   [`linbei0/EcomGen`](https://github.com/linbei0/EcomGen) (**MIT**, canonical, 291★). 🔴 **Not
+   `omnimux-ai/omnimux-client` (AGPL-3.0, 187★) on a hosted deployment — §13 reaches the client.**
+5. **Before shipping, run the licence gate over the whole dependency closure**:
+   `python3 -I compose/code/p65-right-to-repair/grant_fingerprint.py --fingerprint <files>` and treat
+   **any normalised grant below 400 B as unresolved**, then **re-probe the `.md` spellings** per
+   `Pattern P74-3` before recording it as grant-less.
+
+🔑 **Every repo in steps 1–4 was fetched and normalised in pass 74, not read from a badge.** Four of them
+share the **identical fingerprint `56959050891f`** — four authors, four copyright lines, raw sizes spanning
+**1,061–1,163 B, one grant.**

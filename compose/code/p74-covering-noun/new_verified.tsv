@@ -1,0 +1,12 @@
+slug	exists	default_branch	lic_file	http	raw_b	norm_b	fingerprint	verdict
+spurtcommerce/spurtcommerce	YES	master	LICENSE	200	1163	1020	56959050891f	CANONICAL-MIT
+linbei0/EcomGen	YES	main	LICENSE	200	1064	1020	56959050891f	CANONICAL-MIT
+ziguishian/MxPage	YES	main	LICENSE	200	1079	1020	56959050891f	CANONICAL-MIT
+KaelLee335/enterprise-support-agent-v2	YES	main	LICENSE	200	1067	1020	56959050891f	CANONICAL-MIT
+kangise/ecommerce-ai-skills	YES	main	LICENSE	200	6468	5936	546cd391e9f1	read
+WangWeiqiang-UCAS/E-commerce-Smart-Agent	YES	main	-	404-on-8-spellings	-	-	-	NO-GRANT-FILE
+omnimux-ai/omnimux-client	YES	main	LICENSE	200	34523	28315	a36ebfd50559	read
+jlcglobal/jlc-global-ozon-auto-listing	YES	main	LICENSE	200	4389	2949	231d88966516	read
+0xNyk/awesome-agent-cortex	YES	main	LICENSE	200	6555	6094	230b4ee9a92e	read
+mmxgn/oms-erp	NO(rc=128)	-	-	-	-	-	-	-
+gmilano/pass74-negative-control-xyz	NO(rc=128)	-	-	-	-	-	-	-
