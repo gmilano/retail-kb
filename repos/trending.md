@@ -10,6 +10,41 @@ updated: 2026-12-27
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+## 2026-12-27 — pass 68: two licence files of identical size that are not the same licence, and a grant that is a hyperlink
+
+**Plane:** the returns / reverse-logistics plane. **Noise series #246–#255.** Every repo **LIVE** by
+`git ls-remote --symref`; every licence **read from the bytes** on the **measured** `default_branch`.
+**7 of 34 default branches are not `main`** (`19.0`, `master`×5, `dev`), and `topic:refund`'s star leader runs
+on a branch named **`rm`**.
+
+| Repo | Licence, read from the bytes | ★ | Branch | Note |
+|---|---|---|---|---|
+| [OCA/rma](https://github.com/OCA/rma) | **AGPL-3.0** (34,523 B → norm 28,312 / `22331a444a84`) | 96 | **`19.0`** | The plane's domain-specific star leader. 📌 Already in this KB. |
+| [open-dpp/open-dpp](https://github.com/open-dpp/open-dpp) | **AGPL-3.0** (34,523 B → norm 28,**315** / `a36ebfd50559`) | 38 | `main` | 🥇🥇 **Identical raw size to `OCA/rma`, different fingerprint.** The only difference in 34,523 bytes is that the word `by` sits on the other side of a line break. Collapse whitespace and the files are **byte-identical**. 📌 Already in this KB. |
+| [kintlora/kintlora-for-woocommerce](https://github.com/kintlora/kintlora-for-woocommerce) | 🔴 **GPL-2.0 BY HYPERLINK** — 158 B: a title, a copyright line and a **URL** (norm **58 B**) | 21 | `main` | 🆕 The best-starred WooCommerce returns portal. **The grant text is not in the repository**, and the URL points at gnu.org's `old-licenses` page. |
+| [virbahu/returns-forecaster](https://github.com/virbahu/returns-forecaster) | 🔴🔴 **42 B: `MIT License - Copyright 2019 Virbahu Jain`** → `e3b0c44298fc`, the **SHA-256 of the empty string** | 1 | `main` | 🆕 **Names MIT, grants nothing.** No permission clause, no conditions, no disclaimer. `67-D2` reproducing on an independent plane — and worse, because a scanner keying on *"MIT License"* reports MIT. |
+| [shyampandey1104/frappe-ecommerce-returns-reverse-logistics](https://github.com/shyampandey1104/frappe-ecommerce-returns-reverse-logistics) | 🔴 **ABRIDGED ISC, not MIT** (348 B → norm 280 / `4e06cda3e84e`) | 1 | `main` | 🆕 The ISC *"with or without fee"* formula with the disclaimer cut to one line. Here `NOASSERTION` was **right**. |
+| [openepcis/openepcis-dpp-ready](https://github.com/openepcis/openepcis-dpp-ready) | ⚠️ **Apache-2.0, APPENDIX DELETED** (10,758 B → norm 7,919 / `ee4b6b473a44`) | 15 | `main` | 📌 Already in this KB. Removes the *"APPENDIX: How to apply…"* block and inserts a definite article in §5. **Neither change is operative; the gate still reports a different grant.** |
+| [niuniu-869/destroy-or-resell](https://github.com/niuniu-869/destroy-or-resell) | **MIT** (1,069 B → canonical 1,020 B) | 0 | `main` | 🥇🆕 **Step 5 is no longer zero.** Replication package publishing a closed-form disposition rule `cδ > k + s` and a policy ranking in which a Pigouvian tax weakly dominates a destruction ban. |
+| [arthursoas/correios_gem](https://github.com/arthursoas/correios_gem) | **MIT** (1,070 B → canonical 1,020 B) | 10 | **`master`** | 🥇🆕 🌎 **The best LATAM artefact on the plane.** Ruby client for the Correios APIs incl. SIGEP — Brazil's reverse flow runs on the postal operator. |
+| [magetop/magento2-rma-system](https://github.com/magetop/magento2-rma-system) | 🔴 **NO GRANT** at 8 spellings | 4 | **`master`** | 🆕 |
+| [KeyvanAghaie/Return-Merchandise-Authorization-Portal](https://github.com/KeyvanAghaie/Return-Merchandise-Authorization-Portal) | 🔴 **NO GRANT** at 8 spellings | 1 | `main` | 🆕 Four-role RBAC — the only artefact modelling supplier *and* support roles. |
+| [auroraextensions/simplereturns](https://github.com/auroraextensions/simplereturns) | **MIT** (1,092 B → canonical 1,020 B) | 22 | **`master`** | 📌 Already in this KB, and **shared with pass 67's plane**. ⚠️ **Its licence file has no title line** — it opens `Copyright (C) 2018 Aurora Extensions` — and still normalises to canonical MIT. |
+
+**Eleven rows: five already in this KB (surfaced by the spine check, not published as new), six new, every
+grant read from the bytes or from its absence.**
+
+### What the licence layer measured, as counts
+
+- **24 grants read from the bytes. MIT canonical (`56959050891f` @ 1,020 B) is **15 of 24 = 62.5 %** — the mode by **5.0×** over the
+  runner-up.** Raw sizes **1,065–1,237 B**, holders **2018–2026**, one file with no title line, one with a
+  bilingual appendix. 🔑 **Fifth out-of-sample confirmation of the canonical-MIT grant identity.**
+- **MIT title spellings, probed as a SET** (pass 67 nomination 4, paid): `MIT License` **13**,
+  `The MIT License (MIT)` **1**, *no title line* **1**, title-and-copyright-on-one-line **1**.
+  🔑 **Two of the four known spellings appear ZERO times. A title allow-list is the wrong instrument.**
+- **`NOASSERTION` has now failed to predict the law 20 of 20 times in this KB**, with four new resolutions
+  this pass: a hyperlink, an empty grant that names MIT, an abridged ISC, and a de-appendixed Apache-2.0.
+
 ## 2026-12-27 — pass 67: the token that misses the flagship by 64×, and a committed instrument that rejects canonical MIT for want of a year
 
 **Plane:** the extended-warranty / service-contract plane. **Noise series #236–#245.** Every repo **LIVE** by

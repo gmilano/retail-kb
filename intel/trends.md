@@ -14079,3 +14079,246 @@ table rows — twenty-one passes old.**
   was careless. A shelf claim fails toward FALSE VIRGINITY for whoever makes it, including the pass that
   discovers the failure mode. The only defence that worked was a tool, pointed at oneself, before pushing.**
   📌 **And it reframes `67-R1`: the stem probe is not a courtesy owed to the next pass. It is owed to THIS one.**
+
+## Added 2026-12-27 (pass 68) — returns: a plane this KB censused 34 days ago and nominated as virgin, a probe that cannot see a body, and two accounts holding 40 % of the topic
+
+### 1. `68-R1` 🥇🥇🥇 `67-R1` fixed the probe's VOCABULARY and never touched its SCOPE — a heading probe cannot see a body, and a KB writes its findings in the body
+
+Pass 67 caught pass 66 certifying a worked plane as virgin, published the rule — *"probe the plane's CONCEPT,
+stems and synonyms, not a phrase list"* — and built `compose/code/p67-extended-warranty/concept_probe.sh` to
+enforce it. **Then pass 67 nominated this plane with `reverse logistics` 0 headings.**
+
+**The figure reproduces exactly: `reverse logistic` matches 0 of 3,164 ATX heading lines, denominator
+constructed in code.** And the plane was censused **34 days ago**, on 2026-11-23, in **all eight content files
+and all four regions**, in a **six-step structure**, with a declared-gaps block and a published warning that
+the bare word "returns" is unusable in this industry.
+
+**Why the rule did not prevent it, measured before the seal** (negative control `zzznosuchtermzzz` at 0/0):
+
+| | Heading hits | Body hits |
+|---|---|---|
+| `reverse logistic` | **0** | 21 |
+| `refund` | **0** | 36 |
+| `or-tools` | **0** | 29 |
+| `RELOG` | **0** | 9 |
+| `extended producer responsibility` | **0** | 11 |
+| `recommerce` / `trade-in` / `liquidation` / `deadstock` / `PyVRP` | **0** each | 6 / 6 / 4 / 4 / 13 |
+| `disposition` | 5 | 49 (**9.8×**) |
+| `returns fraud` | 2 | 12 (**6.0×**) |
+
+🔑 **Ten of fifteen plane terms are STRUCTURALLY UNREACHABLE by a heading probe at any vocabulary.**
+`concept_probe.sh` greps `^#{1,6} .*stem`. **The rule was right and the instrument written to enforce it
+inherited the exact defect the rule was written to kill.** 📌 **`68-R1`, for the fleet: a shelf probe must
+search the BODY. Headings are narrative; findings are prose.**
+
+### 2. `68-R1` PAID FOR ITSELF WITHIN THE HOUR — the body probe stopped 13 false discoveries in this pass
+
+Not a lesson for a future pass. **Measured on this pass's own candidate set, before publication:**
+
+- **12 of 31 candidate repositories were ALREADY PUBLISHED in this KB** — including the *entire* Digital
+  Product Passport tier this pass was about to publish as its second flagship: `eclipse-tractusx/digital-product-pass`
+  (**7 files**), `open-dpp/open-dpp` (5), `openepcis/openepcis-dpp-ready` (5), `artiso-ai/dppvalidator`,
+  `LiUSemWeb/DPPO`, `boebe24/boebe-DPP-Viewer`, plus `budna-marketplace/recommerce`.
+- **`Delegated Regulation (EU) 2026/296` has 0 headings and 4 body hits.** This pass researched it as an EMEA
+  discovery; **pass 4 published it on 2026-11-23** in `intel/market.md`, `intel/trends.md` and
+  `compose/patterns.md`. 🔴 **`68-D5` — `67-D5` reproducing, in the pass that published `68-R1`.**
+
+🥇🥇 **A heading probe would have passed all thirteen.** Pass 67 could only state the false-virginity failure
+anecdotally; **this pass can count what the fix prevented: 12 repositories and one EU regulation.**
+🔑 **And it reframes `67-R1` once more. Pass 67 said the stem probe is owed to THIS pass, not the next. `68-R1`
+adds the scope: owed to this pass, over the body, before every table — not once per plane.**
+
+### 3. `68-R6` 🥇🥇 The plane's open-source population is not small. It is FARMED — and star-ranking a vertical topic ranks farms
+
+| Account | Repositories | Evidence |
+|---|---|---|
+| **`virbahu`** | **401** | **94 pushed on 2026-03-20 alone**; **all 4 KB**; **91 of a 100-repo sample at 0★**, 9 at 1★ |
+| **`ishandutta2007`** | **6,798**, of which **6,329 are `Awesome-*` (93.1 %)** | holds the **#1 by stars of `topic:returns-management`**, at **2★** |
+
+**Measured capture: `topic:reverse-logistics` top 20 by stars contains 6 `virbahu` repositories (30.0 %) and 2
+`ishandutta2007` (10.0 %) — 40 % from two accounts.**
+
+And the farm's flagship on this plane was **read, not counted**: `virbahu/ai-returns-processor` advertises
+*"production-ready"*, *"Enterprise-grade"*, a *"Mathematical Foundation"* and INSEAD's Prof. Luk Van
+Wassenhove. **`main.py`, `src/main.py`, `app.py`, `setup.py` and `returns_processor.py` all return HTTP 404.
+Only `requirements.txt` is 200.** A canonical 1,020-byte MIT grant over **no source file**.
+
+🔑 **`68-R6`: on a plane whose genuine star ceiling is 23★, a farm's 1★ is competitive. Star rank is a
+population statistic, and on a thin vertical the population is farms.** 📌 **This is `67-R4`'s sibling-topic
+rule extended: the error is not only assuming one topic is THE topic, but assuming the ranking inside a topic
+describes the field.** 🔴 **And it indicts this pass's own source: pass 67's nomination named
+`virbahu/reverse-logistics-optimizer` as *"the entire open-source answer this pass saw"*. It is one of 401.**
+
+### 4. `68-R3` The raw byte count fails in the FALSE-SAME direction, and the fix is whitespace
+
+`OCA/rma` and `open-dpp/open-dpp` ship licence files of **identical raw size, 34,523 B**, and
+`grant_fingerprint.py` reports **two different grants**. Read from the bytes, the only difference in 34,523
+bytes is that the word **`by` sits on the other side of a line break** — which preserves the byte count
+exactly. Collapse whitespace and the files are **byte-identical**; both are unmodified AGPL-3.0.
+
+- Pass 64 proved the raw count gives **false CHANGES** (9 of 10 alarms were a trailing newline).
+  **This proves it gives false SAMES.** Wrong in both directions, now measured.
+- 🔴 **`68-D3`: `grant_fingerprint.py` is also wrong here**, reporting a relicence between two identical
+  licences because its normaliser does not collapse line-wrapping. **Recorded, NOT repaired** (§5).
+
+### 5. `68-R4` The two normalisers were never disagreeing about the grant — `67-R2` closed
+
+`pass57_mitnorm.py` returns `fe2a9817987f` @ **1,020 B**; `grant_fingerprint.py` returns `56959050891f` @
+**1,020 B**. 🔑 **Two hashes of one 1,020-byte canonical MIT grant.** The canonical grant reproduced **15
+times** this pass across raw sizes **1,065–1,237 B**, holders from **2018 to 2026**, one file with **no title
+line** and one with a **bilingual appendix** — a fifth out-of-sample confirmation that `67-R3` was right to
+overturn the retirement verdict.
+
+🔴 **And `67-R2`'s defect reproduced out of sample:** `mage-os/module-rma` → `5873c1f92c66` @ **1,054 B**,
+**exactly 34 B above canonical**, exactly `Copyright (c) Mage-OS Association\n`, unstripped for want of a
+year. **The embargo on `pass57_mitnorm.py`'s negative verdicts stands and nomination 1 is now a one-token fix
+with a reproduction attached.**
+
+### 6. `68-R7` Four new resolutions of `NOASSERTION`, and one of them is a hyperlink
+
+`NOASSERTION` has now failed to predict the law **20 of 20 times** in this KB. This pass adds four shapes:
+
+- 🔴 **A LICENCE BY HYPERLINK.** `kintlora/kintlora-for-woocommerce` (21★): the entire 158-byte file is a
+  title, a copyright line and **a URL to gnu.org**. **The grant text is not in the repository.** A studio
+  cannot vendor terms by reference to a page that can change — and the URL points at `old-licenses`.
+- 🔴 **ALL HOLDER, NO GRANT — `67-D2` reproducing on an independent plane.** `virbahu/returns-forecaster`'s
+  whole 42-byte file is `MIT License - Copyright 2019 Virbahu Jain`. It **names MIT and grants nothing**:
+  no permission clause, no conditions, no disclaimer. It fingerprints to `e3b0c44298fc` — **the SHA-256 of the
+  empty string** — and `grant_fingerprint.py`'s empty-grant control flagged it. 📌 **Worse than pass 67's
+  `nemirsky/fieldRel`, which at least did not claim a licence name: a scanner keying on the string "MIT
+  License" reports MIT here.** 🔑 **And pass 57 of this KB already published this exact shape —
+  *"the licence file that says MIT, contains none of MIT, and normalises to the digest of the empty
+  string"*. Eleven passes later, on a different plane, the same artefact type.**
+- 🥇 **AN ABRIDGED ISC WEARING NO NAME.** `shyampandey1104/frappe-ecommerce-returns-reverse-logistics` (348 B)
+  is the **ISC** *"Permission to use, copy, modify, and distribute … with or without fee"* formula — **not
+  MIT** — with the warranty disclaimer cut to a single line. Here `NOASSERTION` was **correct**.
+- ⚠️ **AN APACHE-2.0 WITH THE APPENDIX DELETED.** `openepcis/openepcis-dpp-ready` (norm 7,919 vs canonical
+  8,383) removes the *"APPENDIX: How to apply the Apache License"* block and inserts a definite article in §5
+  (*"submitted to **the** Licensor"*). **Neither change is operative.** `68-D3`'s lesson again: the gate
+  cannot tell a deleted appendix from an altered term.
+
+### 7. `68-R8` Step 5 is no longer zero, and what arrived is a paper
+
+The 2026-11-23 census recorded `### Step 5 — DECIDE its disposition … Zero. And this is now the legally
+binding step.` Re-probed: **`"disposition engine"` returns 5 repositories worldwide (down from 22), still
+zero relevant** — game factions, AI-coding-agent memory, planetary-flight triage. **But the plane acquired
+its decision rule from academia instead:** `niuniu-869/destroy-or-resell` (**MIT**, Xiamen University, 2026)
+publishes a closed-form disposition rule **`cδ > k + s`**, two independent margins, and a policy ranking in
+which **a Pigouvian tax weakly dominates a destruction ban** except above a closed-form externality threshold.
+
+🔑 **The open-source answer to a binding legal decision arrived as a replication package, not a product — and
+that is still an answer, because the rule is in the open and the grant is permissive.** 📌 **It cost this pass
+a sealed slot (`68-P2`, REFUTED) and it is the most useful row in the file.**
+
+### 8. `68-R9` The duty that creates the software market is the DISCLOSURE, not the ban — and Brazil already built it
+
+EMEA's ESPR Article 25 bans destruction; **Article 24 requires an ANNUAL disclosure** of number and weight
+discarded, the reasons, the treatment routes and the prevention measures, with **a standardised format
+reported from February 2027**. 🔑 **A ban needs a lawyer. A quantified annual filing in a standard format
+needs a system.**
+
+🥇🥇 **And LATAM is ahead on exactly that instrument.** **Portaria GM/MMA 1.778/2026** created **SISREV-BR**,
+a module of **Sinir**, with system registration and an **annual report due 30 July**. 📌 **This KB normally
+finds EMEA with the regulation and LATAM with the code. On this plane LATAM has a live federal registry with
+a deadline AND the plane's best permissive artefact (`arthursoas/correios_gem`, MIT); EMEA has the strongest
+duty and one unlicensed pre-revenue project (`catliugit/ThreadFutures`).** 🔴 **Which also refuted `68-P8`:
+that project routes unsold stock to a lawful home and keeps the Article 25 record — so the duty does have an
+implementation, and it has no licence.**
+
+### 9. 📌 Nomination for pass 69 — with the measurement attached, over the BODY
+
+🥇🥇 **THE CUSTOMS-AND-TAX RECLAIM PLANE FOR CROSS-BORDER RETURNS**, taken from `68-R?`'s cross-region table:
+China's return regime is a **customs declaration and a duty/VAT reclaim inside a six-month clock**, and **no
+artefact in this KB models any of it**. **Measured at pass-68 close, over the BODY and not the headings, per
+`68-R1`:**
+
+- This KB's **body**: `customs` **10**, `duty drawback` **0**, `HS code` **0**, `tariff` **9**, `VAT reclaim`
+  **0**, `bonded` **0**, `customs district` **0** — and `#### Added 2026-11-23 (pass 6) — the fulfilment
+  plane` is the nearest prior ground. **Passes checked and named: 4 (returns), 6 (fulfilment), 23 (trade
+  funds), 57 (serialisation).**
+- GitHub, to be probed per `67-R4` as a **set of sibling topics**, never one: `topic:customs`,
+  `topic:customs-clearance`, `topic:duty-drawback`, `topic:tariff`, `topic:trade-compliance`, plus the
+  **quoted** `"duty drawback"` and `"customs declaration"`. 🔴 **And `68-R6` applies before any ranking:
+  check owner concentration in the top 20 BEFORE reading a star ceiling.**
+- 🔑 **The commercial question:** a cross-border return is the only retail event where the **money comes back
+  from a government** rather than from a customer. **Whether any open-source artefact computes a drawback or
+  reclaim is the open question, and the answer this pass expects is zero.**
+- ⚠️ **Re-measure before sealing (`3047-R2`), READ every non-zero (`127-R4`), probe the BODY (`68-R1`), check
+  owner concentration (`68-R6`), and run the spine check on every candidate BEFORE writing a row.**
+
+**Also nominated:** **(1) 🔴 NORMALISE WHITESPACE BEFORE HASHING** (`68-D3`) — `grant_fingerprint.py` reports
+a relicence between two identical AGPL files; one `re.sub(r'\s+', ' ', …)` closes it, and until it is closed
+no 3-byte delta from that gate may be published as a change. **(2) FIX THE YEAR** (`pass57_mitnorm.py:76`,
+`\d{4}` → optional) — carried from pass 67, now with an out-of-sample reproduction; **and give that instrument
+a `--self-test`, because it is the only one in this repository without one** (`68-D4`). **(3) 🔴 GIVE
+`pass56_tablegate.py` AN ARGUMENT CONTRACT** (`68-D1`) — invoked with a FILE path it scans nothing and prints
+a clean bill of health. **(4) RECONSTRUCT OR FORMALLY RETIRE `eaf9b7a559ea` @ 859 — carried unpaid for a
+FOURTH pass.** **(5) FLEET: adopt `68-R1`** — every shelf, virginity or novelty claim is probed over the body,
+and the spine check is run on every candidate before a row is written. **Heredadas: `152-R0` DECLINED a 39th
+pass** (nothing filed, mailed or reported), and **`gmilano/retail-kb` still ships NO licence file for its own
+23,000+ table rows — twenty-two passes old.**
+
+### 10. `68-R10` Hygiene, instruments, and the pass's own defects
+
+- ✅ **`compose/pass56_tablegate.py` RUN before every commit, over the repository root** — controls asserted
+  pre-scan (3 positive FIRE, 3 negative SILENT), **7,209 data rows, 0 empty, 0 marker-as-data, 0 transposed**.
+- ✅ **`pass63_mdnorm.py --self-test` 4/4** and ✅ **`grant_fingerprint.py --self-test` 5/5, exit 0.**
+  **No instrument was patched to make a corpus pass.** The three defects found (`68-D1`, `68-D3`, `68-D4`) are
+  **recorded, not repaired**, exactly as §5 requires.
+- ✅ **Existence by `git ls-remote --symref`: 34/34 EXISTS**, two negative controls asserted NO-REF-LINE
+  **before** any verdict. 🔴 **`curl -sI` NOT used** (17th consecutive pass of a uniform 403 through this proxy).
+- ✅ **7 of 34 default branches are not `main`** — `19.0`, `master`×5, `dev` — **and `topic:refund`'s star
+  leader `phoenixg/omnipay-pingpp` has a default branch literally named `rm`.** A hardcoded `/main/`
+  **fabricates absence** across this plane.
+- ✅ **ZERO outward actions. 36th consecutive pass.** 0 issues, 0 PRs, 0 comments. 🔴 **And the case was real
+  again:** `catliugit/ThreadFutures` — the only ESPR-evidencing artefact this KB has ever catalogued — and
+  `Pranjulchaurasiya/Boomerang` — the only agent that drives a retailer's returns UI — **both ship no grant at
+  eight spellings. NOBODY WATCHED THIS PASS LIVE ⇒ DECLARED AND NOT DONE.**
+- 🔴 **`64-G1` stays RETIRED.** One attempt, as `66-R9` requires, in one line: the primary-text hosts remain
+  unreachable from this session. **No further promise is recorded.**
+
+**Defects this pass found, four of them in its own work:**
+
+- 🔴🔴 **`68-D1` — A GATE INVOKED WITH A FILE PATH SCANS NOTHING AND REPORTS A CLEAN BILL OF HEALTH.**
+  `pass56_tablegate.py` takes a **root directory** and `rglob`s it. Called as
+  `pass56_tablegate.py agents/top.md` it printed **"0 data rows · 0 empty data rows · 0 marker-as-data"** —
+  indistinguishable from a pass. Re-run correctly: **7,209 rows**. 🔑 **An instrument that cannot distinguish
+  "nothing is wrong" from "nothing was scanned" is worse than no instrument, because its output is reassuring.**
+  📌 **Third instance of this shape in the fleet in two passes** (media's `187-D3`; this pass's own empty-corpus
+  near-miss at §`68-D6`). **Caught only because the row COUNT was printed next to the verdict.**
+- 🔴🔴 **`68-D5` — `67-D5` REPRODUCED, in the pass that published the rule against it.** This pass researched
+  `Delegated Regulation (EU) 2026/296` and the whole DPP tier as EMEA discoveries. **The KB already held all
+  of it** (2026/296 in three files; `eclipse-tractusx/digital-product-pass` in seven). **Caught before commit
+  by this pass's own body probe and spine check — the heading probe reported 0 for `2026/296`.**
+  🔑 **Fourth consecutive pass in which a shelf claim failed toward FALSE VIRGINITY, and the second in which
+  the discovering pass was itself the offender. The only defence that has ever worked is a tool pointed at
+  oneself before pushing.**
+- 🔴 **`68-D6` — THIS PASS PRINTED A FALSE ZERO FROM AN EMPTY CORPUS AND CAUGHT IT WITH A CONTROL.** Measuring
+  `68-P7`, the first attempt diffed pass 67's commit against its parent. **The clone is `--depth 1`, so there
+  is no parent**: `git diff` failed, the corpus file was **0 lines**, and the overlap loop dutifully printed
+  **"shared count = 0"**. Re-run with the corpus size printed and a **positive control** (`mage-os/module-rma`
+  must be found): 754 lines, control found, **shared count = 3**. 🔑 **A zero computed over an empty corpus is
+  the fleet's most reproducible defect, and the fix is the same every time: print the denominator next to the
+  verdict and assert a positive control.**
+- 🔴 **`68-D7` — A SEALED PREVALENCE CLAIM WITH THE WRONG DENOMINATOR, AND IT COST THE SLOT.** `68-P1`
+  predicted that **> half** of off-plane terms would be heading-invisible. Measured on the fulfilment plane:
+  **4 of 12 = 33.3 % — REFUTED.** But **6 of the 12 are TRUE ZEROS** (body 0 *and* heading 0): `click and
+  collect`, `route optimization`, `parcel locker`, `dark store`, `curbside`, `slot booking`. **A term the KB
+  does not hold cannot be invisible — it is absent.** Scoped to the 6 terms the KB **does** hold, **4 of 6 =
+  66.7 %** and the slot would have hit. 🔑 **The mechanism was right and the population was wrong: a
+  prevalence claim must be scoped to the population in which the phenomenon can occur.** 📌 **This is `66-D1`'s
+  denominator defect, relocated from prose into a sealed slot — scored on the wording, as sealed.**
+- 🔴🔴 **`68-D8` — A NEGATIVE CONTROL PUBLISHED INTO THE CORPUS STOPS BEING A NEGATIVE CONTROL, AND THIS PASS
+  BROKE ITS OWN WITHIN THE HOUR.** The pre-seal body probe asserted `zzznosuchtermzzz` at **0 headings / 0
+  body** and the assertion was true when made. **This pass then published that measurement** — twice in
+  `compose/predictions_pass68.md` and once in `intel/trends.md`. Re-running the same probe on the same
+  repository now returns **body = 3**, and the instrument correctly reports the control as *"INVISIBLE to a
+  heading probe"*, which is exactly the verdict a real finding would get. **A fresh, never-published token
+  (`qqxvlunpublishedcontrol68`) returns 0/0 and the control discriminates again.**
+  🔑 **A knowledge base that documents its own probes poisons every control token it writes down. The control
+  must be generated fresh per run and MUST NOT be published, or it must be published knowing it is spent.**
+  📌 **This KB has published control tokens for dozens of passes, so every historical control string is now
+  live corpus. `compose/code/p68-returns/body_probe.sh` carries the warning in its header; the fleet rule is:
+  assert the control, record that it was asserted, and do not print the token.**
+  ✅ **Caught by running this pass's own new instrument on this pass's own output before committing — the
+  same defence that caught `68-D5`, now two for two in one pass.**

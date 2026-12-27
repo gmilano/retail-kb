@@ -10,6 +10,62 @@ updated: 2026-12-27
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+## 2026-12-27 — pass 68: the plane this KB censused 34 days ago and then nominated as virgin, and an agent layer aimed at the retailer
+
+**Plane:** the returns / reverse-logistics plane. **Noise series #246–#255.** Existence by
+`git ls-remote --symref` (**34/34 EXISTS**, two negative controls NO-REF-LINE, asserted first); every licence
+**read from the bytes** on the **measured** `default_branch`.
+
+🔴🔴🔴 **THIS IS A RE-CENSUS.** Pass 67 nominated this plane as never censused, on a true measurement
+(`reverse logistics` = **0 of 3,164 headings**). The plane was censused on **2026-11-23 across all eight
+content files and all four regions**, in six steps. **The heading probe cannot see a body: 10 of 15 plane
+terms return 0 headings and non-zero body.** See `intel/trends.md` pass 68 §1–2.
+
+| Agent / skill | Repo | Licence (bytes) | ★ | Note |
+|---|---|---|---|---|
+| Refund Anything | [paveldevyatov/refund-anything-ai-prompt](https://github.com/paveldevyatov/refund-anything-ai-prompt) | **MIT** (1,071 B → 1,020) | 108 | 🥇 The plane's agent star leader, and it works **for the consumer against the retailer**. |
+| Refund abuse defence | [argus-sight/refund-swatter-lite](https://github.com/argus-sight/refund-swatter-lite) | **Apache-2.0** (10,418 B → 8,383) | 172 | ⚠️ **App-store refunds, not merchandise** — the boundary, not an on-plane row. |
+| Boomerang | [Pranjulchaurasiya/Boomerang](https://github.com/Pranjulchaurasiya/Boomerang) | 🔴 **NO GRANT** at 8 spellings | 1 | The only agent that drives a retailer's returns UI, and nobody may reuse it. |
+| Thread Futures | [catliugit/ThreadFutures](https://github.com/catliugit/ThreadFutures) | 🔴 **NO GRANT** at 8 spellings | 0 | 🥇 The only ESPR Article 25 evidencing artefact in this KB. Predecessor ships a Claude tool-use agent + 12 tests. |
+| Zero-touch RMA | [abdulrehman-symidic/ecommerce-returns-automation](https://github.com/abdulrehman-symidic/ecommerce-returns-automation) | **MIT** (1,079 B → 1,020) | 1 | The retailer-side counterpart to Refund Anything, at 1/108th the stars. |
+| NaN-EcoNet | [chinhanxt/NaN-EcoNet](https://github.com/chinhanxt/NaN-EcoNet) | **Apache-2.0** (11,386 B → 8,383) | 9 | Agentic waste logistics — post-consumer, not post-sale. |
+| AliExpress order-history MCP | [maxwellmezadre/aliexpress-mcp](https://github.com/maxwellmezadre/aliexpress-mcp) | **MIT** (1,072 B → 1,020) | 2 | 🌎 Written in Portuguese. The data access a returns agent needs, shipped without the agent. |
+| AI Returns Processor | [virbahu/ai-returns-processor](https://github.com/virbahu/ai-returns-processor) | **MIT** (1,069 B → 1,020) | 1 | 🔴🔴 *"Production-ready", "Enterprise-grade"*, cites INSEAD — and `main.py`, `app.py`, `setup.py`, `src/main.py` are all **HTTP 404**. A canonical MIT grant over no source file. |
+
+📌 **`budna-marketplace/recommerce` (MIT, 17★) was surfaced by the spine check and NOT published as new — it
+has been in `agents/top.md` since an earlier pass.**
+
+### Noise series #246–#255 — ten off-plane populations, every non-zero read per `127-R4`
+
+- **#246 — 🥇 `topic:returns` IS FINANCIAL PORTFOLIO RETURNS.** 162 results; **#1 is `fmilthaler/FinQuant`
+  (1,858★, MIT)**, a portfolio optimiser. The 2026-11-23 census warned the bare word is unusable in this
+  industry on the *phrase* channel; **this confirms it on the TOPIC channel**, which nobody had probed.
+- **#247 — RMA as RATE-MONOTONIC ANALYSIS.** `topic:rma`'s #1 by stars is **`QuantumLeaps/Super-Simple-Tasker`
+  (258★, MIT)**, an ARM RTOS. **11× the genuine domain ceiling of 23★.**
+- **#248 — RMA as REMOTE MEMORY ACCESS.** #2 is **`ROCm/iris` (210★, MIT)**, AMD's multi-GPU Triton framework.
+  **Noise #238/#239 of pass 67 reproduce exactly, from an independent probe.**
+- **#249 — the APP-STORE REFUND population.** `topic:refund` → `argus-sight/refund-swatter-lite` (172★,
+  Apache-2.0) and `seth-shi/apple-refund-assistant` (47★, Apache-2.0): real refund software, **wrong refund**.
+- **#250 — the PAYMENT-GATEWAY DRIVER population, with a branch trap.** `topic:refund`'s #1 is
+  **`phoenixg/omnipay-pingpp` (243★, MIT)** — and its **default branch is literally `rm`**. A hardcoded
+  `/main/` returns a false absence on the plane's largest refund repo.
+- **#251 — 🌎 `devoluciones`/`devoluções` IS LIBRARY LENDING.** 896 and 761 results; the top 8 of both are
+  **biblioteca** systems for *empréstimos e devoluções*. 🔑 **The ambiguity of "returns" is NOT an artefact of
+  English — it reproduces in Spanish and Portuguese, against the same collision (book lending).**
+- **#252 — the GAME-FACTION population.** `"disposition engine"` → **5 worldwide**: `d1sco/cosfaction`
+  (faction disposition for multiplayer games), `DanskyModZ/titans-disposition` (AI-coding-agent memory),
+  `jameso107/JPL-hackathon` (planetary-flight anomaly triage). **Zero retail, down from 22 on 2026-11-23.**
+- **#253 — the SOLAR-PV / URBAN-CADASTRE population.** `topic:circular-economy` returns **457** — the largest
+  count on any probe this pass — topped by `pogopaule/awesome-sustainability-jobs` (516★, a **jobs list**) and
+  `NatLabRockies/PV_ICE` (46★, photovoltaics). **The biggest adjacent corpus is not retail at all.**
+- **#254 — 🔴 THE `virbahu` FARM.** **401 repositories**, **94 pushed on 2026-03-20 alone**, **all 4 KB**,
+  **91 of a 100-repo sample at 0★**. It holds **6 of `topic:reverse-logistics`'s top 20 by stars (30.0 %)** —
+  and pass 67's nomination named one of them as *"the entire open-source answer"*.
+- **#255 — 🔴🔴 THE `ishandutta2007` AWESOME FARM, the largest this KB has measured.** **6,798 repositories, of
+  which 6,329 are named `Awesome-*` (93.1 %)**. It owns the **#1 by stars of `topic:returns-management`**, at
+  **2★**. 🔑 **With #254: two accounts hold 40 % of the most specific topic's top 20, because on a plane whose
+  genuine ceiling is 23★ a farm's 1★ is competitive.**
+
 ## 2026-12-27 — pass 67: the plane this KB censused 21 passes ago and then called empty, and the agent layer that models human approval but carries no licence
 
 **Plane:** the extended-warranty / service-contract plane. **Noise series #236–#245.** Existence

@@ -6595,3 +6595,95 @@ a Spanish .NET warranty app (2026), a reverse-logistics optimiser (2026) and a *
 **whose licence file has no title line**, across raw sizes **1,065–1,092 B**. 🔑 **A constant that survives a
 plane change, an eight-year age gap, four holders and a missing title is a grant identity. It should not have
 been retired, and the 56 rows that depend on it stand.**
+
+## Pass 68 (2026-12-27) — foundations for the returns plane, re-censused 34 days on, and the probe that could not see its own KB
+
+**Noise series #246–#255.** Every repo **LIVE** by `git ls-remote --symref`; every licence **read from the
+bytes** on the **measured** `default_branch`.
+
+🔴🔴🔴 **THIS SECTION IS A RE-CENSUS, NOT A CENSUS, AND THE PASS THAT NOMINATED IT DID NOT KNOW THAT.**
+Pass 67 §9 nominated this plane as *"the physical half of after-sales that this pass kept touching and never
+censused"*, having measured **`reverse logistics` 0 headings**. The figure is exactly right. **The inference
+is wrong**: `## Added 2026-11-23 — the returns & recovery plane (the reverse flow), in six steps` sits in
+**this very file**, with six step headings, a declared-gaps block, `ANL-CEEESA/RELOG`, the whole VRP tier
+(`or-tools`, `PyVRP`, `jsprit`, `vroom`, `valhalla`, `osrm`), and a published warning that *"the bare word
+returns is unusable in this industry"*. See `intel/trends.md` pass 68 §1 for the measurement.
+
+### The layer, re-read — what has and has not moved since 2026-11-23
+
+| Layer | Repo | Licence (read from bytes) | ★ | Branch | Status against the 2026-11-23 census |
+|---|---|---|---|---|---|
+| **Authorise (ERP-native)** | [OCA/rma](https://github.com/OCA/rma) | **AGPL-3.0** (34,523 B → norm 28,312 / `22331a444a84`) | 96 | **`19.0`** | 📌 **Already in this KB.** Still the plane's domain-specific star leader, and still copyleft. |
+| **Authorise (permissive)** | [mage-os/module-rma](https://github.com/mage-os/module-rma) | **MIT** (1,071 B → canonical 1,020 B) | 23 | `main` | 📌 **Already in this KB.** Still the only credible permissive standalone RMA. |
+| **Authorise (self-service)** | [auroraextensions/simplereturns](https://github.com/auroraextensions/simplereturns) | **MIT** (1,092 B → canonical 1,020 B) | 22 | **`master`** | 📌 **Already in this KB**, and shared with pass 67's plane. ⚠️ **Its licence file has NO TITLE LINE** — it opens `Copyright (C) 2018 Aurora Extensions` — and still normalises to canonical MIT. |
+| **Authorise (storefront plugin)** | [kintlora/kintlora-for-woocommerce](https://github.com/kintlora/kintlora-for-woocommerce) | 🔴 **GPL-2.0 BY HYPERLINK** — the entire 158-byte file is a title, a copyright line and a URL (norm **58 B** / `1946f404a9ea`) | 21 | `main` | 🆕 **New to this KB.** The best-starred WooCommerce returns portal, and **the grant text is not in the repository** — see `68-D2`. |
+| **Authorise (Frappe/ERPNext)** | [shyampandey1104/frappe-ecommerce-returns-reverse-logistics](https://github.com/shyampandey1104/frappe-ecommerce-returns-reverse-logistics) | 🔴 **ABRIDGED ISC, not MIT** (348 B → norm 280 / `4e06cda3e84e`) | 1 | `main` | 🆕 **New to this KB.** RMA + RTO analytics on Frappe. The grant is the **ISC** *"with or without fee"* formula with the warranty disclaimer cut to a single line. |
+| **Authorise (Magento, no grant)** | [magetop/magento2-rma-system](https://github.com/magetop/magento2-rma-system) | 🔴 **NO GRANT FILE at eight spellings** | 4 | **`master`** | 🆕 **New to this KB.** |
+| **Authorise (standalone portal)** | [KeyvanAghaie/Return-Merchandise-Authorization-Portal](https://github.com/KeyvanAghaie/Return-Merchandise-Authorization-Portal) | 🔴 **NO GRANT FILE at eight spellings** | 1 | `main` | 🆕 **New to this KB.** Four-role RBAC RMA portal — the only artefact modelling supplier *and* support roles. |
+| **Decide (Step 5) — the disposition rule** | [niuniu-869/destroy-or-resell](https://github.com/niuniu-869/destroy-or-resell) | **MIT** (1,069 B → canonical 1,020 B) | 0 | `main` | 🥇🆕 **THE 2026-11-23 CENSUS RECORDED STEP 5 AS "ZERO". IT IS NO LONGER ZERO.** Replication package for *"Destroy or Resell? Product Returns, Disposition Choice, and the Economics of Destruction Bans"* (Shengmiao Bi, Xiamen University, 2026): a closed-form disposition rule **`cδ > k + s`**, two independent margins, and a policy ranking in which **a Pigouvian tax weakly dominates a destruction ban** except above a closed-form externality threshold. **Research apparatus, not a product — but the rule is in the open and it is MIT.** |
+| **Move (LATAM freight)** | [arthursoas/correios_gem](https://github.com/arthursoas/correios_gem) | **MIT** (1,070 B → canonical 1,020 B) | 10 | **`master`** | 🥇🆕 **New to this KB, and the best LATAM artefact on the plane.** Ruby client for the **Correios** APIs (SIGEP included) — Brazil's reverse flow runs on the postal operator, and this is the permissive way into it. |
+| **Move (domain optimiser)** | [ANL-CEEESA/RELOG](https://github.com/ANL-CEEESA/RELOG) | 🔴 **NO GRANT FILE** | 11 | **`master`** | 📌 **Already in this KB since 2026-11-23**, where it is described as *"the only domain-specific reverse-logistics optimiser that exists"*. **Pass 67's nomination did not know this and named a 1★ farm repo instead.** |
+
+**Ten rows: four already in this KB, six new, every grant read from the bytes.**
+
+### `68-R3` — the raw byte count fails in the FALSE-SAME direction, and one line-break proves it
+
+Pass 64 retired the raw byte count as a relicence detector because it produced **9 false alarms out of 10**.
+This pass measures the other failure. **`OCA/rma` and `open-dpp/open-dpp` have licence files of
+IDENTICAL raw size — 34,523 bytes each — and `grant_fingerprint.py` reports two different grants**
+(`22331a444a84` @ 28,312 vs `a36ebfd50559` @ 28,315).
+
+Read from the bytes, the **only** difference in 34,523 bytes is where one line breaks:
+
+```
+OCA/rma      ... as published by\n    the Free Software Foundation, either version 3 ...
+open-dpp     ... as published\n    by the Free Software Foundation, either version 3 ...
+```
+
+**The word `by` moved across a newline. Moving a word across a line break preserves the total byte count
+exactly**, which is why the raw sizes match to the byte. Collapse whitespace and the two files are
+**byte-identical**: both are unmodified AGPL-3.0.
+
+- 🔴 **The raw count says SAME where the files differ.** Pass 64 proved it says CHANGED where they do not.
+  **It is now measured wrong in both directions, and this is the cleaner demonstration.**
+- 🔴 **`68-D3` — and `grant_fingerprint.py` is wrong here too, in the opposite direction.** It reports a
+  grant CHANGE between two identical licences because its normaliser does not collapse line-wrapping.
+  **Recorded, NOT repaired** (method obligation §5). A studio must not treat its 3-byte delta as a relicence.
+- 🔑 **The lesson is the instrument's, not the corpus's: a licence normaliser must normalise WHITESPACE
+  before it hashes, or reflowing a paragraph reads as changing the law.**
+
+### `68-R4` — the two normalisers were never disagreeing about the grant, and this closes `67-R2`
+
+Pass 66 blocked the fleet until `pass57_mitnorm.py` and `grant_fingerprint.py` agreed; pass 67 found the
+cause (`pass57_mitnorm.py:76` requires `\d{4}`) and left the embargo standing. Run over this plane's
+MIT-family files, **both instruments return the same normalised length, 1,020 B, and different digests**:
+`fe2a9817987f` (mitnorm) and `56959050891f` (grant_fingerprint) **are two hashes of one 1,020-byte canonical
+MIT grant.**
+
+- ✅ **The canonical MIT grant reproduced 15 times this pass**, across raw sizes **1,065–1,237 B**, holders from
+  **2018 to 2026**, one file with **no title line** and one with a **bilingual appendix**. 🔑 **`67-R3`'s
+  overturning of the retirement verdict is confirmed a fifth time, by the other instrument.**
+- 🔴 **`67-R2`'s defect reproduced out of sample:** `mage-os/module-rma` returns `5873c1f92c66` @ **1,054 B**
+  from `pass57_mitnorm.py` — **exactly 34 B above canonical**, which is exactly
+  `Copyright (c) Mage-OS Association\n`, unstripped because it carries **no year**. `grant_fingerprint.py`
+  resolves the same file to canonical. **The embargo on `pass57_mitnorm.py`'s negative verdicts stands.**
+- 🔴 **`68-D4` — and the embargoed instrument is the only one in this repository with NO self-test.**
+  `grep -n 'self.test' compose/pass57_mitnorm.py` returns **nothing**; `pass63_mdnorm.py` passes **4/4** and
+  `grant_fingerprint.py` **5/5**. 🔑 **The one instrument that shipped a verdict-changing bug for eleven
+  passes is the one instrument that could never be asked whether it worked.**
+
+### `68-R5` — the four MIT title spellings, probed as a set (pass 67 nomination 4, PAID)
+
+Over the **16 MIT-family files** read this pass:
+
+| Title line, as written | Count | Share |
+|---|---|---|
+| `MIT License` | 13 | 81.2 % |
+| `The MIT License (MIT)` | 1 | 6.2 % |
+| *(no title line at all)* — `auroraextensions/simplereturns` | 1 | 6.2 % |
+| `MIT License - Copyright 2019 …` *(title and copyright on one line)* | 1 | 6.2 % |
+
+🔑 **Two of the four known spellings did not appear at all.** `The MIT License` and `MIT LICENSE` are **0 of
+16** here. **The one variant present that cost passes 66 and 67 their reconciliation work is 1 of 16 = 6.2 % of this
+corpus, and a fifth shape — no title line — is exactly as common.** 📌 **A title-spelling allow-list is the wrong
+instrument; dropping the title before hashing, which both normalisers already do, is the right one.**

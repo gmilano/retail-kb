@@ -5030,3 +5030,40 @@ But **weighted by stars, AGPL-3.0 is ≈ 95 %**, because `Warracker` (1,596★),
 `warranty-watcher` (25★) and `assetscope` are all AGPL-3.0 while the MIT tier is the long tail. **The licence
 mix of a plane is a function of the weight, and this is now measured on two planes rather than one. A studio
 builds on the tail and not on the head — on both planes.**
+
+## Pass 68 (2026-12-27) — the returns / reverse-logistics plane: an agent layer that works FOR THE CONSUMER, and a 401-repository farm holding the plane's star ceiling
+
+**Noise series #246–#255.** Every repo **LIVE** by `git ls-remote --symref` (34/34 EXISTS, negative controls
+`gmilano/zzz-this-repo-does-not-exist-pass68` and `zzz/zzz-control-68b` asserted NO-REF-LINE before any
+verdict); every licence **read from the bytes** on the **measured** `default_branch` — this plane returned
+`19.0`, `master`, `dev` and **`rm`**, so a hardcoded `/main/` fabricates absence here.
+
+🔴🔴 **Read the plane's scale before reading the table.** `topic:reverse-logistics` returns 54 repositories and
+**6 of its top 20 by stars belong to one account**: `virbahu`, which holds **401 repositories**, **94 of them
+pushed on a single day (2026-03-20)**, **all 4 KB**, **91 of a 100-repo sample at 0★**. A second account,
+`ishandutta2007`, holds **6,798 repositories of which 6,329 are named `Awesome-*` (93.1 %)** and owns the **#1
+by stars of `topic:returns-management`** at 2★. **Two accounts occupy 40 % of the most specific topic's
+top 20.** 🔑 **On a plane whose genuine star ceiling is 23★, a farm's 1★ is competitive — so star-ranking a
+vertical topic ranks farms.** Pass 67's nomination for this pass named `virbahu/reverse-logistics-optimizer`
+as *"the entire open-source answer"*; it is one of 401.
+
+| Agent / skill | Repo | Licence (read from bytes) | ★ | Branch | What it does, and for whom |
+|---|---|---|---|---|---|
+| **Refund Anything** | [paveldevyatov/refund-anything-ai-prompt](https://github.com/paveldevyatov/refund-anything-ai-prompt) | **MIT** (1,071 B → canonical 1,020 B / `56959050891f`) | 108 | `main` | 🥇 **The plane's star leader among genuine agents, and it serves the CONSUMER.** An agent skill that pursues refunds for subscriptions and purchases. **The retailer is the counterparty, not the user.** |
+| **Refund Swatter Lite** | [argus-sight/refund-swatter-lite](https://github.com/argus-sight/refund-swatter-lite) | **Apache-2.0** (10,418 B → canonical 8,383 B / `633e88218309`) | 172 | `main` | The mirror image: refund-abuse defence. ⚠️ **App-store refunds (Apple IAP), not merchandise** — named to mark the boundary, not as an on-plane row. |
+| **Boomerang** | [Pranjulchaurasiya/Boomerang](https://github.com/Pranjulchaurasiya/Boomerang) | 🔴 **NO GRANT FILE at eight spellings** | 1 | `main` | Browser-automation agent that processes e-commerce returns against marketplace UIs. **The only agent that drives a retailer's own returns flow — and nobody may reuse it.** |
+| **Thread Futures** (ex-*Scrap Futures*) | [catliugit/ThreadFutures](https://github.com/catliugit/ThreadFutures) | 🔴 **NO GRANT FILE at eight spellings** | 0 | `main` | 🥇 **The only artefact in this KB that evidences the EU destruction ban.** Routes unsold stock to a lawful home and keeps the Article 25 record. Its archived predecessor [catliugit/scrap-futures](https://github.com/catliugit/scrap-futures) ships a forecasting engine with quantile ML, grading, matching, **a Claude tool-use agent** and 12 unit tests. Pre-revenue, London, Nov 2026. |
+| **Returns automation (zero-touch RMA)** | [abdulrehman-symidic/ecommerce-returns-automation](https://github.com/abdulrehman-symidic/ecommerce-returns-automation) | **MIT** (1,079 B → canonical 1,020 B) | 1 | `main` | Zero-touch RMA with instant prepaid labels. Small, but it is the **retailer-side** counterpart to Refund Anything. |
+| **NaN-EcoNet** | [chinhanxt/NaN-EcoNet](https://github.com/chinhanxt/NaN-EcoNet) | **Apache-2.0** (11,386 B → canonical 8,383 B) | 9 | `main` | Agentic waste-logistics ecosystem (3D-PACO routing). The nearest permissive agent to **post-consumer** reverse flow, as opposed to post-sale. |
+| **AliExpress purchase-history MCP** | [maxwellmezadre/aliexpress-mcp](https://github.com/maxwellmezadre/aliexpress-mcp) | **MIT** (1,072 B → canonical 1,020 B) | 2 | `main` | 🌎 MCP server over a marketplace order history, written in Portuguese. The **data access** a returns agent needs, published separately from any agent. |
+| **Recommerce comparison skills** | [budna-marketplace/recommerce](https://github.com/budna-marketplace/recommerce) | **MIT** (1,077 B → canonical 1,020 B) | 17 | `main` | Agent skills comparing new against pre-owned. 📌 **ALREADY IN THIS KB** (`agents/top.md`, `agents/trending.md`, `compose/patterns.md`) — surfaced again here by the spine check, not published as new. |
+| **AI Returns Processor** | [virbahu/ai-returns-processor](https://github.com/virbahu/ai-returns-processor) | **MIT** (1,069 B → canonical 1,020 B) | 1 | `main` | 🔴🔴 **READ THIS ROW AS A WARNING.** The README advertises *"production-ready"*, *"Enterprise-grade"*, a *"Mathematical Foundation"* and INSEAD's Prof. Luk Van Wassenhove. **The repository is 4 KB and has no source file**: `main.py`, `src/main.py`, `app.py`, `setup.py` and `returns_processor.py` all return **HTTP 404**; only `requirements.txt` is 200. **A canonical MIT grant over nothing.** |
+
+**Nine rows, nine real repositories, nine grants read from the bytes or from their absence.** Two of the nine
+carry **no usable grant**, and both of those two are the only artefacts that touch the two things this plane
+actually needs — driving a retailer's returns UI, and evidencing the destruction ban.
+
+🔑 **`68-R2` — THE AGENT LAYER ON THIS PLANE POINTS AT THE RETAILER, NOT OUT FROM IT.** The star leader
+(108★) extracts refunds on the consumer's behalf; the retailer-side equivalent is 1★. **Every other plane this
+KB has censused found the agent layer serving the operator. Here the operator is the target.** A studio
+building returns tooling is therefore building against an adversary that is better starred than its own tier.

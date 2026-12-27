@@ -15885,3 +15885,157 @@ RETAILER-SHAPED, which is new.**
 - ⚠️ **`67-G3` — no country-level APAC regulatory map** for China, Japan, India or Korea.
 - ⚠️ **Every market figure in the table above is consultancy or vendor research.** The two North American
   estimates **disagree by 9 %** and are printed as a range for that reason.
+
+## Market size — pass 68 addendum: the plane `67-G1` could not size, sized three ways that disagree by 24 %
+
+**Noise series #246–#255.** Pass 67 declared `67-G1`: no extended-warranty market figure met this KB's source
+grade. **This plane is the opposite — it is over-sized rather than unsized**, and the honest output is a range
+with the METHOD attached, because the method is what explains the gap.
+
+| Figure | Source | Basis | Grade |
+|---|---|---|---|
+| **$849.9 bn returned, 15.8 % of sales (2025)** | NRF, *Retail Returns Landscape* | **Retailer survey**, self-reported | Medium — the sector's reference figure, but self-report |
+| **$706 bn (2025)** | Appriss Retail | **Point-of-sale transaction data** | Medium–high on method, narrower coverage |
+| **$876.69 bn (2026 forecast)** | EMARKETER | Forecast | Low–medium (forecast, not measurement) |
+| **> 5.9 bn e-commerce returns in 2026** (from 5.2 bn in 2024) | CBRE | Unit count, not value | Medium |
+| **≈ 13 % of total retail supply-chain cost by 2026** | Accenture | Cost share | Medium |
+| **≈ $200 bn/yr to PROCESS US returns** | McKinsey, cited via a vendor study | Secondary citation | 🔴 Low — not read at source |
+| **≈ 9 % of returns fraudulent** | NRF | Survey | Medium; already held by this KB |
+
+🔑 **$706 bn against $849.9 bn for the same year is a 20 % spread, and it is not a disagreement about retail —
+it is a disagreement about counting.** A survey asks retailers what came back; POS data counts what was rung
+through a till. **Published as a range for exactly that reason**, per this file's standing rule.
+📌 **The prior-year direction is also recorded: NRF has returns FALLING, 16.9 % / $890 bn → 15.8 % / $849.9 bn.**
+⚠️ **No NRF 2026 full-year edition was found; the 2025 report is the current benchmark and any 2026 rate is a
+forecast.** Holiday-2026 estimates **conflict** (17 % implied vs 19 % retailer expectation, Happy Returns) and
+are **not** published here as a figure.
+
+## Opportunities by region — pass 68 (2026-12-27): four regions regulate the returned unit as four different KINDS of thing
+
+### North America
+
+- **The money is here and the law is not.** Three independent sizings (above) and, after a dedicated search,
+  🔴 **no AI-retail or returns-specific regulatory instrument found for the region at all** — see `68-G1`.
+  Disposition in North America remains, as this file recorded on 2026-11-23, **the only region where it is
+  not legally constrained**. That finding is re-confirmed, not re-discovered.
+- **The decision layer EXISTS and is CLOSED.** DHL's returns operation runs on **ReSKU**, described as
+  proprietary decision-making software. **ReturnPro** reports processing **> 50 million returns annually**.
+  **Optoro — the category's best-known independent — is now part of Blue Yonder.** 🔑 **The disposition
+  decision this KB has measured at zero in open source is a shipping product three times over, and the
+  category has already consolidated into a supply-chain suite.**
+- **Where the studio sells:** at NRF's Rev 2026, Silicon Road Ventures named the three pillars as **fraud
+  detection and prevention, predictive return forecasting, and autonomous decision support**. The first two
+  have permissive substrate in this KB (`SantanderAI/gen-fraud-graph` Apache-2.0; the VRP tier). **The third
+  has only `niuniu-869/destroy-or-resell`, an MIT replication package with the rule in closed form.**
+- 🥇 **The opening: North America is the one region where a disposition engine may optimise freely, because no
+  statute types the outcomes.** EMEA's engine must justify; NA's may simply maximise recovery.
+
+### EMEA
+
+- **The destruction ban is live and it has now acquired its derogations.** The ESPR prohibition on destroying
+  unsold clothing, accessories and footwear (Annex VII) applies to **large companies since 19 July 2026**;
+  **medium-sized enterprises from 2030**; **micro and small exempt**. ⚠️ **The exemption attaches to the
+  COMPANY, not the product — an SME's goods sold by a large retailer fall under the RETAILER's duty** — and
+  **Article 25(2) bars operators outside the ban from destroying unsold products supplied to them to get
+  around it.** 🔴 **Recycling counts as destruction** unless a derogation applies.
+- 📌 **`Delegated Regulation (EU) 2026/296` (adopted 9 February 2026) is ALREADY IN THIS FILE**, from the
+  2026-11-23 EMEA section, covering dangerous products, legally non-compliant and unfit-for-purpose goods, and
+  proven IP infringement. **This pass adds only that one source describes ten defined exceptions.**
+  🔴 **It was nearly published here a second time as a discovery — see `68-R1` and `68-D5`.**
+- 🥇 **The duty that creates the software market is Article 24, not Article 25.** Operators discarding unsold
+  consumer products **of any kind** must disclose **annually**: number and weight discarded, the reasons, the
+  treatment routes used, and the measures taken to prevent destruction. **A standardised format is reported to
+  apply from February 2027.** 🔑 **A ban needs a lawyer; an annual quantified disclosure with a standard format
+  needs a SYSTEM — and the format lands in thirteen months.**
+- 🔴🔴 **GREAT BRITAIN HAS NO EQUIVALENT BAN.** Stated plainly by the one artefact built for this duty
+  (`catliugit/ThreadFutures`): for stock held in GB *"the case is money and discretion"*. **A single EMEA
+  returns policy is wrong at the Channel**, and this is the second plane on which this KB has measured an
+  EU/GB split.
+
+### APAC
+
+- 🥇 **APAC's returns instrument is CUSTOMS AND TAX, not consumer protection or environment.** China's General
+  Administration of Customs extended a **cross-customs-district return model** for cross-border e-commerce
+  retail exports **effective 1 April 2026**, building on a **late-2024 pilot at 20 customs offices**: returned
+  goods may be processed at any designated customs office nationwide rather than only the original export
+  port. Goods must still move to customs-supervised sites authorised for cross-border retail export.
+- **And the tax relief is explicit and dated:** a Ministry of Finance measure announced **9 February 2026**
+  exempts goods returned in original condition **within six months** from import tariffs, VAT and consumption
+  tax (**food excluded**), reported to run through **31 December 2027**.
+- **Domestic consumer rule:** online retailers in China are subject to a mandatory **seven-day no-reason
+  return**. ⚠️ **Japan imposes no general equivalent** — eligibility depends on platform and seller terms.
+  *(Source extraction was garbled; marked tentative.)*
+- 🔑 **The engagement shape is therefore a CUSTOMS/TAX RECLAIM engine, not a disposition engine:** the money in
+  an APAC cross-border return is the duty and VAT recovered inside a six-month clock, per customs district.
+  **No artefact in this KB models any of that.**
+- 🔴 **`68-G3` — no India and no 2026 Japan instrument found.** Two of the region's three largest
+  e-commerce markets are a declared blank, not a quiet zero.
+
+### LATAM
+
+- 🥇🥇 **BRAZIL HAS ALREADY BUILT THE REPORTING SYSTEM THE EU WILL ONLY STANDARDISE IN FEBRUARY 2027.**
+  **Portaria GM/MMA 1.778/2026** created **SISREV-BR**, a module integrated into **Sinir**, for reporting,
+  consolidation of results and enforcement support, with registration of the reverse-logistics systems and an
+  **annual report due by 30 July each year**. 🔑 **An EMEA engagement is building toward a format; a Brazilian
+  engagement is filing into a live federal registry with a deadline on the calendar.**
+- **The statutory base** is the **PNRS (Lei 12.305/2010)**, regulated by **Decreto 10.936/2022**, obliging
+  manufacturers, importers, distributors and retailers of listed products to structure reverse-logistics
+  systems independently of municipal waste collection.
+- **2026 movement:** **Portaria 1.561/26** updates the habilitation criteria for the managing entities of the
+  general-packaging systems; **Portaria 1.560/26** keeps the **2025** electronics reverse-logistics targets in
+  force **through 2026** — a target freeze, which is itself a planning fact. ⚠️ **The public consultation for
+  the Programa Nacional de Logística Reversa is reported to have closed 28 October 2026; date NOT confirmed
+  against an official source.**
+- 🔑 **The regional distinction a studio must not miss, and it is a legal one:** **pós-venda** (exchanges and
+  returns) is governed by the **Código de Defesa do Consumidor**, including the **Art. 49 right of regret**;
+  **pós-consumo** is governed by the **PNRS**. **The same physical unit changes legal regime depending on why
+  it came back**, and a single returns data model that ignores this will file the wrong report.
+- **And the region has the permissive code:** [arthursoas/correios_gem](https://github.com/arthursoas/correios_gem)
+  (**MIT**, 10★, branch `master`, grant read) wraps the **Correios** APIs including SIGEP. 🌎 **Brazil's reverse
+  flow runs through the postal operator, and the MIT client for it is the single most reusable LATAM artefact
+  this pass found.** Alongside it: `JM-Marquez/PharmaLogist` (MIT, pharmaceutical reverse logistics, Spanish),
+  `EliabeCorrea01/sistema-logistica-reversa` (no grant, PostgreSQL + workflow + SLA + audit),
+  `matheusilva06/analise-retornos-rma` (no grant, RMA analytics) and `Lizardin1/Trocas.Devolucoes` (no grant).
+
+## Pass 68 (2026-12-27) — cross-region reading
+
+🥇🥇🥇 **FOUR REGIONS, FOUR LEGAL CATEGORIES FOR ONE PHYSICAL EVENT, AND NOT ONE OF THEM IS "A RETURN".**
+
+| Region | The returned unit is legally… | The duty-bearer | The artefact the duty demands |
+|---|---|---|---|
+| North America | **a cost and a fraud risk** — no instrument found | nobody (contractual only) | an optimiser that may maximise recovery freely |
+| EMEA | **waste that may not be destroyed** (ESPR Art. 25) **and an annual disclosure** (Art. 24) | the **large company holding the stock**, SME supplier or not | an evidence ledger with a standard format from Feb 2027 |
+| APAC (China) | **a customs declaration and a tax reclaim** | the **exporter**, per customs district | a duty/VAT recovery engine inside a six-month clock |
+| LATAM (Brazil) | **two different things at once** — CDC Art. 49 pós-venda, PNRS pós-consumo | **manufacturer, importer, distributor AND retailer** | an annual SISREV-BR filing, due 30 July |
+
+🔑 **This is the same shape pass 67 found for warranties — four regions, four kinds of thing — but the
+consequence is sharper here, because the returned unit is PHYSICAL and moves.** A unit returned in Germany,
+re-exported through a Chinese customs district and resold in Brazil **changes legal category twice in one
+journey**, and each change has its own filing. 📌 **A returns data model whose primary key is the RMA cannot
+express that. The primary key has to be the unit, with a jurisdiction-and-regime stamp per movement.**
+
+🔑 **And the regional ranking inverts the usual one.** This KB normally finds EMEA with the regulation and
+LATAM with the code. **Here LATAM has BOTH**: a live federal reporting registry with a deadline **and** the
+plane's best permissive artefact. **EMEA has the strongest duty and one unlicensed pre-revenue project.**
+
+## Citability & gaps — pass 68 addendum
+
+- ✅ **`68-P9` floor met:** three sizings from **methodologically distinct** sources (retailer survey, POS
+  transaction data, forecast). **Published as a range, not a number**, with the method that explains the gap.
+- ✅ **All four regions written; no region silent.** Each has at least two independent sources.
+- 🔴 **`68-G1` — NO North American regulatory instrument for returns or retail AI was found**, after a
+  dedicated search. **Declared, not inferred.** The 2026-11-23 reading that NA disposition is legally
+  unconstrained stands as the region's defining feature.
+- 🔴 **`68-G2` — EVERY legal citation above is SECONDARY.** Consistent with `67-G2`: `eur-lex.europa.eu`,
+  `www.legislation.gov.uk` and `leginfo.legislature.ca.gov` are unreachable from this session (**DNS, not
+  HTTP**). `64-G1` was **retired, not paid**, by pass 67 and this pass does not re-promise it. **One attempt
+  was made and the channel is still refused; no further promise is recorded.** The Chinese and Brazilian
+  instruments cite **gov.cn** and **gov.br** pages surfaced through search, which is better than a vendor blog
+  and still not the Official Journal equivalent.
+- 🔴 **`68-G3` — no India instrument and no 2026 Japan instrument.** Two of APAC's three largest e-commerce
+  markets are blank.
+- ⚠️ **The $200 bn US processing cost is a secondary citation of McKinsey via a vendor study and is marked
+  low grade.** It is the kind of figure that ends up in a deck; it is not citable to a client as read.
+- ⚠️ **Brazil's 28 October 2026 consultation close is unconfirmed**, and China's March-2026 article dates
+  **conflict with their own publication metadata** — verify against the GAC announcement before use.
+- ⚠️ **Japan's "no general equivalent" rests on one comparative paper whose text extracted badly.** Tentative.

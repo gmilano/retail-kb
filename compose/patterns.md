@@ -10315,3 +10315,128 @@ true. **Pass 46 had already censused the plane and published its flagship.** The
 pass's artefacts were already in the KB; **(3)** state the denominator **constructed in code** (`66-D1`);
 **(4)** name the passes checked. 🔑 **A true zero from the wrong probe is more dangerous than a wrong number,
 because it looks like proof.**
+
+## Pattern P68-1 — "Key the model on the UNIT, not the RMA, because the unit changes legal regime mid-journey"
+
+**Problem.** Every returns schema in this plane keys on the authorisation: `OCA/rma`, `mage-os/module-rma`,
+`KeyvanAghaie/Return-Merchandise-Authorization-Portal` all hang the record off an RMA number. **A unit
+returned in Germany, re-exported through a Chinese customs district and resold in Brazil changes legal
+category twice** (ESPR waste → customs declaration → PNRS pós-consumo *or* CDC pós-venda), and each change has
+its own filing. An RMA-keyed model cannot express a second regime for the same unit.
+
+**Recipe.**
+1. **Spine:** [OCA/rma](https://github.com/OCA/rma) (**AGPL-3.0**, branch **`19.0`**) if the client accepts
+   copyleft, else [mage-os/module-rma](https://github.com/mage-os/module-rma) (**MIT**) and build the object.
+2. **Add a `unit_movement` table** keyed on the physical unit, one row per custody change, each stamped with
+   `jurisdiction` + `regime` from a closed vocabulary: `espr_unsold`, `customs_export_return`, `pnrs_pos_consumo`,
+   `cdc_pos_venda`, `none`. **The RMA becomes a foreign key, not the primary key.**
+3. **Rules engine:** [apache/incubator-kie](https://github.com/apache/incubator-kie) (**Apache-2.0**, already
+   in this KB) — one ruleset per `regime`, never one global ruleset.
+4. **Gate:** no movement row may be written without a `regime`; `none` must be explicit and is the North
+   American default, because `68-G1` found no instrument there.
+
+🔑 **The deliverable is the regime stamp. Everything else on this plane already exists.**
+
+## Pattern P68-2 — "Sell the Article 24 FILING, not the Article 25 ban, and sell it before February 2027"
+
+**Problem.** Studios pitch the EU destruction ban. **A ban is a legal opinion and bills once.** Article 24's
+**annual disclosure** — number and weight discarded, reasons, treatment routes, prevention measures, with a
+standardised format reported from **February 2027** — is a recurring quantified filing, and it applies to
+unsold consumer products **of any kind**, not only textiles.
+
+**Recipe.** `unit_movement` (P68-1) → aggregate by `treatment_route` → emit the four Article 24 fields.
+Evidence ledger modelled on [catliugit/scrap-futures](https://github.com/catliugit/scrap-futures) (**no grant
+— read the shape, vendor nothing**), whose forecasting engine ships quantile ML, grading, matching and a
+Claude tool-use agent. Derogation justification gated behind **Delegated Regulation (EU) 2026/296**, with a
+mandatory free-text justification per derogation claimed.
+⚠️ **`recycling` is a destruction route under the ban — model it as destruction, not as recovery.**
+🔴 **Great Britain has no equivalent ban: the GB branch of the ruleset is `none`, and saying so is the
+consulting product.**
+
+## Pattern P68-3 — "In Brazil, file into SISREV-BR, because the registry already exists and the deadline is 30 July"
+
+**Recipe.** [arthursoas/correios_gem](https://github.com/arthursoas/correios_gem) (**MIT**, branch `master`)
+for the Correios/SIGEP leg — Brazil's reverse flow runs through the postal operator — then split the record at
+the **legal** fork, not the operational one: **CDC Art. 49 (pós-venda, right of regret)** versus **PNRS
+(pós-consumo)**. Only the pós-consumo branch feeds the **SISREV-BR** annual report (Portaria GM/MMA
+1.778/2026), **due 30 July**. Target freeze noted: Portaria 1.560/26 holds the 2025 electronics targets
+through 2026, so the metas are a known constant for this cycle.
+🔑 **This is the only region where the filing destination is live today. Build the Brazilian filing first and
+the EMEA one inherits its aggregation.**
+
+## Pattern P68-4 — "Take the disposition rule from the paper, because the product is closed and the paper is MIT"
+
+**Problem.** `"disposition engine"` returns **5 repositories worldwide, zero relevant** (down from 22 on
+2026-11-23). Meanwhile **DHL runs ReSKU**, **ReturnPro** processes >50 M returns a year and **Optoro is inside
+Blue Yonder**: the decision is a product three times over and closed every time.
+
+**Recipe.** [niuniu-869/destroy-or-resell](https://github.com/niuniu-869/destroy-or-resell) (**MIT**, grant
+read, canonical 1,020 B) publishes the rule in closed form: **refurbish iff `cδ > k + s`**, plus a two-margin
+decomposition and a policy ranking. Implement it as a KIE ruleset (P68-1 step 3), feed `c`, `δ`, `k`, `s` from
+the client's own recovery data, and **use the externality threshold `e*` to tell the client which SKUs the ban
+actually binds.**
+📌 **In North America, let it maximise recovery (`68-G1`: nothing types the outcomes). In EMEA, the rule's
+output is an INPUT to the legal type test, never the decision — `reuse`/`repair` lawful, `recycle`/`destroy`
+restricted and evidenced.**
+
+## Pattern P68-5 — "Probe the BODY, run the spine check, and count the owners before you believe a star ceiling"
+
+**The pass's own method, and it stopped thirteen false discoveries in one hour.**
+
+**Procedure, in order:**
+1. **Body probe, not heading probe** (`68-R1`): `grep -rhiF --include=*.md "$term" .` beside
+   `grep -rhiE "^#{1,6} .*$term"`. **Ten of fifteen terms on this plane returned 0 headings and non-zero body.**
+2. **Spine check every candidate before writing a row** (`68-R1` §2): `grep -rlF -- "$slug" --include=*.md .`
+   **12 of 31 candidates were already published.**
+3. **Count owners in the top 20 before reading a ceiling** (`68-R6`): `virbahu` holds 6 of
+   `topic:reverse-logistics`'s top 20 and has **401 repositories, 94 pushed in one day, all 4 KB**.
+4. **Read the non-zero** (`127-R4`), and **probe sibling topics as a set** (`67-R4`).
+5. **Print the denominator next to the verdict and assert a positive control** (`68-D6`) — a zero over an
+   empty corpus looks exactly like a zero over a clean one.
+
+🔑 **A true zero from the wrong SCOPE is more dangerous than a wrong number, because pass 67 already fixed the
+vocabulary and still published a worked plane as virgin.**
+
+## Pattern P68-6 — "Normalise whitespace before you hash a licence, or a reflowed paragraph reads as a relicence"
+
+`OCA/rma` and `open-dpp/open-dpp`: **identical 34,523-byte licence files, two different grant fingerprints**,
+because the word `by` sits on the other side of a line break. Both are unmodified AGPL-3.0.
+
+**Procedure.** Before any grant comparison: strip the title, strip the copyright line, **collapse all runs of
+whitespace to a single space**, then hash. Until `compose/code/p65-right-to-repair/grant_fingerprint.py`
+does the third step, **do not publish a small normalised delta from it as a licence change** (`68-D3`), and
+**do not publish any negative verdict from `pass57_mitnorm.py` at all** (`67-R2`, embargo standing).
+📌 **The raw byte count is now measured wrong in both directions: false CHANGES (pass 64, 9 of 10) and false
+SAMES (this pass, 34,523 = 34,523 over two different files).**
+
+## Pattern P68-7 — "Assume the returns agent is pointed AT your client, because the best-starred one is"
+
+On this plane the agent layer's star leader is
+[paveldevyatov/refund-anything-ai-prompt](https://github.com/paveldevyatov/refund-anything-ai-prompt) (**MIT**,
+**108★**) — an agent skill that pursues refunds **on the consumer's behalf**. The retailer-side equivalent,
+[abdulrehman-symidic/ecommerce-returns-automation](https://github.com/abdulrehman-symidic/ecommerce-returns-automation)
+(**MIT**), has **1★**. [Pranjulchaurasiya/Boomerang](https://github.com/Pranjulchaurasiya/Boomerang) drives
+marketplace returns UIs by browser automation and **has no grant**.
+
+**Recipe.** Treat agentic refund pressure as a load profile, not a hypothetical: rate-limit and
+intent-classify the returns endpoint; keep
+[SantanderAI/gen-fraud-graph](https://github.com/SantanderAI/gen-fraud-graph) (**Apache-2.0**, already in this
+KB) for synthetic benchmarking, since returns-fraud data cannot be shared between retailers; and defend with
+the **shape** of [argus-sight/refund-swatter-lite](https://github.com/argus-sight/refund-swatter-lite)
+(**Apache-2.0**, 172★) while noting it targets **app-store** refunds, not merchandise.
+🔑 **Every other plane this KB has censused found the agent layer serving the operator. Here the operator is
+the target, and the adversary's tier is better starred than the defender's.**
+
+## Pattern P68-8 — "Never vendor a licence you cannot read in the repository"
+
+Three shapes measured this pass, all returning `NOASSERTION`:
+**(a)** a **hyperlink** — `kintlora/kintlora-for-woocommerce`'s whole 158-byte file is a title, a copyright
+line and a URL to gnu.org's `old-licenses` page; **(b)** **all holder, no grant** —
+`virbahu/returns-forecaster`'s 42 bytes read `MIT License - Copyright 2019 Virbahu Jain`, naming MIT and
+granting nothing, fingerprinting to the **SHA-256 of the empty string**; **(c)** **an abridged ISC wearing no
+name** — `shyampandey1104/frappe-…` uses the ISC *"with or without fee"* formula, not MIT's.
+
+**Gate, as code:** fetch the grant on the **measured** `default_branch` at **eight spellings**; refuse any file
+whose normalised grant is **< 200 B** or **0**; refuse any file whose operative text is a **URL**; and
+**never** infer the licence from the title line — 2 of 4 known MIT spellings did not appear at all this pass,
+and a fifth shape, **no title line**, was as common as either variant that did.

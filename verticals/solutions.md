@@ -3420,3 +3420,27 @@ model exists only under copyleft (ERPNext GPL, OCA AGPL), and the permissive tie
 Apache-2.0) has modules but no native claim entity. A permissive engagement BUILDS the claim object; a
 copyleft engagement INHERITS it.** That is the single architectural decision this plane forces, and it is
 decided by the client's licence posture, not by their requirements.
+
+## Pass 68 (2026-12-27) — the platforms that can carry a return, and the one whose RMA is the paid edition
+
+**Noise series #246–#255.** Every licence below **read from the bytes or from the module manifest** on the
+**measured** branch. 📌 **Four of the six platforms below are already in this file** from earlier passes; they
+are re-read here against the returns object specifically, which is a different question from whether the
+platform is permissive.
+
+| Platform | Licence, read | Branch | The returns/RMA object specifically |
+|---|---|---|---|
+| **Odoo / OCA** | Core is LGPL-3; **`OCA/rma` is AGPL-3.0** (34,523 B, grant read) | **`19.0`** (OCA) | 🥇 **The richest returns object in open source, and it is copyleft.** Returns authorisation is a community module at 96★, not core. ⚠️ **Third-party returns add-ons on the Odoo app store require the ENTERPRISE edition** — one Odoo 19 inventory-returns module states this outright. **So the permissive path and the paid path both exist, and neither is "core Odoo".** |
+| **Magento Open Source / Mage-OS** | **MIT** (`mage-os/module-rma`, `magenxcommerce/module-rma`, `auroraextensions/simplereturns` — all three grants read, all canonical 1,020 B) | `main` / **`master`** | 🔴🔴 **THE PLANE'S SHARPEST LICENSING FACT: Magento Open Source has NO NATIVE RMA. The RMA feature ships only with Adobe Commerce, the paid edition.** The entire open-source RMA tier for this ecosystem is **community modules filling a hole the vendor left on purpose**. 🔑 **That is why the permissive RMA tier exists at all — it is not generosity, it is substitution.** |
+| **ERPNext / Frappe** | Core GPL-3.0; the returns app read here is **abridged ISC** (`shyampandey1104/…`, 348 B) | `main` (app) | Returns are a **slice across modules**, not a module: a 2026 implementation guide notes a retail deployment uses Sales Return / Delivery Note reversal rather than a dedicated object. Community RMA apps exist with DocTypes, hooks and permissions. 📌 **Unlike ERPNext's warranty claim (first-class since 2013, recorded in this file at pass 67), the RETURN is not a first-class doctype.** |
+| **WooCommerce** | Core GPL; **the best returns portal is GPL-2.0 BY HYPERLINK** (`kintlora/…`, 158 B) and the EU-withdrawal plugin has **no grant at all** | `main` | 🔴 **Pass 67 measured the WooCommerce warranty layer as entirely unlicensed. The returns layer is one step better and still unusable**: `kintlora/kintlora-for-woocommerce` (21★) names GPL-2.0 and **ships a URL instead of the terms**; `DevDiggers-Technologies/returns-for-woocommerce` — still the only EU-withdrawal implementation on the plane — **still has no grant file**, 34 days after this KB first recorded it. |
+| **Digital Product Passport tier** | `eclipse-tractusx/digital-product-pass` **Apache-2.0** (11,505 B → canonical 8,383 B); `openepcis/openepcis-dpp-ready` **Apache-2.0 with the APPENDIX DELETED** (10,758 B → norm 7,919, `ee4b6b473a44`) | `main` | 📌 **ALREADY IN THIS FILE — surfaced by the spine check and NOT published as new.** Re-read for its grant: ⚠️ **OpenEPCIS's Apache copy removes the "APPENDIX: How to apply the Apache License" block and inserts a definite article** (*"submitted to **the** Licensor"* in §5). **Neither change is operative — the appendix is instructions, not terms — but a fingerprint gate reports a different grant.** `68-D3`'s lesson applies: the gate cannot tell a deleted appendix from an altered term. |
+| **Thread Futures (service, not platform)** | 🔴 **NO GRANT FILE** | `main` | Named here because it is the **only** system in this KB that implements the lawful-home routing and Article 25 evidencing an EU brand now needs. **It is a pre-revenue service with no licence, so it is a reference for the shape of the problem and not a component.** |
+
+**Six entries, six grants read, four already held by this KB.** 🔑 **The architectural decision this plane
+forces is the mirror of pass 67's.** For warranties, the claim object existed only under copyleft and a
+permissive engagement had to build it. **For returns, the richest object is still copyleft (OCA/rma, AGPL-3.0),
+but the permissive tier is large — and it is large precisely because Adobe withheld RMA from Magento Open
+Source.** 📌 **A studio's permissive route into returns was created by a vendor's paywall, which means it
+tracks that paywall: if Adobe ever ships RMA in the free edition, the community tier loses its reason to
+exist.** That is a supply risk no licence audit will show.
