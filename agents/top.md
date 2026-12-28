@@ -6410,3 +6410,71 @@ of this pass's own filename→slug parser resolving sub-path licence files
 reading the rows before writing them** (`87-D4`). 🔴 **An artefact row is worse than no row.**
 
 **Noise series #491.**
+
+---
+
+## Pass 88 (2026-12-28) — three agent-layer rows in this file record one licence for a body that declares two or more
+
+**[unit = licence bodies; denominator = **377**, every file under `compose/code/*/bodies*` enumerated by
+`compose/code/p88-multi-family/enumerate88.sh` at each run before any rate is printed (`Pattern P84-6`);
+classifier `classify7.sh` = pass 87's `classify6` plus a composition channel; **zero network — every byte
+was already committed**]**
+
+🔴 **The denominator this pass inherited was wrong, and it was wrong in the commit that published it.**
+Pass 87's nomination named *"the **376** bodies committed under `compose/code/*/bodies*`"*. Two faults:
+`-path '*bodies*'` also matches two files **named** `fetch_bodies.sh` (naive glob → 379), and **376 was
+true only at pass 87's parent commit** — `git ls-tree -r --name-only 4e6629c | grep -cE
+'/(bodies|gnu_bodies|bodies_ctl)/'` returns **376**, the same command at `HEAD` returns **377**, because
+pass 87's own ingest commit added `p87-spelling45/bodies/woocommerce_woocommerce__license.txt`. **The
+nomination demanded `Pattern P84-6` and was invalidated by its own pass's write.**
+
+### `88-P1` — REFUTED at 7 against a bar of 12, and the bar's own arithmetic was contaminated
+
+**7 of 377 bodies (1.86 %) declare two or more distinct licence families. Bar was ≥ 12. Falsifier (≤ 11)
+fired.** All seven were read before being written; **zero false positives.**
+
+| Body | This KB recorded | `classify7` reads | The declaring line |
+|---|---|---|---|
+| [`esphome/esphome`](https://github.com/esphome/esphome) | `MIT`, and `GPL` the pass before | **`MULTI:GPL+MIT`** | *"made up of two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE"* |
+| [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | `AGPL` | **`MULTI:AGPL+MIT`** | *"mostly licensed under the GNU Affero … with two qualifications"* |
+| [`meilisearch/meilisearch`](https://github.com/meilisearch/meilisearch) | `BUSL` | **`MULTI:BUSL+MIT`** | *"Part of this work fall under the … Enterprise Edition … The other parts … MIT"* |
+| [`willowridge1234/new-liquor-license-data-guide`](https://github.com/willowridge1234/new-liquor-license-data-guide) | `CC` | **`MULTI:CC+MIT`** | docs CC-BY, *"Code in the tools/ and tests/ directories is licensed under the MIT License"* |
+| `p73-ellipsis-class/bodies/983ddc90…` | `AGPL` | **`MULTI:AGPL+Apache-2.0+ELASTIC+SSPL`** | *"(i) a triple license under the 'GNU …'"* — the body `87-G1` named |
+| `p73-ellipsis-class/bodies/607d07db…` | `GPL` | **`MULTI:Apache-2.0+GPL`** | *"This project is dual-licensed under your choice of:"* |
+| `p73-ellipsis-class/bodies/c4bd4ace…` | `Apache-2.0` | **`MULTI:Apache-2.0+MIT`** | *"Licensed under either of … at your option."* |
+
+🔑 **Why 7 is the right answer to a bar of 12 and still a refutation.** `87-G1` said *"three of the 376
+committed bodies are genuinely multi-licensed"* and then, in its own next sentence, said one of the three
+(`LimeSurvey/LimeSurvey`) was *"one plain error among two schema limits"* — i.e. **the multi population it
+had actually observed was 2, not 3.** The bar multiplied **4 × 3 = 12** against a figure its own prose
+reduced to 2; **4 × 2 = 8** is what the text supported, and the measurement returned **7**. **The
+direction was right — a direct search found 3.5× the incidental detector — and the multiplier was
+invented.** `LimeSurvey` is confirmed single-valued `GPL` by the regression control, exactly as `87-G1`
+predicted.
+
+### `88-P2` — REFUTED at 0, and it answers the question the nomination was unsure about
+
+**0 of the 44 `UNKNOWN` bodies resolve under `classify7`. Bar was ≥ 4.** `UNKNOWN` is **44 before and 44
+after**; the composition channel reaches **none** of them. The nomination worried the multi-licensed
+population might *hide* in the `UNKNOWN` residue and be unreachable by a title-and-grant scan. **It does
+not hide there — and neither does anything else a composition statement can see.** The 44 remain a
+separate, unexplained population and no instrument in this KB has moved them.
+
+### 🔴 Two defects, both printed by controls that asserted an expected answer
+
+- **`88-D1`** — the AGPL hierarchy control selected its fixture with a **whole-body** `grep` for `AFFERO`
+  and picked `AbianS/posandbox`, which is **GPL-3.0** whose **section 13** is headed *"Use with the GNU
+  Affero General Public License"*. `classify7` answered `GPL`, correctly; **the control was wrong.**
+  Quantified over the 165 `gnu_bodies`: **61 name Affero in their first 5 lines (real AGPL) and 91 name
+  it only deeper (the GPL-3.0 cross-reference)** — **a whole-body Affero detector mislabels 91 of 165.**
+- **The fix's own trap.** With the composition channel in, every real AGPL body returned
+  `MULTI:AGPL+GPL`, because the AGPL-3.0 **preamble** says *"our General Public Licen**s**es"* three
+  times. **The plural is the FSF's name for its own family and is never a second grant.** `classify7`
+  credits GPL only on a **singular** naming and suppresses it when the title names Affero or Lesser.
+  **Five of five controls pass; 7 changes; 0 regressions.**
+
+🔴 **The standing caution for this file.** `agents/top.md` has one licence cell per row and **seven rows
+in this KB's corpus cannot be expressed in one.** Three of the seven split by **file path or file
+extension**, which no manifest field and no SPDX expression in any of these repositories records.
+
+**Noise series #499.**

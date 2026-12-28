@@ -13615,3 +13615,166 @@ hands over. **It is not a product a studio can ship.** Any engagement scoped as 
 is mis-scoped, and the licence files — not the README badges — are where that is written down.
 
 **Noise series #498.**
+
+---
+
+## Pattern P88-1 — "A licence body has a third kind of line, and it is the only one that says 'two'"
+
+Every licence reader this KB has written had two channels: **title lines** (short, naming a licence, no
+grant verb) and **grant lines** (`licensed under`, `released under`, …). Both are blind to a
+**composition statement**, which declares the work's licence *structure* rather than granting anything:
+
+- *"The ESPHome License is made up of two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE."* — **92
+  characters**, so a `<= 80` title rule rejects it; *"is made up of"* is not a grant verb, so a grant regex
+  rejects it. The body came back single-valued `MIT`.
+- *"This project is dual-licensed under your choice of:"*, *"Licensed under either of … at your option."*,
+  *"Source code … is covered by (i) a triple license under …"* — the same shape.
+
+**Recipe.** Add a third channel with **no length filter** — a composition statement is long *because* it
+names two licences:
+
+```bash
+COMPOSITION_RE='(made up of (two|three|multiple)|dual[ -]licen[cs]|tri(ple)?[ -]licen[cs]|multi[ -]licen[cs]|licen[cs]ed under either|at your option|two base licen[cs]es|both .{0,24}licen[cs]es)'
+grep -iE "$COMPOSITION_RE" "$window" | head -6 > "$c"   # NO awk 'length<=80' here
+cat "$titles" "$grants" "$c" > "$union"                  # families counted over the union
+```
+
+🔑 **Why this is a pattern and not a regex.** Three passes argued about the *width* of the title window
+(24 lines → 3 lines → line-anchored → unanchored) and `87-P1` concluded *"the window was never the knob."*
+It was right, and it had not found the reason: **the sentence is not a title and not a grant, so no window
+over those two channels can reach it.** When a classifier misses a case at every parameter value, the
+missing thing is a **channel**, not a setting.
+
+**Repos this applies to, verified:** `esphome/esphome`, `meilisearch/meilisearch`, `twentyhq/twenty`,
+`willowridge1234/new-liquor-license-data-guide`, plus three content-hashed bodies in
+`compose/code/p73-ellipsis-class/bodies/`. **7 of 377, zero false positives.**
+
+## Pattern P88-2 — "A cross-reference is not a second grant, and the plural is how you tell"
+
+Adding the composition channel made **every real AGPL body** in the corpus return `MULTI:AGPL+GPL`,
+because the AGPL-3.0 **preamble** says *"our General Public Licen**s**es"* three times, and GPL-3.0's
+**section 13** is headed *"Use with the GNU Affero General Public License."* Both are documents referring
+to their own family; neither grants a second licence.
+
+**Recipe — two independent guards, because one is not enough:**
+
+```bash
+# 1. SINGULAR only.  "General Public Licenses" (plural) is the FSF's name for its family.
+grep -iE 'GENERAL PUBLIC LICEN[CS]E([^S]|$)' "$u" | grep -ivE 'AFFERO|LESSER' && echo GPL
+# 2. Document-level hierarchy: a title naming Affero or Lesser outranks a bare GPL mention.
+grep -qiE 'AFFERO|LESSER' "$titles" && fams=$(printf '%s\n' "$fams" | grep -vx 'GPL')
+```
+
+**Measured, and the number is the argument:** over the 165 `gnu_bodies`, **61 name Affero in their first
+5 lines (real AGPL) and 91 name it only deeper (the GPL-3.0 cross-reference).** 🔴 **A whole-body `AFFERO`
+grep mislabels 91 of 165 bodies — 55 %.** Pass 88's own hierarchy *control* was built with exactly that
+grep, picked a GPL-3.0 body, and **failed, correctly, against the classifier that was right** (`88-D1`).
+
+## Pattern P88-3 — "Ask who asserted the value before you overwrite it"
+
+Nomination 2 asked for the **137 disagreements across 20 committed TSVs** to be written back. Measured
+first (`88-P3`), the 137 split three ways and **only one of the three is a write-back**:
+
+| Provenance | Rows | Right operation |
+|---|---|---|
+| this KB's own classifier output | **81** | **write back** — the value is simply wrong |
+| the GitHub API's `license` field (`NOASSERTION`, `BSD-2-Clause`, …) | **56** | **additive sidecar** — the cell is a TRUE record of a third party's answer |
+| of those 56, the API is **more precise or equivalent** (`BSD-2-Clause`→`BSD`, `CC-BY-SA-4.0`→`CC`, `Unlicense`→`PUBLIC_DOMAIN`) | **11** | **nothing** — the "correction" would DISCARD the clause number |
+
+**Discriminator, and why it is sound:** `NOASSERTION` is a token in GitHub's licence vocabulary and in
+**no classifier this KB has ever written** — `grep -c NOASSERTION compose/code/p8*/classify*.sh` → **0 in
+all six.** A TSV carrying it records a third-party assertion.
+
+🔑 **22 of 137 (16.1 %) were never errors.** A disagreement between two instruments is not evidence that
+one is wrong; it can be evidence that **one is more specific**, or that **they are answering different
+questions**. Nomination 2 as written — *"rewrite the TSVs"* — is **retired as partly harmful**.
+
+## Pattern P88-4 — "In an edge table, a family belongs to a node, and the key must say which one"
+
+`compose/code/p86-submodule-grants/divergence.tsv` is `bearer ⇥ bearer_family ⇥ submodule ⇥ sub_family ⇥
+verdict` — **one row per EDGE, not per repository.** Two consequences, both measured:
+
+1. **`(slug, recorded, source_tsv)` is not a row key there.** `valhalla/valhalla` as `MIT` matches
+   **eleven** rows. Pass 87's "137 disagreements" counts **(slug, family) pairs**, not cells; the real cell
+   count behind the 81 repairable pairs is **102**.
+2. 🔴 **The family on a bearer's row may belong to the SUBMODULE.** `family_diff2.tsv` lists
+   *"`frappe/hrms` MIT → GPL"* in `divergence.tsv`, but `frappe/hrms`'s own family there is already `GPL`;
+   the `MIT` on its row is **`frappe/frappe-ui`'s**. **11 of 137 (8.0 %) are mis-attributions, not
+   disagreements** (`88-G2`).
+
+**Recipe — the guard, and the audit that found it was needed:**
+
+```bash
+nf=$(awk -F'\t' 'NR==1{print NF; exit}' "$f")
+if [ "$nf" = 5 ] && { [ "$col" = 2 ] || [ "$col" = 4 ]; }; then
+  role=$((col-1))                                   # family at 2 belongs to node at 1; at 4 to node at 3
+  awk -F'\t' -v s="$slug" -v k="$role" '$k==s{n++} END{exit !(n+0)}' "$f" || { echo ROLE_MISMATCH; continue; }
+fi
+```
+
+🔴 **Written without that guard, the repair silently replaced 5 cells of OTHER repositories' correct
+licences** — `frappe/frappe-ui`'s MIT became GPL. **It was caught by an audit run AFTER the write and
+BEFORE the commit**, the tree was reset, the guard added, and the whole repair re-run from clean. **The
+only reason this is a defect and not published data is that the audit ran before the commit.**
+
+## Pattern P88-5 — "Type a cell by its values; judge a row by its header"
+
+`Pattern P87-3` says **detect a column by its values, never by its header** — a column named `license`
+holds filenames (`87-D1`, 1,563 → 137). Pass 88 found the **converse** case, and both rules are true:
+
+- **Line 7543 of `repos/foundations.md`** matched a source-available licence family and is **not a
+  repository row at all** — it is the `| Mechanism |` row of a four-column comparison matrix whose first
+  cell is a **row label**. Guard: **require the row to name a repository** (`grep -q 'github\.com/'`).
+- **Line 7374** carries `BUSL-1.1` with no warning marker **inside the cell**, and is nonetheless a
+  disclosure — because its table is headed `| Foundation | ★ | Permissive core | **Restricted part** | … |`
+  and the token sits in the column headed **"Restricted part"**.
+
+🔑 **The rule that resolves the apparent contradiction:** ask whether you want to know **what a cell is**
+(then read values — a header can lie about type) or **what a row claims** (then read the header — the
+cell cannot carry the stance). Both of pass 88's `88-P6` false positives came from applying the first rule
+to the second question. **Caught by reading the two rows the classifier returned** (`88-D5`); the bar would
+have HIT on artefacts.
+
+## Pattern P88-6 — "An instrument can be inapplicable rather than wrong, and that is a different repair"
+
+`87-G2` nominated a copyright-year staleness detector — *"two `grep`s per slug over the published tier"* —
+with its false-positive rate *"completely unmeasured"*. Measured over the foundations tier:
+
+| | 12 reached | 30 reached |
+|---|---|---|
+| `LICENSE` carries a copyright year | 6 (50 %) | **19 (63 %)** |
+| `README.md` carries a copyright year | 1 (8 %) | **1 (3 %)** |
+| **both — the comparison is computable** | **0** | **0 (0.0 %)** |
+
+🥇 **The rate is not unmeasured; on this population it is unmeasurABLE.** The binding constraint is the
+**precondition**, not the signal: a README with a `Copyright` line is **1 in 30**. `snowplow/snowplow` has
+one, and that — not staleness — is what made it findable. **A detector validated on the only member of its
+population that satisfies its precondition is validated on its own selection effect.**
+
+**Recipe.** Before measuring an instrument's error rate, **measure the share of the population on which it
+can run at all**, and report that first. If it is near zero, the repair is a **different input** — here,
+`git` commit dates or the `pushed_at` field this KB already stores — not a better threshold.
+
+## Pattern P88-7 — "The retail agentic-commerce engagement, with licence cardinality attached per layer"
+
+Pass 87's `Pattern P87-7` gave this stack with the build/buy answer per region. Pass 88 adds the column
+that was missing: **how many licences each layer's grant file actually declares, and where the boundary
+runs.**
+
+| Layer | Repo | Families in ONE grant file | Boundary runs by | Scoping consequence |
+|---|---|---|---|---|
+| Protocol | [`agentic-commerce-protocol`](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol), [`Universal-Commerce-Protocol/ucp`](https://github.com/Universal-Commerce-Protocol/ucp), [`x402-foundation/x402`](https://github.com/x402-foundation/x402) | **1** — Apache-2.0 | — | 🟢 **Shippable.** The three standards are the one clean layer |
+| Reference impl | [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | 1 | — | Already catalogued; ~93 ★, small |
+| Storefront | [`medusajs/medusa`](https://github.com/medusajs/medusa) | MIT + a **separate** `ENTERPRISE-LICENSE.md` | **file** (3 enumerated paths) | RBAC/SSO/audit are commercial — **buy** |
+| CRM | [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | **`MULTI:AGPL+MIT`** | **per-file comment** `/* @license Enterprise */` **+ named packages** | 🔴 AGPL attaches **on network deployment** → **client-owned deployment only** |
+| Retrieval | [`meilisearch/meilisearch`](https://github.com/meilisearch/meilisearch) | **`MULTI:BUSL+MIT`** (+ OpenLDAP) | **feature** (sharding, multi-node, S3, federated) | 🔴 The features scale needs are the BUSL ones → **`qdrant/qdrant` (Apache-2.0) is the build answer** |
+| Store sensing | [`esphome/esphome`](https://github.com/esphome/esphome) | **`MULTI:GPL+MIT`** | **file EXTENSION** — `.c .cpp .h .hpp .tcc .ino` → GPLv3 | 🔴 Any compiled C++ makes the artefact GPLv3. **The extension list IS the licence** |
+| Behavioural data | [`snowplow/snowplow`](https://github.com/snowplow/snowplow) components | superproject Apache-2.0; **15 of 15 submodules `SNOWPLOW_LUL`**; `dbt-snowplow-utils` **non-commercial** | **submodule** | 🔴 `87-P1`: **12 of 12 build spellings → 404.** The Apache-2.0 file licenses **a table of contents** |
+
+🔑 **The single most important line in this pattern:** **three of the seven layers declare more than one
+licence in a single grant file, and in three of those the boundary is a PATH or an EXTENSION — not a
+component, not an edition, and not anything any manifest or SPDX expression in these repositories
+records.** A studio that answers *"may we ship this?"* at the repository level has answered the wrong
+question for **three of seven layers**. **The answer is in the build system.**
+
+**Noise series #506.**

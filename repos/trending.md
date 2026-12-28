@@ -11,6 +11,62 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 88) — the staleness detector nominated for the whole published tier is computable on 0 of 30 repositories, and the reason is that READMEs do not carry copyright years
+
+**[unit = repositories; denominator = the first **30** distinct GitHub slugs in `repos/foundations.md`
+whose `LICENSE` **and** `README.md` both return HTTP 200 on `raw.githubusercontent.com`, reached by
+probing 38 slugs of the 1,012 the file names; `snowplow/snowplow` EXCLUDED as the known positive;
+`curl -D -` with the LAST status line, because `curl -sI` is 403 in this session (`181-R1`);
+`compose/code/p88-nom5/yearstale88.sh`, `yearstale88.tsv`, `yearstale88_30.tsv`]**
+
+🔴 **`88-P4` REFUTED, and the refutation retires the instrument rather than the bar.** The bar asked for
+**≥ 2 of 12** repositories whose `LICENSE` copyright year is strictly older than their `README.md`
+copyright year. **Measured: 0.** But the interesting number is not the zero:
+
+| Measure | 12-slug sample | 30-slug sample |
+|---|---|---|
+| Reached (both files HTTP 200) | 12 | 30 |
+| `LICENSE` carries a copyright year | 6 (50 %) | **19 (63 %)** |
+| `README.md` carries a copyright year | 1 (8 %) | **1 (3 %)** |
+| **Both — i.e. the comparison is computable** | **0** | **0 (0.0 %)** |
+
+🥇 **`88-G3` — the detector cannot be computed for a single repository in its intended population.** Pass
+87 nominated it as *"two `grep`s per slug over the published tier"* and called its false-positive rate
+*"completely unmeasured"*. It is not unmeasured; on this population it is **unmeasurABLE**. The binding
+constraint is not staleness, it is that **a README with a `Copyright` line is rare — 1 in 30.**
+`snowplow/snowplow` has one, and **that, not staleness, is what made it findable.** A detector validated
+on the one repository that satisfies its precondition is a detector validated on its own selection
+effect — the same shape as pass 86's 68.75 %, which `87-P3` already retired.
+
+🔑 **The instrument is salvageable, but only with a different year source.** `git` commit dates, or the
+`pushed_at` field this KB already stores, are present for every repository; README prose is not.
+**Nomination 3 is re-specified rather than retired.**
+
+### Reachability, recorded because it is the precondition everything else rests on
+
+**38 slugs probed → 30 reached → 8 unreachable (21.1 %)**, every unreachable one because `LICENSE` returns
+404 at both `main` and `master` (a different spelling, or no root grant file). This KB has measured
+grant-file spellings at 12, 15, 26, 41 and 45 variants across earlier passes; **the two-spelling probe
+used here is deliberately shallow and its 21.1 % miss rate is an upper bound on absence, not a finding
+about absence.** Said here so no later pass reads 8/38 as a grant-file gap.
+
+### The repository layer, re-read from committed bytes: 7 multi-licensed bodies in 377
+
+| Body | Recorded | Actually declares | Mechanism |
+|---|---|---|---|
+| [`meilisearch/meilisearch`](https://github.com/meilisearch/meilisearch) | `BUSL` | **`MULTI:BUSL+MIT`** | MIT core + BUSL-1.1 EE + OpenLDAP on the LMDB connector |
+| [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | `AGPL` | **`MULTI:AGPL+MIT`** | AGPLv3 + per-file `/* @license Enterprise */` + MIT SDK packages |
+| [`esphome/esphome`](https://github.com/esphome/esphome) | `MIT` → `GPL` | **`MULTI:GPL+MIT`** | **By file extension**: GPLv3 for C++/runtime, MIT for Python |
+| [`willowridge1234/new-liquor-license-data-guide`](https://github.com/willowridge1234/new-liquor-license-data-guide) | `CC` | **`MULTI:CC+MIT`** | CC-BY for docs, MIT for `tools/` and `tests/` |
+| three bodies held only by content hash in `p73-ellipsis-class/bodies/` | `GPL`, `AGPL`, `Apache-2.0` | **`MULTI:Apache-2.0+GPL`**, **`MULTI:AGPL+Apache-2.0+ELASTIC+SSPL`**, **`MULTI:Apache-2.0+MIT`** | *"dual-licensed under your choice of"*, *"a triple license under"*, *"Licensed under either of … at your option"* |
+
+🔑 **The classifier change made ZERO regressions — 7 changes, all additive, 44 `UNKNOWN` before and 44
+after.** That is a first in this KB: `86-D8` and `87-D2` were both fixes that made the corpus measurably
+worse, and both were caught only because the recount ran before the sentence was written. **The recount
+ran again here and the answer was clean.**
+
+**Noise series #502.**
+
 ## 2026-12-28 (pass 87) — the flagship platform's own LICENSE file is four years staler than its README, and 49 passes of licence sweeping never compared the two
 
 **[unit = repositories; denominator = `snowplow/snowplow`, the superproject whose grant divergence pass

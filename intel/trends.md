@@ -19756,3 +19756,270 @@ saturation**. **Noise series #497.**
 5. 🔴 **`snowplow/dbt-snowplow-utils` is non-commercial and is still recommended in
    `repos/foundations.md`** — measured twice, edited never.
 6. 🔴 **`gmilano/retail-kb`'s own licence** — 24th pass, blocker named, owner's decision.
+
+## Added 2026-12-28 (pass 88) — the inherited bar was built on a figure its own nomination had already withdrawn, a three-pass red debt that one grep showed was paid before it was written, and a repair instrument that corrupted five cells before an audit caught it
+
+### 1. 🥇🥇 `88-G1` — the multi-licence declaration is neither a title nor a grant, and that is why four passes of window-tuning could not see it
+
+`87-G1` said *"no widening of any window fixes this. It is the data model."* **Right conclusion, wrong
+mechanism.** `esphome/esphome` declares its structure in a **92-character** sentence — *"The ESPHome
+License is made up of two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE."* — which a `<= 80`
+title rule rejects **for length** and a grant regex rejects **for lacking a grant verb**. A **composition
+statement** is a third kind of line, and it is long *because* it names two licences. Adding a third
+channel with **no length filter** turned that body from `MIT` into `MULTI:GPL+MIT`. => `Pattern P88-1`.
+
+**When a classifier misses a case at every parameter value, the missing thing is a channel, not a
+setting.** Three passes of arguing about the window was three passes of tuning the wrong knob, and
+`87-P1` said so without finding the reason.
+
+### 2. 🔴 `88-P1` REFUTED at 7 of 377 against a bar of 12 — and the bar's arithmetic was contaminated by its own nomination
+
+**7 bodies (1.86 %) declare two or more distinct families; all 7 read and verified; zero false
+positives.** The bar came from *"at least 4× the 3 this pass found by reading."* But `87-G1`'s own next
+sentence said one of those three — `LimeSurvey/LimeSurvey` — was *"one plain error among two schema
+limits."* **The multi population it had actually observed was 2.** `4 × 2 = 8` is the figure its prose
+supported; the measurement returned **7**.
+
+🔑 **So the direction was right and the multiplier was invented.** The incidental detector (two
+single-valued classifiers disagreeing) saw **2** genuine multis; a direct search found **7** — **3.5×**,
+within one of the bar the nomination's own text implied, and well under the bar it wrote down.
+`LimeSurvey` is confirmed single-valued `GPL` by the regression control, exactly as `87-G1` predicted.
+**A bar inherited verbatim inherits its errors verbatim** — and pass 88 sealed it verbatim **on purpose**,
+because nomination 1 said it was *"ready to seal verbatim"*.
+
+### 3. 🔴 The denominator was wrong on arrival, and it was invalidated by the commit that published it
+
+Nomination 1 named *"the **376** bodies committed under `compose/code/*/bodies*`, enumerated by `find`
+before any count is reported (`Pattern P84-6`)"*. Measured:
+
+- `-path '*bodies*'` also matches two files **named** `fetch_bodies.sh` → the naive glob returns **379**.
+- `git ls-tree -r --name-only 4e6629c | grep -cE '/(bodies|gnu_bodies|bodies_ctl)/'` → **376**. The same
+  command at `HEAD` → **377**. **Pass 87's own ingest commit added the 377th body.**
+
+🥇 **The nomination demanded `Pattern P84-6` and was itself invalidated, in the same commit, by its own
+pass's write.** `enumerate88.sh` now prints the denominator from the tree at every run and asserts it
+before any rate is printed.
+
+### 4. 🟢 `88-P2` REFUTED at 0 — and it closes a question rather than leaving one open
+
+**0 of the 44 `UNKNOWN` bodies resolve under the new channel. Bar was ≥ 4. `UNKNOWN` is 44 before and 44
+after.** Nomination 1 worried the multi-licensed population might hide in the `UNKNOWN` residue, out of
+reach of a title-and-grant scan. **It does not hide there.** The 44 remain unexplained and **no
+instrument this KB has built has moved a single one of them** — stated plainly so the next pass does not
+re-nominate the composition channel as the way in.
+
+🔑 **And the change made ZERO regressions: 7 changes, all additive.** `86-D8` and `87-D2` were both fixes
+that made the corpus measurably **worse** (62 → 89 `UNKNOWN`), caught only because a recount ran before
+the claim was written. **The recount ran again here and came back clean — the first time in this KB.**
+
+### 5. 🔴 `88-D1` — the control was wrong and the classifier was right, and the fixture is the only reason anyone knows
+
+The AGPL hierarchy control selected its fixture with a **whole-body** `grep` for `AFFERO` and picked
+`AbianS/posandbox` — **GPL-3.0**, whose **section 13** is headed *"Use with the GNU Affero General Public
+License"* (lines 552–559 of 35,150 bytes). `classify7` answered `GPL`, correctly, and **the control
+failed.** Quantified over the 165 `gnu_bodies`: **61 name Affero in their first 5 lines (real AGPL), 91
+name it only deeper.** 🔴 **A whole-body Affero detector mislabels 91 of 165 bodies — 55 %.** That number
+exists only because a control asserted an expected answer and lost. => `Pattern P88-2`.
+
+And the fix had its own trap: the composition channel made **every real AGPL body** return
+`MULTI:AGPL+GPL`, because the AGPL-3.0 **preamble** says *"our General Public Licen**s**es"* three times.
+**The plural is the FSF's name for its own family and is never a second grant.**
+
+### 6. 🥇 `88-P3` REFUTED at 56 of 137 (40.9 %) against a bar of 60 — and the refutation rewrites the nomination it was testing
+
+Nomination 2 asked for the 137 disagreements to be written back into the 20 TSVs. Measured first, they
+split three ways:
+
+| Provenance | Rows | Right operation |
+|---|---|---|
+| this KB's own classifier output | **81** | write back |
+| GitHub's `license` API field (`NOASSERTION` et al) | **56** | additive sidecar — the cell is a **true record of a third party's answer** |
+| …of those 56, the API is **more precise or equivalent** | **11** | **nothing** — `BSD-2-Clause`→`BSD` DISCARDS the clause number |
+
+**Discriminator, controlled:** `NOASSERTION` appears in **0 of 6** classifiers this KB has written
+(`classify3`…`classify7`), so a TSV carrying it records a third-party assertion. 🔑 **22 of 137 (16.1 %)
+were never errors at all.** A disagreement is not evidence that one side is wrong; it can be evidence that
+one is **more specific**. => `Pattern P88-3`.
+
+### 7. 🔴 `88-G2` — 11 of the 137 are mis-attributions, and the repair instrument acted on them before an audit stopped it
+
+`divergence.tsv` is `bearer ⇥ bearer_family ⇥ submodule ⇥ sub_family ⇥ verdict` — **one row per EDGE.**
+`family_diff2.tsv` lists *"`frappe/hrms` MIT → GPL"*, but `frappe/hrms`'s own family there is already
+`GPL`; the `MIT` on its row belongs to **`frappe/frappe-ui`**. **11 of 137 (8.0 %) attribute a submodule's
+family to its bearer.** Also: `(slug, recorded, source_tsv)` **is not a row key** in an edge table —
+`valhalla/valhalla` as `MIT` matches **11** rows, so the "137 disagreements" counts **pairs**, not cells.
+
+🔴 **Written without a role guard, the repair replaced 5 cells of OTHER repositories' correct licences.**
+`frappe/frappe-ui`'s MIT became GPL. **An audit run after the write and before the commit caught it**, the
+tree was reset to `HEAD`, the guard was added, and the entire repair re-run from clean. => `Pattern P88-4`.
+
+**Final repair, published: 66 pairs written back directly, 3 more resolved on the role key (102 cells in
+12 files), 11 refused as mis-attributed, 1 still ambiguous, 56 to the sidecar. Row counts unchanged in
+all 12 files.** 🔑 **Pass 87 published the diff and rewrote nothing; pass 88 rewrote the data.** That is
+`Pattern P86-5` finally honoured rather than re-proved.
+
+### 8. 🥇🥇 `88-G4` — a red standing debt that was discharged before it was first written, carried for three passes
+
+Nomination 5, red since pass 86: *"`snowplow/dbt-snowplow-utils` IS NON-COMMERCIAL AND IS STILL
+RECOMMENDED IN `repos/foundations.md` — measured twice, edited never."* Three greps:
+
+- **`grep -cE '^\|.*dbt-snowplow-utils' repos/foundations.md` → 0 table rows.** The repo is **not in that
+  file**. Its single appearance is inside pass 87's prose *about the superproject*.
+- **The file's one Snowplow row is the bearer-grant census.** `snowplow/snowplow`'s own `LICENSE` really
+  is Apache-2.0, so **the cell is correct as written**.
+- **Where the repo IS named** — `agents/top.md`, `compose/patterns.md` — it was **already flagged 🔴
+  non-commercial with the clause quoted.**
+
+🔴 **And pass 87's own sentence, *"recommended in this file as a behavioural data foundation"*, is false of
+the file it is written in.** Corrected in place at the point it was published. 🔑 **The register was wrong,
+not the data — and three passes of 🔴 went to a row that does not exist. The lesson is not about Snowplow:
+it is that a standing debt must name a file and a line, and be re-tested against the tree, or it becomes
+folklore with a red circle on it.**
+
+### 9. 🔴 `88-P6` REFUTED at 0 — and both of its first two "hits" were artefacts
+
+**0 rows in `repos/foundations.md` recommend a non-commercial or source-available dependency.** Of 10
+matching rows: **7 flagged inline, 1 flagged by its column header, 2 are not repository rows.** The first
+classifier returned **2 RECOMMENDED** and both were wrong:
+
+- **line 7543** is the `| Mechanism |` row of a comparison matrix — **a row LABEL compiled as data**;
+- **line 7374** carries `BUSL-1.1` with no marker in the cell, inside a table headed
+  `| Foundation | ★ | Permissive core | **Restricted part** | … |` — **the disclosure is in the column
+  header.**
+
+🥇 **`Pattern P87-3` (type a column by its values, never its header) and `Pattern P88-5` (judge a row's
+stance by its header) are both true and point opposite ways.** Which applies depends on whether you are
+asking *what a cell is* or *what a row claims*. **Both false positives came from applying the first to the
+second question**, and the bar would have HIT on artefacts.
+
+### 10. 🥇 `88-P4` REFUTED at 0, and `88-G3` retires the instrument instead of the bar
+
+The copyright-year staleness detector, nominated as *"two `grep`s per slug over the published tier"*:
+
+| | 12 reached | 30 reached |
+|---|---|---|
+| `LICENSE` has a copyright year | 6 (50 %) | **19 (63 %)** |
+| `README.md` has a copyright year | 1 (8 %) | **1 (3 %)** |
+| **both — computable** | **0** | **0 (0.0 %)** |
+
+🔑 **The false-positive rate is not unmeasured; on this population it is unmeasurABLE.** The binding
+constraint is the **precondition**: a README with a `Copyright` line is **1 in 30**. `snowplow/snowplow`
+has one, and **that, not staleness, is what made it findable** — a selection effect of the same shape
+`87-P3` already retired. **Nomination 3 is re-specified against `git` commit dates or the stored
+`pushed_at`, not retired.** => `Pattern P88-6`.
+
+### 11. 🔴 `88-P5` HIT — a SIXTH consecutive saturation, and this time the slot was sealed so its falsifier was the good news
+
+**16 of 16 regional tokens already held. NEW = 0. Saturation 100.0 %.** Both positive controls printed
+`HELD`; both negative controls printed `NEW`. The bar was **0 survivors** and the falsifier was *"one
+token survives"* — i.e. **the slot could only lose by the channel producing something**, which would have
+been the better outcome. It did not.
+
+🔴 **`88-D4`, in the direction that flatters the slot.** The probe's first version ran
+`grep -ril -- "$2" --include='*.md' .` — **`--` before `--include` makes `grep` read the option as a
+FILENAME**, so it searched the whole tree and reported one token in **49** files where the real figure is
+**11**. **The error inflates `HELD`, i.e. it manufactures saturation.** Caught because 49 looked too high
+for a repository name.
+
+🔑 **Nomination 4 is resolved, not deferred:** the four queries become **one currency check per pass**.
+**But the counterweight is honest** — pass 87 argued the reachable host out-yields them, and this pass
+**`raw.githubusercontent.com` produced no market intelligence at all**. It produced a finding about an
+instrument. **A channel that works is not the same as a channel that yields.**
+
+### 12. The regional reading, with the gaps named
+
+**EMEA returned the only dated enacted instrument any region produced** — the **EU AI Act's transparency
+obligations from August 2026**, governance duties at **2 August 2026**. **North America, APAC and LATAM
+each returned no enacted retail-specific AI rule, and each says so in its own cell.** LATAM's sweep
+returned **GDPR** as its sole regulatory reference — **EU law, not a regional rule** — and did **not**
+return Brazil's PL 2338, which pass 87 used to close `86-G2`. 🔑 **The regional query is therefore
+demonstrably not a regulatory source for LATAM: it could not re-find the finding this KB already holds.**
+
+Binding constraint per region, which is what scopes an engagement: **EMEA a date; APAC data
+fragmentation; LATAM platform readiness (80 % of major e-commerce platforms technically deficient, 38 %
+GenAI adoption against 23 % measurable value); North America licence economics.** Only one of the four is
+regulatory.
+
+### 13. 📌 Nominations for pass 89 — with the measurement attached and the instrument named
+
+🥇🥇 **(1) THE 44 `UNKNOWN` BODIES ARE THE ONLY POPULATION NO INSTRUMENT HAS MOVED.** Unchanged at 44
+across `classify4`, `5`, `6` and now `7`; `88-P2` proved the composition channel reaches **none** of
+them. **[unit = licence bodies; denominator = the 44 `UNKNOWN` rows of
+`compose/code/p88-multi-family/multi88.tsv`, enumerated before any rate; zero network — all 44 are
+committed.]** 🔑 **Bar, sealed in advance: at least 20 of the 44 (45.5 %) fall into THREE OR FEWER
+distinct structural causes**, read by hand, one line of evidence quoted per body. **Falsifier: the 44
+need four or more causes, i.e. the residue is a long tail and no further branch is worth writing.**
+**Why it can lose:** every previous attempt to characterise this residue produced a new branch rather
+than a class, and 44 bodies that four classifiers all failed on may simply have 44 reasons. **Read them
+before writing a branch** — `87-D2` is what happens when the branch comes first.
+
+**(2) 🔴 THE 11 MIS-ATTRIBUTED ROWS ARE STILL IN `family_diff2.tsv`.** Pass 88 refused to act on them and
+logged why (`ROLE_MISMATCH`), but **the inherited diff still asserts them**. Regenerate it with a role-aware
+key so the file says *"`frappe/frappe-ui` MIT"* and not *"`frappe/hrms` MIT"*. Instrument exists
+(`compose/code/p88-repair/`); what is missing is the regeneration. **This is `Pattern P86-5` again, one
+level up: pass 88 corrected the TSVs and left the DIFF wrong.**
+
+**(3) RE-SPECIFY THE STALENESS DETECTOR AGAINST A YEAR SOURCE THAT EXISTS** (`88-G3`): `git` commit dates
+or the stored `pushed_at`, present for every repository, against the 63 % of `LICENSE` files that do carry
+a year. **The README channel is 1 in 30 and is not a channel.**
+
+**(4) THE FOUR REGIONAL QUERIES ARE A CURRENCY CHECK FROM NOW ON** — six consecutive saturations, resolved
+in §11. **But do not promote the reachable host in their place on pass 87's argument alone: pass 88 is the
+counter-example.** Pick the instrument from the question, not from the channel.
+
+**(5) 🔴 `gmilano/retail-kb` STILL SHIPS NO LICENCE FILE FOR ITS OWN 23,000+ TABLE ROWS** — inherited,
+**twenty-fifth** pass; the owner's decision, not this pass's to take.
+
+**(6) ✅ NOMINATION 5 IS CLOSED, NOT CARRIED.** `88-G4` measured all three of its claims false. **Do not
+re-nominate it.** If a later pass finds a real non-commercial recommendation, it must cite **a file and a
+line number** and re-test against the tree.
+
+**Unusable tokens added by retail pass 88:** a **window width** as a licence-title boundary (confirmed a
+fourth time, now with the mechanism); a **whole-body `AFFERO` grep** as an AGPL test (mislabels 91 of
+165); the **plural "General Public Licenses"** as a grant; **`--` placed before `--include`** in `grep`
+(the option becomes a filename and `HELD` inflates); **`(slug, family, file)`** as a row key in an edge
+table; a **bearer's row** as the place its submodule's family lives; a **row LABEL** in a comparison matrix
+as a data row; a **cell with no warning marker** as an unflagged recommendation when its column header
+carries the disclosure; a **README copyright line** as a year source (1 in 30); an **instrument's
+false-positive rate** quoted before its applicability was measured; a **nomination's own arithmetic**
+when its prose already withdrew the multiplicand; and a **standing 🔴 debt** that no pass re-tested
+against the file it names. **Noise series #505.**
+
+### 14. 🔴 `88-D6` — a 404 repository slug was live in this KB's published content, and the publication gate caught it on the way out
+
+Pass 87's own closing lesson was that the noise-series hole at `#496` was *"found by checking the
+published artefact, not the draft"*, and it asked for a gate run **before the commit**. Pass 88 ran one,
+and it fired on something else: **`git ls-remote` on every `github.com` URL added this pass returned
+`FAIL` for `NVIDIA/Retail-Agentic-Commerce`.**
+
+The correct slug is **`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`** — which this KB already holds
+**107** times. The wrong one was live **3** times at `HEAD` (twice in `repos/foundations.md`, once in the
+sealed `predictions_pass63.md`) and pass 88 was about to add a fourth. **All live occurrences are
+corrected; the sealed prediction file is left untouched, because a sealed file is never annotated.**
+
+🔑 **Two things this says.** First, **a 404 is not a finding and a 404 slug is worse than no slug** — the
+standing rule, and the KB had been breaking it for 25 passes in its own flagship agentic-commerce row.
+Second, **the gate that caught it is cheap and was not being run**: one `git ls-remote` per added URL,
+10 calls, no API quota, and it found a defect that a *reading* of the row could never find, because
+`NVIDIA/Retail-Agentic-Commerce` is exactly what a plausible NVIDIA repository is called. **The web
+snippet that prompted the row said "NVIDIA's Retail-Agentic-Commerce repository", and that phrase is how
+the wrong slug gets written.**
+
+
+## Nominations for pass 89
+
+*(Recorded at the very end, above the next pass's trends, strictly append-only and never re-ordered.)*
+
+1. 🥇🥇 **Characterise the 44 `UNKNOWN` bodies** (§13.1) — bar (≥ 20 of 44 in ≤ 3 causes), falsifier
+   (4+ causes), denominator and the read-before-you-branch requirement are specified above and are
+   **ready to seal verbatim**. **Zero network.** 🔴 **Re-enumerate the denominator from the tree at seal
+   time: pass 88 inherited a 376 that was already 377.**
+2. 🔴 **Regenerate `family_diff2.tsv` with a role-aware key** — 11 mis-attributed rows still asserted
+   (`88-G2`).
+3. **Re-specify the staleness detector against `git` dates or `pushed_at`** (`88-G3`); the README channel
+   is 1 in 30.
+4. **The four regional queries are a currency check, not research** — six saturations; and pick the
+   replacement instrument from the question, not the channel.
+5. 🔴 **`gmilano/retail-kb`'s own licence** — 25th pass, blocker named, owner's decision.
+6. ✅ **Nomination 5 (dbt-snowplow-utils) is CLOSED by `88-G4`. Do not re-nominate without a file and a
+   line number.**

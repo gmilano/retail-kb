@@ -19582,3 +19582,137 @@ re-run per engagement.**
   per content file, counted before the commit, not after the push.**
 
 **Noise series #496.**
+
+---
+
+## Market size — pass 88 addendum: the mandated sweep returned ZERO figures this KB did not already hold, and NOT ONE primary source resolves (51st pass)
+
+**[unit = market figures; denominator = every figure returned by the four mandated regional queries plus
+the global trends query; novelty tested with `grep -ril --include='*.md'` against this KB's own corpus,
+two positive and two negative controls declared first
+(`compose/code/p88-regional/novelty88.sh`, `novelty88.tsv`)]**
+
+🔴 **16 of 16 tokens already held. NEW = 0. Saturation = 100.0 %. Sixth consecutive.** Every figure below
+is marked `[snippet]` individually: **no primary market source was fetched this pass, for the fifty-first
+consecutive pass.** `WebFetch` remains unavailable for non-GitHub hosts; the only reachable host is
+`raw.githubusercontent.com`, which serves no consultancy PDF. **Treat every percentage here as a vendor or
+consultancy projection, directional, and unverified at source.**
+
+## Opportunities by region — pass 88 (2026-12-28): the build/buy answer now turns on a file extension, and in one region on whether a README carries a copyright line at all
+
+### North America
+
+- `[snippet]` **The two sources disagree and the range is given rather than a single invented number.**
+  Mordor Intelligence puts the **America AI-retail market at USD 6.43 bn in 2026**, reaching **USD 12.66 bn
+  by 2031**, and says North America held **66.83 %** of 2025 value. A second, weaker source puts North
+  America at **39.4 % of global AI-in-retail spend, USD 5.90 bn in 2026**, with the **US at USD 4.01 bn**.
+  🔴 **66.83 % and 39.4 % cannot both be the regional share.** Both held already.
+- `[snippet]` **Agentic AI is early, not deployed.** A Business Research Group survey of North American
+  retailers reports adoption *"surging"* while retailers *"may overestimate meaningful impact"*, and places
+  **agentic AI in the early-adoption phase**. Mordor adds that adoption is uneven — capital-rich leaders
+  advance, mid-market peers are constrained by talent and budget.
+- `[snippet]` **Regulation is the thinnest cell in this region and that is the finding.** Mordor models
+  data-privacy and AI-audit regulation as a **−1.3 pp drag on CAGR**. NRF previews a **proposed federal
+  bill plus state-level bills under America's AI Action Plan**. 🔴 **No enacted, dated, retail-specific AI
+  rule surfaced in this region — the fourth consecutive pass that is true.**
+- **Opportunity, placed:** the licence cardinality finding bites hardest here. **`meilisearch`'s BUSL-1.1
+  parts are exactly sharding and multi-node** — the features a national catalogue needs. A US enterprise
+  engagement scoped on Meilisearch at scale is **buy**, not build; on `qdrant/qdrant` (Apache-2.0) it is
+  **build**. The decision is one row in `repos/foundations.md` and it is already recorded.
+
+### EMEA
+
+- 🟢 `[snippet]` **The only dated, enacted regulatory instrument any region returned.** The **EU AI Act's
+  transparency obligations for AI-generated content apply from August 2026**, with governance duties tied
+  to **2 August 2026**. UK retailers serving EU customers are inside scope. **This is the one cell where a
+  compliance date, not an adoption rate, drives the engagement.**
+- `[snippet]` **Autonomous decision-making is rare.** A TCS study finds **only 24 % of retailers use AI for
+  autonomous decision-making**, against **56 % of European shoppers having used AI to shop at least once**
+  (Deloitte). 🔑 **Consumer-side adoption runs more than double operator-side autonomy — the gap is the
+  engagement.**
+- `[snippet]` Named players and sources, all already held: McKinsey *Rewiring Retail in Europe* (research
+  from early 2026), NRF Europe's *Retail Trends*, Deloitte's *2026 Retail Industry Global Outlook*, and
+  KPMG's Kazakhstan edition covering **Kaspi.kz** and its Kasper assistant.
+- **Opportunity, placed:** **AGPL is the region's live question, not BUSL.** `twentyhq/twenty` is AGPLv3
+  with the obligation attaching **on network deployment** — the exact posture of an EU retailer operating
+  its own CRM. Its MIT escape hatch is the SDK and UI library, i.e. the parts a studio integrates *with*,
+  **not the server it would run**. A client-owned deployment is the only defensible scoping.
+
+### APAC
+
+- `[snippet]` **The largest demand-side number any region produced.** Deloitte (March 2026) expects Asia
+  Pacific to take roughly **two-thirds of new global retail sales over the next five years**, and names
+  **Alibaba, Lazada and Grab** as the leading agentic-commerce platforms.
+- `[snippet]` **Consumer openness is high and operator readiness is not.** KPMG: **38 % of APAC consumers
+  already use AI to shop, 59 % are open to buying through AI**, while adoption is *"limited by fragmented
+  omnichannel data"* and Singapore retail's **thin margins make AI investment risky without fast payback**.
+- `[snippet]` **Regulation here is deliberate non-regulation.** Singapore favours **voluntary,
+  accountability-based AI governance over prescriptive rules**; Deloitte flags regulatory *gaps* as a
+  barrier. **IMDA and Enterprise Singapore** launched AI solution categories for retail SMEs under
+  **Advanced Digital Solutions**. 🔴 **No country-level rule surfaced for China, Japan or Australia — an
+  explicit gap, not coverage.**
+- **Opportunity, placed:** the region's own barrier is **data fragmentation**, which is an integration
+  engagement, not a model engagement. **`esphome`'s extension-level GPL split matters here specifically**
+  — dense urban store estates are where sensor firmware actually ships, and *"GPLv3 for `.cpp`, MIT for
+  Python"* is a build-system rule, not a procurement note.
+
+### LATAM
+
+- `[snippet]` **The sharpest adoption delta of any region, and it is consumer-side.** Adyen's *Retail
+  Report 2026*: **42 % of Mexican consumers now use AI assistants when shopping, against 15 % one year
+  earlier** — a **2.8×** move in twelve months.
+- 🔴 `[snippet]` **And the sharpest value gap.** **38 % of Latin American companies have implemented
+  GenAI, yet only 23 % generate measurable economic value.** A Google Cloud / R&#47;GA *Retail Garage 2026*
+  study finds **80 % of major LATAM e-commerce platforms show critical deficiencies in technical
+  performance and AI adoption.** Euromonitor forecasts **Mexican retail sales +40 % and e-commerce +58 %
+  over five years**.
+- 🔴 **Regulation: NOTHING. Stated explicitly rather than left silent.** The query returned **no
+  AI-specific regulation for any LATAM jurisdiction**; its single regulatory reference was **GDPR, which is
+  EU law and not a regional rule**. 🔑 **Pass 87 closed `86-G2` with Brazil's PL 2338 and its dates; this
+  pass's sweep did not return it, which means the sweep is not the channel that found it and would not
+  find it again.** An informed gap: **the regional query is not a regulatory source for this region, and
+  five passes of running it as one is the evidence.**
+- **Opportunity, placed:** the 80 % technical-deficiency figure and the 23 % value figure point at the same
+  engagement — **platform remediation before model work**. This is the one region where *"the stack is not
+  ready"* is the measured finding rather than an inference, and it is also where this KB's **unlicensed-
+  substrate** readings from earlier passes make **client-owned deployment** the default posture.
+
+## Pass 88 (2026-12-28) — cross-region reading:
+
+🥇 **The regions agree on the shape and disagree on the binding constraint, and the constraint is what
+scopes the engagement.** EMEA's is a **date** (2 August 2026). APAC's is **data fragmentation**. LATAM's is
+**platform readiness** (80 % deficient). North America's is **licence economics** — the features a national
+catalogue needs are the features that are BUSL. 🔑 **Only one of those four is a regulatory constraint, and
+it is the only region that returned a dated enacted instrument.**
+
+🔴 **The regional channel is now measurably a currency control, not research — and this pass sealed that
+conclusion in advance so it could lose.** `88-P5` was written so that its **falsifier was the good news**
+(*"one token survives verification"*). **16 of 16 held; NEW = 0.** Six consecutive saturations. Nomination 4
+is therefore **resolved, not deferred**: the four queries get **one run per pass as a currency check** and
+the research budget moves to the one reachable host.
+
+🔴 **And the honest counterweight: the reachable host out-yielded the queries again, but less than it did
+last pass.** Pass 87's highest-yield regional instrument was one README fetch (six region-placeable consumer
+brands). Pass 88's `raw.githubusercontent.com` work produced **no market intelligence at all** — it
+produced `88-G3`, a finding about an instrument. **A channel that works is not the same as a channel that
+yields, and this pass is the counter-example to the rule pass 87 proposed.**
+
+### 🔧 Hygiene of this pass
+
+- **Every figure above is `[snippet]`-marked individually. 51st consecutive pass with no primary market
+  source fetched.** `WebFetch` is unavailable for every non-GitHub host (48th pass); `curl -sI` is 403
+  (16th pass) — status read from `curl -D -` and the LAST `HTTP/` line (`181-R1`).
+- **Two conflicting North American regional shares (66.83 % vs 39.4 %) are both printed.** Where sources
+  disagree this file gives the range rather than a single invented number; neither is reconcilable and
+  neither is dropped.
+- **Three regions returned no enacted AI regulation and all three say so in their own cell.** An informed
+  gap is information; silence is indistinguishable from coverage.
+- 🔴 **`88-D4` — the novelty probe's first version put `--` before `--include`, so `grep` read the option
+  as a FILENAME and searched the whole tree instead of the `.md` corpus, over-reporting `HELD` from 11 to
+  49 on one token. The error inflates saturation, which is the direction that flatters this slot.** Caught
+  by checking a count that looked too high. **Both positive controls printed `HELD` and both negative
+  controls printed `NEW` after the fix.**
+- **No new market player, figure or regulation was added to this KB's catalogue this pass, and no row was
+  padded to pretend otherwise.**
+
+**Noise series #504.**

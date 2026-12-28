@@ -11,6 +11,59 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 88) — the agent query saturates for a FOURTH pass, and the only new agent-layer fact came from a classifier that found a kind of licence line nobody had named
+
+**[unit = agents and agent-facing repositories; denominator = the 16 tokens returned by the four mandated
+regional queries plus the global agent query, each probed with `grep -ril --include='*.md'` against this
+KB's own `.md` corpus; two positive controls and two negative controls declared before the probe ran
+(`compose/code/p88-regional/novelty88.sh`, `novelty88.tsv`)]**
+
+🔴 **`88-P5` HIT, and it is the sixth consecutive saturation.** **16 of 16 tokens are already held: NEW =
+0, saturation = 100.0 %.** The global agent query (`top open source AI agents retail {year} github MIT`)
+returned, for the fourth pass running, **no retail-specific agent at all** — its hits are general
+framework round-ups (LangGraph, Flowise, KaibanJS, Pydantic AI, OpenAI Agents SDK). The one retail-named
+repository any query surfaced, **NVIDIA's `Retail-Agentic-Commerce`** (reference implementation of ACP and
+UCP, ~93 stars), is **already in `agents/top.md`** — `grep` finds it in **11** of this KB's files.
+
+🔑 **The controls are why that zero is reportable.** `Rewiring retail in Europe` and
+`Agentic Commerce Protocol` were declared as positive controls and both printed `HELD`; two impossible
+tokens were declared as negative controls and both printed `NEW`. **A probe that cannot print `NEW` is
+not measuring novelty**, and pass 84 shipped exactly that defect in reverse (32 of 32 `NEW` because the
+denominator did not exist).
+
+🔴 **`88-D4`, and it is the dangerous direction.** The probe's first version ran
+`grep -ril -- "$2" --include='*.md' .`. **`--` before `--include` makes `grep` treat the option as a
+FILENAME**, so the probe searched the entire tree — `.git` objects, TSVs, shell scripts — instead of the
+`.md` corpus, and reported `Retail-Agentic-Commerce` in **49** files where the real figure is **11**. The
+error inflates `HELD`, i.e. **it manufactures the very saturation this slot exists to measure.** Caught
+only because 49 looked too high for a repository name and was checked by hand.
+
+### The one agent-layer fact that is new, and it came from the corpus rather than the web
+
+Classifying this KB's own 377 committed licence bodies with a multi-grant branch
+(`compose/code/p88-multi-family/`) found **7 genuinely multi-licensed bodies, all 7 verified by reading
+them, zero false positives.** Two are agent-adjacent commerce infrastructure this KB recommends:
+
+| Body | Previously recorded as | Actually declares | Why it matters to an agent build |
+|---|---|---|---|
+| [`meilisearch/meilisearch`](https://github.com/meilisearch/meilisearch) | `BUSL` | **`MULTI:BUSL+MIT`** | The retrieval layer under most agent product search. MIT core, **BUSL-1.1 EE** for sharding/multi-node, plus an **OpenLDAP** clause on the LMDB connector — three licences in one file |
+| [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | `AGPL` | **`MULTI:AGPL+MIT`** | CRM an agent writes into. AGPLv3 **except** per-file `/* @license Enterprise */` commercial files and **MIT** SDK/CLI/UI packages |
+| [`esphome/esphome`](https://github.com/esphome/esphome) | `MIT`, then `GPL` | **`MULTI:GPL+MIT`** | Store-sensor firmware. **GPLv3 for C++/runtime, MIT for Python** — the split is by FILE EXTENSION |
+
+🥇 **`88-G1` — the declaration lives in a line that is neither a title nor a grant.** `esphome` came back
+single-valued `MIT` because its only multi-licensing sentence — *"The ESPHome License is made up of two
+base licenses: MIT and the GNU GENERAL PUBLIC LICENSE."* — is **92 characters**, so a `<= 80` title rule
+rejects it, and it carries **no grant verb**, so a grant regex rejects it too. **A COMPOSITION statement
+is a third kind of line, and it is long precisely because it names two licences.** Pass 87 wrote *"no
+widening of any window fixes this"* and was right for a reason it had not identified.
+
+🔴 **What an agent engagement should take from this:** **three of the seven multi-licensed bodies split
+their licence by FILE PATH or FILE EXTENSION, not by component.** A studio that vendors "the MIT part" of
+`esphome` by copying a directory has not read the rule — the rule is `.c/.cpp/.h/.hpp/.tcc/.ino are
+GPLv3`. **No SPDX field in any manifest carries that.**
+
+**Noise series #500.**
+
 ## 2026-12-28 (pass 87) — the mandated agent query returns nothing retail for a THIRD pass, and the one agent row that moved was corrected from bytes this KB already owned
 
 **[unit = agents; denominator = the tokens the mandated query returns, each counted by `grep -c` against

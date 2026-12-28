@@ -4524,3 +4524,57 @@ that defeated pass 86's three-line classifier — **the carve-out that hides the
 title.**
 
 **Noise series #495.**
+
+---
+
+## Pass 88 (2026-12-28) — four platform licences in this layer cannot be written in one cell, and three of them split by file path
+
+**[unit = vertical platforms catalogued in this file; denominator = the **377**-body committed corpus
+(`compose/code/p88-multi-family/corpus88.tsv`), of which the platform-tier bodies are a subset; every
+classification re-read from committed bytes, **zero network**]**
+
+🔑 **This layer is where retail's licensing traps live, and pass 88 found the trap is now structural
+rather than factual.** Earlier passes established that the headline licence of an open-core platform is
+the licence of the part they gave away (`p82-census-carveout`). Pass 88 establishes something narrower
+and worse for a single-valued schema: **four platforms in this tier declare two or more licence families
+in one grant file, and the split is by FILE PATH or FILE EXTENSION — not by component, not by edition,
+and not by anything a package manifest records.**
+
+| Platform | This KB's cell | What the grant file declares | Where the boundary actually runs |
+|---|---|---|---|
+| [`meilisearch/meilisearch`](https://github.com/meilisearch/meilisearch) | `BUSL` | **`MULTI:BUSL+MIT`** (+ OpenLDAP) | **Three** licences: MIT core, **BUSL-1.1** for the Enterprise Edition parts, **OpenLDAP** for the LMDB connector (`heed`). Reverts to MIT after 4 years |
+| [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | `AGPL` | **`MULTI:AGPL+MIT`** | AGPLv3, **except** files carrying `/* @license Enterprise */` (commercial) and **MIT** packages: `twenty CLI`, `twenty-sdk`, `twenty-client-sdk`, `create-twenty-app`, `twenty-shared`, `twenty-ui`, `packages/twenty-apps` |
+| [`esphome/esphome`](https://github.com/esphome/esphome) | `MIT` → `GPL` | **`MULTI:GPL+MIT`** | **By file extension.** `.c .cpp .h .hpp .tcc .ino` → **GPLv3**; Python and everything else → **MIT** |
+| [`willowridge1234/new-liquor-license-data-guide`](https://github.com/willowridge1234/new-liquor-license-data-guide) | `CC` | **`MULTI:CC+MIT`** | Documentation and fictitious examples **CC-BY**; code in `tools/` and `tests/` **MIT** |
+
+🔴 **What this does to a customisation engagement.** Every one of the four is a platform a studio would sit
+an agent layer on top of, and in three of them **the question "may we ship this?" has no answer at the
+repository level — only at the path level.** A vendoring step that copies a directory, or a build that
+links a runtime, crosses the boundary silently:
+
+- `esphome` — a store-sensor build that compiles **any** `.cpp` is GPLv3, however much of the product is
+  the MIT Python. **The extension list is the licence.**
+- `twenty` — the AGPL obligation attaches on **network deployment**. The MIT escape hatch is the SDK and
+  the UI library, i.e. **the parts a studio integrates WITH**, not the server it would operate.
+- `meilisearch` — sharding and multi-node are the features a retail catalogue at scale needs, and they
+  are **exactly** the BUSL-1.1 parts. `qdrant/qdrant` (Apache-2.0) remains this KB's safe default for that
+  reason, as already recorded.
+
+🥇 **`88-G1` — and it is why this went unmeasured for 25 passes.** `esphome`'s declaration is a
+**92-character** sentence: *"The ESPHome License is made up of two base licenses: MIT and the GNU GENERAL
+PUBLIC LICENSE."* A title rule capped at 80 characters rejects it for length; a grant-verb rule rejects it
+because *"is made up of"* is not a grant. **A COMPOSITION statement is a third kind of line and it is long
+BECAUSE it names two licences.** Every licence reader this KB has written — `classify3` through
+`classify6` — had exactly two channels and was blind to it.
+
+### 🟢 What is NOT wrong in this layer, said explicitly
+
+The source-available rows in this tier are **already correctly flagged**: `checkmarble/marble` (Elastic
+License 2.0, *"source-available, not permissive"*, recorded by pass 84), `openoms-org/openoms` (Elastic
+License 2.0), `elastic/elasticsearch` (the AGPL/SSPL/Elastic triple), `innocommerce/innoshop`
+(OSL-3.0). **`88-P6` measured 0 rows in the foundations tier that recommend a non-commercial dependency
+without flagging it.** 🔑 **After 25 passes of finding licence traps, the honest finding is that this
+KB's platform-tier licence cells are now sound on the FAMILY axis and unsound only on the CARDINALITY
+axis — it records the right licence and cannot record the second one.**
+
+**Noise series #503.**
