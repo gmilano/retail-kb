@@ -1,0 +1,7 @@
+topic:ecommerce topic:ai
+topic:retail topic:ai
+topic:agentic-commerce
+topic:inventory-management topic:ai
+topic:pos topic:ai
+topic:recommendation-system topic:ecommerce
+topic:demand-forecasting

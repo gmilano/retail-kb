@@ -10,6 +10,69 @@ updated: 2026-12-28
 > the two files were byte-identical and this distinction did not exist.
 
 
+
+## 2026-12-28 — pass 80: 232,289 tree entries enumerated across the tier, a 10,959★ "foundation" that ships one README, and a 14-spelling absence that was a wrong branch
+
+> **Every row below was verified this pass** at the bytes. The method is **enumeration from the branch
+> tarball via `codeload.github.com`**, not a spelling guess list: `79-D5`/`78-D1` established that an
+> absence read off a guess list is not an absence. **24 of 25 repositories enumerated, 232,289 tree
+> entries, 179 raw licence-path matches.**
+
+### Infrastructure and protocol repos added this pass — 6 rows, every licence read
+
+| Repo | ★ | Licence **read at the bytes** | Branch | Pushed | What it is |
+|---|---|---|---|---|---|
+| [rasadov/EcommerceAPI](https://github.com/rasadov/EcommerceAPI) | 695 | **Apache-2.0** (`LICENSE`, 11,341 B) | **`master`** | 2026-11-18 | Modular commerce backend: GraphQL gateway over gRPC microservices |
+| [openlup/openlup](https://github.com/openlup/openlup) | 27 | **Apache-2.0** (`LICENSE`, 11,400 B) | `main` | 2026-12-28 | "The commerce engine agents build on": checkout, subscriptions, renewals, payments, tax |
+| [A-Comm-Tech/a-comm-evidence-protocol](https://github.com/A-Comm-Tech/a-comm-evidence-protocol) | 15 | **Apache-2.0** (`LICENSE`, 11,357 B + `NOTICE`, 852 B) | `main` | 2026-12-28 | Evidence standard for agentic commerce — a fourth protocol entrant |
+| [NOSAI-Federation/agent-governance-vocabulary](https://github.com/NOSAI-Federation/agent-governance-vocabulary) | 14 | **Apache-2.0** (`LICENSE`, 11,957 B) | `main` | 2026-12-27 | Vendor-neutral crosswalk registry for agent-governance vocabulary |
+| [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol) | 12 | **Apache-2.0** (`LICENSE`, 11,339 B + `NOTICE`, 870 B) | `main` | 2026-12-28 | Agent OS Protocol |
+| [mnemopay/mnemopay-sdk](https://github.com/mnemopay/mnemopay-sdk) | 9 | **Apache-2.0** (`LICENSE`, 10,769 B + `NOTICE`) | **`master`** | 2026-12-28 | Trust/reputation layer for agents: credit score + Merkle-anchored ledger |
+
+**Six rows, six grant files read. No header row and no example row in this table.**
+
+### 🔴 `vuestorefront/vue-storefront` — 10,959★ and the branch tarball holds TWO entries
+
+**[measured, unit = tree entries, denominator = the complete `main` tarball]**
+
+```
+vue-storefront-main/
+vue-storefront-main/README.md
+```
+
+**That is the whole repository.** No source, **no grant file at any spelling**, and the README is an
+Alokai landing page. This KB carries the slug in `verticals/solutions.md`. It is not a foundation; it is a
+**redirect with 10,959 stars attached**, and star count is the only property of it this KB was ever
+reading. Two sibling repositories in the same population are in the same state: **`Weaverse/shopify-hydrogen-skills`
+(123 entries, 0 grant files)** and **`medusajs/medusa-agent-skills` (163 entries, 0 grant files)** —
+the latter now at its **fourth** consecutive pass recorded as unlicensed.
+
+### 🔴 `80-D2` — a 14-spelling absence that was a WRONG BRANCH, found by my own instrument
+
+`rasadov/EcommerceAPI` and `mnemopay/mnemopay-sdk` both returned **404 on all 14 spellings** and were
+written down as `NO-GRANT-AT-14-SPELLINGS`. **Both have a root `LICENSE`.** The probe ran against `main`;
+**both default to `master`.**
+
+| repo | probed branch | result | real branch | result |
+|---|---|---|---|---|
+| `rasadov/EcommerceAPI` | `main` | 14 × 404, tarball **0 entries** | **`master`** | **213 entries, root `LICENSE` 11,341 B Apache-2.0** |
+| `mnemopay/mnemopay-sdk` | `main` | 14 × 404 | **`master`** | **root `LICENSE` 10,769 B + `NOTICE`** |
+
+🔑 **The axis was the branch, not the spelling** — `Pattern P78-8` exactly, and a reproduction of `79-P3`'s
+own branch finding (`aureuserp` defaults to `master`) **by the instrument written one pass after it**.
+**A tarball of 0 entries is the tell, and it is cheaper than 14 probes.**
+
+### 🔑 Enumeration is not enough either: `mnemopay/mnemopay-sdk` commits `node_modules/`
+
+Its `main` tarball holds **8,201 entries** and **330 licence files — every single one under
+`node_modules/`**, and **zero outside it**. A sweep that enumerates licence paths and counts them would
+report this repository as the **best-documented licensing in the population**. It has none of its own on
+that branch. **Enumeration replaces a guess list; it does not replace the root/vendor distinction.**
+The same filter separates 19 vendored grants in `odoo/odoo` and 3 in `smartstore/Smartstore` from those
+repositories' actual grants.
+
+**Noise series #390.**
+
 ## 2026-12-28 — pass 79: a licence clause whose folder name matches nothing in its own tree, a complete-enumeration refutation, and `archived: true`
 
 **🥇 `LICENSE-EE`'s scope clause names a directory that does not exist in the repository it governs.**

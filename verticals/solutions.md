@@ -3964,3 +3964,81 @@ is the shape of the problem.
 `topic:inventory-management topic:ai` and `topic:pos topic:ai` alongside the pass-78 topic set and again
 found forecasting libraries, recommender frameworks and price *scrapers* — **no markdown/price optimisation
 engine under any licence.** **Ten passes, same result. An informed gap, re-measured, not inherited.**
+
+---
+
+## Pass 80 (2026-12-28) — the tier enumerated rather than probed, and a new open-core entrant
+
+> Every figure below comes from a **complete tarball enumeration** of the branch, not a spelling probe.
+> **24 of 25 platforms enumerated · 232,289 tree entries.** `gh api repos/{slug}` **403, fourth pass.**
+
+### The platform tier, with grant files COUNTED rather than guessed
+
+| Platform | ★ | Branch | Tree entries | Grant files (root / non-root) | Licence **at the bytes** |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | 56,715 | `20.0` | **61,526** | 1 / 19 | **LGPL-3.0** — all 19 non-root are vendored deps (bootstrap, pdf.js, fonts) |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 42,550 | `develop` | 7,633 | 1 / 0 | **GPL-3.0** at `license.txt`, 35,149 B, fp `eb24cf3d3933` |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,937 | `develop` | **41,836** | 2 / 7 | 🔴 **MIT + proprietary EE, marked per-module** (see below) |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | 28,675 | `2.5` | 6,215 | 1 / 0 | **MIT**, holder *Webkul Software* |
+| [saleor/saleor](https://github.com/saleor/saleor) | 23,688 | `main` | — | 1 / 0 | **BSD-3-Clause**, 1,562 B, Saleor Commerce + Mirumee |
+| [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | 12,557 | `master` | **17,398** | **1 / 0** | ✅ **MIT, unscoped — reproduced exactly from pass 79** |
+| [vuestorefront/vue-storefront](https://github.com/vuestorefront/vue-storefront) | 10,959 | `main` | **2** | **0 / 0** | 🔴 **NO GRANT. The repository is one README.** |
+| [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | 4,575 | `master` | — | 1 / 2 | **MIT** root (2,537 B, 4 holders); 2 plugin grants, also MIT |
+| [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | 2,012 | `master` | 3,750 | 1 / 1 | 🔴 **TWO licences in ONE file** (see below) |
+| [open-mercato/open-mercato](https://github.com/open-mercato/open-mercato) | 2,071 | `main` | — | 1 / **55** | 🔴 **NEW: MIT root + 47 commercial `enterprise-*` packages** |
+| [mercurjs/mercur](https://github.com/mercurjs/mercur) | 1,969 | `main` | 10,790 | 1 / 1 | **MIT**; the one non-root grant is a Playwright skill, also MIT |
+| [FJ-OMS/oms-erp](https://github.com/FJ-OMS/oms-erp) | **1,937** | `main` | 2,844 | 1 / 1 | **Apache-2.0** root; `front-end/LICENSE` is **MIT** — *more* permissive, not a carve-out |
+| [smartstore/Smartstore](https://github.com/smartstore/Smartstore) | 1,746 | `main` | 7,217 | 1 / 3 | **AGPL-3.0** (34,523 B) — 3 non-root are vendored |
+| [Blair2004/NexoPOS](https://github.com/Blair2004/NexoPOS) | 1,325 | `master` | 3,791 | 1 / 1 | **GPL-3.0**, fp `eb24cf3d3933` |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1,192 | `trunk` | 5,266 | 2 / 0 | **Apache-2.0** + `NOTICE`, clean ASF layout |
+| [lakasir/lakasir](https://github.com/lakasir/lakasir) | 936 | `1.x` | 1,139 | 1 / 6 | **GPL-3.0**, fp `eb24cf3d3933` |
+| [spurtcommerce/spurtcommerce](https://github.com/spurtcommerce/spurtcommerce) | 288 | `master` | 3,397 | 1 / 2 | **MIT** (1,163 B); 2 non-root vendored |
+| [medusajs/medusa-agent-skills](https://github.com/medusajs/medusa-agent-skills) | 239 | `main` | 163 | **0 / 0** | 🔴 **No grant — 4th consecutive pass** |
+| [apache/ofbiz-plugins](https://github.com/apache/ofbiz-plugins) | 199 | `trunk` | 970 | 2 / 2 | **Apache-2.0**; the 2 non-root are a component and a vendored cookie banner |
+| [Weaverse/shopify-hydrogen-skills](https://github.com/Weaverse/shopify-hydrogen-skills) | 99 | `main` | 123 | **0 / 0** | 🔴 **No grant file** |
+| [popcorn8912/oict](https://github.com/popcorn8912/oict) | 85 | `main` | — | 2 / 0 | **Apache-2.0** + `NOTICE`, fp `406b7e107ef1` |
+| [apache/ofbiz](https://github.com/apache/ofbiz) | 805 | `trunk` | 7,713 | 2 / 3 | ⚠️ **ARCHIVED** since 2020-04-27 — cite `ofbiz-framework` |
+| [aureusdevs/aureus-erp](https://github.com/aureusdevs/aureus-erp) | — | — | — | — | **NOT REACHABLE** (`75-D3`: this is not "does not exist") |
+
+**Twenty-three rows plus one unreachable. Every grant counted by enumeration. No placeholder row.**
+
+### 🔴 `beikeshop/beikeshop` — a single `LICENSE` holding two incompatible licences
+
+12,456 B, and it is a **concatenation of three blocks**:
+
+| Line | Block |
+|---|---|
+| 1 | 版权说明 — a Chinese proprietary notice: *"任何个人、单位、组织不得将本系统及其衍生品作为商品贩卖租赁销售获利"* (no individual or organisation may sell, lease or profit from this system **or its derivatives**) without written authorisation |
+| 10 | Its English translation, same restriction |
+| **19** | **Open Software License ("OSL") v 3.0** — an OSI-approved copyleft licence granting *"a worldwide, royalty-free, non-exclusive, sublicensable license"* |
+
+**The two halves contradict each other inside one file**, and the GitHub API reports `NOASSERTION`.
+🔑 **This is a distinct class from the open-core three:** the restriction is **inside** the primary grant,
+not in a second file — which is why it does **not** count toward `80-P1`'s bar and is reported separately.
+**Do not deploy for a client.** The OSL-3.0 block cannot be relied on while the proprietary block sits above
+it unretracted.
+
+### 🔴 Medusa's carve-out is marked in SEVEN places, not one
+
+Pass 79 found `ENTERPRISE-LICENSE.md` at the root. The enumeration finds the EE marked **again, per module**:
+
+| Path | B | md5 |
+|---|---|---|
+| `packages/modules/rbac/LICENSE` | 1,613 | `9f1adcfbb69c7f0e24a1bc27632dd744` |
+| `packages/modules/audit/LICENSE` | 1,613 | **same** |
+| `packages/modules/providers/auth-oidc/LICENSE` | 1,613 | **same** |
+
+**Byte-identical, one per restricted feature** — RBAC, audit, SSO/OIDC, the exact three pass 79 named.
+Three further non-root grants (`packages/design-system/{ui,icons,ui-preset}/LICENSE`) are **plain MIT**
+(1,075 B → canonical fingerprint), so the design system is safe to reuse.
+✅ **The design-around, quoted from the module notice:** *"This notice applies prospectively and does not
+withdraw rights already granted for earlier versions of this software under the MIT License."*
+
+### The gap this file has carried since pass 9, re-measured and STILL true
+
+**There is still no open-source retail price/markdown optimisation engine.** Pass 80 harvested
+`topic:demand-forecasting`, `topic:inventory-management topic:ai`, `topic:pos topic:ai` and
+`topic:recommendation-system topic:ecommerce` — **219 unique repositories** — and found **probabilistic
+demand forecasting** (`mojtaba-arvin/demand-forecast-kit`, MIT), **stockout/reorder planning**
+(`ReplenishRadar/MCP`, MIT) and recommenders. **No markdown or price-optimisation engine under any licence.**
+**Eleven passes, same result. An informed gap, re-measured, not inherited.**

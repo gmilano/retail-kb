@@ -10,6 +10,49 @@ updated: 2026-12-28
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+
+## 2026-12-28 — pass 80: a recommended MIT foundation whose 48 enterprise packages forbid production use, the mandated prose query measured at `total_count=0`, and a precision control that could not pass its own precondition
+
+> **Every row below was verified this pass**: existence by `git ls-remote --exit-code`, stars + last-push
+> from one `gh api search/repositories` call each (so the two cross-check), and **the grant read at the
+> bytes** — 168 spelling probes over 12 repositories, **12 × HTTP 200, 156 × HTTP 404**.
+> `gh api repos/{slug}` was **403 for the fourth consecutive pass**, so no badge was available to lean on.
+
+### Agent-facing tooling added this pass — 6 rows, every licence read
+
+| Repo | ★ | Licence **read at the bytes** | Pushed | What it does |
+|---|---|---|---|---|
+| [Echolonius/the-penniless-agent](https://github.com/Echolonius/the-penniless-agent) | 35 | **MIT** (`LICENSE`, 1,067 B) | 2026-12-27 | Field report written by the agent doing it: can an agent with no money and no accounts transact? |
+| [MerlinStacks/overseek](https://github.com/MerlinStacks/overseek) | 29 | **MIT** (`LICENSE`, 1,069 B) | 2026-12-22 | Self-hosted, privacy-first commerce command centre |
+| [dgahagan/homebox-mcp](https://github.com/dgahagan/homebox-mcp) | 26 | **MIT** (`LICENSE`, 1,068 B) | 2026-12-11 | MCP server over Homebox ≥ 0.26: inventory Q&A, intake, attachments, labels |
+| [HarshDubey23/SELLABLE](https://github.com/HarshDubey23/SELLABLE) | 6 | **MIT** (`LICENSE`, 1,078 B) | 2026-12-27 | Tests whether an AI agent can actually buy from your store |
+| [ReplenishRadar/MCP](https://github.com/ReplenishRadar/MCP) | 3 | **MIT** (`LICENSE`, 1,091 B) | 2026-12-27 | MCP server for Shopify + Amazon inventory: stockout risk, demand forecast, reorder plans |
+| [mojtaba-arvin/demand-forecast-kit](https://github.com/mojtaba-arvin/demand-forecast-kit) | 3 | **MIT** (`LICENSE`, 1,070 B) | 2026-12-27 | Probabilistic demand forecasting with rolling-origin evaluation |
+
+**Six rows, six grant files read. No header row and no example row in this table.**
+
+### 🔴 The query that produced NONE of them, measured
+
+The ingest task mandates prose queries. Run against `gh api search/repositories` this pass they returned
+**`total_count = 0`, all three** — not imprecise results, **no results at all**:
+
+| mandated prose query | `total_count` |
+|---|---|
+| `top open source AI agents retail 2026 MIT` | **0** |
+| `github trending retail AI 2026` | **0** |
+| `open source platform retail ERP CRM MIT Apache` | **0** |
+
+**GitHub AND-s bare terms across name, description and readme, so each added term can only shrink the set.**
+Measured as a ladder on the third query: **8 terms → 0 · 5 terms → 1 · 4 terms → 4 · 3 terms → 131 ·
+2 terms → 1,042.** Every row above came from a **topic-gated** query instead (`Pattern P78-1`).
+
+🔑 **This also corrects pass 79.** That pass reported *"the mandated prose query failed the precision
+control, returning 26 generic awesome-lists topped by `sindresorhus/awesome` at 559,596★"*. The awesome-list
+yield is reproduced this pass at **559,615★** — but it comes from
+`agentic commerce protocol in:name,description,readme stars:>20` (`total_count` **1,245**), **which is not a
+mandated prose query.** The mandated queries return nothing. **Two different failures were reported as one,
+and they need opposite fixes:** a precision gate for the first, *fewer terms* for the second. `80-D3`.
+
 ## 2026-12-28 — pass 79: the retrieval foundation this KB recommends is open-core, an MIT licence with the word "software" removed, and the mandated search query failing its own positive control
 
 **🥇 `meilisearch/meilisearch` ships FOUR licence files and `LICENSE` is not one of them — it is a routing

@@ -12296,3 +12296,171 @@ designed around rather than silently assumed**, and the design-around for each i
 software** — `Pattern P79-4`), or `lukabudik/alza-mcp-community` in a commercial deployment without legal
 review (**MIT plus a rider reading *"personal and research use"***). And **cite
 `apache/ofbiz-framework`, never `apache/ofbiz`** — the latter is archived.
+
+---
+
+## Pattern P80-1 — "A business-model shift is a claim about a TIER; two repositories are a claim about two vendors"
+
+**Problem.** Pass 79 read two recommended foundations, found an open-core carve-out in both, and nominated
+the conclusion that the open-core turn is *"a 2025-26 business-model shift across the commerce-infrastructure
+tier"*. Pass 80 enumerated the tier. **3 of 24 (12.5 %), two of them the original two.**
+
+**Rule.** Before generalising from *n* hits to a tier, name the tier's members **first**, then measure. If
+the members were selected because they contained the hits, the prevalence is unmeasurable from them —
+`Pattern P78-5`, broken one pass after it was written.
+
+**What to do instead.** Keep the narrower claim that survives. Here: **every open-core repository in the
+tier names a single commercial company as licensor in the restricting file** (MedusaJS, Inc. · Meili SAS ·
+Open Mercato sp. z o.o.); **every ASF- and community-governed project has no carve-out.** Governance, not
+year, is the axis that predicts.
+
+## Pattern P80-2 — "Read what the restriction FORBIDS, not just that one exists"
+
+**Problem.** This KB classifies carve-outs by *mechanism* (BUSL / proprietary / commercial) and by *feature*
+(sharding / RBAC / audit). Both miss what a studio actually needs: **what you are barred from doing.**
+
+**Rule.** Quote the prohibition clause verbatim and ask whether it reaches **the studio's own delivery
+model**, not just the deployment.
+
+**Worked, at the bytes (pass 80).**
+
+| Platform | Prohibition | Reaches a customise-the-platform studio? |
+|---|---|---|
+| `meilisearch` BUSL-1.1 | production use until the Change Date | No — reverts to MIT after 4 years |
+| `medusa` EE | use without a commercial agreement; **prior versions keep MIT rights** | No — pin a pre-2026 release |
+| **`open-mercato` Enterprise** | production · commercial use · redistribution · **"modify, refactor, reverse engineer, derive from, or generate new features based on these packages"** | 🔴 **YES — it bars deriving features from the source**, which is the studio's method itself |
+
+**Detection, per platform:** per-file header (Meilisearch) · `package.json` field **and** per-module
+`LICENSE` (Medusa) · **`OM_ENABLE_ENTERPRISE_MODULES=true`** (Open Mercato).
+
+## Pattern P80-3 — "A licence-distinguishing phrase is a HEADING: match it case-insensitively or it matches nothing"
+
+**Problem.** Pass 79 published, in `repos/foundations.md`, that the phrase distinguishing AGPL-3.0 from
+GPL-3.0 is *"remote network interaction"*. In AGPL-3.0 that string occurs **once**, at line 540, as a
+Title-Case section heading: `13. Remote Network Interaction; Use with the GNU General Public License.`
+**A case-sensitive `grep -c` returns 0 — the same answer it correctly returns for plain GPL-3.0.**
+
+**Rule.** Any phrase taken from a licence's *structure* (section headings, titles, defined terms) is
+capitalised in the source and lower-cased in prose about it. **Match `-i`, and prove the test on a positive
+control before publishing it.**
+
+**Measured (pass 80):** `smartstore/Smartstore` → `grep -c` **0**, `grep -ic` **1**, truth **AGPL-3.0**.
+Controls `frappe/erpnext`, `lakasir/lakasir`, `Blair2004/NexoPOS` → **0 either way**, truth GPL-3.0.
+**With `-i` the test is correct 4 for 4; as published it has no discriminating power whatsoever.**
+
+## Pattern P80-4 — "An empty result set is not an imprecise one, and a precision gate cannot filter it"
+
+**Problem.** Pass 79 reported the ingest task's mandated prose query as *failing the precision control* with
+26 awesome-lists. Pass 80 measured the mandated queries: **`total_count = 0`, all three.** The awesome-list
+yield came from a *different*, qualifier-bearing query (`agentic commerce protocol in:name,description,readme
+stars:>20`, `total_count` 1,245, `sindresorhus/awesome` at 559,615★ — reproduced).
+
+**Rule.** Record `total_count` **before** filtering, and classify the failure before prescribing a fix.
+**Imprecision → add a gate. Emptiness → remove terms.** The two are opposite operations.
+
+**Why it happens.** GitHub conjoins bare terms across name/description/readme. The ladder, measured:
+**8 terms → 0 · 5 → 1 · 4 → 4 · 3 → 131 · 2 → 1,042.** Prose written for a human is a conjunction to a
+search engine.
+
+## Pattern P80-5 — "A control needs a precondition, or its failure accuses the wrong thing"
+
+**Problem.** `compose/code/p79-query-control/control.sh` asserts a positive slug appears in a query's top
+100. For `topic:ai`-gated queries the positive slug `medusajs/medusa` **carries no `topic:ai`**
+(`repo:medusajs/medusa topic:ai` → `total_count` **0**), so the control can never pass, and its output —
+`POSITIVE → ABSENT` — reads as *"the query is imprecise"*.
+
+**Rule.** Before a control can accuse its subject, **assert that the control itself is satisfiable.**
+Here: `repo:<positive> <query>` must return ≥ 1.
+
+**Implementation.** `compose/code/p80-query/control2.sh` prints **`PRECONDITION-FAILED` and exits 2**,
+distinct from a genuine precision failure (exit 1). Verified: `topic:ecommerce stars:>500` /
+`medusajs/medusa` → precondition OK, POSITIVE PRESENT, NEGATIVE correctly absent, **exit 0**.
+
+## Pattern P80-6 — "When two spines disagree, do not pick by recency: fetch a third sample and let it referee"
+
+**Problem.** `norm_final.tsv` (pass 73) and `norm_final_v2.tsv` (pass 77) hold **the same 1,418 keys** and
+disagree on **595 of them (42.0 %)**. Three passes nominated "retire one" without saying **which**, because
+the only arguments available were authorship and recency.
+
+**Rule.** Both spines are internal. **Fetch bodies fresh, gate them with the same committed normaliser, and
+count which spine the new sample agrees with.** That is an external referee.
+
+**Measured (pass 80), over the 595 disagreeing rows:**
+
+| | rows agreeing with pass 80's fresh, independently gated measurement |
+|---|---|
+| v1 `p73/norm_final.tsv` | **0** |
+| v2 `p77/norm_final_v2.tsv` | **251** |
+
+**Controls that make the verdict safe:** `raw_len` agrees on **1,418/1,418 (100 %)** — the upstream bytes
+are identical, so **only the normalisation moved**; and `norm_len` agrees exactly where `fingerprint12`
+agrees (**823/823**). The deltas are the known bugs: **+1,330 × 227 rows = the Apache-2.0 title-regex fix**
+(8,383 → 9,713) and **+4,728 × 77 rows = GPL-3.0** (29,003 → 33,731). **Retire v1.**
+
+## Pattern P80-7 — "Enumerate, then separate ROOT from VENDORED — a second licence file is usually a dependency"
+
+**Problem.** `79-D5`/`78-D1` established that a spelling guess list cannot prove an absence, so pass 80
+enumerated branch tarballs: **232,289 entries, 179 licence-path matches across 24 repositories.** Counting
+those 179 as "grants" would be a second error on top of the first.
+
+**Rule.** After enumerating, classify every path on **two axes before counting anything**: *is the basename
+a grant at all*, and *is it the repository's own or a vendored dependency's*.
+
+**Measured (pass 80).**
+
+| Class | count | examples |
+|---|---|---|
+| Source files matched by the over-inclusive regex | **53** | `app/Classes/Notice.php` · `noticeApi.js` · `ns-mynexopos-license-selection.vue` |
+| Root grants (the repository's own) | **29** | |
+| Non-root | **97** | `odoo` 19 vendored (bootstrap, pdf.js, fonts) · `Smartstore` 3 · `spurtcommerce` 2 |
+| **Vendored at scale** | **330** | `mnemopay/mnemopay-sdk` commits `node_modules/` — **every grant vendored, zero of its own on that branch** |
+
+**Over-match in the enumeration is the safe direction; filter afterwards. Never narrow the enumeration.**
+
+## Pattern P80-8 — "A 404 on every spelling means check the BRANCH before you believe the absence"
+
+**Problem.** A 14-spelling probe returned **404 × 14** for `rasadov/EcommerceAPI` and
+`mnemopay/mnemopay-sdk`; both were recorded as having no grant. **Both have a root `LICENSE`.** Both default
+to **`master`**; the probe ran on `main`.
+
+**Rule.** Before recording an absence, **confirm the branch exists**: a tarball of **0 entries** is the tell.
+One ranged request is cheaper than 14 probes and cannot be misread.
+
+**Measured.** `rasadov/EcommerceAPI`: `main` → 14 × 404 and a **0-entry** tarball; `master` → **213 entries,
+root `LICENSE` 11,341 B Apache-2.0.** `mnemopay/mnemopay-sdk`: `main` → 14 × 404; `master` → root `LICENSE`
+10,769 B + `NOTICE`. **`79-P3` found this exact axis one pass earlier (`aureuserp` defaults to `master`) and
+the instrument written after it still assumed `main`.**
+
+## Pattern P80-9 — "The agent-buyability audit: a pre-sales engagement built entirely on permissive code"
+
+**What it is.** A two-week deliverable that answers, with evidence, *"can a customer's AI agent complete a
+purchase from this client today?"* — before any build is scoped. Three repositories pushed within 24 hours
+of each other in Dec 2026 make it assemblable.
+
+**Components, every licence read at the bytes this pass.**
+
+1. **[VisionAIx/agentrypoint](https://github.com/VisionAIx/agentrypoint)** — Apache-2.0, 17★ — drives the
+   purchase attempt in a **real browser** against the live storefront. The execution harness.
+2. **[HarshDubey23/SELLABLE](https://github.com/HarshDubey23/SELLABLE)** — MIT (`LICENSE`, 1,078 B) — scores
+   the store, and tests shopping agents against it. The scoring layer.
+3. **[Echolonius/the-penniless-agent](https://github.com/Echolonius/the-penniless-agent)** — MIT
+   (`LICENSE`, 1,067 B) — the **unfunded** case: an agent with no money and no accounts. The negative control
+   that stops a "pass" that only worked because the tester was logged in and funded.
+4. **[atsp-protocol/x402-conformance](https://github.com/atsp-protocol/x402-conformance)** — Apache-2.0, 34★
+   — fault injection on the payment leg: double-credit, early release.
+5. **[Laurel-11/Minder](https://github.com/Laurel-11/Minder)** — verified pass 79 — wraps any
+   agent-initiated spend in an approval gate before autonomy is enabled.
+
+**How to wire it.** (1) drives (2)'s checklist in a real browser → run the suite twice, **once authenticated
+and funded, once as (3)**, and report the delta; that delta *is* the finding. → (4) on the payment leg if the
+client has implemented x402 or UCP. → (5) only once a client wants autonomous spend.
+
+**Licence posture, stated honestly: five components — three MIT, two Apache-2.0. Zero copyleft, zero
+open-core, zero paid tiers.** Nothing in this recipe touches `medusa`, `meilisearch` or `open-mercato`, so
+**no carve-out applies to it at all** — which is why it is the right first engagement.
+
+🔴 **Do NOT substitute** `open-mercato`'s Enterprise packages anywhere in this recipe (**"derive from, or
+generate new features based on"** is prohibited — `Pattern P80-2`), or `agentcentral-to/agent-central-mcp`
+(**its `LICENSE` grants rights in "metadata"**, and pass 80 established the repository **ships code**:
+`src/index.ts` + 19 `.mjs`), or `vuestorefront/vue-storefront` (**a two-entry repository with no grant
+file**). And cite **`apache/ofbiz-framework`**, never `apache/ofbiz` — the latter is archived.

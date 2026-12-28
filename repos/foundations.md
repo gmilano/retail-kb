@@ -7464,3 +7464,116 @@ repository as having no grant file.** This pass used 14 spellings; `license.txt`
 licence, so the string `Affero` appears **3 times in a plain GPL-3.0 body**. The phrase that actually
 distinguishes AGPL-3.0 is *"remote network interaction"*, and it appears **0 times** here.
 **Match the title line and the distinguishing clause, never the licence family's name.**
+
+---
+
+## Pass 80 (2026-12-28) — every recommended foundation enumerated for a second grant file, and the tier-wide open-core thesis refuted
+
+> **Method, declared in the seal before any fetch:** for each of the 25 repositories this KB publishes as a
+> retail foundation or vertical platform (`compose/code/p80-second-grant/population.txt`, emitted by a
+> committed extraction rule), pull the **branch tarball from `codeload.github.com`** and **enumerate** every
+> entry matching `LICENSE*`, `COPYING*`, `NOTICE*`, `*-LICENSE*`, `*LICENCE*`, `ENTERPRISE*` — then read
+> every body under the committed gate. **No spelling guess list** (`78-D1`, `79-D5`).
+> **24 of 25 enumerated · 232,289 tree entries · 179 raw matches · 29 bodies fetched, 29 × HTTP 200.**
+
+### 🔴 The sealed bar was 3. The answer is 1. `80-P1` REFUTED.
+
+**[measured, unit = repositories; denominator = the 25 named in `compose/predictions_pass80.md` §0]**
+
+| | repositories |
+|---|---|
+| Carry a licence restriction **outside** the primary grant | **3 of 24 enumerable (12.5 %)** |
+| …of those, **already** established by pass 79 | 2 (`medusajs/medusa`, `meilisearch/meilisearch`) |
+| …**further**, i.e. new this pass | **1** — `open-mercato/open-mercato` |
+| Sealed bar | **≥ 3 further**. Falsifier: ≤ 2. **Triggered.** |
+
+**The rationale is refuted with the bar.** Pass 79's nomination argued the open-core turn is *"a 2025-26
+business-model shift across the commerce-infrastructure tier, not a property of these two vendors — so it
+should reproduce on the rest of the tier."* **It does not reproduce.** 21 of 24 carry exactly one grant
+regime, and the tier's bulk is **copyleft or plain permissive**, not open-core:
+
+| Licence regime at the bytes | repositories |
+|---|---|
+| Plain permissive, single grant | `aureuserp` (MIT) · `bagisto` (MIT) · `bagisto/nextjs-commerce` (MIT) · `mercur` (MIT) · `spurtcommerce` (MIT) · `opensourcepos` (MIT) · `saleor` (BSD-3) · `ofbiz-framework` (Apache-2.0) · `ofbiz-plugins` (Apache-2.0) · `oms-erp` (Apache-2.0) · `oict` (Apache-2.0) |
+| Copyleft | `odoo` (LGPL-3.0) · `erpnext` (GPL-3.0) · `lakasir` (GPL-3.0) · `NexoPOS` (GPL-3.0) · `Smartstore` (**AGPL-3.0**) |
+| **Open-core (restriction outside the primary grant)** | **`medusa` · `meilisearch` · `open-mercato`** |
+| Proprietary rider **inside** the primary grant | `beikeshop` |
+| **No grant file at all** | `vue-storefront` · `shopify-hydrogen-skills` · `medusa-agent-skills` |
+| Not reachable | `aureusdevs/aureus-erp` |
+
+🔑 **The nomination generalised from the stratum that contained the hits** — the error `Pattern P78-5` is
+written against, committed by the nomination itself, one pass after that pattern was published.
+**What does reproduce is narrower and still useful: all three open-core repositories name a single
+commercial company as licensor in the restricting file** (MedusaJS, Inc. · Meili SAS · Open Mercato
+sp. z o.o.), while **every foundation-governed and community-governed project in the tier has none.**
+
+### 🥇 `open-mercato/open-mercato` — MIT at the root, 48 commercial packages underneath
+
+**2,071★, pushed 2026-12-28, branch `main`, API `license` field: `MIT`.** Root `LICENSE` is **1,088 B raw →
+1,020 B normalised → fingerprint `56959050891f`: canonical MIT, exactly.** Underneath it:
+
+| Path | B | What it says |
+|---|---|---|
+| `packages/enterprise/LICENSE.md` | 2,651 | The scope document: `@open-mercato/enterprise` **and every companion `packages/enterprise-*`** are **commercial software** |
+| `packages/enterprise-search-algolia/LICENSE.md` | 2,050 | commercial |
+| `packages/enterprise-kms-driver-aws/LICENSE.md` | 816 | commercial |
+| `packages/enterprise-queue-kafka/LICENSE.md` | 791 | commercial |
+| …**47 `packages/enterprise-*/LICENSE.md` in total** | | search (Algolia, AWS OpenSearch, Azure AI, Vertex), queues (Kafka, SQS, RabbitMQ, Pub/Sub), KMS (AWS, Azure, GCP), OCR providers, backup storage, rate limiting, ElevenLabs voice |
+| `.ai/specs/LICENSE.md` | 979 | **Contains no occurrence of the noun `software`** — flagged by the gate's operative-noun check; it is licensing *notes*, not a grant |
+
+🔴 **What the restriction forbids, quoted:** *"use these packages in production · use these packages for any
+commercial purpose · reproduce, redistribute, sublicense, or publish · **modify, refactor, reverse engineer,
+derive from, or generate new features based on these packages**."* Permitted: *"non-production,
+developer-only evaluation"*.
+
+**This is the strictest clause in the tier, and the fourth clause is the one to brief a studio on**: it bars
+*deriving new features from* the packages. A team that reads an Enterprise package and reimplements it is
+inside the prohibition's wording, which is a different exposure from Medusa's (pay for the module) or
+Meilisearch's (pay until the Change Date).
+
+✅ **It is also the easiest to detect:** the packages activate only under
+**`OM_ENABLE_ENTERPRISE_MODULES=true`**. Grep the deployment for that flag.
+
+### How the four open-core patterns in this tier now differ
+
+| | Meilisearch | Medusa | Open Mercato | Odoo (public repo) |
+|---|---|---|---|---|
+| Core | MIT | MIT | **MIT (canonical, verified)** | LGPL-3.0 |
+| Restricted | sharding, multi-node, S3, federated network | RBAC, SSO/OIDC, audit | **47 packages: search, queues, KMS, OCR, backup, rate-limit, voice** | — none in this repo |
+| Mechanism | **BUSL-1.1**, non-production | **proprietary**, commercial agreement | **commercial**, + **no deriving** | — |
+| Reverts to open? | **Yes**, MIT after 4 years | **No** | **No** | n/a |
+| Prior versions keep rights? | n/a | ✅ **Yes — stated expressly** | not stated | n/a |
+| Detectable by | per-file header | `package.json` field **and** per-module `LICENSE` | **`OM_ENABLE_ENTERPRISE_MODULES` env flag** | n/a |
+
+### 🔴 A rule this KB published ONE PASS AGO fails as published
+
+Pass 79 wrote, in this file: *"the phrase that actually distinguishes AGPL-3.0 is **'remote network
+interaction'**"*. Run as written it is **case-sensitive, and it returns a false zero.**
+
+| repo | title line | `grep -c` (as published) | `grep -ic` | truth |
+|---|---|---|---|---|
+| `smartstore/Smartstore` | GNU **AFFERO** GPL v3 | **0** 🔴 | **1** ✅ | **AGPL-3.0** |
+| `frappe/erpnext` | GNU GPL v3 | 0 | 0 | GPL-3.0 |
+| `lakasir/lakasir` | GNU GPL v3 | 0 | 0 | GPL-3.0 |
+| `Blair2004/NexoPOS` | GNU GPL v3 | 0 | 0 | GPL-3.0 |
+
+The phrase occurs once in AGPL-3.0, at **line 540**, as a Title-Case section heading:
+`13. Remote Network Interaction; Use with the GNU General Public License.` **As published, the test returns
+the same answer for AGPL as for GPL — it cannot distinguish them at all.** With `-i` it is correct 4 for 4.
+**Add the `-i`.** `80-D4`.
+
+### ✅ One fingerprint per licence family, verified across the tier
+
+| Family | raw B | norm B | `fingerprint12` | repositories sharing it |
+|---|---|---|---|---|
+| **GPL-3.0** | 35,149 | 33,731 | `eb24cf3d3933` | `frappe/erpnext` · `lakasir/lakasir` · `Blair2004/NexoPOS` — **byte-identical, 3 of 3** |
+| **Apache-2.0** | 11,357–11,358 | 9,713 | `406b7e107ef1` | `FJ-OMS/oms-erp` · `popcorn8912/oict` · `apache/ofbiz-plugins/devreload` |
+| **MIT (canonical)** | 1,062–1,088 | 1,020 | `56959050891f` | 8 bodies across 6 repositories |
+
+**The gate's own controls passed before the scan** (`grant_fingerprint.py::_controls()`), and canonical MIT
+reproduced at `56959050891f @ 1,020 B` — the value this KB has carried since pass 72.
+
+⚠️ **A second-grant file is usually a DEPENDENCY, not a carve-out, and the distinction is the whole
+measurement.** 97 of the 179 raw matches are non-root; the great majority are vendored third-party licences
+(`odoo` 19, `Smartstore` 3, `beikeshop` 1 TinyMCE, `NexoPOS` 1 line-awesome, `spurtcommerce` 2). **Counting
+licence files would have reported 9 "second grants" in Odoo and 0 restrictions anywhere.**

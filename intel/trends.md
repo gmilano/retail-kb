@@ -17353,3 +17353,278 @@ across three nominations without the `cmp` that prices it; a sealed claim about 
 without checking the directory; an exclusion criterion so broad that every member of the denominator fails
 it; `NOASSERTION` read as "unlicensed"; a GitHub `pushed_at` explained by a mechanism when the `archived`
 field in the same response answered it; and a mandated prose query trusted to return the domain it names.
+
+---
+
+## Added 2026-12-28 (pass 80) — a sealed bar refuted by the enumeration its own nomination demanded, a precision control that could not pass its own precondition, and three mandated queries that return nothing at all
+
+### 1. The headline: the open-core turn is NOT tier-wide, and the nomination that said it was sampled the stratum containing the hits
+
+**[measured, unit = repositories; denominator = the 25 named in `compose/predictions_pass80.md` §0, emitted
+by `compose/code/p80-second-grant/extract_pop.sh`; 24 enumerable]**
+
+Pass 79 read two recommended foundations, found a carve-out in a second file in **both**, and sealed:
+*"at least 3 further repositories … carry a licence restriction in a file other than their primary grant."*
+**Measured: 1. `80-P1` REFUTED.**
+
+**3 of 24 (12.5 %)** carry such a restriction; **2 of the 3 were the two pass 79 already had.** The tier's
+bulk is **11 plain-permissive and 5 copyleft**, and **3 repositories have no grant file at all**.
+
+🔑 **The error is named and it is one pass old.** `Pattern P78-5` — *"never estimate a corpus from a stratum
+chosen because it contains the hits"* — was published by pass 78. Pass 79's nomination estimated the tier
+from the two repositories it had just read **because they were the two it had just read**.
+**A pattern this KB wrote was broken by the next pass's nomination, and the refutation cost one enumeration.**
+
+**What survives is narrower and is the publishable form:** all three open-core repositories **name a single
+commercial company as licensor in the restricting file** — MedusaJS, Inc. · Meili SAS · Open Mercato
+sp. z o.o. — while **every foundation-governed (ASF) and community-governed project in the tier has no
+carve-out at all.** `Pattern P80-1`. **Noise series #392.**
+
+### 2. 🥇🥇 `open-mercato/open-mercato`: canonical MIT at the root, 47 commercial packages below, and a clause that forbids deriving from them
+
+**[measured, unit = licence files, denominator = the complete `main` tarball]**
+
+2,071★. Root `LICENSE` **1,088 B raw → 1,020 B normalised → `56959050891f`** — **canonical MIT, byte-exact**,
+and the GitHub API `license` field says `MIT`. **55 non-root licence paths, 48 of them grants under
+`packages/enterprise*/`.** The scope file (`packages/enterprise/LICENSE.md`, 2,651 B) binds
+*"every companion `packages/enterprise-*` package"* — search (Algolia, AWS OpenSearch, Azure AI, Vertex),
+queues (Kafka, SQS, RabbitMQ, Pub/Sub), KMS (AWS, Azure, GCP), OCR providers, backup storage, rate limiting
+and ElevenLabs voice — as **commercial software**.
+
+🔴 **Four prohibitions, and the fourth is new to this KB:** *"use these packages in production · use these
+packages for any commercial purpose · reproduce, redistribute, sublicense, or publish ·
+**modify, refactor, reverse engineer, derive from, or generate new features based on these packages**."*
+
+**Every other restriction in this tier prices a FEATURE. This one prices LEARNING FROM THE CODE.** For a
+studio whose business is *"customise an open platform"*, a bar on *deriving new features from* the source is
+a categorically different exposure from paying for a module. `Pattern P80-2`.
+
+✅ **And it is the most detectable of the four:** the packages activate only under
+**`OM_ENABLE_ENTERPRISE_MODULES=true`**. One grep over a deployment answers it.
+**Noise series #393.**
+
+### 3. Medusa's carve-out is marked in seven places, and the design-around is in the six pass 79 did not read
+
+**[measured, unit = licence files, denominator = `medusajs/medusa` @ `develop`, 41,836 tree entries]**
+
+Pass 79 read `ENTERPRISE-LICENSE.md`. The enumeration finds the EE marked **again, per restricted module**:
+`packages/modules/rbac/LICENSE`, `packages/modules/audit/LICENSE` and
+`packages/modules/providers/auth-oidc/LICENSE` — **1,613 B each, md5 `9f1adcfbb69c7f0e24a1bc27632dd744`,
+byte-identical**, one per feature, exactly the three pass 79 named. Three further non-root grants
+(`packages/design-system/{ui,icons,ui-preset}/LICENSE`) are **plain MIT at the canonical fingerprint**.
+
+🔑 **The sentence that matters is in the module notice and NOT in the root notice:** *"This notice applies
+prospectively and does not withdraw rights already granted for earlier versions of this software under the
+MIT License."* **A deployment pinned to a pre-2026 release keeps its MIT rights.** This KB has been warning
+clients off Medusa's EE for one pass without being able to tell them that.
+**Reading the root notice only is how a KB gets the warning right and the remedy wrong.** **Noise series #394.**
+
+### 4. 🔴 A rule this KB published ONE PASS AGO returns a false zero, and it is published in `repos/foundations.md`
+
+**[measured, unit = occurrences, denominator = 4 licence bodies fetched this pass]**
+
+Pass 79 published: *"the phrase that actually distinguishes AGPL-3.0 is **'remote network interaction'**"*.
+Run exactly as published it is **case-sensitive**:
+
+| repo | title | `grep -c` as published | `grep -ic` | truth |
+|---|---|---|---|---|
+| `smartstore/Smartstore` | GNU **AFFERO** GPL v3 | **0** 🔴 | **1** | **AGPL-3.0** |
+| `frappe/erpnext` · `lakasir` · `NexoPOS` | GNU GPL v3 | 0 | 0 | GPL-3.0 |
+
+The phrase appears once in AGPL-3.0, at **line 540**, as a Title-Case heading:
+`13. Remote Network Interaction; Use with the GNU General Public License.`
+🔑 **As published, the test gives AGPL the same answer it gives GPL — it has no discriminating power at all.**
+With `-i` it is correct **4 for 4**. This is the **same defect class as media `187-D4`** (an anchor on a
+case/boundary that silently rejects every true positive), and it reached a published file.
+**`80-D4`. `Pattern P80-3`.** **Noise series #395.**
+
+### 5. The three mandated prose queries return `total_count = 0`, and pass 79 attributed a different query's failure to them
+
+**[measured, unit = repositories returned, denominator = the 3 prose queries this KB's ingest task mandates]**
+
+| mandated prose query | `total_count` |
+|---|---|
+| `top open source AI agents retail 2026 MIT` | **0** |
+| `github trending retail AI 2026` | **0** |
+| `open source platform retail ERP CRM MIT Apache` | **0** |
+
+**GitHub AND-s bare terms, so each added term can only shrink the set.** The ladder, on the third query:
+**8 terms → 0 · 5 → 1 · 4 → 4 · 3 → 131 · 2 → 1,042.** Monotonic.
+
+🔴 **`80-P5` is REFUTED, and the refutation is worth more than the bar.** The slot predicted the unfiltered
+yield would contain a ≥100,000★ awesome-list. **The yield is empty, so it contains nothing.** Pass 79 §7
+reported *"the mandated prose query failed the precision control, returning 26 generic awesome-lists topped
+by `sindresorhus/awesome` at 559,596★"*. That yield **reproduces this pass at 559,615★** — but from
+`agentic commerce protocol in:name,description,readme stars:>20` (`total_count` **1,245**), **which is not a
+mandated query.**
+
+🔑 **Two different failures were reported as one, and they need opposite fixes:** imprecision needs a
+**precision gate**; non-existence needs **fewer terms**. A gate cannot filter an empty set.
+**`80-D3`. `Pattern P80-4`.** **Noise series #396.**
+
+### 6. 🔴 The precision control built last pass could not pass its own precondition, and its README read that as a verdict on the query
+
+**[measured, unit = queries, denominator = the 3 queries this pass put through `p79-query-control/control.sh`]**
+
+All three returned **POSITIVE → ABSENT**, i.e. "the query is imprecise". **It was not.**
+
+| probe | `total_count` |
+|---|---|
+| `repo:medusajs/medusa topic:ecommerce` | **1** |
+| `repo:medusajs/medusa topic:ai` | **0** |
+| `repo:medusajs/medusa topic:retail` | **0** |
+| `repo:Universal-Commerce-Protocol/ucp topic:agentic-commerce` | **0** |
+
+**The positive control was unsatisfiable by construction**: `medusajs/medusa` carries no `topic:ai` and no
+`topic:retail`, so no query gated on those topics can ever return it. **`control.sh` conflates "the query is
+imprecise" with "the positive slug is not tagged with the queried topic", and cannot distinguish them.**
+
+`compose/code/p80-query/control2.sh` adds the missing step: it **asserts `repo:<positive> <query>` returns
+≥ 1 first** and prints **`PRECONDITION-FAILED`** (exit 2) instead of blaming the query.
+Re-run: `topic:ecommerce stars:>500` / `medusajs/medusa` → **precondition OK, POSITIVE PRESENT, NEGATIVE
+correctly absent, exit 0.**
+
+🔑 **The instrument built one pass ago to stop trusting queries was itself trusted without a precondition.**
+**`80-D1`. `Pattern P80-5`.** **Noise series #397.**
+
+### 7. 🥇 The two census spines: three passes open, now answered, and the referee is external
+
+**[measured, unit = rows, denominator = rows common to both spines — 1,418, BY REF]**
+
+`80-P3` **HIT**: the disagreement is **not total**. But the join says far more than the bar asked:
+
+| | |
+|---|---|
+| v1 rows · v2 rows · common keys | **1,418 · 1,418 · 1,418** — v1-only **0**, v2-only **0** |
+| `fingerprint12` AGREE | **823 (58.0 %)** |
+| `fingerprint12` DISAGREE | **595 (42.0 %)** |
+| `norm_len` agrees exactly where `fingerprint12` agrees | **823 / 823** — perfect coupling |
+| `raw_len` agrees (**control, expected 100 %**) | **1,418 / 1,418 = 100.0 %** ✅ |
+
+**v2 is a re-normalisation of the same population, not an extension** — identical keys, identical raw bytes,
+**only the normalisation moved.** The deltas cluster: **+1,330 on 227 rows · +4,728 on 77 · +4,692 on 30 ·
++4,695 on 25**, all positive, i.e. **v1 removed more than it should have.**
+
+🔑 **And this pass can referee it from outside, which no earlier pass could.** 29 bodies were fetched fresh
+and gated independently; their values are **Apache-2.0 → 9,713 / `406b7e107ef1`**, **GPL-3.0 → 33,731 /
+`eb24cf3d3933`**, **MIT → 1,020 / `56959050891f`**. Against the 595 disagreeing rows:
+
+| | rows agreeing with THIS pass's fresh measurement |
+|---|---|
+| **v1** (`p73/norm_final.tsv`) | **0** |
+| **v2** (`p77/norm_final_v2.tsv`) | **251** |
+| v2 share | **100.0 %** |
+
+**+1,330 is exactly the Apache-2.0 correction** (8,383 → 9,713, the 287-body title-regex bug pass 76 fixed)
+and **+4,728 is exactly the GPL-3.0 one** (29,003 → 33,731). **RETIRE `norm_final.tsv`. Keep
+`norm_final_v2.tsv`.** Three passes of nomination answered, with an external referee rather than an appeal
+to recency. `Pattern P80-6`. **Noise series #398.**
+
+### 8. `80-P4` HIT: the substituted-noun grant sits over CODE, and the sealed probe list nearly missed it
+
+**[measured, unit = tree entries, denominator = the complete `main` tarball of `agentcentral-to/agent-central-mcp` — 50 entries]**
+
+Pass 79 found an MIT licence with every occurrence of `software` replaced by `metadata`. The open question
+was whether the repository ships metadata (grant correct) or code (grant under-covers).
+**It ships code: `src/index.ts`, plus 19 `.mjs` files.** Falsifier untriggered. **The warning this KB
+published is justified, and is now established rather than suspected.**
+
+⚠️ **Honest note on my own instrument:** the sealed extension list was
+`*.py, *.ts, *.js, *.go, *.rs, *.java`. The repository's dominant source extension is **`.mjs`, which the
+list omits** — so the slot HIT on **1 file out of 20** that actually qualify on the claim's own logic.
+**A bar met on one twentieth of the available evidence is met by luck, not by design**, and the list should
+have been generated from an extension census rather than typed. **Noise series #399.**
+
+### 9. Channel asymmetry, measured at seal time, and one inherited claim corrected
+
+| Channel | Result | Note |
+|---|---|---|
+| `codeload.github.com` | **200** ✅ | the declared probe channel; **232,289 entries enumerated through it** |
+| `raw.githubusercontent.com` | **200** ✅ (29/29 bodies) | ⚠️ the seal-time neutral probe returned **404** on `spruceid/isomdl/main/LICENSE`, where pass 79 recorded **200**. **A 404 is the origin answering: the channel was up and the PATH was wrong.** |
+| `gh api search/repositories` | ✅ | `repo:` qualifier works and returns the full repo object incl. `default_branch` and `archived` |
+| `gh api repos/{slug}` | **403** 🔴 | session-scope message, **fourth consecutive pass** — this **blocks** pass 79 nomination 2 outright |
+| `curl -D -` → `www.apache.org` | **200** ✅ | |
+| `curl -D -` → **`eur-lex.europa.eu`** | **403** 🔴 | **probed for the first time** (pass 79 n7); `connect_rejected` at the proxy |
+| `curl -D -` → `opensource.org`, `www.odoo.com` | **403** 🔴 | `connect_rejected` |
+| `WebFetch` → `www.deloitte.com` | **`getaddrinfo ENOTFOUND`** 🔴 | **51st pass**, and now with a *second* mechanism: DNS, not HTTP |
+
+🔑 **The 50-pass note "WebFetch is unavailable for non-GitHub hosts" is confirmed but was attributed to the
+wrong layer.** It is **one per-host allowlist** visible through **two different error surfaces** —
+`connect_rejected` HTTP 403 via `curl`, `ENOTFOUND` via `WebFetch`. **One cause, two symptoms, and the
+symptom was being recorded as the cause** (`Pattern P78-8`). **Noise series #400.**
+
+### 10. Hygiene — the controls that printed this pass's defects
+
+- **`80-D1`** the p79 precision control's positive check had **no precondition** and its README read an
+  unsatisfiable control as a verdict on the query. Caught by probing `repo:X topic:Y` directly. §6.
+- **`80-D2`** a **14-spelling probe returned 404 on all 14** for `rasadov/EcommerceAPI` and
+  `mnemopay/mnemopay-sdk` and both were written down as `NO-GRANT-AT-14-SPELLINGS`. **Both have a root
+  `LICENSE`; both default to `master` and the probe ran on `main`.** 🔑 **The axis was the BRANCH, not the
+  spelling** — and `79-P3` had found exactly this (`aureuserp` defaults to `master`) **one pass earlier**.
+  **Caught by a tarball returning 0 entries**, which is cheaper than 14 probes and is now the first check.
+- **`80-D3`** two different query failures reported as one by pass 79 §7. §5.
+- **`80-D4`** a case-sensitive AGPL test published in `repos/foundations.md` one pass ago, returning a
+  **false zero** on a genuine AGPL body. Caught by running it against a positive control. §4.
+- **`80-D5`** the over-inclusive enumeration regex matched **53 source files** (`app/Classes/Notice.php`,
+  `noticeApi.js`, `ns-mynexopos-license-selection.vue`) because `NOTICE`/`LICENSE` match case-insensitively
+  at the start of a basename. **This is the SAFE direction and was filtered after a complete enumeration,
+  never by narrowing the enumeration** — but it means **"179 licence-ish entries" is not a licence count**,
+  and only 126 of the 179 are grant paths at all.
+- **`80-D6`** `mnemopay/mnemopay-sdk` commits `node_modules/`: **330 licence files, every one vendored, zero
+  of its own on that branch.** **Enumeration replaces a guess list; it does not replace the root/vendor
+  distinction.** A naive count would rank this repository the best-licensed in the population.
+- ✅ **The gate's own controls passed before the scan** (`party-only SILENT · curly quotes SILENT ·
+  REFLOW+CRLF SILENT · altered grant DETECTED · empty grant FLAGGED · YEAR: STRIPPED · 11 titles stripped
+  + 4 referral grants KEPT`), and canonical MIT reproduced at `56959050891f @ 1,020 B`.
+- ✅ **`aureuserp/aureuserp` reproduced pass 79 EXACTLY** — **17,398 tree entries, 1 grant file** — by an
+  independent instrument on a different channel. **The strongest cross-pass agreement this KB has recorded.**
+- ✅ **The gate's operative-noun check earned its keep a second time**, flagging
+  `open-mercato/.ai/specs/LICENSE.md` as containing **no occurrence of `software`** — licensing *notes*
+  wearing a grant's filename, the same detector that caught `agent-central-mcp`.
+
+### 11. 📌 Nomination for pass 81 — with the measurement attached, the UNIT stated, the instrument named, and the bytes that do not yet exist identified
+
+🥇🥇 **GENERATE THE EXTENSION LIST FROM A CENSUS, THEN RE-ASK WHETHER THE `metadata` GRANT IS DELIBERATE.**
+`80-P4` HIT on one `.ts` file while the repository's 19 `.mjs` files — its dominant source extension — were
+outside the sealed list. **A probe list typed from memory is the `187-D5` error of a sibling industry, and
+this pass committed it while HITTING.**
+
+- **[measured, unit = tree entries, denominator = `agentcentral-to/agent-central-mcp` @ `main`, 50 entries]**:
+  `.mjs` 19 · `.md` 7 · `.json` 6 · `.yml` 1 · `.ts` 1 · `.png` 1. **The sealed list covered 1 of the 20
+  code files.**
+- **Probe set, declared now (`67-R4`):** for each candidate repository, take the **extension census from the
+  tarball first**, then classify extensions as code/data/doc, **then** ask the question — never the reverse.
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"`agentcentral-to/agent-central-mcp`'s
+  `package.json` declares a `license` field whose value is **not** `MIT`"* — i.e. the manifest and the
+  `LICENSE` file disagree, which is what a find-and-replace accident looks like.
+  **Falsifier: the manifest says `MIT`** (the substitution was then deliberate or at least consistent).
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB** — no pass has read that manifest.
+
+**Also nominated:** **(1) 🟢 RETIRE `norm_final.tsv` — THE MEASUREMENT IS DONE** (§7: v2 agrees with fresh
+independent measurement 251 times, v1 **zero**; `raw_len` control 100 %). This is now a **work item, not a
+question**, and `Pattern P77-5` forbids sealing it. **Three passes of nomination are discharged; the fourth
+should be the `git rm`.** **(2) PATCH THE PUBLISHED AGPL TEST** — add `-i` and re-run it over every copyleft
+body in the corpus; **`80-D4` means every AGPL repository this KB has ever classified by that rule may be
+recorded as GPL.** The population is **nameable**: every row in `norm_final_v2.tsv` whose title line matches
+GNU. **(3) THE THREE ZERO-GRANT REPOSITORIES, ASKED OF A HUMAN** — `vuestorefront/vue-storefront` (10,959★,
+**a two-entry repository**), `medusajs/medusa-agent-skills` (239★, **4th pass**),
+`Weaverse/shopify-hydrogen-skills` (99★). **(4) COUNT `open-mercato`'s ENTERPRISE PACKAGES AGAINST ITS
+PUBLIC PRICING** — 47 restricted packages is the largest carve-out in the tier; does the vendor publish what
+they cost? **(5) MEASURE THE UCP CONFORMANCE SUITE'S COVERAGE, NOT ITS SIZE** (`73-G8`, **8th pass**):
+979 tests against how many normative MUSTs? **(6) RESOLVE THE `awesome-agentic-commerce` OWNER DISCREPANCY**
+— pass 78 n7, **unpaid for three passes**. **(7) THE EU AI ACT DATE IS NOW CONTESTED IN THIS KB'S OWN FILES**
+(§ `intel/market.md`): this KB publishes 2026-12-02, every source found this pass says August 2026, and
+`eur-lex.europa.eu` is **403 at the proxy**. **Find a reachable primary source or mark the date NOT CITABLE
+in every section that carries it.** **(8) BRAZIL'S URGENCY REGIME OF 16 DEC 2026** — single-sourced for a
+**third** pass.
+
+**Heredadas: `152-R0` DECLINED a 48th pass**, and **`gmilano/retail-kb` still ships NO licence file for its
+own table rows — thirty-five passes old, and this pass did not fix it either.**
+
+**Unusable tokens added by retail pass 80:** a positive control that cannot satisfy the query it controls;
+a spelling list run against the wrong branch and read as a spelling result; a licence-path count read as a
+grant count; `node_modules/` left inside an enumeration; a case-sensitive grep for a Title-Case licence
+heading; a prose query of eight conjoined terms expected to return anything; one query's failure attributed
+to another query; an extension list typed from memory instead of censused; a second grant file assumed to be
+a carve-out when it is usually a dependency; and a nomination that estimated a whole tier from the two
+repositories it had just finished reading.

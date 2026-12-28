@@ -5925,3 +5925,56 @@ retailer's trademarks.
   `metadata` throughout** (9 substitutions, 0 remaining occurrences of `software`). It normalises to the
   **same 1,020 B** as canonical MIT and its title line still reads `MIT License`.
   **Do not treat it as an MIT grant over code.** `compose/patterns.md` `Pattern P79-4`.
+
+---
+
+## Pass 80 (2026-12-28) — the agent-buyability tier, and the licence that forbids deriving from it
+
+> Verified this pass: existence by `git ls-remote --exit-code`, stars from `gh api search/repositories`,
+> **grant read at the bytes** (168 probes, 12 × 200, 156 × 404). `gh api repos/{slug}` **403, 4th pass**.
+
+### 🥇 A tier this KB can now name: agents that test whether an agent can buy from you
+
+Three repositories pushed within 24 hours of each other do the **same new thing** — put an agent against a
+real storefront and report whether the purchase completes. This is the inverse of every agent in this file:
+it is not an agent that sells, it is an agent that **audits your sellability to agents**.
+
+| Repo | ★ | Licence **at the bytes** | Pushed | Role in the tier |
+|---|---|---|---|---|
+| [Echolonius/the-penniless-agent](https://github.com/Echolonius/the-penniless-agent) | 35 | **MIT** (`LICENSE`, 1,067 B) | 2026-12-27 | The unfunded case: an agent with no money and no accounts |
+| [HarshDubey23/SELLABLE](https://github.com/HarshDubey23/SELLABLE) | 6 | **MIT** (`LICENSE`, 1,078 B) | 2026-12-27 | Tests a store, and tests shopping agents against it |
+| [VisionAIx/agentrypoint](https://github.com/VisionAIx/agentrypoint) | 17 | **Apache-2.0** (verified pass 79) | 2026-12-27 | Runs the attempt in a real browser |
+
+**Three rows, three grants read. For a retail engagement this is a pre-sales instrument**: it produces a
+defensible answer to *"can a customer's agent buy from this client today"* before any build is scoped.
+
+### Inventory and forecasting agents — the gap this KB has recorded for ten passes, partially addressed
+
+| Repo | ★ | Licence **at the bytes** | Pushed | Note |
+|---|---|---|---|---|
+| [dgahagan/homebox-mcp](https://github.com/dgahagan/homebox-mcp) | 26 | **MIT** (`LICENSE`, 1,068 B) | 2026-12-11 | MCP over Homebox ≥ 0.26 — inventory Q&A, intake, labels |
+| [ReplenishRadar/MCP](https://github.com/ReplenishRadar/MCP) | 3 | **MIT** (`LICENSE`, 1,091 B) | 2026-12-27 | Shopify + Amazon: stockout risk, demand forecast, reorder plans |
+| [mojtaba-arvin/demand-forecast-kit](https://github.com/mojtaba-arvin/demand-forecast-kit) | 3 | **MIT** (`LICENSE`, 1,070 B) | 2026-12-27 | Probabilistic forecasting, rolling-origin evaluation |
+
+⚠️ **These forecast demand. They do not optimise price or markdown.** The gap
+`verticals/solutions.md` has carried since pass 9 is **still open at pass 80** and is re-measured there.
+
+### ⚠️ Corrections to rows this KB already publishes
+
+- 🔴 **`vuestorefront/vue-storefront` (10,959★) is a README and nothing else** — the complete `main` tarball
+  is **2 entries**, no code and **no grant file at any spelling**. `repos/trending.md` pass 80.
+- 🔴 **`medusajs/medusa`'s Enterprise Edition is marked per-module, not only at the root.**
+  `packages/modules/rbac/LICENSE`, `packages/modules/audit/LICENSE` and
+  `packages/modules/providers/auth-oidc/LICENSE` are **byte-identical proprietary notices**
+  (1,613 B each, md5 `9f1adcfbb69c7f0e24a1bc27632dd744`). Pass 79 read only `ENTERPRISE-LICENSE.md`.
+  🔑 **The useful clause is in those files and not in the root notice:** *"This notice applies prospectively
+  and does not withdraw rights already granted for earlier versions of this software under the MIT
+  License."* **A deployment pinned to a pre-2026 version keeps its MIT rights.** That is a concrete
+  design-around and this KB did not have it before pass 80.
+- 🔴 **`open-mercato/open-mercato` (2,071★) is NOT MIT across the repository**, although its root `LICENSE`
+  normalises to **canonical MIT exactly** (1,088 B raw → 1,020 B normalised, fingerprint `56959050891f`).
+  **48 licence files under `packages/enterprise*/` declare commercial software**, and the restriction
+  forbids production use, commercial use, redistribution **and deriving new features from the packages**.
+  `verticals/solutions.md` and `repos/foundations.md` pass 80.
+- ⚠️ **`rasadov/EcommerceAPI` and `mnemopay/mnemopay-sdk` default to `master`, not `main`.** A 14-spelling
+  probe on `main` reports both as having no grant; both have a root `LICENSE` (`80-D2`).

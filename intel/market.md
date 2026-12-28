@@ -18216,3 +18216,195 @@ strictness, it is subject matter.**
   (`compose/code/p79-query-control/control.sh`). **The mandated prose query did not pass it and its yield
   was discarded** — 26 generic "awesome-list" repositories, topped by `sindresorhus/awesome` at 559,596★,
   were excluded on that basis rather than published.
+
+---
+
+## Market size — pass 80 addendum: the regional figures now have BASES attached where they exist, and that is a property that varies
+
+Pass 79 asked whether any region yields a figure from a *citable* source and scored **4 of 4 regions
+failing** under an exclusion so broad it could not discriminate (`79-D3`). Pass 80 asks a question that
+**can** come out either way: *does the publisher state the population it measured?*
+
+| Region | Figure | Named primary publisher | **Population stated?** |
+|---|---|---|---|
+| **North America** | majority of US shoppers open to an AI buying on their behalf | Adyen / **Censuswide** | ✅ **2,000 nationally representative US consumers aged 16+, fieldwork 21.11.2025 – 03.12.2025** |
+| **APAC** | APAC consumer-sector adoption | **Deloitte** | ✅ **"a subset of 185 respondents across Australia, India, Japan and Singapore"** — ⚠️ the note sits beside a citation to *State of AI in the Enterprise*, so it may not govern the agentic-shopping figures |
+| **EMEA** | 24 % use AI for autonomous decision-making (TCS); 56 % of European consumers have shopped with AI (Deloitte) | TCS · Deloitte | 🔴 **No base found** |
+| **LATAM** | 42 % of Mexican consumers use AI assistants when shopping, up from 15 % | Adyen Retail Report 2026 | 🔴 **No 2026 Mexico base found.** The *2025* edition lists Mexico with fieldwork 26.02 – 12.03.2025; that is a different edition and does not license the 2026 figure |
+
+**2 of 4 regions state a base, 2 do not. The test discriminates.** `80-P2` HIT.
+
+⚠️ **Market-size estimates still disagree and the range is given rather than a single invented number.**
+North America is put at **USD 6.43 bn in 2026 growing 14.51 % CAGR** (Mordor Intelligence) and
+at **USD 5.90 bn / 39.4 % share** by a second vendor summary. **eMarketer** separately forecasts AI
+platforms at **1.4 % of US retail e-commerce sales in 2026 = USD 19.74 bn** — a different quantity
+(channel share, not AI spend) and not comparable to either.
+
+### 🔴 The EU AI Act date this KB has published is contradicted by every source found this pass
+
+This KB's pass-78 and pass-79 sections state the EU grace period closed **2026-12-02**. Searching this pass,
+**multiple trade sources instead date the transparency obligations to August 2026** — *"from August 2026"*
+and *"begins enforcing key provisions on 2 August 2026"*.
+
+🔴 **This pass cannot adjudicate it, and the reason is measured, not assumed:** `eur-lex.europa.eu` was
+probed **for the first time** (pass 79 nomination 7) and the agent proxy answered
+**`connect_rejected`, HTTP 403 — "this session's network settings don't allow this host"**.
+`WebFetch` on a second non-GitHub host failed as **`getaddrinfo ENOTFOUND`** — the same per-host allowlist
+seen through a second mechanism. **The date is now CONTESTED IN THIS KB'S OWN FILES and must be marked
+NOT CITABLE until a primary source is reachable.** It governs live EMEA retail deployments.
+
+## Opportunities by region — pass 80 (2026-12-28): a licence clause that bars deriving from it changes the build/buy answer in every region, and the regulatory picture is dated in three regions and absent in one
+
+### North America
+
+- **Adoption, with a base:** Adyen/Censuswide, **2,000 US consumers 16+**, fieldwork 21.11–03.12.2025 —
+  a majority are open to an AI purchasing on their behalf. **This is the only consumer figure in any region
+  this pass that carries both a named fieldwork window and a sample size**, and it is therefore the one to
+  put in front of a client.
+- **Enterprise adoption is ahead on genAI and behind on agentic.** Think BRG's retail spotlight finds
+  generative AI ahead of predictive, agentic still in early adoption, and **marketing the most common use
+  case at 70 % of North American retailers** — i.e. the budget is in the funnel, not yet in operations.
+- **The constraint is regulatory fragmentation, not capability.** NRF's 2026 programme covers the
+  *Great American Artificial Intelligence Act*, executive action under *America's AI Action Plan* and
+  **state-level bills**; Mordor attributes roughly **1.3 % of CAGR drag** to data-privacy and AI-audit rules.
+- **🎯 Opportunity:** the **agent-buyability audit** (`agents/top.md` pass 80 — three MIT/Apache-2.0
+  repositories pushed within 24 hours of each other). Amazon, Walmart and Target set the agent-checkout
+  expectation; a mid-market NA retailer needs a defensible answer to *"can a shopper's agent buy from us"*.
+  This is a two-week pre-sales engagement built entirely on permissive code.
+- **🎯 Opportunity:** retail media is concentrated (Amazon Ads, Walmart Connect). **Open-source measurement
+  and attribution** sits outside that duopoly and is where a studio can hold the IP.
+
+### EMEA
+
+- **The value is quantified at the P&L, which is rare:** McKinsey's *Rewiring Retail in Europe* (research
+  early 2026) puts scaled AI at **+1–2 % EBITDA in buying** and **+2–4 % in merchandising**. **No sample
+  base published**, so cite as directional.
+- **Autonomy is the bottleneck:** TCS measures **only 24 %** using AI for autonomous decision-making, while
+  Deloitte reports **56 % of European consumers** have already shopped with AI at least once. **Consumers
+  are ahead of the decision layer** — the gap is governance, not demand.
+- 🔴 **The regulatory date is contested in this KB's own files** (see above) and `eur-lex.europa.eu` is
+  **refused by the proxy**. Brief EMEA clients on the *existence* of the transparency duty, **not on a date**,
+  until a primary source is reachable.
+- **🎯 Opportunity:** **`smartstore/Smartstore` is AGPL-3.0** (34,523 B, verified this pass) and is a German
+  commerce platform with real EMEA installed base. AGPL's network clause reaches hosted deployments —
+  **this is the single most consequential licence fact for an EMEA retail engagement in the tier**, and
+  this KB published a test one pass ago that **cannot detect it as written** (`80-D4`). A licence audit of
+  an EMEA retail estate is a billable engagement on exactly this.
+- **🎯 Opportunity:** Kaspi launched an AI shopping assistant in July 2026 (Kazakhstan/Türkiye) and KPMG has
+  published retail-AI reports for **Azerbaijan and Kazakhstan** specifically. **The Caucasus/Central Asia
+  edge of EMEA has vendor attention and almost no systems-integrator coverage.**
+
+### APAC
+
+- **The largest growth claim of any region, from a named publisher:** Deloitte (14 Apr 2026) — APAC to drive
+  about **two-thirds of new global retail sales over the next five years**, and **76 % of consumer
+  businesses expected to adopt agentic AI within two years, up from 29 % today**.
+- **Consumer adoption is mid-range:** KPMG reports **38 % of APAC consumers** use AI to help them shop and
+  **59 % open to buying through AI in future**.
+- **Regulation is the regional differentiator and it is permissive by design:** Singapore emphasises
+  **voluntary, accountability-based AI governance over prescriptive regulation**, with IMDA and Enterprise
+  Singapore running a retail-SME adoption programme. 🔴 **No comparable detail surfaced for any other APAC
+  jurisdiction this pass** — see declared gaps.
+- **Barriers are physical, not just digital:** Deloitte names gaps in regulation, **physical infrastructure
+  and digital access**; KPMG adds fragmented omnichannel data and an applied-retail-AI talent gap.
+  Adyen's Hong Kong report argues **trust, identity and payment security** decide how far agentic shopping
+  spreads.
+- **🎯 Opportunity:** super-app and marketplace integration (Alibaba, Lazada, Grab are the named agentic
+  leaders). The connector layer is where a studio adds value, and **`mnemopay/mnemopay-sdk`
+  (Apache-2.0, root grant on `master`)** addresses exactly the trust/reputation gap Adyen names.
+- **🎯 Opportunity:** Singapore's voluntary regime means **a studio's own governance artefacts are the
+  deliverable** — there is no regulator-issued template to comply with.
+  `NOSAI-Federation/agent-governance-vocabulary` (Apache-2.0, 11,957 B, verified) is a permissive starting
+  point for exactly that.
+
+### LATAM
+
+- **The steepest consumer jump measured anywhere this pass:** **42 % of Mexican consumers now use AI
+  assistants when shopping, up from 15 % a year earlier** (Adyen Retail Report 2026) — **a 2.8× rise in
+  twelve months**. ⚠️ **No 2026 Mexico sample base found**; cite the direction, not the decimal.
+- **And the value is not landing:** **38 % of LatAm companies have implemented generative AI, but only 23 %
+  generate measurable economic value.** Google Cloud and R/GA's *Retail Garage 2026* finds **80 % of major
+  LatAm e-commerce platforms show critical deficiencies in technical performance and AI adoption**.
+  **The regional story is an execution gap, not an interest gap** — which is precisely a systems-integrator
+  market.
+- **Where returns do appear:** product discovery and customer-service optimisation are named as the most
+  quantifiable ROI. IBM's IBV puts **41 % of the retail workforce** as needing reskilling.
+- 🔴 **Regulation: effectively nothing found.** Searching the region in this pass surfaced **no LATAM-specific
+  AI rule for retail** — the only regulatory reference was a vendor's mention of GDPR-style privacy
+  standards. **Brazil's urgency regime of 16 Dec 2026 remains single-sourced for a third pass.**
+  **This is a declared gap, not coverage.**
+- **🎯 Opportunity:** the execution gap is the engagement. **80 % of platforms failing on technical
+  performance** means the first deliverable is not an agent — it is **catalogue, performance and data
+  readiness**, after which `mercurjs/mercur` (MIT, 10,790 entries, single clean grant, verified this pass)
+  is the marketplace layer to build on.
+- **🎯 Opportunity:** `codespar/mcp-dev-latam` and the Pix/NF-e connectors this KB already verifies remain
+  the regional edge. **`open-mercato` must now be excluded from LATAM cost-sensitive builds** — its 47
+  Enterprise packages cover search and queues, which is exactly what a high-volume LATAM marketplace needs.
+
+## Pass 80 (2026-12-28) — cross-region reading
+
+1. 🔑 **One licence clause re-prices build-vs-buy in all four regions at once.** `open-mercato`'s Enterprise
+   licence forbids *"modify, refactor, reverse engineer, **derive from, or generate new features based on**
+   these packages"*. Every other restriction in this tier prices a **feature**; this one prices
+   **learning from the code**. For a studio whose model is "customise an open platform", that is a
+   categorically different exposure, and it is identical in every region.
+2. **Consumer adoption is ahead of enterprise decision-making everywhere the base exists.** EMEA: 56 % of
+   consumers vs 24 % autonomous decisioning. APAC: 38 % of consumers vs 29 % of businesses on agentic.
+   LATAM: 42 % of Mexican consumers vs 23 % of companies seeing value. **The bottleneck is uniformly on the
+   retailer's side**, which is the argument for an engagement rather than a product.
+3. **Regulatory posture is now dated in three regions and absent in one, and the postures are opposite.**
+   North America: **state-level patchwork** (fragmentation as drag). EMEA: a **binding** transparency duty
+   on a **date this KB can no longer verify**. APAC: **deliberately voluntary** (Singapore). LATAM:
+   **nothing found** for a third pass. A single global AI-governance deliverable cannot serve all four.
+4. ⚠️ **Where the money is and where the code is remain inversely placed, and pass 80 sharpens it.** LATAM
+   shows the steepest consumer adoption and **0 new LATAM-owned retail-AI repositories** in this pass's
+   219-row topic-gated harvest. APAC is credited with two-thirds of new retail sales and its named agentic
+   leaders are **closed platforms** (Alibaba, Lazada, Grab). **The permissive substrate a studio builds on
+   is overwhelmingly North American and European-owned.**
+
+## Citability & gaps — pass 80 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every licence fact in this pass** — 29 bodies read at the bytes, 29 × HTTP 200, each with raw size,
+  normalised size and `fingerprint12` under a gate whose controls passed before the scan.
+- **Adyen/Censuswide's North America base** — 2,000 US consumers aged 16+, fieldwork 21.11–03.12.2025.
+  Publisher, instrument, population and window all stated.
+- **The tree-entry counts** (232,289 across 24 repositories) — complete enumerations, not probes.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **The EU AI Act's effective date.** This KB says 2026-12-02; sources found this pass say August 2026.
+  **Primary source unreachable (proxy 403).** Cite the duty, never the date.
+- **Every market-size figure.** Two estimates for North America differ by ~9 % and measure arguably
+  different things; eMarketer's 1.4 % / USD 19.74 bn is a third quantity again.
+- **Deloitte's 185-respondent APAC base** — the note may govern a different survey than the figures cited.
+- **The Mexico 42 %** — no 2026 base published; the 2025 edition's fieldwork window does not license it.
+- **Brazil's urgency regime of 16 Dec 2026** — single-sourced for a third consecutive pass.
+
+### 🪦 Declared gaps of this pass
+
+- **No EMEA or LATAM retail-AI figure with a stated sample base**, after targeted searches for each.
+- **No APAC AI-governance detail beyond Singapore** — no retail-specific regulatory position located for
+  Japan, Korea, India or Australia this pass.
+- **No LATAM-specific AI regulation of any kind located**, for retail or otherwise.
+- **`eur-lex.europa.eu` probed for the first time and REFUSED** — pass 79 nomination 7 is answered as a
+  channel refusal, and is recorded in the seal rather than presented as research.
+- **Zero new LATAM-owned retail-AI repositories** across a 219-row, seven-query topic-gated harvest.
+- **`aureusdevs/aureus-erp` still not reachable** — reported as NOT-REACHABLE, never as non-existent
+  (`75-D3`).
+
+### 🔧 Hygiene of this pass
+
+- **Seal committed in its own commit (`c811877`) before the first research search**, with the population
+  pinned as 25 **named** repositories emitted by a committed extraction rule, and the deciding bytes
+  deliberately left unfetched — the seal-time channel probe used the neutral `spruceid/isomdl`.
+- **Both bars that pass 79 pre-declared were transcribed verbatim and neither was moved.** `80-P1` was
+  **refuted by the very enumeration its own nomination demanded**, and that is reported as the headline.
+- **The regional sweep was run per region as mandated**, and its yield is reported above **including the
+  two regions where it produced gaps rather than findings, and the one where it produced no regulation at
+  all**.
+- **The mandated prose queries were run and measured at `total_count = 0`** — their yield was not
+  discarded for imprecision, it did not exist. Every published row came from a topic-gated query instead.
+
+**Noise series #391.**
