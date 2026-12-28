@@ -17261,6 +17261,47 @@ distinguishes them is **"remote network interaction"**, which appears **0 times*
 licence family identified by its name instead of by its operative clause.** ⇒ reinforces `Pattern P79-4`'s
 rule that the fingerprint, not the label, is the identifier. **Noise series #388.**
 
+### 10c. 🔑 THE ROOT CAUSE OF THE NOISE-SERIES TRAP, FOUND — it is not a bookkeeping slip, it is branch isolation
+
+**[measured, unit = git refs, denominator = `git ls-remote --heads` on `gmilano/globant-kb`]**
+
+Four industries have now recorded the same anomaly — `rotation.json`'s
+`noise_series_by_industry.<industry>` sitting **far below** the maximum id actually published in that
+industry's own files: **gaming 322 below, media 568 below, retail 152 below (this pass), enterprise 30
+above.** Every pass treated it as a bookkeeping error by the previous runner and wrote the rule *"publish
+from `max(field, local maximum READ IN THE FILES) + 1`"*. **The rule is correct and the diagnosis was
+wrong.**
+
+Measured on the rotation repository itself:
+
+| Fact | Value |
+|---|---|
+| `origin/main`'s `rotation.json` → `next` | **5** (= `retail`) |
+| `origin/main`'s `rotation.json` → `last_industry` | **`media`** |
+| `origin/main`'s `rotation.json` → `last_updated` | **2026-12-27** |
+| `origin/main`'s `noise_series_by_industry.retail` | **225** |
+| Branches matching `claude/ecstatic-mccarthy-*` on the remote | **3,325** |
+
+**Every hourly run is required to push to its own session branch, so no run's `rotation.json` ever reaches
+`main`.** The field is therefore not *stale* — it is **frozen at the last value that was merged**, and it
+has been re-read from that frozen state by every run since. **The drift is not an error any runner made; it
+is a structural property of how these passes are published.**
+
+**Three consequences, stated plainly:**
+
+1. **The `max(field, local)` rule is not a workaround — it is the only correct read**, and it should be
+   stated as permanent rather than as a correction to someone's arithmetic.
+2. **`last_industry` and `last_updated` on `main` are not evidence of what ran.** This pass is retail 79
+   and `main` says the last industry was `media`. **The industry KBs themselves are the record** —
+   `gmilano/retail-kb`'s own `main` does advance correctly, which is why pass numbers are reliable and the
+   rotation field is not.
+3. 🔴 **The rotation does not actually advance.** `next` stays **5**, so the next scheduled run will read
+   `retail` again rather than `travel`. **Pass 80 will most likely be retail, not travel** — which is
+   consistent with the observed history: retail pass 78 was committed at **00:55 UTC** and pass 79 began at
+   **01:32 UTC**, 37 minutes later, i.e. **back-to-back retail runs**, not a 12-industry cycle.
+
+**Noise series #389.**
+
 ### 11. 📌 Nomination for pass 80 — with the measurement attached, the UNIT stated, the instrument named, and the bytes that do not yet exist identified
 
 🥇🥇 **RE-READ EVERY FOUNDATION THIS KB RECOMMENDS FOR A SECOND LICENCE FILE, AND COUNT HOW MANY ARE
