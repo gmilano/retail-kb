@@ -7353,3 +7353,114 @@ and usable; **the holder in the file is not the owner of the repository**, which
 🔴 **And `license.md` is the spelling that broke this pass's own first instrument** — see `78-D1` in
 `intel/trends.md`: an eight-spelling probe reported four repositories with no grant file; the real figure
 is **three**, and the fourth was a spelling the list omitted.
+
+---
+
+## Pass 79 (2026-12-28) — two of this KB's own recommended foundations moved to open-core, and the badge did not say so
+
+> Verified 2026-12-28 by fetching every licence body named below and reading it. Stars and last-push come
+> from the same `gh api search/repositories` call. **`gh api repos/{slug}` was 403 for the third consecutive
+> pass, so nothing below rests on a badge.**
+
+### 🔴 The correction that matters most: the carve-out is on the enterprise features, in both cases
+
+This KB has recommended **Medusa** and **Meilisearch** as retail foundations for many passes and has wired
+both into `compose/patterns.md`. Pass 79 read both licence trees at the bytes. **Both are open-core, and in
+both cases the restricted part is exactly what an enterprise retail engagement needs.**
+
+| Foundation | ★ | Permissive core | **Restricted part** | Instrument | Becomes open later? |
+|---|---|---|---|---|---|
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,937 | MIT (`LICENSE`, 1,402 B) | **RBAC, SSO/OIDC, audit logs** — proprietary, commercial agreement required | `ENTERPRISE-LICENSE.md` (3,520 B) | **No.** No change date. |
+| [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | 60,346 | MIT (`LICENSE-MIT`, 1,070 B) | **Sharding, multi-node network, S3 snapshots, federated-search networking** — non-production use only | `LICENSE-EE` (3,121 B), **BUSL-1.1** | **Yes** — Change License MIT, Change Date 4 years from publication |
+
+**Medusa's cargo, enumerated and verified (not inferred):** `ENTERPRISE-LICENSE.md` names three paths, and
+all three resolve, with package names matching the clause exactly:
+
+| Path | Package | `package.json` `license` field |
+|---|---|---|
+| `packages/modules/rbac/` | `@medusajs/rbac` | `SEE LICENSE IN LICENSE` |
+| `packages/modules/providers/auth-oidc/` | `@medusajs/auth-oidc` | `SEE LICENSE IN LICENSE` |
+| `packages/modules/audit/` | `@medusajs/audit` | `SEE LICENSE IN LICENSE` |
+| *(negative control)* `packages/core/types/` | `@medusajs/types` | **`MIT`** |
+
+**3 of 3 enterprise paths returned HTTP 200 and declare `SEE LICENSE IN LICENSE`; the control path declares
+`MIT`.** So the carve-out is **machine-detectable at the manifest level** — you do not need to parse the
+licence prose to find the cargo, you need to read the `license` field of each workspace package.
+
+The notice is unusually explicit about what possession does not buy: *"Possession of or access to the source
+code does not grant a license… Enabling any Enterprise feature flag constitutes a representation that you
+hold a valid commercial agreement."* It also states it **applies prospectively** and does not withdraw MIT
+rights already granted for earlier versions.
+
+**Meilisearch's cargo, enumerated from the branch tarball (2,020 entries): 14 paths under
+`enterprise_edition/`** — `crates/milli/src/sharding/`, `crates/index-scheduler/src/scheduler/` (`network.rs`,
+`s3.rs`), `crates/meilisearch/src/proxy/`, `crates/meilisearch/src/routes/network/`,
+`crates/meilisearch/src/search/federated/network/`, `crates/meilisearch-types/src/`,
+`dynamic_search_rules/`. Each marked in-file: *"This file is part of Meilisearch Enterprise Edition (EE).
+Use of this source code is governed by the Business Source License 1.1."*
+
+🔑 **And `LICENSE-EE`'s own scope clause names a directory that does not exist.** It says the Licensed Work
+is *"any file explicitly marked … residing in **`enterprise_editions`** modules/folders"* — **plural**.
+The tree contains **`enterprise_edition`** — **singular** — **14 times and the plural spelling zero times.**
+The clause is saved only by its *first* limb, the per-file marking, which is real and present. **A tool or a
+reviewer matching the folder name the licence actually prints finds nothing at all.**
+
+### What this means for a retail engagement, concretely
+
+- **Meilisearch**: a catalogue small enough to run on one node is **fully MIT**. A catalogue big enough to
+  **shard** — which is most enterprise retail — crosses into BUSL-1.1 and **production use requires a
+  commercial agreement**. The scale threshold *is* the licence threshold.
+- **Medusa**: the storefront, cart, order and pricing engine are MIT. **RBAC, SSO and audit logs are not** —
+  and those three are usually non-negotiable line items in an enterprise retail RFP. Budget them as licence
+  cost, not as build cost.
+- **Neither is a reason to drop either platform.** Both are still the strongest permissive starting points
+  in their layer. The error to avoid is quoting "MIT" to a client and discovering the carve-out at
+  procurement.
+
+### ✅ The foundation that is clean, measured the same way
+
+[aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) — **12,557★, MIT, pushed 2026-12-24,
+default branch `master`.** Pass 78 nominated it on the suspicion of a sub-directory carve-out.
+**There is none, and this was established by enumeration rather than by probing guessed paths:** the branch
+tarball holds **17,398 entries and exactly one grant file**, at the root. Root `composer.json` declares
+`"license": "MIT"`, and **30 of 30 plugins under `plugins/webkul/` declare no licence of their own**, so the
+unscoped root grant genuinely covers the whole plugin tree — accounting, CRM, inventory, invoices,
+manufacturing, point-of-sale, products, purchases, sales, website and twenty more.
+
+⚠️ **Holder note:** the root `LICENSE` reads *"Copyright 2010-2025 **Webkul Software**"* — the holder in the
+file is not the repository owner, the same axis as `bagisto/nextjs-commerce` carrying Vercel's holder line.
+Webkul is the vendor behind both Bagisto and AureusERP, so this one is expected rather than anomalous.
+
+### 🔴 `apache/ofbiz` is ARCHIVED — a seven-pass explanation refuted by a field in the response
+
+| Repository | ★ | Licence | Last push | Branch | `archived` |
+|---|---|---|---|---|---|
+| `apache/ofbiz` | 805 | Apache-2.0 | **2020-04-27** | `trunk` | **`true`** |
+| **`apache/ofbiz-framework`** | **1,192** | Apache-2.0 | **2026-12-26** | `trunk` | `false` |
+| `apache/ofbiz-plugins` | 199 | Apache-2.0 | 2026-12-24 | `trunk` | `false` |
+| `apache/ofbiz-site` | 13 | Apache-2.0 | 2026-12-15 | `master` | `false` |
+
+This KB has repeated across **at least seven passes** that the 2020 date is *"a property of the MIRROR, not
+of the project"*. **That explanation was never verified and it is wrong.** The repository is **archived**,
+and OFBiz development lives at a **different slug**. The deciding field, `archived`, was in the same
+`search/repositories` response those passes were already parsing. **Cite `apache/ofbiz-framework`.**
+
+### Layer summary after this pass — five foundations, each grant read at the bytes
+
+| Layer | Repo | ★ | Licence at the bytes | Caveat |
+|---|---|---|---|---|
+| Commerce engine | [medusajs/medusa](https://github.com/medusajs/medusa) | 37,937 | MIT **+ proprietary EE** | RBAC / SSO / audit are paid |
+| Retrieval | [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | 60,346 | MIT **+ BUSL-1.1 EE** | sharding & multi-node are paid until Change Date |
+| ERP (permissive) | [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | 12,557 | **MIT, unscoped, 1 grant file / 17,398 entries** | holder is Webkul Software |
+| ERP (enterprise, ASF) | [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1,192 | **Apache-2.0** (`LICENSE`, 11,906 B) | **use this slug, not `apache/ofbiz`** |
+| ERP (copyleft) | [frappe/erpnext](https://github.com/frappe/erpnext) | 42,550 | **GPL-3.0** — grant at **`license.txt`** (lower-case `.txt`), 35,149 B | copyleft — reaches distributed derivatives. **Not AGPL**: the AGPL-only phrase *"remote network interaction"* appears 0 times |
+
+
+⚠️ **`frappe/erpnext` keeps its grant at `license.txt` — lower-case, `.txt`.** Neither `LICENSE` nor
+`LICENSE.md` exists in that repository. **An 8-spelling probe of the kind that produced `78-D1` reports this
+repository as having no grant file.** This pass used 14 spellings; `license.txt` was the 6th.
+
+🔑 **And a keyword search would have misclassified it.** GPL-3.0's own §13 cross-references the Affero
+licence, so the string `Affero` appears **3 times in a plain GPL-3.0 body**. The phrase that actually
+distinguishes AGPL-3.0 is *"remote network interaction"*, and it appears **0 times** here.
+**Match the title line and the distinguishing clause, never the licence family's name.**

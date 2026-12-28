@@ -1,0 +1,3 @@
+200	packages/modules/rbac/package.json	@medusajs/rbac	SEE LICENSE IN LICENSE
+200	packages/modules/providers/auth-oidc/package.json	@medusajs/auth-oidc	SEE LICENSE IN LICENSE
+200	packages/modules/audit/package.json	@medusajs/audit	SEE LICENSE IN LICENSE

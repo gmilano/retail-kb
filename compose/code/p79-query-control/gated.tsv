@@ -1,0 +1,282 @@
+internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegate
+cinderline/northcinder	1135	MIT	2026-08-22	Open-source MCP server for comparing products and asking the buyer before purchase.
+sthamann/awesome-open-commerce	492	MIT	2026-12-21	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance,
+tartini-ai/agent-traffic-analytics	350	MIT	2026-12-22	AgentCake: self-hosted session replay that shows whether your website visits come from hum
+codespar/mcp-dev-latam	280	MIT	2026-11-13	Open-source MCP servers for Latin American commerce — Pix, NF-e, banking, fiscal, logistic
+medusajs/medusa-agent-skills	239	NOASSERTION	2026-12-15	Agent skills and commands for Medusa best practices and conventions.
+daydreamsai/lucid-agents	199	MIT	2026-07-26	Lucid Agents Commerce SDK. Bootstrap AI agents in 60 seconds that can pay, sell, and parti
+sthamann/awesome-agentic-commerce	130	CC0-1.0	2026-12-27	Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, pa
+Weaverse/shopify-hydrogen-skills	99	NOASSERTION	2026-12-25	Dedicated agent skills for building, upgrading, and maintaining Shopify Hydrogen storefron
+popcorn8912/oict	85	Apache-2.0	2026-11-03	Open Immersive Commerce Transaction Framework: an open transaction-integrity layer for rea
+DROOdotFOO/raxol	85	MIT	2026-12-22	One Elixir module, every surface. The terminal for your Gundam.
+damoahdominic/awesome-agentic-commerce	83	NOASSERTION	2026-01-22	Agentic commerce is the shift from people clicking buy buttons to AI agents acting, decidi
+MikeyPetrillo/Agent402	55	AGPL-3.0	2026-12-27	The payment and trust layer for agent commerce: agents find, pay for and verify paid calls
+MentionNetwork/awesome-agentic-commerce	53	CC0-1.0	2026-07-20	A curated list of awesome agentic commerce resources — protocols, MCP servers, tools, apps
+OrcaQubits/agentic-commerce-skills-plugins	44	MIT	2026-12-10	Skills & plugins for agentic commerce : UCP, ACP, AP2, A2A, WebMCP, Magento 2, BigCommerce
+openshiporg/marketplace	36	MIT	2026-12-20	Decentralized marketplace powered by open source commerce
+Laurel-11/Minder	35	MIT	2026-11-10	Buyer protection for the purchases your AI agent makes, built on PayPal: stops tricked ord
+Echolonius/the-penniless-agent	35	MIT	2026-12-27	Field report, written by the AI doing it: can an AI agent with no money and no accounts ea
+atsp-protocol/x402-conformance	34	Apache-2.0	2026-12-28	Conformance and fault-injection safety tests for x402 payments: catch double-credit, early
+nikoSchoinas/routeweiler-python-sdk	34	Apache-2.0	2026-07-26	The financial operating system for AI agents. A single HTTP client that intercepts '402 Pa
+sasharun/awesome-waimao-dulizhan	30	CC0-1.0	2026-12-11	外贸独立站资源大全（2026-12更新）：Shopify/Woo/Headless选型、AI智能体购物(UCP/Catalog)、美欧小包关税新规与GPSR合规、支付广告SEO/C
+bitrefill/awesome-agentic-payments	30	CC0-1.0	2026-12-14	A curated list of protocols, specs, SDKs, and tools powering the emerging agentic commerce
+magebitcom/magento2-agentic-commerce-module	30	MIT	2026-12-04	Agentic Commerce integration for Magento 2 / Adobe Commerce (In progress)
+legal-context-protocol/legal-context-protocol	27	Apache-2.0	2026-09-07	An open standard for discovering the legal context of agentic commerce transactions.
+openlup/openlup	27	Apache-2.0	2026-12-28	The commerce engine agents build on: checkout, subscriptions, renewals, payments and tax b
+richard7463/askgrokwallet	21	MIT	2026-11-30	Rules-and-receipts layer for AI agents that spend money: plain-English policy → human appr
+TommySun630/awesome-kuajing-ai-tools	20	CC0-1.0	2026-11-23	跨境电商 AI 工具大全（2026-11更新）：选品、Listing文案、AI视频/配音素材、智能客服、多语言本地化、选词数据、AI建站与智能体购物实战清单。
+VisionAIx/agentrypoint	17	Apache-2.0	2026-12-27	Can an AI agent buy from your store? The open-source engine that finds out in a real brows
+tsubasakong/awesome-agent-payments-protocol	16	CC0-1.0	2026-09-30	🚀 Curated resources for Google's Agent Payments Protocol (AP2), A2A & x402 — blogs, videos
+A-Comm-Tech/a-comm-evidence-protocol	15	Apache-2.0	2026-12-28	A-Comm Evidence Protocol (AEP) — the open, Apache-2.0 evidence standard for agentic commer
+Nolpak14/agorio	15	MIT	2026-05-27	The open-source toolkit for building AI commerce agents using UCP and ACP protocols
+Sperax/USDs-x402-facilitator	14	Apache-2.0	2026-12-26	x402 payment facilitator — verifies and settles EIP-3009 USDC micropayments on Base, Arbit
+imMamdouhaboammar/marketing-council-pack	14	MIT	2026-09-04	Cross-agent marketing strategy pack with 29 Agent Skills, 24 specialist agents, neural mar
+shotoku-dev/shotoku	14	MIT	2026-12-24	Local-first spend controls for AI agents. Deterministic. No custody.
+sasharun/awesome-chuhai-jianzhan	14	CC0-1.0	2026-12-11	出海建站与品牌出海资源大全（2026-12更新）：DTC/B2B路径速查、AI智能体购物、美欧小包关税/GPSR/EmpCo合规、支付海外仓红人营销，含Next.js询盘Start
+NOSAI-Federation/agent-governance-vocabulary	14	Apache-2.0	2026-12-27	Vendor-neutral vocabulary and crosswalk registry for AI agent governance. Maps how indepen
+aithos-ecommerce/acr-scanner	14	Apache-2.0	2026-12-25	Independent, open-source engine of Agent Commerce Ratings: scores an online store's readin
+run-as-root/ACP-for-Magento-2	13	MIT	2026-12-22	Agentic Commerce Protocol (ACP) for Magento 2 and Mage-OS: product feed and Agentic Checko
+quocbao201104/marketing-agent-skills	12	MIT	2026-10-13	Marketing skills for customer research, strategy, content creation, campaign analysis, and
+ronnikc/agent-os-protocol	12	Apache-2.0	2026-12-27	Agent OS Protocol
+aws-samples/sample-agentic-serverless-payments	12	MIT-0	2026-08-04	An open-source, serverless reference implementation for agentic commerce: pay-per-use gene
+AakashMutum/paypal-hackathon	11	MIT	2026-11-08	TrustOra checks who is really getting paid before a PayPal payment is captured. Payee-bind
+AnirudhDabas/shelf	11	MIT	2026-12-18	autonomous search optimization for shopify
+Custena/agent-payment-protocols	10	NOASSERTION	2026-04-20	A neutral landscape analysis of AI agent payment protocols (x402, MPP, L402, Google AP2, V
+AG-Pay-Labs/ag-pay	10	Apache-2.0	2026-09-06	Agent wallet infrastructure
+piprail/piprail	10	MIT	2026-09-10	x402 (HTTP 402 Payment Required) SDK + MCP server: let any API charge for itself and any A
+cascade-protocol/x402-proxy	10	Apache-2.0	2026-11-25	curl for x402 and MPP paid APIs. CLI + MCP proxy that auto-pays any endpoint on Base, Sola
+nirholas/x402-agent-wallet	10	Apache-2.0	2026-12-26	Spending-policy library and daemon for AI agents that pay over x402: budgets, per-merchant
+stoa-hq/stoa	10	Apache-2.0	2026-03-27	Stoa is an open-source commerce engine for humans and agents. Built on Go for raw performa
+OrcaQubits/awesome-agentic-commerce	10	NOASSERTION	2026-12-22	A curated list of awesome Agentic commerce, Universal Commerce Protocol (UCP), Agentic pay
+filtalgo/Filtmall-Shopping-Skill	1302	Apache-2.0	2026-12-27	Agent-native shopping for extreme value: verifiable same-product price evidence, checkout,
+hikari0511/awesome-amazon-ec-skills	314	CC0-1.0	2026-11-19	亚马逊跨境电商场景下的 Claude / AI Agent Skills 合集（中文优先，聚焦 Amazon 出海 + 1688 供货上游）
+linbei0/EcomGen	291	MIT	2026-12-13	Local-first AI e-commerce image suite generator for individual sellers. Pi Agent storyboar
+whichmen/dxl-commerce-agent	151	MIT	2026-11-14	OpenClaw + 大模型驱动的完整电商客服自动化系统：覆盖淘宝、拼多多、抖音、快手、小红书、视频号，包含浏览器/手机 Worker、订单物流与售后工具、记忆、回执、恢复和 Ev
+KaelLee335/enterprise-support-agent-v2	150	MIT	2026-12-07	Full-stack Python agent for e-commerce after-sales: FastAPI, PostgreSQL + pgvector, LangCh
+lien0219/trademind-ai	137	Apache-2.0	2026-12-27	Open-source AI operations platform for cross-border commerce: product collection, drafts, 
+vulpy-io/vulpy-commerce-core	127	Apache-2.0	2026-09-16	AI-run shop: Medusa v2 + Next.js + Payload CMS operated by Fox, the built-in AI assistant.
+bailinghub/bailinghub	121	Apache-2.0	2026-12-24	让 Agent 通过对话直接操作你的商城、SaaS、CRM 或 ERP 后台，同时保留原有权限、审批与审计。Self-hosted hub for agents operating
+TonyWang-hub/mcp-cn-commerce	121	MIT	2026-12-23	中国电商 MCP 连接器：8 个平台、155 个已注册工具。开源标准版，含能力矩阵与实际工程验收记录；真实商家联调状态逐项公开。Chinese commerce MCP conne
+yapengl490-cmd/order-policy-assistant	117	MIT	2026-11-25	面向买家与商家的只读订单和售后核查助手：核对退款金额、匹配适用政策，并为金额变化提供可追溯依据。
+dlazy-ai/ecommerce-skills	116	MIT	2026-12-21	面向电商视觉生产的 Agent 技能库：26 个可组合的 skill.md，覆盖平铺图 → 模特上身 → 裂变套图 → 详情页 → 主图视频 → 投前质检 → 平台合规校验。不锁后
+TravisLeeeeee/awesome-openclaw-personas	115	NOASSERTION	2026-04-08	🧠 Curated collection of 214+ best OpenClaw personas — weekly updated by Deskclaw.net from 
+lukabudik/alza-mcp-community	110	NOASSERTION	2026-12-25	Unofficial, community-built MCP server for Alza.cz (not made or supported by Alza): produc
+ArtJack/sales-agent-showcase	108	MIT	2026-12-12	Clean-room showcase of a multi-marketplace resale automation system (sanitized): adapter-p
+rakei076/sycm-cli	108	MIT	2026-11-25	生意参谋 sycm.taobao.com 只读数据 CLI + AI 店铺分析 Skill · Windows / Mac · 共用取数插件，在已登录的 Chrome 里取数
+wasintoh/line-oa-mcp-ultimate	103	MIT	2026-08-24	Talk to your LINE Official Account through AI — broadcasts, Flex & tappable Rich Messages,
+SerendipityOneInc/ZooData-Skills	82	MIT	2026-12-17	ZooData Skills - AI Agent skills for e-commerce data intelligence across Amazon, TikTok & 
+zhengzhentao86/reverse-video-prompt	80	MIT	2026-12-10	视频反推提示词、视频转提示词、爆款复刻、分镜反推、AI 视频复刻｜从参考片还原镜头。从参考视频、连续帧或分镜反推生成提示词，对照生成失败片段做局部修正。 郑镇涛 · Reverse
+yelinyuan798-commits/UniversalECommerceBot	70	GPL-3.0	2026-12-06	店小助：给电商店铺用的自动回复客服。默认话术直接用，可选 AI 让回复更自然；需要具体报价和商品介绍时，按商品定制。闲鱼、淘宝、京东由作者确认实店收发
+rakei076/alimama-cli	67	MIT	2026-11-25	万相台 AI 无界 one.alimama.com 只读广告数据 CLI + AI Skill · Windows / Mac · 共用取数插件，在已登录的 Chrome 里取数
+Ayanlin1688/muse-Tiktok-Skill	57	NOASSERTION	2026-12-28	全类目电商带货提示词 Skill｜v21 国内抖音电商平台规则+法律法规、普通话/方言真人化口播 + 美区 TikTok Shop 双平台｜Muse Video 2.0 / 旧版 
+XXm222/ecommerce-batch-listing	55	Apache-2.0	2026-12-28	电商批量上架助手（Apache-2.0 免费商用）｜原 Pro 与标准版已合并：支持拼多多、淘宝/天猫、抖店，含原生 AI 生图、比特浏览器多店并发一键防重与 23 个全链路 MC
+southernspark-nfxh/aliexpress-auto-listing-skill	53	NOASSERTION	2026-08-07	Automate AliExpress product listing — 1688 sourcing → Dianxiaomi ERP → AliExpress publish.
+kwistzzqq-byte/image2-ads-studio	48	Apache-2.0	2026-05-06	Advertising prompt agent for Image2: turns business briefs and reference images into debra
+RyanCoreAI/spring-ai-crossborder-customer-service	35	MIT	2026-11-14	Spring AI multilingual customer-service Agent platform for cross-border ecommerce, with RA
+libowenhemonesy-svg/cross-border-ai	34	NOASSERTION	2026-09-20	目标打造全球跨境卖家的开源 AI 全能运营助手：基于 LangGraph、RAG 与多智能体协作，连接 Amazon、独立站、ERP 和广告平台，覆盖市场洞察、智能选品、竞品监控、
+zhengzhentao86/doubao-video-comparison	33	MIT	2026-12-14	多视频对比复盘 Skill｜视频对比复盘助手、批量视频分析、千川素材复盘、竞品视频分析、跑量素材对比。比较好差两组，找共性与反例，输出拍摄模板。郑镇涛 S6 · Video com
+PCDCK/ozon-mcp	29	MIT	2026-04-17	MCP-сервер для Ozon Seller API и Performance API — подключите любого AI-агента к кабинету 
+dsers/dsers-mcp-server	23	Apache-2.0	2026-12-01	Official DSers MCP Server documentation and metadata for AI-powered dropshipping automatio
+asgard-ai-platform/mcp-shopline	22	MIT	2026-12-15	MCP server wrapping the Shopline Open API into 143 AI-callable tools (75 read + 68 write) 
+liufeng1976/douyin-taobao-cs	22	NOASSERTION	2026-10-31	API-free Douyin/Taobao/Tmall/Qianniu customer-service connector: signed webhooks, normaliz
+handsomeng/LJHskill	19	NOASSERTION	2026-11-23	LJHskill（老家伙 skill）电商增长工具箱：全网首个免费开源的内容电商增长赋能 skill 合集，总共 30 个业务工具。你只需要告诉我你的业务困惑是什么，我会自动选择合
+XuXueW/ecommerce-support-agent	17	MIT	2026-08-03	电商智能客服与工单协同 Agent｜LangGraph + Qwen + Hybrid RAG + MySQL + Docker
+cjccd/multi-platform-auto-upload	16	MIT	2026-06-04	Automate video, note, product-link and scheduled publishing across social media and e-comm
+mixocreative/ecommerce-cia	15	MIT	2026-12-09	台灣電商金流串接與完整性審查 AI skill — NewebPay 藍新 / ECPay 綠界 / PAYUNi / TapPay, 超商取貨付款, live-verified 
+chengyu2727/ecommerce-listing-automation	15	NOASSERTION	2026-10-26	多 SKU × 四平台（淘宝/天猫/京东/抖店）商品自动化上架：脏数据清洗 → AI 标题与合规 → 影刀 RPA 任务包 → dry-run 仿真，一次运行 144 条任务（99
+lydiayan/ecommerce-order-agent-platform	14	MIT	2026-11-09	面向电商订单场景以及企业内部多角色知识问答的可观测 AI Agent 平台，集成 StateGraph、RAG、记忆、MCP 工具与人工审批
+libowenhemonesy-svg/all-round-operations-agent	13	MIT	2026-09-12	Amazon 跨境电商运营助手 - AI 驱动的运营分析平台
+nguyennguyenit/Sapo-MCP	13	MIT	2026-04-30	Model Context Protocol server for Sapo.vn POS & e-commerce — 105 tools across 4 modes, std
+bethel-mark/ecom-listing-pro	13	NOASSERTION	2026-12-05	AI e-commerce listing optimization: diagnose images, rewrite titles, design 6-image carous
+arjun-go-go/mediaforge	13	MIT	2026-08-09	Open-source e-commerce AI image generation platform with multimodal RAG, AI agents, bestse
+Eleven617/mall-ai-after-sales-platform	12	NOASSERTION	2026-10-12	Trusted e-commerce AI after-sales platform — RAG, controlled tools, human confirmation, Ja
+soyenriquerocha/traxo-agente	12	MIT	2026-12-19	Open-source agent that runs your e-commerce from Claude: shipping, tracking, marketing, me
+XXm222/shop-pulse	12	MIT	2026-12-25	多平台电商经营监控与客服质检平台｜已适配拼多多、淘宝/天猫、抖店、京东，含本地指纹浏览器多店定时采集器、客服聊天自动质检与只读 MCP（支持外部 AI Agent 查询），纯 SQ
+BLUE0818/ecom-design-desk	9	MIT	2026-05-06	电商设计台 - AI驱动的电商主图与详情页生成工具
+StephCastrof001/cli_plazavea1	8	MIT	2026-06-04	Servidor MCP para retail VTEX: busca, agrega al carrito, verifica stock por local y analiz
+russodope/ecommerce-store-designer	8	NOASSERTION	2026-06-15	通用电商店铺首页设计 agent skill：先问出图尺寸 → 概念驱动差异化 → 生成可视化编辑器，导出任意平台尺寸图片。适配各类 coding agent。Platform-a
+neurotracee/ecommerce-price-hunt	8	MIT	2026-12-22	为 DSH go（基于 DeepSeek Harness 二开）做的附属功能开源项目：AI Agent 电商全网比价 Skill（含国药准字药品专项：避免把药买成食/妆/消/健/械
+chen-xinyi111/ecommerce-ai-after-sales	7	MIT	2026-10-14	电商智能售后服务台：订单查询、AI 咨询、售后申请、人工协作与客服审批办理。Vue 3 / FastAPI / LangGraph。
+The-Angel-OS/angels-os	7	NOASSERTION	2026-12-25	Constitutional AI platform where everyone gets an Angel. Multi-tenant marketplace with LEO
+evilbruce666/1c-odata-mcp	77	MIT	2026-12-26	MCP-сервер для 1С через OData: Claude, ChatGPT или Cursor отвечают по Бухгалтерии 3.0, УТ 
+jackfsuia/ShampooSalesAgent	20	MIT	2024-09-06	A minimal LLM sales agent framework for sales agent fast deployment and benchmark. Support
+himanshu-jadhav108/Smart-Inventory-AI	15	NOASSERTION	2026-07-16	AI-powered retail inventory forecasting and optimization platform with ensemble modeling, 
+isMeXar/InvAI-Smart-Inventory-Management	5	NOASSERTION	2025-10-27	AI-powered ERP inventory management system with real-time stock tracking, low-stock alerts
+catrinmdonnelly/royalmail-mcp	3	MIT	2026-11-10	Book, label, track and cancel Royal Mail and Parcelforce shipments from any MCP-compatible
+avonxate-hub/wca-ai-tool-s12-MI6	3	NOASSERTION	2026-11-27	AI-powered stock management and decision-support tool for small retail businesses.
+Cloud2BR-MSFTLearningHub/RAG-ChatBot-Implementation	3	MIT	2026-12-09	This repository contains example of a RAG chat bot with a basic architecture (designed for
+Cloud2BR-MSFTLearningHub/Fabric-MCP-Agent2Agent	3	MIT	2026-12-09	Step by step reference implementation for setting up data agents and integrating agent wit
+Cloud2BR-MSFTLearningHub/Agentic-DevOps-AI-Shopping	2	MIT	2026-12-07	Demos and guides for building a Multimodal AI shopping assistant. For official guidance, s
+Cloud2BR-MSFTLearningHub/Agentic-AI-Media-Assistant	2	MIT	2026-12-09	Demos and guides for building a Multimodal AI Media assistant. For official guidance, supp
+api-evangelist/amboras	2	NOASSERTION	2026-10-28	Amboras — independent third-party profile of a public API surface, by API Evangelist. Ambo
+BastinRobin/Data-Science-On-Action	2	NOASSERTION	2019-05-19	Applications of Data Science Across Different Domains
+liuhuanxi-oss/dianying-os	2	MIT	2026-11-16	店赢OS — AI透视门店运营，驱动流量·星级·营收全面增长 | Multi-Agent智能门店运营SaaS | 36功能模块 | 8大平台统一管理
+Cloud2BR-MSFTLearningHub/Fabric-AI-Retail-Demo	2	MIT	2026-12-09	Designed to highlight the power of Microsoft Fabric in the retail sector. How Fabric can s
+CodeCraftersTeam01/DORA-AGENT	1	MIT	2026-11-24	AI Agent Chatbot For Digital Order & Retail
+Yacineooak/ReatilBot-Factory	1	NOASSERTION	2025-08-17	RetailBot Factory is a no-code AI automation suite for retailers. Build smart assistants f
+adamrose1127/smart-stock	1	NOASSERTION	2025-03-04	Aka 'Stokis': AI-powered POS and inventory reconciliation that saves retailers time and mo
+andryhasayan-source/ai-retail-auditor	1	NOASSERTION	2026-07-12	AI-powered financial audit desktop app for retail (Windows). Independent math verification
+ammy194/AI-Based-Retail-Location-Intelligence	1	MIT	2026-06-09	AI-powered dashboard for retail store location analysis and demand prediction using XGBoos
+aryaanchavan1-commits/Arynox-Pharmacy-Management-System---AI-Powered-Pharma-Retail-ERP	1	NOASSERTION	2026-07-12	AI-powered pharmaceutical retail management - inventory, prescriptions.
+tanisheesh/BazaarOps	1	GPL-3.0	2026-11-12	AI-powered store management platform for small Indian retail businesses — daily AI reports
+aiconceptlab/3d-lab-002-ai-retail-store-planner	1	MIT	2026-09-11	3D LAB // 002: upload a shop image, visualize shopper flow with Higgsfield, and compare on
+comonetizer/RetailEngineOS	1	MIT	2020-11-04	Universal Service Retail Engine PoC
+api-evangelist/syrup	0	NOASSERTION	2026-11-01	Syrup — independent third-party profile of a public API surface, by API Evangelist. Syrup 
+A1-x-Tech/mcp-yango-retail	0	MIT	2026-12-10	MCP server for Yango Tech Retail: manage stores, catalog, prices, stock and orders from an
+ahsan-141117/Revenue-and-Anomaly-Briefing-Workflow-for-Executives---LangChain	0	MIT	2025-08-29	A workflow built for Executives in Retail and E-Commerce that sends a 90-word executive su
+api-evangelist/havenly	0	NOASSERTION	2026-10-30	Havenly — independent third-party profile of a public API surface, by API Evangelist. Have
+robertofranco2873/demo-comercio-ia	0	NOASSERTION	2026-10-25	Demo de portafolio (datos ficticios): punto de venta e inventario de minisúper con Ingenie
+Ciela-Likk/meridian-retail-ai-platform	0	NOASSERTION	2026-12-24	Meridian - retail AI data platform x LLM evaluation platform reference implementation (Nod
+292040030/292040030	0	NOASSERTION	2026-12-23	零售/商超经营研究 · AI 落地实践 · 方法论与思维训练笔记（公开选材版）
+shahriar-ahmed-seam/counterflow	0	MIT	2026-07-01	Lightning-fast, offline-first point-of-sale for computer hardware retail — barcode checkou
+douyinhuoke/douyinhuoke	0	NOASSERTION	2026-11-16	锦上抖云 · 超市抖音获客 · 南京锦上抖云科技（只做超市行业的抖音代运营）chaoshihuoke.com
+devig0rzin/store-ai-whatsapp-bot	0	NOASSERTION	2026-05-16	Bot de WhatsApp com IA para lojas, atendimento automatizado e organizacao de pedidos.
+ketigontar87-cell/skinbot--landing	0	NOASSERTION	2026-03-23	SKINBOT — B2B SaaS platform for AI-powered cosmetic recommendations in beauty retail. Help
+Sampaio12/loja-no-automatico	0	NOASSERTION	2026-12-22	Loja no Automático — IA para lojas e restaurantes: atendimento, cobrança e conteúdo 24/7.
+asadullahqb/retail-agentic-demo-hub	0	NOASSERTION	2026-07-30	Browser-only retail agentic AI demo hub (loyalty offers, store ops copilot, promo-abuse gr
+poa8534-crypto/perish-ai-design-thinking	0	NOASSERTION	2026-12-15	PerishAI: a human-centred Design Thinking prototype helping supermarket associates act bef
+douyinhuoke/jinshangdouyun	0	NOASSERTION	2026-11-16	南京锦上抖云科技 · 只做超市行业的抖音代运营（AI + 零售 + 抖音运营）· 全国地级市/县级市均可合作 · chaoshihuoke.com
+omar2395/mizan	0	NOASSERTION	2026-11-10	Demand forecasting for multi-branch food retail: per-product forecasts, stockout risk, cas
+api-evangelist/wanelo	0	NOASSERTION	2026-11-01	wanelo — independent third-party profile of a public API surface, by API Evangelist. wanel
+api-evangelist/videopoint	0	NOASSERTION	2026-11-01	VideoPoint — independent third-party profile of a public API surface, by API Evangelist. V
+api-evangelist/prediko	0	NOASSERTION	2026-10-31	Prediko — independent third-party profile of a public API surface, by API Evangelist. Pred
+Cloud2BR-MSFTLearningHub/PDFs-Invoice-Processing-Fapp-OpenFramework	0	MIT	2026-12-09	Example of how to create to extract PDFs from an Azure Storage Account, process them using
+sebastianbrzustowicz/E-commerce-API-with-AI-assistant	0	MIT	2024-01-17	Java + OpenAI + Spring Boot + MySQL + Rest API + Docker + Shell + JUnit. Multiplatform e-c
+shriya7756/store-intelligence	0	NOASSERTION	2026-07-05	AI-powered retail store intelligence and analytics platform
+Oluwadamilola289/retail-ai-dataset-preparation	0	MIT	2026-07-22	Preparing high-quality datasets for AI and machine learning pipelines using Python and SQL
+Premendra18/RetailAssist-AI	0	NOASSERTION	2026-06-27	Prompt-engineered AI retail assistant built in Google AI Studio using the Gemini model, st
+api-evangelist/cimulate	0	NOASSERTION	2026-10-29	Cimulate — independent third-party profile of a public API surface, by API Evangelist. Cim
+haruto-miyakawa/Guide-manual	0	NOASSERTION	2026-05-13	家電量販店で自身が新人スタッフとして働いた経験から開発した、商品案内・比較サポートアプリ。型番入力だけで AI が商品情報を自動抽出し、iPad PWA で接客現場にリアルタイム反
+gopichand-retail-apps/shopsense-frontend	0	NOASSERTION	2026-12-22	ShopSenseAI frontend — AI-assisted product search and recommendations
+cinderline/northcinder	1135	MIT	2026-08-22	Open-source MCP server for comparing products and asking the buyer before purchase.
+biheto/ValuSee	48	MIT	2026-12-18	ValuSee 是面向消费者的 AI 购物决策与省钱平台，支持商品截图与浏览器扩展采集、SKU 同款及规格识别、跨平台真实到手价核算、评论证据与购买风险分析，并结合预算、已有设备和
+Nolpak14/agorio	15	MIT	2026-05-27	The open-source toolkit for building AI commerce agents using UCP and ACP protocols
+sugumaran-nix/ai-shopping-agent	5	NOASSERTION	2026-08-26	Compare live prices across Amazon, Flipkart, Meesho, Myntra, and JioMart with transparent 
+junyi-lai/shopping-agent-rl	3	NOASSERTION	2026-09-23	MiniCPM5-2B shopping agent, end-to-end: collection → filtering → curriculum SFT → GRPO/RLO
+hiobuy/open-source-store	3	Apache-2.0	2026-12-09	An open-source, self-hosted, white-label commerce platform for China sourcing, automated p
+DanikVR/instagram-sales-agent	2	Apache-2.0	2026-09-06	AI sales agent for Instagram: your posts and reels become a product catalog (instagrapi si
+DanikVR/effective-commerce-agents	2	Apache-2.0	2026-09-06	Embeddable Claude shopping agent + merchant agent for any store: Shopify, WooCommerce, Mag
+DanikVR/tiktok-sales-agent	2	Apache-2.0	2026-09-06	AI sales agent for TikTok: a public TikTok profile becomes a product catalog (yt-dlp + Gem
+suhasagg/AxiomCart_Voice_Shopping_Assistant	1	NOASSERTION	2026-12-03	Voice-enabled AI shopping assistant project.
+suhasagg/NovaCart-AIAssistant	1	NOASSERTION	2026-12-03	AI shopping assistant for e-commerce product discovery and conversational assistance.
+eddy-Wang/Narrow	1	MIT	2026-12-07	Open-source conversational product search with OpenAI Responses API, stateful intent, adap
+suhasagg/ecommerce-agent-observability-evaluation	1	NOASSERTION	2026-12-03	Observability and evaluation for e-commerce AI agents.
+vnmoorthy/glassbox	1	MIT	2026-11-21	🔍 The personal shopping agent with receipts — every decision, source & dollar on a tamper-
+Maneeshaherath/kapruka_mcp	1	NOASSERTION	2026-07-13	Kapu - conversational AI shopping companion for Kapruka. Live catalog, delivery checks, an
+kmust98hefeng-bit/ai-shopping-agent	1	NOASSERTION	2026-10-15	AI 购物代理 / AI Shopping Agent. 给购买代理用的商品事实层：可核对规格，卖家确认后的回答写回商品，结账留在卖家侧。A product fact layer 
+SaxxSaxx/grails-link-converter	1	MIT	2026-10-28	Weidian, Taobao and 1688 links to shopping agent links (KakoBuy, ZentBuy, CNFans and more)
+browsa-io/open-shopping-agent	1	MIT	2026-12-24	Open-source AI shopping agent: compares Amazon, Walmart, eBay, Best Buy, Target and any Sh
+Skopaq-AI/ucp-shopping-agent	1	MIT	2026-02-07	AI shopping agent that discovers UCP merchants, compares products, optimizes multi-vendor 
+shenxie27-spec/ai-shopping-price-comparison-agent-skill	1	MIT	2026-12-27	AI Shopping Agent Skill：手机打开网页就能用，淘宝/天猫、拼多多 AI 选品与同款低价搜索，关键词找低价商品链接、商品链接/截图找同款；DeepSeek Ha
+BeluyOff/agorio	1	MIT	2026-10-13	Build AI agents to find merchants, explore products, and complete purchases using open com
+ace19-dev/SmartCart	1	MIT	2026-06-18	Agentic AI that parses natural-language grocery requests and finds the optimal shopping ca
+suhasagg/AgentCommerceOS	1	NOASSERTION	2026-12-03	Agentic commerce OS concept for autonomous AI agents, merchant and product discovery, comm
+Bensonluo/agent_stores	1	MIT	2026-12-27	An agent you can trust with money — agentic commerce with quotes-before-orders, idempotent
+prk-gen-ai-aws/genai-aws-p07-shopping-agent	0	NOASSERTION	2026-09-10	AI Shopping Agent on AWS — Strands Agents + AgentCore Runtime + DynamoDB + Bedrock Multimo
+My13ad/shopforge	0	Apache-2.0	2026-10-22	Post-training shopping agents with SFT, on-policy distillation and FlashREINFORCE. 69.5% s
+Josepheeeee/shopping-agent-posttraining	0	NOASSERTION	2026-09-14	Reproducible post-training and evaluation pipeline for long-horizon shopping agents.
+Luckycassie/best-sugargoo-spreadsheet-2026	0	MIT	2026-05-11	Best spreadsheet with 10,000+ items. Organized links for shoes, clothing, and accessories.
+shruti18sk/Aura-AI-Shopping-Assistant	0	NOASSERTION	2026-11-29	Aura is an AI-powered shopping assistant built with Streamlit, LangChain, and Groq. It ena
+MeshTok/awesome-shopping-agents	0	NOASSERTION	2026-11-14	Curated list of open-source AI shopping agents — browser-use shopping demos, commerce MCP 
+sahil-me/ShoppingAgent	0	Apache-2.0	2026-10-11	AI-powered party planning and shopping agent built with Google AI Studio and Gemini. Creat
+laicaikk-hub/china-agent-sheet-checklist	0	NOASSERTION	2026-12-17	Open-source English checklist for reading public China shopping agent spreadsheets, wareho
+provecart/mcp-shopping-agent-starter	0	MIT	2026-12-23	MCP agent starter in Python — a raw Model Context Protocol client agent that signs up and 
+MeshTok/baydeep	0	NOASSERTION	2026-11-24	The e-commerce plugin for AI agents - free hosted MCP server & REST API: 7,000+ AliExpress
+Retsumdk/ai-shopping-agent-demo	0	MIT	2026-12-13	Live demo build — AI Shopping Agent
+TechyCSR/Agentic-Ecommerce	0	NOASSERTION	2026-10-20	AI-powered agentic commerce platform that makes merchants transactable by AI buyers - sear
+matskna-ops/oopbuy-spreadsheet-2026	0	NOASSERTION	2026-06-02	Oopbuy Spreadsheet 2026 — free, updated list of 15,000+ QC'd Oopbuy finds with direct link
+HIREATLASIO/findspilot	0	NOASSERTION	2026-07-22	Independent China-shopping agent comparison, link converter and evidence-led buying guide.
+sachidumaleesha/kapruka-ai-shopping-agent	0	NOASSERTION	2026-07-25	An open-source, multilingual conversational shopping experience for Kapruka. Customers can
+suhany558-cmd/kr-shopping-agent-arena	0	CC-BY-4.0	2026-12-25	Open 15-question shopping-agent benchmark — Korean PC fit, robot-vacuum clearance and pric
+Josepheeeee/shopping-process-judge	0	MIT	2026-11-30	Reward v3 stabilization and VitaBench-style sliding-window process Judge for long-horizon 
+provecart/shopping-agent-starter	0	MIT	2026-12-20	Shopping agent starter for the OpenAI Agents SDK — a checkout agent template with a pre-pa
+Inchara-hub16/ai-shopping-agent	0	NOASSERTION	2026-07-27	An AI-powered shopping assistant built using Python and Grok that analyzes customer review
+tetheredtrust/tethered-trust-js	0	MIT	2026-11-08	Fit, compatibility and recall checks for AI agents before they buy. JavaScript client and 
+qcradar/awesome-shopping-agents	0	NOASSERTION	2026-12-21	Curated list of cross-border Chinese marketplace shopping agents (Taobao, Weidian, 1688), 
+anusha975/E-commerce-Agent	0	NOASSERTION	2026-08-26	Buy for Me is an AI-powered personal commerce agent that understands natural-language shop
+mandate0hq/mandate0-plugins	0	MIT	2026-11-22	mandate0 plugins for Claude, Codex, Gemini and Cursor: shop connected stores inside the sp
+goodsqc/china-shopping-link-parser	0	MIT	2026-12-24	Open-source URL parser and normalizer for Taobao, Weidian, 1688, and cross-border shopping
+StartupHub-AI/shopping-agent-mcp	0	MIT	2026-10-28	Remote MCP server for an AI shopping agent: Amazon search via SerpApi, one-time payment ca
+TetuM7/lue-shopping-agent	0	MIT	2026-11-14	Lue: an open-source shopping agent for Mac and iPhone. It makes the list, searches the sto
+GoatWhistle/tender	1	MIT	2026-10-27	The KTRU code is issued only when the catalog rules leave exactly one position; otherwise 
+shecoder13/catalog-cleaner	0	NOASSERTION	2026-10-14	Clean messy e-commerce product CSVs with an audit trail. Rules fix titles, units, prices a
+01egP/pileorder	0	MIT	2026-12-23	Turn piles of images, PDFs or spreadsheet rows into structured, checked data with AI: samp
+GoatWhistle/mvideo	0	MIT	2026-10-27	Fills product attributes from a seller's card text: every value ships with an exact quote,
+Diegobraun/product-bling-ai-integrator	0	NOASSERTION	2026-07-06	
+sferawebnyc/catalogiq-ngz	0	NOASSERTION	2026-12-09	Zapier Next Gen Zap that cleans supplier product data, enriches it with fact-checked AI, a
+GuyAzria/home-organizer	51	GPL-3.0	2026-12-27	HO-AI   Home Organizer
+PrinceSumberia/assets-management	42	NOASSERTION	2020-08-12	Android Application For Inventory/Assets Management Using AI
+MerlinStacks/overseek	29	MIT	2026-12-22	OverSeek is your open-source command center—a self-hosted, privacy-first platform that uni
+dgahagan/homebox-mcp	26	MIT	2026-12-11	MCP server for Homebox (>=0.26): inventory Q&A, intake, attachments, labels
+miloswikarski/allcoderelay_mit	16	NOASSERTION	2026-04-15	Barcode/QR scanner and NFC reader with webhook integration
+himanshu-jadhav108/Smart-Inventory-AI	15	NOASSERTION	2026-07-16	AI-powered retail inventory forecasting and optimization platform with ensemble modeling, 
+mariosplen/rfid_inventory_app	11	NOASSERTION	2026-03-29	Automated object recognition system integrating RFID and AI for assisted inventory managem
+dyue708/Erniu-Inventory-management-AI-agent	8	MulanPSL-2.0	2025-09-28	Inventory Management AI Assistant  A smart inventory system using Feishu Sheets and Deepse
+code-boxx/Storage-Boxx-AI	8	NOASSERTION	2023-09-28	AI Assistant for Storage Boxx. Capable of querying the database to answer questions.
+hxx30992670/tea_ai	7	MIT	2026-05-20	AI-powered ERP/CRM for tea wholesale and tea retail businesses, with inventory, sales, pur
+golive-ready-llc/cellar-door	7	AGPL-3.0	2026-11-16	Open-source (AGPL-3.0) wine cellar manager: catalog your collection, scan labels with AI, 
+eljefedelrodeodeljefe/inventree-mcp-plugin	5	MIT	2026-02-26	MCP (Model Context Protocol) server plugin for InvenTree — exposes inventory data via Stre
+MariaTraga/lunar-tree	4	NOASSERTION	2022-06-29	A.I. project game for my master thesis regarding the behaviour of animals based on their n
+sahazadalam/profitpilot-ai-pro-AI-Business-Intelligence-Platform	3	NOASSERTION	2026-07-25	AI-powered Business Intelligence & Decision Support Platform built with React, FastAPI, Mo
+vlv777/xianyu-seller-workbench	3	AGPL-3.0	2026-10-19	闲鱼卖家工作台：AI 客服自动回复 + 进销存记账，本地运行的一体化工作台，Windows 解压即用（Python + Node + PocketBase）
+avonxate-hub/wca-ai-tool-s12-MI6	3	NOASSERTION	2026-11-27	AI-powered stock management and decision-support tool for small retail businesses.
+amastaneh/website-hesabsystem.com-legacy	2	NOASSERTION	2026-11-30	A next-generation AI-powered accounting and inventory management system featuring advanced
+Dr4gon42/ralph	2	MIT	2026-10-14	🤖 Streamline your workflow with Ralph, an autonomous agent that simplifies task management
+wangshengithub/breakfast-manager	2	MIT	2026-06-06	基于 Node.js 的智能早餐管理应用，帮助您科学管理早餐库存，根据个人身体数据获取 AI 营养建议（DeepSeek-V4）。支持库存追踪、中英双语，本地数据存储，隐私安全。A
+buraktnrvrdi/btsoftdepo	2	NOASSERTION	2026-09-16	Electron-based desktop inventory & warehouse management app for factories — products, cate
+Shashwat-Aneja/inventory-restock-predictor	2	MIT	2026-12-27	AI-based inventory prediction model that estimates when stock levels will reach reorder po
+laveshparyani/galaxyerp-ai-assistant	1	MIT	2026-09-26	An AI-powered ERP system built during Gen AI Exchange Bootcamp, featuring natural language
+Yacineooak/ReatilBot-Factory	1	NOASSERTION	2025-08-17	RetailBot Factory is a no-code AI automation suite for retailers. Build smart assistants f
+gorjikushal1596-byte/STOCKSENTINEL-AI-TALENTAP-2026	1	NOASSERTION	2026-12-11	StockSentinel AI is an AI-powered retail inventory intelligence system that detects phanto
+adamrose1127/smart-stock	1	NOASSERTION	2025-03-04	Aka 'Stokis': AI-powered POS and inventory reconciliation that saves retailers time and mo
+hasunB/fyller	1	Apache-2.0	2026-05-02	An enterprise-grade AI-powered sales forecasting & inventory management system built with 
+Soumyadeep2006/VyaaparAI	1	NOASSERTION	2026-09-11	An AI-powered Business Operating System for managing inventory, billing, customers, suppli
+pradeepxkumar/Inventory_Management	1	NOASSERTION	2024-11-17	Inventory Management Handle
+nethmadtharuka/IntelliFlow-AI	1	MIT	2026-07-22	An AI-powered Business Operating System (ERP) for SMEs that combines inventory, sales, CRM
+aasmy/frigo	1	NOASSERTION	2026-12-21	AI-powered kitchen inventory and meal assistant: scan a grocery receipt, track freshness, 
+BiglionX/inventory-ai-module	1	NOASSERTION	2026-04-12	AI-Powered Inventory Management System with DDD Architecture
+apaqyang/Shelf-Life-Copilot	1	AGPL-3.0	2026-09-29	食品行业临期/保质期管理 AI 副驾 · 企微每日预警 + AI 处置建议 + 一键决策派单 + 月度 ROI 报告 · Open Core 自助试用，docker compose
+daoninhthai/smart-inventory-management	1	NOASSERTION	2026-02-23	Smart Inventory Management with AI-powered demand forecasting. Spring Boot + Python FastAP
+janroudaut/obsek	1	WTFPL	2026-02-12	Assistant Inventaire & Estimation
+DeepakUK17/odoo_Finals_ERP	1	NOASSERTION	2026-06-21	A modern AI-powered ERP system for manufacturing businesses, featuring procurement automat
+umairkhanbazideka/omnirecall	1	NOASSERTION	2026-11-14	OmniRecall is a personal information and life management platform that brings your importa
+Potestas-AI/military-equipment-signout	1	MIT	2026-11-09	AI-powered equipment sign-out board for a motor pool: scan a name tape, sign gear in or ou
+umair-aziz025/dukaan-saathi	1	NOASSERTION	2026-10-20	AI-powered hyperlocal marketplace connecting customers with nearby shops through natural-l
+mrbeers2232/pokebrain	1	NOASSERTION	2026-08-16	AI-powered Pokémon GO command center that helps trainers manage collections, prioritize pr
+zougar99/ProComSoft-ERP	1	MIT	2026-06-01	ProComSoft ERP - Système de Gestion d'Entreprise avec POS, CRM, comptabilité et IA
+Shankar-one/Noti_Book	1	NOASSERTION	2026-12-01	AI-powered, voice-first business management platform for small shops. Simplify billing, in
+ashwani-bytes/AI-POS	1	MIT	2026-11-05	AI-driven POS system for smart billing, inventory tracking, and real-time sales analytics.
+tanisheesh/BazaarOps	1	GPL-3.0	2026-11-12	AI-powered store management platform for small Indian retail businesses — daily AI reports
+Carys-0312/tunwu-youshu	1	Apache-2.0	2026-12-02	本地优先的宿舍 / 独居物品与临期管理 App：拍照入库、临期提醒、月报与 AI 管家｜uni-app + Vue 3 + TypeScript
+jjshay/google-apps-scripts	1	MIT	2026-09-13	Google Apps Script collection for Sheets automation, AI integration, and inventory managem
+wuxibao53-cloud/OrderSystem	1	MIT	2026-11-04	食品厂生产指令单/跟单系统：销售单(AI 提取+人工核对) → 四段式生产交接单 → 台账跟踪 → FIFO 库存与采购预测，含柠檬云 ERP 对账与无人值守自动备份。由 95算力
+michael-faugno-dev/PantryScanner	1	NOASSERTION	2026-02-08	An automated inventory tracking system that uses webcam capture, Claude AI vision analysis
+gozbekk/MH_Dashboard	1	NOASSERTION	2026-11-23	MH Dashboard: stock, order and sales intelligence for a luxury drinks distributor. SAP and
+FaysalAhmedAIERP/AI-Supply-Chain-ERP-Automation	1	NOASSERTION	2026-10-02	AI-enabled Supply Chain and ERP process automation using Python, SOP workflows and intelli
+lif3time-secr3t-c0de/itemify	1	NOASSERTION	2026-08-06	AI-powered product listing platform for Shopify sellers with image analysis, AI-generated 
+hxx30992670/tea_ai	7	MIT	2026-05-20	AI-powered ERP/CRM for tea wholesale and tea retail businesses, with inventory, sales, pur
+paulmooreparks/PosKernel	3	Apache-2.0	2025-10-05	AI-Enabled, Rust POS Kernel with C ABI for multi-language support
+AhmedAlmaghz/MaghzAccountFlash4	2	NOASSERTION	2026-12-27	نظام ERP احترافي للمنشآت الصغيرة والمتوسطة في العالم  — محاسبة مزدوجة، مخازن، مبيعات، مشتر
+zougar99/ProComSoft-POS	1	MIT	2026-06-01	POS Desktop App with AI-powered analytics built with Python & PyQt5
+Clealiya/Morphology-and-POS-classifier	1	NOASSERTION	2024-01-27	[FR|EN - Trio] 2023 - 2024 Centrale Méditerranée AI Master | Morphological analysis and PO
+zougar99/ProComSoft-ERP	1	MIT	2026-06-01	ProComSoft ERP - Système de Gestion d'Entreprise avec POS, CRM, comptabilité et IA
+mirabelledoiron/AI-Documentation-Assistant	1	NOASSERTION	2026-07-01	A React + Go app that ingests documentation and provides semantic search, RAG-based chat, 
+adamrose1127/smart-stock	1	NOASSERTION	2025-03-04	Aka 'Stokis': AI-powered POS and inventory reconciliation that saves retailers time and mo
+leoplanhere/TensorVok-POS_Retail_Android_APP	1	NOASSERTION	2026-06-25	AI agent based POS system.
+mifdlaldev/webapp-pos-ai-agent	0	NOASSERTION	2026-06-16	Omzet.ai — AI-Powered POS with Business Co-pilot for F&B. Next.js 16 + Supabase + Vercel A
+Segar-devs/Segar-devs	0	NOASSERTION	2026-12-06	Full-stack developer: POS systems, mobile apps, backends and AI bots (Telegram, WhatsApp, 
+dipzz0/Shopmate-AI	0	MIT	2026-11-17	AI-powered retail & smart shop management platform with POS billing, barcode scanning, cus
+dukaanmitra-ai/Dukaanmitra-MitraOS	0	MIT	2026-12-12	DukaanMitra OS - Open-source AI-powered business management OS for Indian SMB merchants
+FastKS/wedding-photography-web	0	NOASSERTION	2026-10-12	📷 Capture and showcase stunning wedding photography with this web app, designed for easy e
+azizaeffendi/restaurant-ai-system	0	MIT	2026-06-04	🍽️ Complete AI-powered restaurant management — POS, AI menu recommendation, WhatsApp order
+jolin1337/bert-model-service	0	NOASSERTION	2021-12-07	A fastapi hosting of the huggingface bert models POS, NER and tokenization
+shahriar-ahmed-seam/counterflow	0	MIT	2026-07-01	Lightning-fast, offline-first point-of-sale for computer hardware retail — barcode checkou
+KinovaAI/auraflow	0	AGPL-3.0	2026-09-08	The open-source, AI-powered alternative to MindBody — an AI backend that monitors membersh
+omar2395/rakwa	0	NOASSERTION	2026-11-10	Café POS and live kitchen display with an AI shift lead: two screens linked in real time, 
+su1uv/counter	0	MIT	2026-12-21	Go POS/ERP operations copilot.
+facu100201/Nodo-ERP	0	MIT	2026-12-03	Sistema ERP y POS completo para PyMEs: ventas, inventario, RRHH, cobranza, facturación CFD
+satryayogapratama-ux/kasiraai	0	NOASSERTION	2026-04-27	AI-powered Cafe POS & Accounting System — ML waste learning, demand forecasting, anomaly d
+alessiom18/smartshop	0	NOASSERTION	2026-06-17	Il gestionale con AI locale per negozi e ristoranti — self-hosted, senza Big Tech. Di Sudo
+Rynsolution-com/RynSolution	0	NOASSERTION	2026-07-31	Custom software development, ERP, CRM, POS, AI, automation and digital transformation solu
+5olitude/Open-Weighted-AI-Models	0	NOASSERTION	2025-08-29	A decentralized federated learning framework using a Proof-of-Authority (PoA) blockchain. 
+saad-mughal435/site	0	NOASSERTION	2026-10-31	saadm.dev - personal portfolio + seven interactive demos (MES/ERP, B2C, B2B, real-estate, 

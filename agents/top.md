@@ -5851,3 +5851,77 @@ integrations. The same owner publishes `codespar/awesome-agentic-commerce-latam`
 artefact and nominated the gap for this pass. The gap was **not** that nothing exists — this is
 MIT-licensed, current and named for the region. See `intel/trends.md` pass 78 §3 for what that says about
 the instrument rather than the region.
+
+---
+
+## Pass 79 (2026-12-28) — fourteen agent rows read at the bytes, placed by region, and gated for altered grants
+
+> **Every row below was verified on 2026-12-28 in this pass**: existence and grant by fetching the licence
+> body itself from `raw.githubusercontent.com` at **14 spellings** (the list includes lower-case
+> `license.md`, the spelling whose omission produced `78-D1`), stars + last-push from the same
+> `gh api search/repositories` call so the two cross-check, and **every fetched body run through the
+> committed normalisation gate** (`compose/code/p79-verify/gate.py`) to catch a body that is the right
+> length and the right title and still does not grant what it appears to.
+>
+> **238 probes, 21 × HTTP 200, 217 × HTTP 404, zero other statuses.** `gh api repos/{slug}` was 403 for the
+> third consecutive pass, so **no row here rests on a badge** — the badge was not available.
+
+### Gate result first, because it changes how to read the table
+
+**8 of the 14 bodies normalise to `56959050891f` @ 1020 B — the fingerprint of canonical MIT — exactly.**
+Those eight are unaltered MIT and need no further reading. The other six are Apache-2.0 bodies of four
+distinct normalised lengths, plus one MIT body carrying a rider (`alza-mcp-community`, below).
+
+| Agent / repo | Region | ★ | Licence (read at the bytes) | Gate | What it does |
+|---|---|---|---|---|---|
+| [TonyWang-hub/mcp-cn-commerce](https://github.com/TonyWang-hub/mcp-cn-commerce) | APAC | 121 | MIT (1,078 B) | ✅ canonical | MCP connectors for Chinese marketplaces — 8 platforms, 155 registered tools |
+| [whichmen/dxl-commerce-agent](https://github.com/whichmen/dxl-commerce-agent) | APAC | 151 | MIT (1,088 B) | ✅ canonical | Customer-service automation across Taobao, Pinduoduo, Douyin, Kuaishou, Xiaohongshu; browser + phone workers |
+| [rakei076/sycm-cli](https://github.com/rakei076/sycm-cli) | APAC | 108 | MIT (1,062 B) | ✅ canonical | Read-only CLI + agent over Taobao 生意参谋 (sycm) shop analytics |
+| [wasintoh/line-oa-mcp-ultimate](https://github.com/wasintoh/line-oa-mcp-ultimate) | APAC | 103 | MIT (1,131 B) | ✅ canonical | Drive a LINE Official Account from an agent — broadcast, rich menus, audiences (TH/JP channel) |
+| [bailinghub/bailinghub](https://github.com/bailinghub/bailinghub) | APAC | 121 | Apache-2.0 (9,156 B) | — 8,799 B | Self-hosted hub letting an agent operate a mall, SaaS, CRM or ERP back office **while keeping the existing permission, approval and audit path** |
+| [lien0219/trademind-ai](https://github.com/lien0219/trademind-ai) | APAC | 137 | Apache-2.0 (10,337 B) + NOTICE | — 9,713 B | Cross-border commerce operations platform: product collection, listing, ops |
+| [lukabudik/alza-mcp-community](https://github.com/lukabudik/alza-mcp-community) | EMEA | 110 | **MIT + rider (1,320 B)** | 🔴 1,250 B | Community MCP server for **Alza.cz** (Czech Republic). **See the rider note below — the API reports this repo as `NOASSERTION`.** |
+| [PCDCK/ozon-mcp](https://github.com/PCDCK/ozon-mcp) | EMEA | 29 | MIT (1,062 B) | ✅ canonical | MCP server for the **Ozon** Seller API and Performance API |
+| [catrinmdonnelly/royalmail-mcp](https://github.com/catrinmdonnelly/royalmail-mcp) | EMEA | 3 | MIT (1,072 B) | ✅ canonical | Book, label, track and cancel **Royal Mail** and Parcelforce shipments from any MCP client |
+| [Laurel-11/Minder](https://github.com/Laurel-11/Minder) | Global | 35 | MIT (1,075 B) | ✅ canonical | Buyer protection for purchases an AI agent makes on your behalf |
+| [Nolpak14/agorio](https://github.com/Nolpak14/agorio) | Global | 15 | MIT (1,065 B) | ✅ canonical | Toolkit for building commerce agents against **UCP and ACP** — the two protocols this KB tracks |
+| [vulpy-io/vulpy-commerce-core](https://github.com/vulpy-io/vulpy-commerce-core) | Global | 127 | Apache-2.0 (10,766 B) + NOTICE | — 9,186 B | A shop run by an agent: Medusa v2 + Next.js + Payload CMS with a built-in operator agent |
+| [dsers/dsers-mcp-server](https://github.com/dsers/dsers-mcp-server) | Global | 23 | Apache-2.0 (10,372 B) + NOTICE | — 9,679 B | **Official** DSers MCP server (dropshipping / AliExpress order automation) |
+| [nikoSchoinas/routeweiler-python-sdk](https://github.com/nikoSchoinas/routeweiler-python-sdk) | Global | 34 | Apache-2.0 (11,357 B) | — 9,713 B | Payment/settlement SDK for agents — a single HTTP surface for agent spend |
+
+**That is 14 rows, all with a grant file fetched and read. There is no header row and no example row in this
+table.** Four of the five mandated regions are represented; **LATAM is not, and that is stated rather than
+padded** — see the gap note in `intel/market.md` for what was searched.
+
+### 🔴 The rider on `alza-mcp-community`, which is why its gate line is flagged
+
+The body is canonical MIT for its first 21 lines and then appends, after a `---` rule:
+
+> *"This project is NOT affiliated with, endorsed by, or sponsored by Alza.cz a.s. "Alza", "Alza.cz", and
+> "AlzaBox" are trademarks of their respective owners. **This is an unofficial community project for personal
+> and research use.**"*
+
+The first two sentences are a trademark disclaimer and change nothing. **The third is a use
+characterisation sitting immediately below a grant of unrestricted use**, and MIT's own text grants the
+right "to deal in the Software without restriction". Whether that sentence restricts or merely describes is
+not resolvable from the bytes — **and for a client engagement the ambiguity is the finding.** A studio
+reading the badge sees MIT; a studio reading the file sees "personal and research use" under a Czech
+retailer's trademarks.
+
+🔑 **The GitHub API reports this repository as `NOASSERTION`, and that was a SIGNAL, not noise** — see
+`intel/trends.md` pass 79 §3, where the same signal is tested on four more repositories and holds 5 for 5.
+
+### ⚠️ Corrections to rows this KB already publishes
+
+- 🔴 **`medusajs/medusa` is no longer MIT across the repository.** It carries an **Enterprise Edition**
+  carve-out covering **RBAC, SSO (OIDC) and audit logs**. This KB wires Medusa into several compose
+  patterns. **Read `repos/foundations.md` pass 79 before reusing any of them.**
+- 🔴 **`meilisearch/meilisearch` is not MIT across the repository either** — core MIT, scale-out under
+  **BUSL-1.1**, non-production only. Same file, pass 79.
+- 🔴 **`apache/ofbiz` is ARCHIVED.** Seven passes of this KB explained its 2020-04-27 push date as "a
+  property of the MIRROR". It is not a mirror artefact: the repository is archived and the live project is
+  **`apache/ofbiz-framework`** (1,192★, pushed 2026-12-26). `intel/trends.md` pass 79 §4.
+- ⚠️ **`agentcentral-to/agent-central-mcp`'s `LICENSE` is an MIT licence with `software` replaced by
+  `metadata` throughout** (9 substitutions, 0 remaining occurrences of `software`). It normalises to the
+  **same 1,020 B** as canonical MIT and its title line still reads `MIT License`.
+  **Do not treat it as an MIT grant over code.** `compose/patterns.md` `Pattern P79-4`.

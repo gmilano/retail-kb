@@ -10,6 +10,60 @@ updated: 2026-12-28
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-28 — pass 79: the retrieval foundation this KB recommends is open-core, an MIT licence with the word "software" removed, and the mandated search query failing its own positive control
+
+**🥇 `meilisearch/meilisearch` ships FOUR licence files and `LICENSE` is not one of them — it is a routing
+document.** 468 B, no grant text, declaring `SPDX-License-Identifier: MIT AND OpenLDAP AND BUSL-1.1` and
+pointing at three other files. The engine's search core is MIT (`LICENSE-MIT`, 1,070 B); **sharding,
+multi-node networking, S3 snapshots and federated-search networking are BUSL-1.1, non-production use only**
+(`LICENSE-EE`, 3,121 B), with Change License MIT and a Change Date four years after publication.
+**14 EE paths enumerated from the branch tarball, each marked in-file.** `Noise series #378.`
+
+**🥇 `medusajs/medusa` has an Enterprise Edition too, and it never becomes open.** `LICENSE` opens *"Except
+for the Enterprise Edition materials identified in ENTERPRISE-LICENSE.md…"*. The cargo is three paths —
+`@medusajs/rbac`, `@medusajs/auth-oidc`, `@medusajs/audit` — i.e. **RBAC, SSO and audit logs**, the three
+line items an enterprise retail RFP never drops. All three return HTTP 200 and declare
+`"license": "SEE LICENSE IN LICENSE"`; the control package `@medusajs/types` declares `"MIT"`.
+**No change date: the restriction is permanent.** `Noise series #379.`
+
+**🔑 `NOASSERTION` from the GitHub API is a SIGNAL, and it held 5 for 5.** Every repository this pass found
+whose API licence field read `NOASSERTION` turned out to carry a **non-canonical grant structure**, not a
+missing one: `meilisearch` (routing document), `medusajs/medusa` (EE carve-out), `odoo/odoo` (LGPLv3 with a
+bundled-library clause, 43,529 B), `opensourcepos/opensourcepos` (MIT with four copyright holders),
+`lukabudik/alza-mcp-community` (MIT **plus a rider** reading *"for personal and research use"*).
+**`NOASSERTION` means the detector could not match the body to a template — which is exactly the set of
+repositories whose licence you must read.** Treat it as a work queue, not as "unlicensed".
+`Noise series #380.`
+
+**🔴 An MIT licence with the word `software` removed.** `agentcentral-to/agent-central-mcp`'s `LICENSE`
+replaces the operative noun with `metadata` — **9 substitutions, 0 remaining occurrences of `software`**,
+title line still `MIT License`, and it **normalises to the same 1,020 B as canonical MIT** under this KB's
+committed gate. Length, filename, title and badge all pass it. **Only a fingerprint comparison catches it.**
+`Noise series #383.`
+
+**⚙️ The query-precision control that pass 78 nominated now exists, and it failed this pass's own mandated
+query on first use.** `compose/code/p79-query-control/control.sh` asserts a positive (the query must return
+a repository this KB already publishes as retail) and a negative (it must not return a known non-retail
+repository). `topic:ecommerce stars:>500` → **POSITIVE present, NEGATIVE absent, exit 0.** The mandated
+prose query `open source AI agents retail` → **POSITIVE ABSENT, exit 1**: it does not return
+`medusajs/medusa`. Run on the prose query `agentic commerce protocol`, the top result is
+`sindresorhus/awesome` at 559,596★. **`Pattern P78-1` is now enforced by an instrument instead of by
+memory.** `Noise series #384.`
+
+**Fourteen new agent rows published, every grant fetched and read, 8 of 14 normalising to canonical MIT
+exactly.** Placed: **APAC 6** (`mcp-cn-commerce` 121★, `dxl-commerce-agent` 151★, `sycm-cli` 108★,
+`line-oa-mcp-ultimate` 103★, `bailinghub` 121★, `trademind-ai` 137★), **EMEA 3** (`alza-mcp-community`
+110★ Czech, `ozon-mcp` 29★, `royalmail-mcp` 3★ UK), **Global 5**. **LATAM: zero new rows, stated not
+padded** — `codespar/mcp-dev-latam` remains the region's only placed artefact and it was found last pass.
+`Noise series #386.`
+
+**🔴 And a seven-pass explanation in this KB was wrong.** `apache/ofbiz` reads 805★ / pushed 2020-04-27, and
+seven passes recorded that as *"a property of the MIRROR"*. **It is archived** (`archived: true`) — the live
+project is `apache/ofbiz-framework`, 1,192★, pushed 2026-12-26. The deciding field was in the API response
+those passes were already parsing. `Noise series #381.`
+
+---
+
 ## 2026-12-28 — pass 78: the agent tier finally has a QUERY, a 7,395★ MIT that covers the router but not the cargo, and three unlicensed repos in the official orgs of two commerce platforms
 
 **Noise series #367.**

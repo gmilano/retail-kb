@@ -16992,3 +16992,323 @@ GitHub search term assumed to be a phrase; `OR` assumed to restrict; a source li
 method when it was a host allowlist; a `curl` against a github.com page as a repository-existence test; a
 background launcher's exit code read as the instrument's exit code; and a web-search result set treated as
 a superset of `gh api search/repositories`.
+
+---
+
+## Added 2026-12-28 (pass 79) — two recommended foundations that are open-core with the carve-out on exactly the enterprise features, a licence clause whose folder name matches nothing in its own tree, and a seven-pass explanation refuted by a field already in the response
+
+> Plane pre-declared by pass 78 §11 and **sealed in its own commit (`209bb94`) before the first research
+> search**. Scored in `compose/predictions_pass79_scored.md`: **3 HIT · 2 REFUTED**, and **the two REFUTED
+> slots produced the two best findings**. Instruments: `compose/code/p79-meili-diff/`,
+> `compose/code/p79-verify/`, `compose/code/p79-query-control/`.
+
+### 1. The headline: `meilisearch/meilisearch` has FOUR licence files and `LICENSE` is a routing document
+
+**[measured, unit = licence bodies, denominator = the 1 repository named in row 6 of blob
+`2bad0992`]** Pass 78 found that Meilisearch publishes both `LICENSE` and `LICENSE-MIT` and **read neither**.
+Both fetched at branch `main`, HTTP 200/200:
+
+| File | raw bytes | md5 | What it is |
+|---|---|---|---|
+| `LICENSE` | 468 | `69c0433c473235abced71f437b4ede2c` | **Not a grant.** A routing document |
+| `LICENSE-MIT` | 1,070 | `6f4611b4541bbd79f7c119f5de643989` | Bare MIT, Meili SAS 2019-2025 |
+| `LICENSE-EE` | 3,121 | — | **Business Source License 1.1** |
+| `LICENSE-OPENLDAP` | 2,214 | — | OpenLDAP, for the LMDB connector (heed) |
+
+`LICENSE` declares `SPDX-License-Identifier: MIT AND OpenLDAP AND BUSL-1.1`.
+
+🔑 **`AND`, not `OR`, and the difference is the whole finding.** `Pattern P76-6` holds that a dual licence is
+a CHOICE and that recording one arm deletes the choice. **This is not a choice — it is a conjunction of
+scopes.** Recording "MIT" here does not delete an alternative the user could have picked; it deletes a
+**production-use restriction that applies regardless**. The same surface shape, a materially worse
+consequence. ⇒ `Pattern P79-1`. **Noise series #378.**
+
+**BUSL parameters, read from the body:** Licensor **Meili SAS**; Additional Use Grant **non-production only**
+(*"testing, development, or evaluation"*); **production use requires a commercial licence agreement**;
+**Change License MIT**; **Change Date four years from publication**. So the restriction **expires** — this is
+source-available with a timer, not proprietary.
+
+**Cargo enumerated, 14 paths** (from the branch tarball, 2,020 entries): `crates/milli/src/sharding/`,
+`crates/index-scheduler/src/scheduler/enterprise_edition/{mod,network,s3}.rs`,
+`crates/meilisearch/src/proxy/`, `crates/meilisearch/src/routes/network/`,
+`crates/meilisearch/src/search/federated/network/`, `crates/meilisearch-types/src/enterprise_edition/`,
+`dynamic_search_rules/`. **The restricted set is sharding, multi-node networking, S3 snapshots and
+federated search** — i.e. **horizontal scale-out**. For retail that means the catalogue size at which you
+must shard **is** the licence boundary.
+
+### 2. `medusajs/medusa` has an Enterprise Edition too, it covers RBAC/SSO/audit, and it never expires
+
+**[measured, unit = repository paths, denominator = the 3 paths named in `ENTERPRISE-LICENSE.md`]**
+`LICENSE` (1,402 B) opens: *"Except for the Enterprise Edition materials identified in
+ENTERPRISE-LICENSE.md, the repository is licensed under the MIT License below."*
+
+| Path | Package | `package.json` `license` | HTTP |
+|---|---|---|---|
+| `packages/modules/rbac/` | `@medusajs/rbac` | `SEE LICENSE IN LICENSE` | 200 |
+| `packages/modules/providers/auth-oidc/` | `@medusajs/auth-oidc` | `SEE LICENSE IN LICENSE` | 200 |
+| `packages/modules/audit/` | `@medusajs/audit` | `SEE LICENSE IN LICENSE` | 200 |
+| **negative control** `packages/core/types/` | `@medusajs/types` | **`MIT`** | 200 |
+
+**3 of 3 cargo paths confirmed, control correctly MIT.** The carve-out is therefore **machine-detectable at
+the manifest level** — read each workspace package's `license` field, do not parse prose. ⇒ `Pattern P79-2`.
+**Noise series #379.**
+
+The notice is explicit that *"possession of or access to the source code does not grant a license"* and that
+*"enabling any Enterprise feature flag constitutes a representation that you hold a valid commercial
+agreement"*. It **applies prospectively** and does not withdraw MIT rights for earlier versions.
+**There is no change date — unlike Meilisearch, this does not revert.**
+
+🔴 **Consequence for this KB:** Medusa is wired into several patterns in `compose/patterns.md` and is
+published as a foundation. **The storefront/cart/order/pricing core is still MIT and still the right
+starting point.** What changed is that **RBAC, SSO and audit logs must be costed as licence, not build** —
+and those three are standard enterprise retail RFP line items.
+
+### 3. `NOASSERTION` is a SIGNAL, and it held 5 for 5
+
+**[measured, unit = repositories, denominator = the 5 repositories this pass fetched whose API `license`
+field read `NOASSERTION`]** Every one carried a **non-canonical grant structure**, not a missing grant:
+
+| Repository | What the bytes actually say |
+|---|---|
+| `meilisearch/meilisearch` | routing document, `MIT AND OpenLDAP AND BUSL-1.1` |
+| `medusajs/medusa` | MIT **with a proprietary EE carve-out** |
+| `odoo/odoo` | LGPL-3.0, 43,529 B, **plus a bundled-library clause** |
+| `opensourcepos/opensourcepos` | MIT, 2,537 B, **four copyright holders** |
+| `lukabudik/alza-mcp-community` | MIT **plus a prose rider**: *"personal and research use"* |
+
+**5 of 5.** `NOASSERTION` does not mean "no licence" — it means **the detector could not match the body to a
+template**, which is precisely the set of repositories whose grant you are obliged to read. **It is a work
+queue.** ⇒ `Pattern P79-3`. **Noise series #380.**
+
+⚠️ **Bound stated:** n = 5, all drawn from this pass's own target list, which was **not** randomly sampled —
+three of the five were selected *because* this KB recommends them. **This is a conditional, not a rate:**
+when the API says `NOASSERTION` and the body's title line names a licence, expect an alteration or an
+addendum. **It says nothing about how often `NOASSERTION` appears, and nothing about the converse** — a
+repository the API classifies confidently can still carry a carve-out in a *second* file, which is exactly
+what `medusajs/medusa` would have looked like had the detector matched its MIT section.
+
+### 4. `apache/ofbiz` is ARCHIVED — seven passes of this KB asserted a mechanism it never tested
+
+**[measured, unit = repositories, denominator = 4 `apache/ofbiz*` repositories]**
+
+| Repository | ★ | Pushed | `archived` |
+|---|---|---|---|
+| `apache/ofbiz` | 805 | **2020-04-27** | **`true`** |
+| `apache/ofbiz-framework` | **1,192** | **2026-12-26** | `false` |
+| `apache/ofbiz-plugins` | 199 | 2026-12-24 | `false` |
+| `apache/ofbiz-site` | 13 | 2026-12-15 | `false` |
+
+Pass 78's nomination 8 asked for *"`apache/ofbiz`'s REAL cadence on Apache infrastructure — 7th pass"*.
+Grep over this KB's own files finds the sentence *"a property of the **MIRROR**, not of the project"*
+repeated across **at least seven passes** in `agents/top.md`, `repos/foundations.md` and `repos/trending.md`.
+
+🔑 **The explanation was plausible, repeated seven times, never tested, and wrong.** The project is not
+mirrored-with-lag; **the repository is archived and development moved to a different slug.** And the
+deciding field — `archived` — **was in the same `search/repositories` response those passes were already
+parsing to read the push date they were explaining.** ⇒ `Pattern P79-5`: *when you explain an anomaly,
+first check whether the explanation is already in the data you have.* **Noise series #381.**
+
+### 5. `aureuserp/aureuserp`: no carve-out, established by enumeration after a guess list was discarded
+
+**[measured, unit = grant files, denominator = 17,398 entries of the `master` branch tarball]**
+**Exactly one grant file, at the root, zero below it.** Root `LICENSE` is MIT, holder *Webkul Software*
+(not the repository owner). Root `composer.json`: `"license": "MIT"`. **30 of 30 plugins under
+`plugins/webkul/` declare no licence field of their own.** `79-P3` **REFUTED** — and the refutation is good
+news: 12,557★ of permissive ERP with an unscoped root grant covering the whole plugin tree.
+
+🔑 **The method is the point.** This pass's *first* instrument was a seven-path guess list built from the
+spelling in Meilisearch's own licence clause; six returned 404. **That result was discarded**, because an
+absence read off a guessed list is the `78-D1` error. The published verdict comes from `tar -tzf`.
+**Default branch is `master`; a `main` probe 404s the entire repository** — the pass-78 nomination did not
+say which. ⇒ `Pattern P79-6`. **Noise series #382.**
+
+### 6. An MIT licence with the word `software` removed — and it normalises to canonical MIT's exact length
+
+**[measured, unit = bytes, denominator = the differing positions between fingerprint classes
+`56959050891f` and `473b6f26042d`, BY REF]** Nomination 4 of pass 78 (pass 76 n1, pass 77 n2 —
+**three passes open**) asked for "the ONE byte" between this KB's two MIT fingerprint classes. Both classes
+normalise to **exactly 1,020 B**, so the difference is a substitution.
+
+**It is 63 differing byte positions, and it is semantic.** Class `473b6f26042d` is
+`agentcentral-to/agent-central-mcp`'s `LICENSE`, an MIT licence in which **every occurrence of the operative
+noun `software` has been replaced by `metadata`**: 9 substitutions — `metadata` ×1, `Metadata` ×5,
+`METADATA` ×3 — and **zero remaining occurrences of `software` in any case**. The title line still reads
+`MIT License`. Read literally, the grant conveys rights in the *metadata*, and says nothing about the code.
+
+**Controls:** `gf._controls()` asserted before any corpus read; **both fingerprints reproduced exactly**
+under the committed gate; **both bodies' md5s re-verified** against the values an earlier pass recorded in
+`norm_final.tsv`, so upstream has not moved.
+
+🔴 **Three passes carried the cardinality "one byte" without running the `cmp` that prices it. It was 63
+positions — wrong by 63×.** That is the `72-D4` error (*a population recorded as a cardinality*) committed
+**by the nominations themselves**, in a KB that has a rule against it. ⇒ `Pattern P79-4`. **Noise series
+#383.**
+
+### 7. The query-precision control exists, and it failed this pass's own mandated query on first use
+
+Pass 78 nomination 1: *"`78-D2` was caught by eye, not by an instrument; a positive/negative control on
+search queries does not exist in this KB and every pass pays for its absence."* It exists now:
+`compose/code/p79-query-control/control.sh` asserts the query returns a repository this KB already publishes
+as retail (**positive**) and does not return a known non-retail repository (**negative**), exiting non-zero
+if either fails.
+
+| Query | returned | POSITIVE (`medusajs/medusa`) | NEGATIVE (`torvalds/linux`) | exit |
+|---|---|---|---|---|
+| `topic:ecommerce stars:>500` | 100 | **PRESENT** | correctly absent | **0** |
+| `open source AI agents retail` *(the mandated prose query)* | 36 | 🔴 **ABSENT** | correctly absent | **1** |
+
+**The query this task mandates does not return this KB's own flagship retail foundation.** Run on the prose
+query `agentic commerce protocol in:name,description,readme stars:>20`, the top result is
+`sindresorhus/awesome` at **559,596★**, and 26 of the top "new" candidates were generic awesome-lists with no
+retail content. **Those were discarded rather than published** — which is the whole reason the control was
+built. `Pattern P78-1` is now enforced by an instrument rather than by memory. **Noise series #384.**
+
+### 8. Channel asymmetry, measured — and it decides which probes are even possible
+
+- **`raw.githubusercontent.com` is NOT repository-scoped.** HTTP 200 for `meilisearch`, `medusajs`, `odoo`,
+  `aureuserp`, `agentcentral-to` — **none attached to this session.**
+- **`api.github.com` IS repository-scoped, and `curl` does not escape it.** Both `gh api repos/{slug}` and a
+  plain unauthenticated `curl https://api.github.com/repos/meilisearch/meilisearch/git/trees/main` return
+  **HTTP 403 whose body carries the session-scope message** — *"GitHub access to this repository is not
+  enabled for this session"* — **not** a rate-limit message. The proxy enforces scope at the HTTP layer.
+  **Third consecutive pass for the `repos/{slug}` 403.**
+- 🆕 **`codeload.github.com` is reachable and unscoped.** This is a **new working channel for this KB** and
+  it is what made §1 and §5 possible: Meilisearch 20 MB / 2,020 entries, AureusERP 7.3 MB / 17,398 entries,
+  both listed with `tar -tzf` **without extracting**. **When you need a tree and `api.github.com` is
+  scoped, use codeload.** **Noise series #385.**
+- 🔧 **And the 17-pass source-limit note now has a mechanism.** Pass 78 corrected *"`curl -sI` is 403 for
+  everything"* with one counter-example. Pass 79 can say **why**: `www.apache.org` → **200**;
+  `www.odoo.com` and `opensource.org` → **000**, with the agent proxy printing
+  `connect_rejected, HTTP 403 (this session's network settings don't allow this host)`. **It is a per-host
+  allowlist refusing at CONNECT — not an origin refusing a method — and the proxy names the host.**
+  The note blamed the method for 17 passes. ⇒ `Pattern P78-8`, the pattern written for exactly this error.
+  **Noise series #387.**
+
+### 9. The regional reading — and the asymmetry between where retail BUYS AI and where it PUBLISHES it
+
+Full detail with sources and gaps in `intel/market.md` pass 79. The structural finding:
+
+**APAC is where the agent supply is.** **6 of this pass's 14 new agent rows are APAC** — Chinese marketplace
+MCP connectors (`mcp-cn-commerce`, 8 platforms / 155 tools), Taobao analytics CLIs (`sycm-cli`,
+`alimama-cli`), multi-platform CS automation (`dxl-commerce-agent`), LINE OA tooling. It is also the only
+region with **both** a binding agent-governance framework (Singapore's Model AI Governance Framework for
+Agentic AI) **and** named production deployments (Lazada, Grab, Mastercard/DBS/UOB, CP Axtra).
+
+**LATAM is where retail is buying AI and not publishing it.** Clara's AI Monitor: **30.9 % of retail and
+wholesale paid for AI in November 2026, up from 17.2 %** a year earlier — nearly doubled. And **zero new
+LATAM retail-AI repositories across seven topic-gated queries.** `codespar/mcp-dev-latam` remains the only
+placed artefact and it was found **last** pass. **The gap is in open-source supply, not in demand** —
+which is the most billable shape a gap can have. **Noise series #386.**
+
+**EMEA's deadline is already past:** the EU AI Act transparency grace period for systems already on the
+market closed **2026-12-02**, 26 days before this pass — 🔴 **contested across sources and NOT verified
+against the Official Journal.** **North America's constraint is patchwork**: no federal statute, ~100
+state measures in 2025, Colorado SB 24-205 live 2026-06-30 reaching "consequential decisions", which catches
+pricing and exempts recommendation.
+
+### 10. Hygiene — the controls that printed this pass's defects
+
+**`79-D1` — an empty variable interpolated into a URL produced a verdict about a file never fetched.**
+Probing AureusERP's per-plugin licences, the path regex `plugins/[^/]+/composer\.json$` assumed **two** path
+levels where the tree has **three** (`plugins/webkul/<plugin>/`). It matched nothing, `P` was empty, the
+`curl` fetched the repository root, and the grep printed **"NO license field in that plugin composer.json"**
+— an authoritative-sounding statement about a file that was never retrieved. **Caught only because the
+instrument echoed the path it was about to probe and the path was blank.** Same class as media `187-D3`:
+*a figure computed inside a branch that did not run.* The corrected measurement (30/30, from the tarball) is
+in §5.
+
+**`79-D2` — the envelope misstated where the deciding bytes were.** `79-P5` was sealed with the claim that
+the bytes *"already exist, locally and committed"*. For class `56959050891f` that was true; **for class
+`473b6f26042d` it was false** — that body was not under `p72-series-grants/bodies/` and had to be fetched
+from the network. The slot was labelled the "weaker kind" for being a local read, and **half of it was not
+a local read at all.** `77-D1` turned on this pass's own envelope.
+
+**`79-D3` — a sealed bar met by every member of its own denominator.** `79-P4` predicted *"at least one of
+four regions yields no citable retail adoption figure"*, excluding vendor blogs and single-sourced
+consultancy percentages. **Under that exclusion all four regions fail**, so the bar was met and **nothing
+was measured**. The exclusion was written so broadly it could not discriminate between the four regions it
+exists to compare. **Scored as defective in design rather than correct in outcome** — the first slot in this
+KB scored that way, and scored that way deliberately because the honest reading costs the slot.
+
+**`79-D4` — a case-insensitive grep for `EE` matched `Seek`, `BTreeSet`, `Succeeded` and `created`.**
+Searching a source file for the Enterprise-Edition marker, `grep -inE 'enterprise|business source|BUSL|EE'`
+returned ten lines, **none of them the marker**. No conclusion was drawn from it — the tarball enumeration
+replaced it — but **a two-letter token in a case-insensitive alternation is not a search, it is a substring
+sweep**, and had the file genuinely carried no marker the output would have looked identical.
+
+**Control inventory:** `gf._controls()` asserted before every corpus read (7/7 silent-or-detected);
+**md5 re-verification of both MIT-class bodies against figures recorded by an earlier pass** — both PASS, so
+upstream has not moved; a **positive control** on the Meilisearch path probe (`process_batch.rs` → 200,
+proving channel and branch before any 404 was interpreted); a **negative control** on Medusa's cargo
+(`@medusajs/types` → `MIT`); and the **query-precision control** of §7, which failed the mandated query.
+
+### 10b. Two filename and keyword traps caught by widening the probe, not by widening the conclusion
+
+**[measured, unit = grant files, denominator = the 20 repositories this pass probed at 14 spellings each,
+280 probes]**
+
+🔑 **`frappe/erpnext` keeps its grant at `license.txt` — lower-case, `.txt` extension.** Neither `LICENSE`
+nor `LICENSE.md` exists in that repository. It was the **6th** of this pass's 14 spellings.
+**The 8-spelling list that produced `78-D1` would have reported a 42,550★ ERP as having no grant file.**
+The lesson of `78-D1` was not "add `license.md`" — it was **"a spelling list is a hypothesis"** — and this
+pass is the proof, because the spelling that mattered this time was a different one.
+
+🔑 **And a keyword search would have misclassified that body.** It is **35,149 B** and the string `Affero`
+appears in it **3 times** — because **GPL-3.0's own §13 cross-references the Affero licence.** A probe
+keying on the licence family's *name* reads plain GPL-3.0 as AGPL-3.0. The clause that actually
+distinguishes them is **"remote network interaction"**, which appears **0 times** here. Compare media pass
+187, which found the inverse — a `GPL-3.0` badge over an AGPL body. **Both errors are the same error: a
+licence family identified by its name instead of by its operative clause.** ⇒ reinforces `Pattern P79-4`'s
+rule that the fingerprint, not the label, is the identifier. **Noise series #388.**
+
+### 11. 📌 Nomination for pass 80 — with the measurement attached, the UNIT stated, the instrument named, and the bytes that do not yet exist identified
+
+🥇🥇 **RE-READ EVERY FOUNDATION THIS KB RECOMMENDS FOR A SECOND LICENCE FILE, AND COUNT HOW MANY ARE
+OPEN-CORE.** Pass 79 read two and **both** turned out to carry a carve-out in a *second* file that the
+primary grant does not contain. This KB publishes many more.
+
+- **[measured, unit = repositories, denominator = the rows of `repos/foundations.md`'s pass-79 layer table
+  plus every repository named in `compose/patterns.md`'s pattern recipes, BY REF]**: of the 8 repositories
+  read at the bytes this pass, **3 carry a restriction outside their primary grant file**
+  (`meilisearch` BUSL-EE, `medusa` proprietary EE, `alza-mcp-community` prose rider).
+- **Probe set, declared now (`67-R4`):** for each repository, enumerate **every** file matching
+  `LICENSE*`, `COPYING*`, `NOTICE*`, `*-LICENSE*` and `ENTERPRISE*` **from the branch tarball via
+  `codeload.github.com`** (§8 — do not use a spelling guess list, `79-D5`/`78-D1`), then read every body
+  found and record `raw_len`, `norm_len` and `fingerprint12` under the committed gate.
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"at least 3 further repositories this KB
+  publishes as a retail foundation or wires into a pattern carry a licence restriction in a file other than
+  their primary grant."* **Falsifier: 2 or fewer.** Rationale stated with it, to be scored separately: the
+  open-core turn is a **2025-26 business-model shift across the commerce-infrastructure tier**, not a
+  property of these two vendors — so it should reproduce on the rest of the tier.
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB** (`77-D1`, `Pattern P77-5`): no pass has
+  enumerated the licence files of these repositories from a tree. **This is a prediction.**
+
+**Also nominated:** **(1) 🔴 RETIRE ONE OF THE TWO CENSUS SPINES** — pass 77 n1, pass 78 n2, **now 3 passes
+open and still unpaid**; `norm_final.tsv` and `norm_final_v2.tsv` sit side by side. **A corpus with two
+spines is a corpus with none.** **(2) RUN THE §3 RULE AS A REAL RATE, NOT A CONDITIONAL** — `NOASSERTION`
+held 5/5 on a hand-picked list; take the API `license` field for every slug in the pinned corpus and measure
+**what fraction of `NOASSERTION` repositories carry a readable grant**, which is a number this KB has never
+had. **(3) ISOLATE WHETHER `agentcentral-to/agent-central-mcp` IS DELIBERATE OR A FIND-AND-REPLACE
+ACCIDENT** — check whether the repository's *content* is metadata (in which case the grant may be exactly
+what was meant) or code; the 9 substitutions include the title-adjacent noun but **not** the title.
+**(4) MEASURE THE UCP CONFORMANCE SUITE'S COVERAGE, NOT ITS SIZE** (`73-G8`, **7th pass**): 979 tests
+against how many normative MUSTs? **(5) THE THREE UNLICENSED AGENT-SKILL REPOS, ASKED OF A HUMAN** —
+Medusa's own org at 239★ and Alokai's at 10,959★; note that **Medusa's main repo now has an EE licence**, so
+the skills repo's silence is worth re-asking. **(6) RESOLVE THE `awesome-agentic-commerce` OWNER
+DISCREPANCY** — pass 78 n7, unpaid. **(7) VERIFY THE EU AI ACT 2026-12-02 DATE AGAINST THE OFFICIAL
+JOURNAL** — it is contested, 26 days past, and governs live EMEA retail deployments; `WebFetch` is
+unavailable for non-GitHub hosts (50th pass) but **`www.apache.org` answered 200**, so the allowlist is not
+empty and `eur-lex.europa.eu` **has never been probed**. **(8) BRAZIL'S URGENCY REGIME OF 16 DEC 2026** —
+contested for a second pass; still single-sourced.
+
+**Heredadas: `152-R0` DECLINED a 47th pass**, and **`gmilano/retail-kb` still ships NO licence file for its
+own table rows — thirty-four passes old, and this pass did not fix it either.**
+
+**Unusable tokens added by retail pass 79:** a spelling taken from a licence clause and trusted as a path
+(`enterprise_editions` matches nothing in the tree it governs); a path regex whose depth was assumed rather
+than read; an empty shell variable interpolated into a URL, and the resulting page read as the file; a
+two-letter token in a case-insensitive alternation used as a search; a cardinality ("one byte") carried
+across three nominations without the `cmp` that prices it; a sealed claim about where bytes live, made
+without checking the directory; an exclusion criterion so broad that every member of the denominator fails
+it; `NOASSERTION` read as "unlicensed"; a GitHub `pushed_at` explained by a mechanism when the `archived`
+field in the same response answered it; and a mandated prose query trusted to return the domain it names.

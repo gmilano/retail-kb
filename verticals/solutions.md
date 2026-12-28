@@ -3907,3 +3907,60 @@ action is the same either way — **ask before shipping** — but the KB should 
 `topic:demand-forecasting`, `topic:recommender-system` and `topic:price-tracker` and found forecasting
 libraries, recommender frameworks and price *scrapers* — **no markdown/price optimisation engine under any
 licence.** Nine passes, same result. **An informed gap, re-measured, not inherited.**
+
+---
+
+## Pass 79 (2026-12-28) — the vertical tier re-read at the bytes, and two entries change category
+
+> Every licence in the table below was **fetched and read this pass**, not inferred from a badge —
+> `gh api repos/{slug}` was 403 throughout, so the badge was not even available. Stars and last-push come
+> from one `gh api search/repositories` call each, so the two cross-check.
+
+| Platform | ★ | Licence **read at the bytes** | Pushed | Branch | What it is, and the catch |
+|---|---|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | 56,714 | **LGPL-3.0** (`LICENSE`, 43,529 B) | 2026-12-28 | `20.0` | The ERP benchmark. Body states LGPLv3 **and** that *"some external libraries and contributions bundled with Odoo may be published under other GPL-compatible licenses"* — a bundled-dependency clause, not a tier split |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | 42,550 | **GPL-3.0** (`license.txt`, 35,149 B) | 2026-12-27 | `develop` | Full ERP incl. retail/POS. Copyleft reaches distributed derivatives. **Grant filename is lower-case `license.txt`** |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | 37,937 | **MIT + proprietary EE** (`LICENSE` 1,402 B + `ENTERPRISE-LICENSE.md` 3,520 B) | 2026-12-27 | `develop` | 🔴 **Category change.** Headless commerce engine, MIT core — **RBAC, SSO/OIDC and audit logs are proprietary**, commercial agreement required, **no change date** |
+| [bagisto/bagisto](https://github.com/bagisto/bagisto) | 28,675 | **MIT** (`LICENSE`, 1,078 B) | 2026-12-25 | `2.5` | Laravel e-commerce suite. Holder line *Webkul Software*, same vendor as AureusERP |
+| [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | 12,557 | **MIT, unscoped — 1 grant file across 17,398 tree entries** | 2026-12-24 | `master` | ✅ The tier's clean permissive ERP: 30 plugins, **zero per-plugin licence declarations**, root grant covers all. Holder line is *Webkul Software* |
+| [opensourcepos/opensourcepos](https://github.com/opensourcepos/opensourcepos) | 4,575 | **MIT** (`LICENSE`, 2,537 B, four copyright holders) | 2026-12-27 | `master` | Web POS for retail and service. API reported `NOASSERTION`; the bytes say MIT |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 1,192 | **Apache-2.0** (`LICENSE`, 11,906 B) | 2026-12-26 | `trunk` | 🔴 **Slug change.** The live OFBiz. `apache/ofbiz` (805★) is **archived** since 2020-04-27 |
+| [apache/ofbiz-plugins](https://github.com/apache/ofbiz-plugins) | 199 | **Apache-2.0** (`LICENSE`, 11,824 B) | 2026-12-24 | `trunk` | OFBiz plugin tree, including the e-commerce and POS components |
+
+**Eight rows, eight grant files read. No header row and no placeholder row in this table.**
+
+### 🔴 Odoo's Community/Enterprise split — nomination 5 of pass 75, FIVE passes open, now closed
+
+**Answer: the split is not in this repository.** `odoo/odoo`'s `LICENSE` is 43,529 B of LGPLv3-plus-GPL text
+and **contains no enterprise tier, no carve-out and no reference to one**. The only scope language is the
+bundled-library sentence quoted above. Odoo Enterprise is distributed under a separate agreement from a
+**separate repository this session cannot reach**, so the public repository is LGPLv3 throughout and can be
+treated as such. **Five passes of a nomination answered by reading one file.**
+
+⚠️ **LGPL-3.0 is the licence to actually think about here, and not for the usual reason.** For a retail
+engagement the practical question is not distribution — most retail deployments are hosted, and LGPL has no
+network clause — it is **modification of Odoo's own modules**, which is exactly what an Odoo engagement
+consists of. Changes to LGPL-covered modules carry the LGPL obligation to the recipient of a distributed
+build. Building *on top* through the addon API does not.
+
+### How the three open-core patterns in this tier actually differ
+
+| | Meilisearch | Medusa | Odoo (public repo) |
+|---|---|---|---|
+| Core | MIT | MIT | LGPL-3.0 |
+| Restricted | sharding, multi-node, S3, federated network | RBAC, SSO/OIDC, audit logs | — none in this repo |
+| Mechanism | **BUSL-1.1**, non-production only | **proprietary**, commercial agreement | — |
+| Reverts to open? | **Yes** — MIT after 4 years | **No** | n/a |
+| Detectable by | per-file header marking | `package.json` `license` field | n/a |
+
+**The useful generalisation for the studio:** in this tier the permissive badge is attached to the
+*product*, and the restriction to the *operational tier* — scale-out, identity, auditability. Those are the
+features that appear late in a retail programme, which is why a licence read at kickoff and never re-read
+is the shape of the problem.
+
+### The gap this file has carried since pass 9, re-measured and still true
+
+**There is still no open-source retail price/markdown optimisation engine.** Pass 79 re-ran
+`topic:inventory-management topic:ai` and `topic:pos topic:ai` alongside the pass-78 topic set and again
+found forecasting libraries, recommender frameworks and price *scrapers* — **no markdown/price optimisation
+engine under any licence.** **Ten passes, same result. An informed gap, re-measured, not inherited.**

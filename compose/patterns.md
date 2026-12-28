@@ -12125,3 +12125,174 @@ bytes this pass.** No carve-out clause in any of the six grants.
 step 1: both returned **no grant file at 18 spellings** (`Pattern P78-3`). And if you swap the retrieval
 layer in, note that `meilisearch/meilisearch` ships **two** licence files this KB has not diffed —
 nominated for pass 79.
+
+## Pattern P79-1 — "`AND` is not `OR`: a conjunction of scopes deletes a restriction, not a choice"
+
+**Shape.** A repository's SPDX line reads `A AND B AND C`. A pass records it as "A".
+
+**Why the existing pattern is not enough.** `Pattern P76-6` says *a dual licence is a CHOICE; recording one
+arm deletes the choice.* That pattern assumes `OR`. With `OR`, recording one arm loses an **option the user
+had** — bad, but the recorded arm is still a grant that covers the work. With **`AND`**, the arms cover
+**different scopes of the same work**, so recording one arm loses **an obligation that applies anyway**.
+
+**Measured on.** `meilisearch/meilisearch`: `SPDX-License-Identifier: MIT AND OpenLDAP AND BUSL-1.1`.
+Recording "MIT" does not lose an alternative — it loses *"production use requires a commercial licence
+agreement"* over the sharding and multi-node code.
+
+**Do this.** Read the connector in the SPDX expression **before** recording any arm. On `OR`, record the
+whole expression and note which arm you intend to rely on. On `AND`, **record every arm and find each one's
+scope**, because you are bound by all of them simultaneously.
+
+**Falsifier.** An `AND` expression whose arms turn out to cover the identical scope, so that recording one
+loses nothing.
+
+## Pattern P79-2 — "Find the carve-out in the manifest, not in the prose"
+
+**Shape.** A monorepo's root grant is permissive, and a second file withdraws part of the tree. Finding the
+withdrawn part by parsing licence prose is slow and brittle.
+
+**Measured on.** `medusajs/medusa`. `ENTERPRISE-LICENSE.md` names three paths; each path's
+`package.json` declares `"license": "SEE LICENSE IN LICENSE"`, while a control package outside the
+carve-out declares `"license": "MIT"`. **3 of 3 vs the control.**
+
+**Do this.** In any workspace monorepo (npm/pnpm workspaces, Cargo workspaces, Composer, Go modules), read
+the **per-package licence field** across the whole tree and **group by value**. The carve-out shows up as a
+minority value — `SEE LICENSE IN LICENSE`, `UNLICENSED`, `Proprietary`, or simply absent — without reading a
+word of legal text. Then read the prose **only for the paths the manifests flagged**, to learn what the
+restriction *is*.
+
+**Why it generalises.** The manifest is what the package manager enforces and what the vendor must keep
+accurate to publish. Prose can be stale; a wrong `license` field breaks a release.
+
+**Falsifier.** A repository whose carve-out is real but whose per-package manifests all declare the
+permissive licence.
+
+## Pattern P79-3 — "`NOASSERTION` is a work queue, not a verdict"
+
+**Shape.** A licence-detection API returns `NOASSERTION` and a pass records "unlicensed", or skips the row.
+
+**Measured on.** 5 of 5 `NOASSERTION` repositories this pass fetched carried a **readable grant with a
+non-canonical structure**: a routing document, a proprietary carve-out, LGPL-with-bundled-library-clause,
+MIT with four holders, MIT with a prose rider.
+
+**Why.** A template matcher returns `NOASSERTION` when the body does not match a template. **The bodies that
+do not match a template are exactly the bodies with something added, removed or redirected** — which is the
+set you are obliged to read. The signal is inverted from how it reads.
+
+**Do this.** Treat `NOASSERTION` as **"fetch this body first"**, ahead of the rows the API classified
+confidently. Record the structure you find, not just the SPDX id you infer.
+
+**Bound, stated.** n = 5, not randomly sampled — three were chosen because this KB recommends them. **This
+is a conditional (`NOASSERTION` + a title line naming a licence ⇒ expect an alteration), not a rate.** It
+says nothing about the converse: `medusajs/medusa` would have been classified confidently if its detector
+had matched the MIT section, and the carve-out would still have been in the second file.
+
+**Falsifier.** A `NOASSERTION` repository with no grant file at any spelling, enumerated from a tree.
+
+## Pattern P79-4 — "A substituted noun passes length, filename, title and badge: only a fingerprint catches it"
+
+**Shape.** A licence body is the right length, sits at the right filename, opens with the right title, and
+grants something other than what it appears to.
+
+**Measured on.** `agentcentral-to/agent-central-mcp`'s `LICENSE`: canonical MIT with **every occurrence of
+`software` replaced by `metadata`** — 9 substitutions, **zero occurrences of `software` remaining**, title
+line still `MIT License`, and **normalising to exactly 1,020 B, the same as canonical MIT**.
+
+**Which checks fail.** Filename ✗ catches nothing (`Pattern P78-6`). Raw size ✗. **Normalised size ✗ — the
+substitution is length-preserving.** Title regex ✗. Badge ✗. **Fingerprint ✓** — the only check that fires.
+
+**Do this.** Compare the **fingerprint** against the canonical body for the declared licence, not the
+length. When the fingerprint differs and the length does not, **diff the bodies and read the differing
+positions** — a length-preserving difference is a substitution, and a substitution in a licence is
+semantic by definition.
+
+**And the process lesson, which is the larger one.** Three consecutive nominations (pass 76 n1, 77 n2,
+78 n4) described this as **"the ONE byte"** and carried that cardinality forward without running the `cmp`
+that would have priced it. **It was 63 positions.** A number repeated across passes acquires the authority of
+a measurement without ever having been one — the `72-D4` error, committed by the nominations themselves.
+
+## Pattern P79-5 — "Before explaining an anomaly, check whether the explanation is in the data you already have"
+
+**Shape.** A pass finds a surprising value, reasons out a plausible mechanism, writes the mechanism down,
+and repeats it in later passes as though it had been established.
+
+**Measured on.** `apache/ofbiz` reads 805★ / last push **2020-04-27**. Across **at least seven passes** this
+KB recorded *"a property of the **MIRROR**, not of the project"*. **The repository is archived
+(`archived: true`) and development moved to `apache/ofbiz-framework`** (1,192★, pushed 2026-12-26).
+**The `archived` field was in the same `search/repositories` response those passes were already parsing to
+read the push date they were explaining.**
+
+**Do this.** When a field surprises you, **print the whole record before theorising**. The cost is one line
+of code; the cost of the alternative was seven passes of a confident wrong sentence, propagated into three
+separate files.
+
+**Falsifier.** An anomaly whose explanation is genuinely absent from the available record — in which case
+mark it as an inference, with the word "inference" in the text.
+
+## Pattern P79-6 — "Enumerate, then conclude: an absence from a guess list is not an absence"
+
+**Shape.** Probing N guessed paths, getting N 404s, and recording "no such file".
+
+**Measured on, twice in one pass.** (a) Seven guessed `enterprise_editions/...` paths on `meilisearch`, six
+404s — and the real directory is `enterprise_edition`, **singular, 14 times**, because *the licence clause
+itself prints the plural and the tree does not contain it.* (b) Seven guessed grant paths on `aureuserp`.
+**Both discarded.** The published verdicts come from `tar -tzf` over the branch tarball via
+`codeload.github.com`.
+
+**Do this.** When a channel can give you a **tree**, take the tree. `codeload.github.com/{owner}/{repo}/tar.gz/refs/heads/{branch}`
+is reachable and unscoped even where `api.github.com` is repository-scoped; list it with `tar -tzf` and
+**never extract** what you only need to enumerate. Reserve spelling lists for the case where no tree is
+available, and then state the spelling count beside the absence.
+
+**Corollary, and it is the sharper half.** **A scope clause's own spelling of a path is not evidence that
+the path exists.** `LICENSE-EE` names `enterprise_editions` and the repository it governs contains no such
+directory. The clause is rescued only by its *other* limb, the per-file marking.
+
+## Pattern P79-7 — "The retrieval-and-commerce retail stack, with the licence boundary drawn where it actually falls"
+
+**The change from every prior version of this pattern in this file:** two of its components are **open-core**,
+and the restricted parts are the ones an enterprise retail programme reaches **late** — scale-out and
+identity. The pattern below places each component on the correct side of its own licence boundary.
+
+**Components, every grant read at the bytes on 2026-12-28:**
+
+| # | Component | Licence | Use it for | **Do NOT use it for** |
+|---|---|---|---|---|
+| 1 | [medusajs/medusa](https://github.com/medusajs/medusa) 37,937★ | MIT core | storefront, cart, orders, pricing, promotions | **RBAC, SSO/OIDC, audit logs** — `@medusajs/rbac`, `@medusajs/auth-oidc`, `@medusajs/audit` are proprietary |
+| 2 | [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) 60,346★ | MIT core | catalogue search, typo tolerance, facets, single-node | **sharding, multi-node network, S3 snapshots, federated search** — BUSL-1.1, non-production only |
+| 3 | [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) 12,557★ | **MIT, unscoped** | inventory, purchasing, invoicing, POS, accounting — **whole plugin tree, no carve-out** | — |
+| 4 | [Nolpak14/agorio](https://github.com/Nolpak14/agorio) 15★ | MIT (1,065 B, canonical) | the **UCP + ACP** agent-facing surface | — |
+| 5 | [TonyWang-hub/mcp-cn-commerce](https://github.com/TonyWang-hub/mcp-cn-commerce) 121★ | MIT (1,078 B, canonical) | APAC marketplace connectivity — 8 platforms, 155 tools | — |
+| 6 | [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) 280★ | MIT | LATAM rails — **Pix**, **NF-e**, fiscal, logistics | — |
+| 7 | [Laurel-11/Minder](https://github.com/Laurel-11/Minder) 35★ | MIT (1,075 B, canonical) | buyer protection on agent-initiated purchases | — |
+
+**Wiring.**
+
+1. **Medusa (1) is the system of record.** Build the agent surface against **agorio (4)**, which speaks UCP
+   and ACP, rather than against Medusa's HTTP API directly — so a protocol revision is a dependency bump,
+   not a refactor of your storefront.
+2. **Meilisearch (2) indexes the Medusa product catalogue.** 🔑 **Size the index first.** If one node holds
+   it, you are fully MIT. **If the catalogue needs sharding, the licence changes before the architecture
+   does** — so make catalogue-size-per-node an explicit, documented design input, not an operational
+   discovery. Get the commercial agreement priced at kickoff or cap the deployment at one node.
+3. **Identity and audit do NOT come from Medusa.** `@medusajs/rbac`, `@medusajs/auth-oidc` and
+   `@medusajs/audit` are proprietary with **no change date**. Either buy them, or terminate SSO at the edge
+   (your own OIDC proxy) and write the audit trail from **AureusERP (3)**, whose grant is unscoped MIT and
+   which already carries the transactional record the audit needs. **For EMEA this is not optional** — the
+   EU AI Act transparency regime reaches the assistant, and the audit trail is how you evidence it.
+4. **Regional edges plug in at the connector layer:** **(5)** for APAC marketplaces, **(6)** for Pix/NF-e in
+   Brazil. Both MIT, both verified canonical at the bytes.
+5. **Wrap agent-initiated purchases in Minder (7)** before any autonomous spend is enabled. EY's figure that
+   **only 6 % of retail executives would grant an agent full autonomy over financial transactions** is the
+   commercial reason this layer exists.
+
+**Licence posture, stated honestly:** **seven components — five unrestricted MIT (3, 4, 5, 6, 7) and two
+open-core (1, 2) used strictly on their MIT side.** Zero copyleft. **Two paid tiers are deliberately
+designed around rather than silently assumed**, and the design-around for each is named in steps 2 and 3.
+
+🔴 **Do NOT substitute** `medusajs/medusa-agent-skills` for step 4 (**no grant file at 18 spellings**,
+`Pattern P78-3`, and its parent repo has since adopted an EE licence — re-ask), or
+`agentcentral-to/agent-central-mcp` for any step (**its `LICENSE` grants rights in "metadata", not
+software** — `Pattern P79-4`), or `lukabudik/alza-mcp-community` in a commercial deployment without legal
+review (**MIT plus a rider reading *"personal and research use"***). And **cite
+`apache/ofbiz-framework`, never `apache/ofbiz`** — the latter is archived.

@@ -1,0 +1,7 @@
+404	crates/meilisearch/src/routes/indexes/enterprise_editions/mod.rs
+200	crates/index-scheduler/src/scheduler/process_batch.rs
+404	crates/meilisearch/src/routes/enterprise_editions/mod.rs
+404	crates/index-scheduler/src/enterprise_editions/mod.rs
+404	crates/milli/src/enterprise_editions/mod.rs
+404	crates/meilisearch-types/src/enterprise_editions/mod.rs
+404	crates/meilisearch/src/enterprise_editions/mod.rs
