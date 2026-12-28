@@ -8034,3 +8034,94 @@ is now generated from the census for **all 29 bearers**, and `frePPLe/frepple`'s
 **MIT via `COPYING`** — a value the census already held. **This is `85-D5` reproducing exactly one pass
 later, in the same KB, in a table whose generated neighbour columns were correct.** => the rule stands:
 **generate the cells, never type them.**
+
+---
+
+## Pass 87 (2026-12-28) — the foundational layer re-measured against its own committed bytes: 44 unknowns instead of 62, and a flagship whose grant file is four years stale
+
+**[unit = licence bodies; denominator = the **376** licence bodies committed under `compose/code/*/bodies*`
+in this repository, enumerated by `find` before any count was reported (`Pattern P84-6`)]**
+
+### 🟢 The highest-yield instrument this pass made no network call at all
+
+`compose/code/p87-tsv-repair/classify6.sh` re-read every licence body this KB has ever committed —
+**376 files across eleven instrument folders, from `p72` to `p86`** — and compared its verdict against
+`classify3`, the classifier pass 86 wrote and verified.
+
+| | `classify3` (pass 86) | `classify6` (pass 87) |
+|---|---|---|
+| Bodies classified | 376 | 376 |
+| **`UNKNOWN`** | **62** | **44** (**−29.0 %**) |
+| Resolved to a real family | — | **+18** |
+| Confident-to-confident changes | — | **3** (all three read and adjudicated below) |
+| Fixture assertions | 1 | **16, covering 4 named traps** |
+
+🔑 **Three passes argued about how wide a "title block" is, and the window was never the knob.**
+
+| Pass | Rule | Failure |
+|---|---|---|
+| 85 | first **24** non-empty lines | **TOO WIDE** — GPL-2.0's preamble *recommends the LGPL by name* at non-empty line 15 (*"use the GNU Lesser General Public License instead"*), so every GPL-2.0 body read as `LGPL` (`85-D2`, reproduced as `86-D8`) |
+| 86 | first **3** non-empty lines | **TOO NARROW** — 6 bodies in this KB's own corpus carry their title at non-empty lines **4, 4, 4, 5, 7 and 11**, behind a project name, a copyright line, a C comment banner, or an **open-core carve-out preamble** |
+| 87 (first cut) | line-anchored **title regex** | **NET REGRESSION, 62 → 89** — a licence body comes in **two shapes** and only one has a title at all (`87-D2`) |
+| 87 (second cut) | title + grant statement, **end-anchored** | lost 12 — an end-of-line anchor rejects `MIT License - Copyright 2019 …`, `GNU GENERAL PUBLIC LICENSE Version 2, June 1991`, `GNU Affero General Public License version 3`, `## ODC Open Database License (ODbL)` (`87-D3`) |
+| **87 (final)** | **a title line is a SHORT line (≤ 80 chars) naming a licence and containing no recommendation or grant verb; a body with no such line falls through to an explicit grant statement** | **16/16 fixture, 62 → 44** |
+
+**Why the final rule is immune at any width:** GPL-2.0's LGPL recommendation is *long* and contains
+*"use the"* and *"instead"*. It fails the short-line test and the verb test **simultaneously**, so no
+choice of window can admit it. **The two shapes, named:**
+
+- **shape 1, FULL TEXT** — `                 Apache License` — has a title line.
+- **shape 2, NOTICE** — `Licensed under the Apache License, Version 2.0 (the "License");` — has none, and
+  a title rule is *right* to refuse it a title and *wrong* to return `UNKNOWN` for it.
+
+=> `Pattern P87-1` and `Pattern P87-2`.
+
+### 🔴 The flagship foundation's grant file is four years staler than its own README
+
+[`snowplow/snowplow`](https://github.com/snowplow/snowplow) — recommended in this file as a behavioural
+data foundation — serves at HEAD:
+
+- `LICENSE`, **11,359 B**, an unmodified **Apache-2.0** whose only non-boilerplate line reads
+  `Copyright 2012-2022 Snowplow Analytics Ltd.`
+- `README.md`, **4,173 B**, line 5: *"As of January 8, 2024, Snowplow introduced the Snowplow Limited Use
+  License Agreement, and we are releasing new versions of our core pipeline technology under this
+  license."* Its `### Copyright and license` section reads `Copyright 2012-2026` and
+  *"Snowplow components are licensed differently depending on their purpose."*
+
+**The file this KB classifies is dated 2022; the change it omits is dated January 2024; the README in the
+same commit is dated 2026.** 🔴 **Forty-nine passes of grant sweeps at 15, 26, 41 and 45 spellings never
+once compared the copyright year in the grant file with the copyright year in the README.** That
+comparison is one `grep` and it flags this tree as stale without reading a clause. **`87-G2`.**
+
+### Build coupling, resolved — and it resolved the other way
+
+`87-P1` was sealed to find at least one of the 15 restricted Snowplow submodules referenced by `path =`
+from a build file in the superproject. **12 of 12 build-file spellings return HTTP 404; 0 of 15
+submodules are build-coupled.** The **existence control** passed — `README.md`, `.gitmodules` and
+`LICENSE` all return 200 at the same path prefix and `git ls-remote` resolves — so the 404s are **real
+absences**, not a moved repository. 🔑 **The superproject builds nothing. It is a table of contents, and
+its Apache-2.0 licence file describes the table of contents.** The components a pipeline actually runs
+are the 15 measured as `SNOWPLOW_LUL` plus `snowplow/dbt-snowplow-utils` at `SNOWPLOW_NONCOMMERCIAL`.
+
+### Nine foundational rows re-licensed from committed bytes
+
+All verified to resolve with `git ls-remote`; stars and push dates from `gh api search/repositories`
+this pass.
+
+| Repo | Licence (**read**) | ★ | Last push | Layer |
+|---|---|---|---|---|
+| [formbricks/formbricks](https://github.com/formbricks/formbricks) | **AGPL-3.0** + `ee/` carve-out | 13,458 | 2026-12-28 | Feedback / survey capture |
+| [crbnos/carbon](https://github.com/crbnos/carbon) | **AGPL-3.0** | 2,935 | 2026-12-28 | Manufacturing ERP / MES / QMS |
+| [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | **OSL-3.0** | 2,012 | 2026-12-25 | Storefront / commerce platform |
+| [foodcoops/foodsoft](https://github.com/foodcoops/foodsoft) | **AGPL-3.0** | 362 | 2026-12-27 | Co-op ordering & accounting |
+| [weningerleon/TextileDefectDetection](https://github.com/weningerleon/TextileDefectDetection) | **AGPL-3.0** | 74 | **2020-08-13** | CV quality inspection (**stale**) |
+| [nickles-lee/hkg_SCOURGE](https://github.com/nickles-lee/hkg_SCOURGE) | **AGPL-3.0** | 71 | 2026-12-26 | Embedded / head-unit (adjacent) |
+| [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | **Public domain** | 43 | 2026-12-19 | **LATAM** regulatory corpus |
+| [USEPA/USEEIO_API](https://github.com/USEPA/USEEIO_API) | **Public domain** (US Gov) | 13 | 2026-06-24 | Sustainability data (**DEPRECATED**) |
+| [afkzonagroup/plotline](https://github.com/afkzonagroup/plotline) | **AGPL-3.0** | 0 | 2026-12-13 | **EMEA** EUDR compliance |
+
+🔴 **`OSL-3.0` on `beikeshop` is the trap in this set.** It sits in the same family as Magento's licence,
+which this KB already flags: a storefront under OSL is **not** an Apache/MIT storefront, and the
+reciprocal obligation attaches on *external deployment*, not only on distribution.
+
+**Noise series #493.**

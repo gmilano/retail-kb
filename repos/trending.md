@@ -11,6 +11,77 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 87) — the flagship platform's own LICENSE file is four years staler than its README, and 49 passes of licence sweeping never compared the two
+
+**[unit = repositories; denominator = `snowplow/snowplow`, the superproject whose grant divergence pass
+86 measured and whose build coupling pass 87 was sealed to resolve; every byte below fetched from
+`raw.githubusercontent.com`, status read from the LAST `HTTP/` line of `curl -s -L -D -` (`181-R1`)]**
+
+Pass 86 proved that an Apache-2.0 superproject vendors 15 submodules under the Snowplow Limited Use
+Licence and one under a non-commercial licence, and **declined to claim a licence consequence because
+"build coupling decides and no build file was read."** Pass 87 read the build files. **There are none.**
+
+| Probe | Result |
+|---|---|
+| Build-file spellings fetched at the superproject root (`build.sbt`, `project/*.scala` ×3, `docker-compose.y*ml`, `Makefile`/`makefile`, `*.gradle` ×2, `package.json`, `dbt_project.yml`) | **12 of 12 → HTTP 404** |
+| Restricted submodules referenced by `path =` from any build file | **0 of 15** |
+| **Existence control** — does the bearer still serve files at HEAD? | `README.md` **200** (4,173 B), `.gitmodules` **200** (5,335 B), `LICENSE` **200** (11,359 B), `git ls-remote` resolves `7c9bc32d` |
+
+🔑 **The existence control is the whole reason this zero is reportable.** Pass 86 listed *"26 consecutive
+404s as evidence a repository is unlicensed — it is also what 'deleted' looks like"* among its unusable
+tokens. Twelve consecutive 404s on a live repository that serves three other files at the same path
+prefix is a **real absence**. `snowplow/snowplow` is a documentation and aggregation meta-repo — its own
+README says *"This repository contains the major Snowplow components as individual submodule
+repositories"* — and it **builds nothing**.
+
+### 🔴 The headline: the grant file and the README disagree by four years, in the same tree
+
+| Artefact in `snowplow/snowplow` @ HEAD | Says |
+|---|---|
+| `LICENSE` (11,359 B) | Unmodified **Apache-2.0**. Its only non-boilerplate line: `Copyright 2012-2022 Snowplow Analytics Ltd.` |
+| `README.md` line 5 | *"As of January 8, 2024, Snowplow introduced the Snowplow Limited Use License Agreement, and we are releasing new versions of our core pipeline technology under this license."* |
+| `README.md` § Copyright and license | `Copyright 2012-2026 Snowplow Analytics Ltd.` — *"Snowplow components are licensed differently depending on their purpose."* |
+
+**The grant file every licence sweep in this KB reads is dated 2022. The licence change it fails to
+mention happened in January 2024. The README in the same commit is dated 2026.** Forty-nine passes have
+swept grant files at 15, 26, 41 and 45 spellings and **not one compared the copyright year in the grant
+file against the copyright year in the README** — a one-line check that would have flagged this tree as
+stale without reading a single clause.
+
+🔑 **This generalises `86-D5` in the direction that costs more.** Pass 86's rule was *"read the README
+when the file sweep returns nothing."* The rule this pass measures is **read the README even when the
+sweep returns something**, because a present, valid, correctly-classified grant file can still be the
+wrong answer. => `Pattern P87-5`.
+
+### 🔴 What this means for an engagement, stated plainly
+
+A studio that reads `snowplow/snowplow/LICENSE`, classifies it Apache-2.0, and plans on that is **not
+wrong about the file and is wrong about the product**. The components a pipeline actually runs —
+`stream-collector`, `enrich`, `iglu-server`, `snowbridge`, the six warehouse loaders — are the 15 this
+KB measured as `SNOWPLOW_LUL`, and `snowplow/dbt-snowplow-utils` is the one measured as
+`SNOWPLOW_NONCOMMERCIAL`. **The superproject is a table of contents, and its licence file describes the
+table of contents.** The build-coupling question was the wrong question; the answer was in prose, on line
+5, the whole time.
+
+### 🔴 `87-G1` — a single-valued family column cannot hold a multi-licensed body
+
+Re-classifying 376 committed bodies surfaced **three that are genuinely multi-licensed** and that every
+classifier this KB has written forces into one value:
+
+- a body declaring *"(i) a triple license under the GNU Affero General Public License v3.0 only, the
+  Server Side Public License v1, and the Elastic License 2.0, or (ii) an Apache License 2.0 compatible"*
+  — read as `Apache-2.0` by pass 86's classifier and `AGPL` by this pass's. **Both are wrong by omission.**
+- [`esphome/esphome`](https://github.com/esphome/esphome): *"The ESPHome License is made up of two base
+  licenses: MIT and the GNU GENERAL PUBLIC LICENSE."* Read as `GPL`, then `MIT`. **Both partial.**
+- [`LimeSurvey/LimeSurvey`](https://github.com/LimeSurvey/LimeSurvey): recorded `LGPL` in
+  `p81-extension-census/agpl_v3.tsv`, read as `BSD` by pass 86's classifier, and **GPL** by this pass's —
+  which is the correct answer. **One of the three was a plain error; two are a schema limit.**
+
+**This is a defect in the data model, not in the matcher**, and no widening of any window will fix it.
+**Nomination 1 for pass 88.**
+
+**Noise series #494.**
+
 ## 2026-12-28 (pass 86) — the platform tier ranked by internal consistency instead of by licence name, and the ranking inverts: 14/14 AGPL is the clean row, Apache-2.0 is the one that hides fifteen
 
 **[measured, unit = repositories; denominator = the **29** submodule-bearing repositories this KB

@@ -11,6 +11,70 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 87) — the mandated agent query returns nothing retail for a THIRD pass, and the one agent row that moved was corrected from bytes this KB already owned
+
+**[unit = agents; denominator = the tokens the mandated query returns, each counted by `grep -c` against
+the eight content files BEFORE the novelty claim was written]**
+
+🔴 **`top open source AI agents retail 2026 github MIT` returned no retail-specific agent for the third
+consecutive pass.** What it returns is a general-purpose roundup tier — OpenHands (MIT), Hermes Agent
+(MIT), DeerFlow (MIT), LangChain (MIT), CrewAI, Browser-Use. **None of these is a retail agent and none
+is added as one.** The only retail token in the result set,
+[`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce),
+is held at **103+** prior occurrences.
+
+- 🆕 **One genuinely new datapoint about that held repo**, dated: Trendshift reports **12 stars gained
+  and 64 merged PRs over 25 Oct – 16 Dec 2026**. That is maintenance velocity without audience growth —
+  **a reference implementation, not a project with a community.** Treat it as sample code to read, not a
+  dependency to adopt.
+- 🔴 **The roundups disagree with themselves on the only number they publish.** Hermes Agent is given as
+  **180,000** stars by one list and **205k** by another, OpenHands as **89,000** and **86.9k**, in results
+  returned by the same query on the same day. **A star count from a listicle is not a measurement**; every
+  figure in the row set below comes from `gh api search/repositories`, which is the channel that works
+  on this session.
+
+### 🟢 Nine rows re-licensed from bytes this KB already held — zero network for the licence itself
+
+`classify6` (see `compose/code/p87-tsv-repair/`) re-read **376 licence bodies already committed to this
+repository** and resolved **18** that every prior classifier returned as `UNKNOWN`. Nine carry a real
+`owner/repo` slug, and all nine were verified to **resolve** with `git ls-remote` and enriched with
+`gh api search/repositories` before being written here.
+
+| Repo | Licence (read, not inferred) | ★ | Last push | What it is |
+|---|---|---|---|---|
+| [formbricks/formbricks](https://github.com/formbricks/formbricks) | **AGPL-3.0** + `ee/` carve-out | 13,458 | 2026-12-28 | Open-source Qualtrics alternative — survey/feedback capture for CX teams |
+| [crbnos/carbon](https://github.com/crbnos/carbon) | **AGPL-3.0** | 2,935 | 2026-12-28 | Manufacturing ERP, MES and QMS: quoting, MRP, inventory, shop floor, quality |
+| [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | **OSL-3.0** | 2,012 | 2026-12-25 | Laravel eCommerce platform, multi-language, multi-currency |
+| [foodcoops/foodsoft](https://github.com/foodcoops/foodsoft) | **AGPL-3.0** | 362 | 2026-12-27 | Non-profit food co-op management: catalogue, ordering, accounting, job scheduling |
+| [weningerleon/TextileDefectDetection](https://github.com/weningerleon/TextileDefectDetection) | **AGPL-3.0** | 74 | **2020-08-13** | Defect detection in plain-weave fabrics by yarn tracking (paper implementation) |
+| [nickles-lee/hkg_SCOURGE](https://github.com/nickles-lee/hkg_SCOURGE) | **AGPL-3.0** | 71 | 2026-12-26 | Rooting runbook / firmware build for Linux-based Gen5W head units |
+| [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | **Public domain** | 43 | 2026-12-19 | Brazilian law history, one commit per law taking effect |
+| [USEPA/USEEIO_API](https://github.com/USEPA/USEEIO_API) | **Public domain** (US Gov) | 13 | 2026-06-24 | US environmentally-extended input-output API — **repo states DEPRECATED** |
+| [afkzonagroup/plotline](https://github.com/afkzonagroup/plotline) | **AGPL-3.0** | 0 | 2026-12-13 | **EUDR** plot-geolocation checks (Reg. (EU) 2023/1115 Art. 9(1)(d)) |
+
+🔴 **Read the licence column before the star column.** **Seven of the nine are AGPL or OSL.** For a
+Globant engagement that means: usable as an internal tool, a reference, or a self-hosted deployment the
+client owns; **not** linkable into a product the client ships or offers as a service without releasing
+the corresponding source. `formbricks` additionally carries an `apps/web/modules/ee` carve-out — the
+AGPL headline does not cover the enterprise directory.
+
+🔑 **`afkzonagroup/plotline` is the one row here that is EMEA-regulatory rather than generic**, and it
+has **0 stars**. A compliance tool for the EU Deforestation Regulation, pushed this month, with no
+audience: that is what an early regulatory niche looks like before it is a market. Placed **EMEA**.
+
+### 🔴 Three rows that were NOT published, and why
+
+The same instrument produced three more Apache-2.0 readings from files named `NOTICE`
+(`bailinghub/bailinghub`, `lien0219/trademind-ai`, `ronnikc/agent-os-protocol`). **An Apache `NOTICE`
+file is not a grant** — it is the attribution appendix the grant requires. They are excluded.
+A further five "slugs" (`medusa/ENTERPRISE-LICENSE`,
+`medusajs/medusa__packages_modules_rbac_LICENSE` and three like them) were **artefacts of this pass's own
+filename→slug parser**, which turned sub-path licence files into repository names. **Caught by reading
+the rows before writing them** (`87-D4`). 🔴 **Fewer real rows beat padding, and an artefact row is worse
+than no row.**
+
+**Noise series #492.**
+
 ## 2026-12-28 (pass 86) — the agent tier's licence clearance was done one level too high: an Apache-2.0 row vendors a package licensed "only for any non-commercial purpose"
 
 **[measured, unit = repositories; denominator = the **133** `[submodule]` stanzas of the 29 bearers

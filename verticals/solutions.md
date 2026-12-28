@@ -4463,3 +4463,64 @@ out of scope), **EspoCRM** (**9**). 🔴 **Nothing new.** The single token with 
 a row**: no verified repo URL, no read licence. **A token with zero occurrences is not a finding; it is a
 candidate, and this one did not survive verification.** => the rule of `85-D5`, applied before the row
 was written rather than after. **Noise series #485.**
+
+---
+
+## Pass 87 (2026-12-28) — the vertical query saturates for a THIRD pass, and two real platforms arrive from this KB's own unread bytes
+
+**[unit = platforms; denominator = the tokens `open source platform retail ERP CRM MIT Apache` returns,
+each counted by `grep -c` over the eight content files before the novelty claim]**
+
+### The mandated vertical query — saturated for a THIRD consecutive pass
+
+| Token returned | Prior occurrences in this KB | Verdict |
+|---|---|---|
+| **Apache OFBiz** (ERP/CRM/e-commerce/SCM, Apache-2.0) | **42** | held |
+| **oms-erp** (`FJ-OMS/oms-erp`, Apache-2.0, ~354★) | **39** | held |
+| **Open Mercato** (MIT, ~1,964★) | **19** | held |
+| **Dolibarr** (ERP/CRM for SMEs) | **28** | held |
+| **opentaps** (GPLv2 — out of permissive scope) | **4** | held |
+| **EspoCRM** | **9** | held |
+| **Openbravo** | — | 🔴 **returned only as a malformed SourceForge URL** (`sourceforge.net/projects/openbravo/%7C{{`), **not as a GitHub repository** |
+
+🔴 **Nothing new, for the third pass running.** The Openbravo token is **the same malformed URL pass 86
+recorded**, which means the query is not merely saturated — it is returning *byte-identical broken
+output* across passes. **It is NOT added as a row**: no resolvable repo URL, no read licence. **A token
+with zero occurrences is a candidate, not a finding, and this one has now failed verification twice.**
+
+### 🟢 Two real vertical platforms, licence read from bytes this KB already held
+
+Neither came from the mandated query. Both came from re-reading **376 licence bodies already committed
+to this repository** (`compose/code/p87-tsv-repair/`), where both had been sitting as `UNKNOWN`.
+
+| Platform | Repo | Licence (**read, not inferred**) | ★ | Last push | What you would customise |
+|---|---|---|---|---|---|
+| **Carbon** | [crbnos/carbon](https://github.com/crbnos/carbon) | **AGPL-3.0** | 2,935 | 2026-12-28 | Manufacturing **ERP + MES + QMS** in one tree: quoting, MRP, inventory, shop floor, quality, logistics. The closest thing in this KB to "Odoo for discrete manufacturing" |
+| **BeikeShop** | [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | 🔴 **OSL-3.0** | 2,012 | 2026-12-25 | Laravel storefront: multi-language, multi-currency, plugin architecture |
+| **Foodsoft** | [foodcoops/foodsoft](https://github.com/foodcoops/foodsoft) | **AGPL-3.0** | 362 | 2026-12-27 | Non-profit food co-op: product catalogue, group ordering, accounting, member job scheduling |
+
+🔴 **BeikeShop's `OSL-3.0` is the licensing trap of this set, and it is the one a listicle will call
+"open source Laravel eCommerce" without qualification.** OSL-3.0 is the same family as **Magento's**
+licence, which this file already flags: its reciprocal obligation attaches on **external deployment**,
+not only on distribution. A client storefront built on BeikeShop and served to the public is an
+*external deployment*. **This is not an MIT storefront and must not be slotted in as one.**
+
+🔑 **Carbon is the genuinely useful arrival.** A retail or consumer-goods engagement that needs the
+*supply* side — made-to-order quoting, MRP, shop-floor quality — has had no permissive option in this
+file. Carbon is AGPL-3.0, which means: **deploy it as the client's own system, put an agent layer on top,
+do not link it into a product the client ships.** That is a normal and workable engagement shape, and it
+is the honest one.
+
+### 🔴 What the licence column does NOT tell you, measured on this tier
+
+[`formbricks/formbricks`](https://github.com/formbricks/formbricks) (13,458★) presents as **AGPL-3.0**.
+Its licence body's first three non-empty lines are **not a licence title at all** — they are a carve-out
+preamble: *"Copyright (c) 2024 Formbricks GmbH / Portions of this software are licensed as follows: /
+- All content that resides under the `apps/web/modules/ee` directory … is licensed under the license
+defined in `apps/web/modules/ee/LICENSE`."* **The AGPL title sits at non-empty line 7, below the
+carve-out.** 🔴 **The headline licence of an open-core platform is the licence of the part they gave
+away.** This is the population `p82-census-carveout` was built to study, and it is the same population
+that defeated pass 86's three-line classifier — **the carve-out that hides the terms also hides the
+title.**
+
+**Noise series #495.**

@@ -1,0 +1,129 @@
+file	rows	family_col	header
+code/p72-series-grants/boundary.tsv	99	3	Alpha-Park/genpark-screen-context,master,LICENSE,200,1071,e458a64aa1ad15e71f3f69ad02e67d7c
+code/p72-series-grants/grants.tsv	135	3	Alpha-Park/genpark-agentic-commerce-ucp-catalog-resolver-skill,main,LICENSE,200,1071,e458a64aa1ad15e71f3f69ad02e67d7c
+code/p72-series-grants/invisible.tsv	25	NONE	Enterprise-DNA-OS/trade-promotions-for-claude-code,UNREACHABLE
+code/p72-series-grants/onplane.tsv	24	NONE	Universal-Commerce-Protocol/ucp,main
+code/p72-series-grants/onplane_grants.tsv	24	3	Universal-Commerce-Protocol/samples,main,LICENSE,200,11358,3b83ef96387f14655fc854ddc3c6bd57
+code/p72-series-grants/pool.tsv	996	NONE	Alpha-Park/genpark-ambient-vision-anchor-skill,main,2026-09-27
+code/p72-series-grants/sample.tsv	99	NONE	Alpha-Park/genpark-ambient-vision-anchor-skill,main,2026-09-27
+code/p72-series-grants/series.tsv	135	NONE	Alpha-Park/genpark-agentic-commerce-sponsored-placement-router-skill,main,2026-11-17,MIT,0,12
+code/p73-ellipsis-class/branches.tsv	3291	NONE	Accio-org/CommerceAgentBench,main,1320,2026-08-29T04:23:49Z,Apache-2.0
+code/p73-ellipsis-class/grants12.tsv	1832	3	2488show/p4-cosmetics-eu,main,LICENSE,200,1077,425d8bf2aa984af1f77c247c806169a9
+code/p73-ellipsis-class/grants6.tsv	1832	2	2scraper/woolworths-scraper,LICENSE,200
+code/p73-ellipsis-class/grants_final.tsv	1832	NONE	0PN-lab/specs,main,LICENSE.md,200,4635,284a08bacfc52a6386aa0c5fb415c36b
+code/p73-ellipsis-class/probe_all.tsv	1832	NONE	0PN-lab/specs,main
+code/p73-ellipsis-class/reprobed.tsv	445	NONE	1YCxZ/Fake-review-generation,master,NONE-AT-12-CONFIRMED,404,0,-
+code/p73-ellipsis-class/species.tsv	49	NONE	slug,norm,species,evidence,markers
+code/p73-ellipsis-class/species_final.tsv	49	NONE	IABTechLab/AAMP,0,197,REFERRAL,will have the license in\s+its respective repository
+code/p73-ellipsis-class/symref.tsv	55	NONE	Anuj-P07/Pharmacovigilance-Data-Analysis-Reported-Adverse-Events-of-Metformin-HCL-in-the-EU-2022-to-24,UNREACHABLE,ls-remote-exit-128
+code/p74-covering-noun/classification.tsv	12	NONE	1020,473b6f26042d,1,agentcentral-to/agent-central-mcp,NOUN SWAP,software->metadata x9,72,27,MAJORITY
+code/p74-covering-noun/fetched.tsv	21	7	1020,56959050891f,695,MAJORITY,0xB10C/ofac-sanctioned-digital-currency-addresses,main,LICENSE,200,1063,98cfedcfde084a017ae35664be7a8f18
+code/p74-covering-noun/found_slugs.tsv	7	NONE	Universal-Commerce-Protocol/specs,-
+code/p74-covering-noun/found_verified.tsv	8	NONE	slug,exists,default_branch,lic_file,http,raw_b,norm_b,fingerprint,verdict
+code/p74-covering-noun/new_slugs.tsv	10	NONE	spurtcommerce/spurtcommerce,MIT
+code/p74-covering-noun/new_verified.tsv	11	NONE	slug,exists,default_branch,lic_file,http,raw_b,norm_b,fingerprint,verdict
+code/p74-covering-noun/residue.tsv	9	NONE	slug,branch,md_http,md_bytes,md_norm,md_fp,canonical_MIT
+code/p74-covering-noun/residue_slugs.tsv	8	NONE	QizhiSu/fcmsafety,main
+code/p74-covering-noun/sweep_new.tsv	10	NONE	0xNyk/awesome-agent-cortex,245,2026-12-27,CC0-1.0,Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, ev
+code/p74-covering-noun/sweep_raw.tsv	25	NONE	0xNyk/awesome-agent-cortex,245,2026-12-27,CC0-1.0,Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, ev
+code/p74-covering-noun/ucp_slugs.tsv	2	NONE	Shopify/ucp-cli,-
+code/p74-covering-noun/ucp_verified.tsv	3	NONE	slug,exists,default_branch,lic_file,http,raw_b,norm_b,fingerprint,verdict
+code/p74-covering-noun/workset.tsv	21	7	1020,56959050891f,695,MAJORITY,0xB10C/ofac-sanctioned-digital-currency-addresses,main,LICENSE,1063
+code/p75-year-residue/fetched.tsv	1418	NONE	slug,branch,path,http,bytes,md5_got,md5_stored,agree,norm_len_p73,fp_p73
+code/p75-year-residue/manifest.tsv	9	NONE	slug,branch,http,bytes,License_field
+code/p75-year-residue/new_verified.tsv	16	NONE	slug,badge,branch,exists,lic_path,lic_raw,lic_norm,lic_fp
+code/p75-year-residue/probe.tsv	11	NONE	slug,branch,census_norm,spelling,raw,norm,fp,verdict
+code/p75-year-residue/r_slugs.tsv	8	NONE	QizhiSu/fcmsafety,main
+code/p75-year-residue/renorm.tsv	1418	NONE	slug,branch,path,raw,orig_len,orig_fp,patch_len,patch_fp,verdict
+code/p75-year-residue/sweep_new.tsv	15	NONE	retail agent,ashishpatel26/500-AI-Agents-Projects,41499,MIT,2026-12-27,main,The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcas
+code/p75-year-residue/sweep_raw.tsv	40	NONE	retail agent,ashishpatel26/500-AI-Agents-Projects,41499,MIT,2026-12-27,main,The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcas
+code/p76-title-bound/conventions.tsv	92	NONE	slug,branch,kind,path,http,bytes
+code/p76-title-bound/manifest_agree.tsv	90	NONE	slug,branch,manifest,declared,grant_norm,grant_fp,verdict
+code/p76-title-bound/newverify.tsv	15	NONE	slug,exists,license_path,http,bytes
+code/p76-title-bound/recensus.tsv	1418	NONE	slug,branch,path,raw,orig_fp,orig_len,year_fp,year_len,title_fp,title_len,both_fp,both_len,stored_len,stored_fp,control
+code/p76-title-bound/sweep_raw.tsv	360	4	query,slug,stars,license,pushed,description
+code/p77-fingerprint-republish/newverify.tsv	13	NONE	slug,exists,branch,lic_path,lic_http,raw_bytes
+code/p77-fingerprint-republish/norm_final_v2.tsv	1417	NONE	0PN-lab/specs,main,LICENSE.md,4635,4480,559b9f4f8373,284a08bacfc52a6386aa0c5fb415c36b
+code/p77-fingerprint-republish/suffix_reuse.tsv	839	NONE	0PN-lab/specs,main,LICENSE-APACHE,404
+code/p77-fingerprint-republish/sweep_raw.tsv	1635	NONE	00xcyd/txn-agent,2,2026-12-22,MIT,Safety-first transaction layer for purchasing agents: deterministic policy gate, human approvals, idempotent c
+code/p78-suffixed-family/agent_candidates.tsv	123	NONE	0xnyk/awesome-agent-cortex,245,CC0-1.0,2026-12-27,Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluation, and c
+code/p78-suffixed-family/agent_candidates2.tsv	201	NONE	0xnyk/awesome-agent-cortex,245,CC0-1.0,2026-12-27,Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluat
+code/p78-suffixed-family/agent_candidates3.tsv	308	NONE	292040030/292040030,0,NONE,2026-12-23,零售/商超经营研究 · AI 落地实践 · 方法论与思维训练笔记（公开选材版）
+code/p78-suffixed-family/newly_found.tsv	8	3	Canner/WrenAI,main,LICENSE,LICENSE-APACHE-2.0
+code/p78-suffixed-family/probes.tsv	7089	NONE	0PN-lab/specs,main,LICENSE.md,LICENSE-APACHE,404
+code/p78-suffixed-family/verified_rows.tsv	27	5	cinderline/northcinder,1135,MIT,2026-08-22,LICENSE,1084,MIT License,Open-source MCP server for comparing products and asking the buyer before purchase.
+code/p79-meili-diff/cargo_probes.tsv	6	NONE	404,crates/meilisearch/src/routes/indexes/enterprise_editions/mod.rs
+code/p79-query-control/cand_u.tsv	127	NONE	01egP/pileorder,0,MIT,2026-12-23,Turn piles of images, PDFs or spreadsheet rows into structured, checked data wit
+code/p79-query-control/candidates.tsv	128	NONE	internet-court/internet-court-skill,7395,NOASSERTION,2026-12-25,The trust layer for agent-to-agent commerce — natural-language mandates, ERC-771
+code/p79-query-control/gated.tsv	281	NONE	internet-court/internet-court-skill,7395,NOASSERTION,2026-12-25,The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegate
+code/p79-query-control/gated_u.tsv	270	NONE	01egP/pileorder,0,MIT,2026-12-23,Turn piles of images, PDFs or spreadsheet rows into structured, checked data with AI: samp
+code/p79-verify/found.tsv	3	3	apache/ofbiz-framework,trunk,LICENSE,11906,Apache License
+code/p79-verify/medusa_cargo.tsv	2	NONE	200,packages/modules/rbac/package.json,@medusajs/rbac,SEE LICENSE IN LICENSE
+code/p79-verify/probes.tsv	27	3	apache/ofbiz-framework,trunk,LICENSE,200
+code/p79-verify/targets.tsv	13	NONE	TonyWang-hub/mcp-cn-commerce,main
+code/p79-verify/targets2.tsv	2	NONE	odoo/odoo,20.0
+code/p79-verify/targets3.tsv	2	NONE	frappe/erpnext,develop
+code/p79-verify/targets4.tsv	1	NONE	apache/ofbiz-framework,trunk
+code/p80-query/harvest.tsv	218	NONE	22230902mani/MANIHUB-Neural-Inventory-System,0,MIT,2026-12-24,AI-powered inventory management platform with chatbot integration, analytics dashboard, 
+code/p80-query/probes.tsv	167	2	openlup/openlup,LICENSE,200
+code/p80-query/prose_yield.tsv	-1	NONE	
+code/p80-query/verified.tsv	11	NONE	openlup/openlup,EXISTS,1,LICENSE=11400B:Apache License
+code/p80-query/verify.tsv	11	NONE	openlup/openlup,main
+code/p80-second-grant/entries.tsv	178	3	Blair2004/NexoPOS,master,LICENSE
+code/p80-second-grant/enum_status.tsv	24	NONE	Blair2004/NexoPOS,master,OK,3791,4
+code/p80-second-grant/fetched.tsv	28	2	open-mercato/open-mercato,LICENSE,1088,200,MIT License
+code/p80-second-grant/filtered.tsv	178	3	Blair2004/NexoPOS,master,LICENSE,ROOT
+code/p80-second-grant/meta.tsv	24	NONE	Blair2004/NexoPOS,master,1325,false,GPL-3.0,2026-12-28T01:13:27Z
+code/p80-second-grant/targets.tsv	28	3	open-mercato/open-mercato,main,LICENSE
+code/p81-extension-census/agpl_scan.tsv	164	2	AbianS/posandbox,LICENSE,35150,35150,0,0,GPL,GNU GENERAL PUBLIC LICENSE,
+code/p81-extension-census/agpl_v3.tsv	164	2	AbianS/posandbox,LICENSE,GPL,0,AGREE
+code/p81-extension-census/census_raw.tsv	600	NONE	Aaron-P/FakespotReviewChecker,master,20,.js,4
+code/p81-extension-census/covering_noun.tsv	40	NONE	Aaron-P__FakespotReviewChecker__LICENSE.md,software,software,9,9,CANONICAL
+code/p81-extension-census/covering_noun_v2.tsv	40	NONE	Aaron-P__FakespotReviewChecker__LICENSE.md,software,quoted,software,9,9,CANONICAL
+code/p81-extension-census/dominant.tsv	40	NONE	Aaron-P/FakespotReviewChecker,20,.js,4,66.7%,YES
+code/p81-extension-census/family.tsv	40	NONE	Aaron-P__FakespotReviewChecker__LICENSE.md,MIT,yes,6
+code/p81-extension-census/fetched.tsv	40	NONE	Aaron-P/FakespotReviewChecker,master,LICENSE.md,200,1104,f9f0c20a63a8,LEN-MATCH
+code/p81-extension-census/gnu_population.tsv	164	3	AbianS/posandbox,main,LICENSE,35150,eb24cf3d3933
+code/p81-extension-census/join.tsv	41	NONE	slug,grant_verdict,term,code_present,dominant_ext,cell
+code/p81-extension-census/population.tsv	40	NONE	Aaron-P/FakespotReviewChecker,master,LICENSE.md,1104,1042,f9f0c20a63a8
+code/p82-census-carveout/carveout.tsv	302	3	slug,path,family,net,canon,excess,n_terms,first_term,offset,in_excess_region
+code/p82-census-carveout/fetched.tsv	722	NONE	slug,path,status,bytes,md5_now,md5_spine,byte_identity
+code/p82-census-carveout/noassert_population.tsv	11	NONE	AMBRISH10/EV-HODDI
+code/p82-census-carveout/noassert_probe.tsv	12	NONE	slug,found_path,status,bytes,verdict
+code/p82-census-carveout/si_vs_dash.tsv	60	NONE	slug,path,status_sI,status_dashD,agree
+code/p82-census-carveout/testable_population.tsv	721	NONE	0PN-lab/specs,main,LICENSE.md,4635,4480,559b9f4f8373,284a08bacfc52a6386aa0c5fb415c36b
+code/p83-gated-surface/ident_results.tsv	8	NONE	slug,status,bytes,tarball_root,paths
+code/p83-gated-surface/verified_rows.tsv	10	NONE	slug,ref,path,status,bytes,title
+code/p84-two-ref/clauses.tsv	12	NONE	slug,bytes,permission_grant,sublicense,sell,notice_clause,AS_IS,no_liability,appended_tail
+code/p84-two-ref/existence.tsv	16	NONE	  OK   9daa383b  sierra-research/tau2-bench
+code/p84-two-ref/novelty.tsv	32	NONE	region,token,prior_hits,verdict
+code/p84-two-ref/tokens.tsv	31	NONE	North America,Great American Artificial Intelligence Act
+code/p84-two-ref/tokens_cand.tsv	14	NONE	Global,omnimux-ai/omnimux-client
+code/p84-two-ref/verified_rows.tsv	15	NONE	slug,lic_file,http,bytes,first_clause_title
+code/p85-submodules/clauses85.tsv	25	4	slug,spelling,bytes,family,grant,sublicense,sell,notice,as_is,liability,clauses6
+code/p85-submodules/gitmodules.tsv	1146	NONE	slug,status,bytes,submodules,first_path
+code/p85-submodules/novelty85.tsv	28	NONE	control OK: 'Rewiring retail in Europe' found in corpus
+code/p85-submodules/novelty85b.tsv	16	NONE	control OK: 'Rewiring retail in Europe' found in corpus
+code/p85-submodules/qmark_reread.tsv	5	5	slug,spelling,status,bytes,family
+code/p85-submodules/qmark_reread_corrected.tsv	5	5	slug,spelling,status,bytes,family
+code/p86-submodule-grants/bearer_grants.tsv	29	5	slug,spelling,status,bytes,family
+code/p86-submodule-grants/bearers.tsv	28	NONE	A28-2001/larkhaven-agent-go-live-gate,1
+code/p86-submodule-grants/census86.tsv	157	5	slug,spelling,status,bytes,family
+code/p86-submodule-grants/counts.tsv	136	NONE	99,COPYING
+code/p86-submodule-grants/divergence.tsv	130	2	bearer,bearer_family,submodule,sub_family,verdict
+code/p86-submodule-grants/divergence86.tsv	130	2	bearer,bearer_family,submodule,sub_family,verdict
+code/p86-submodule-grants/edge.tsv	129	NONE	A28-2001/larkhaven-agent-go-live-gate,sierra-research/tau2-bench
+code/p86-submodule-grants/existence.tsv	16	NONE	slug,exists,refs
+code/p86-submodule-grants/fam.tsv	156	NONE	A28-2001/larkhaven-agent-go-live-gate,MIT
+code/p86-submodule-grants/qmark86.tsv	5	5	slug,spelling,status,bytes,family
+code/p86-submodule-grants/readme_grants.tsv	4	NONE	slug,readme,grant_prose
+code/p86-submodule-grants/reread41.tsv	15	5	slug,spelling,status,bytes,family
+code/p86-submodule-grants/stanzas.tsv	132	NONE	bearer,stanza_name,url_raw,slug
+code/p86-submodule-grants/stanzas2.tsv	133	NONE	bearer,stanza_name,url_raw,slug,resolution
+code/p86-submodule-grants/submodule_grants.tsv	128	5	slug,spelling,status,bytes,family
+code/p86-submodule-grants/unknown_reread.tsv	21	5	slug,spelling,status,bytes,family
+code/p87-build-coupling/fetched.tsv	11	NONE	snowplow/snowplow,build.sbt,404,0
+code/p87-build-coupling/paths87.tsv	14	NONE	snowplow-incubator/snowplow-bigquery-loader,4-storage/loaders/bigquery
+code/p87-build-coupling/slug_path.tsv	38	NONE	snowplow-incubator/snowplow-bigquery-loader,4-storage/loaders/bigquery
+code/p87-build-coupling/stanza_pairs.tsv	38	NONE	1-trackers/javascript,https://github.com/snowplow/snowplow-javascript-tracker
+code/p87-tsv-repair/tsv_inventory.tsv	127	NONE	file,rows,family_col,header

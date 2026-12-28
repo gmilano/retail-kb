@@ -6353,3 +6353,60 @@ hold**. The two candidates it did return —
 (**103** prior occurrences) and the Agentic Commerce Protocol (**23**) — are **already in this file**.
 General-purpose roundups (OpenHands, DeerFlow, LangChain, CrewAI) are not retail agents and are not
 added as such. 🔴 **Written down as a nil rather than padded.** **Noise series #483.**
+
+---
+
+## Pass 87 (2026-12-28) — the agent tier re-read from bytes this KB already owned, and a nil recorded for the third time
+
+**[unit = agents; denominator = the tokens the mandated agent query returns, each counted by `grep -c`
+over the eight content files before any novelty claim]**
+
+### The mandated agent query, recorded as a researched nil for a THIRD consecutive pass
+
+`top open source AI agents retail 2026 github MIT` returned **no retail-specific agent this KB does not
+already hold.** The result set is a general-purpose agent roundup — OpenHands, Hermes Agent, DeerFlow,
+LangChain, CrewAI, Browser-Use — and **a general-purpose agent is not a retail agent.** The single
+retail token returned, [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce),
+is held at **103+** prior occurrences (pass 86's count). 🔴 **Written down as a nil rather than padded,
+for the third pass running. Three consecutive nils is itself the finding: this query is exhausted as a
+source of retail agents, and a fourth run of it should be budgeted as a control, not as research.**
+
+🔴 **The roundups contradict each other on the only quantity they publish.** The same query on the same
+day returned Hermes Agent at **180,000** and **205k** stars, OpenHands at **89,000** and **86.9k**.
+**A star count from a listicle is not a measurement.** Every figure in the table below comes from
+`gh api search/repositories` — measured this pass, point-in-time, not carried forward.
+
+### 🟢 Nine agent-adjacent and vertical rows whose licence was corrected from committed bytes
+
+`compose/code/p87-tsv-repair/classify6.sh` re-read **376 licence bodies already committed to this
+repository** and resolved **18 that every prior classifier in this KB returned as `UNKNOWN`** — with
+**zero network calls for the licence itself**. Nine carry a real `owner/repo` slug. All nine were
+verified to resolve (`git ls-remote`) and enriched (`gh api search/repositories`) before publication.
+
+| Agent / tool | Repo | Licence (**read**) | ★ | Last push | Retail relevance |
+|---|---|---|---|---|---|
+| Formbricks | [formbricks/formbricks](https://github.com/formbricks/formbricks) | **AGPL-3.0** + `apps/web/modules/ee` carve-out | 13,458 | 2026-12-28 | Survey / CX feedback capture — the data source an insight agent sits on |
+| Carbon | [crbnos/carbon](https://github.com/crbnos/carbon) | **AGPL-3.0** | 2,935 | 2026-12-28 | Manufacturing ERP + MES + QMS: quoting, MRP, inventory, shop floor |
+| BeikeShop | [beikeshop/beikeshop](https://github.com/beikeshop/beikeshop) | **OSL-3.0** | 2,012 | 2026-12-25 | Laravel eCommerce platform, multi-language / multi-currency |
+| Foodsoft | [foodcoops/foodsoft](https://github.com/foodcoops/foodsoft) | **AGPL-3.0** | 362 | 2026-12-27 | Food co-op catalogue, ordering, accounting, job scheduling |
+| TextileDefectDetection | [weningerleon/TextileDefectDetection](https://github.com/weningerleon/TextileDefectDetection) | **AGPL-3.0** | 74 | **2020-08-13** | Fabric defect detection by yarn tracking — **6 years unmaintained** |
+| SCOURGE | [nickles-lee/hkg_SCOURGE](https://github.com/nickles-lee/hkg_SCOURGE) | **AGPL-3.0** | 71 | 2026-12-26 | Gen5W head-unit rooting runbook — adjacent, not retail |
+| brazil-law | [lexifina/brazil-law](https://github.com/lexifina/brazil-law) | **Public domain** | 43 | 2026-12-19 | Brazilian law history, one commit per law in force — **LATAM regulatory corpus** |
+| USEEIO API | [USEPA/USEEIO_API](https://github.com/USEPA/USEEIO_API) | **Public domain** (US Gov) | 13 | 2026-06-24 | Environmentally-extended input-output data — **repo declares itself DEPRECATED** |
+| plotline | [afkzonagroup/plotline](https://github.com/afkzonagroup/plotline) | **AGPL-3.0** | 0 | 2026-12-13 | **EUDR** (Reg. (EU) 2023/1115 Art. 9(1)(d)) plot-geolocation validation |
+
+🔴 **Seven of nine are AGPL-3.0 or OSL-3.0.** None of them is a "build it into the client's product"
+candidate. They are internal tools, self-hosted deployments the client owns, or references to read.
+**The star column is not the risk column** — the 13,458★ row is the one with a carve-out directory the
+AGPL headline does not cover.
+
+### Three rows deliberately NOT published
+
+Three further Apache-2.0 readings came from files named `NOTICE`
+(`bailinghub/bailinghub`, `lien0219/trademind-ai`, `ronnikc/agent-os-protocol`). **An Apache `NOTICE` is
+the attribution appendix a grant requires, not the grant.** Excluded. Five further "slugs" were artefacts
+of this pass's own filename→slug parser resolving sub-path licence files
+(`medusajs/medusa__packages_modules_rbac_LICENSE` and four like it) into repository names — **caught by
+reading the rows before writing them** (`87-D4`). 🔴 **An artefact row is worse than no row.**
+
+**Noise series #491.**

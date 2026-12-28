@@ -13424,3 +13424,194 @@ content, not code** → Fleetbase for delivery.
 a GPL-3.0 one and **removes fifteen restricted grants and one non-commercial package from the tree.**
 For a self-hosted EU deployment under the Article 50 regime, **the GPL row is the lower-risk row** — and
 that sentence is only sayable because the submodules were read.
+
+---
+
+## Pattern P87-1 — "The window was never the knob"
+
+**Problem.** Three consecutive passes tried to classify a licence body by choosing how many lines count
+as its "title block", and each width failed in the opposite direction from the last.
+
+**Why widening and narrowing both lose.** GPL-2.0's preamble **recommends the LGPL by name** at
+non-empty line 15 — *"If this is what you want to do, use the GNU Lesser General Public License
+instead."* Any window ≥ 15 lines reads every GPL-2.0 body as LGPL (pass 85, 24 lines). Shrink the window
+to exclude it and you exclude the **6 bodies in this KB's own corpus whose title sits at non-empty lines
+4, 4, 4, 5, 7 and 11**, behind a project name, a copyright line, a C comment banner or a carve-out
+preamble (pass 86, 3 lines).
+
+**The recipe.**
+```bash
+# A TITLE LINE is a SHORT line that NAMES a licence and GRANTS nothing.
+NOTTITLE='(use the|instead|licen[cs]ed under|under the terms of|you may|permit|consider|except in compliance|copy of the)'
+grep -v '^[[:space:]]*$' "$BODY" | head -24 \
+  | awk 'length($0)<=80' \
+  | grep -ivE "$NOTTITLE" \
+  | grep -iE 'licen[cs]e|attribution|public domain|unencumbered'
+```
+**Why it is immune at any width.** GPL-2.0's recommendation is *long* **and** contains *"use the"* and
+*"instead"*. It fails the length test and the verb test **simultaneously**, so no choice of window can
+admit it. The knob was never the window — it was **what a title line is**.
+
+**Measured.** `compose/code/p87-tsv-repair/classify6.sh` over **376 committed bodies**: `UNKNOWN`
+**62 → 44 (−29.0 %)**, 18 resolved, 16/16 fixture assertions across four named traps.
+
+---
+
+## Pattern P87-2 — "A licence body comes in two shapes, and only one of them has a title"
+
+**Problem.** A title-anchored classifier is a net regression (62 → **89** `UNKNOWN`) because it refuses
+to classify bodies that have no title line — and a large share of real grant files have none.
+
+**The two shapes, named.**
+
+| Shape | Example first line | Has a title line? |
+|---|---|---|
+| **FULL TEXT** | `                 Apache License` | yes |
+| **NOTICE / HEADER** | `Licensed under the Apache License, Version 2.0 (the "License");` | **no** |
+
+A title rule is **right** to refuse shape 2 a title and **wrong** to return `UNKNOWN` for it: shape 2 is
+a perfectly valid grant statement.
+
+**The recipe — two rules in order, never one.**
+```bash
+TITLE=$(... as in P87-1 ...)                    # shape 1
+GRANT_RE='(licen[cs]ed under|under the terms of|is licen[cs]ed under|released under|distributed under|released into)'
+GRANT=$(grep -iE "$GRANT_RE" <(head -24 ...))   # shape 2, only reached if TITLE is empty
+```
+**The ordering is load-bearing:** GPL-2.0's *"use the GNU Lesser GPL instead"* grants nothing, so it can
+never satisfy `GRANT_RE` either. **Both rules are independently immune to the trap that started this.**
+
+🔴 **And a NOTICE is still not a grant.** Three Apache-2.0 readings this pass came from files literally
+named `NOTICE` (`bailinghub/bailinghub`, `lien0219/trademind-ai`, `ronnikc/agent-os-protocol`). An Apache
+`NOTICE` is the **attribution appendix the grant requires**, not the grant. **Classify it, then refuse to
+publish it as a licence.**
+
+---
+
+## Pattern P87-3 — "Detect a column by its values, never by its header"
+
+**Problem.** This pass's first TSV audit reported **1,563** family disagreements across 26 files. The
+real figure is **137**. The 11.4× overstatement came from one line: the family-column detector matched
+header names (`^(family|sub_family|licen[cs]e|lic|fam)$`), and **a column named `license` holds a
+filename**.
+
+**The tell.** Decompose the number before writing it down. The top categories were
+`LICENSE -> GPL` (309), `LICENSE -> AGPL` (247), `LICENSE.md -> GPL` (40), `license.txt -> GPL` (22) —
+**a filename on the left of every arrow.**
+
+**The recipe.**
+```bash
+VOCAB='^(AGPL|GPL|LGPL|MPL|MIT|BSD|ISC|Apache-2\.0|CC|ODbL|OSL|BUSL|SSPL|ELASTIC|PUBLIC_DOMAIN|POINTER|UNKNOWN|NO_GRANT_FILE|NONE)'
+# a column is a FAMILY column iff >= 80% of its non-empty values are in the classifier's own vocabulary
+hit=$(awk -F'\t' -v c=$c 'NR>1 && $c!="" && $c!="-" && toupper($c) ~ v{n++} END{print n+0}' v="$VOCAB" "$f")
+[ $(( hit * 100 / tot )) -ge 80 ] && echo "family column"
+```
+**Generalisation.** A schema inferred from names is a guess; a schema inferred from values is a
+measurement. **The same rule retires `87-D1` and the whole class of "my probe found a huge number"
+results that this KB keeps having to walk back.**
+
+---
+
+## Pattern P87-4 — "A selection-effect test is cheaper than the census it replaces, and answers the question the census was asked"
+
+**Problem.** Pass 86 re-probed a **selected** 16-slug set at 45 spellings and found **11 false "no grant"
+readings (68.75 %)**, then nominated re-probing **all 1,146** published slugs — roughly **51,570 fetches**.
+
+**The cheaper question.** The nomination's real worry is *"how much of the published tier is wrong?"*
+That is answered by probing an **unselected** sample, not an exhaustive one.
+
+**The recipe.**
+```bash
+# unselected: every slug whose PUBLISHED cell is ? or NONE, in file order, no cherry-picking
+grep -rhoE '\| \[[^]]+\]\(https://github\.com/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)\) \| (\?|NONE) \|' \
+  agents/top.md repos/foundations.md agents/trending.md repos/trending.md verticals/solutions.md \
+  | grep -oE 'github\.com/\S+' | sed 's|github.com/||' | sort -u > qmark_tier.txt
+```
+**Measured, 10 slugs × 45 spellings = 450 fetches:** **1 of 10** yields a grant file at all
+(`woocommerce/woocommerce` → `license.txt`, which is **inside** the 26-spelling list), and therefore
+**0 of 10 yield a grant at a spelling outside the 26-list.**
+
+🔑 **Pass 86's 68.75 % was a selection artefact.** On an unselected sample the rate is **0–10 %**, not
+69 %. **The published tier is not majority-wrong, and the 51,570-fetch census is not needed to know
+that.** 450 fetches retired a nomination that asked for 115× more.
+
+---
+
+## Pattern P87-5 — "Read the README even when the grant sweep returns something"
+
+**Problem.** Pass 86's rule was *"read the README when the file sweep returns nothing"* (`86-D5`). That
+rule is too weak: **a present, valid, correctly-classified grant file can still be the wrong answer.**
+
+**The case.** [`snowplow/snowplow`](https://github.com/snowplow/snowplow) @ HEAD:
+
+| Artefact | Says |
+|---|---|
+| `LICENSE` (11,359 B) | unmodified **Apache-2.0**, `Copyright 2012-2022 Snowplow Analytics Ltd.` |
+| `README.md` line 5 | *"As of January 8, 2024, Snowplow introduced the Snowplow Limited Use License Agreement…"* |
+| `README.md` § Copyright and license | `Copyright 2012-2026` — *"components are licensed differently depending on their purpose"* |
+
+**The grant file classifies perfectly and is four years stale.**
+
+**The recipe — a two-line staleness detector that no pass has ever run.**
+```bash
+ly=$(curl -s -L "https://raw.githubusercontent.com/$SLUG/HEAD/LICENSE"   | grep -oE 'Copyright [0-9]{4}(-[0-9]{4})?' | grep -oE '[0-9]{4}' | sort -n | tail -1)
+ry=$(curl -s -L "https://raw.githubusercontent.com/$SLUG/HEAD/README.md" | grep -oE 'Copyright \(c\)? ?[0-9]{4}(-[0-9]{4})?' | grep -oE '[0-9]{4}' | sort -n | tail -1)
+[ -n "$ly" ] && [ -n "$ry" ] && [ "$ry" -gt "$ly" ] && echo "STALE GRANT: license=$ly readme=$ry"
+```
+**One `grep` each, and it flags the tree without reading a clause.** => `87-G2`.
+
+---
+
+## Pattern P87-6 — "A dead fetch channel is not a dead search channel"
+
+**Problem.** For **49 passes** this KB recorded *"`WebFetch` unavailable for every non-GitHub host"* and
+treated questions needing an outside source as **unanswerable**, parking them as gaps. `86-G2` — the
+outcome of Brazil's PL 2338 vote of 21 Dec 2026 — was filed as *"the channel that could settle it has
+been dead for 49 passes."*
+
+**It was settled by one extended search.** Urgency approved **16 Dec 2026, 298–154–2**; the floor vote
+**postponed to early February 2027** by Chamber President **Hugo Motta** on **21 Dec 2026**; rapporteur
+**Aguinaldo Ribeiro** to issue a revised report; **if amended, the bill returns to the Senate.**
+
+**The distinction, recorded precisely.** `WebFetch` fails with **`getaddrinfo ENOTFOUND`** — the host is
+outside the session's allowed network domains. **That blocks retrieving a named page. It does not block
+search, whose results arrive as snippets through a channel that works.**
+
+**The recipe.** Before parking a gap as unanswerable, state **which of the two channels was tried**:
+1. `WebFetch <url>` → if `ENOTFOUND`, the **page** is unreachable.
+2. `WebSearch mode=extended` → snippets may still carry the answer, with dates and numbers.
+3. Record the answer as **snippet-sourced and non-primary**, which is what it is — **and not as a gap**,
+   which is what it is not.
+
+🔴 **Cost of not having this pattern: one standing gap carried for 49 passes, closable in a single query.**
+
+---
+
+## Pattern P87-7 — "The retail agentic-commerce engagement, with the build/buy answer attached per region"
+
+**The stack, with every licence read rather than inferred, and the regional caveat that changes the
+answer.**
+
+| Layer | Repo | Licence (**read**) | Where it is safe |
+|---|---|---|---|
+| Behavioural data | [`snowplow/snowplow`](https://github.com/snowplow/snowplow) components | 🔴 **`SNOWPLOW_LUL`** (15 of 15 restricted submodules); `dbt-snowplow-utils` **non-commercial**. The superproject's own `LICENSE` is Apache-2.0 and **describes only the table of contents** | Client-owned analytics only. **Not** in a shipped product, **not** in a competitive offering |
+| Commerce protocol | [`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | Apache-2.0 | Anywhere. **12 stars gained / 64 merged PRs, 25 Oct–16 Dec 2026** — read it as sample code, not a dependency |
+| ERP / supply side | [`crbnos/carbon`](https://github.com/crbnos/carbon) (2,935★) | **AGPL-3.0** | Self-hosted, client-owned. ✅ EMEA / North America. 🔴 **Poor fit for APAC's embedded multi-tenant pattern** |
+| Storefront | [`beikeshop/beikeshop`](https://github.com/beikeshop/beikeshop) (2,012★) | 🔴 **OSL-3.0** | **Reciprocity attaches on external deployment, not only distribution.** A public client storefront *is* external deployment |
+| Feedback / CX | [`formbricks/formbricks`](https://github.com/formbricks/formbricks) (13,458★) | **AGPL-3.0** + `apps/web/modules/ee` carve-out | Self-hosted. **The AGPL headline does not cover the `ee/` directory** |
+| EU supply-chain compliance | [`afkzonagroup/plotline`](https://github.com/afkzonagroup/plotline) (0★) | **AGPL-3.0** | **EMEA**: EUDR Reg. (EU) 2023/1115 Art. 9(1)(d) |
+| LATAM regulatory corpus | [`lexifina/brazil-law`](https://github.com/lexifina/brazil-law) (43★) | **Public domain** | Anywhere, no licence question. Pairs with PL 2338's **Feb 2027** vote |
+
+**How to wire it.** Snowplow components emit the behavioural stream into the client's own warehouse →
+`Retail-Agentic-Commerce` supplies the checkout-negotiation protocol surface the agent speaks → Carbon
+holds quoting/MRP/inventory as the system of record the agent reads and writes → BeikeShop or an existing
+storefront renders → Formbricks captures the post-purchase signal that retrains ranking → `plotline` gates
+EUDR-exposed SKUs before they are listed (EMEA) → `brazil-law` versions the statutory text the compliance
+agent cites (LATAM).
+
+🔑 **The single most important line in this pattern:** **five of the seven layers are AGPL, OSL or a
+source-available licence.** This stack is a **client-owned deployment** that a studio builds, operates and
+hands over. **It is not a product a studio can ship.** Any engagement scoped as the latter on this stack
+is mis-scoped, and the licence files — not the README badges — are where that is written down.
+
+**Noise series #498.**

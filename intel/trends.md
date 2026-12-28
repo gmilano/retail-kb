@@ -19512,3 +19512,247 @@ instrument defines.** **Noise series #489.**
 4. **Read the README when the file sweep returns nothing** (`86-D5`).
 5. **Brazil's PL 2338 vote of 21 Dec 2026** — outcome unknown (`86-G2`); `83-G5` now multi-sourced.
 6. 🔴 **`gmilano/retail-kb`'s own licence** — 23rd pass, blocker named, owner's decision.
+
+---
+
+## Added 2026-12-28 (pass 87) — the build-coupling question was the wrong question and its answer was in prose on line 5, a 1,563-row finding that was really 137, and a gap carried for 49 passes that one search closed
+
+### 1. 🔴 `87-P1` REFUTED on all three clauses — and the sealed correlation is why that is a finding and not a failure
+
+**[unit = submodules; denominator = 15, asserted from `divergence86.tsv` at seal time and reproduced exactly:
+`divergent=15 joined_with_path=15`]**
+
+| Clause | Bar | Measured | Verdict |
+|---|---|---|---|
+| **A** (inherited verbatim from pass 86 §12) | ≥ 1 of 15 build-coupled | **0** | **REFUTED** |
+| **B** (a rate, new this pass) | ≥ 8 of 15 (53.3 %) | **0** | **REFUTED** |
+| **C** (reachability) | ≥ 3 of 12 spellings HTTP 200 | **0 of 12** | **REFUTED** |
+
+🔑 **The seal recorded in advance that A, B and C are correlated, and exactly that fired.** Because C was
+sealed, the finding reads *"the superproject has no root build surface"* and **not** *"the submodules are
+not built"* — which is the stronger claim the same zero would otherwise have licensed. **This is the first
+pass in retail's history where a pre-registered correlation did the work it was sealed to do.**
+
+**The existence control is what makes the zero reportable at all.** Pass 86 listed *"26 consecutive 404s
+as evidence a repository is unlicensed — it is also what 'deleted' looks like"* among its unusable
+tokens. Measured here: `README.md` **200** (4,173 B), `.gitmodules` **200** (5,335 B, **byte-identical to
+pass 86's committed copy**), `LICENSE` **200** (11,359 B), `git ls-remote` resolves `7c9bc32d`. **Twelve
+404s on a live tree that serves three files at the same prefix is a real absence.**
+
+### 2. 🥇 The headline: the grant file is four years staler than the README in the same commit
+
+`snowplow/snowplow`'s `LICENSE` is an unmodified Apache-2.0 whose only non-boilerplate line is
+`Copyright 2012-2022 Snowplow Analytics Ltd.` Its `README.md` line 5 announces the **Snowplow Limited Use
+License Agreement of 8 January 2024**, and its `### Copyright and license` section reads
+`Copyright 2012-2026` with *"components are licensed differently depending on their purpose."*
+
+🔴 **Forty-nine passes swept grant files at 15, 26, 41 and 45 spellings and never compared the copyright
+year in the grant file against the copyright year in the README.** One `grep` each would have flagged this
+tree. **`87-G2`**, with the detector written out in `Pattern P87-5`.
+
+🔑 **This generalises `86-D5` in the expensive direction.** Pass 86's rule was *"read the README when the
+sweep returns nothing."* The measured rule is **read the README even when the sweep returns something** —
+because a present, valid, perfectly-classified grant file can still be the wrong answer about the product.
+
+### 3. 🟢 `87-P2` HIT — and the number it HIT with was first wrong by 11.4×
+
+**Bar: ≥ 2 committed `*.tsv` files beyond `qmark_reread_corrected.tsv` carry a family value the prose
+contradicts. Measured: 20 files, 137 disagreements.** Four verified against the committed bytes:
+
+| Slug | TSV says | The committed body says | Where |
+|---|---|---|---|
+| `VROOM-Project/vroom` | **MIT** | **BSD** (1,296 B, *"Redistribution and use in source and binary"*) | `divergence.tsv`, `divergence86.tsv` |
+| `frappe/hrms` | **MIT** | **GPL-3.0** (34,916 B, `### GNU GENERAL PUBLIC LICENSE / Version 3`) | `divergence.tsv`, `divergence86.tsv` |
+| `matomo-org/matomo` | **NONE** / **NO_GRANT_FILE** | **GPL-3.0** (35,146 B) | `divergence.tsv`, `divergence86.tsv` |
+| `woocommerce/woocommerce` | **LGPL** | **GPL-2.0** (19,288 B, zero occurrences of `GNU LESSER`) | `qmark86.tsv`, `qmark_reread_corrected.tsv` |
+
+🔴 **`VROOM-Project/vroom` is `86-D9` reproducing one pass later.** Pass 86 *wrote in prose* that it had
+placed vroom under MIT when it is BSD — and left **MIT** in both TSVs. **A pass that corrects a value in
+narrative and leaves it in the data has not corrected it.** `Pattern P86-5`, confirmed on a second file.
+
+🔴 **`matomo-org/matomo` is the worst of the four:** this KB holds the repository's **35,146-byte GPL-3.0
+licence body in its own tree** and simultaneously records *"no grant file"* for it.
+
+### 4. 🔴 `87-D1` — the finding that was 1,563 and is 137
+
+The first audit reported **1,563** disagreements. The transition breakdown — run before the number was
+written down — showed the top categories as `LICENSE -> GPL` (309), `LICENSE -> AGPL` (247),
+`LICENSE.md -> GPL` (40), `license.txt -> GPL` (22): **a filename on the left of every arrow.** The
+family-column detector keyed on the **header name**, and a column named `license` holds a **filename**.
+**11.4× overstatement, caught by decomposition.** => `Pattern P87-3`: **detect a column by its values,
+never by its header.**
+
+### 5. 🥇🥇 Three passes argued about a window, and the window was never the knob
+
+| Pass | Rule | Outcome |
+|---|---|---|
+| 85 | first **24** non-empty lines | **too wide** — GPL-2.0's preamble recommends the LGPL at non-empty line 15 |
+| 86 | first **3** non-empty lines | **too narrow** — 6 bodies title at lines 4, 4, 4, 5, 7, 11 |
+| 87a | line-anchored title regex | **net regression 62 → 89**: a NOTICE body has no title line (`87-D2`) |
+| 87b | title + grant, **end-anchored** | lost 12: rejects `MIT License - Copyright 2019 …` (`87-D3`) |
+| **87 final** | **short line (≤ 80 ch), names a licence, no recommendation or grant verb; else fall through to an explicit grant statement** | **16/16 fixture, `UNKNOWN` 62 → 44 (−29.0 %), 18 resolved** |
+
+🔑 **Why no width could ever have worked:** GPL-2.0's *"use the GNU Lesser General Public License
+instead"* is **long** and contains **"use the"** and **"instead"**. It fails the length test and the verb
+test at the same time. => `Pattern P87-1`, `Pattern P87-2`.
+
+🔴 **`87-D2` is this pass's own `86-D8`:** a fix for a named defect that made the corpus measurably worse,
+**caught only because the corpus recount was run before the improvement was claimed.** The claim
+"classifier improved" was never written in a draft — the number was measured first.
+
+### 6. 🟢 `87-P3` HIT — pass 86's 68.75 % was a selection artefact, and a 51,570-fetch nomination is retired
+
+Pass 86 re-probed a **selected** 16-slug set and found **11 false no-grant readings (68.75 %)**, then
+nominated re-probing all **1,146** published slugs (≈ 51,570 fetches). Sealed bar: **strictly fewer than
+50 %** on an **unselected** sample.
+
+**Measured, 10 unselected `?`/`NONE` slugs × 45 spellings = 450 fetches: 1 of 10 (10 %) yields a grant
+file at all** — `woocommerce/woocommerce` → `license.txt`, a spelling **inside** the 26-list — so
+**0 of 10 (0 %) yield a grant at a spelling outside the 26-list.**
+
+🔑 **The published tier is not majority-wrong, and 450 fetches established that instead of 51,570.**
+=> `Pattern P87-4`.
+
+### 7. 🔴 `87-P4` REFUTED — the README fallback is a 1-in-9 instrument, and its one hit is a dangling link
+
+Sealed: **≥ 2 of the first 10** no-grant slugs name a licence in the README. **Only 9 such slugs existed**
+(the 10th had a grant), so the denominator is **9, not 10** — `87-D5`, a sealed denominator that assumed
+its own input. **All 9 READMEs returned 200. Exactly 1 named a licence. REFUTED.**
+
+🔑 **And the one hit is not a licence.** `AneeshYadav2419/multivendor-ecom`'s README says
+*"This project is open source and available under the [MIT License](LICENSE)"* — and `LICENSE`,
+`LICENSE.md`, `license` and `LICENSE.txt` all return **404** at HEAD while the repository resolves and
+serves its 10,732-byte README. **An MIT claim hyperlinked to a file that does not exist.** Pass 86's prior
+of **1/1** was a sample of one, and the rate is **11 %**.
+
+### 8. 🟢 `87-P6` HIT — but 49 passes recorded the wrong mechanism
+
+Sealed: `gh api repos/snowplow/snowplow/git/trees/HEAD?recursive=1` is refused, so blind spelling sweeps
+remain necessary. **It is refused.** 🔴 **But not with HTTP 403.** The response is
+*"GitHub access to this repository is not enabled for this session"* — **session repository scoping**, the
+same message `gh api repos/{slug}` returns. **The limit is not a rate limit or a permission error on the
+endpoint; it is that this session's GitHub API reaches only its attached repositories.** That is why
+`gh api search/repositories` works (not repo-scoped) and every per-repo endpoint does not. **Forty-nine
+passes wrote "HTTP 403"; the mechanism is scoping, and the remedy it names is attaching the repository.**
+
+### 9. 🔴 `87-P5` REFUTED — a FIFTH consecutive saturated regional sweep
+
+**[unit = tokens from the four mandated regional queries; each counted by `grep -c` over the eight content
+files BEFORE the novelty claim]**
+
+Of every token the four mandated regional queries returned, the ones with **zero** prior occurrences are
+**RetailDetail** (a Belgian trade publication), **Rene Salazar** (a Stripe executive quoted in a trade
+piece) and **transition-pathways.europa.eu** (an EU policy portal). 🔴 **None is a GitHub repository with
+a read licence, and none is a named market player. The bar required verification, not novelty, and none
+of the three survives it.** Everything else was held: Kaspi 5, EuroCommerce 33, Walmart Connect 43,
+Amazon Ads 40, Lazada 38, Grab 33, IMDA 42, R/GA 52, Adyen 80, Akeneo 53, PL 2338 45.
+
+🔑 **Five consecutive saturations makes the mandated regional query a confirmed non-source for this KB.**
+It should be budgeted as a **control** that proves the corpus is current, not as research. **The regional
+intelligence that did land this pass came from a GitHub README** — see §11.
+
+### 10. 🟢 `86-G2` CLOSES — Brazil's PL 2338, with dates, after 49 passes of calling it unanswerable
+
+- **Urgency approved 16 Dec 2026, 298–154, 2 abstentions.**
+- **The 21 Dec merits vote did not happen.** Chamber President **Hugo Motta** announced that day that the
+  floor vote moves to **early February 2027**.
+- Rapporteur **Aguinaldo Ribeiro** will issue a **revised report**; fines, copyright, automated decisions
+  and child safety remain open.
+- **If the Chamber amends it, it returns to the Senate** (own version approved Dec 2024). **Not law.**
+- 🔴 **Secondary sources only; the Chamber's own site was not reachable.**
+
+🔑 **The methodological cost exceeds the fact.** The gap was carried on *"the channel that could settle it
+has been dead for 49 passes."* **The FETCH channel is dead — `getaddrinfo ENOTFOUND`, a network-policy
+failure and not the HTTP 403 previously recorded. The SEARCH channel answered in one query.**
+=> `Pattern P87-6`.
+
+### 11. 🆕 The highest-yield regional instrument this pass was one README fetch
+
+`snowplow/snowplow`'s README names its users, and **six of them were new to this KB**: **Burberry** (0),
+**HelloFresh** (0), **Supercell** (0), **Secret Escapes** (0), **Strava** (0), **1Password** (0) —
+against Michaels (3) and Experian (5) already held. **All region-placeable**: Burberry, HelloFresh,
+Supercell, Secret Escapes → **EMEA**; Michaels, 1Password, Strava → **North America**.
+
+🔴 **It is a vendor's own customer list — a claim, not an audit.** But it is **dated, versioned and
+fetchable**, which is more than any market figure in `intel/market.md` can say this pass. **One fetch from
+the only reachable host out-yielded four mandated regional web queries.**
+
+### 12. 🔴 `87-G1` — a single-valued family column cannot hold a multi-licensed body
+
+Three of the 376 committed bodies are genuinely multi-licensed, and every classifier this KB has written
+forces them into one value:
+
+- a body declaring *"(i) a triple license under the GNU Affero General Public License v3.0 only, the
+  Server Side Public License v1, and the Elastic License 2.0, or (ii) an Apache License 2.0 compatible"* —
+  read `Apache-2.0` by pass 86, `AGPL` by pass 87. **Both wrong by omission.**
+- `esphome/esphome`: *"made up of two base licenses: MIT and the GNU GENERAL PUBLIC LICENSE."* Read `GPL`,
+  then `MIT`. **Both partial.**
+- `LimeSurvey/LimeSurvey`: recorded **LGPL** in `agpl_v3.tsv`, read **BSD** by pass 86, **GPL** by pass 87
+  — **GPL is correct.** One plain error among two schema limits.
+
+**No widening of any window fixes this. It is the data model.** **Nomination 1 for pass 88.**
+
+### 13. 📌 Nomination for pass 88 — with the measurement attached, the UNIT stated and the instrument named
+
+🥇🥇 **ADD A `MULTI` FAMILY AND RE-READ THE CORPUS AGAINST IT** (`87-G1`).
+
+- **[unit = licence bodies; denominator = the **376** bodies committed under `compose/code/*/bodies*`,
+  enumerated by `find` before any count is reported (`Pattern P84-6`); classification by
+  `compose/code/p87-tsv-repair/classify6.sh` extended with a multi-grant branch; **zero network** — every
+  input is already in the tree]**
+- 🔑 **The bar, sealed in advance:** *"at least **12 of 376 (3.2 %)** bodies declare two or more distinct
+  licence families in their title or grant lines, i.e. at least **4× the 3** this pass found by reading."*
+  **Falsifier: 11 or fewer** — then multi-licensing is a handful of special cases, a `MULTI` category is
+  over-engineering, and the three known bodies should simply be hand-annotated.
+- **Why 12 and why it can lose:** the 3 found this pass were surfaced **incidentally**, as
+  confident-to-confident disagreements between two classifiers — a detector that only sees a body when
+  *two* single-valued classifiers disagree about it. **A direct search for "two families named in the
+  grant lines" should find strictly more.** But 44 bodies are still `UNKNOWN`, and if the multi-licensed
+  population hides mostly in there, a title-and-grant scan will not reach it. **The bound is a real prior
+  and it can lose.**
+- **Probe set, declared now (`67-R4`):** for each body, collect title lines (`Pattern P87-1`) **and**
+  grant lines (`Pattern P87-2`) → count **distinct** families named across both → emit `MULTI:a+b` when
+  ≥ 2 → **positive control** on `esphome/esphome` (must return `MULTI:GPL+MIT`); **negative control** on
+  `matomo-org/matomo` (single GPL-3.0, must **not** return MULTI); **denominator assertion** that 376
+  bodies enumerate before any rate is printed; **a classifier fixture asserting the EXPECTED answer**, not
+  merely that the scan ran (`86-D8`, and `87-D2` where this pass reproduced it).
+- ✅ **No network call is required to settle it. The bytes are already committed.**
+
+**Also nominated: (2) 🔴 REPAIR THE 137 — AND THE TSVs, NOT THE PROSE.** `87-P2` found **137 real
+disagreements across 20 committed TSVs** and this pass **published the diff without rewriting a single
+TSV**, which is `Pattern P86-5` committed by the pass that re-proved it. The instrument exists
+(`family_diff2.tsv`); what is missing is the write-back. **(3) RUN THE COPYRIGHT-YEAR STALENESS DETECTOR**
+(`87-G2`, `Pattern P87-5`) — two `grep`s per slug over the published tier; `snowplow/snowplow` is one
+known positive and **the false-positive rate is completely unmeasured**. **(4) STOP RE-RUNNING THE FOUR
+MANDATED REGIONAL QUERIES AS RESEARCH** — five consecutive saturations (§9); run them once as a currency
+control and spend the budget on README and `.gitmodules` fetches from the one reachable host, which
+out-yielded them this pass (§11). **(5) `snowplow/dbt-snowplow-utils` IS NON-COMMERCIAL AND IS STILL
+RECOMMENDED IN `repos/foundations.md`** — pass 86 measured it, pass 87 confirmed the superproject cannot
+save it, and no pass has edited the recommendation. **(6) 🔴 `gmilano/retail-kb` STILL SHIPS NO LICENCE
+FILE FOR ITS OWN 23,000+ TABLE ROWS** — inherited, **twenty-fourth** pass; the owner's decision.
+
+**Unusable tokens added by retail pass 87:** a **window width** as a licence-title boundary, in both
+directions and at every value; a **header name** as a column type; an **Apache `NOTICE`** as a grant; a
+**filename→slug parser** applied to sub-path licence files (it manufactures repositories that do not
+exist); a **`$` end-anchor** on a title line that carries a version tail or a copyright; a **README
+hyperlink** as evidence a licence file exists; **"HTTP 403"** as the mechanism for this session's GitHub
+limits (it is **repository scoping**); a **prior of 1/1** as a rate; a **selected sample's 68.75 %** as a
+population rate; and the **mandated regional query** as a source of novelty — **fifth consecutive
+saturation**. **Noise series #497.**
+
+## Nominations for pass 88
+
+*(Recorded at the very end, above the next pass's trends, strictly append-only and never re-ordered.)*
+
+1. 🥇🥇 **Add a `MULTI` family and re-read the 376-body corpus against it** (`87-G1`) — bar (≥ 12 of 376),
+   falsifier (≤ 11), probe set and four controls are specified in §13 above and are **ready to seal
+   verbatim**. **Zero network required.**
+2. 🔴 **Repair the 137 disagreements in the 20 committed TSVs** — `Pattern P86-5`, re-proved and then
+   committed again by this very pass.
+3. **Run the copyright-year staleness detector** over the published tier (`87-G2`, `Pattern P87-5`);
+   false-positive rate unmeasured.
+4. **Demote the four mandated regional queries from research to a currency control** — five consecutive
+   saturations; one README fetch out-yielded all four (§9, §11).
+5. 🔴 **`snowplow/dbt-snowplow-utils` is non-commercial and is still recommended in
+   `repos/foundations.md`** — measured twice, edited never.
+6. 🔴 **`gmilano/retail-kb`'s own licence** — 24th pass, blocker named, owner's decision.

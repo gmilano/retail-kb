@@ -19404,3 +19404,172 @@ re-run per engagement.**
   snippets, and **no primary source was fetched** — 49th pass.
 - **Every novelty claim is a `grep -c` over the eight content files, run before the claim was written**,
   not after. The counts are printed inline so a later pass can reproduce them.
+
+---
+
+## Opportunities by region — pass 87 (2026-12-28): the build/buy answer now turns on a copyright year, and LATAM's regulatory gap closes with a date
+
+> 🔴 **SOURCE LIMIT, 50th consecutive pass.** `WebFetch` reached **no non-GitHub host** this pass either.
+> The mechanism is now recorded precisely rather than guessed: the failure is **`getaddrinfo ENOTFOUND`**
+> — the host does not resolve because it is outside this session's allowed network domains — **not an
+> HTTP 403**, which is what passes 38–86 recorded. **Every market figure below is snippet-sourced and
+> marked `[snippet]`. No primary source was fetched.**
+>
+> 🔑 **But a dead FETCH channel is not a dead SEARCH channel**, and that distinction cost this KB a
+> standing gap for 49 passes — see LATAM below, where one query closed `86-G2`. => `Pattern P87-6`.
+
+### North America
+
+- **AI as a share of the channel, not of the hype:** AI platforms are forecast at **1.4 % of US retail
+  e-commerce sales in 2026, ≈ $19.74 bn** (EMARKETER, July 2026) `[snippet]`. 🔑 **Read that number
+  before any boardroom slide: the agentic-commerce story is real and it is currently one and a half
+  percent of the channel.** An engagement sized as if it were twenty percent will miss.
+- **Market-size estimates disagree and the range is given rather than a number:** North America at
+  **$5.90 bn (39.4 % share)** on one estimate and **$6.43 bn** on another, both for 2026 `[snippet]`.
+  **Different estimation methods; treat as directional.**
+- **Where it is actually deployed:** marketing is the most common application at **≈ 70 %** of North
+  American retailers; **agentic AI is still early-adoption** `[snippet]`. Surveys also warn retailers
+  **overestimate meaningful impact**.
+- **Concentration:** **Amazon Ads** and **Walmart Connect** dominate retail media; the US lead is
+  attributed to the concentration of AI vendors with **Amazon, Walmart and Target** `[snippet]`.
+- **Regulation — named, not detailed:** the **Great American Artificial Intelligence Act**, executive
+  action under **America's AI Action Plan**, and state-level bills. 🔴 **No source returned what any of
+  these actually requires.** Data-privacy and AI-audit rules are listed as a *moderate* drag on growth.
+  **Recorded as named-only; a studio cannot plan against a bill title.**
+- 🆕 **Named retail customers, from a primary source this session CAN reach:** `snowplow/snowplow`'s
+  README at HEAD names **Michaels** (US craft retail), **1Password** (CA) and **Strava** (US) among its
+  users. **This is a vendor's own customer list — a claim, not an audit — but it is dated, versioned and
+  fetchable, which is more than any market figure above.**
+- **Opportunity:** the permissive-licence substrate is thinnest exactly where NA engagements start
+  (storefront + retail media). **`USEPA/USEEIO_API` is public-domain US-Government sustainability data
+  and declares itself DEPRECATED** — a reusable corpus with no maintainer, which is a fork opportunity,
+  not a dependency.
+
+### EMEA
+
+- **The only EBITDA figures anyone has put a number on:** McKinsey's European retail research (early
+  2026) puts the largest effect in commercial functions — **buying +1–2 % EBITDA, merchandising +2–4 %**
+  `[snippet]`. 🔴 **And in the same research, 8 in 10 retail executives say it is still too early to
+  measure AI's impact on EBITDA.** **Quote both halves or neither.**
+- **Consumer side is ahead of the enterprise side:** **56 % of European consumers** have used AI to shop
+  at least once (Deloitte) `[snippet]`, while **only 24 %** of retailers use AI for autonomous
+  decision-making (TCS) `[snippet]`. **That gap is the engagement.**
+- **Regulation — the one region where the duty is dated and the sources still disagree:** the **EU AI
+  Act** is the driver. One source puts transparency obligations for AI-generated and AI-manipulated
+  content at **August 2026**; another at **2 August 2026** for "key provisions" `[snippet]`. 🔴 **The
+  sources disagree on scope, and no primary text was reachable. Recorded as a disagreement, not resolved.**
+  UK retailers serving EU customers are in scope.
+- 🆕 **`87-P5`'s one EMEA candidate, and why it is a candidate and not a finding:** **RetailDetail**
+  (Belgian trade publication) has **0 prior occurrences** in this KB. **It is a publication, not a market
+  player, and it is NOT promoted to a row.**
+- 🆕 **The EUDR niche, with a repo attached:** [`afkzonagroup/plotline`](https://github.com/afkzonagroup/plotline)
+  — AGPL-3.0, **0★**, pushed 2026-12-13 — validates plot geolocation for **Regulation (EU) 2023/1115
+  Art. 9(1)(d)**. 🔑 **A compliance tool for a named EU regulation, maintained this month, with no
+  audience: this is what a regulatory niche looks like before it is a market.** For a consumer-goods
+  client with a deforestation-exposed supply chain, this is a starting point that did not exist in this
+  KB yesterday.
+- 🆕 **Named retail customers from the same primary source:** **Burberry** (UK luxury), **HelloFresh**
+  (DE), **Supercell** (FI), **Secret Escapes** (UK), **Experian**. Vendor-claimed, dated, fetchable.
+- **Kaspi.kz** (Kazakhstan/Türkiye) launched an AI shopping assistant in **July 2026** `[snippet]` —
+  **held** at 5 prior occurrences, but the launch date is new.
+
+### APAC
+
+- **The largest structural claim in this file, and it is APAC's:** Asia Pacific is projected to account
+  for **about two-thirds of the world's new retail sales over the next five years** (Deloitte, *The
+  future of commerce: Agentic shopping in Asia Pacific*, released Hong Kong **30 March 2026**)
+  `[snippet]`.
+- **Why adoption is operational rather than experimental here:** dense urban store estates, **high
+  labour churn**, and competitive quick-commerce ecosystems push AI into daily workflows rather than
+  pilots `[snippet]`. KPMG (April 2026) reports **loss prevention** as a concrete driver `[snippet]`.
+- **Regulation — the region's distinguishing feature is that it is deliberately NOT prescriptive:**
+  **Singapore** favours **voluntary, accountability-based AI governance** over prescriptive rules; **IMDA**
+  and **Enterprise Singapore** opened digital and AI solution categories for **retail SMEs** under the
+  **Advanced Digital Solutions** initiative `[snippet]`. 🔴 **Coverage of every other APAC market's rules
+  is absent from the result set — an informed gap, not coverage.**
+- **Players:** **Alibaba**, **Lazada** and super-apps such as **Grab** are named as agentic-commerce
+  leaders `[snippet]`. Adyen's 2026 Hong Kong report argues trust, identity and payment performance
+  decide the next phase.
+- **Barriers, named:** fragmented omnichannel data, compliance cost, and a **shortage of applied retail
+  AI skills** `[snippet]`. 🔑 **The skills gap is the one a studio sells into directly.**
+- **Opportunity:** APAC is the region where the *operational* use cases (loss prevention, store ops,
+  quick-commerce fulfilment) are already funded, and where a permissive-licence stack matters most
+  because deployments are multi-tenant and vendor-embedded. 🔴 **Note the collision with this pass's
+  licence findings: AGPL and OSL platforms are the worst fit for exactly this embedding pattern.**
+
+### LATAM
+
+- 🟢 **`86-G2` CLOSES — Brazil's PL 2338/2023, with dates.** Pass 86 recorded the 21 Dec 2026 vote as
+  *"outcome unknown; the channel that could settle it has been dead for 49 passes."* **One extended
+  search settled it:**
+  - **Urgency approved 16 Dec 2026, 298 votes to 154, 2 abstentions** — sending the bill straight to the
+    floor without a special-committee vote.
+  - **The merits vote did NOT happen.** Chamber President **Hugo Motta** announced on **21 Dec 2026**
+    that the floor vote moves to **early February 2027**, after party leaders met business
+    representatives.
+  - Rapporteur **Aguinaldo Ribeiro** will issue a **revised report** before that vote; fines, copyright,
+    automated decisions and child safety are all reported as still open.
+  - **If the Chamber amends it, the bill returns to the Senate** (which approved its own version in
+    December 2024) before presidential sanction. **It is not law.**
+  - 🔴 **Sources are secondary blogs and aggregators; the Chamber's own site was not reachable.**
+    **Dated, multi-sourced, and explicitly not primary.**
+- 🔑 **The methodological cost is larger than the fact.** This gap was carried for **49 passes** on the
+  belief that the channel was dead. **The FETCH channel is dead; the SEARCH channel answered in one
+  query.** Any future gap closed as "unanswerable" must name which of the two it tried.
+- **Adoption, with the best single number in the region:** **42 % of Mexican consumers** now use AI
+  assistants when shopping, **against 15 % one year earlier** (Adyen Retail Report 2026) `[snippet]`.
+  **A 2.8× move in twelve months is the steepest consumer-side shift any region reports this pass.**
+- **And the value gap behind it:** **38 % of LATAM companies have implemented GenAI; only 23 % generate
+  measurable economic value** `[snippet]`. Returns concentrate in **product discovery and customer
+  service**.
+- 🔴 **The platform substrate is the problem, measured:** Google Cloud and R/GA's *Retail Garage 2026*
+  finds **80 % of major LATAM e-commerce platforms show critical deficiencies in technical performance
+  and AI adoption** `[snippet]`. **An agent layer on a deficient platform inherits the deficiency** —
+  which makes platform remediation, not agent deployment, the honest first engagement here.
+- 🆕 **A public-domain LATAM regulatory corpus, verified:**
+  [`lexifina/brazil-law`](https://github.com/lexifina/brazil-law) — **public domain**, 43★, pushed
+  2026-12-19, *"Brazil: law history, one commit per law taking effect."* 🔑 **Given PL 2338's February
+  2027 vote and a rapporteur's revised report, a git-versioned corpus of Brazilian law in force is
+  directly useful infrastructure** — and it is public domain, so there is no licence question at all.
+- **Players named:** Stripe (agentic payments), Adyen, Google Cloud, R/GA, **FEMSA** (Mexico), KPMG,
+  NielsenIQ, IBM IBV, Euromonitor.
+
+## Pass 87 (2026-12-28) — cross-region reading:
+
+1. 🔑 **The regions disagree about what "AI in retail" even denotes, and the figures are not comparable.**
+   North America measures a **channel share** (1.4 % of e-commerce sales). EMEA measures **EBITDA points**
+   in two functions. APAC measures **share of future sales growth** (two-thirds). LATAM measures
+   **consumer assistant usage** (42 %). 🔴 **Four regions, four units. Any slide that ranks them against
+   each other is comparing a channel share with an EBITDA delta.** This is the first pass to state it.
+2. **Consumer adoption leads enterprise capability in every region that reports both** — EMEA 56 % vs
+   24 %, LATAM 42 % vs a 23 % value-realisation rate. **The demand side is not the constraint.**
+3. 🔴 **This pass's licence findings cut against APAC's engagement shape specifically.** The platforms
+   that arrived this pass are **AGPL-3.0 and OSL-3.0**, and APAC's demand is for embedded, multi-tenant,
+   vendor-delivered deployments — the one pattern those licences punish. **EMEA and North America, where
+   the client self-hosts and owns the deployment, absorb AGPL comfortably.** **The same repository is a
+   different answer in different regions, and the licence is why.**
+4. **Only EMEA has a dated statutory duty** (EU AI Act, August 2026, scope disputed) **and only LATAM has
+   a dated legislative calendar** (PL 2338, early February 2027). **North America has bill titles with no
+   published requirements; APAC has an explicit policy of not legislating.** 🔑 **Two regions you can
+   plan a compliance workstream for, and two you cannot.**
+
+### 🔧 Hygiene of this pass
+
+- **Six defects. THREE were printed by a control, THREE were found by reading the output.** `87-D1` by the
+  transition breakdown, `87-D2` by the corpus recount run *before* the improvement was claimed, `87-D4` by
+  the fixture failing loudly on a wrong path. `87-D3`, `87-D5` and `87-D6` were found by reading.
+  🔴 **`168-R1` does not hold, for the FOURTH consecutive pass.**
+- 🔴 **`87-D1` is the one that nearly got published.** The first TSV diff reported **1,563
+  disagreements**. The breakdown control showed the top categories were `LICENSE -> GPL`,
+  `LICENSE.md -> GPL`, `license.txt -> GPL` — because the family-column detector keyed on the **header
+  name**, and a header named `license` holds a **filename**. **The real figure is 137.** A 11.4×
+  overstatement, caught because the number was decomposed before it was written down. => `Pattern P87-3`:
+  **detect a column by its values, never by its header.**
+- **No figure in this addendum was typed from memory.** Every count comes from a file committed in
+  `compose/code/p87-build-coupling/`, `compose/code/p87-tsv-repair/` or `compose/code/p87-spelling45/`.
+  The nine published rows are generated from `verified87.tsv` and `enrich87.tsv`, not hand-typed —
+  `85-D5` and `86-D9` are the two passes that learned this the expensive way.
+- **Every novelty claim is a `grep -c` over the eight content files, run BEFORE the claim was written.**
+  Counts are printed inline so a later pass can reproduce them.
+- **Market figures: 100 % snippet-sourced, 0 primary fetches, 50th consecutive pass.** Marked `[snippet]`
+  individually rather than disclaimed once at the top.
