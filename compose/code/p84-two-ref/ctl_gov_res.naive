@@ -1,0 +1,4 @@
+.github/workflows/check-license.yml
+LICENSE
+packages/api/src/billing/stripe.ee.ts
+scripts/verify-license.ts

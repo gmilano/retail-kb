@@ -1,0 +1,2 @@
+carbon-main/packages/x.ee.ts
+carbon-main/a/b/c.ts

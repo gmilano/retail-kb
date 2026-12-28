@@ -1,0 +1,64 @@
+pass                84
+measured            2026-12-28
+channel             codeload.github.com tar.gz/HEAD + raw.githubusercontent.com + git ls-remote
+                    (gh api repos/{slug}/releases = 403, tried first on purpose -- 187-D3 3rd industry)
+controls            14 PASS / 0 FAIL before any measurement (p83's 8 + 6 new governance fixtures)
+publication gate    CLEAN (gate.py): 0 header-as-data rows, 0 empty rows, 0 template placeholders,
+                    frontmatter + closed region vocabulary 8/8, market.md exactly 4 regions no Global
+
+84-P1  NOT RUN  crbnos/carbon publishes ZERO tags, so the sealed second ref does not exist.
+  tags via git ls-remote --tags, control in the same command:
+    medusajs/medusa     14949
+    twentyhq/twenty       748
+    pimcore/pimcore       364
+    vendurehq/vendure     299
+    crbnos/carbon           0   <-- the bar's second ref cannot be resolved
+  Seal declared this outcome in advance and forbade re-specifying the bar. NOT re-specified.
+
+  SUBSTITUTE (reported as a substitute, NOT scored as 84-P1):
+    carbon at HEAD today vs pass 83's committed HEAD snapshot
+    tarball  42951466 B  (pass 83: 42951466 B -- byte-identical)
+    paths        13874   (pass 83: 13874)
+    surface_a      672   packages/ee/**
+    surface_b       88   basename .ee.
+    gated_union    760   (pass 83: 760)   added 0, removed 0
+    md5 of trees/crbnos__carbon.files == pass 83's: 7f259cf45a75a1c0eb178f8e73106582
+    => pass 83's headline figure reproduces EXACTLY under a differently-written instrument.
+
+84-P2  REFUTED  role filter over carbon's 738 marked paths: removed 5, left 733 (bar: 4 / 734).
+  removed: 3 CI check files + 2 FALSE POSITIVES (notices.ts, notices.test.ts -- ERP domain noun
+  colliding with the legal NOTICE filename). 84-D2 / Pattern P84-5.
+  AND pass 83's prose called all 4 marked_not_declared files "the CI checks"; one of them is
+  .claude/rules/coding-conventions.md, a doc, which the filter correctly did NOT remove.
+
+84-P3  HIT  26 declared-but-unmarked files: 20 non-source vs a bar of 8 (2.5x).
+  doc 17 (13 of them AGENTS.md) | manifest 2 | other 1 (packages/ee/LICENSE itself) | source 6
+
+84-P4  see predictions_pass84_scored.md -- measured after the rotation push, from re-read bytes
+
+84-P5  HIT at exactly its bar  3 of 4 regions nil (EMEA, APAC, LATAM) against a bar of 3.
+  30 of 32 swept tokens already held (93.8% saturated). 2 new: "6.43 billion" (Mordor, North
+  America, www.mordorintelligence.com = ENOTFOUND, single-sourced) and a person's name (not
+  published as a finding).
+
+84-P6  HIT  HarshDubey23/SELLABLE ships 114 test FILES of 643 (bar: >=1). Not a README.
+  A28-2001/larkhaven-agent-go-live-gate independently: 53 test files of 192 + PREREG/SPEC/DEVIATIONS.
+
+licence bodies read at the bytes      15 candidates, 14 HTTP 200, 1 no grant at 15 spellings
+MIT bodies with all 6 canonical clauses  8 of 8
+Apache-2.0 bodies closing canonically    4 of 4  (11358/11358/11358/11351 B -- length settled, 4th time)
+AGPL-3.0 34523 B < GPL-3.0 35149 B       pass 69's ordering reproduced
+existence via git ls-remote              17 of 17 published slugs resolve
+
+the discovery of the pass
+  sierra-research/tau2-bench  MIT 1072 B, 6/6 clauses, 2703 stars, 0 prior occurrences in 83 passes
+  found in the APPENDED PARAGRAPH of a 0-star repo's LICENSE file, not by any search => P84-3
+  tau2/ is a SUBMODULE: tarball ships ONE bare directory entry, tau2/LICENSE is HTTP 404,
+  .gitmodules (101 B) is the only disclosure, and .gitmodules has 0 prior occurrences => P84-4
+
+defects  84-D1 probe with a missing denominator reported 32/32 tokens NEW (caught by the data)
+         84-D2 notices.ts/notices.test.ts false positives (licence-filename homograph)
+         84-D3 4-term AND query returned total_count=0 over a field of 523 (caught by control)
+         84-D4 pass 83's prose mis-described its own 4 marked_not_declared files (inherited)
+         84-D5 the publication gate over-reached THREE times, the third flagging NA/n-a/? --
+               and this KB had ALREADY PUBLISHED that "NA is NORTH AMERICA"

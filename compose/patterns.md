@@ -12927,3 +12927,183 @@ running a commit is the first. One pass running it and being unable to merge is 
 single verdict initially described them as one failure; **they belong in different tables** — the defects
 list and the source-limits list respectively. A scorecard that merges them teaches the next pass to
 distrust its own diligence for a reason that was never its fault.
+
+## Pattern P84-1 — "A platform with no tags cannot be pinned, and every measurement of it is dated, not versioned"
+
+**Measured this pass:** `crbnos/carbon` publishes **0 tags**, against `medusajs/medusa` 14,949,
+`twentyhq/twenty` 748, `pimcore/pimcore` 364 and `vendurehq/vendure` 299 — all five via
+`git ls-remote --tags`, the control in the same command.
+
+**The failure it prevents.** This KB spent two passes measuring carbon's Enterprise surface (672, 88,
+**760**, 738, 26) and was about to spend a third comparing two refs. **There is no second ref.** Every
+figure describes whatever `HEAD` was that afternoon.
+
+**How to apply it, before any platform measurement:**
+
+1. `git ls-remote --tags https://github.com/{slug}` **with a positive control on a platform known to tag.**
+2. If the count is 0, **stop describing findings as properties of the platform** and start dating them.
+3. In the deliverable, pin by **commit SHA** in the manifest and record the SHA — it is the only
+   identifier the platform offers.
+4. Re-run the surface enumeration **at delivery**, not at kickoff, and say in the proposal that you will.
+
+🔑 **A version number is a promise that a boundary will not move without notice. A repository with no tags
+has made no such promise, and no licence file discloses that.**
+
+## Pattern P84-2 — "`license.spdx_id` is a triage field: a `NOASSERTION` must be read, not dropped"
+
+**Measured this pass:** `A28-2001/larkhaven-agent-go-live-gate` is `spdx_id: NOASSERTION`, `name: Other`
+in GitHub's API. Its `LICENSE` is **1,231 B** and carries **all six canonical MIT clauses** — permission
+grant, sublicense, sell, notice, AS-IS, liability — followed by **161 B of inbound attribution that
+restricts nothing**.
+
+**Why this is not a quibble.** This KB published `NOASSERTION` as a warning four times and was right every
+prior time (pass 74: a 139★ `NOASSERTION` that forbids commercial use). **The field is a reliable warning
+and an unreliable verdict**, and the difference only shows when you read the file.
+
+**The screen, corrected:**
+
+```
+spdx_id in {MIT, Apache-2.0, BSD-*}   -> permissive, still read the TAIL for appended terms (P83-3)
+spdx_id == NOASSERTION / Other        -> READ THE BODY. Classify by CLAUSE PRESENCE, never by length
+spdx_id == null / no licence file     -> the only true "no grant" case; probe 15 spellings first
+```
+
+🔴 **A legally-motivated automated screen is exactly the screen that gets this wrong**, because dropping
+the ambiguous case feels conservative and is in fact how you discard an MIT-licensed evaluation harness.
+**The false-negative rate of `spdx_id` screening is non-zero and has never been counted.**
+
+## Pattern P84-3 — "Read the licence file for whom it credits, not only for what it permits"
+
+**Measured this pass:** `sierra-research/tau2-bench` — **MIT, 1,072 B, 6/6 clauses, 2,703★** — has **0
+prior occurrences** in 83 passes of this KB, through eleven passes of `73-G8` explicitly asking for an
+evaluation layer, four mandated web searches and several GitHub sweeps. **It was found in the appended
+paragraph of a 0★ repository's `LICENSE`.**
+
+**Why a licence file is a discovery channel and a README is not.** A README *may* name its dependencies. A
+manifest names **packages**, not provenance. **An attribution clause names the upstream project, its
+copyright holder and its licence, because omitting it is an infringement.** It is the one document in the
+repository with a legal incentive to be complete about where the code came from.
+
+**How to wire it into a sweep:**
+
+1. Fetch the grant body you were going to fetch anyway, for compliance.
+2. **Before** classifying it, extract every `github.com/...` URL, every `Copyright (c) <year> <holder>`
+   beyond the first, and every sentence containing *"used under"*, *"is licensed under"* or *"See "*.
+3. Treat each extracted name as a **candidate slug** and run it through the novelty probe.
+4. **Star-ranking the sweep hides this entirely** — the repository that named a 2,703★ benchmark has 0
+   stars, and no ranked sweep would ever promote it.
+
+🔑 **This KB has fetched thousands of licence bodies since pass 32 and parsed every one for permissions.
+Not one was parsed for attributions.** The most valuable repository of pass 84 was in a file it had
+already learned to download.
+
+## Pattern P84-4 — "A submodule is a directory with nothing in it: read `.gitmodules` before claiming an enumeration is complete"
+
+**Measured this pass:** `A28-2001/larkhaven-agent-go-live-gate`'s codeload tarball (HTTP 200, 1,789,408 B,
+220 paths) contains **`tau2/` as exactly one entry — the bare directory, zero files inside.** Its own
+`LICENSE` says *"See `tau2/LICENSE`"*. **`tau2/LICENSE` is HTTP 404.** `.gitmodules` (101 B) names
+`https://github.com/sierra-research/tau2-bench`.
+
+**What it breaks.** Pass 79 published a complete-enumeration refutation on the tarball method; pass 80
+enumerated **232,289** tree entries with it; pass 83 called a licence search over a 3,293-path tree
+*"provably complete"*. **A path count cannot detect a submodule** — the directory is present, so nothing
+reads as absent. `.gitmodules` returns **0 prior occurrences** in this KB.
+
+**The corrected enumeration procedure:**
+
+```
+1. tarball -> tar -tzf -> strip root            (as before)
+2. curl -D - .../HEAD/.gitmodules               (ONE request -- new, mandatory)
+3. if 200: parse [submodule "..."] headers; report SUBMODULE COUNT beside PATH COUNT
+4. for each submodule: its contents are in ANOTHER repository. Enumerate that one, or
+   state the enumeration as INCOMPLETE and name what is missing.
+5. NEVER write "provably complete" until step 2 has returned 404.
+```
+
+⚠️ **Scope.** This does not retract a specific enumeration over a tree with no submodules. It retracts the
+**generality** of *"enumerated from the tarball, therefore complete"* for any tree not yet checked.
+
+## Pattern P84-5 — "A licence-filename token can be a homograph of a domain noun, and your grant probe is a list of exactly those"
+
+**Measured this pass:** a governance-role filter written to exclude `LICENSE*`, `COPYING*`, `NOTICE*` and
+`.github/**` removed two files it had no business touching —
+`packages/ee/src/workflows/definition/notices.ts` and `notices.test.ts`, which are **ERP workflow source
+files about business notices**, caught by the pattern written for the legal `NOTICE` file. (`84-D2`.)
+
+**Why this class keeps recurring.** This KB has recorded `retail` (pass 77), `checkout` (pass 76) and
+`inventory` (pass 76) as homographs of the **industry** vocabulary. **This is the first homograph found
+inside the LICENCE-FILENAME vocabulary — the vocabulary every grant probe in this KB is built out of.**
+A 15-spelling probe is a list of ordinary English nouns: *licence, copying, notice, patents*. **Three of
+those four are also ordinary words in an ERP tree.**
+
+**The guard:**
+
+1. **Anchor the legal sense**: a grant file is at a **tree root or a package root**, not six levels deep
+   in `src/workflows/definition/`. Scope by depth or by parent, not by basename alone.
+2. **Case is evidence**: `NOTICE` is a grant; `notices.ts` is a feature. Do not lower-case before matching
+   when the distinction is the point.
+3. **Always run a negative control drawn from the SAME tree** — `84-D2` would have been caught by one
+   fixture named `notices.ts`, and the pass that wrote six new fixtures did not write that one.
+
+## Pattern P84-6 — "A probe must assert its denominator exists before it reports a zero"
+
+**Measured this pass:** `novelty_probe.sh` reported **32 of 32 tokens NEW** on its first run. Cause:
+`KB=../..` resolved to `compose/`, so **all eight denominator files were missing**, `grep`'s stderr was
+swallowed by `2>/dev/null`, and **a missing file and an absent token produce byte-identical output: zero.**
+It was caught by the data — `Rewiring retail in Europe` is a phrase **pass 83 published itself** — and
+**not by any of the fourteen controls.** (`84-D1`.)
+
+**This is now the most-reproduced defect class in this KB**, across both industries that have run the
+method: `83-D3` (a figure computed inside a success branch, printing *"416 organisations, 0 new"*),
+`187-D4` (a word-boundary anchor rejecting every plural, a 2.8× undercount), pass 79's and pass 80's
+mandated queries failing their own positive controls, `84-D1` and `84-D3`.
+
+**The three lines every probe owes:**
+
+```bash
+for f in $DENOM; do [ -s "$f" ] || { echo "MISSING: $f" >&2; miss=1; }; done
+[ -z "$miss" ] || { echo "ABORT: denominator incomplete -- every count would be a false zero" >&2; exit 2; }
+pos=$(probe "<a token the corpus is KNOWN to contain>"); [ "$pos" -gt 0 ] || exit 3
+```
+
+🔑 **A control that fires on fixtures proves the matcher. Only a control that fires on the REAL corpus
+proves the corpus was read.** Pass 84 wrote six new fixture controls and still shipped a probe with no
+corpus — because fixtures and denominators are different things, and only one of them was being checked.
+
+## Pattern P84-7 — "The evaluated retail support agent: τ²-bench + a pre-registered gate + a commerce conformance suite, wired"
+
+The concrete recipe this pass makes possible. **Every component verified at the bytes on 2026-12-28**,
+every licence read clause by clause, no badge trusted.
+
+| Layer | Repo | Licence (read) | Role in the wiring |
+|---|---|---|---|
+| Benchmark | [`sierra-research/tau2-bench`](https://github.com/sierra-research/tau2-bench) | **MIT**, 1,072 B, 6/6 | The harness. **Dual-control** — agent *and* user act on the world — with a **retail domain** shipped |
+| Acceptance gate | [`A28-2001/larkhaven-agent-go-live-gate`](https://github.com/A28-2001/larkhaven-agent-go-live-gate) | **MIT at the body** (API: `NOASSERTION`) | `PREREG.md` (bar before the run), `SPEC.md`, `DEVIATIONS.md` (every departure after it), 53 test files |
+| Commerce conformance | [`HarshDubey23/SELLABLE`](https://github.com/HarshDubey23/SELLABLE) | **MIT**, 1,078 B, 6/6 | *Can an agent actually buy from this store* — 114 test files |
+| Ledger under the order | [`AgenteLabs/flashy-ledger`](https://github.com/AgenteLabs/flashy-ledger) | Apache-2.0, 11,345 B, canonical close | Append-only, hash-chained, **integer minor units**, idempotent (pass 83) |
+| Storefront | [`vendurehq/vendure`](https://github.com/vendurehq/vendure) | MIT core | 299 tags — **pinnable**, which carbon is not (`P84-1`) |
+
+**How to wire it, in order:**
+
+1. **Clone the gate with `--recurse-submodules`.** Its `tau2/` is a **submodule**; without the flag you get
+   a bare directory and a `LICENSE` citing a file you do not have (`P84-4`).
+2. **Write `PREREG.md` first** — the acceptance bar, the metric, the unit, the denominator — and commit it
+   **before** the first evaluation run. This is `larkhaven`'s own discipline and this KB's
+   (`compose/predictions_pass*.md`); it is what distinguishes an evaluation from a demo.
+3. **Run τ²-bench's retail domain** as the baseline. Record the number, not an impression.
+4. **Run `SELLABLE` against the storefront** for the transactional half — τ²-bench measures conversation,
+   `SELLABLE` measures whether a purchase completes. **They are not substitutes.**
+5. **Put `flashy-ledger` under the order path** so every agent-initiated transaction is hash-chained in
+   integer minor units before it reaches payments.
+6. **Record every departure from the pre-registered bar in `DEVIATIONS.md`** and ship that file with the
+   deliverable. **A client who is shown a bar, a result and a deviations log is being given evidence; a
+   client who is shown a passing demo is being given a screenshot.**
+
+🔴 **The one thing this recipe cannot do:** τ²-bench's retail domain is a *benchmark* domain, not the
+client's catalogue. It measures whether the agent behaves; it does not measure whether it behaves on their
+SKUs. **Pre-register that limitation too, rather than letting the benchmark number stand in for a
+production claim.**
+
+🟢 **Licence posture of the whole stack: MIT, MIT, MIT, Apache-2.0, MIT.** No copyleft, no threshold, no
+carve-out, no revenue trigger — the first wholly permissive evaluated-agent recipe in this KB, and the
+reason it exists is that one of the five was read rather than filtered (`P84-2`).

@@ -1,0 +1,4 @@
+name: licence-check
+jobs:
+  grep:
+    run: grep -rl "@license Enterprise" packages/

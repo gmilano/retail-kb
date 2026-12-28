@@ -1,0 +1,5 @@
+ci/checks/src/conformance/licensing/spdx-license-header.ts
+ci/checks/src/license-headers.ts
+ci/checks/src/sources/license-files.test.ts
+packages/ee/src/workflows/definition/notices.test.ts
+packages/ee/src/workflows/definition/notices.ts

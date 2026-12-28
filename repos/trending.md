@@ -11,6 +11,106 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 84) — the platform this KB has measured for two passes cannot be pinned to any ref: zero tags against a control of 364, 299, 748 and 14,949 — and a submodule that makes "complete enumeration" incomplete by construction
+
+> **Channel discipline unchanged:** `codeload.github.com` tarballs and `raw.githubusercontent.com`, never
+> `gh api repos/{slug}` — which was tried first this pass **on purpose** and returned the expected HTTP
+> 403 (`187-D3` / `82-D3`, now measured on three industries). Statuses read from the **last** `HTTP/`
+> line (`181-R1`). Instruments and every path list are in `compose/code/p84-two-ref/`.
+
+| Repo | Licence (read) | Bytes | ★ | Pushed | Layer |
+|---|---|---|---|---|---|
+| [mrkhoa99/ecomminux](https://github.com/mrkhoa99/ecomminux) | Apache-2.0 (canonical close) | 11,358 | 1 | 2026-12-28 | 🆕 Commerce platform **in Rust** — a language this KB's platform tier had no entry in |
+| [hajekim/gougle-store](https://github.com/hajekim/gougle-store) | Apache-2.0 (canonical close) | 11,358 | 1 | 2026-12-27 | 🆕 **APAC-placed.** Korean retail AI-agent architecture: BigQuery `AGENTS` schema, OKF v0.3, LangChain/LangGraph |
+| [everest-an/protocolbanks](https://github.com/everest-an/protocolbanks) | GPL-3.0 (35,149 B, badge agrees) | 35,149 | 2 | 2026-12-28 | 🆕 Control plane for agent commerce: one credential, server-enforced mandate across payments. **Copyleft — not a link-against layer** |
+| [omnimux-ai/omnimux-client](https://github.com/omnimux-ai/omnimux-client) | AGPL-3.0 (34,523 B) | 34,523 | 187 | 2026-12-28 | Local AI video studio for e-commerce product video and UGC ads. **Held since an earlier pass; re-verified at the bytes, not re-counted** |
+
+**Four rows, 4 of 4 HTTP 200, 4 of 4 titles and closes read from the body.** Three are new.
+
+🔁 **A fourth consecutive reproduction of a settled negative result.** The four Apache-2.0 bodies read this
+pass measure **11,358 / 11,358 / 11,358 / 11,351 B** and **all four close with the canonical
+`limitations under the License.` with no appended terms.** Pass 81 retired byte count as a licence
+identity, pass 82 refuted length-excess as a carve-out detector and pass 83 re-tested it on six bodies.
+**Settled. This KB should stop spending probes on it** — which is why `mit_clauses.sh` tests clause
+*presence* instead, and found a real anomaly on the first run (`agents/trending.md` pass 84 §2).
+
+🔁 **And `69`'s size ordering reproduces:** **AGPL-3.0 (34,523 B) is SMALLER than GPL-3.0 (35,149 B)**,
+measured on two bodies fetched today, three passes after pass 69 first recorded it.
+
+### 🔴 1. `84-P1` scores NOT RUN, and the reason is worth more than the bar was
+
+The sealed bar asked whether `crbnos/carbon`'s declared gated surface — `packages/ee/**` ∪ basename
+`.ee.` — **differs between `HEAD` and its most recent release tag.** The seal declared the ref-resolution
+chain in advance and declared the NOT RUN outcome in advance.
+
+**`crbnos/carbon` publishes no tag of any kind.**
+
+| Platform | tags via `git ls-remote --tags` |
+|---|---|
+| `medusajs/medusa` | **14,949** |
+| `twentyhq/twenty` | **748** |
+| `pimcore/pimcore` | **364** |
+| `vendurehq/vendure` | **299** |
+| 🔴 **`crbnos/carbon`** | **0** |
+
+**That zero is a measurement, not a broken probe** — the positive control ran on the same channel in the
+same command and returned four non-zero counts spanning two orders of magnitude. Pass 83's `83-D3` and
+media's `187-D4` are both the same lesson: *a zero only a control can distinguish from a failure.*
+
+🔑 **The consequence is larger than the sealed question.** This KB has spent **two passes** measuring
+carbon's gated surface — 672, 88, **760**, 738, 26 — and **every one of those figures is a measurement of
+a moving branch that no engagement can pin.** A studio cannot say *"we built against carbon v1.4"*,
+because there is no v1.4; there is only whatever `HEAD` was that afternoon. The other three platforms this
+KB recommends ship 299 to 14,949 tags between them. => `Pattern P84-1`.
+
+**A substitute measurement was run and is reported as a substitute, NOT as `84-P1`:** carbon's surface at
+`HEAD` **today** against pass 83's committed `HEAD` snapshot. **760 vs 760, zero added, zero removed,
+13,874 paths both times, and a tarball byte-identical at 42,951,466 B.** Pass 83's headline figure
+**reproduces exactly under a differently-written instrument** — which is a real reproducibility result and
+is reported as one. **It is not scored as the sealed slot, because the sealed slot asked about a release
+tag and no release tag exists.**
+
+### 🔴 2. A submodule defeats "complete enumeration", and one 101-byte file is the only thing that shows it
+
+Pass 79 published a **complete-enumeration refutation** and pass 80 enumerated **232,289 tree entries**
+across the tier. The method is: tarball → `tar -tzf` → every path. This pass found the hole in it.
+
+`A28-2001/larkhaven-agent-go-live-gate` ships `tau2/` as **one entry — a bare directory with zero files
+inside** — because `tau2` is a **git submodule** pointing at `https://github.com/sierra-research/tau2-bench`.
+The repository's own `LICENSE` instructs the reader to *"See `tau2/LICENSE`"*, and `tau2/LICENSE` is
+**HTTP 404**.
+
+🔑 **A tarball enumeration cannot report what a submodule withholds, and no path count reveals the
+omission** — the directory is present, so nothing looks missing. **The only file that discloses it is
+`.gitmodules`, and across 232,289 enumerated tree entries this KB has never read one.** `.gitmodules`
+returns **0 prior occurrences** across all eight content files.
+
+**New standing probe, adopted from this pass forward:** *read `.gitmodules` before claiming a tree was
+completely enumerated.* => `Pattern P84-4`, and nomination (1) for pass 85.
+
+### 🔴 3. The regional repository sweep returned `total_count=0` twice, and both zeros were the query
+
+The first LATAM sweep ran `varejo loja IA agente pushed:>2026-11-01` and
+`tienda comercio agente IA retail pushed:>2026-11-01`. **Both returned `total_count: 0`** — which would
+have been published as *"LATAM returns nothing in its own languages"*, a finding of exactly the shape
+media pass 187 published at scale.
+
+**The control, run on the same channel in the same command:**
+
+| Query | `total_count` |
+|---|---|
+| `varejo` | **2,465** |
+| `varejo agente` | **18** |
+| `varejo agente IA loja` | **0** |
+
+**GitHub's repository search ANDs every term.** The zero was the fourth term, not the field. Re-run at one
+and two terms, the region is **large and almost entirely unlicensed**: `varejo pushed:>2026-10-01` alone
+returns **523** repositories, `minorista` **326**, `tienda IA` **203**, `loja agente` **64** — and on the
+first page of each, the licence column is overwhelmingly `NONE`. **This is `84-D3`, and it is the fourth
+time in six passes that a mandated search query has failed its own positive control** (passes 79, 80, 83,
+now 84). **Any sweep this KB reports as nil must print its control count beside it.**
+
+
 ## 2026-12-28 (pass 83) — the gated surface counted from the tree, not the grant: 760 files in one platform, 1,009 in another, and zero overlap between the two detectors
 
 > Infrastructure, protocol and platform repos. **Trees were enumerated from `codeload.github.com`

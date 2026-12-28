@@ -53,3 +53,31 @@ the British spelling `LICENCE` and `docs/COPYING.txt` must all be caught.
   expectation is measured rather than assumed, then falls through to `git ls-remote --tags`.
 - `curl -sI` is **403 at this proxy**; read the **LAST** `HTTP/` line from `curl -D -` (`181-R1`).
 - Tarballs are excluded by `.gitignore` — `carbon` alone was 42,951,466 B last pass.
+
+## What is committed as evidence, and what was trimmed
+
+**Committed:** every derived list and every reconciliation input —
+`trees/crbnos__carbon_p84.{surface_a,surface_b,gated_union}` (672 / 88 / **760**),
+`declared_not_marked.txt` + `.classified` (the 26, classified), `marked_not_declared.txt` (the 4),
+`carbon_marked.{governance,role}` (the 5 removed and the 733 kept), `clauses.tsv` (12 bodies, clause by
+clause), `verified_rows.tsv`, `novelty.tsv` (32 tokens with both controls), `existence.tsv` (17 of 17),
+both `.testfiles` lists, the two small trees, `summary.txt` and every script.
+
+**Trimmed:** `trees/crbnos__carbon.files` (751,560 B) and `.raw` (918,061 B). They are **byte-identical to
+pass 83's committed copy** — `md5 7f259cf45a75a1c0eb178f8e73106582`, recorded in `summary.txt` — and
+regenerate exactly with `./fetch_trees.sh crbnos/carbon HEAD`. **That identity is itself this pass's
+reproducibility result**, so the hash is the evidence and the duplicate is not. Tarballs are
+`.gitignore`d (42,951,466 B for carbon alone).
+
+🔴 **Known limits of this folder, declared rather than discovered later:**
+
+- `84-D1` — `novelty_probe.sh` shipped once with `KB=../..`, which resolves to `compose/`, and reported
+  **32 of 32 tokens NEW** from a denominator that did not exist. It now asserts all eight files are
+  present and non-empty and runs a positive **and** a negative control token, aborting on either.
+- `84-D2` — `role_marker.sh`'s `notice*` pattern removes `notices.ts` and `notices.test.ts`, which are
+  **ERP workflow source**. The fixture set has no `notices.ts` decoy. **Add one before reusing it.**
+- `84-D5` — `gate.py` over-reached three times before it was right: 410 legitimate table headers, then 11
+  rows discussing placeholders, then 33 cells reading `n/a`, `NA` or `?`. **`NA` is North America — a
+  finding this KB had already published.** It now matches **template text only**, whole-cell.
+- `84-G2` — no `.gitmodules` has been fetched for any **published** slug. Until one is, *"enumerated from
+  the tarball, therefore complete"* is unsupported for every tree in this KB.

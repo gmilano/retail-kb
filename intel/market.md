@@ -18959,3 +18959,164 @@ of them marks it with **the client's revenue** rather than with any file at all.
   (1) for pass 84 is to add a licence file and a CI check to the fixture set.**
 - **No figure in this addendum was typed from memory.** `187-D5` measured 4 of 9 wrong on hand-typed rows
   against 0 of 100 on generated ones; every count here comes from a committed file.
+
+## Market size — pass 84 addendum: the mandated sweep returned ONE figure this KB did not already hold, its primary source does not resolve, and a second source contradicts it
+
+**[measured, unit = tokens; denominator = 32 entities and numerals named across the 8 mandated searches,
+each tested for prior occurrence against all eight content files — `compose/code/p84-two-ref/novelty.tsv`]**
+
+**30 of 32 were already held in this KB.** The sweep is **93.8 % saturated** on the tokens it produces.
+
+| New token | Region | Figure | Source status |
+|---|---|---|---|
+| `6.43 billion` | North America | America AI Retail Market, **USD 6.43 bn in 2026** (Mordor Intelligence) | 🔴 **`www.mordorintelligence.com` = `ENOTFOUND`.** Snippet only — **single-sourced, unverified** (`84-G4`) |
+| a named individual at a payments company | LATAM | — | **Not published as a finding.** A person's name is not a placeable market fact |
+
+🔴 **And the one new figure is contradicted by the only other source that quantifies the same cell.**
+`companieshistory.com` gives North America **$5.90 bn** and a **39.4 %** global share for 2026. The two
+cannot both be a total for the same geography and year. **Both are recorded; neither is adopted.** This KB
+does not resolve a source conflict by choosing the more convenient number.
+
+⚠️ **`www.mordorintelligence.com` is the second consecutive pass in which the sole new market figure came
+from a host that does not resolve** — `www.mckinsey.com` was `ENOTFOUND` for `83-G6`. **Two passes, two
+unverifiable headline figures, from a channel that is otherwise 93.8 % saturated.**
+
+## Opportunities by region — pass 84 (2026-12-28): the build/buy answer now turns on a ref that does not exist, and on a metadata field that drops a licensed repository
+
+### North America
+
+- **The regulatory picture is unchanged and already held** — the *Great American Artificial Intelligence
+  Act* (8 prior occurrences), *America's AI Action Plan* (12) and the 50-state patchwork are all in this
+  KB from passes 79–83. **The sweep added no 2026-dated regulatory fact.** Stating that is the coverage.
+- **Market size: USD 6.43 bn for 2026 (Mordor), 🔴 unverifiable at source, 🔴 contradicted at $5.90 bn by a
+  low-authority second source.** Use the **range and the conflict**, never a point estimate.
+- 🔴 **The procurement consequence is the real finding for this region.** North American legal review is the
+  strictest of the four, and the standard open-source screen — filter candidates on GitHub's
+  `license.spdx_id` — **demonstrably discards a complete MIT grant** (`A28-2001/larkhaven-agent-go-live-gate`:
+  API `NOASSERTION`, body a canonical six-clause MIT plus attribution). **A screen that is both automated
+  and legally motivated is exactly the screen that gets this wrong**, and nobody has measured its
+  false-negative rate (nomination (3) for pass 85).
+- 🟢 **New here:** the **evaluation tier** — `sierra-research/tau2-bench` (MIT, 2,703★) plus a
+  pre-registered go/no-go gate. **A client whose counsel wants evidence rather than a demo can now be shown
+  a pre-registered acceptance bar and a deviations log**, which is the strongest posture available in the
+  region where that is most often asked for.
+
+### EMEA
+
+- **Dated, in force, and entirely already held.** The **EU AI Act transparency provisions from 2 August
+  2026** (32 prior occurrences), *Rewiring Retail in Europe* with EuroCommerce (4), TCS's **24 %** using AI
+  for autonomous decision-making (held), Deloitte's **56 %** of European consumers having shopped with AI
+  (held), McKinsey's **8 in 10** executives calling it too early to measure EBITDA (held).
+  **The sweep returned nothing 2026-dated that this KB did not have. `84-P5` counts EMEA as nil.**
+- 🔴 **The licensing finding bites hardest here.** EMEA engagements are where `pimcore`'s **€5 M
+  group-aggregated revenue Threshold** (pass 83) and `twenty`'s **AGPLv3 §7 Application Exception** already
+  drive build/buy. **Add carbon's zero tags:** a jurisdiction that expects a versioned, auditable
+  dependency record cannot be given one for carbon, because **the platform publishes no tag at all**
+  (0, against 364 / 299 / 748 / 14,949 for the other four).
+- 🟢 **Actionable:** pin carbon by **commit SHA** in the manifest, record the SHA in the deliverable, and
+  re-run the two-surface enumeration at delivery. That is a defensible artefact; *"built against `HEAD`"*
+  is not.
+
+### APAC
+
+- **Adoption framing already held** — Deloitte's projection that APAC takes roughly **two-thirds of new
+  global retail sales** over five years, KPMG's **38 %** of APAC consumers already shopping with AI and
+  **59 %** open to buying through it, Singapore's **light-touch, accountability-based** governance via
+  **IMDA** and the **Advanced Digital Solutions** programme (10 prior occurrences). **Nothing new.
+  `84-P5` counts APAC as nil.**
+- 🟢 **But the repository channel placed two genuinely new APAC rows**, which the report channel did not:
+  - **[`hajekim/gougle-store`](https://github.com/hajekim/gougle-store)** — Apache-2.0, 11,358 B canonical,
+    Korean retail AI-agent architecture publishing its **BigQuery `AGENTS` schema** and OKF v0.3.
+  - **[`HankGuo/closing-guard`](https://github.com/HankGuo/closing-guard)** — Apache-2.0, canonical,
+    **fully on-device**: an old phone, MiniCPM-V, SHA-256 hash-chained evidence, no cloud.
+- 🔑 **The second one names the region's actual constraint.** APAC's reported blockers are fragmented
+  omnichannel data, compliance cost and connectivity — **not licensing**. An Apache-2.0 agent that runs on
+  a retired handset with no network is a direct answer to that, and this KB had no such row.
+
+### LATAM
+
+- **Every adoption figure the sweep produced was already held** — Adyen's **42 %** of Mexican shoppers
+  using AI assistants, up from **15 %** a year earlier; **38 %** of LATAM companies having implemented
+  GenAI against **23 %** generating measurable value; the Google Cloud / R/GA finding that **80 %** of
+  major LATAM e-commerce platforms show critical technical and AI deficiencies (`Retail Garage`, 23 prior
+  occurrences). **`84-P5` counts LATAM as nil, and the only novel token was a person's name.**
+- 🔴 **LATAM is the only region whose regulatory cell this KB still cannot date — seventh consecutive pass.**
+  Brazil's urgency regime of **16 December 2026** remains **single-sourced** (`83-G5`). The other three
+  regions are dated and held. **A researched nil and a blank cell look identical, so this is stated, not
+  omitted.**
+- 🟢 **The region's first MIT agent row.**
+  **[`codespar/codespar-core`](https://github.com/codespar/codespar-core)** — MIT, 1,065 B, all six
+  canonical clauses — a commerce SDK for AI agents with sessions, managed auth and order orchestration
+  **written for Latin America**. This KB has held almost no LATAM-placed agent tier; this is the first one
+  a studio can link against without a copyleft question.
+- 🔴 **And the region's substrate is unlicensed, measured properly this time.** The first sweep returned
+  `total_count: 0` in two languages and **that zero was a 4-term AND query, not the field** (`84-D3`).
+  Re-run correctly: **`varejo` 523 repositories pushed since 2026-10-01, `minorista` 326, `tienda IA` 203,
+  `loja agente` 64** — a large field in which `NONE` dominates the licence column. **LATAM's problem is not
+  copyleft. It is the absence of any grant**, which is what media pass 187 measured at 76.9 % and this pass
+  reproduces in retail's own vocabulary.
+- 📋 **An informed gap:** **[`nicoscAIdev/sepa-price-pipeline`](https://github.com/nicoscAIdev/sepa-price-pipeline)**
+  — an Argentine daily retail-price pipeline over the public **SEPA** price base. Genuinely placed public-data
+  retail infrastructure, and **no grant file at 15 spellings** (`84-G3`). Recorded as a gap, not as a row.
+
+## Pass 84 (2026-12-28) — cross-region reading
+
+1. 🔑 **In every region, the build/buy answer now depends on two things no licence file reports and one
+   metadata field reports wrongly.** Carbon's **absence of any ref to pin** is invisible to a grant reader;
+   a **submodule's withheld contents** are invisible to a path count; and `license.spdx_id` **actively
+   misreports** a complete MIT as `NOASSERTION`. **Every regional recommendation in this KB that rests on a
+   licence badge or a tarball enumeration is under-specified by construction** — which is pass 83's
+   conclusion, reproduced one layer down.
+2. **The repository channel paid in two regions; the report channel paid in none.** The mandated web sweep
+   returned **30 of 32 tokens already held** and one unverifiable figure. GitHub search placed **two new
+   APAC rows and the first MIT LATAM agent row**, and **reading a licence file** produced a 2,703★ MIT
+   benchmark. **For the third consecutive pass, the channel that pays for this industry is the repository.**
+3. 🟢 **The one unambiguously good finding travels everywhere:** an **evaluation tier** exists —
+   benchmark, commerce conformance suite, pre-registered go/no-go gate, all MIT, all verified at the bytes.
+   It is strongest where evidence is demanded over demos: **North America and EMEA**.
+4. 🔴 **The regional web sweep has now saturated on a bar that was raised three times and still cleared.**
+   Pass 82: 3 of 4 nil against a bar of 1. Pass 83: 3 of 4 against 2. Pass 84: **3 of 4 against 3**. Across
+   three passes its total yield is **one repository and two unverifiable figures.** **The honest conclusion
+   is that this channel is for confirming what is held, not for finding what is not.**
+5. **LATAM remains the only region this KB cannot date, for a seventh pass** — and this pass nearly
+   published a false claim about it from a broken query. **The region is under-covered and the
+   under-coverage is now twice-attested: once by a dateless regulatory cell, once by a probe that had to
+   be controlled before it would tell the truth.**
+
+## Citability & gaps — pass 84 addendum
+
+| Claim | Status | Why |
+|---|---|---|
+| `crbnos/carbon` publishes **0 tags** | ✅ **CITABLE** | `git ls-remote --tags`, with a positive control returning 364 / 299 / 748 / 14,949 in the same command |
+| Carbon's declared gated surface is **760 files**, reproduced exactly | ✅ **CITABLE** | Two snapshots, two differently-written instruments, byte-identical 42,951,466 B tarball; path lists committed |
+| The **26** declared-but-unmarked files are **20 non-source**, **13 of them `AGENTS.md`** | ✅ **CITABLE** | Recomputed by `comm` from committed path lists; classification committed at `declared_not_marked.classified` |
+| `packages/ee/LICENSE` is itself inside the gated surface and unmarked | ✅ **CITABLE** | Same `comm` output |
+| `sierra-research/tau2-bench` is **MIT, 1,072 B, 6/6 canonical clauses, 2,703★** | ✅ **CITABLE** | Body fetched HTTP 200 and read clause by clause this pass |
+| `larkhaven-agent-go-live-gate` is **MIT at the body** while the API says `NOASSERTION` | ✅ **CITABLE** | Body read in full and quoted; API response captured in the same pass |
+| `tau2/` is a **submodule**, its contents absent from the tarball, `tau2/LICENSE` **404** | ✅ **CITABLE** | `.gitmodules` HTTP 200 (101 B) quoted; tarball ships exactly one `tau2` entry |
+| Pass 83's four `marked_not_declared` files are **3 CI checks and 1 coding-conventions doc** | ✅ **CITABLE** | `comm` recomputation; corrects pass 83's prose |
+| **114** test files in `SELLABLE`, **53** in `larkhaven` | ✅ **CITABLE** | Path lists from HTTP 200 tarballs, directory entries excluded |
+| `varejo` **523** / `minorista` **326** / `tienda IA` **203** repositories | ✅ **CITABLE** | `search/repositories` `total_count`, with the 1/2/4-term control printed beside it |
+| **30 of 32** swept tokens already held | ✅ **CITABLE** | `novelty.tsv`, generated, with positive and negative controls passing |
+| Mordor's **USD 6.43 bn** North America 2026 | 🔴 **SINGLE-SOURCED, UNVERIFIED** | `www.mordorintelligence.com` is `ENOTFOUND` (`84-G4`); contradicted at $5.90 bn by a low-authority source |
+| Brazil's urgency regime of **16 Dec 2026** | 🔴 **SINGLE-SOURCED** | **7th consecutive pass** (`83-G5`) |
+| Whether the **published** platform tier carries submodules | 🔴 **NOT ESTABLISHED** | `84-G2` — nomination (1) for pass 85; no `.gitmodules` fetched for any published slug |
+| `ecomminux` / `gougle-store` licence governs their **whole tree** | 🔴 **ASSUMED, NOT MEASURED** | `84-G2` — after this pass's finding, unchecked for submodules |
+| The `spdx_id` **false-negative rate** | 🔴 **NOT MEASURED** | Proven non-zero by one instance; nomination (3) for pass 85 |
+
+### 🔧 Hygiene of this pass
+
+- **14 of 14 controls PASS before any measurement** (pass 83's 8, inherited unchanged, plus **6 new**
+  that pay nomination (1): a `LICENSE` quoting its own marker, a `.github/` CI check, an enforcement
+  script outside `.github/`, a genuine gated source file, a decoy, and **two negative controls on the
+  filter itself** so a role filter that eats ordinary source would be caught).
+- 🔴 **Two defects the controls did NOT print, both found by the data** — `84-D1`, a probe whose eight
+  denominator files did not exist and which therefore reported **32 of 32 tokens NEW**; and `84-D3`, a
+  4-term AND query reporting `total_count=0` for a field holding 523 repositories. **Both are the shape
+  `83-D1` taught and neither was caught by the controls written in its name.** Both instruments now carry
+  the positive control they lacked.
+- 🔴 **One defect in this pass's own fix** — `84-D2`: the governance filter's `notice*` pattern removed two
+  ERP workflow source files called `notices.ts` and `notices.test.ts`. **`NOTICE` is a homograph inside the
+  licence-filename vocabulary itself.**
+- **No figure in this addendum was typed from memory.** Every count is read from a file committed in
+  `compose/code/p84-two-ref/`.

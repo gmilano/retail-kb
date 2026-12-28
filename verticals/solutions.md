@@ -4246,3 +4246,78 @@ tree.
   terms**. Commerce engine covering checkout, subscriptions, **renewals**, payments and tax.
 - **`AgenteLabs/flashy-ledger`** — Apache-2.0, **11,345 B**, canonical close, no appended terms.
 - **`A-Comm-Tech/a-comm-evidence-protocol`** — Apache-2.0, **11,357 B**, canonical close, no appended terms.
+
+---
+
+## Pass 84 (2026-12-28) — a platform you cannot pin, and thirteen `AGENTS.md` files inside a commercial surface
+
+### 🔴 `crbnos/carbon` publishes no tag. There is no version to put in a statement of work
+
+This KB recommends carbon as a manufacturing-ERP commerce platform and has spent two passes measuring the
+boundary of its Enterprise surface. This pass measured something more basic.
+
+| Platform | Tags published (`git ls-remote --tags`) |
+|---|---|
+| `medusajs/medusa` | 14,949 |
+| `twentyhq/twenty` | 748 |
+| `pimcore/pimcore` | 364 |
+| `vendurehq/vendure` | 299 |
+| 🔴 **`crbnos/carbon`** | **0** |
+
+**Zero tags of any kind** — not zero *releases*, zero tags. The positive control ran in the same command
+on the same channel and returned four non-zero counts, so this is a property of the repository.
+
+🔑 **What this costs an engagement, concretely:**
+
+1. **There is no ref to name in a contract.** *"Built against carbon `HEAD`, 28 December 2026"* is the
+   most precise statement available, and it is not a version.
+2. **The Enterprise surface is unpinnable too.** The 672 / 88 / **760** / 738 / 26 figures this KB
+   publishes describe a moving branch. A client's legal review approves a boundary that can move the next
+   morning without a version number changing, **because there is no version number.**
+3. **Diligence must therefore be re-run, not cited.** For carbon alone, every licensing finding in this KB
+   carries an implicit *"as at the date measured"* that the other four platforms do not need.
+
+**Mitigation a studio can actually apply:** pin to a **commit SHA** in the dependency manifest and record
+the SHA in the deliverable, since carbon offers nothing else; and re-run the two-surface enumeration
+(`compose/code/p84-two-ref/surface.py`) at delivery, not at kickoff. => `Pattern P84-1`.
+
+🔁 **The surface itself reproduced exactly.** Carbon's declared surface at `HEAD` today against pass 83's
+committed `HEAD` snapshot: **760 against 760, zero added, zero removed, 13,874 paths both times**, from a
+tarball byte-identical at **42,951,466 B**, computed by a **differently-written instrument**. Pass 83's
+headline figure is reproducible. It is simply reproducible about a moving target.
+
+### 🔴 Thirteen `AGENTS.md` files sit inside the Enterprise surface and carry no licence marker
+
+`84-P3`, **HIT at 20 of 26 against a bar of 8** — 2.5× the sealed bar. Of the **26** files that are inside
+carbon's declared gated surface and carry **no** `SPDX-LicenseRef` marker:
+
+| Class | Count | What they are |
+|---|---|---|
+| **doc** | **17** | **13 of them `AGENTS.md`** — `packages/ee/AGENTS.md` and twelve per-module ones (jira, linear, ramp, onshape, oee, mount, workflows, stripe-connect, issue-sync, indirect-rates, contract-financing, project-control) — plus three Xero integration docs and a workflow event catalogue |
+| **manifest** | 2 | `packages/ee/package.json`, `packages/ee/tsconfig.json` |
+| **other** | 1 | 🔴 **`packages/ee/LICENSE` itself** — the second grant file is inside the gated surface and carries no marker |
+| **source** | 6 | four `.generated.ts` catalogue files, a `paperless-parts` client, `sst-env.d.ts` |
+
+🔑 **For an AI studio this is the most directly relevant fact in the whole platform.** `AGENTS.md` is the
+file an agent reads to learn how to work in a repository, and it is the file a consultant copies into a
+proposal to show they understand the system. **Thirteen of them are Enterprise-licensed and say nothing
+about it** — no header, no marker, nothing a grep for the carve-out would catch. Pass 83's nomination
+named this risk from the class counts alone; the classification confirms it and names the modules.
+
+🔴 **And the manifests are the ones that get copied into builds.** `packages/ee/package.json` is unmarked
+and inside the surface: a dependency graph assembled from manifests pulls in a gated package with no
+licensing signal attached to the file that pulled it.
+
+### 🆕 Two platform rows, both verified at the bytes
+
+- **[`mrkhoa99/ecomminux`](https://github.com/mrkhoa99/ecomminux)** — **Apache-2.0, 11,358 B, canonical
+  close, no appended terms.** An open-source commerce platform **in Rust**. This KB's platform tier had no
+  Rust entry; for a client already on a Rust service estate it removes a language boundary that previously
+  forced a Node or PHP platform. **1★ — early, and recorded as early.**
+- **[`hajekim/gougle-store`](https://github.com/hajekim/gougle-store)** — **Apache-2.0, 11,358 B, canonical
+  close.** Korean retail AI-agent architecture: a BigQuery `AGENTS` schema, OKF v0.3, LangChain/LangGraph.
+  **APAC-placed**, and the rare row that publishes its *agent-to-warehouse schema* rather than its UI.
+
+⚠️ **Neither has been checked for submodules** (`84-G2`). After this pass's `.gitmodules` finding, *"the
+licence file we read is the licence that governs the tree"* is an assumption, not a measurement, until
+`.gitmodules` has been fetched — and for these two it has not.

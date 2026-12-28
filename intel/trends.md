@@ -18709,3 +18709,320 @@ inherits it.
 
 ⚠️ **This correction is published in the same pass that made the error, in a separate commit, with the
 original §11 text left standing above rather than silently rewritten.** **Noise series #441.**
+
+## Added 2026-12-28 (pass 84) — the highest-value repository of the pass was named inside another repository's licence file, a platform this KB recommends publishes no tag at all, and a probe that returned "NEW" for all 32 tokens because its denominator did not exist
+
+> **[measured]** marks a figure produced this pass by an instrument committed in
+> `compose/code/p84-two-ref/`, reproducible from the committed path lists. Everything else is a sourced
+> claim with its source quality named. **Nothing in this section was typed from memory**: `187-D5`
+> measured 4 of 9 hand-typed rows wrong against 0 of 100 generated, and every count below is read from a
+> committed file.
+
+### 1. 🥇 The licence file is a discovery channel, and 83 passes treated it only as a compliance object
+
+**[measured, unit = repositories; denominator = the eight content files of this KB, 77,602 lines]**
+
+`sierra-research/tau2-bench` — **MIT, 1,072 B, all six canonical clauses, 2,703★, pushed 2026-12-22** — has
+**0 prior occurrences** in this KB. Eleven consecutive passes recorded `73-G8`: *the retail agent tier has
+no conformance or evaluation layer.* Four mandated web searches this pass did not surface it. The
+GitHub repository sweeps did not surface it.
+
+**It was surfaced by the appended paragraph of a 0★ repository's `LICENSE` file**, which names it, its
+copyright holder, its licence and its path.
+
+🔑 **The generalisation, stated as a method and not as an anecdote:** a licence file is the one document in
+a repository that is *obliged* to name inbound dependencies by their legal identity. A README may omit
+them; a manifest names packages, not provenance; **an attribution clause names the upstream project
+because leaving it out is an infringement.** This KB has fetched licence bodies since pass 32 — thousands
+of them — and has parsed every one for *what it permits*. **Not one was parsed for *whom it credits*.**
+
+=> `Pattern P84-3`. **Noise series #443.**
+
+### 2. 🔴 `NOASSERTION` is a statement about a classifier's confidence, not about a grant
+
+**[measured, unit = licence bodies; denominator = the 15 candidate slugs of
+`compose/code/p84-two-ref/candidates.txt`, 14 of which returned HTTP 200]**
+
+GitHub's API reports `A28-2001/larkhaven-agent-go-live-gate` as `spdx_id: NOASSERTION`, `name: Other`.
+**Read at the bytes, the file is a complete MIT grant:** permission grant ✅, sublicense ✅, sell ✅,
+notice clause ✅, AS-IS disclaimer ✅, liability limitation ✅ — all six, canonically worded — **followed by
+161 bytes of inbound attribution that imposes no restriction.**
+
+This KB has published `NOASSERTION` as a warning four times and **was right every previous time**
+(pass 74: a 139★ `NOASSERTION` that forbids commercial use; pass 74 again: two of retail's three biggest
+platforms badge `NOASSERTION`). **This is the first of 83 passes where it means the opposite of a problem.**
+
+🔴 **The actionable form:** `spdx_id` is a triage field, and a screen that *drops* `NOASSERTION` has a
+false-negative rate this KB has never measured and now knows to be non-zero. The screen that drops it here
+discards **an MIT-licensed, pre-registered evaluation harness**.
+
+=> `Pattern P84-2`. **Noise series #444.**
+
+### 3. 🔴 A submodule makes "complete enumeration" incomplete, and 232,289 enumerated paths never showed it
+
+**[measured, unit = tree entries; denominator = the 220-path tarball of
+`A28-2001/larkhaven-agent-go-live-gate` at `HEAD`, HTTP 200, 1,789,408 B]**
+
+The tarball ships **`tau2/` as exactly one entry: the bare directory, zero files inside.** The repository's
+own `LICENSE` says *"See `tau2/LICENSE`"*. **`tau2/LICENSE` is HTTP 404** on `raw.githubusercontent.com`.
+**`.gitmodules`** — 101 B, HTTP 200 — is the only file that explains it:
+
+```
+[submodule "tau2"]
+	path = tau2
+	url = https://github.com/sierra-research/tau2-bench
+	shallow = true
+```
+
+- Pass 79 published a **complete-enumeration refutation** on the tarball method.
+- Pass 80 enumerated **232,289 tree entries** with it.
+- Pass 83 called a licence-file search over pimcore's 3,293-path tree **"provably complete"**.
+- **[measured]** `.gitmodules` has **0 prior occurrences** across all eight content files.
+
+🔑 **A path count cannot detect a submodule**: the directory is present, so nothing reads as missing. The
+omission is invisible to the exact instrument this KB trusts most.
+
+⚠️ **The correction is scoped, not total.** Pass 83's pimcore result stands — a tree with no submodules is
+completely enumerated. What falls is the **generality**: *"enumerated from the tarball, therefore provably
+complete"* is unsupported for any repository until `.gitmodules` has been read. One HTTP request.
+
+=> `Pattern P84-4`, and **nomination (1) for pass 85**. **Noise series #445.**
+
+### 4. 🔴 `84-P1` NOT RUN — the platform cannot be pinned, which is bigger than the question asked
+
+**[measured, unit = tags; denominator = five platforms this KB recommends, one `git ls-remote --tags` call
+each, run in a single command with the control]**
+
+| Platform | Tags |
+|---|---|
+| `medusajs/medusa` | **14,949** |
+| `twentyhq/twenty` | **748** |
+| `pimcore/pimcore` | **364** |
+| `vendurehq/vendure` | **299** |
+| 🔴 **`crbnos/carbon`** | **0** |
+
+The sealed bar asked whether carbon's declared gated surface differs between `HEAD` and **its most recent
+release tag**. There is no tag. **The seal declared this outcome in advance** — *"if neither channel names
+a tag, `84-P1` scores NOT RUN and the reason is published; it is not re-specified onto some other ref"* —
+and that is exactly how it is scored.
+
+🔑 **Two passes of carbon measurements (672, 88, 760, 738, 26) all describe a moving branch that no
+engagement can name.** The mitigation is a commit SHA in the manifest and a re-run at delivery rather than
+a citation at kickoff. => `Pattern P84-1`.
+
+🟢 **A substitute measurement, reported as a substitute:** carbon at `HEAD` today vs pass 83's committed
+`HEAD` snapshot — **760 vs 760, 0 added, 0 removed, 13,874 paths both times, tarball byte-identical at
+42,951,466 B**, under a differently-written instrument. **Pass 83's headline reproduces exactly.** It is
+**not** scored as `84-P1`. **Noise series #446.**
+
+### 5. 🔴 `84-P2` REFUTED, and the two errors point in opposite directions
+
+**[measured, unit = files; denominator = the 738 paths of `p83-gated-surface/trees/carbon.spdx_hits`]**
+
+Bar: the governance-role filter removes **exactly 4**, leaving 734. **Measured: it removed 5, leaving 733.
+REFUTED.** The interesting part is *which* five.
+
+**Error one — pass 83's prose was wrong about its own four.** Pass 83 recorded the 4 `marked_not_declared`
+files as *"the CI checks that ENFORCE the marker"*. Recomputed by `comm` this pass, they are:
+
+```
+.claude/rules/coding-conventions.md          <-- NOT a CI check. A coding-conventions document.
+ci/checks/src/conformance/licensing/spdx-license-header.ts
+ci/checks/src/license-headers.ts
+ci/checks/src/sources/license-files.test.ts
+```
+
+**Three are CI checks. The fourth is a markdown rules file** — and the role filter did **not** remove it,
+because a coding-conventions doc is not a grant, a notice or a workflow.
+
+**Error two — the filter removed two files it had no business touching.**
+
+```
+packages/ee/src/workflows/definition/notices.ts
+packages/ee/src/workflows/definition/notices.test.ts
+```
+
+These are **ERP workflow source files about business notices** — the notification feature of a workflow
+engine. They were caught by the pattern `(^|/)notice[^/]*$`, written for the legal `NOTICE` file.
+
+🔑 **`NOTICE` is a licence-filename homograph of `notices`, an ordinary ERP domain noun.** This KB has
+recorded `retail` (pass 77), `checkout` (pass 76) and `inventory` (pass 76) as homographs of the *industry*
+vocabulary. **This is the first homograph found inside the LICENCE-FILENAME vocabulary — the vocabulary
+every instrument in this KB is built out of.** A 15-spelling grant-file probe is a list of exactly such
+nouns, and `NOTICE` is on it.
+
+=> `Pattern P84-5`. **`84-D2`.** **Noise series #447.**
+
+### 6. 🟢 `84-P3` HIT at 2.5× — and 13 of the 26 are `AGENTS.md`
+
+**[measured, unit = files; denominator = the 26 paths in carbon's 760-file declared union and absent from
+its 738 marked files, recomputed by `comm` rather than taken from a summary line]**
+
+Bar: ≥ 8 non-source. **Measured: 20 of 26** — 17 doc, 2 manifest, 1 `other`, 6 source.
+
+🔴 **Thirteen of the 17 docs are `AGENTS.md`** — the root one plus twelve per-module files (jira, linear,
+ramp, onshape, oee, mount, workflows, stripe-connect, issue-sync, indirect-rates, contract-financing,
+project-control). **The files written to instruct AI agents are inside a commercial gated surface and
+carry no marker saying so.**
+
+🔴 **And the `other` is `packages/ee/LICENSE` itself** — the second grant file sits inside the surface it
+defines and carries no marker, which is `83-D1` from the other direction: last pass a marker counted its
+own grant; this pass the grant is in the surface and the marker misses it.
+
+**Noise series #448.**
+
+### 7. 🟢 `84-P6` HIT — the conformance tier is real, measured from a path list
+
+**[measured, unit = files; denominator = the 643-file / 732-path tarball of `HarshDubey23/SELLABLE`]**
+
+**114 test files**, against a bar of ≥1. Pass 83 recommended this repository on the strength of its
+*description*; the recommendation survives contact with its tree. `larkhaven` independently ships **53 test
+files of 192** plus `PREREG.md`, `SPEC.md` and `DEVIATIONS.md`.
+
+🔑 **`73-G8` closes after eleven passes**, with a benchmark, a commerce conformance suite and a
+pre-registered go/no-go gate — and the benchmark was the one found in a licence file.
+**Noise series #449.**
+
+### 8. 🔴 `84-D1` — a probe that returned "NEW" for all 32 tokens because its denominator did not exist
+
+**[measured, unit = tokens; denominator = 32 tokens from the mandated regional sweep]**
+
+The first run of `novelty_probe.sh` reported **32 of 32 tokens NEW** — a clean sweep that would have been
+published as *"the regional sweep produced 32 findings"*, the best web-sweep result in this KB's history
+and **entirely false**.
+
+**Cause:** `KB=../..` from `compose/code/p84-two-ref/` resolves to `compose/`, not the repository root. All
+eight denominator files were missing, `grep`'s stderr was swallowed by `2>/dev/null`, and **a missing file
+and an absent token produce the identical output: zero.**
+
+🔴 **The controls did not print it. The data did.** It was caught because `Rewiring retail in Europe` is a
+phrase **pass 83 published itself**, so `NEW` was impossible on its face. **That is the same failure mode
+as `83-D1`, in the same pass that paid the nomination written to fix `83-D1`** — pass 83's eight controls
+missed a marker counting its own grant; this pass's fourteen controls missed a probe with no corpus.
+
+**Fixed, and the fix is in the committed instrument:** the probe now **asserts all eight denominator files
+exist and are non-empty before reading a single token**, and runs a **positive control token that must be
+held** (`Rewiring retail in Europe` → 4 hits) and a **negative one that must be new**
+(`zzqx-not-a-token-9471` → 0). Either failing aborts with exit 2 or 3.
+
+🔑 **The standing rule this earns:** *a probe must assert its denominator exists before it reports a zero.*
+Across this KB, **five** published defects are now the same shape — `83-D3`'s success-branch figure,
+`187-D4`'s word-boundary undercount, `84-D3` below, pass 79's and pass 80's failing positive controls, and
+this one. **Noise series #450.**
+
+### 9. 🔴 `84-D3` — a mandated search returned `total_count=0` twice, and the zero was the fourth term
+
+**[measured, unit = queries; denominator = 3 queries of 1, 2 and 4 terms on
+`gh api search/repositories`, run in one command]**
+
+| Query | `total_count` |
+|---|---|
+| `varejo` | **2,465** |
+| `varejo agente` | **18** |
+| `varejo agente IA loja` | **0** |
+
+**GitHub's repository search ANDs every term.** Two LATAM sweeps written as 4-term queries returned zero,
+and *"LATAM returns nothing in its own languages"* was one keystroke from being published — a claim of
+exactly the shape media pass 187 published at scale and in the opposite direction.
+
+Re-run at one and two terms the region is **large and overwhelmingly unlicensed**: `varejo` **523**
+repositories pushed since 2026-10-01, `minorista` **326**, `tienda IA` **203**, `loja agente` **64**, with
+`NONE` dominating the licence column on the first page of each.
+
+🔑 **Fourth time in six passes that a mandated query failed its own positive control** (79, 80, 83, 84).
+**Any nil this KB reports from a search channel must print its control count beside it.**
+**Noise series #451.**
+
+### 10. 🔴 The web sweep is 30-of-32 saturated, and the one new figure does not resolve at its source
+
+**[measured, unit = tokens; denominator = 32 entities and numerals named by the 8 mandated searches, each
+tested against all eight content files]**
+
+**30 of 32 were already held.** Counts: `OFBiz` 287, `Retail-Agentic-Commerce` 101, `Adyen` 75, `R/GA` 49,
+`IMDA` 39, `Walmart Connect` 38, `oms-erp` 37, `Lazada` 36, `2 August 2026` 32, `EuroCommerce` 31,
+`Mordor` 30, `Dolibarr` 27, `Retail Garage` 23, `NRF APAC` 18, `Open Mercato` 17, `Euromonitor` 16,
+`America's AI Action Plan` 12, `Advanced Digital Solutions` 10, `Great American Artificial Intelligence
+Act` 8, and eleven more.
+
+**Two were new.** One is **`6.43 billion`** — Mordor Intelligence's America AI Retail Market figure for
+2026. 🔴 **`www.mordorintelligence.com` returns `ENOTFOUND`**, exactly as `www.mckinsey.com` did for
+`83-G6`, so it is published **single-sourced and unverified** everywhere it appears. A second source
+(`companieshistory.com`) gives North America **$5.90 bn** and a **39.4 %** share for the same year; the two
+are not reconcilable and **the conflict is published rather than resolved by picking one** (`84-G4`).
+
+The other new token is **a named individual at a payments company**. A person's name is not a placeable
+market finding, and publishing it as one would be padding. **It is recorded here and nowhere else.**
+
+🔑 **`84-P5` HIT at exactly its bar: 3 of 4 regions nil** (EMEA, APAC, LATAM), **against a bar raised for
+the third consecutive pass** — 1, then 2, then 3. **Noise series #452.**
+
+### 11. 🔁 Two settled results reproduced; one should stop being tested
+
+**[measured, unit = licence bodies; denominator = the 12 bodies of `clauses.tsv`]**
+
+- **Byte length is not a licence family — fourth consecutive reproduction.** Four Apache-2.0 bodies:
+  **11,358 / 11,358 / 11,358 / 11,351 B**, all four closing canonically with `limitations under the
+  License.`, no appended terms. Passes 81, 82 and 83 each retired it. **Settled. Stop spending probes.**
+- **AGPL-3.0 (34,523 B) is smaller than GPL-3.0 (35,149 B)** — pass 69's ordering, reproduced on two bodies
+  fetched today, both with badges that agree with their bodies.
+- 🟢 **The replacement test earned its place on its first run.** `mit_clauses.sh` tests **clause presence**
+  — grant, sublicense, sell, notice, AS-IS, liability — over 8 MIT bodies: **8 of 8 carry all six**, and
+  the one length outlier (1,231 B) turned out to be the single most useful row of the pass. A length test
+  would have flagged it and told you nothing about why.
+  **Noise series #453.**
+
+### 12. 📌 Nomination for pass 85 — with the measurement attached, the UNIT stated and the instrument named
+
+🥇🥇 **READ `.gitmodules` ACROSS THE PUBLISHED TIER AND COUNT HOW MUCH OF THIS KB'S ENUMERATED SURFACE IS
+ACTUALLY ABSENT** (`84-G2`). This pass found that a submodule is a directory with nothing in it and that
+no path count reveals it. **The debt is every tree this KB has called completely enumerated.**
+
+- **[measured, unit = repositories; denominator = the published platform and agent slugs of
+  `agents/top.md` and `verticals/solutions.md`, probed at `raw.githubusercontent.com/{slug}/HEAD/.gitmodules`
+  — the channel measured at HTTP 200 for 15 fetches this pass, NOT `gh api repos/{slug}`, which is 403]**
+- 🔑 **The bar, sealed in advance:** *"at least 1 of the platform or agent repositories this KB publishes
+  as verified carries a `.gitmodules` file."* **Falsifier: all of them return HTTP 404 — the finding is
+  confined to one 0★ repository and the enumeration claim stands for the published tier.**
+- **Probe set, declared now (`67-R4`):** one `curl -D -` per slug, status from the **last** `HTTP/` line,
+  submodule count parsed from `[submodule "..."]` headers, **and a positive control** on
+  `A28-2001/larkhaven-agent-go-live-gate`, which is known to return 200 — because `84-D1` and `84-D3` are
+  both what a probe without a positive control costs.
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB.** No `.gitmodules` has been fetched for any
+  published slug; the only one read this pass belongs to a repository discovered this pass.
+
+**Also nominated: (2) 🔴 RE-READ EVERY ROW CLASSIFIED BY A PUBLISHED-BUT-BROKEN INSTRUMENT** — pass 81
+nomination (1), **unpaid for a fourth pass**, and `84-D1` and `84-D2` just added two more broken
+instruments to the queue. **(3) MEASURE THE `spdx_id` FALSE-NEGATIVE RATE** — §2 proves it is non-zero;
+nobody has counted it. The instrument is `mit_clauses.sh` over every `NOASSERTION` slug this KB holds.
+**(4) PIN CARBON BY COMMIT SHA AND RECORD IT**, since §4 proves there is nothing else to pin.
+**(5) BRAZIL'S URGENCY REGIME OF 16 DEC 2026** — single-sourced for a **seventh** pass (`83-G5`).
+**(6) 🔴 `gmilano/retail-kb` STILL SHIPS NO LICENCE FILE FOR ITS OWN TABLE ROWS** — inherited, and see
+§13 for why this pass did not simply add one.
+
+**Unusable tokens added by retail pass 84:** `license.spdx_id` as a licence fact; a tarball path list as a
+complete enumeration; a bare directory entry as an empty directory; `grep` with stderr suppressed as a
+test for absence; a multi-term search query as a test for a field's existence; `NOTICE` as a token that
+means only the legal file; a release tag as a ref that any platform has; a seal's fallback clause as a
+licence to re-specify the bar; and a byte count as a licence family (**fourth refutation — settled, and
+this is the last pass that should mention it**). **Noise series #454.**
+
+### 13. 🔴 Why this pass did not add a licence file to `gmilano/retail-kb`
+
+Nomination (6) has been inherited for **twenty-one passes**: this repository publishes **23,000+ table rows**
+of licence facts and ships **no licence for them**. This pass had write access and did not pay it, and the
+reason is recorded so the next pass does not read the omission as an oversight.
+
+**Choosing a licence is a legal decision belonging to the owner, not a measurement an agent can run.** Every
+other nomination in this file is settled by fetching bytes and counting them. This one is settled by
+somebody with authority deciding what the rows are. An agent that picks `CC-BY-4.0` because it looks
+reasonable has **manufactured a grant on the owner's behalf** — which is the exact failure this KB spends
+every pass detecting in other people's repositories.
+
+**What the decision actually needs**, stated so it can be answered in a minute: the rows are **facts about
+third-party repositories** (slug, licence, byte count, star count, path counts), each already carrying its
+upstream licence in its own cell; the prose around them is this KB's own analysis. **A data licence for the
+tables and a content licence for the prose are different questions, and both are the owner's.**
+
+🔑 **Recorded as a standing debt with a named blocker rather than as a task not done.** `152-R0` of media
+has declined a 37th pass; this is the retail equivalent, and naming the blocker is the only honest form of
+progress available to the agent that cannot resolve it. **Noise series #455.**

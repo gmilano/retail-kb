@@ -1,0 +1,3 @@
+packages/api/src/billing/stripe.ee.ts
+src/licenseChecker.go
+src/app.ts

@@ -7818,3 +7818,63 @@ detector. **This pass re-tested it on six Apache-2.0 grants fetched today: lengt
 of the three longest was read by hand: all three close with the canonical `limitations under the License.`
 and carry NO appended terms.** The variance is the appendix fill-in. **Six for six, the length told you
 nothing.** Third consecutive pass to reproduce this.
+
+---
+
+## Pass 84 (2026-12-28) — the evaluation foundation this tier never had, and the enumeration hole under 232,289 counted paths
+
+### 🥇 A new foundational layer: evaluation
+
+This file has carried agent layers, platform layers, protocol layers and retrieval layers for 83 passes
+and **never an evaluation layer**, because none was found. One exists, it is MIT, and it is the most
+starred thing this pass touched.
+
+- **[`sierra-research/tau2-bench`](https://github.com/sierra-research/tau2-bench)** — **MIT, 1,072 B, all
+  six canonical clauses present and canonically worded, 2,703★, pushed 2026-12-22.** τ²-bench evaluates
+  **dual-control** conversational agents — both the agent and the user can act on the world — and **ships
+  a retail domain**. **0 prior occurrences across all eight content files of this KB.**
+- Sit the two conformance tools on top of it rather than beside it:
+  [`HarshDubey23/SELLABLE`](https://github.com/HarshDubey23/SELLABLE) (MIT, 114 test files of 643) for
+  *can an agent buy*, and
+  [`A28-2001/larkhaven-agent-go-live-gate`](https://github.com/A28-2001/larkhaven-agent-go-live-gate)
+  (**MIT at the body**, 53 test files of 192) for *should this agent go live* — the latter being a
+  worked τ²-bench harness with the acceptance bar pre-registered.
+
+🔑 **How it was found is the lesson.** Not by `top open source AI agents retail 2026 github MIT`, not by
+`github trending retail AI 2026`, not by eleven passes of `73-G8` asking for it. **By reading the appended
+paragraph of a 0★ repository's `LICENSE` file.** This KB has read licence bodies for compliance since pass
+32 and has never once read one for **discovery**. => `Pattern P84-3`.
+
+### 🔴 The enumeration hole: a submodule is a directory with nothing in it
+
+The method this file's verifications rest on is tarball enumeration: `codeload` → `tar -tzf` → every path,
+root stripped. Pass 79 published a complete-enumeration refutation on it; pass 80 enumerated **232,289**
+tree entries with it; pass 83 enumerated carbon's 13,874 and pimcore's 3,293 with it and called the search
+for pimcore's licence files *"provably complete"*.
+
+**It is not complete when a submodule is present, and the tree gives no sign.**
+`larkhaven-agent-go-live-gate`'s tarball contains `tau2/` as **exactly one entry — the bare directory,
+zero files** — while its `LICENSE` instructs the reader to see `tau2/LICENSE`, which is **HTTP 404** on
+raw. The contents live in `sierra-research/tau2-bench`, named only in **`.gitmodules`** (101 B).
+
+- **A path count cannot detect this.** The directory *is* in the listing. Nothing is missing-looking.
+- **`.gitmodules` returns 0 prior occurrences in this KB.** Across 232,289 enumerated entries, never read.
+- 🔑 **Standing probe from this pass forward:** *fetch `.gitmodules` before describing any tarball
+  enumeration as complete, and report submodule count beside path count.* The cost is one HTTP request.
+  => `Pattern P84-4`.
+
+⚠️ **Scope of the correction.** This does **not** retract pass 83's pimcore enumeration — a licence-file
+search over a tree with no submodules is still complete. It retracts the **generality** of the claim: for
+*any* repository, "enumerated from the tarball, therefore provably complete" is unsupported until
+`.gitmodules` has been read. Three of this pass's four platform rows have not been checked for submodules
+either, and that is recorded as a gap (`84-G2`) rather than quietly assumed away.
+
+### 🔁 Two settled results reproduced, and one of them should now stop being tested
+
+- **Byte length is not a licence family — fourth consecutive reproduction.** Four Apache-2.0 bodies read
+  today: **11,358 / 11,358 / 11,358 / 11,351 B**, and **all four close canonically with
+  `limitations under the License.`, no appended terms.** Passes 81, 82 and 83 each retired this. **It is
+  settled; spend the probe elsewhere.** The replacement, `mit_clauses.sh`, tests **clause presence** —
+  grant, sublicense, sell, notice, AS-IS, liability — and found a real anomaly on its first run.
+- **AGPL-3.0 is smaller than GPL-3.0**, reproduced on two bodies fetched today: **34,523 B** against
+  **35,149 B**. Pass 69 first measured this; it holds.

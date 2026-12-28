@@ -1,0 +1,15 @@
+omnimux-ai/omnimux-client
+codespar/codespar-core
+millers-dev/fast-buy-json
+everest-an/protocolbanks
+mrkhoa99/ecomminux
+hajekim/gougle-store
+HankGuo/closing-guard
+Codewizard1312/ReturnGuard
+A28-2001/larkhaven-agent-go-live-gate
+M1000coder/retail-ops
+ashishpatel26/500-AI-Agents-Projects
+juanidives/databricks-ai-analyst
+Crawlora-org/crawlora-skills
+nicoscAIdev/sepa-price-pipeline
+JiRaska/open-bank-oss

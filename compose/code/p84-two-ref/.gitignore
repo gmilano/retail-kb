@@ -1,2 +1,5 @@
 tarballs/
 *.tar.gz
+*.tmp
+__pycache__/
+trees/crbnos__carbon.files

@@ -11,6 +11,95 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 84) — the agent tier's best repository was named inside another repository's licence file: a 2,703★ MIT benchmark eleven passes of searching never found, and a `NOASSERTION` that is a complete MIT grant
+
+> **Every row below was verified at the bytes this pass.** The licence body was fetched from
+> `raw.githubusercontent.com` at the ref `HEAD` resolves to, its status read from the **last** `HTTP/`
+> line (`181-R1`), its byte length recorded, and — new this pass — **the presence of each of MIT's six
+> canonical clauses tested individually**, never a byte count and never a badge. Pass 83 retired byte
+> length as a licence identity for the third time and said stop testing it; `mit_clauses.sh` tests
+> **clause presence** instead, which is a different property and the one that decides whether a studio
+> can ship the output. `verify_rows.sh`, `mit_clauses.sh`, `verified_rows.tsv` and `clauses.tsv` in
+> `compose/code/p84-two-ref/` reproduce the table.
+
+| Agent / tool | Licence (read at the bytes) | Bytes | ★ | Pushed | What it does |
+|---|---|---|---|---|---|
+| [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) | MIT (canonical, 6/6 clauses) | 1,072 | 2,703 | 2026-12-22 | 🆕 **0 prior mentions in 83 passes.** τ²-bench — dual-control conversational-agent benchmark **with a retail domain**. The evaluation substrate `73-G8` has wanted for eleven passes. **Found by reading another repo's LICENSE, not by any search** |
+| [HarshDubey23/SELLABLE](https://github.com/HarshDubey23/SELLABLE) | MIT (canonical, 6/6) | 1,078 | 6 | 2026-12-28 | Tests whether an AI agent can actually buy from your store. **`84-P6`: 114 test FILES of 643 — it is not a README** |
+| [A28-2001/larkhaven-agent-go-live-gate](https://github.com/A28-2001/larkhaven-agent-go-live-gate) | **MIT at the body**, API says `NOASSERTION`/`Other` | 1,231 | 0 | 2026-12-27 | Pre-registered go/no-go evaluation of a retail customer-support agent on τ²-bench. Ships `PREREG.md`, `SPEC.md`, `DEVIATIONS.md`, 53 test files of 192 |
+| [codespar/codespar-core](https://github.com/codespar/codespar-core) | MIT (canonical, 6/6) | 1,065 | 2 | 2026-12-28 | 🆕 Commerce SDK for AI agents — sessions, managed auth, Complete Loop orchestration, **written for Latin America**. A LATAM-placed agent tier, which this KB has almost none of |
+| [Codewizard1312/ReturnGuard](https://github.com/Codewizard1312/ReturnGuard) | MIT (canonical, 6/6) | 1,070 | 0 | 2026-12-28 | 🆕 Governed multi-agent refund and fraud intelligence over an e-commerce returns flow |
+| [millers-dev/fast-buy-json](https://github.com/millers-dev/fast-buy-json) | MIT (canonical, 6/6) | 1,070 | 0 | 2026-12-28 | 🆕 FastBuyJSON — a JSON interchange standard for agent↔merchant purchase, a fourth entrant beside ACP/UCP/AP2 |
+| [M1000coder/retail-ops](https://github.com/M1000coder/retail-ops) | MIT (canonical, 6/6) | 1,067 | 0 | 2026-12-26 | 🆕 Local-first, **offline** retail ops agents for small business — planning, tracking, restock |
+| [juanidives/databricks-ai-analyst](https://github.com/juanidives/databricks-ai-analyst) | MIT (canonical, 6/6) | 1,077 | 0 | 2026-12-28 | 🆕 Retail-sales analyst agent on Databricks with **governed KPIs and measured accuracy** — the rare agent row that ships an accuracy claim |
+| [Crawlora-org/crawlora-skills](https://github.com/Crawlora-org/crawlora-skills) | MIT (canonical, 6/6) | 1,065 | 2 | 2026-12-28 | 🆕 Agent Skills for structured public web data including e-commerce — the skills tier pass 71 mapped |
+| [HankGuo/closing-guard](https://github.com/HankGuo/closing-guard) | Apache-2.0 (canonical close) | 11,358 | 0 | 2026-12-26 | 🆕 **APAC-placed.** Local-first store-closing safety agent: an old phone + MiniCPM-V on-device + SHA-256 hash-chained evidence. No cloud |
+
+**Ten rows. 10 of 10 fetched HTTP 200; 10 of 10 licence titles and clause sets read from the body.**
+**Nine are new to this KB** (`SELLABLE` was published last pass and is re-verified, not re-counted).
+
+### 🔑 1. The most valuable repository of this pass was named in a licence file, not by a search
+
+`sierra-research/tau2-bench` is **MIT, 1,072 B, all six canonical clauses, 2,703★**, and it has **zero
+prior occurrences across all eight content files** — 83 passes, including eleven consecutive passes in
+which `73-G8` asked for exactly this: an evaluation harness the agent tier can be measured against.
+
+**It was not found by a query.** It was found by reading the **appended paragraph** of
+`larkhaven-agent-go-live-gate`'s `LICENSE` — a 0★ repository that this KB's own star-ranked sweeps would
+never promote. The appendix reads:
+
+> *"tau2-bench (in the `tau2/` submodule, and any parts copied from it) is Copyright (c) 2025 Sierra
+> Research and is used under its own MIT license. See `tau2/LICENSE`."*
+
+🔑 **The licence file is a discovery channel, and this KB has spent 83 passes treating it only as a
+compliance object.** => `Pattern P84-3`.
+
+### 🔑 2. `NOASSERTION` is a statement about the classifier, not about the grant
+
+GitHub's API reports `larkhaven-agent-go-live-gate` as `spdx_id: NOASSERTION`, `name: Other`. **The body
+is a complete, unmodified MIT grant** — permission grant, sublicense, sell, notice clause, AS-IS
+disclaimer and liability limitation all present and canonically worded — **plus 161 bytes of honest
+inbound attribution that adds no restriction whatsoever.**
+
+This KB has published `NOASSERTION` as a red flag four times: *"a 139★ NOASSERTION that forbids
+commercial use"* (pass 74), *"two of retail's three biggest platforms ship a NOASSERTION badge"*
+(pass 74), and twice more since. **This is the first `NOASSERTION` in 83 passes that resolves to a
+complete permissive grant, made non-canonical only by telling the truth about a dependency.**
+
+🔴 **The client-facing consequence is a measurable false-negative rate.** A studio that filters candidate
+repositories on `license.spdx_id` — which is the obvious, documented, one-field way to do it — **discards
+an MIT-licensed pre-registered evaluation harness** and keeps nothing it could not have kept anyway.
+=> `Pattern P84-2`.
+
+### 🔴 3. And the appendix points at a file the distributed artifact does not contain
+
+`tau2/LICENSE` is **HTTP 404** on `raw.githubusercontent.com`. The codeload tarball ships `tau2/` as
+**exactly one entry — a bare directory, zero files inside it.** `.gitmodules` (101 B) explains why:
+
+```
+[submodule "tau2"]
+	path = tau2
+	url = https://github.com/sierra-research/tau2-bench
+	shallow = true
+```
+
+**The grant the licence tells you to read is in a different repository.** Clone without
+`--recurse-submodules` and you hold a project whose own `LICENSE` cites a licence file you do not have.
+**This is a limit of this KB's primary instrument, found by using it** — see `repos/trending.md` pass 84
+§2 for what it does to pass 81's complete-enumeration claim.
+
+### 📋 What is NOT in the table, and why
+
+- **`nicoscAIdev/sepa-price-pipeline`** — an Argentine daily retail-price pipeline over the public **SEPA**
+  price-publication base. Genuinely LATAM-placed public-data retail infrastructure, and **no grant file at
+  15 spellings**. Recorded as a gap (`84-G3`), not as a row.
+- **`JiRaska/open-bank-oss`** (Apache-2.0, 11,351 B, 49★) — *retail banking*. **A `retail` homograph**,
+  which pass 77 established and this pass reproduces. It is a financial-services row and belongs to that
+  KB, not this one.
+- **`everest-an/protocolbanks`** (GPL-3.0, 35,149 B at the body, badge agrees) — an agent-commerce control
+  plane. Copyleft, so it sits in `repos/trending.md`, not in the tier a studio links against.
+
+
 ## 2026-12-28 (pass 83) — the gated surface measured: two platforms, three marker dialects, and a detector that counts the licence that defines it
 
 > **Every row below was verified at the bytes this pass**: the licence body was fetched from

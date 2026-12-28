@@ -6146,3 +6146,56 @@ every grant file reading clean, because each platform marks the boundary in a di
   excluded"* as to whether it was exceeded.
 
 **Full measurement, both trees, all four markers: `intel/trends.md` pass 83 §§1–4.**
+
+---
+
+## Pass 84 (2026-12-28) — the evaluation tier, and a licence field that drops a licensed repository
+
+**Ten rows were verified at the bytes this pass; the table, the clause-by-clause reads and the nine new
+discoveries are in `agents/trending.md` pass 84.** What belongs here is what a studio should do
+differently as a result.
+
+### 🥇 `73-G8` closes after eleven passes, with three instruments instead of one
+
+For eleven consecutive passes this KB recorded that the retail agent tier had **no way to be measured**.
+It now has three, all MIT, all verified at the bytes this pass:
+
+| Layer | Repo | Licence | ★ | What it gives a studio |
+|---|---|---|---|---|
+| **Benchmark** | [`sierra-research/tau2-bench`](https://github.com/sierra-research/tau2-bench) | **MIT**, 1,072 B, 6/6 canonical clauses | **2,703** | τ²-bench — dual-control conversational-agent evaluation **with a retail domain**. The substrate the other two sit on |
+| **Pre-registered evaluation** | [`A28-2001/larkhaven-agent-go-live-gate`](https://github.com/A28-2001/larkhaven-agent-go-live-gate) | **MIT at the body** (API: `NOASSERTION`) | 0 | A **go/no-go gate** for putting a retail support agent live: `PREREG.md`, `SPEC.md`, `DEVIATIONS.md`, 53 test files of 192 |
+| **Commerce conformance** | [`HarshDubey23/SELLABLE`](https://github.com/HarshDubey23/SELLABLE) | **MIT**, 1,078 B, 6/6 | 6 | Can an agent actually buy from your store — **114 test files of 643**, verified this pass (`84-P6`) |
+
+🔑 **The pre-registration layer is the one worth naming to a client.** `larkhaven` ships a `PREREG.md` and
+a separate `DEVIATIONS.md`: the bar is written down **before** the run and every departure from it is
+recorded afterwards. **That is the discipline this KB applies to its own passes** (`compose/predictions_*`),
+and it is the first time an outside retail-agent repository has been found doing the same thing. A studio
+that cannot show a client a pre-registered acceptance bar is asking to be judged on a demo.
+
+### 🔴 Do not filter candidate repositories on `license.spdx_id`
+
+**`larkhaven-agent-go-live-gate` is reported by GitHub's API as `spdx_id: NOASSERTION`, `name: Other`, and
+its licence file is a complete, unmodified MIT grant** — all six canonical clauses present and canonically
+worded — followed by **161 bytes of inbound attribution that imposes no restriction at all**.
+
+Eighty-three passes of this KB have treated `NOASSERTION` as a warning, correctly in every prior instance
+(pass 74 found a 139★ `NOASSERTION` that forbids commercial use). **This is the first instance where it
+means the opposite.** `NOASSERTION` reports that **GitHub's classifier declined to match the file**, which
+a non-canonical appendix is sufficient to cause. It says nothing about the grant.
+
+**The rule, for any engagement that screens open source at scale:** `spdx_id` is a *triage* field. A
+`NOASSERTION` must be **read**, not dropped — and a screen that drops it has a false-negative rate nobody
+has measured. => `Pattern P84-2`.
+
+### 📍 Where the new agent rows are placed
+
+- **LATAM** — [`codespar/codespar-core`](https://github.com/codespar/codespar-core) (MIT, 1,065 B): a
+  commerce SDK for AI agents **written for Latin America**, with sessions, managed auth and order
+  orchestration. This KB holds almost no LATAM-placed agent tier, and this is the first MIT one.
+- **APAC** — [`HankGuo/closing-guard`](https://github.com/HankGuo/closing-guard) (Apache-2.0, 11,358 B):
+  store-closing safety on an **old phone, fully offline**, with SHA-256 hash-chained evidence. The
+  on-device tier for markets where connectivity, not licensing, is the constraint.
+- **Global** — [`millers-dev/fast-buy-json`](https://github.com/millers-dev/fast-buy-json) (MIT) is a
+  **fourth** agent↔merchant purchase interchange beside ACP, UCP and AP2. **This KB has recorded the
+  protocol war as the story of the year for 84 passes; the entrant count is still rising, and none of the
+  four has a conformance suite with more stars than `SELLABLE`'s six.**

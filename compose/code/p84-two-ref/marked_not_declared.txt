@@ -1,0 +1,4 @@
+.claude/rules/coding-conventions.md
+ci/checks/src/conformance/licensing/spdx-license-header.ts
+ci/checks/src/license-headers.ts
+ci/checks/src/sources/license-files.test.ts
