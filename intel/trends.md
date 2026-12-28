@@ -19026,3 +19026,265 @@ tables and a content licence for the prose are different questions, and both are
 🔑 **Recorded as a standing debt with a named blocker rather than as a task not done.** `152-R0` of media
 has declined a 37th pass; this is the retail equivalent, and naming the blocker is the only honest form of
 progress available to the agent that cannot resolve it. **Noise series #455.**
+
+## Added 2026-12-28 (pass 85) — the highest-starred row in the KB is licensed by a routing table, "completely enumerated" dies on 133 submodules nobody has read, and four passes of calling the regional channel saturated were wrong
+
+### 1. 🥇🥇 `85-P1` HIT on both clauses — the enumeration debt has a number at last
+
+**[measured, unit = repositories; denominator = the **1,146** distinct slugs of `agents/top.md` ∪
+`verticals/solutions.md`, enumerated at seal time. Probe:
+`raw.githubusercontent.com/{slug}/HEAD/.gitmodules`, status from the LAST `HTTP/` line. Raw:
+`compose/code/p85-submodules/gitmodules.tsv`]**
+
+| | |
+|---|---|
+| Probed | **1,146** |
+| HTTP 200 | **35** |
+| HTTP 404 | **1,111** |
+| Any other status | **0** — **every slug returned a decision; nothing excluded** |
+| Carrier rate | **3.054 %** · sealed bound **≤ 10 %** |
+| Bearers (≥ 1 submodule) | **29** |
+| **Submodules declared** | **133** |
+
+Clause A asked for **≥ 1** carrier and got **35**. Clause B bounded the rate at **≤ 10 %** and measured
+**3.054 %**. **Both HIT.** `84-G2` closes.
+
+🔑 **The bound mattered more than the existence claim.** Clause A could barely lose over 1,146 slugs —
+which the seal said in writing. **Clause B was the slot that could lose**, and had it lost, every path
+count in 85 passes would have been an undercount of unknown size. **It is bounded at 3 %, so the debt is
+real, enumerable and payable.** **Noise series #470.**
+
+### 2. 🥇 The headline: a licence file that is a MAP, and the pass that read its bytes still got it wrong
+
+**[measured, unit = 1 repository; 4 files fetched at `raw.githubusercontent.com`, all HTTP 200]**
+
+`Canner/WrenAI` — **18,354★, the highest-starred row in this KB's agent tier** — was published as
+*"Apache-2.0 … License read and confirmed genuine Apache-2.0 (2,214 B) despite the API reporting
+`NOASSERTION`."* **The 2,214 B is exact. The conclusion is wrong.**
+
+The file is titled **`WrenAI License Overview`** and contains **no grant**. It is a path → licence map:
+Apache-2.0 for `core/**`, `sdk/**`, `skills/**`, `examples/**` and root; **CC BY 4.0 for `docs/**`**; and
+it ships **`LICENSE-AGPL-3.0` (34,583 B) in the tree today**, "pre-emptively", for modules *"introduced in
+the future"*. It further declares that **where a package manifest disagrees with it, the manifest wins** —
+i.e. **the grant file declares itself insufficient** — and **carves out the "Wren"/"WrenAI" trademarks**
+from every licence it references. All three sibling texts were fetched and are genuine: **11,342 B
+Apache-2.0, 18,657 B CC BY 4.0, 34,583 B AGPL-3.0.**
+
+🔑 **Four passes matched a licence NAME against a document that contains none.** `84-P2`'s `license.spdx_id`
+lesson was *"a `NOASSERTION` must be read, not dropped"* — **it was read, and reading was not enough,
+because the reader was looking for a family.** => `Pattern P85-1`. **Row corrected in `agents/top.md`
+this pass. Noise series #471.**
+
+### 3. 🔴 A NEW CLASS, confirmed on two independent channels: the empty `.gitmodules`
+
+**6 of the 35 carriers return HTTP 200 with `content-length: 0`.** HTTP alone cannot distinguish that
+from a file with content, so a second channel was used: `git ls-tree HEAD .gitmodules` on
+`Chicago/food-inspections-evaluation` →
+**`100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`**, `git cat-file -s` → **0**. **That hash is
+git's canonical empty blob.** Tracked, committed, empty — a tree that had submodules, removed them, and
+kept the declaration.
+
+`Canner/WrenAI` · `Project-OSRM/osrm-backend` · `osm-search/Nominatim` · `Nixtla/neuralforecast` ·
+`openfoodfacts/openfoodfacts-server` · `Chicago/food-inspections-evaluation`
+
+`osrm-backend` was additionally probed at an explicit `master` (**200, 0 B**) and `main` (**404**), so the
+zero is the file, **not a `HEAD`-alias artefact**. **A carrier count overstates the real debt by 6 of 35 =
+17.1 %;** honest figures **35 / 29 / 2.531 %**. => `Pattern P85-2`. **Noise series #472.**
+
+### 4. 🔴 `85-P2` REFUTED, and the refutation found the most engagement-relevant licence in the file
+
+Nomination (2) of pass 81, **unpaid for four passes**, was paid. The bar — *"≥ 2 of the 5 `?`-rows resolve
+to a named licence family at one of 15 spellings"* — measured **0 of 5** as sealed, and **1 of 5** with the
+spelling list corrected. 🔴 **REFUTED on both readings.**
+
+🥇 **The one that resolved is `woocommerce/woocommerce` → `license.txt`, 19,288 B, GPL-2.0.** One of the
+largest retail commerce platforms in the world sat in this KB's tables with **`?`** for its licence, and
+the answer is **copyleft at the storefront layer** — the single most consequential licence fact in the
+vertical tier. **It was one lowercase spelling away.**
+
+🔑 **And the other four carry no grant at 26 spellings.** `?` **understated one row and was too generous
+for four**: "unknown" reads as "probably fine", while **no grant at 26 spellings is unlicensed.**
+**Noise series #473.**
+
+### 5. 🔴 Two defects, both in this pass's OWN sealed instruments, both printed by the data
+
+**`85-D1` — the spelling vocabulary.** `raw.githubusercontent.com` is **case-sensitive**. The sealed
+15-spelling list holds `LICENSE.txt`, `LICENCE.txt` and `license.md` and **not `license.txt`** — the
+commonest spelling in the entire WordPress/GPL ecosystem. On `woocommerce/woocommerce`, **every one of
+eight other spellings returns 404 and `license.txt` returns 200 with 19,288 B.**
+🔑 **This KB's own prose names the string `license.txt` 126 times.** **A hand-assembled term list drifts
+from the corpus it is meant to cover, and only a run against the real corpus shows it.**
+=> `Pattern P85-3`.
+
+**`85-D2` — the classifier's clause order.** The first run filed that GPL-2.0 body as **LGPL**, because
+**GPL-2.0's own text names the Lesser GPL twice** — preamble and closing. **A licence body that names
+another licence is a homograph trap**, exactly as `NOTICE` was in `84-D2`. Fixed by anchoring to the
+**title block** (first five non-blank lines, body decides nothing) and controlled in the same command:
+`GPL-2.0` ✓, `MIT` ✓, `Apache-2.0` ✓. => `Pattern P85-4`.
+
+🔴 **Both were caught by the data, not by the controls** — second consecutive pass where `168-R1` fails.
+**But the seal had named this exact slot as the one that could embarrass the pass**, and it did. **A
+pre-registered embarrassment is the cheapest control there is. Noise series #474.**
+
+### 6. 🔴 `85-P5` REFUTED — and the saturation metric that produced four passes of false confidence is not a property of the channel
+
+**[measured, unit = regions; denominator = the 4 mandated regions over **42** probed tokens]**
+
+The bar, raised for a fourth consecutive pass, was **all 4 of 4 regions nil**. Measured: **1 of 4**
+(EMEA only). 🔴 **REFUTED**, and decisively — **North America, APAC and LATAM each produced new, placed,
+2026-dated figures.**
+
+| Pass | Bar | Nil regions | Tokens | Saturation |
+|---|---|---|---|---|
+| 82 | 1 | 3 of 4 | — | — |
+| 83 | 2 | 3 of 4 | — | — |
+| 84 | 3 | 3 of 4 | 32 | **93.8 %** |
+| **85** | **4** | **1 of 4** | **42** | **71.4 %** |
+
+🥇 **The real finding is that 93.8 % and 71.4 % are not comparable, and no pass noticed.** **Saturation is
+measured over a token set the measuring pass chooses for itself.** Pass 84 probed 32 tokens and pass 85
+probed 42, including regional numerals pass 84 never put to the probe. **A pass can raise its own
+saturation by probing tokens it expects to hold, and lower it by probing more widely — the metric
+describes the sweep, not the channel.** Four passes of "the regional channel is saturated" rested on a
+number that moves with the sampling. => `Pattern P85-6`. **Noise series #475.**
+
+### 7. 🔴 The source limit, 48th consecutive pass, and what it does to this KB's two halves
+
+`WebFetch` on `www.deloitte.com` → **`getaddrinfo ENOTFOUND`**. Per that channel's guidance **no further
+hosts were attempted**. **Every market figure published this pass is a search snippet**, attributed and
+**not adopted**.
+
+**Channels measured this session** — 🟢 WORKING: `raw.githubusercontent.com` (1,146 + ~60 fetches),
+`git ls-remote`, `gh api search/repositories`, `gh api search/users`, a `git clone --filter=blob:none`.
+🔴 **REFUSED: `gh api repos/{slug}`, `gh api users/{login}`** (*"sessions are bound to their configured
+repositories"*, **fourth industry**), **and every non-GitHub host.**
+
+🔑 **The honest consequence: this KB's repository layer is read at the bytes and reproducible; its market
+layer is entirely secondary.** **The two should not be quoted as though they were of equal evidential
+quality**, and `intel/market.md` now says so in its own cross-region reading. **Noise series #476.**
+
+### 8. 🟢 `85-P6` HIT — this KB's own MIT / Apache cells hold up at 24 of 25
+
+**[measured, unit = repositories; denominator = the first **25** of the **96** published MIT/Apache-2.0
+cells, in `sort -u` order, that answer 200 on a grant file. Raw: `clauses85.tsv`]**
+
+**24 of 25 carry all six canonical clauses**, bar ≥ 23. Twelve MIT bodies (1,056–2,018 B), twelve
+Apache-2.0 (11,309–11,376 B). **The one failure is `Canner/WrenAI`** — the only sampled slug whose title
+block names no licence at all.
+
+🔑 **The instrument that found it is a title-block test, and a length test could not have.** Pass 84
+retired byte length for the fourth time; **this pass ran no length test and spent the probe on the title
+instead**, which is why the single anomaly in 25 surfaced at all. **Noise series #477.**
+
+### 9. The protocol war: two new entrants, eight named interchanges, still no conformance leader
+
+| Entrant | Licence (read) | B | HEAD | Prior occurrences |
+|---|---|---|---|---|
+| [ZenHive/mpp](https://github.com/ZenHive/mpp) | **MIT** | 1,064 | `74bec47a3d9b` | **0** |
+| [bepleez/intent-commerce-protocol](https://github.com/bepleez/intent-commerce-protocol) | **Apache-2.0** | 11,359 | `fb82729b638b` | **0** |
+
+Census in this KB's own corpus: `UCP` 203 · `ACP` 163 · `AP2` 83 · `x402` 73 ·
+`Agentic Commerce Protocol` 15 · `a-comm-evidence-protocol` 10 · `fast-buy-json` 4 ·
+`Machine Payments Protocol` 2 · **`Intent Commerce Protocol` 0 → published here.**
+
+🔴 **Both UNPLACED and written down as such.** `search/users` returns `type: Organization` for both owners
+and nothing else; `users/{login}` is 403. **The organisation axis answered and the location axis has no
+channel** — media's `Pattern 558` second axis, met again on a company rather than an institution.
+=> `Pattern P85-5`. **Noise series #478.**
+
+### 10. 🟢 `85-P3` HIT — carbon pinned, after 85 passes of figures about an unidentifiable tree
+
+**`crbnos/carbon` @ `ea277c54d578e3dcba7bb2ac71477e7f8708474f`**, `git ls-remote … HEAD`, **0 prior
+occurrences** across the eight content files. `gh api repos/crbnos/carbon` was tried **first** and
+returned **HTTP 403** exactly as the seal predicted — **measured, not assumed.**
+
+This KB has published **672, 88, 760, 738, 26 and 13,874** about carbon's tree. **All of them describe a
+branch that moves with no version number**, because the platform publishes **zero tags** (pass 84, against
+a control of 14,949 / 748 / 364 / 299). **A client legal review can now name the tree it approved.**
+**Noise series #479.**
+
+### 11. 🔴 Where the submodule debt actually lands, for a studio
+
+Not all 29 bearers matter equally. **Four change a recommendation:**
+
+- **`snowplow/snowplow` — 39 submodules**, first `1-trackers/javascript`: **the trackers are the product.**
+- **`matomo-org/matomo` — 17**, first `plugins/SecurityInfo`: **the plugins are the extensibility story.**
+- **`getlago/lago` and `checkmarble/marble` — 2 each, first `api`**: **the server itself is a submodule.**
+  The repository this KB names as the platform is a pointer to the platform.
+- **`frePPLe/frepple` — 1, `freppledb/odoo/odoo_addon`**: **the Odoo bridge this KB recommends as
+  frepple's ERP integration path is not in frepple's tree.**
+
+And in the agent tier, the one that breaks a recipe: **`A28-2001/larkhaven-agent-go-live-gate` vendors
+`tau2`.** The benchmark eleven passes could not find, published last pass as the tier's best result, **is
+not in that repository.** Its 192 paths and 53 test files are the harness; **the thing under test arrives
+by `git submodule update --init`, and fails silently without it.** **Noise series #480.**
+
+### 12. 📌 Nomination for pass 86 — with the measurement attached, the UNIT stated and the instrument named
+
+🥇🥇 **READ THE GRANT OF EVERY SUBMODULE THIS PASS ENUMERATED** (`85-G1`). This pass measured **133
+submodules across 29 published repositories** and **read not one of their licences.** `.gitmodules`
+records a **URL, not a licence**: a permissive superproject can vendor a copyleft dependency and no grant
+file in the superproject says so. **The debt is now enumerated, which is exactly what makes it payable.**
+
+- **[unit = submodules; denominator = the **133** `[submodule]` stanzas in the 29 bearer files already
+  committed in `compose/code/p85-submodules/gitmodules.tsv`, whose `url =` lines resolve to
+  `owner/repo` slugs — probed at `raw.githubusercontent.com/{slug}/HEAD/{spelling}`, the channel measured
+  at HTTP 200 for over 1,200 fetches this pass, **NOT** `gh api repos/{slug}`, which is 403]**
+- 🔑 **The bar, sealed in advance:** *"at least 1 of the 133 submodules resolves to a licence family that
+  is NOT permissive (GPL, AGPL, LGPL, MPL, CC-BY-SA, or no grant at all)."* **Falsifier: all 133 resolve
+  permissive or unreachable — the superproject licence is then a safe proxy for the tree and `85-G1`
+  closes as a non-finding.**
+- **Probe set, declared now (`67-R4`):** parse `url =` from each stanza → normalise to `owner/repo` →
+  `family.sh` over the **26-spelling** list of `reread_qmark2.sh` (**not** the 15 that produced `85-D1`) →
+  classify from the **title block only** (`85-D2`). **Positive control** on `snowplow/snowplow`'s first
+  stanza; **negative control** on an impossible slug; **denominator assertion** that 133 stanzas parse
+  before any zero is reported (`Pattern P84-6`).
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB.** No submodule grant has been fetched by any
+  pass; only the stanzas have.
+
+**Also nominated: (2) 🔴 DERIVE THE SPELLING LIST FROM THE CORPUS INSTEAD OF BY HAND** (`85-G3`) —
+`license.txt` appears **126 times in this KB's prose and zero times in its sealed probe**. The instrument
+is a `grep -oiE` over all eight content files for grant-file-shaped filenames, diffed against the probe
+list. **(3) FIX THE FOUR `?` ROWS THAT ARE ACTUALLY UNLICENSED** (`85-G2`) — "unknown" reads as "probably
+fine" and no grant at 26 spellings is neither. **(4) RE-RUN THE SATURATION METRIC ON A TOKEN SET DRAWN BY
+RULE, NOT BY THE MEASURING PASS** (`Pattern P85-6`) — the only way the figure becomes comparable across
+passes. **(5) BRAZIL'S URGENCY REGIME OF 16 DEC 2026** — single-sourced for an **eighth** pass (`83-G5`);
+the channel that could settle it has been dead for 48. **(6) 🔴 `gmilano/retail-kb` STILL SHIPS NO LICENCE
+FILE FOR ITS OWN TABLE ROWS** — inherited, **twenty-second** pass; see §13.
+
+**Unusable tokens added by retail pass 85:** a licence **name** as a test for a licence **file** (the file
+may be a routing table); `.gitmodules` **existence** as submodule existence; an **HTTP 200** as a non-empty
+body; a **hand-written spelling list** as a grant-file vocabulary; `LESSER` **anywhere in a body** as a
+test for LGPL; a **saturation percentage** as a property of a channel rather than of a sampling;
+`gh api users/{login}` and `gh api repos/{slug}` **on this session**; an **acronym from a URL slug** as a
+placeable finding; and a **superproject grant** as the licence of the tree. **Noise series #481.**
+
+### 13. 🔴 Why this pass, too, did not add a licence file to `gmilano/retail-kb`
+
+Nomination (6) has now been inherited for **twenty-two passes**: this repository publishes **23,000+ table
+rows** of licence facts and ships **no licence for them**. This pass had write access and did not pay it.
+
+**The reason is unchanged and is restated rather than quietly dropped: choosing a licence is a legal
+decision belonging to the owner, not a measurement an agent can run.** Every other nomination in this
+file is settled by fetching bytes and counting them. **An agent that picks `CC-BY-4.0` because it looks
+reasonable has manufactured a grant on the owner's behalf** — which is the exact failure this pass spent
+1,146 fetches detecting in other people's repositories, and which `§2` shows this KB has already
+committed *against itself* by filing a routing table as Apache-2.0.
+
+🔑 **This pass adds one new argument for acting.** `85-P2` measured that **four of this KB's own `?` rows
+are repositories with no grant at 26 spellings** — and this KB **is one of them.** It is now, by its own
+published method, **an unlicensed repository making licence claims about unlicensed repositories.**
+**The blocker is named, the decision remains the owner's, and the asymmetry is on the record.**
+**Noise series #482.**
+
+## Nominations for pass 86
+
+*(Recorded at the very end, above the next pass's trends, strictly append-only and never re-ordered.)*
+
+1. 🥇🥇 **Read the grant of every one of the 133 enumerated submodules** (`85-G1`) — bar, falsifier,
+   probe set and controls are specified in §12 above and are ready to seal verbatim.
+2. **Derive the grant-file spelling list from this KB's own corpus** (`85-G3`).
+3. **Resolve the four `?` rows that are unlicensed rather than unknown** (`85-G2`).
+4. **Re-run saturation on a rule-drawn token set** (`Pattern P85-6`).
+5. **Brazil's urgency regime of 16 Dec 2026** — 8th pass single-sourced (`83-G5`).
+6. 🔴 **`gmilano/retail-kb`'s own licence** — 22nd pass, blocker named, owner's decision.

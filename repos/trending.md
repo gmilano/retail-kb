@@ -11,6 +11,112 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 85) — the platform tier's enumeration debt measured at last: 19 of this KB's recommended platforms vendor code their path counts never saw, 133 submodules across the tier, and six HTTP 200s over a zero-byte file
+
+**[measured, unit = repositories; denominator = the **1,146** distinct `owner/repo` slugs occurring in
+`agents/top.md` and `verticals/solutions.md`, enumerated by `grep` + `sort -u` at seal time into
+`compose/code/p85-submodules/published_slugs.txt`. Probe: one `curl -s -L -D` per slug at
+`raw.githubusercontent.com/{slug}/HEAD/.gitmodules`, status from the **LAST** `HTTP/` line. Raw:
+`gitmodules.tsv`.]**
+
+`84-G2` asked how much of this KB's enumerated surface is actually absent. **It is answered.**
+
+| | |
+|---|---|
+| Slugs probed | **1,146** |
+| HTTP 200 (`.gitmodules` present) | **35** |
+| HTTP 404 | **1,111** |
+| Any other status | **0** — *every slug returned a decision; nothing was excluded* |
+| **Carrier rate** | **3.054 %** (sealed bound: ≤ 10 % — **HIT**) |
+| Carriers with ≥ 1 submodule | **29** |
+| 🔴 Carriers whose file is **EMPTY** | **6** |
+| **Total submodules declared across the tier** | **133** |
+
+**Nineteen of the 35 are rows in `verticals/solutions.md`** — platforms this KB recommends as
+foundations:
+
+| Platform | `.gitmodules` B | Submodules | First submodule path |
+|---|---|---|---|
+| [snowplow/snowplow](https://github.com/snowplow/snowplow) | 5,335 | **39** | `1-trackers/javascript` |
+| [matomo-org/matomo](https://github.com/matomo-org/matomo) | 3,123 | **17** | `plugins/SecurityInfo` |
+| [valhalla/valhalla](https://github.com/valhalla/valhalla) | 1,881 | **17** | `third_party/rapidjson` |
+| [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | 1,628 | **14** | `packages/fleetops` |
+| [ZoneMinder/zoneminder](https://github.com/ZoneMinder/zoneminder) | 488 | 4 | `web/api/app/Plugin/Crud` |
+| [VROOM-Project/vroom](https://github.com/VROOM-Project/vroom) | 321 | 3 | `include/cxxopts` |
+| [apognu/motiva](https://github.com/apognu/motiva) | 435 | 3 | `crates/libmotiva/assets/followthemoney` |
+| [apache/superset](https://github.com/apache/superset) | 1,079 | 2 | `.github/actions/pr-lint-action` |
+| [checkmarble/marble](https://github.com/checkmarble/marble) | 171 | 2 | `api` |
+| [getlago/lago](https://github.com/getlago/lago) | 152 | 2 | `api` |
+| [frappe/hrms](https://github.com/frappe/hrms) | 85 | 1 | `frappe-ui` |
+| [frePPLe/frepple](https://github.com/frePPLe/frepple) | 132 | 1 | `freppledb/odoo/odoo_addon` |
+| [getodk/central](https://github.com/getodk/central) | 89 | 1 | `server` |
+| [innocommerce/innoshop](https://github.com/innocommerce/innoshop) | 115 | 1 | `plugins/PartnerLink` |
+| [traccar/traccar](https://github.com/traccar/traccar) | 103 | 1 | `traccar-web` |
+| [intel-retail/loss-prevention](https://github.com/intel-retail/loss-prevention) | 115 | 1 | `performance-tools` |
+| [Project-OSRM/osrm-backend](https://github.com/Project-OSRM/osrm-backend) | **0** | **0** | *empty file* |
+| [osm-search/Nominatim](https://github.com/osm-search/Nominatim) | **0** | **0** | *empty file* |
+| [openfoodfacts/openfoodfacts-server](https://github.com/openfoodfacts/openfoodfacts-server) | **0** | **0** | *empty file* |
+
+🔴 **The four worst cases are architectural, not incidental.** `snowplow/snowplow` declares **39
+submodules** and `matomo-org/matomo` **17** — and in both the submodule *is* the product surface:
+snowplow's **trackers** and matomo's **plugins** live outside the tree this KB enumerated.
+`getlago/lago` and `checkmarble/marble` each put **`api`** — the server itself — behind a submodule, so
+the repository this KB calls the platform is a **shell that references the platform**.
+`frePPLe/frepple` vendors **`freppledb/odoo/odoo_addon`**: the Odoo bridge this KB has recommended as the
+ERP integration path **is not in frepple's tree**. **Noise series #460.**
+
+🔑 **Every licence conclusion about these 19 is scoped to the superproject.** A submodule carries its own
+grant, and `.gitmodules` records a URL, not a licence. **"The licence file we read is the licence that
+governs the tree" is now measured as false for 29 published repositories** — `84-G2` closes, and
+`85-G1` opens in its place: *nobody has read a single submodule's grant.*
+
+### 🔴 The empty `.gitmodules` — a new class, confirmed on two channels
+
+Six carriers serve **HTTP 200 with `content-length: 0`**. A second, independent channel settles it:
+`git ls-tree HEAD .gitmodules` on `Chicago/food-inspections-evaluation` returns blob
+**`e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`** — **git's canonical empty-blob hash** — at **size 0**.
+Tracked, committed, empty. The declaration outlived the submodules.
+
+**A probe that counts carriers overstates the real debt by 6 of 35 = 17.1 %.** The honest figures are
+**35 carriers / 29 bearers / 2.531 %**. => `Pattern P85-2`. **Noise series #461.**
+
+### 🔴 `85-D1` — this KB's grant-file vocabulary is missing the commonest spelling in the GPL ecosystem
+
+The 15-spelling list sealed in `85-P2` contains `LICENSE.txt`, `LICENCE.txt` and `license.md`. **It does
+not contain `license.txt`.** `raw.githubusercontent.com` is **case-sensitive**:
+
+| Spelling on `woocommerce/woocommerce` | Status | Bytes |
+|---|---|---|
+| `LICENSE.txt` | **404** | 14 |
+| `License.txt` | **404** | 14 |
+| `LICENSE` · `LICENSE.md` · `license` · `licence.txt` · `COPYING.md` | **404** | 14 |
+| 🟢 **`license.txt`** | **200** | **19,288** |
+
+🔑 **And this KB's own corpus names the string `license.txt` 126 times.** The vocabulary that decides
+whether a repository is licensed omits a spelling the prose around it uses in three figures. **A term
+list assembled by hand drifts from the corpus it is supposed to cover, and only a run against the real
+corpus shows it.** => `Pattern P85-3`. **Noise series #462.**
+
+### Platform-layer entrants verified this pass
+
+| Repo | Licence (read at the bytes) | B | `ls-remote` HEAD | Note |
+|---|---|---|---|---|
+| [ZenHive/mpp](https://github.com/ZenHive/mpp) | **MIT** | 1,064 | `74bec47a3d9b` | **NEW to this KB.** Elixir HTTP-402 payment middleware, Machine Payments Protocol |
+| [bepleez/intent-commerce-protocol](https://github.com/bepleez/intent-commerce-protocol) | **Apache-2.0** | 11,359 | `fb82729b638b` | **NEW to this KB.** Intent Commerce Protocol, 0 prior occurrences of the term |
+| [A-Comm-Tech/a-comm-evidence-protocol](https://github.com/A-Comm-Tech/a-comm-evidence-protocol) | Apache-2.0 | 11,357 | `854561e6af62` | already held (10 occurrences) — licence re-read, unchanged |
+| [devlab-group/agent-commerce](https://github.com/devlab-group/agent-commerce) | Apache-2.0 | 11,358 | `8cc0fbd67b8a` | already held (6) — licence re-read, unchanged |
+| [sthamann/awesome-agentic-commerce](https://github.com/sthamann/awesome-agentic-commerce) | **CC0-1.0** | 7,049 | `9f5abed3fb04` | already held (22). 🟢 **An "awesome" list that actually ships a grant** — pass 82 struck two that did not |
+| [x402-foundation/x402](https://github.com/x402-foundation/x402) | Apache-2.0 | 11,324 | `ea17e7561b26` | already held (73) — **and now known to vendor `forge-std` as a submodule** |
+
+### The pin, recorded — `85-P3` HIT on both clauses
+
+**`crbnos/carbon` @ `ea277c54d578e3dcba7bb2ac71477e7f8708474f`** (`git ls-remote … HEAD`, 2026-12-28),
+**0 prior occurrences** across the eight content files. Pass 84 proved the platform publishes **zero
+tags** against a control of 14,949 / 748 / 364 / 299. **This is the first identifier of any kind this KB
+has ever attached to the 672 / 88 / 760 / 738 / 26 figures it has published about carbon's Enterprise
+surface.** `gh api repos/crbnos/carbon` was tried first and returned **HTTP 403** as the seal predicted —
+measured, not assumed, and now on a **fourth** industry. **Noise series #463.**
+
 ## 2026-12-28 (pass 84) — the platform this KB has measured for two passes cannot be pinned to any ref: zero tags against a control of 364, 299, 748 and 14,949 — and a submodule that makes "complete enumeration" incomplete by construction
 
 > **Channel discipline unchanged:** `codeload.github.com` tarballs and `raw.githubusercontent.com`, never

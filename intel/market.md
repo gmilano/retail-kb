@@ -19120,3 +19120,140 @@ unverifiable headline figures, from a channel that is otherwise 93.8 % saturated
   licence-filename vocabulary itself.**
 - **No figure in this addendum was typed from memory.** Every count is read from a file committed in
   `compose/code/p84-two-ref/`.
+
+---
+
+## Market size — pass 85 addendum: the mandated sweep returned FOUR figures this KB did not hold, after four passes of returning one or none, and NOT ONE primary source resolves
+
+**[unit = numerals and named entities; denominator = **42** tokens drawn from the mandated global and
+per-region queries, each tested for prior occurrence across all eight content files by
+`novelty_probe.sh`. Raw: `novelty85.tsv`, `novelty85b.tsv`.]**
+
+🔴 **THE SOURCE LIMIT FIRST, BECAUSE IT CONDITIONS EVERY FIGURE BELOW.** `WebFetch` on
+`www.deloitte.com` returned **`getaddrinfo ENOTFOUND`** — the **48th consecutive pass** on which no
+non-GitHub host can be fetched. Per that channel's own guidance no further hosts were tried. **Every
+market figure in this addendum is therefore SEARCH-SNIPPET-SOURCED and unverified at its primary
+source.** They are published as what a snippet said, with the attribution attached, and **none is
+adopted as this KB's own figure.**
+
+| Figure | Attributed to | Region | Status |
+|---|---|---|---|
+| **$12.85 bn of $13.94 bn** incremental retail-media ad spend 2026, captured by Amazon Ads + Walmart Connect | eMarketer | **North America** | 🆕 **NEW** (both numerals: 0 prior occurrences) · snippet-sourced |
+| **59 %** of APAC consumers open to buying through AI in future | KPMG | **APAC** | 🆕 **NEW** · snippet-sourced |
+| **38 %** of companies in Latin America have implemented generative AI; **only 23 %** generate measurable economic value | *(snippet, attribution unclear)* | **LATAM** | 🆕 **NEW** as a placed pair · the `23 %` clause was already held 9× |
+| **42 %** of shopper decisions in Mexico AI-influenced, up from **15 %** | Adyen Retail Report 2026 | **LATAM** | 🆕 **NEW** as a phrase; `Adyen Retail Report 2026` held 16× |
+| **16.5 %** of retail/CPG executives can quantify an AI return; **75 %** rank AI a top priority | Deloitte | *(global, unplaced)* | 🆕 **NEW** · snippet-sourced · **not placed** |
+| **197 %** YoY growth in AI-referred sessions, Q2 2026 | Shopify | *(global, unplaced)* | 🆕 **NEW** · snippet-sourced · **not placed** |
+
+🔴 **The Mordor `6.43 billion` figure is NOT adopted, for a second pass.** `www.mordorintelligence.com`
+returned `ENOTFOUND` last pass, this pass's channel is dead for all non-GitHub hosts, and a
+low-authority second source still contradicts it at **$5.90 bn / 39.4 % share**. **`84-G4` stands open.**
+
+**Noise series #469.**
+
+## Opportunities by region — pass 85 (2026-12-28): the build/buy answer now turns on what is NOT in the tree, and on one lowercase letter in a filename
+
+### North America
+
+- 🥇 **Retail media is where the money actually is, and it is a duopoly.** eMarketer's snippet puts
+  **$12.85 bn of $13.94 bn** incremental 2026 retail-media spend with **Amazon Ads and Walmart Connect** —
+  **92.2 %** of the increment to two platforms. **The studio opportunity is not competing with that; it is
+  the measurement and clean-room layer around it** for the retailers who are *buying* placement. Both
+  numerals are new to this KB. 🔴 **Snippet-sourced; primary host unreachable.**
+- 🔴 **A concrete due-diligence product, priced by this pass's own measurement.** 29 of the platforms
+  this KB recommends vendor code by submodule and **133 submodules have never had a grant read**. A North
+  American client under `AGPL`-sensitivity review is buying an answer about a tree that
+  `git clone` alone does not produce. **The probe costs one `curl` per repository and this pass's
+  `gitmodules_probe.sh` is committed.**
+- **`crbnos/carbon` can now be pinned**: `ea277c54d578e3dcba7bb2ac71477e7f8708474f`. A US manufacturing-ERP
+  engagement on carbon can state in writing which tree legal approved — **impossible before this pass**,
+  because the platform publishes **zero tags**.
+- Regulatory tokens re-probed and **already held**: `Great American Artificial Intelligence Act` (8×),
+  `America's AI Action Plan` (14×), `Agentforce` (2×), `58 %` active deployment (11×). **No new regulatory
+  finding; written down as checked.**
+
+### EMEA
+
+- 🔴 **NIL. The only region of four that returned nothing new this pass, and it was searched.** Every
+  token the EMEA sweep named is already in this KB: `2 August 2026` (33×, EU AI Act key provisions),
+  `Rewiring retail in Europe` (6×, and it is this probe's own positive control), `only 24 %` autonomous
+  decision-making (4×), `56 % of European consumers` (1×), `autonomous decision-making` (39×).
+- **This is a researched nil, not a blank cell** (`83-P5`). The EMEA regulatory and adoption picture in
+  this KB is **current as of pass 84** and the sweep adds nothing to it.
+- **What is still open here is legal, not market:** `83-G2` — whether a Globant deliverable falls inside
+  `twentyhq/twenty`'s §7 exception — is unanswered for a **fourth** pass and is the single highest-value
+  EMEA question in this file. **It needs a lawyer, not a search.**
+
+### APAC
+
+- 🆕 **`59 %` of APAC consumers are open to buying through AI in future** (KPMG, snippet) against **38 %**
+  already using AI to shop (held 5×). **The gap between 38 and 59 is the addressable conversion**, and it
+  is the one genuinely new APAC datapoint in four passes. 🔴 **Snippet-sourced.**
+- **Singapore's voluntary, accountability-based AI governance** (`IMDA` 41×, `Enterprise Singapore` 13×)
+  remains the region's distinguishing regulatory posture — **held, re-probed, unchanged.**
+- 🥇 **`A28-2001/larkhaven-agent-go-live-gate` vendors `tau2` as a submodule.** The pre-registered
+  go/no-go gate this KB published last pass as the tier's best find **does not contain the benchmark it
+  gates on**. An APAC engagement cloning that repository for an acceptance harness gets the harness and
+  **not the thing under test** — a one-line fix (`git submodule update --init`) and a silent failure
+  without it.
+- `APEC` surfaced as a 0-occurrence token and is 🔴 **NOT counted as a finding**: it names a forum, it
+  came from a document URL slug rather than a figure, and **an acronym names an entity and places
+  nothing**.
+
+### LATAM
+
+- 🆕 **`38 %` of Latin American companies have implemented generative AI while `only 23 %` generate
+  measurable economic value** — a **15-point execution gap**, the widest this KB holds for any region.
+  🔴 Snippet-sourced, attribution unclear in the snippet itself, **and published with that stated.**
+- 🆕 **Mexico: AI-influenced shopper decisions at `42 %`, up from `15 %`** (Adyen Retail Report 2026,
+  snippet) — **a 2.8× move in one year**, the fastest consumer-side shift in the file.
+- **`80 %` of major Latin American e-commerce platforms show critical technical/AI deficiencies**
+  (Google Cloud + R/GA) — held 1×, re-probed, and it is the **commercial complement** to the two figures
+  above: demand is moving 2.8× faster than platform readiness.
+- 🔴 **Brazil's urgency regime of 16 December 2026 is single-sourced for an EIGHTH pass** (`83-G5`). The
+  fetch channel that could settle it has been dead for 48 passes. **It is not promoted, and the count is
+  published so the staleness is visible.**
+- 🔴 **The two genuinely new repositories this pass are UNPLACED, and LATAM is where that costs most.**
+  This KB has repeatedly measured a thin LATAM-placed tier; `gh api users/{login}` is **HTTP 403** and
+  `search/users` returns only `type: Organization`. **Two Apache/MIT protocol implementations exist and
+  cannot be attributed to any region.**
+
+## Pass 85 (2026-12-28) — cross-region reading
+
+🥇 **The strongest finding of this pass is region-neutral and that is what makes it sellable in all
+four.** 29 of 1,146 published repositories vendor code by submodule, **133 submodules in total, and not
+one of their grants has been read.** The exposure does not depend on jurisdiction: a permissive
+superproject can carry a copyleft dependency anywhere. **What differs by region is only which client asks
+first** — EMEA on AI-Act documentation duty, North America on indemnity, APAC on a harness that silently
+ships empty, LATAM on a platform-readiness gap already measured at 80 %.
+
+🔑 **Second reading: the regional web channel is NOT saturated, and four passes said it was.** `85-P5`
+sealed *"all 4 of 4 regions yield nothing new"* and **3 of 4 produced new, placed, 2026-dated figures.**
+**REFUTED** — see `intel/trends.md` §6 for why the saturation metric that produced the false confidence
+is not a property of the channel at all.
+
+🔴 **Third reading, and the uncomfortable one: every market figure this pass is a snippet.** Forty-eight
+passes without a primary-source fetch means this KB's market layer is **entirely secondary**, while its
+repository layer is read at the bytes and reproducible. **The two halves of this KB are not of equal
+evidential quality and should not be quoted as though they were.**
+
+## Citability & gaps — pass 85 addendum
+
+| id | Gap | State |
+|---|---|---|
+| **`85-G1`** | **Not one of the 133 submodules has had its grant read.** `.gitmodules` records a URL, not a licence | 🔴 **OPEN — opened this pass; nomination (1) for pass 86** |
+| **`85-G2`** | The 4 `?`-row slugs with **no grant at 26 spellings** are unlicensed, not unknown — the rows still read `?` | 🔴 OPEN |
+| **`85-G3`** | The grant-file spelling vocabulary is hand-assembled and **drifted from this KB's own prose** (`license.txt`: 126 occurrences, 0 in the probe) | 🔴 OPEN — no instrument derives the list from the corpus |
+| **`84-G2`** | How much enumerated surface is absent | 🟢 **CLOSED this pass**: 35 carriers, 29 bearers, 133 submodules, 3.054 % |
+| **`84-G4`** | Mordor `6.43 bn` unverified, contradicted at `$5.90 bn` | 🔴 OPEN — host unreachable for a 2nd pass |
+| **`83-G5`** | Brazil's urgency regime of 16 Dec 2026 single-sourced | 🔴 OPEN — **8th pass** |
+| **`83-G2`** | Whether a Globant deliverable falls inside `twenty`'s §7 exception | 🔴 OPEN — **legal, not measurable**; 4th pass |
+| **`73-G8`** | A commerce conformance suite with real tests | 🟢 CLOSED pass 84 (114 test files in `SELLABLE`) — **but see `85-G1`: `tau2` is a submodule** |
+
+- 🔴 **Two defects this pass were in its OWN sealed instruments** — `85-D1` (spelling list missing
+  `license.txt`) and `85-D2` (a GPL-2.0 body classified LGPL by its own cross-reference). **Both were
+  printed by the data, not by the controls**, which is the second consecutive pass where `168-R1` does
+  not hold.
+- **No figure in this addendum was typed from memory.** Every count is read from a committed file in
+  `compose/code/p85-submodules/`. The only exception is explicitly flagged: the six market figures above
+  are quoted from search snippets, and **not one primary source could be fetched.**

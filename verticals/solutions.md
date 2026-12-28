@@ -4321,3 +4321,97 @@ licensing signal attached to the file that pulled it.
 ⚠️ **Neither has been checked for submodules** (`84-G2`). After this pass's `.gitmodules` finding, *"the
 licence file we read is the licence that governs the tree"* is an assumption, not a measurement, until
 `.gitmodules` has been fetched — and for these two it has not.
+
+---
+
+## Pass 85 (2026-12-28) — the vertical tier's licence answers re-read, and the biggest commerce platform in the file had `?` in its cell
+
+**[unit = repositories; denominators stated per block. Raw:
+`compose/code/p85-submodules/qmark_reread_corrected.tsv`, `clauses85.tsv`, `gitmodules.tsv`.]**
+
+### 🔴 `85-P2` — nomination (2) of pass 81 paid after four passes, and REFUTED as sealed
+
+**[unit = repositories; denominator = the **5** distinct slugs this KB publishes with a bare `?` in a
+licence cell, enumerated at seal time by `grep '| ? |'` over all eight content files]**
+
+The sealed bar was *"at least 2 of the 5 resolve to a named licence family at one of 15 grant-file
+spellings."* **At the sealed 15 spellings: 0 of 5.** 🔴 **REFUTED.** At a corrected 26: **1 of 5** — still
+under the bar. **The slot fails on both readings and the failure is the finding.**
+
+| Slug | Grant file found | B | Family (title block) |
+|---|---|---|---|
+| 🥇 [woocommerce/woocommerce](https://github.com/woocommerce/woocommerce) | **`license.txt`** | **19,288** | **GPL-2.0** |
+| [AneeshYadav2419/multivendor-ecom](https://github.com/AneeshYadav2419/multivendor-ecom) | — | — | none at 26 spellings |
+| [IFAKA/shelfops](https://github.com/IFAKA/shelfops) | — | — | none at 26 spellings |
+| [Jaal-Yantra-Textiles/v2](https://github.com/Jaal-Yantra-Textiles/v2) | — | — | none at 26 spellings |
+| [officialmrcoder/New-Mughal-Paint](https://github.com/officialmrcoder/New-Mughal-Paint) | — | — | none at 26 spellings |
+
+🥇 **WooCommerce — one of the largest retail commerce platforms in the world — sat in this KB's tables
+with `?` for its licence, and it is GPL-2.0.** That is the single most engagement-relevant licence answer
+in the whole vertical tier: **copyleft, at the storefront layer, on a platform a client may already be
+running.** It was never unknowable; **it was one lowercase spelling away.**
+
+🔑 **The honest second result:** the remaining **four carry no grant file at any of 26 spellings.** `?`
+understated one row and, for four rows, was **too generous** — "unknown" reads as "probably fine", and
+**no grant at 26 spellings is not unknown, it is unlicensed.** Those four cannot be built on at all.
+
+### 🔴 `85-D1` — the defect was in this pass's own sealed instrument
+
+`raw.githubusercontent.com` is **case-sensitive**, and the 15-spelling list sealed in `85-P2` contains
+`LICENSE.txt`, `LICENCE.txt` and `license.md` but **not `license.txt`** — the WordPress/GPL ecosystem's
+commonest spelling:
+
+| Spelling on `woocommerce/woocommerce` | Status | B |
+|---|---|---|
+| `LICENSE` · `LICENSE.md` · `LICENSE.txt` · `License.txt` · `licence.txt` · `license` · `COPYING.md` | **404** | 14 |
+| 🟢 **`license.txt`** | **200** | **19,288** |
+
+🔑 **And this KB's own prose names the string `license.txt` 126 times.** The vocabulary that decides
+whether a repository is licensed omits a spelling the surrounding text uses in three figures.
+=> `Pattern P85-3`.
+
+### 🔴 `85-D2` — a GPL-2.0 body classified as LGPL by its own text
+
+The first classifier reported `woocommerce/woocommerce` as **LGPL**. The file is
+**`GNU GENERAL PUBLIC LICENSE, Version 2, June 1991`**. It was misfiled because **GPL-2.0's own text names
+the Lesser GPL twice** — in the preamble (*"the GNU Lesser General Public License instead"*) and in the
+closing *"How to Apply These Terms"* section — and a `grep` for `LESSER` anywhere in the body matches
+both. **A licence body that names another licence is a homograph trap**, precisely as `NOTICE` was in
+`84-D2`.
+
+**Fixed by anchoring the test to the TITLE BLOCK** — `family.sh` reads the first five non-blank lines and
+lets the body decide nothing. **Controlled in the same command**: `GPL-2.0` ✓, `MIT` ✓ (tau2-bench),
+`Apache-2.0` ✓ (superset). => `Pattern P85-4`. **Noise series #468.**
+
+### Submodules under the platforms this file recommends — `85-P1` HIT
+
+**Nineteen of the 35 carriers are rows in this file.** The full table is in `repos/trending.md` under this
+pass. The four that change a build/buy answer:
+
+| Platform | Submodules | First path | Why it matters here |
+|---|---|---|---|
+| [snowplow/snowplow](https://github.com/snowplow/snowplow) | **39** | `1-trackers/javascript` | the **trackers** — the product surface — are outside the tree |
+| [matomo-org/matomo](https://github.com/matomo-org/matomo) | **17** | `plugins/SecurityInfo` | the **plugins**, i.e. the extensibility story, are vendored |
+| [getlago/lago](https://github.com/getlago/lago) · [checkmarble/marble](https://github.com/checkmarble/marble) | 2 each | **`api`** | **the server itself is a submodule**; the "platform" repo is a pointer |
+| [frePPLe/frepple](https://github.com/frePPLe/frepple) | 1 | `freppledb/odoo/odoo_addon` | **the recommended Odoo bridge is not in frepple's tree** |
+
+🔴 **`85-G1`:** `.gitmodules` records a **URL, not a licence**; **no submodule grant has ever been read**.
+Every "licence posture" statement in this file is scoped to the superproject.
+
+### 🟢 The vertical tier's MIT / Apache cells hold up
+
+**24 of 25** sampled MIT/Apache-2.0 cells carry all six canonical clauses (`85-P6`, bar ≥ 23, **HIT**),
+including **[`Sylius/Sylius`](https://github.com/Sylius/Sylius)** (MIT, 1,069 B),
+**[`GreaterWMS/GreaterWMS`](https://github.com/GreaterWMS/GreaterWMS)** (Apache-2.0, 11,357 B) and
+**[`Tracardi/tracardi`](https://github.com/Tracardi/tracardi)** (MIT, 1,069 B via `LICENSE.md`). **The one
+failure in 25 is `Canner/WrenAI`**, whose licence file names no family — corrected in `agents/top.md`
+this pass.
+
+### Platform candidates from the mandated vertical query — searched, and mostly already held
+
+The mandated query `open source platform retail ERP CRM MIT Apache` returned **`Apache OFBiz`** (held, 41
+occurrences), **`oms-erp`** (held, 38) and **`Open Mercato`** (held, 18). 🔴 **Nothing new.** The query is
+**saturated for this KB** and the result is written down as a researched nil rather than left blank. The
+one genuinely new platform-layer row this pass came from a *protocol* query, not a vertical one:
+**[`bepleez/intent-commerce-protocol`](https://github.com/bepleez/intent-commerce-protocol)** (Apache-2.0,
+11,359 B, HEAD `fb82729b638b`), 🔴 **UNPLACED** — `gh api users/{login}` is HTTP 403 on this session.

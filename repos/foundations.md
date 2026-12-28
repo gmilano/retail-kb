@@ -7878,3 +7878,84 @@ either, and that is recorded as a gap (`84-G2`) rather than quietly assumed away
   grant, sublicense, sell, notice, AS-IS, liability — and found a real anomaly on its first run.
 - **AGPL-3.0 is smaller than GPL-3.0**, reproduced on two bodies fetched today: **34,523 B** against
   **35,149 B**. Pass 69 first measured this; it holds.
+
+---
+
+## Pass 85 (2026-12-28) — "completely enumerated" retired: 29 foundations vendor code no path count of theirs has ever seen
+
+**[unit = repositories; denominator = the **1,146** distinct slugs of `agents/top.md` ∪
+`verticals/solutions.md`. Probe: `raw.githubusercontent.com/{slug}/HEAD/.gitmodules`, status from the
+**LAST** `HTTP/` line. Raw: `compose/code/p85-submodules/gitmodules.tsv`.]**
+
+For 85 passes this file has recommended layers to build on, and for the last five it has published **path
+counts** as evidence that a layer was read: 672, 88, 760, 738, 26, 13,874, 232,289. `84-G2` asked whether
+those counts describe the whole tree. **They do not, for 29 of the repositories named here.**
+
+| | |
+|---|---|
+| Probed | **1,146** |
+| `.gitmodules` present (HTTP 200) | **35** — carrier rate **3.054 %** (sealed bound ≤ 10 %, **HIT**) |
+| Absent (HTTP 404) | **1,111** |
+| Other status | **0** — every slug returned a decision |
+| Carriers declaring ≥ 1 submodule | **29** |
+| 🔴 Carriers whose `.gitmodules` is **empty** | **6** |
+| **Submodules declared across the tier** | **133** |
+
+### 🔴 Where it hits a foundation recommendation hardest
+
+- **[`snowplow/snowplow`](https://github.com/snowplow/snowplow) — 39 submodules**, first
+  `1-trackers/javascript`. **The trackers are the product.** A behavioural-data foundation whose
+  collection layer sits outside the tree this KB enumerated.
+- **[`matomo-org/matomo`](https://github.com/matomo-org/matomo) — 17**, first `plugins/SecurityInfo`.
+  **Matomo's extensibility story is its plugins**, and they are vendored.
+- **[`getlago/lago`](https://github.com/getlago/lago) — 2, first `api`** and
+  **[`checkmarble/marble`](https://github.com/checkmarble/marble) — 2, first `api`.** In both, the
+  **server itself is a submodule**: the repository this KB names as the platform is a shell that
+  *references* the platform. Any licence or path claim about "lago" or "marble" from the superproject
+  alone is a claim about a pointer.
+- **[`frePPLe/frepple`](https://github.com/frePPLe/frepple) — 1, `freppledb/odoo/odoo_addon`.** **The
+  Odoo bridge this KB has recommended as frepple's ERP integration path is not in frepple's tree.**
+- **[`valhalla/valhalla`](https://github.com/valhalla/valhalla) — 17**, first `third_party/rapidjson`;
+  **[`fleetbase/fleetbase`](https://github.com/fleetbase/fleetbase) — 14**, first `packages/fleetops`;
+  **[`apache/superset`](https://github.com/apache/superset) — 2**, first
+  `.github/actions/pr-lint-action`.
+
+🔑 **The licence consequence is the one that reaches an engagement.** `.gitmodules` records a **URL, not
+a licence**. A permissive superproject can vendor a copyleft dependency and nothing in the grant file
+says so. **`85-G1`: not one of the 133 submodules has had its grant read by any pass.** Until that
+happens, every "licence posture of the whole stack" line in `compose/patterns.md` is a statement about
+the superproject and **must be read as such**. **Noise series #466.**
+
+### 🔴 The empty `.gitmodules` — HTTP 200 over nothing, confirmed on two channels
+
+**6 of 35 carriers** serve **HTTP 200 with `content-length: 0`**:
+`Project-OSRM/osrm-backend` · `osm-search/Nominatim` · `openfoodfacts/openfoodfacts-server` ·
+`Canner/WrenAI` · `Nixtla/neuralforecast` · `Chicago/food-inspections-evaluation`.
+
+Second channel, independent of HTTP: `git ls-tree HEAD .gitmodules` on
+`Chicago/food-inspections-evaluation` →
+**`100644 blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`**, `git cat-file -s` → **0**. That hash is
+**git's canonical empty blob**. The file is tracked, committed and empty — a tree that *had* submodules,
+removed them, and kept the declaration.
+
+**A carrier count overstates the real debt by 6 of 35 = 17.1 %.** Honest figures: **35 carriers / 29
+bearers / 2.531 % bearer rate.** `osrm-backend` was additionally checked at an explicit `master` ref
+(**200, 0 B**) and at `main` (**404**), so the zero is the file and not a `HEAD`-alias artefact.
+=> `Pattern P85-2`.
+
+### 🟢 Byte length as a licence family: NOT tested this pass, and that is deliberate
+
+Pass 84 retired it for the **fourth** time and said *"this is the last pass that should mention it."*
+**This pass ran no length test and spent the probe on the title block instead** — `family.sh` reads the
+licence name from the **first five non-blank lines only** and lets the body decide nothing. **That design
+is what caught the `WrenAI License Overview`, and a length test could not have.** The twelve Apache-2.0
+bodies read this pass span **11,309–11,376 B** and the twelve MIT bodies **1,056–2,018 B**; the figures
+are recorded and **no inference is drawn from them**.
+
+### The pin, recorded at last
+
+**`crbnos/carbon` @ `ea277c54d578e3dcba7bb2ac71477e7f8708474f`** — `git ls-remote … HEAD`, 2026-12-28,
+**0 prior occurrences** in the eight content files. Pass 84 measured **0 tags** against a control of
+14,949 / 748 / 364 / 299. **This is the first identifier of any kind ever attached to the Enterprise-surface
+figures this KB publishes for carbon**, and a client legal review can now be told exactly which tree was
+approved. **Noise series #467.**

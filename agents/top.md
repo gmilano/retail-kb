@@ -18,7 +18,7 @@ updated: 2026-12-28
 |---|---|---|---|---|---|
 | Commerce Agents | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | Apache-2.0 | 3,497 | 2026-11-16 | Reference blueprint for shopping **and merchant-side** agents, with worked retail, commerce, telecom and entertainment examples. The best-documented starting point for a retail agent engagement. |
 | Recommenders | [recommenders-team/recommenders](https://github.com/recommenders-team/recommenders) | MIT | 22,009 | 2026-11-05 | Linux Foundation best-practice recsys: ~30 algorithms with evaluation and deployment notebooks. The reference implementation, not a toy. |
-| WrenAI | [Canner/WrenAI](https://github.com/Canner/WrenAI) | Apache-2.0 | 18,354 | 2026-11-20 | GenBI text-to-SQL agent over warehouses. License read and confirmed genuine Apache-2.0 (2,214 B) despite the API reporting `NOASSERTION`. |
+| WrenAI | [Canner/WrenAI](https://github.com/Canner/WrenAI) | **Apache-2.0 + CC-BY-4.0 (`docs/**`); AGPL-3.0 text shipped** | 18,354 | 2026-12-28 | GenBI text-to-SQL agent over warehouses. 🔴 **ROW CORRECTED pass 85.** The 2,214 B `LICENSE` is **not a grant** — it is titled `WrenAI License Overview` and is a **path→licence map**: Apache-2.0 for `core/**`/`sdk/**`/`skills/**`/`examples/**`/root, **CC BY 4.0 for `docs/**`**, and **`LICENSE-AGPL-3.0` (34,583 B) ships in the tree today** for modules "introduced in the future". The file declares the **package manifest authoritative over itself**, and **carves out the "Wren"/"WrenAI" trademarks entirely**. Passes 81–84 read these exact bytes and filed "genuine Apache-2.0". |
 | Apify MCP Server | [apify/apify-mcp-server](https://github.com/apify/apify-mcp-server) | MIT | 17,199 | 2026-11-20 | Typed MCP access to competitor catalogues, pricing and product pages. The practical answer to retail's real bottleneck (see trends #3). |
 | Gorse | [gorse-io/gorse](https://github.com/gorse-io/gorse) | Apache-2.0 | 9,928 | 2026-11-20 | Recommender engine with classical **and LLM rankers** plus multimodal content via embeddings. Deployable as a service, not a library. |
 | StatsForecast | [Nixtla/statsforecast](https://github.com/Nixtla/statsforecast) | Apache-2.0 | 4,982 | 2026-11-19 | Fast statistical forecasting at scale. For demand planning, start here before reaching for deep learning. |
@@ -6199,3 +6199,85 @@ has measured. => `Pattern P84-2`.
   **fourth** agent↔merchant purchase interchange beside ACP, UCP and AP2. **This KB has recorded the
   protocol war as the story of the year for 84 passes; the entrant count is still rising, and none of the
   four has a conformance suite with more stars than `SELLABLE`'s six.**
+
+---
+
+## Pass 85 (2026-12-28) — the agent tier audited against its own licence cells, and one row corrected
+
+**[unit = repositories; denominators stated per block. Instruments and raw TSVs in
+`compose/code/p85-submodules/`; every figure below is read from a committed file in that folder.]**
+
+### 🔴 The row that was corrected, and why it matters more than the correction
+
+**`Canner/WrenAI`, 18,354★ — the highest-starred row in this tier — is no longer published as plain
+Apache-2.0.** The 2,214 B `LICENSE` is titled **`WrenAI License Overview`** and routes by path:
+
+- `core/**`, `sdk/**`, `skills/**`, `examples/**` and root files → **Apache-2.0**
+- **`docs/**` → CC BY 4.0** — attribution-bound, and documentation is exactly what gets lifted into a deliverable
+- **`LICENSE-AGPL-3.0` (34,583 B) is in the tree right now**, shipped "pre-emptively" for modules "introduced in the future"
+- *"Where the manifest and this file disagree, the manifest is authoritative"* — **the grant file declares itself insufficient**
+- **Trademarks carved out**: "Wren", "WrenAI" and the logos are not licensed under any of the above
+
+**All three sibling texts fetched and verified genuine**: `LICENSE-APACHE-2.0` 11,342 B,
+`LICENSE-CC-BY-4.0` 18,657 B, `LICENSE-AGPL-3.0` 34,583 B.
+
+🔑 **The byte count in the old row was exactly right.** Earlier passes fetched these bytes, recorded
+`2,214 B`, and still wrote *"confirmed genuine Apache-2.0"* — because they were matching a licence
+**name** and this document contains none. **A licence file can be a routing table, and a routing table
+has no family.** => `Pattern P85-1`.
+
+### `85-P6` — when this KB writes `MIT` or `Apache-2.0` in a cell, is the body a complete grant?
+
+**[unit = repositories; denominator = the first **25** slugs, in `sort -u` order, of the **96** published
+in `agents/top.md` ∪ `verticals/solutions.md` with a licence cell reading `MIT` or `Apache-2.0`, that
+answer HTTP 200 on a grant file. Instrument: `clause_sample.sh` over `family.sh`; raw: `clauses85.tsv`]**
+
+**24 of 25 carry all six canonical clauses** — grant, sublicense/patent, sell/derivative, notice, AS-IS,
+liability — against a sealed bar of **≥ 23**. 🟢 **HIT.**
+
+| Result | Count |
+|---|---|
+| MIT bodies, 6/6 clauses | **12** (1,056–2,018 B) |
+| Apache-2.0 bodies, 6/6 clauses | **12** (11,309–11,376 B) |
+| 🔴 **Title block names no licence at all** | **1** — `Canner/WrenAI` |
+
+**The licence cells of this tier are sound.** Twelve MIT bodies and twelve Apache-2.0 bodies read clean,
+including `Shopify/ucp-cli` (MIT, 1,061 B), `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` (Apache-2.0,
+11,348 B) and `Sylius/Sylius` (MIT, 1,069 B). **The single failure is the one row that was never a
+family to begin with** — which is why it took a title-block test rather than a length test to find it.
+**Noise series #464.**
+
+### Submodules in the agent tier — `85-P1`, both clauses HIT
+
+**35 of 1,146** published slugs carry `.gitmodules`; **1,146 of 1,146 returned a decision**, **0
+excluded**; carrier rate **3.054 %** against a sealed bound of **≤ 10 %**; **133 submodules** declared
+across the tier; **29 bearers**, because **6 carriers ship an empty file**
+(blob `e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`, git's canonical empty blob, verified on a second
+channel). Sixteen carriers are agent-tier rows — the table is in `agents/trending.md` under this pass.
+
+🥇 **The two that change a recipe:**
+
+- **[`A28-2001/larkhaven-agent-go-live-gate`](https://github.com/A28-2001/larkhaven-agent-go-live-gate)
+  vendors `tau2` as a submodule.** The benchmark this KB spent **eleven passes** hunting, and published
+  last pass as this tier's best find, **is not in that repository's tree**. Its 192 paths and 53 test
+  files are the *harness*; the thing under test arrives by `git submodule update`.
+- **[`x402-foundation/x402`](https://github.com/x402-foundation/x402) vendors `forge-std`** at
+  `contracts/evm/lib/forge-std` — a Solidity toolchain dependency, outside every path count published
+  for x402, and carrying its own grant.
+
+🔴 **`85-G1`, opened here:** `.gitmodules` records a **URL, not a licence**. **Not one submodule's grant
+has been read by any pass**, so every licence conclusion in this file is scoped to the superproject and
+says nothing about 133 vendored trees. **Noise series #465.**
+
+### New rows verified at the bytes this pass
+
+| Agent / tool | Repo | Licence (read) | B | Region | Notes |
+|---|---|---|---|---|---|
+| MPP (Elixir) | [ZenHive/mpp](https://github.com/ZenHive/mpp) | **MIT** | 1,064 | 🔴 **UNPLACED** | Machine Payments Protocol: HTTP 402 payment middleware. **0 prior occurrences**; the *term* was held 2× |
+| Intent Commerce Protocol | [bepleez/intent-commerce-protocol](https://github.com/bepleez/intent-commerce-protocol) | **Apache-2.0** | 11,359 | 🔴 **UNPLACED** | A common language for buyer / seller / marketplace agents. **0 prior occurrences of the term** |
+
+🔴 **Both are deliberately published as UNPLACED rather than guessed into a region.**
+`gh api search/users` names both owners `type: Organization` and returns nothing further;
+`gh api users/{login}` is **HTTP 403** on this session (*"sessions are bound to their configured
+repositories"*), now measured on a **fourth** industry. **The organisation axis answered; the location
+axis has no channel at all.** => `Pattern P85-5`.

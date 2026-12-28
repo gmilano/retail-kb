@@ -13107,3 +13107,188 @@ production claim.**
 🟢 **Licence posture of the whole stack: MIT, MIT, MIT, Apache-2.0, MIT.** No copyleft, no threshold, no
 carve-out, no revenue trigger — the first wholly permissive evaluated-agent recipe in this KB, and the
 reason it exists is that one of the five was read rather than filtered (`P84-2`).
+
+## Pattern P85-1 — "A licence file can be a routing table, and a routing table has no family"
+
+**Measured on:** `Canner/WrenAI`, 18,354★, `LICENSE` 2,214 B, HTTP 200.
+
+Four passes of this KB fetched that file, recorded its length to the byte, and wrote *"confirmed genuine
+Apache-2.0"*. The file is titled **`WrenAI License Overview`** and **contains no grant at all** — it is a
+`path → licence` table pointing at three sibling texts.
+
+**The failure mode is specific: the reader was matching a licence NAME.** `grep -i 'Apache License'`
+matches the *word* Apache inside a routing table, and `license.spdx_id` had already said `NOASSERTION`,
+which pass 84 correctly taught must be *read* rather than dropped. **It was read. Reading was not enough.**
+
+**The recipe:**
+
+1. Fetch the grant file. **Classify from the TITLE BLOCK ONLY** — the first five non-blank lines
+   (`compose/code/p85-submodules/family.sh`). The body decides nothing.
+2. If the title block names no known licence, **do not fall back to a body grep.** Treat
+   `UNKNOWN_TITLE:<first 48 chars>` as the answer and publish it as such.
+3. **Then look for siblings**: `LICENSE-*`, `LICENCE-*`, `COPYING*` at the repository root. A routing
+   table always points somewhere; fetch every target and classify each the same way.
+4. **Record the per-path map, not a single cell.** WrenAI's correct cell is
+   `Apache-2.0 + CC-BY-4.0 (docs/**); AGPL-3.0 text shipped`.
+
+🔴 **Four things this pattern catches that a family name cannot:** a **CC BY 4.0 `docs/**`** tree (the part
+a studio lifts into a deliverable); an **AGPL-3.0 text shipped pre-emptively** for modules not yet
+introduced; a clause making the **package manifest authoritative over the licence file itself**; and a
+**trademark carve-out** on the project's own name.
+
+## Pattern P85-2 — "`.gitmodules` existence is not submodule existence, and HTTP 200 is not a non-empty body"
+
+**Measured on:** 1,146 published slugs. **35 carriers, 29 bearers — 6 carriers ship a zero-byte file**,
+confirmed on a second channel as git's canonical empty blob
+`e69de29bb2d1d6434b8b29ae775ad8c2e48c5391` at size 0.
+
+A repository that *had* submodules, removed them, and committed the now-empty declaration returns
+**HTTP 200 with `content-length: 0`**. A probe that counts 200s reports **35** where the truth is **29** —
+an overstatement of **17.1 %**.
+
+**The recipe:**
+
+1. `curl -s -L -D h -o b`; read the status from the **LAST** `HTTP/` line (`181-R1` — `curl -sI` is 403 on
+   this session, 15 passes running).
+2. **`[ "$b_bytes" -gt 0 ]` before parsing anything.** A 200 over 0 bytes is `200_EMPTY_BODY`, a third
+   verdict alongside present and absent.
+3. **Count stanzas, never files.** `grep -cE '^[[:space:]]*\[submodule'` is the population; the file is
+   only the container.
+4. **Confirm any zero on a channel that is not HTTP.** `git ls-tree HEAD <path>` + `git cat-file -s`
+   distinguishes *empty file* from *CDN artefact*, and nothing in an HTTP response does.
+5. Cross-check the ref: `osrm-backend` at `master` → 200/0 B, at `main` → 404. **Probe an explicit branch
+   before blaming the `HEAD` alias.**
+
+## Pattern P85-3 — "A hand-assembled term list drifts from the corpus it is meant to cover"
+
+**Measured on:** the 15-spelling grant-file vocabulary sealed in `85-P2`, against
+`woocommerce/woocommerce`.
+
+`raw.githubusercontent.com` is **case-sensitive**. The list held `LICENSE.txt`, `LICENCE.txt` and
+`license.md`; it did **not** hold **`license.txt`**. Eight spellings returned 404 and `license.txt`
+returned **200 with 19,288 B of GNU GPL**. 🔑 **This KB's own prose names the string `license.txt` 126
+times** — the probe and the text around it had diverged completely and no fixture would have shown it.
+
+**The recipe:**
+
+1. **Derive the vocabulary from the corpus, not from memory.** `grep -ohiE` over all eight content files
+   for grant-file-shaped filenames, `sort -u`, and diff against the probe's list. **Anything the prose
+   names and the probe lacks is a bug in the probe.**
+2. **Enumerate case variants explicitly** on a case-sensitive channel: `LICENSE`, `License`, `license` ×
+   `""`, `.md`, `.txt`.
+3. **Never anchor a stem list on the right** (`187-D4`: a trailing `\b` rejected every plural and
+   undercounted 2.8×).
+4. **Run the positive control against the real corpus**, not a fixture — `Pattern P84-6`. A fixture proves
+   the matcher; only the corpus proves the corpus was read.
+
+## Pattern P85-4 — "A licence body that names another licence is a homograph trap"
+
+**Measured on:** `woocommerce/woocommerce`'s `license.txt`, 19,288 B, classified **LGPL** on the first run
+and **GPL-2.0** on the second.
+
+GPL-2.0's own text names the Lesser GPL **twice**: in the preamble (*"the GNU Lesser General Public
+License instead"*, line 18) and in the closing *"How to Apply These Terms"* section (line 338). A `grep`
+for `LESSER` anywhere in the body matches both and relicenses every GPL-2.0 file in the corpus.
+
+**This is `84-D2` in a new costume** — there, `NOTICE` was a homograph inside the licence-filename
+vocabulary; here, a licence *name* is a homograph inside a licence *body*.
+
+**The recipe:**
+
+1. **Anchor family detection to the title block** — first five non-blank lines — and let the body decide
+   nothing.
+2. **Read the version from the body only after the family is fixed from the title** (`Version 2` → GPL-2.0).
+3. **Order the title cases most-specific-first**: AGPL before LGPL before GPL, because each contains the
+   next as a substring.
+4. **Control every classifier run on three known bodies in the same command.** This one printed `GPL-2.0`,
+   `MIT`, `Apache-2.0` — correct on all three — and that is the only reason the fix is trustworthy.
+
+## Pattern P85-5 — "The organisation axis can answer while the location axis has no channel at all"
+
+**Measured on:** `ZenHive` and `bepleez`, the owners of this pass's two new repositories.
+
+`gh api search/users` returns **`type: Organization`** for both — the organisation axis answers.
+`gh api users/{login}` returns **HTTP 403** (*"sessions are bound to their configured repositories"*) —
+**the location axis has no channel whatsoever** on this session, now measured on a **fourth** industry.
+
+**The recipe:** run the two axes in order, **write the answering axis into the row**, and **publish the row
+as `UNPLACED` rather than guessing a region from a name, a language or an acronym.** This pass surfaced
+`APEC` as a 0-occurrence token and **did not count it**: it names a forum, it came from a document URL
+slug rather than a figure, and **an acronym names an entity and places nothing** (media's `Pattern 558`,
+met here on companies rather than institutions).
+
+🔑 **An informed `UNPLACED` is data; a guessed region is a defect that compiles into a typed entity and
+survives every later filter.**
+
+## Pattern P85-6 — "A saturation percentage describes the sampling, not the channel"
+
+**Measured on:** four consecutive passes of the mandated regional web sweep.
+
+| Pass | Bar | Nil regions | Tokens probed | Saturation |
+|---|---|---|---|---|
+| 84 | 3 | 3 of 4 | 32 | **93.8 %** |
+| 85 | 4 | **1 of 4** | 42 | **71.4 %** |
+
+**The two percentages are not comparable and four passes treated them as though they were.** The token
+set is chosen by the pass doing the measuring: probe tokens you expect to hold and saturation rises;
+probe more widely and it falls. **"The channel is saturated" was an artefact of the sampling, and on a
+wider sample three of four regions still produced new, placed, 2026-dated figures.**
+
+**The recipe:**
+
+1. **Draw the token set by a rule fixed before the search** — e.g. *every numeral and proper noun in the
+   first N snippets per mandated query* — not by what looks worth probing afterwards.
+2. **Publish the denominator with the percentage, always.** `30/32` and `30/42` are informative;
+   `93.8 %` and `71.4 %` are not.
+3. **Raise the bar each pass anyway** — it is what finally exposed this, by making a slot that could lose.
+   **A bar that cannot lose is not a bar.**
+4. **Never let a standing nil return keep scoring as a win.**
+
+## Pattern P85-7 — "The submodule due-diligence recipe: enumerate, resolve, classify, and scope the claim"
+
+**A concrete, wired recipe** using only repos verified in this KB, for the engagement question *"can we
+build on this platform?"*
+
+**Stack:** `compose/code/p85-submodules/gitmodules_probe.sh` (enumerate) → `family.sh` (classify) →
+`reread_qmark2.sh`'s 26-spelling list (reach) → the target platform.
+
+1. **Enumerate the superproject's declaration.**
+   `./gitmodules_probe.sh slugs.txt out.tsv` — one `curl` per slug, status from the last `HTTP/` line,
+   stanzas counted from `[submodule` headers. **1,146 slugs cost one run and returned 1,146 decisions.**
+2. **Discard the empty carriers.** `awk -F'\t' '$2==200 && $4>0'`. On this KB's own tier that is **6 of 35**
+   — `Pattern P85-2`.
+3. **Resolve each stanza's `url =` to an `owner/repo` slug.** This is the step that turns a *count* into a
+   *population*: 29 bearer files → **133 submodules**.
+4. **Classify each submodule's grant from its title block**, over the 26-spelling list — **not** the 15
+   that produced `85-D1`.
+5. **Scope the claim in writing.** Until step 4 has run, the correct sentence is *"licence posture of the
+   **superproject**: … ; **133 vendored trees unread**"* — **not** *"licence posture of the whole stack"*.
+
+🔴 **What this recipe cannot do:** `.gitmodules` records a **URL and a ref-less path**. It does not say
+which *commit* is vendored, so a classification is of the submodule's **current HEAD**, not of the pinned
+commit the superproject actually builds. **Pin the superproject by SHA** (as this pass did for
+`crbnos/carbon` → `ea277c54d578e3dcba7bb2ac71477e7f8708474f`) **and state that the submodule reading is
+HEAD-dated, not version-pinned.**
+
+🟢 **Licence posture of the recipe's own tooling: it is five shell scripts and one Python-free classifier
+in this repository, with no dependencies.** The irony is recorded rather than smoothed over:
+**`gmilano/retail-kb` itself ships no licence for them** — 22nd pass, `intel/trends.md` §13.
+
+## Pattern P85-8 — "Pre-register the slot that can embarrass you, because it is the cheapest control there is"
+
+**Measured on:** `85-P2`, whose seal said in writing:
+
+> 🔴 *"This slot can embarrass this pass and is sealed anyway. One of the five is
+> `woocommerce/woocommerce` — a platform whose licence is a matter of public record. A `?` on that row is
+> this KB's own gate failing on the easiest input in the file, and whether the 15-spelling sweep catches
+> it is not decided by knowing the answer from memory."*
+
+**The sweep returned `NONE_AT_15_SPELLINGS` for WooCommerce.** Because the embarrassment had been named in
+advance, that result was read as **"the instrument is broken"** within one command, instead of being
+published as *"WooCommerce is unlicensed"* — which is what a pass without the pre-registration would have
+written, and which would have been **spectacularly wrong on the single most recognisable row in the file**.
+
+**The recipe:** in every seal, name the slot most likely to make the pass look bad, state **why** it could,
+and state **what result would mean the instrument rather than the world is at fault.** Then run it.
+**Two defects this pass (`85-D1`, `85-D2`) were caught by the data rather than by the fourteen controls —
+but the data was only legible because the seal had said what to watch for.**

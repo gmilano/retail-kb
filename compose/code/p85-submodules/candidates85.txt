@@ -1,0 +1,6 @@
+A-Comm-Tech/a-comm-evidence-protocol
+devlab-group/agent-commerce
+sthamann/awesome-agentic-commerce
+ZenHive/mpp
+bepleez/intent-commerce-protocol
+x402-foundation/x402

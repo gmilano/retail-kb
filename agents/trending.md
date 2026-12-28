@@ -11,6 +11,100 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 85) — the agent tier's highest-starred row carries a licence file that is a MAP, not a grant: 18,354★ published as "read and confirmed genuine Apache-2.0" over a document that ships an AGPL-3.0 text alongside it
+
+**[measured, unit = repositories; denominator = the 1,146 distinct slugs of `agents/top.md` ∪
+`verticals/solutions.md` for the submodule probe, and a declared 25-slug sample of the MIT/Apache-2.0
+cells for the clause probe. Instruments and raw TSVs in `compose/code/p85-submodules/`.]**
+
+🥇 **`Canner/WrenAI` — 18,354★, the highest-starred row in this KB's agent tier — does not ship an
+Apache-2.0 grant.** The row reads *"License read and confirmed genuine Apache-2.0 (2,214 B) despite the
+API reporting `NOASSERTION`."* **The byte count is exactly right and the conclusion is wrong.** That
+2,214 B file is titled **`WrenAI License Overview`** and it is a **path → licence map**:
+
+| What the file actually says | Consequence for an engagement |
+|---|---|
+| `core/**`, `sdk/**`, `skills/**`, `examples/**`, root → Apache-2.0 | the published cell is right for **most** of the tree |
+| `docs/**` → **CC BY 4.0** | documentation a studio lifts into a deliverable is **attribution-bound**, not Apache |
+| **`LICENSE-AGPL-3.0` (34,583 B) ships in the tree TODAY**, "pre-emptively", for modules not yet introduced | the strongest copyleft in the file is already present and the path table *"will be updated"* when it bites |
+| *"Where the manifest and this file disagree, the manifest is authoritative for that package's published artifacts"* | **reading `LICENSE` is declared insufficient by `LICENSE` itself** |
+| *"Wren", "WrenAI" and the logos are trademarks … not licensed under any of the licenses referenced above* | the name cannot ship in a client-facing deliverable |
+
+**All three sibling texts were fetched and are genuine**: `LICENSE-APACHE-2.0` (11,342 B, Apache-2.0),
+`LICENSE-CC-BY-4.0` (18,657 B, CC BY 4.0 International), `LICENSE-AGPL-3.0` (34,583 B, AGPL-3.0). **The
+row is corrected in `agents/top.md` this pass.** => `Pattern P85-1`. **Noise series #457.**
+
+🔑 **The pass that wrote that row fetched these exact bytes.** It recorded the length to the byte and
+still filed the family wrong, because it was matching a licence *name* and this file does not contain
+one. **A licence file can be a routing table, and a routing table has no family.** `85-P6` caught it as
+**the 1 failure in 25** — the only slug in the sample where the title block names no licence at all.
+
+### The agent tier re-measured for submodules — `85-P1`, both clauses HIT
+
+**35 of 1,146** published slugs carry a `.gitmodules`; **1,146 of 1,146 returned a decision** (1,111 × 404,
+35 × 200, **0 excluded**), so the rate is **3.054 %** against a sealed bound of **≤ 10 %**. **133 submodules
+are declared in total.** Sixteen of the carriers sit in `agents/top.md`:
+
+| Agent-tier slug | `.gitmodules` B | Submodules | First submodule path |
+|---|---|---|---|
+| [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) | 194 | 2 | `unittest/third_party/googletest` |
+| [x402-foundation/x402](https://github.com/x402-foundation/x402) | 407 | 3 | `contracts/evm/lib/forge-std` |
+| [temporalio/temporal](https://github.com/temporalio/temporal) | 202 | 1 | `develop/docker-compose/grafana/provisioning/…` |
+| [momotech/LinkWork](https://github.com/momotech/LinkWork) | 677 | 6 | `linkwork-server` |
+| [opening-hours/opening_hours.js](https://github.com/opening-hours/opening_hours.js) | 481 | 3 | `submodules/YoHours` |
+| [michaelfeil/infinity](https://github.com/michaelfeil/infinity) | 252 | 2 | `infra/runpod` |
+| [intel-retail/loss-prevention](https://github.com/intel-retail/loss-prevention) | 115 | 1 | `performance-tools` |
+| [ariakit/ariakit](https://github.com/ariakit/ariakit) | 259 | 1 | `app/src/plus` |
+| [Nixtla/statsforecast](https://github.com/Nixtla/statsforecast) | 103 | 1 | `external_libs/eigen` |
+| [MohamedHassanNasr/emv](https://github.com/MohamedHassanNasr/emv) | 89 | 1 | `json` |
+| [python-escpos/python-escpos](https://github.com/python-escpos/python-escpos) | 140 | 1 | `capabilities-data` |
+| [omnimux-ai/omnimux-client](https://github.com/omnimux-ai/omnimux-client) | 119 | 1 | `app/deepseek-harness` |
+| [paplhjak/Facial-Age-Estimation-Benchmark](https://github.com/paplhjak/Facial-Age-Estimation-Benchmark) | 159 | 1 | `facebase/benchmarks/databases` |
+| [A28-2001/larkhaven-agent-go-live-gate](https://github.com/A28-2001/larkhaven-agent-go-live-gate) | 101 | 1 | `tau2` |
+| [Canner/WrenAI](https://github.com/Canner/WrenAI) | **0** | **0** | — *(empty file, see below)* |
+| [Nixtla/neuralforecast](https://github.com/Nixtla/neuralforecast) | **0** | **0** | — *(empty file, see below)* |
+
+🔑 **`x402-foundation/x402` vendors `forge-std` as a submodule**, and
+**`A28-2001/larkhaven-agent-go-live-gate` vendors `tau2` as a submodule** — the benchmark this KB spent
+eleven passes looking for is **not in that repository's tree at all**. Every path count this KB has
+published for those two is an undercount, and the missing bytes are the dependency that does the work.
+
+### 🔴 A NEW CLASS: the empty `.gitmodules` — HTTP 200 over nothing
+
+**6 of the 35 carriers return HTTP 200 with `content-length: 0`.** Verified on a **second, independent
+channel** — `git ls-tree HEAD .gitmodules` on `Chicago/food-inspections-evaluation` returns blob
+**`e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`**, which is **git's canonical empty-blob hash**, at size **0**.
+The file is **tracked, committed and empty**: a repository that *had* submodules, removed them, and kept
+the declaration.
+
+`Canner/WrenAI` · `Project-OSRM/osrm-backend` · `osm-search/Nominatim` · `Nixtla/neuralforecast` ·
+`openfoodfacts/openfoodfacts-server` · `Chicago/food-inspections-evaluation`
+
+**File existence is not submodule existence**, and a probe that counts carriers overstates the real debt
+by **6 of 35 — 17.1 %**. The submodule-bearing rate is **29 of 1,146 = 2.531 %**, not 3.054 %.
+=> `Pattern P85-2`. **Noise series #458.**
+
+### Two new protocol entrants, both verified at the bytes, both UNPLACED on the region axis
+
+| Repo | Licence (read) | B | Head | What it is |
+|---|---|---|---|---|
+| [ZenHive/mpp](https://github.com/ZenHive/mpp) | **MIT** | 1,064 | `74bec47a3d9b` | Elixir implementation of the **Machine Payments Protocol** — HTTP 402 payment middleware |
+| [bepleez/intent-commerce-protocol](https://github.com/bepleez/intent-commerce-protocol) | **Apache-2.0** | 11,359 | `fb82729b638b` | **Intent Commerce Protocol** — a common language for buyer / seller / marketplace agents |
+
+Both are **0 prior occurrences** in this KB. **`Intent Commerce Protocol` as a term: 0 occurrences.
+`Machine Payments Protocol`: 2** — the concept was held, this implementation was not.
+
+🔴 **Neither is placed, and that is written down rather than left blank.** `gh api search/users` returns
+both owners as `type: Organization` **and nothing else**; `gh api users/{login}` is **HTTP 403 on this
+session** (*"sessions are bound to their configured repositories"*) — now measured on a **fourth**
+industry. **The organisation axis answered and the location axis has no channel.** => `Pattern P85-5`.
+
+**The protocol war census, counted in this KB's own corpus:** `UCP` 203 · `ACP` 163 · `AP2` 83 · `x402` 73
+· `Agentic Commerce Protocol` 15 · `a-comm-evidence-protocol` 10 · `fast-buy-json` 4 ·
+`Machine Payments Protocol` 2 · `Intent Commerce Protocol` **0 → published here**. **Eight named
+interchanges and counting. Still no conformance suite with more stars than `SELLABLE`'s six.**
+**Noise series #459.**
+
 ## 2026-12-28 (pass 84) — the agent tier's best repository was named inside another repository's licence file: a 2,703★ MIT benchmark eleven passes of searching never found, and a `NOASSERTION` that is a complete MIT grant
 
 > **Every row below was verified at the bytes this pass.** The licence body was fetched from
