@@ -10,6 +10,37 @@ updated: 2026-12-28
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+## 2026-12-28 — pass 82: the agent tier re-verified at the bytes, two unlicensed "awesome" lists struck, and a carve-out that exists on one branch and not another
+
+**Seal `d5e8b62` (own commit, pushed before the first search) · controls 14/14 · 722 bodies at HTTP 200,
+722 of 722 byte-identical to the pass-77 census · instruments `compose/code/p82-census-carveout/`**
+
+**New / re-verified at the bytes this pass — two rows, because two is what verified:**
+
+| Agent / blueprint | Repo | Grant | Bytes | Licence |
+|---|---|---|---|---|
+| Commerce Agents (shopping + merchant) | `anthropics/commerce-agents` | `main/LICENSE` | 11,358 | **Apache-2.0**, canonical body |
+| Retail Agentic Commerce (ACP + UCP) | `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` | `main/LICENSE` | 11,348 | **Apache-2.0**, variant header, body read |
+
+🔴 **Struck — no grant file at 10 spellings × 2 refs:** `damoahdominic/awesome-agentic-commerce` and
+`MentionNetwork/awesome-agentic-commerce`. **An unlicensed curated list cannot be vendored or
+redistributed**, whatever its star count.
+
+⚠️ **The mandated agent searches returned general-purpose framework roundups with no retail specificity**
+(Hermes, LangGraph, Pydantic AI, Flowise; Dify is *not* plain MIT but a modified Apache-2.0). **This KB does
+not promote a general framework into a retail agent tier on the strength of a listicle.**
+
+🔑 **What changed for anyone composing on a commerce platform:**
+- **`medusajs/medusa` carries its Enterprise Edition carve-out on `develop` (1,402 B) and NOT on `master`
+  (1,075 B, plain MIT); `main` is a 404.** A grant is `(slug, ref, path)` — never a slug. (`Pattern P82-2`)
+- **`twentyhq/twenty` and `crbnos/carbon` put the licence boundary in the SOURCE TREE** — a
+  `/* @license Enterprise */` comment and a `.ee.` filename infix. **An agent importing from such a tree can
+  cross a licence boundary without touching a LICENSE file.** (`Pattern P82-3`)
+- **`opendatalab/MinerU`**, common as the document-extraction stage of retail agents, is Apache-2.0 **plus
+  additional terms**: commercial licence required above **MAU > 100 M** or **monthly revenue > USD 20 M**.
+
+**Full clause table for all 19 repositories carrying a commercial clause: `intel/trends.md` pass 82 §4.**
+
 
 ## 2026-12-28 — pass 81: a sealed bar refuted by its own manifest while the manifest proved the opposite point, four "awesome" lists that share one name, and a grant that is right because the repository ships nothing
 

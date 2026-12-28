@@ -12639,3 +12639,144 @@ files are **billing, permissions and SSO** — the access layer), do NOT substit
 `Treevu-ai/RWA_EUDR_PERU` anywhere (**proprietary, all rights reserved**), and do NOT cite
 `vicente-da-silva/dcemv` as GPL-3.0 (**it is AGPL-3.0**, and it is a payment kernel — the clause is the
 whole question).
+
+## Pattern P82-1 — "A stratum's rate is only projectable onto rows the instrument can reach"
+
+**Measured this pass.** Pass 81 found carve-outs in **5 of 165** GNU-band rows (3.0 %) and sealed a bar of
+**12 of 722** on the reasoning that *"3.0 % of 722 is 22"*. But only **56 of the 722** carry an excess over
+a canonical body at all — the rest have no family, or no excess, and the detector **cannot test them**.
+Against the reachable population the rate held almost exactly: **2 of 56 = 3.6 %** versus the band's 3.0 %.
+
+**The recipe.** Before projecting a stratum's rate onto a corpus, compute the **reachable denominator**:
+the rows your instrument can return a verdict on, not the rows you have identifiers for. Write it into the
+seal beside the bar. `P78-5` forbids estimating a corpus from a stratum chosen for its hits; **this pattern
+forbids the inverse** — projecting a measured rate onto rows the method is blind to.
+**Falsifier for the pattern itself:** a bar met by an instrument that could not test most of its
+denominator.
+
+## Pattern P82-2 — "A grant is identified by `(slug, ref, path)`, never by slug"
+
+**Measured this pass, on this KB's most-cited retail foundation.** `medusajs/medusa`:
+
+| Ref | `LICENSE` bytes | Enterprise carve-out present? |
+|---|---|---|
+| `develop` | 1,402 | **YES** |
+| `master` | 1,075 | **NO — plain MIT** |
+| `main` | 404 | n/a |
+
+**The recipe.** Record the ref with every licence verdict, and in a client SOW **pin the ref you
+diligenced**. This KB's 20-pass-old spelling probe tries `main` then `master` and stops at the first 200 —
+**it would have reported Medusa as plain MIT.** When a null or a clean verdict matters, probe **every** ref
+you might build on, and say which one the verdict covers.
+**Wire it:** `compose/code/p82-census-carveout/verify_new.sh` (10 spellings × 2 refs) **extended with the
+repository's real default ref**, which `gh api repos/{slug}` would give and cannot in this session (403) —
+so take it from the census, or from a `codeload` tarball's top-level directory name.
+
+## Pattern P82-3 — "The licence boundary may be a filename or a comment, and no grant reader can see it"
+
+**Measured this pass.** `crbnos/carbon` licenses its tree under AGPLv3 **except files whose basename
+contains `.ee.`**, which fall under a commercial licence in `packages/ee/LICENSE`. `twentyhq/twenty` marks
+enterprise files with an in-file comment `/* @license Enterprise */`. **Neither boundary is visible to any
+tool that reads LICENSE files**, including every instrument this KB published before this pass.
+
+**The recipe, concrete.**
+1. Fetch a tarball from `codeload.github.com/{owner}/{repo}/tar.gz/{ref}` (HTTP 200 in this session;
+   `gh api repos/{slug}` is **403**).
+2. `tar -tzf` → basenames → count matches of the project's marker (`.ee.`, `.enterprise.`, `/ee/`, `/pro/`).
+3. For comment markers, grep the extracted tree for the exact marker string, **anchored to the top of the
+   file**, because an unanchored grep matches documentation about the marker (`82-D2` is what unanchored
+   patterns cost).
+4. Report the gated **file count** beside the repository's star count in `verticals/solutions.md`.
+**This is pass 83's sealed nomination**, bar: `carbon`'s `.ee.` basename count **≥ 40**.
+
+## Pattern P82-4 — "Read the carve-out from the primary grant with NO length precondition"
+
+**The replacement for the excess-over-canonical detector this KB recommended for two passes.** Measured
+recall of the old method: **2 of 19 = 10.5 %.**
+
+**The recipe.**
+```
+for each (slug, ref, path) in the census:
+    body = fetch raw.githubusercontent.com/{slug}/{ref}/{path}   # read the LAST status line
+    if grep -iE 'commercial licen|enterprise edition|subscription|
+                 proprietary licen|@license Enterprise|Business Source' body:
+        READ IT BY HAND and record the mechanism and the threshold
+```
+**No family. No canonical length. No excess.** 19 hits over 722 rows is hand-readable, and the hand-read is
+what produced every threshold in `intel/trends.md` pass 82 §4.
+⚠️ **Never add `noncommercial` or `all rights reserved` to that list** — see `Pattern P82-5`.
+
+## Pattern P82-5 — "A term list must not quote the licence it is applied to"
+
+**Measured, with a control.** **98 of 98 (100.0 %)** canonical-length GPL-3.0/AGPL-3.0 bodies in this corpus
+contain `noncommercial`; it is **GPLv3 §6's own wording**. `all rights reserved` is the copyright-line
+convention of bundled BSD/PSF notices. Adding both to the detector produced **14 boilerplate hits out of
+16** and would have carried a REFUTED bar over its bar.
+
+**The recipe.** For every term you add to a detector, run it against the **canonical body of each family you
+will apply it to, at zero excess**. Any term that fires there is a term that measures the licence, not the
+carve-out. **Then record the match OFFSET**, so a reader can see whether a hit falls inside the canonical
+region or beyond it — the single column that caught this.
+
+## Pattern P82-6 — "Compare hashes in the language that hashes, not in a shell pipeline's column"
+
+**Measured.** `IFS=$'\t' read -r a b c d e f` over a **7**-field line silently concatenates fields 6 and 7
+into `$f`. The emitted row then has 8 columns while the summary tests column 7, and the equality test can
+never be true. **The instrument printed `diff=0` over 722 rows and could not have printed anything else.**
+
+**The recipe.** Any "N of N unchanged" claim is produced by a program that **reads the file and hashes it**
+(`identity_check.py`: 14 lines, `hashlib.md5`), never by `read`/`awk` over a TSV. And give every such
+instrument a **negative control**: deliberately corrupt one body and assert the count drops by exactly one.
+**This pass did not have that control. That is why the defect needed a hand-read to find.**
+
+## Pattern P82-7 — "Look for the threshold in the grant before you look for it on the pricing page"
+
+**Measured.** Three passes (80 n4, 81 n3, 81 n7) nominated counting enterprise features **against public
+pricing**. All three pricing URLs are **403 `connect_rejected`** at this session's proxy — the join is
+unpayable. **But the numbers were in the licence files all along**, retrievable at HTTP 200:
+
+| Platform | Threshold, from the GRANT |
+|---|---|
+| `opendatalab/MinerU` | MAU > 100 million **or** monthly revenue > USD 20 million |
+| `akaunting/akaunting` | 2 users **or** 1 company **or** 1,000 invoices |
+| `apoorvanand/OpenLoyalty` | 200 Customers |
+| `odal-node/dpp-engine` | self-hosting free; third-party hosting requires a licence |
+| `pimcore/pimcore` | a revenue "Threshold" — 🔴 **stated, never valued** |
+
+**The recipe.** When a nomination names a web page as its source, **first check whether the fact is in a
+file the session can already read.** A nomination whose only source is unreachable should be **struck with
+a reason**, not carried to a fourth pass.
+
+## Pattern P82-8 — "A guard rail on a defect of ROLE cannot be a count of a STRING"
+
+**Measured on this pass's own seal.** `82-P5` sealed: *"striking the manufactured EU AI Act contradiction
+leaves the count of `2026-12-02` unchanged at 258."* After the strike: **259 — REFUTED.** The extra
+occurrence is **the repair's own sentence**, which must restate the date it is defending. The bar forbade
+the fix.
+
+**The recipe.** When the defect is *a string in the wrong role*, the guard rail must be **role-scoped**:
+- count **only** lines whose role you are protecting (here: the 127 provenance stamps), identified by their
+  own pattern (`Added YYYY-MM-DD (pass N)`, `pushed_at`, `day of measurement`);
+- assert **that** count is unchanged, and assert separately that the removed lines are all claim lines;
+- **never** assert a repository-wide total, because your own correction will change it.
+Measured correctly: **1 claim line removed, 2 added, 0 of 127 provenance stamps touched.**
+
+## Pattern P82-9 — "The AGPL-and-threshold EMEA retail recipe, with the retroactive fee priced in"
+
+**Concrete, using only what was verified at the bytes this pass.**
+
+| Layer | Component | Licence as read | What it costs you |
+|---|---|---|---|
+| Commerce core | `apache/ofbiz-framework` (Apache-2.0, 11,906 B) **or** `spurtcommerce/spurtcommerce` (MIT, 1,163 B) | clean permissive, 0 commercial terms | nothing |
+| Search | `meilisearch/meilisearch` | permissive core, **EE under BSL 1.1** (`LICENSE-EE`) | stay off EE features, or licence them |
+| Document/catalogue ingestion | `opendatalab/MinerU` | Apache-2.0 **+ thresholds** | nothing below **MAU 100 M / USD 20 M per month** |
+| Agent layer | `anthropics/commerce-agents` (Apache-2.0, 11,358 B) + `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` (Apache-2.0, 11,348 B) for **ACP/UCP** checkout | clean permissive | nothing |
+| PIM / DXP | 🔴 **`pimcore/pimcore` only with the Threshold agreed in writing** | open core, **retroactive fees above an unvalued Threshold** | unbounded until you ask |
+| DPP compliance | `odal-node/dpp-engine` | **BSL 1.1** | fine for the client's own compliance; **not** as your hosted product |
+
+**Wiring.** OFBiz/Spurtcommerce holds catalogue, order and promotion state; MinerU converts supplier PDFs
+and invoices into that catalogue; Meilisearch indexes it under the permissive core only; the two Apache-2.0
+agent blueprints expose ACP/UCP so an external shopping agent can negotiate checkout while the merchant
+keeps control; Pimcore enters **only** if the client already owns it or has agreed a Threshold.
+**Every licence statement in this pattern was read from a body fetched HTTP 200 this pass, not from a
+badge.**

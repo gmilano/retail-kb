@@ -1,0 +1,13 @@
+--- MODAL NORMALISED LENGTH PER FAMILY (measured in this corpus) ---
+ 290  Apache-2.0     modal_net=9713  canon_used=9713
+ 150  UNKNOWN        modal_net=0  canon_used=0
+  97  GPL-3.0        modal_net=33731  canon_used=33731
+  63  MIT            modal_net=941  canon_used=1020
+  58  AGPL-3.0       modal_net=33007  canon_used=33007
+  16  LGPL-3.0       modal_net=7102  canon_used=7102
+  14  CC0-1.0        modal_net=6886  canon_used=6886
+  13  MPL-2.0        modal_net=15025  canon_used=15025
+  13  BSD-3-Clause   modal_net=1420  canon_used=1420
+   5  BSD-2-Clause   modal_net=1232  canon_used=1232
+   3  ISC            modal_net=629  canon_used=629
+--- rows=722  with_known_family_canon=572  SEALED_PROBE_HITS=16

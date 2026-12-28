@@ -4110,3 +4110,49 @@ much as a build, and the studio that says so first is the credible one.
 ⚠️ **Still no open-source retail price/markdown optimisation engine.** **Not re-searched this pass**, so
 this is recorded as **INHERITED, not re-measured** (`M9`/`81-G6`). Pass 80's 219-repository harvest is the
 last live measurement; the next pass that touches this tier should re-run it rather than copy this line.
+
+## Pass 82 (2026-12-28) — the platform tier's grants read clause by clause, three recommendations re-categorised and one struck
+
+> **Every licence statement below was read from a body fetched HTTP 200 this pass** and byte-identical to
+> this KB's pass-77 census md5. **19 of 722 primary grant files in the census carry a commercial clause**;
+> the ones in this tier are here. Full table: `intel/trends.md` pass 82 §4.
+
+### 🔴 Struck as a recommended starting point
+
+| Platform | Repo | Why it is struck |
+|---|---|---|
+| **Akaunting** (accounting/invoicing, adjacent to retail back-office) | `github.com/akaunting/akaunting` | `LICENSE.txt` is **BSL 1.1** (MariaDB form) whose Additional Use Grant caps free production use at **"more than two users or one company or one thousand invoices"**. **A client deployment crosses all three limits on day one.** Change Date 4 years. **Not a viable open starting point for any engagement.** |
+
+### ⚠️ Re-categorised — still viable, but the engagement must be structured around the clause
+
+| Platform | Repo | Grant, read at the bytes | How to structure around it |
+|---|---|---|---|
+| **Medusa** (headless commerce) | `github.com/medusajs/medusa` | 🔑 **`develop/LICENSE` (1,402 B) carves Enterprise Edition materials out of the MIT grant, naming `ENTERPRISE-LICENSE.md`. `master/LICENSE` (1,075 B) is plain MIT with no such clause. `main` does not exist (404).** | **Pin the ref in the SOW.** Diligence `develop` if that is what you build on; a `master`-based read is a different licence. Enumerate `ENTERPRISE-LICENSE.md` before scoping any feature. |
+| **Pimcore** (PIM/DXP — core retail data layer) | `github.com/pimcore/pimcore` | Open core; a **paid commercial licence is required above a revenue "Threshold"**, which Pimcore **decides at its own discretion** and may **charge retroactively from the date it was exceeded**. 🔴 **The Threshold's value is not in the licence file** (`82-G1`). | **Get the Threshold in writing before the build.** A retroactive fee with an unstated trigger is a balance-sheet risk, not a licence detail. |
+| **Vendure** (headless commerce, TypeScript) | `github.com/vendure-ecommerce/vendure` | **Dual: GPLv3 as Community Edition, or the Vendure Commercial License (VCL).** Default without a VCL agreement is **GPLv3**. ⚠️ `vendurehq/vendure` carries a **byte-identical** grant under a second owner — this KB does not know which is the live one (pass 83 nomination 6). | GPLv3 is workable for a hosted retail deployment; it is not workable for a distributed POS or device build. Decide which you are before choosing. |
+| **nopCommerce** (.NET commerce) | `github.com/nopSolutions/nopCommerce` | Commercial licence required for ISVs embedding it; **the copyright-removal key is sold separately**. | Budget the key explicitly if the client's brand must appear alone. |
+| **frePPLe** (supply-chain / demand planning) | `github.com/frePPLe/frepple` | `COPYING` declares **dual licensing**: MIT free, commercial licence from Frepple bv **"for additional functionality and professional support"**. | The MIT core is genuinely usable; confirm which planning features sit behind the commercial build before promising them. |
+| **Open Loyalty** (loyalty engine) | `github.com/apoorvanand/OpenLoyalty` | Divante dual terms, **threshold set at 200 Customers**. | A mid-market loyalty programme exceeds 200 customers immediately. Treat as commercial from the start. |
+| **Carbon** (manufacturing/commerce ERP) | `github.com/crbnos/carbon` | AGPLv3 **except files whose name contains `.ee.`**, which are under the **Carbon Commercial License** in `packages/ee/LICENSE`. | 🔑 **The licence boundary is a FILENAME CONVENTION.** Grep the tree for `.ee.` before estimating; a LICENSE-file reader cannot see this boundary at all. |
+| **Twenty** (open-source CRM) | `github.com/twentyhq/twenty` | AGPLv3 **except files marked `/* @license Enterprise */`**. | Same shape as Carbon: the boundary is **in the source**, not in a grant file. |
+| **Meilisearch** (search layer for commerce) | `github.com/meilisearch/meilisearch` | A **419-byte** `LICENSE` placing Enterprise Edition parts under **BSL 1.1** via `LICENSE-EE`; the remainder permissive. | The smallest grant file in the corpus that still carries a carve-out. Read `LICENSE-EE` before using EE features. |
+| **MinerU** (document extraction for catalogue/invoice ingestion) | `github.com/opendatalab/MinerU` | **Apache-2.0 + additional terms**: separate commercial licence required above **MAU > 100 million** or **monthly revenue > USD 20 million**. | **The clearest and most generous threshold found this pass.** Safe for all but the largest retailers; state the ceiling in the SOW and move on. |
+| **Odal Node DPP engine** (EU Digital Product Passport) | `github.com/odal-node/dpp-engine` | **BSL 1.1**: self-hosting for *your own* products' compliance is free; **offering it to third parties as a hosted service requires a commercial licence**. Change Licence **Apache-2.0** after 4 years. | Fine as a client's internal compliance build. **Not** a basis for a compliance-SaaS product — which is the obvious LATAM/EMEA proposal, so check this first. |
+
+### 🆕 New to the tier this pass
+
+| Platform | Repo | Grant | Why it matters |
+|---|---|---|---|
+| **Scipio ERP** (commerce suite, fork of Apache OFBiz) | `github.com/ilscipio/scipio-erp` | `master/LICENSE`, **48,466 B — a three-part grant**: **AGPL-3.0-only** (part A), **a commercial licence from Ilscipio GmbH** (terms not in the file), **Apache-2.0** (part B, the inherited OFBiz code) | The only genuinely new repository the mandated web sweep produced in any region. **A single file holding three different grants is the strongest example in this KB of why a licence cannot be read from a badge.** |
+
+### 🟢 Permissive and clean — re-verified at the bytes this pass
+
+- **`github.com/apache/ofbiz-framework`** — Apache-2.0, 11,906 B. The +548 B over canonical is **bundled
+  third-party notices**, read and confirmed, **not** a carve-out.
+- **`github.com/open-mercato/open-mercato`** — MIT, 1,088 B, **zero commercial terms in the grant.**
+- **`github.com/spurtcommerce/spurtcommerce`** — MIT, 1,163 B, **zero commercial terms in the grant.**
+
+⚠️ **Open-core status is NOT settled by these three rows.** Pass 80 enumerated second grant files and this
+pass read primary ones; for `open-mercato` the question pass 80 and pass 81 both nominated — enterprise
+packages against public pricing — **remains unpaid, and `open-mercato.com` is 403 at this session's proxy**
+(`82-P4`).

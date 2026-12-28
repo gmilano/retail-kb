@@ -7694,3 +7694,69 @@ measurement of what that retirement was worth, at 41 rows. ⚠️ **And it is ne
 dangerous kind of wrong:** in the GNU band, length would have separated AGPL from GPL correctly for 127 of
 131 in-band bodies and **mis-called 2 AGPL as GPL** — **a 1.5 % error rate is exactly low enough to be
 trusted and high enough to put a network clause in a client's production estate.**
+
+## Pass 82 (2026-12-28) — the whole census read for an in-file carve-out, and the detector this file has recommended for two passes refuted
+
+> **Scope.** 722 primary grant files — every row of this KB's pass-77 census spine that is **not** canonical
+> MIT — fetched this pass, **722 of 722 HTTP 200**, **722 of 722 byte-identical to the md5 the census
+> already recorded** (recomputed by `identity_check.py` after `82-D1`; see below). This is the largest
+> single-pass licence read in this KB's history and it was done with **zero** dependence on
+> `gh api repos/{slug}`, which is 403 in this session.
+
+### 🔴 The method this file recommends does not work, and here is the measurement
+
+`repos/foundations.md` and `compose/patterns.md` have, since pass 80, told a reader to find an open-core
+carve-out by measuring **length excess over the canonical body of the declared family**. Run over the whole
+testable census rather than the GNU band where it was invented:
+
+| Stage | Rows | Share of 722 |
+|---|---|---|
+| Testable rows (T82) | 722 | 100 % |
+| …whose body self-names a licence family at all | 572 | 79.2 % |
+| …**carrying an excess > 100 B over that family's canonical body** | **56** | **7.8 %** |
+| …**and** a commercial term (pass 81's exact list) | **2** | **0.3 %** |
+| **Rows carrying a commercial term ANYWHERE in the primary grant** | **19** | **2.6 %** |
+| …**of those 19, the number the excess detector can even test** | **2** | **10.5 % recall** |
+
+🔑 **The detector has ~10 % recall, because 17 of the 19 files that carry a carve-out are not licences —
+they are licence NOTES**, opening with the vendor's own prose (`SCIPIO COMMERCE: LICENSE NOTE`,
+`Business Source License 1.1`, *"This software is available under two different licenses"*). The self-name
+reader returns `UNKNOWN` for **150 of 722** rows, and **17 of the 19 hits live in exactly that set**.
+
+**Recommended replacement, measured this pass: grep the primary grant body for the commercial-term list
+with NO length precondition, then read every hit by hand.** 19 hits over 722 rows is a hand-readable
+result set; the length filter discards 17 of them to save nothing.
+
+### ⚠️ Two cautions on the term list itself (`82-D2`)
+
+- **Do not include `noncommercial`.** **98 of 98 (100.0 %)** canonical-length GPL-3.0/AGPL-3.0 bodies in this
+  corpus contain it — it is **GPLv3 §6's own wording** (*"only occasionally and noncommercially"*). Including
+  it produced **9 false positives** in this pass's first run.
+- **Do not include `all rights reserved`.** It is the copyright-line convention of **bundled BSD/PSF
+  notices** appended to Apache-2.0 bodies (PDFBox/Adobe CMaps, Python Software Foundation, Cephes Math
+  Library) — **4 more false positives**.
+- ✅ **Pass 81's narrower list is the correct one** and is reproduced here verbatim:
+  `commercial licen|enterprise edition|subscription|proprietary licen|@license Enterprise|Business Source`.
+
+### Foundations verified at the bytes this pass
+
+| Repo | Grant file | Bytes | Licence (self-named) | Note |
+|---|---|---|---|---|
+| `github.com/apache/ofbiz-framework` | `master/LICENSE` | 11,906 | **Apache-2.0** | +548 B over canonical: **bundled third-party notices, not a carve-out** (read, not inferred). ERP + CRM + e-commerce |
+| `github.com/open-mercato/open-mercato` | `main/LICENSE` | 1,088 | **MIT** | Developer framework for building CRM/ERP; **0 commercial terms in the grant** |
+| `github.com/spurtcommerce/spurtcommerce` | `master/LICENSE` | 1,163 | **MIT** | Node/Angular/Next e-commerce platform, B2B/B2C/multi-vendor; **0 commercial terms in the grant** |
+| `github.com/anthropics/commerce-agents` | `main/LICENSE` | 11,358 | **Apache-2.0** | Canonical Apache body, byte-exact |
+| `github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` | `main/LICENSE` | 11,348 | **Apache-2.0** | ACP + UCP reference implementation |
+| 🆕 `github.com/ilscipio/scipio-erp` | `master/LICENSE` | 48,466 | **three-part grant** | **New to this KB.** AGPL-3.0-only (part A) **+ a commercial licence from Ilscipio GmbH + Apache-2.0 (part B, a fork of Apache OFBiz)**. Flagged by this pass's own probe with 3 commercial terms |
+
+**Six rows, all fetched HTTP 200 this pass.** `ilscipio/scipio-erp` is the only one new to the KB (0 prior
+mentions) and is the only genuinely new repository the mandated web sweep produced across all four regions.
+
+### 🔴 `82-D1` — a correction this file owes its own readers
+
+`fetch_all.sh` read a 7-field spine into 6 variables, so its last variable absorbed two columns, its output
+carried **8** columns while its summary tested column **7**, and its md5 comparison **could never be true
+for any row**. It reported `diff=0`. **Recomputed properly from the files: 722 of 722 byte-identical, 0
+changed.** The figure was right; the instrument that produced it was broken, and **only hand-reading a
+single row revealed it.** Any future claim in this file of the form *"N of N unchanged since the census"*
+must be produced by `identity_check.py`, which hashes the files, and never by a shell pipeline's column.

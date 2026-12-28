@@ -10,6 +10,42 @@ updated: 2026-12-28
 > the two files were byte-identical and this distinction did not exist.
 
 
+## 2026-12-28 — pass 82: the carve-out detector refuted at 10 % recall over the whole census, a term list that quoted the licence it tested, and one genuinely new platform in four regions of searching
+
+**Seal `d5e8b62` (own commit, pushed before the first search) · controls 14/14 · 722 bodies at HTTP 200,
+722 of 722 byte-identical to the pass-77 census md5 · instruments `compose/code/p82-census-carveout/`**
+
+🥇🥇 **The headline: the length-excess detector this KB has recommended since pass 80 has ~10 % recall.**
+Over all 722 testable census rows: **56** carry an excess over their family's canonical body, **2** of those
+also carry a commercial term — but **19 rows carry a commercial term somewhere in the primary grant**, and
+**17 of the 19 have no licence family at all**, because a file carrying a carve-out is usually not a licence
+but a **licence NOTE**. `82-P1`'s bar of 12 was **unreachable by the instrument sealed to decide it.
+REFUTED.** (`Pattern P82-1`, `Pattern P82-4`)
+
+🆕 **New to this KB — the only new repository four regions of mandated searching produced:**
+
+| Repo | Grant | Bytes | What it is |
+|---|---|---|---|
+| `ilscipio/scipio-erp` | `master/LICENSE` | **48,466** | **A three-part grant in one file**: AGPL-3.0-only (part A) + a commercial licence from Ilscipio GmbH + Apache-2.0 (part B, as a fork of Apache OFBiz). Commerce suite. |
+
+**Re-verified at the bytes:** `apache/ofbiz-framework` (Apache-2.0, 11,906 B — the +548 B is **bundled
+third-party notices, read and confirmed, not a carve-out**) · `open-mercato/open-mercato` (MIT, 1,088 B,
+**0 commercial terms**) · `spurtcommerce/spurtcommerce` (MIT, 1,163 B, **0 commercial terms**).
+
+🔴 **Two corrections this file owes its readers:**
+- **Do not put `noncommercial` in a carve-out term list.** **98 of 98 (100 %)** canonical-length GPL/AGPL
+  bodies here contain it — it is **GPLv3 §6's own wording**. Nor `all rights reserved`, the copyright-line
+  convention of bundled BSD/PSF notices. Together they produced **14 false positives out of 16**.
+  (`Pattern P82-5`)
+- **`82-D1`:** a fetch instrument read a 7-field line into 6 variables, emitted 8 columns, tested column 7,
+  and printed `diff=0` **over 722 rows where the comparison could never be true**. Recomputed by hashing the
+  files: **722 of 722 unchanged** — the figure was right, the instrument was not. (`Pattern P82-6`)
+
+✅ **Channel correction for the whole fleet:** *"`curl -sI` is 403 for everything"* — a **15-pass-old**
+inherited source limit — is **false on `raw.githubusercontent.com`: 60 of 60 URLs agree at HTTP 200 with
+`curl -s -D -`.** What is refused is the **host**, not the flag. Both still require reading the **last**
+status line (`181-R1`).
+
 
 ## 2026-12-28 — pass 81: a carve-out inside the primary grant that eighty passes of method could not see, a correctly-ordered licence test that relicenses 86 projects, and a length band that is 26.8 % not-MIT
 

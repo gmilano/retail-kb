@@ -1,0 +1,42 @@
+########## opendatalab/MinerU
+   • Commercial License and Thresholds** MinerU may be used for commercial purposes without a separate commercial license.
+   • However, if you and your Affiliates, on a consolidated basis, meet either of the following thresholds, you must obtain a separate commercial license from [MinerU Team] before continuing such use: a.
+   • monthly active users (MAU) exceed 100 million; or b.
+   • total monthly revenue exceeds USD 20 million.
+
+########## pimcore/pimcore
+   • lation or use by Customer (the "**Effective Date**"), is by and between Pimcore GmbH, Söllheimer Straße 16, AT-5020 Salzburg, Republic of Austria (hereinafter "**Licensor**" or “**Pimcore**”) and the user of the Software, as defined herein, (hereinafter "**Licensee**" or "**Customer**").
+   • for Production Use of the Open Core Software, provided such organization is not a part, subsidiary, affiliate, or shell company to another organization, entity, or company group whose total combined revenue exceeds the Threshold.
+   • If at any time the Customer’s revenue exceeds the Threshold, a paid commercial license will be required for continued Production Use of the software.
+   • The Customer is obliged to inform Pimcore about relevant changes in revenues.
+
+########## akaunting/akaunting
+   • Licensed Work: Akaunting Additional Use Grant: You may make production use of the Licensed Work, provided you do not use it in any of the following ways: (1) Use the Licensed Work with a total of more than two users or one company or one thousand invoices.
+   • Change Date: Four years from the date the Licensed Work is published.
+   • The Licensor may make an Additional Use Grant, above, permitting limited production use.
+   • This License applies separately for each version of the Licensed Work and the Change Date may vary for each version of the Licensed Work released by Licensor.
+
+########## apoorvanand/OpenLoyalty
+   • IVANTE makes the Software available to Licensees under two distinct sets of terms, according to the intended or actual use thereof, whether for commercial purposes or otherwise, and the number of end-users involved (“Customers”) – the threshold set at 200 Customers.
+   • The exercise and enjoyment of rights available under this License Agreement is and will at all times be subject to strict compliance by Licensee and, by extension, its Customers with the terms hereof.
+
+########## odal-node/dpp-engine
+   • 1 Licensor: Aleksandar Temelkov, trading as "Odal Node" Licensed Work: Odal Node Additional Use Grant: You may make production use of the Licensed Work to issue, sign, store, and serve Digital Product Passports for your own organisation's products and regulatory-compliance obligations ("self-hosting
+   • Change Date: Four years from the date of each release Change License: Apache License, Version 2.
+   • The Additional Use Grant above additionally permits the production use it describes (self-hosting for your own compliance) at no charge.
+   • Any production use beyond the Additional Use Grant — in particular offering the Licensed Work to third parties as a hosted or managed service, or distributing it as part of a competing product — requires a commercial license from the Licensor.
+
+########## crbnos/carbon
+   • By contrast, our General Public Licenses are intended to guarantee your freedom to share and change all versions of a program--to make sure it remains free software for all its users.
+   • A secondary benefit of defending all users' freedom is that improvements made in alternate versions of the program, if they receive widespread use, become available for other developers to incorporate.
+   • It requires the operator of a network server to provide the source code of the modified version running there to the users of that server.
+   • Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying.
+
+########## meilisearch/meilisearch
+
+########## twentyhq/twenty
+   • By contrast, our General Public Licenses are intended to guarantee your freedom to share and change all versions of a program--to make sure it remains free software for all its users.
+   • A secondary benefit of defending all users' freedom is that improvements made in alternate versions of the program, if they receive widespread use, become available for other developers to incorporate.
+   • It requires the operator of a network server to provide the source code of the modified version running there to the users of that server.
+   • Mere interaction with a user through a computer network, with no transfer of a copy, is not conveying.
+

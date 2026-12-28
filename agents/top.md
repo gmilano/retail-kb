@@ -6055,3 +6055,48 @@ their grants are read.
   writes `(the Software)` with NO quotation marks.** Canonical MIT in substance; a quoted-only defined-term
   probe reports it as having no defined term (`81-D3`). **Both spellings are valid; a probe must match
   both.**
+
+## Pass 82 (2026-12-28) — the agent tier re-verified at the bytes, and the two "awesome" lists that ship no grant at all
+
+> **Method.** Every row below was fetched from `raw.githubusercontent.com` this pass and its status read
+> from the **last** HTTP line (`181-R1`). Licence family is read by `fam_one.py` — the **ordered,
+> window-bounded** self-name reader (`head[:400]`), never from a badge, an SPDX field or a directory
+> listing. **No row here was typed from memory** (`187-D5` is why).
+
+### Verified this pass at the bytes
+
+| Agent / blueprint | Repo | Grant file read | Bytes | Licence (self-named) | What it is |
+|---|---|---|---|---|---|
+| Commerce Agents (shopping + merchant) | `github.com/anthropics/commerce-agents` | `main/LICENSE` | 11,358 | **Apache-2.0** (canonical length) | Reference blueprint for a customer-facing shopping agent and a staff-facing merchant agent; runnable implementations across four verticals including retail |
+| Retail Agentic Commerce blueprint | `github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` | `main/LICENSE` | 11,348 | **Apache-2.0** (10 B short of canonical — a variant header, not a carve-out; the body was read) | Python reference implementation of the **Agentic Commerce Protocol (ACP)** and **Universal Commerce Protocol (UCP)**: agent-driven checkout negotiation with merchant control retained |
+
+**Two rows, because two is what verified.** The mandated agent searches of this pass returned general-purpose
+agent-framework roundups (Hermes, LangGraph, Pydantic AI, Flowise, Dify) with **no retail specificity**, and
+this KB does not promote a general framework into a retail agent tier on the strength of a listicle.
+
+### 🔴 Struck from consideration — no grant file at any probed spelling
+
+| Candidate | Probe | Result |
+|---|---|---|
+| `github.com/damoahdominic/awesome-agentic-commerce` | 10 spellings × 2 refs (`main`, `master`) | **No grant file found** — an unlicensed curated list is **not** a source a studio may vendor or redistribute |
+| `github.com/MentionNetwork/awesome-agentic-commerce` | 10 spellings × 2 refs | **No grant file found** |
+
+⚠️ **Bound** (`82-G2`): "no grant file" means *not at these spellings on these two refs*. Pass 82 §5 proved a
+third ref can hold a different answer — see the next block, which is the reason this caveat now appears on
+every null verdict in this KB.
+
+### 🔑 What the agent tier inherits from this pass's licence census
+
+- **A grant is identified by `(slug, ref, path)` — never by slug alone.** `medusajs/medusa` carries an
+  Enterprise Edition carve-out on **`develop`** (1,402 B) that is **absent from `master`** (1,075 B, plain
+  MIT), and has **no `main` branch at all** (404). Any agent composed on top of a commerce platform must
+  record the **ref** it diligenced.
+- **The carve-out may not be in a licence file.** `twentyhq/twenty` gates enterprise code with an in-file
+  comment `/* @license Enterprise */`; `crbnos/carbon` gates it with a **filename infix `.ee.`**. An agent
+  that imports from such a tree can cross a licence boundary **without touching a LICENSE file**.
+- **`opendatalab/MinerU`** — widely used as the document-extraction stage of retail agents — is Apache-2.0
+  **plus additional terms**: a separate commercial licence is required above **MAU > 100 million** or
+  **monthly revenue > USD 20 million**. For most engagements this is comfortably clear; for a top-tier
+  retailer it is not.
+
+**Full clause table, all 19 repositories: `intel/trends.md` pass 82 §4.**

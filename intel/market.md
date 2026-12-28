@@ -18374,8 +18374,16 @@ NOT CITABLE until a primary source is reachable.** It governs live EMEA retail d
 
 ### ⚠️ Marked explicitly as NOT CITABLE to a client
 
-- 🔴 **The EU AI Act's effective date.** This KB says 2026-12-02; sources found this pass say August 2026.
-  **Primary source unreachable (proxy 403).** Cite the duty, never the date.
+- ⚠️ **The EU AI Act's effective date — the CONTRADICTION is struck (pass 82, `82-P5`), the SOURCING limit
+  stands.** Pass 80 wrote *"this KB says 2026-12-02; sources found this pass say August 2026"* as a
+  conflict. **There is no conflict.** This KB publishes **both** dates, distinguished, and has since pass 8:
+  **Art. 50 transparency in force 2026-08-02**, **transitional deadline 2026-12-02** (`intel/trends.md:99`,
+  `intel/market.md:2843` and `:17677`). Pass 81 §9 classified all 265 lines matching the date string and
+  found **13** that make an Art. 50 claim, **127** that are this KB's own provenance stamps, and **0**
+  wrong. **What remains NOT CITABLE is the verification, not the date:** `eur-lex.europa.eu`,
+  `digital-strategy.ec.europa.eu`, `commission.europa.eu` and `artificialintelligenceact.eu` are all
+  **403 `connect_rejected`** at this session's proxy, so both dates are **secondary-sourced**. Cite the
+  duty and both dates; say the primary text was not read.
 - **Every market-size figure.** Two estimates for North America differ by ~9 % and measure arguably
   different things; eMarketer's 1.4 % / USD 19.74 bn is a third quantity again.
 - **Deloitte's 185-respondent APAC base** — the note may govern a different survey than the figures cited.
@@ -18628,3 +18636,166 @@ regulation measured as a dated NON-EVENT.**
   **in the seal** before any measurement ran.
 
 **Noise series #412.**
+
+## Opportunities by region — pass 82 (2026-12-28): the build/buy answer now turns on a clause inside the primary grant, and in two cases on a filename
+
+> **What changed this pass.** The licence facts below were read at the bytes from **722 primary grant files
+> fetched HTTP 200 and byte-identical to this KB's own pass-77 census**, not from a badge, a directory
+> listing or a vendor page. **19 of the 722 carry a commercial clause inside the primary grant file**, and
+> the ones that matter to a retail engagement are in `intel/trends.md` pass 82 §4. **Read that table before
+> quoting any platform below as "open source".**
+> ⚠️ **Regional bound, restated and now measured:** `WebSearch` is US-biased in this harness, and this
+> pass's mandated sweep returned **no new placeable finding in 3 of its 4 regions** (`82-P6`). **A thin
+> region below is a statement about this channel, never about the region.**
+
+### North America
+
+- **Licensing is the live commercial risk, not capability.** `medusajs/medusa` — this KB's most-cited
+  retail foundation (250 mentions) — carries an **Enterprise Edition carve-out on its `develop` branch that
+  is absent from `master`** (`intel/trends.md` pass 82 §5). A US engagement that diligenced `master` has
+  diligenced the wrong bytes. **Citable; read at the bytes this pass.**
+- **`opendatalab/MinerU` prices the line a North American enterprise will cross:** free commercial use until
+  **MAU > 100 million or monthly revenue > USD 20 million**, then a separate commercial licence. For a
+  document-extraction component in a US retail stack this is **the most permissive threshold found this
+  pass** and is safe for all but the largest clients. **Citable (grant text).**
+- **`akaunting/akaunting` is NOT a viable starting point for a client deployment**: BSL 1.1 with production
+  use capped at **2 users, or 1 company, or 1,000 invoices**, Change Date 4 years. 🔴 **Struck as a
+  recommendation.** **Citable (grant text).**
+- Adoption remains broad and shallow: generative AI is deployed far more widely than agentic AI, and
+  **marketing is the most common use case at ~70 %** (BRG, North American retailers). Regulation is a
+  modest headwind — data-privacy and AI-audit rules, the **Great American Artificial Intelligence Act** and
+  state-level bills. ⚠️ **Secondary-sourced; already held by this KB (6 prior mentions) — no new finding
+  this pass.**
+- **Opportunity:** a **grant-diligence pass** as a priced first deliverable. This KB can now run it over 722
+  bodies in one pass; no competitor slide deck carries a clause-level read of the platform tier.
+
+### EMEA
+
+- **`pimcore/pimcore` (Austria) is the region's sharpest trap and this pass marks it: a paid commercial
+  licence is required above a revenue "Threshold", charged RETROACTIVELY from the date it was exceeded —
+  and the Threshold's VALUE is nowhere in the licence file** (`82-G1`). An EMEA client that grows past an
+  unstated number owes fees backwards. 🔴 **NOT CITABLE as "open source" without this sentence attached.**
+- **`ilscipio/scipio-erp` (Ilscipio GmbH) enters the tier this pass — the only genuinely new repository the
+  web sweep produced** (0 prior mentions). Its 48,466 B licence note is a **three-part grant**:
+  **AGPL-3.0-only** (part A), a **commercial licence** from Ilscipio, and **Apache-2.0** (part B, as a fork
+  of Apache OFBiz). **Citable; verified at the bytes.**
+- **`meilisearch/meilisearch` (Meili SAS, France)**: a **419-byte** licence file placing the Enterprise
+  Edition under **BSL 1.1** via `LICENSE-EE`. The smallest grant file in the corpus carrying a carve-out.
+  **Citable (grant text).**
+- `apoorvanand/OpenLoyalty` (Divante, Poland) gates at **200 Customers** — a threshold a mid-market European
+  loyalty programme crosses immediately. **Citable (grant text).**
+- Regulation: the **EU AI Act Art. 50** transparency duty is in force since **2026-08-02** with a
+  transitional deadline of **2026-12-02**; the **May 2026 AI Omnibus agreement** between Council and
+  Parliament was welcomed by EuroCommerce as the first deliverable of "One Europe, One Market"; the
+  **Digital Omnibus** postponed Annex III high-risk obligations to **December 2027 / August 2028**.
+  ⚠️ **All secondary-sourced — every EU primary domain is 403 `connect_rejected` at this session's proxy
+  for a second pass.** McKinsey/EuroCommerce put end-to-end AI transformation at **€240–320 bn** of value
+  over five years; Deloitte reports **56 %** of European consumers have used AI to shop at least once.
+  ⚠️ **Already held — no new finding this pass.**
+- **Opportunity:** EMEA is where **AGPL + commercial dual licensing concentrates** (`scipio-erp`,
+  `plotline`, `pimcore`, `vendure`). A studio that can price the network clause and the revenue threshold
+  in the same conversation wins the build/buy argument; one that cannot will propose a platform whose fees
+  arrive retroactively.
+
+### APAC
+
+- **`opendatalab/MinerU` is an APAC-origin project** (OpenDataLab) and its additional terms are the clearest
+  **thresholded** grant in the corpus — **MAU > 100 M or monthly revenue > USD 20 M** over Apache-2.0.
+  **Citable (grant text).** For a regional engagement it is the best-documented open-core boundary found.
+- Adoption: Deloitte expects the region to drive about **two-thirds of new global retail sales** over the
+  next five years; KPMG reports **38 %** of APAC consumers already use AI to shop and **59 %** are open to
+  buying through it. Alibaba, Lazada and Grab are named as the platforms leading agentic commerce.
+  Singapore's **IMDA / Advanced Digital Solutions** programme subsidises retail-SME adoption, and KPMG
+  describes Singapore as favouring **voluntary, accountability-based AI governance** over prescriptive
+  rules. ⚠️ **All secondary-sourced, and all already held by this KB (IMDA 33 prior mentions) — no new
+  placeable finding this pass.**
+- 🪦 **Declared gap:** this pass found **no APAC-specific retail AI regulation** in primary form. The region
+  is the one where this KB's licence evidence is strongest and its regulatory evidence weakest.
+- **Opportunity:** APAC clients buy **speed to payback** (KPMG: thin margins make slow-payback AI risky).
+  MinerU's threshold means a studio can ship document-heavy retail automation with **no licence
+  conversation at all** below USD 20 M/month — a genuine differentiator against vendors who cannot say
+  where their boundary is.
+
+### LATAM
+
+- 🔑 **The only region whose web sweep added anything near-absent from this KB this pass.** **FEMSA** (1
+  prior mention) is posting e-commerce gains attributed to AI, and **IBM estimates 41 % of the retail
+  workforce will require reskilling** — a figure this KB did not hold. ⚠️ **Secondary-sourced
+  (`mexicobusiness.news`, vendor research).**
+- Adoption, and the gap that follows it: Adyen's Retail Report 2026 puts **42 % of Mexican shoppers using
+  AI in purchase decisions, up from 15 % a year earlier**, while **38 % of Latin American companies have
+  implemented generative AI and only 23 % report measurable economic value**. Google Cloud and R/GA's
+  Retail Garage 2026 study found **80 % of major LATAM e-commerce platforms have serious technical
+  performance and AI-adoption gaps**. ⚠️ **Secondary-sourced; Retail Garage already held (16 mentions).**
+- **Licensing, read at the bytes:** `odal-node/dpp-engine` (**BSL 1.1**, Apache-2.0 after 4 years) permits
+  self-hosting for a company's **own** Digital Product Passport compliance free of charge but **not**
+  offering it to third parties as a service — which is exactly the shape of a LATAM compliance-SaaS
+  proposal. **Citable (grant text).**
+- 🪦 **Declared gap, carried:** no LATAM-specific retail AI regulation was found in primary form this pass,
+  and **Brazil's urgency regime of 16 Dec 2026 remains single-sourced for a FIFTH pass** (`82-G6`).
+- **Opportunity:** the measured gap between **42 % consumer use** and **23 % of companies seeing value** is
+  the region's engagement thesis, and it is an **integration** thesis, not a model thesis. Combined with the
+  Retail Garage finding, the first deliverable is almost always **data and platform remediation**, not an
+  agent.
+
+## Pass 82 (2026-12-28) — cross-region reading
+
+**The regional differences this pass can defend are licensing differences, because they were read at the
+bytes; the adoption differences are all secondary-sourced and mostly already held.**
+
+1. **The carve-out is regional in STYLE.** EMEA concentrates **AGPL + commercial dual licensing** with
+   revenue thresholds (`pimcore`, `scipio-erp`, `plotline`, `vendure`); APAC's one priced example
+   (`MinerU`) sits **over Apache-2.0** with a generous ceiling; North America's (`medusa`, `twenty`,
+   `carbon`) put the boundary **in the source tree** — a filename infix or a comment marker — rather than in
+   a threshold. **A studio's diligence method has to change by region.**
+2. **17 of 19 carve-outs are in files with no licence family at all.** Any regional slide that reports a
+   platform's licence from a badge, an SPDX field or a directory listing is reporting the wrong thing in
+   the 2.6 % of cases that decide a build/buy call.
+3. **Three regions returned nothing new from the mandated web sweep, and the census returned 19 verified
+   clauses and 5 priced thresholds.** For this industry the marginal value of another regional search is now
+   measurably lower than the marginal value of re-reading bytes this KB already owns.
+4. ⚠️ **Nothing above rests on a pricing page.** All three probed are 403 at this session's proxy
+   (`82-P4`); every threshold quoted is from a grant file retrieved at HTTP 200.
+
+## Citability & gaps — pass 82 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every licence clause and threshold in `intel/trends.md` pass 82 §4** — 19 bodies, each HTTP 200 and
+  byte-identical to the pass-77 census md5, quoted verbatim.
+- **The family distribution of T82** (722 rows) and the stage counts 722 → 572 → 56 → 2.
+- **`medusajs/medusa`'s three refs**: `develop` 1,402 B with the carve-out, `master` 1,075 B without,
+  `main` 404.
+- **`curl -sI` / `curl -s -D -` agreement on `raw.githubusercontent.com`: 60 of 60.**
+- **`ilscipio/scipio-erp`, `anthropics/commerce-agents` (Apache-2.0, 11,358 B), `NVIDIA-AI-Blueprints/
+  Retail-Agentic-Commerce` (Apache-2.0, 11,348 B), `spurtcommerce/spurtcommerce` (MIT, 1,163 B),
+  `open-mercato/open-mercato` (MIT, 1,088 B)** — all verified at the bytes this pass.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- **Every adoption and market-size figure in the four regional sections above.** All are consultancy,
+  vendor or trade-press sourced; several are compilations of other compilations.
+- **"No grant file" for the 4 slugs of `intel/trends.md` pass 82 §9** — 10 spellings on 2 refs only, and §5
+  of the same pass proves a third ref can differ. One of the 4 may not be a repository at all (`82-D5`).
+- **`pimcore`'s Threshold** — named in the licence, never valued (`82-G1`). Cite the retroactive-fee
+  mechanism; **do not cite a number, because there isn't one.**
+- **Any statement that `twentyhq/twenty` has 1,009 enterprise files** — this KB holds the figure but **did
+  not count it this pass** (`82-G3`); the tree was not enumerated.
+
+### 🪦 Declared gaps of this pass
+
+`82-G1` pimcore's Threshold unvalued · `82-G2` the 4 null verdicts cover 2 refs only · `82-G3` the gated
+surface uncounted (`.ee.`, `@license Enterprise`) · `82-G4` pass 81 nomination (1) unpaid, 2nd pass ·
+`82-G5` UCP conformance coverage, **10th pass unpaid** · `82-G6` Brazil's urgency regime, **5th pass
+single-sourced**.
+
+### 🔧 Hygiene of this pass
+
+- 🔴 **`intel/market.md`'s manufactured EU AI Act contradiction is STRUCK** (pass 81 nomination 5, see the
+  NOT CITABLE block earlier in this file). **1 claim line removed, 2 added, 0 of the 127 provenance stamps
+  touched** — though the bar sealed for it was **REFUTED on its letter** (`82-P5`, 259 vs a baseline of
+  258), because the repair necessarily restates the date it defends.
+- **Both frozen denominators reproduced EXACTLY** from the pass-77 spine: **1,418 census rows, 696 canonical
+  MIT, 722 testable.**
+- **14 of 14 controls PASS before any measurement**, positive and negative on both the regex and the family
+  reader.
