@@ -8191,3 +8191,54 @@ deliberately shallow and its 21.1 % miss is an UPPER BOUND on absence, not evide
 that no later pass reads `8/38` as a grant-file gap in the foundations tier.
 
 **Noise series #501.**
+
+
+---
+
+## Added 2026-12-28 (pass 89) — the foundations tier is current, and four of its slugs name an owner that no longer exists
+
+**Noise series #509.**
+
+### `pushed_at` is a channel; the README copyright year was not
+
+`88-P4` asked whether a repository's `LICENSE` copyright year lags its `README` year and was
+**REFUTED at 0 — and 0 of 30 computable.** `88-G3` nominated re-specifying the detector against
+`git` dates or `pushed_at`. **`89-P3` tested the channel before building anything on it**, which
+is the step pass 88 skipped:
+
+| Channel | Computable over the first 30 foundations slugs | Ratio |
+|---|---|---|
+| README copyright year (pass 88) | **1 of 30** | — |
+| `pushed_at` via `gh api search/repositories` (pass 89) | **29 of 30** | **29×** |
+
+**The one that does not resolve is `pytorch/torchrec`, and it is named rather than dropped**:
+`search/repositories` answers HTTP **422** (*"the listed users and repositories cannot be
+searched"*) while `raw.githubusercontent.com` serves its `LICENSE` with **200**. That pair is a
+**rename signature** — the repository is now `meta-pytorch/torchrec` (BSD-3-Clause, 2,638★,
+pushed 2026-12-28). 🔑 **This closes an anomaly line 42 of this file has carried unexplained.**
+
+Applied to the first 50 slugs, the signature fires four times: `pytorch/torchrec` →
+**`meta-pytorch/torchrec`**; `great-expectations/great_expectations` →
+**`fivetran/great_expectations`** (Apache-2.0, 12,011★); `webofthings/epcis2.js` →
+**`spotd-com/epcis2.js`** (Apache-2.0, 37★); `Raktim94/nodedr-pos` → `Rohit2509-car/nodedr-pos`
+(**unconfirmed** — 0★, so the stars-carry-over test cannot distinguish a rename from a fork).
+
+🔴 **`great_expectations` now belongs to Fivetran.** Apache-2.0 today, and the data-quality layer
+under several patterns in this KB changed hands without any table here noticing.
+
+### Staleness in the published tier
+
+**26 of 29 resolvable slugs were pushed within 12 months.** Three were not:
+`journeyapps/zxing-android-embedded` (**28 months**, 5,930★, Apache-2.0),
+`gs1/GS1DigitalLinkToolkit.js` (19 months, 20★, Apache-2.0),
+`EventideSystems/brocade.io` (12 months, 141★, AGPL-3.0). **The stalest is the barcode layer most
+retail mobile work starts from.** Recorded as a fact about the repositories, not a recommendation
+to drop them: a stable Apache-2.0 scanner that has not changed in two years may simply be finished.
+
+### What this file's own grant-file coverage now looks like
+
+This file names **1,012 distinct GitHub slugs**. Pass 88 probed the first 38 at two spellings and
+reached 30. **Pass 89 adds that a 404 at the recorded slug can mean the slug is stale rather than
+the file absent** — `pytorch/torchrec` serves `LICENSE` at `raw` under its OLD name because
+GitHub redirects, but a probe built on `search` would have recorded it as unreachable.
+🔑 **Probe `raw` and `search` and read the PAIR; either one alone is ambiguous.**

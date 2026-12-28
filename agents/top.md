@@ -6478,3 +6478,82 @@ in this KB's corpus cannot be expressed in one.** Three of the seven split by **
 extension**, which no manifest field and no SPDX expression in any of these repositories records.
 
 **Noise series #499.**
+
+
+---
+
+## Added 2026-12-28 (pass 89) — the agent layer's licence cell is wrong in the one direction that costs money, and a grant file told us so in its title
+
+**Noise series #507.**
+
+### A grant that says `MIT` in its title and excludes the thing you came for
+
+`nexscope-ai/nexscope-ecommerce-api` (20★, pushed 2026-12-28) is served by the GitHub API as
+**`NOASSERTION`**. The grant file, read this pass at `LICENSE@main` (1,383 B), opens:
+
+> `MIT License (code only)`
+> *"This license applies to example client code, validation scripts, tests, and workflow
+> configuration. It does not grant an open-content license to the API documentation, catalog,
+> definitions, or sample data, which remain copyright Nexscope. It does not grant access to the
+> Nexscope API service."*
+
+🔴 **`classify7.sh` returns bare `MIT` for this body** — measured, not assumed: the title line is
+25 characters, names MIT, and survives the `NOTTITLE` filter, so the single-family branch fires
+and **all three carve-outs vanish**. A studio reading an `MIT` cell concludes it may ship the
+catalog. It may not. 🔑 **This is pass 88's cardinality finding with the boundary moved: not a
+path and not a file extension, but the KIND OF ARTEFACT — code vs catalog vs service access.**
+The repository is an e-commerce *data* API; the excluded part is the entire reason to adopt it.
+
+### Agents verified by reading the grant file this pass
+
+Eleven candidates from the mandated global queries were probed at **four spellings × two
+branches** before any licence cell was written. `curl -sI` is 403 in these sessions (16th pass),
+so `curl -s -o /dev/null -w '%{http_code}'` was used throughout.
+
+| Agent / repo | Licence (READ, not inferred) | Stars | Pushed | What it is |
+|---|---|---|---|---|
+| [Trapa-Eureka/retail-mcp](https://github.com/Trapa-Eureka/retail-mcp) | MIT (`LICENSE@main`, 1,069 B) | 0 | 2026-12-28 | Sell-through and inventory BI **MCP server** for multi-store retail |
+| [frmoretto/agentic-standards-map](https://github.com/frmoretto/agentic-standards-map) | CC-BY-4.0 (`LICENSE@main`, 18,657 B — *"Attribution 4.0 International"*) | 7 | 2026-12-28 | Who is standardising agentic commerce, where, and what they committed to |
+| [dlazy-ai/ecommerce-skills](https://github.com/dlazy-ai/ecommerce-skills) | MIT (`LICENSE@main`, 1,062 B) | 116 | 2026-12-28 | 26 composable `skill.md` files for e-commerce visual production (zh) |
+| [Stviat/retail-insight-agent](https://github.com/Stviat/retail-insight-agent) | MIT (`LICENSE@main`, 1,063 B) | 0 | 2026-12-28 | Store-performance comparison, cross-week refund tracing (FastAPI · DuckDB) |
+| [Monokayser/ai-ecommerce-analytics](https://github.com/Monokayser/ai-ecommerce-analytics) | MIT (`LICENSE@main`, 1,067 B) | 2 | 2026-12-28 | E-commerce analytics with DuckDB + Streamlit |
+| [nexscope-ai/nexscope-ecommerce-api](https://github.com/nexscope-ai/nexscope-ecommerce-api) | 🔴 **MIT *code only*** (`LICENSE@main`, 1,383 B) — catalog, definitions and sample data **excluded** | 20 | 2026-12-28 | Marketplace research / product-image APIs |
+
+**Six rows, because six verified. There is no seventh and none was invented.** Two further
+candidates were **re-probed at 15 grant-file spellings × 2 branches** after the shallow 4-spelling
+probe proved unsafe (see the correction below), and neither carries a grant file:
+
+| Candidate | Grant file | What it actually declares |
+|---|---|---|
+| [nexscope-ai/nexscope-ecommerce-skills](https://github.com/nexscope-ai/nexscope-ecommerce-skills) (**156★**) | **none** at 15 spellings × 2 branches | 🔴 its **README badge reads `License: Proprietary`** — declared closed, in a channel no grant-file probe reads |
+| [qwqess121/ecommerce-ai-skills](https://github.com/qwqess121/ecommerce-ai-skills) (**24★**) | **none** at 15 spellings × 2 branches | **nothing** — no grant file and no README declaration |
+
+🔑 **These two look identical to every instrument in this KB and they are opposites.** One is
+explicitly proprietary and one is silent. **The declaration lives in a README badge**, which is a
+fourth channel after the title line, the grant verb and the composition statement — and the only
+one of the four that is not in a licence file at all.
+
+🔴 **Correction recorded against this pass's own method (`89-D9`).** The first probe used four
+spellings (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`). Checking three published staleness
+rows found **two whose grant file sits outside that set**:
+`gs1/GS1DigitalLinkToolkit.js` ships **`LICENCE`** — the British spelling — and
+`journeyapps/zxing-android-embedded` ships **`COPYING`@master** (11,357 B, Apache). **A
+four-spelling probe would have published both as unlicensed.** This KB has swept 12, 15, 26, 41
+and 45 spellings in earlier passes and the lesson was already paid for; it was re-learned here
+because a shallow probe is quick. **Every absence claim in this pass is at 15 spellings.**
+
+### 🔴 The `UNKNOWN` bucket has been hiding the opposite of "unknown"
+
+`89-P1` sorted the 44 bodies `classify7` cannot classify. **Seven of them are explicitly
+proprietary or source-available**, including four `Enterprise Module License` files from
+`open-mercato/open-mercato` (*"`@open-mercato/enterprise-kms-driver-aws` is commercial
+software"*) and one in **Spanish** — `Treevu-ai/RWA_EUDR_PERU`, *"PROPIETARIO — TODOS LOS DERECHOS
+RESERVADOS"*, © SINAPSIS INNOVADORA S.A.C. 🔑 **For a studio, "we could not read the licence" and
+"the licence forbids this" are opposite answers, and this KB has been filing them in the same
+bucket.** The Spanish case also shows the classifier is **English-only**, which mis-files LATAM
+proprietary grants specifically (see `intel/market.md`, LATAM).
+
+🔴 **The standing caution for this file, carried forward and now sharper.** `agents/top.md` has
+one licence cell per row. Pass 88 recorded seven rows that cannot be expressed in one. Pass 89
+adds the reason the cell is dangerous rather than merely lossy: **a scoped grant reduces to the
+name of its permissive half**, and the half that is named is the half that is not the product.

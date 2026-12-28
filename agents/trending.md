@@ -11,6 +11,43 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 89) — the agent query returns real repos for a fifth pass and the licence FIELD is wrong on two of eleven, both in the permissive direction
+
+**Noise series #508.**
+
+**What the four mandated global queries actually returned this week**, all licences **read** at
+four spellings × two branches, never taken from the API field:
+
+| Repo | API `license` field | Grant file READ | Stars | Pushed |
+|---|---|---|---|---|
+| [nexscope-ai/nexscope-ecommerce-api](https://github.com/nexscope-ai/nexscope-ecommerce-api) | `NOASSERTION` | 🔴 **MIT *code only*** — catalog/definitions/sample data excluded | 20 | 2026-12-28 |
+| [medusajs/medusa](https://github.com/medusajs/medusa) | `NOASSERTION` | **MIT** (`LICENSE@master`, 1,075 B, *"The MIT License (MIT)"*) | 37,943 | 2026-12-28 |
+| [dlazy-ai/ecommerce-skills](https://github.com/dlazy-ai/ecommerce-skills) | MIT | MIT (1,062 B) | 116 | 2026-12-28 |
+| [XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) | Apache-2.0 | Apache-2.0 (11,288 B) | 59 | 2026-12-28 |
+| [frmoretto/agentic-standards-map](https://github.com/frmoretto/agentic-standards-map) | CC-BY-4.0 | CC-BY-4.0 (18,657 B) | 7 | 2026-12-28 |
+| [mrkhoa99/ecomminux](https://github.com/mrkhoa99/ecomminux) | Apache-2.0 | Apache-2.0 (11,358 B) | 1 | 2026-12-28 |
+| [Trapa-Eureka/retail-mcp](https://github.com/Trapa-Eureka/retail-mcp) | MIT | MIT (1,069 B) | 0 | 2026-12-28 |
+| [Stviat/retail-insight-agent](https://github.com/Stviat/retail-insight-agent) | MIT | MIT (1,063 B) | 0 | 2026-12-28 |
+| [Monokayser/ai-ecommerce-analytics](https://github.com/Monokayser/ai-ecommerce-analytics) | MIT | MIT (1,067 B) | 2 | 2026-12-28 |
+| [nexscope-ai/nexscope-ecommerce-skills](https://github.com/nexscope-ai/nexscope-ecommerce-skills) | `NONE` | no grant file at **15** spellings × 2 branches — 🔴 but its **README badge reads `License: Proprietary`** | 156 | 2026-12-28 |
+| [qwqess121/ecommerce-ai-skills](https://github.com/qwqess121/ecommerce-ai-skills) | `NONE` | no grant file at **15** spellings × 2 branches, and **no README declaration either** | 24 | 2026-12-28 |
+
+🔑 **Two of eleven API fields are wrong and both err permissively**: `NOASSERTION` on a plain MIT
+(`medusa`) understates, and `NOASSERTION` on a *scoped* MIT (`nexscope-...-api`) hides a carve-out.
+**88-P3 established that `NOASSERTION` is a true record of what the API answered. Pass 89 adds
+that it is a true record of an answer you cannot act on.**
+
+🥇 **THE WEEK'S REAL SIGNAL IS A LANGUAGE, NOT A FRAMEWORK.** The highest-starred *new* retail
+agent repositories this week are **Chinese-language e-commerce "skill libraries"** — portable
+`skill.md` collections for marketplace research, listing generation and product imagery
+(`dlazy-ai/ecommerce-skills` 116★ MIT, `nexscope-ai/nexscope-ecommerce-skills` 156★ **unlicensed**,
+`qwqess121/ecommerce-ai-skills` 24★ **unlicensed**, `XXm222/ecommerce-batch-listing` 59★ Apache-2.0
+covering Pinduoduo/Taobao/Douyin). **Two of the four carry no grant file at 15 spellings × 2
+branches — and they are not the same case**: `nexscope-...-skills` declares `License: Proprietary`
+in a **README badge**, while `qwqess121/...` declares nothing anywhere. 🔑 **A fourth declaration
+channel, and the only one outside a licence file.** Placed under APAC in `intel/market.md`.
+
+
 ## 2026-12-28 (pass 88) — the agent query saturates for a FOURTH pass, and the only new agent-layer fact came from a classifier that found a kind of licence line nobody had named
 
 **[unit = agents and agent-facing repositories; denominator = the 16 tokens returned by the four mandated

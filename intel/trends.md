@@ -20023,3 +20023,229 @@ the wrong slug gets written.**
 5. 🔴 **`gmilano/retail-kb`'s own licence** — 25th pass, blocker named, owner's decision.
 6. ✅ **Nomination 5 (dbt-snowplow-utils) is CLOSED by `88-G4`. Do not re-nominate without a file and a
    line number.**
+
+
+---
+
+## Added 2026-12-28 (pass 89) — the residue was never a classifier problem, a disagreement table that cites values its own sources do not contain, and a bar met by its catch-all
+
+**Noise series #513.**
+
+### 1. 🥇🥇 `89-P1` HIT on the letter, and the hit is worthless — which is the finding
+
+Bar: *"at least 20 of the 44 `UNKNOWN` bodies fall into the three largest structural causes."*
+Measured: **43 of 44 in three causes, and 38 of them in ONE.** Formally a HIT at better than
+double the bar. **That one cause is `C8_OTHER` — the catch-all.**
+
+| Cause (derived from `classify7.sh`'s control flow) | Bodies |
+|---|---|
+| `C8_OTHER` — none of the enumerated filter failures | **38** |
+| `C6_UNLISTED_FAMILY` — names a licence `families_in()` has no pattern for | 3 |
+| `C7_NO_LICENCE_LANGUAGE` | 2 |
+| `C2_BEYOND_WINDOW` — family named past the 24-non-empty-line window | 1 |
+| `C1`, `C3`, `C4`, `C5` — empty, >80-char title, `NOTTITLE`-excluded, no title word | **0 each** |
+
+🔑 **Four of the eight causes fired zero times, and every one of those four is a FILTER MISS.**
+The window, the `<= 80` length rule, the `NOTTITLE` exclusion and the title-word requirement —
+the four knobs five passes of this KB have been tuning — **account for exactly one of 44 between
+them.** Widening `classify7` cannot work, and now there is a number for why.
+
+🔴 **Recorded against this pass, not in its favour: a bar met by a residual bucket is a bar that
+measured nothing.** Pass 86 closed 6 of 6 HIT and called it a bad result — *"a slot whose
+falsifier cannot plausibly fire is not a prediction."* **`89-P1`'s falsifier could not fire while
+`C8_OTHER` existed**, because a catch-all guarantees concentration. **A taxonomy intended to
+explain a residue must have no residual class, or its concentration bar is arithmetic rather than
+evidence.** => `Pattern P89-1`.
+
+### 2. 🥇🥇 Reading the 38 says the question was wrong: HALF THE RESIDUE IS NOT A LICENCE
+
+A second-generation taxonomy, **declared descriptive because it was fitted to these 38 bodies
+after the seal closed**, sorts them:
+
+| Class | Bodies | What they are |
+|---|---|---|
+| `R1_TEMPLATE_PARAMETERS` | **14** | GitHub licence-template **parameter files**: `YEAR: 2026` / `COPYRIGHT HOLDER: …`, 43–64 bytes, nothing else |
+| `R2_PROPRIETARY_OR_SOURCE_AVAILABLE` | 7 | explicitly commercial or all-rights-reserved grants |
+| `R9_UNSORTED` | 5 | printed in full in `compose/code/p89-unknown-cause/residue89.tsv`; none left undescribed |
+| `R6_BARE_COPYRIGHT_NO_GRANT` | 4 | a copyright line and no grant |
+| `R4_NOTICE_NOT_A_LICENCE` | 3 | `NOTICE` files (two Apache OFBiz, one DSers MCP server) |
+| `R3_FAMILY_NOT_IN_VOCABULARY` | 3 | Open Government Licence v3 ×2, OpenLDAP Public License |
+| `R5_POINTER_IN_OTHER_WORDS` | 2 | `License: MIT`, `LICENSES/MIT.txt` — a pointer `classify7` only recognises as *"For license information see"* |
+
+**21 of 38 (55.3 %) are not licence grants at all.** The largest single class is a **parameter
+file** — `YEAR: 2023` / `COPYRIGHT HOLDER: faers authors` — which is the key-value stub GitHub's
+licence templating writes. **No widening of any classifier can classify a parameter file, because
+it contains no grant.** 🔑 **The `UNKNOWN` residue is a CORPUS MEMBERSHIP problem, not a
+classification problem**, and five passes of licence-sweeping asked the wrong question of it.
+
+🔴 **`89-D3`, against this pass: the first cut of the second-generation taxonomy called a
+PERMISSIVE licence proprietary.** `meilisearch/LICENSE-OPENLDAP` is the **OpenLDAP Public License
+2.8**, whose copyright notice — like every BSD-style notice — contains *"All rights reserved."*
+The R2 branch treated that phrase as decisive and sat above the named-family branch. **Calling a
+permissive licence proprietary is the worst error this taxonomy can make and the exact inverse of
+the error the class exists to catch.** Fixed two ways: a named family now resolves first, and
+"all rights reserved" is decisive only where the body grants nothing. R2 fell **9 → 7**.
+
+### 3. 🥇🥇 `88-G2` is six times larger than pass 88 measured, and one question finds all of it
+
+`88-G2` reported *"11 of 137 (8.0 %) attribute a submodule's family to its bearer"* and nominated
+regenerating one file. Decomposing `89-P2`'s retirements turned up a sharper question: **is the
+`recorded` value on the slug's own row in the file the table cites?**
+
+| Table | Rows | `recorded` value IS on that slug's row in the cited source | **NOT on that row** |
+|---|---|---|---|
+| `p87-tsv-repair/family_diff2.tsv` (first-slug key) | 137 | 70 | 🔴 **67 (48.9 %)** |
+| `p89-role-key/family_diff3.tsv` (role-aware key) | 63 | 63 | **0 (0.0 %)** |
+
+The worked case: `family_diff2.tsv` asserts
+`LimeSurvey/LimeSurvey ⇥ LGPL ⇥ code/p81-extension-census/agpl_v3.tsv`. That file is
+**headerless** — its first line is data — and `LimeSurvey`'s row in it reads
+`LimeSurvey/LimeSurvey ⇥ LICENSE ⇥ BSD ⇥ 0 ⇥ AGREE`. **There is no `LGPL` anywhere on it.**
+
+🔴 **Pass 88 wrote 102 cells back on the basis of that table.** 🔑 **Three passes published a diff
+over this key and none asked whether its own citations resolved. The check is one `awk` line, it
+needs no network, and it separates 137 into 70 and 67.** => `Pattern P89-2`.
+
+### 4. `89-P2` REFUTED at 1 — and the refutation says the narrow repair was right
+
+Bar: *"at least 3 TSVs besides `divergence.tsv` carry two or more slug-shaped columns."*
+Measured: **1** (`divergence86.tsv`, the same instrument's earlier output). Falsifier fires.
+**The role mis-attribution really is confined to one instrument's two outputs, so nomination 2's
+one-file repair was correctly scoped and is now paid**: `family_diff3.tsv` is committed beside
+p87's, which is left exactly as published. Regression control: `(frappe/hrms, MIT)` appears
+**twice** in `family_diff2.tsv` and **zero** times in `family_diff3.tsv`, while `frappe/frappe-ui`
+keeps its MIT.
+
+🔴 **`89-D7` — `87-D1` in a new costume, caught by this slot.** A third table,
+`p88-repair/api_vs_read.tsv`, first appeared to qualify. Its second column is `source_tsv`, whose
+values (`p73-ellipsis-class/branches.tsv`) match the slug **shape** exactly: **`owner/repo` and
+`dir/file.tsv` are indistinguishable by pattern.** 26 of 6,625 pairs came out keyed by a file
+path. **Detecting a slug column by shape is the same mistake as detecting a family column by
+header name.** Guard added — and deliberately left as a heuristic, because a repository may
+legitimately be named `shop.md`, so the one surviving ambiguous value (`devkindhq/shop.md`, in a
+column of otherwise real slugs) is **printed for audit rather than silently dropped**.
+
+🔑 **The honest decomposition of the 56 retired pairs, including the part not established.** 13 of
+56 trace to the two genuine multi-slug tables. **The other 43 come from single-slug tables and
+pass 89 did NOT establish why.** They are recorded as an open question rather than credited to
+role binding.
+
+### 5. `89-P3` HIT at 29 of 30 — a channel settled, and a rename signature found on the way
+
+`pushed_at` resolves for **29 of the first 30** foundations slugs against the README
+copyright-year channel's **1 of 30** — a **29×** difference, and `88-G3`'s question is closed:
+**build the staleness detector on `pushed_at`.** 26 of 29 were pushed within 12 months; the
+stalest published foundation is `journeyapps/zxing-android-embedded` at **28 months** (5,930★).
+
+🥇 **The one that does not resolve explained a line this KB has carried unexplained.**
+`repos/foundations.md:42` says of `pytorch/torchrec`: *"`search/repositories` returns nothing for
+this live repo."* `raw.githubusercontent.com` answers **200** for the same slug. **`raw` follows a
+rename; `search` does not — so `raw` 200 + `search` 422 is a RENAME SIGNATURE.** Four of the
+first 50 slugs fire it; `pytorch/torchrec` → `meta-pytorch/torchrec`, and
+`great-expectations/great_expectations` → **`fivetran/great_expectations`** (12,011★). **Stars
+carry over on a rename and reset on a fork, which is how three of the four are confirmed and why
+the fourth, at 0★, is recorded as unconfirmed.** => `Pattern P89-3`.
+
+### 6. `89-P6` HIT at 6 of 7 — the cardinality finding CAN name its repositories
+
+Bar: *"at least 4 of the 7 `MULTI` bodies can be traced to a GitHub slug at all."* Measured **6**:
+`elastic/elasticsearch`, `esphome/esphome`, `twentyhq/twenty`, `stateset/stateset-icommerce`,
+`ejosterberg/opensalestax-medusa`, `willowridge1234/new-liquor-license-data-guide`. The seventh,
+`meilisearch__LICENSE`, records the **owner only** — the filename omits the repository.
+**Corpus-wide, slugs recover for 344 of 377 bodies (91.2 %), naming 311 distinct repositories.**
+🔑 **Four passes of narrative about licence cardinality were actionable all along, and the next
+pass can edit named rows instead of writing more prose.**
+
+🔴 **`89-D5`, and it nearly produced a false REFUTED.** The first instrument read **filenames
+only** and returned **3 of 7** — a losing verdict from an instrument narrower than its own sealed
+rule, which says *"from the filename **or from a sibling TSV in the body's own instrument
+directory**."* **Scoring that would have been scoring against a rule this pass did not seal.**
+🔴 **`89-D6`, nested inside the fix:** the sibling-TSV lookup used `[^\n]*` between slug and
+stem. **Inside a POSIX bracket expression `\n` is not a newline escape — it is backslash and the
+letter `n`** — so the pattern forbade the letter n. It recovered `stateset/stateset-icommerce`
+(branch `master`, no `n`) and silently missed `elastic/elasticsearch` and
+`ejosterberg/opensalestax-medusa` (branch `main`, which has one). **1 of 3, and the two misses
+looked exactly like absence.** `.*` is the correct token; corpus recovery went **80.4 % → 91.2 %**.
+
+### 7. `89-P5` REFUTED at 2 — and the two that verified do not belong in a retail KB
+
+Bar: *"at least 3 repositories from the global queries are new to the 1,012-slug foundations
+catalogue and verify."* **Two were new and both verified**: `usestrix/strix` (Apache-2.0,
+82,891★) and `langchain-ai/openwiki` (MIT, 18,488★). **Neither is retail** — one is a penetration-
+testing agent, the other an agent-documentation CLI. They surfaced because a *retail* query
+returned general AI roundups. **They are recorded here and deliberately NOT written into
+`agents/top.md`: the quality bar says fewer real rows beat padding, and a security agent in a
+retail agent table is padding with a verified licence attached.** 🔑 **`89-P4` HIT at 0 of 16 and
+`89-P5` REFUTED at 2 is the separation no earlier pass measured: the regional queries are
+saturated and the global queries are not spent — they return real repositories, six of which were
+published this pass after reading their grant files.**
+
+### 8. The licence boundary has moved from the repository into the module
+
+`open-mercato/open-mercato` ships an MIT core and **four `Enterprise Module License` files** —
+*"`@open-mercato/enterprise-kms-driver-aws` is commercial software"* — all four of which this KB
+had filed as `UNKNOWN`. `nexscope-ai/nexscope-ecommerce-api` is titled **`MIT License (code
+only)`** and excludes the catalog, definitions, sample data and service access, and **`classify7`
+returns bare `MIT`** for it. **Pass 88 located the boundary in a path or a file extension; pass 89
+finds it in `package.json`'s `name` field and in the kind of artefact.** A studio answering *"may
+we ship this?"* per repository gets the core right and the search, queue and KMS drivers wrong.
+
+### 9. 🥇 A FOURTH declaration channel, found by re-probing this pass's own absence claims
+
+Two APAC skill libraries were about to be published as *"no grant file at four spellings."*
+Re-probed at **15 spellings × 2 branches** they still have none — **but
+`nexscope-ai/nexscope-ecommerce-skills` (156★) carries a README badge reading `License:
+Proprietary`**, and `qwqess121/ecommerce-ai-skills` (24★) carries no declaration anywhere.
+🔑 **Identical to every instrument in this KB, and opposite in consequence.** After the title
+line, the grant verb and pass 88's composition statement, **the README badge is a fourth channel —
+and the only one that is not inside a licence file at all.**
+
+🔴 **`89-D9` — the shallow probe that nearly published two Apache-2.0 repositories as
+unlicensed.** The first probe used four spellings (`LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+`COPYING`). Checking three staleness rows about to be published found **two whose grant file sits
+outside that set**: `gs1/GS1DigitalLinkToolkit.js` ships **`LICENCE`** — the British spelling —
+and `journeyapps/zxing-android-embedded` ships **`COPYING`@master** (11,357 B, Apache).
+`EventideSystems/brocade.io` confirmed AGPL-3.0 at `LICENSE@main` (34,523 B). **This KB has swept
+12, 15, 26, 41 and 45 spellings in earlier passes — the lesson was bought and then not applied,
+because four spellings is quick.** Every absence claim published this pass is at 15.
+
+### 10. Source limits measured this session
+
+**`gh api repos/{slug}` is HTTP 403** (*"sessions are bound to their configured repositories"*) —
+as `rotation.json` records. **`gh api search/repositories` WORKS** and returns `pushed_at`,
+`stargazers_count` and `license.spdx_id`. **`raw.githubusercontent.com` answers 200.**
+**`curl -sI` is 403, 16th pass** — `curl -s -o /dev/null -w '%{http_code}'` used instead.
+**`gmilano/retail-kb` had to be attached with `add_repo(access:push)` before the push would go
+through**; budget that step. `WebSearch` worked for all eight mandated queries.
+
+## Nominations for pass 90
+
+*(Recorded at the very end, above the next pass's trends, strictly append-only and never re-ordered.)*
+
+1. 🥇🥇 **Decide what the body corpus IS, then re-enumerate it.** **21 of 38 members are not
+   licence grants** (14 template parameter files, 3 `NOTICE`, 4 bare copyright). Bar: **after an
+   explicit membership rule, `UNKNOWN` falls below 15 of a re-enumerated denominator**;
+   falsifier: 15 or more. 🔴 **Do not seal a concentration bar with a residual class in the
+   taxonomy** (`89-P1`, this pass). **Zero network.**
+2. 🔴 **Add Spanish and Portuguese to `families_in()`.** `PROPIETARIO`, `TODOS LOS DERECHOS
+   RESERVADOS`, `Licencia Pública General`, `Licença Pública Geral`. **Every LATAM licence-family
+   measurement in this KB is currently biased toward `UNKNOWN`, and the bias looks like a fetch
+   failure.** Bar: at least 2 bodies move from `UNKNOWN` to a named family. **Zero network.**
+3. 🔴 **Audit the OTHER TSVs the way `provenance89.sh` audited this one** — *"is the recorded
+   value on the slug's own row in the file cited?"* found **67 of 137 (48.9 %)** where `88-G2`
+   found 11. **Zero network, one `awk` line.** Then explain the **43 of 56 retirements pass 89
+   left unexplained.**
+4. **Re-run the rename signature over all 1,012 foundations slugs** (`raw` 200 + `search` 422),
+   and **fix the four slugs already found**, `fivetran/great_expectations` included. Confirm by
+   star carry-over and record 0★ cases as unconfirmed.
+5. 🔴 **`gmilano/retail-kb`'s own licence — 26th pass.** The repository publishes 23,000-odd table
+   rows under no grant of any kind. Blocker named; the owner's decision, not a pass's to take.
+6. ✅ **Nomination 2 of pass 89 (role-aware key) is CLOSED**: `family_diff3.tsv` is committed and
+   `89-P2` showed the class is two tables, not many. **Do not re-nominate without a file and a
+   line number.**
+7. **Unusable tokens added this pass:** a concentration bar over a taxonomy with a catch-all; a
+   duplicate-content count read as a double-count; `[^\n]` as "any character but newline" in a
+   bracket expression; `grep -c … || echo 0`; a slug-shaped value as evidence of a slug; an API
+   `license` field as a licence; a `jq` result trusted without a shape check; **a four-spelling
+   grant-file probe as evidence of absence**; **absence of a grant file as absence of a
+   declaration.**

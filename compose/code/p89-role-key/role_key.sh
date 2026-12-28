@@ -53,9 +53,17 @@ find compose/code -name '*.tsv' -type f | sort | while read -r f; do
   nf=$(awk -F'\t' 'NR==1{print NF}' "$f"); [ -z "${nf:-}" ] && continue
   # EVERY slug-shaped column, not just the first.  A column is slug-shaped if a majority of its
   # non-empty data values match SLUGRE -- detected by VALUE, never by header (87-D1).
+  # 89-D7: 87-D1 IN A NEW COSTUME.  `owner/repo` and `dir/file.tsv` have the SAME SHAPE, so
+  # detecting a slug column by shape alone admitted `source_tsv` in p88-repair/api_vs_read.tsv
+  # (values like `p73-ellipsis-class/branches.tsv`) and bound real family columns to a FILE PATH.
+  # 26 of 6,625 pairs came out keyed by a path.  A column is a slug column only if fewer than a
+  # fifth of its values end in a source/data extension.  🔑 This is a HEURISTIC, not a rule: a
+  # repository may legitimately be named `shop.md`, and `EXTPATH` prints every value it rejects
+  # so an honest reader can audit the ones it may have taken from a real repository.
   slugcols=$(awk -F'\t' -v nf="$nf" -v re="$SLUGRE" '
-    NR>1{for(i=1;i<=nf;i++){if($i!=""&&$i!="-"){tot[i]++; if($i~re) hit[i]++}}}
-    END{for(i=1;i<=nf;i++) if(tot[i]>=3 && hit[i]*100/tot[i]>=80) printf "%d ", i}' "$f")
+    NR>1{for(i=1;i<=nf;i++){if($i!=""&&$i!="-"){tot[i]++; if($i~re) hit[i]++;
+         if($i ~ /\/[A-Za-z0-9._-]+\.(tsv|csv|md|txt|sh|py|json|ya?ml|log)$/) ext[i]++}}}
+    END{for(i=1;i<=nf;i++) if(tot[i]>=3 && hit[i]*100/tot[i]>=80 && ext[i]*100/tot[i]<20) printf "%d ", i}' "$f")
   [ -z "${slugcols:-}" ] && continue
   nsl=$(echo $slugcols | wc -w)
   first=$(echo $slugcols | awk '{print $1}')

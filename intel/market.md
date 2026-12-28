@@ -19716,3 +19716,136 @@ yields, and this pass is the counter-example to the rule pass 87 proposed.**
   padded to pretend otherwise.**
 
 **Noise series #504.**
+
+
+---
+
+## Market size — pass 89 addendum: the mandated regional sweep returned ZERO figures this KB did not already hold, for a SEVENTH consecutive pass (52nd pass with no resolving primary source)
+
+`89-P4` sealed **0 novel verified tokens** from the four mandated regional queries. Measured with
+word boundaries over the `.md` corpus only, and with both controls printed before the verdict was
+read (positive: `Odoo` 16 files, `medusajs` 20 files — both HELD; negative: `Zzyzxotron`,
+`quokkaledger` — both 0 files):
+
+**16 of 16 regional tokens already HELD. 0 survived. Saturation 100.0 %.** The tokens tested were
+`Great American Artificial Intelligence Act`, `America's AI Action Plan`, `Walmart Connect`,
+`EU AI Act`, `Rewiring retail in Europe`, `Lazada`, `Grab`, `IMDA`, `Adyen`, `Euromonitor`,
+`Retail Garage`, `FEMSA`, `Akeneo`, `Coresight`, `TCS`, `Mordor Intelligence`.
+
+🔑 **A bare `grep -ri Grab` matches the verb "grab" and a bare `grep -ri TCS` matches any word
+containing those letters.** Media's pass 187 over-reported `HELD` from 11 to 49 on one token this
+way, and **over-reporting `HELD` is the direction that flatters this slot.** Word boundaries were
+used for every token above, and the two negative controls exist precisely so that a saturation
+claim cannot be made by an instrument that calls everything held.
+
+**Figures seen this pass and already in this KB**, recorded so the sweep is auditable rather than
+merely asserted: North America at USD 5.90 bn / 39.4 % share **or** USD 6.43 bn (two sources, two
+numbers, both 2026); 56 % of European consumers have shopped with AI at least once (Deloitte);
+24 % of retailers use AI for autonomous decision-making (TCS); 38 % of APAC consumers use AI to
+shop and 59 % are open to buying through it (KPMG); 42 % of Mexican consumers use AI assistants
+when shopping, against 15 % a year earlier (Adyen Retail Report 2026); 38 % of Latin American
+companies have deployed GenAI while only 23 % report measurable economic value.
+**Every one of these is a consultancy or vendor publication reported through trade press. Not one
+resolves to a dated primary source, which is now the 52nd consecutive pass of that finding.**
+
+## Opportunities by region — pass 89 (2026-12-28): the licence boundary moved into the module, and one region's proprietary grants are invisible to this KB because of the language they are written in
+
+### North America
+
+**The owner axis moved and nobody here noticed.** `great-expectations/great_expectations` now
+resolves as **`fivetran/great_expectations`** (Apache-2.0, 12,011★) and `pytorch/torchrec` as
+**`meta-pytorch/torchrec`** (BSD-3-Clause, 2,638★). Both are US-owned, both sit under patterns in
+this KB, and both changed hands or org without any table recording it. 🔑 **The engagement
+opportunity is a diligence one: a North American retail client's data-quality layer is now
+maintained by a commercial data-integration vendor.** Licence unchanged today; the question is
+renewal risk, and it is answerable in one `search/repositories` call per dependency.
+
+Regulation: the `Great American Artificial Intelligence Act`, `America's AI Action Plan` and
+state-level bills are all **already held** by this KB and no pass has yet resolved the **status**
+of any of them. **That is the North American gap, stated as a gap**: this KB holds the names and
+not one legislative status, and a studio cannot advise on a bill whose stage it cannot cite.
+
+### EMEA
+
+**The EU AI Act's 2 August 2026 transparency and governance obligations are held, dated and
+already in this file** — nothing new returned this pass. The genuinely new EMEA finding is
+indirect and it is the strongest cross-region item of the pass: **an EU regulation is generating
+proprietary software outside the EU.** `Treevu-ai/RWA_EUDR_PERU` is an **EUDR** (EU Deforestation
+Regulation) compliance tool, built in Peru, licensed *"PROPIETARIO — TODOS LOS DERECHOS
+RESERVADOS."* 🔑 **EMEA compliance demand is a LATAM software market, and the software it produces
+is closed.** For a studio this is an opening rather than an obstacle: EUDR traceability for
+LATAM exporters into EMEA has no open-source substitute this KB has catalogued.
+
+### APAC
+
+🥇 **The week's clearest new signal, and it is a language.** The highest-starred *new* retail
+agent repositories surfaced by this pass's global queries are **Chinese-language e-commerce skill
+libraries** — portable `skill.md` collections for marketplace research, listing generation,
+product imagery and cross-border Amazon/TikTok operations:
+`nexscope-ai/nexscope-ecommerce-skills` (**156★, no grant file at 4 spellings × 2 branches**),
+`dlazy-ai/ecommerce-skills` (116★, MIT read), `XXm222/ecommerce-batch-listing` (59★, Apache-2.0
+read, covering Pinduoduo/Taobao/Douyin), `qwqess121/ecommerce-ai-skills` (**24★, no grant file**).
+🔴 **Two of the four have no grant file at 15 spellings × 2 branches — and they are opposite
+cases.** `nexscope-ai/nexscope-ecommerce-skills` declares **`License: Proprietary`** in a **README
+badge** and nowhere else; `qwqess121/ecommerce-ai-skills` declares nothing anywhere. The
+composable-skill format is a real architectural trend and the region producing it is largely not
+granting rights to it, so an APAC engagement can read these for design and ship none of them.
+🔑 **A README badge is a fourth licence-declaration channel, after the title line, the grant verb
+and the composition statement — and the only one that is not in a licence file.**
+
+Deloitte's *"APAC will drive around two thirds of the world's new retail sales over the next five
+years"*, Alibaba/Lazada/Grab as agentic-commerce leaders, and Singapore's IMDA voluntary,
+accountability-based AI governance are **all already held**. No new APAC market figure this pass.
+
+### LATAM
+
+🔴 **This KB cannot see LATAM's proprietary grants, and the reason is the language they are
+written in.** `classify7.sh` matches licence families through English patterns only —
+`MIT Licen[cs]e`, `Apache Licen[cs]e`, `GENERAL PUBLIC LICEN[CS]E`. `Treevu-ai/RWA_EUDR_PERU`'s
+grant opens *"PROPIETARIO — TODOS LOS DERECHOS RESERVADOS"* and © **SINAPSIS INNOVADORA S.A.C.**,
+and the classifier returns **`UNKNOWN`** — indistinguishable, in this KB's own tables, from a file
+it failed to fetch. 🔑 **"We could not read it" and "it forbids this" are opposite answers, and a
+Spanish- or Portuguese-language grant lands in the first bucket by construction.** Until the
+family vocabulary carries `PROPIETARIO`, `TODOS LOS DERECHOS RESERVADOS`, `Licencia Pública
+General` and their Portuguese equivalents, **every LATAM measurement of licence family in this KB
+is biased toward "unknown"** — and the bias is invisible because it looks like a fetch failure.
+
+Market tokens: Adyen's 42 % of Mexican consumers (from 15 % a year earlier), the Google Cloud /
+R/GA *Retail Garage 2026* finding that 80 % of major LatAm e-commerce platforms show critical
+technical and AI deficiencies, Euromonitor's Mexico +40 % over five years, and FEMSA are **all
+already held**. **No new LATAM market figure, player or regulation was added this pass, and no row
+was padded to pretend otherwise.**
+
+## Pass 89 (2026-12-28) — cross-region reading:
+
+**An EU regulation, a Peruvian vendor, a Spanish-language proprietary grant, and a classifier that
+reads only English.** Those four facts are one fact. EMEA compliance obligations create demand;
+LATAM firms build to it; the resulting software is closed and written in Spanish; and this KB's
+instruments record it as *unknown* rather than *closed*. **Every link in that chain is measurable
+and the last one is a bug in this repository.**
+
+Against that, the measured regional channel returned **0 of 16** novel tokens for a seventh pass.
+🔑 **The two results belong together: the mandated regional queries are saturated, and the thing
+they were supposed to find was sitting in this KB's own `UNKNOWN` bucket the whole time.** The
+replacement instrument for a saturated channel is not another query — it is a question asked of
+bytes already held.
+
+### 🔧 Hygiene of this pass
+
+- 🔴 **`89-D8` — a channel test counted its own errors as successes.** `pushed89.sh` accepted
+  whatever `jq` returned, so `pytorch/torchrec`'s API **error object** (`{"message": …`) passed a
+  filter testing only for empty and `"null"`, and the staleness arithmetic printed
+  **"24324 months."** Resolved count read **30 of 30**; the true figure is **29 of 30**. Same
+  family as media's `187-D3`. Fixed by requiring the value to match `^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]T`.
+  **`89-P3` is scored at 29, not 30.**
+- 🔴 **`89-D4` — a duplicate-content count is not a double-count, and the first reading overstated
+  it 17×.** 134 of 377 body files share bytes with another file (35.5 %), which was briefly read
+  as denominator inflation. **The most-duplicated body is the verbatim GPL-3.0 text, shipped
+  identically by 45 different repositories — that is 45 real grant files, not one counted 45
+  times.** True double-counts, where the SAME repository is stored twice under this corpus's two
+  competing filename conventions (`owner__repo__file` and `owner_repo__file`), are **8 files
+  (2.1 %)**. Caught by looking at what the most-duplicated body actually was.
+- **No market player, figure or regulation was added to this KB's catalogue this pass**, and the
+  four regional returns are written down above including the ones that returned nothing new.
+
+**Noise series #512.**

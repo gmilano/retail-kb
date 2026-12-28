@@ -11,6 +11,49 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 89) — four of the first fifty foundational slugs point at a name GitHub no longer indexes, and `raw` 200 + `search` 422 is the signature
+
+**Noise series #510.**
+
+🥇 **A one-line anomaly this KB has carried turns out to be a RENAME, and it is detectable.**
+`repos/foundations.md` line 42 says of `pytorch/torchrec`: *"`search/repositories` returns
+nothing for this live repo."* It is not an API defect. **The repository was renamed, and `raw`
+follows a rename while `search` does not** — so **`raw` 200 together with `search` 422 is a
+rename signature**, not an anomaly to annotate.
+
+Applied to the first 50 slugs in `repos/foundations.md`, it fires **4 times** and all four
+resolve under a new owner:
+
+| Slug recorded in this KB | Resolves as | Licence | Stars | Pushed |
+|---|---|---|---|---|
+| `pytorch/torchrec` | [meta-pytorch/torchrec](https://github.com/meta-pytorch/torchrec) | BSD-3-Clause | 2,638 | 2026-12-28 |
+| `great-expectations/great_expectations` | [fivetran/great_expectations](https://github.com/fivetran/great_expectations) | Apache-2.0 | 12,011 | 2026-12-23 |
+| `webofthings/epcis2.js` | [spotd-com/epcis2.js](https://github.com/spotd-com/epcis2.js) | Apache-2.0 | 37 | 2025-09-26 |
+| `Raktim94/nodedr-pos` | [Rohit2509-car/nodedr-pos](https://github.com/Rohit2509-car/nodedr-pos) | none | 0 | 2026-12-09 |
+
+**Evidence that these are renames and not forks: stars carry over on a rename and reset on a
+fork.** `fivetran/great_expectations` holds **12,011★** and `meta-pytorch/torchrec` **2,638★**;
+both also still serve `LICENSE` at the old path, which is the redirect. 🔴 **`Rohit2509-car/nodedr-pos`
+has 0★ and is therefore NOT confirmed by that test — it is recorded as unconfirmed, not as a rename.**
+
+🔑 **`great-expectations/great_expectations` → `fivetran/great_expectations` is an ACQUISITION
+SIGNAL, not a housekeeping detail.** The data-quality layer that several patterns in
+`compose/patterns.md` sit on now belongs to a commercial data-integration vendor. The licence is
+still Apache-2.0 today; **the owner axis changed and this KB's tables did not notice for passes.**
+
+**Staleness, now that `89-P3` has settled the channel** (`pushed_at` resolves for **29 of 30**
+foundations slugs, against the README copyright-year channel's **1 of 30**):
+
+| Slug | Last push | Age | Stars | Licence |
+|---|---|---|---|---|
+| [journeyapps/zxing-android-embedded](https://github.com/journeyapps/zxing-android-embedded) | 2024-08-04 | **28 months** | 5,930 | Apache-2.0 |
+| [gs1/GS1DigitalLinkToolkit.js](https://github.com/gs1/GS1DigitalLinkToolkit.js) | 2025-05-01 | 19 months | 20 | Apache-2.0 |
+| [EventideSystems/brocade.io](https://github.com/EventideSystems/brocade.io) | 2025-12-21 | 12 months | 141 | AGPL-3.0 |
+
+**26 of 29 were pushed within 12 months.** The barcode-scanning layer most retail mobile work
+starts from (`zxing-android-embedded`, 5,930★) is the one that has not moved in over two years.
+
+
 ## 2026-12-28 (pass 88) — the staleness detector nominated for the whole published tier is computable on 0 of 30 repositories, and the reason is that READMEs do not carry copyright years
 
 **[unit = repositories; denominator = the first **30** distinct GitHub slugs in `repos/foundations.md`

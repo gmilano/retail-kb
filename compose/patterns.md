@@ -13778,3 +13778,146 @@ records.** A studio that answers *"may we ship this?"* at the repository level h
 question for **three of seven layers**. **The answer is in the build system.**
 
 **Noise series #506.**
+
+
+---
+
+## Pattern P89-1 — "A taxonomy that explains a residue may not have a residual class"
+
+**Problem.** You have a bucket of things an instrument could not classify and you want to know
+why, so you build a cause taxonomy and seal a bar of the form *"N of M fall in the top K causes."*
+
+**Why the obvious build fails.** Add an `OTHER` class for completeness and the bar becomes
+arithmetic: a catch-all absorbs whatever the enumerated causes miss, so concentration is
+guaranteed and the falsifier cannot fire. `89-P1` sealed *"≥ 20 of 44 in ≤ 3 causes"* and measured
+**43 of 44 in three, 38 of them in `C8_OTHER`** — formally double the bar, and it explained
+nothing. **Four of the eight causes, all four filter misses, fired zero times.**
+
+**The recipe.**
+1. Derive the causes from the instrument's **control flow**, not from the residue —
+   `cause89.sh` enumerates the branches `classify7.sh` must fail for `UNKNOWN` to be its output,
+   and **not one of the 44 bodies was opened before the seal closed.** That part worked and is
+   worth keeping.
+2. **Score the catch-all separately and exclude it from any concentration bar.** State the bar as
+   *"N of M in the top K **named** causes."*
+3. If the catch-all wins anyway, **that is the result** — read its members and publish a
+   second-generation taxonomy marked **descriptive**, because it is fitted to what it describes.
+4. Never let a later pass seal a descriptive taxonomy as a predictive bar without re-deriving it
+   from code.
+
+**Worked example.** Reading `C8_OTHER`'s 38 bodies: `R1_TEMPLATE_PARAMETERS` **14**
+(`YEAR: 2026` / `COPYRIGHT HOLDER: …`, 43–64 B), `R2` 7 commercial, `R6` 4 bare copyright, `R4` 3
+`NOTICE`, `R3` 3 unlisted family, `R5` 2 pointers, `R9` 5 printed in full.
+🔑 **21 of 38 are not licence grants at all. The question was never "why can't we classify
+these?" — it was "why are these in the corpus?"**
+
+---
+
+## Pattern P89-2 — "Ask whether a provenance table's citations resolve, before you act on its rows"
+
+**Problem.** A table of disagreements — `slug ⇥ recorded ⇥ source ⇥ reclassified` — is about to
+drive a write-back over a corpus.
+
+**The one-line check.** For each row: **is `recorded` on `slug`'s own row in `source`?**
+
+```bash
+awk -F'\t' -v s="$slug" -v v="$fam" \
+  '{for(i=1;i<=NF;i++) if($i==s){for(j=1;j<=NF;j++) if($j==v) found=1}} END{exit !found}' "$src"
+```
+
+**What it found.** `p87-tsv-repair/family_diff2.tsv`: **67 of 137 (48.9 %)** cite a value that is
+not on the slug's row in the file named. The role-aware rebuild, `family_diff3.tsv`: **0 of 63.**
+`88-G2` measured the same defect at **11 of 137 (8.0 %)** by reading rows; **the generated check is
+six times more sensitive and takes one pass over the data.**
+
+**Worked case.** `LimeSurvey/LimeSurvey ⇥ LGPL ⇥ code/p81-extension-census/agpl_v3.tsv`. That file
+is **headerless** — its first line is data, so every `NR>1` scan silently skips a row — and
+`LimeSurvey`'s row reads `LimeSurvey/LimeSurvey ⇥ LICENSE ⇥ BSD ⇥ 0 ⇥ AGREE`. No `LGPL`.
+🔴 **Pass 88 wrote 102 cells back on this table.** **Run the check before the write, not after.**
+
+**Companion rule — bind a family column to the nearest slug column on its LEFT.** In an edge table
+(`bearer ⇥ bearer_family ⇥ submodule ⇥ sub_family`) the first-slug rule gives the submodule's
+licence to the bearer. Single-slug tables are unchanged by the role rule, so it is a strict
+generalisation. **And detect slug columns by more than shape: `owner/repo` and `dir/file.tsv` are
+the same pattern** (`89-D7`).
+
+---
+
+## Pattern P89-3 — "`raw` 200 plus `search` 422 is a renamed repository, not a broken API"
+
+**Problem.** A slug in your tables answers `raw.githubusercontent.com` with **200** but
+`gh api search/repositories` with **422**, and you are about to annotate it as an API quirk.
+`repos/foundations.md:42` did exactly that: *"`search/repositories` returns nothing for this live
+repo."*
+
+**The rule.** **`raw` follows a GitHub rename or transfer; the search index does not.** The pair
+is a rename signature. Resolve the new name with `"<repo-name> in:name"` and **confirm by star
+carry-over: stars survive a rename and reset to 0 on a fork.**
+
+```bash
+raw=$(curl -s -o /dev/null -w '%{http_code}' "https://raw.githubusercontent.com/$s/main/LICENSE")
+sr=$(gh api -X GET search/repositories -f q="repo:$s" -f per_page=1 --jq '.items[0].full_name // "NONE"' 2>/dev/null)
+[ "$raw" = 200 ] && [ -z "$sr" ] && echo "RENAME SIGNATURE: $s"
+```
+
+*(`curl -sI` is 403 in these sessions — 16th pass — so use `-o /dev/null -w '%{http_code}'`.
+`gh api repos/{slug}` is 403 here too; `search/repositories` is the channel that works.)*
+
+**Yield, over the first 50 foundations slugs — 4 hits:** `pytorch/torchrec` →
+**`meta-pytorch/torchrec`** (BSD-3-Clause, 2,638★); `great-expectations/great_expectations` →
+**`fivetran/great_expectations`** (Apache-2.0, 12,011★); `webofthings/epcis2.js` →
+**`spotd-com/epcis2.js`** (Apache-2.0, 37★); `Raktim94/nodedr-pos` → `Rohit2509-car/nodedr-pos`
+(**0★ — unconfirmed, cannot distinguish rename from fork**).
+
+🔑 **This is diligence, not hygiene.** `great_expectations` moving to **Fivetran** means a
+data-quality layer under several recipes here now belongs to a commercial data-integration
+vendor. Licence unchanged today; **the owner axis changed and no table noticed.**
+
+---
+
+## Pattern P89-4 — "Read the grant file's title, then read what it takes back"
+
+**Problem.** You need one licence cell per repository and the ecosystem has stopped shipping one
+licence per repository.
+
+**Three shapes now measured in this KB, in increasing order of how badly a single cell fails:**
+
+| Shape | Example | What an `MIT`/`Apache-2.0` cell does |
+|---|---|---|
+| Two grants, one file | `esphome/esphome` — *"made up of two base licenses: MIT and the GNU GPL"* | loses one |
+| Grant scoped by **artefact kind** | `nexscope-ai/nexscope-ecommerce-api` — **`MIT License (code only)`**, excludes catalog, definitions, sample data, service access | 🔴 **says you may ship the product** |
+| Grant scoped by **package name** | `open-mercato/open-mercato` — MIT core, four `Enterprise Module License` packages (*"`@open-mercato/enterprise-queue-kafka` is commercial software"*) | 🔴 **right for the core, wrong for search, queue and KMS** |
+
+**The recipe.**
+1. Fetch the root grant file at **four spellings × two branches** (`LICENSE`, `LICENSE.md`,
+   `LICENSE.txt`, `COPYING` on `main` and `master`). **Never take the API `license` field**: two
+   of eleven were wrong this pass and **both erred permissively** — `NOASSERTION` on
+   `medusajs/medusa`'s plain MIT, and `NOASSERTION` on the scoped MIT above.
+2. **Read the title line *and* the first six non-empty lines after it.** The carve-out in
+   `nexscope-...-api` is on lines 3–6; `classify7` reads the title, returns `MIT`, and all three
+   exclusions vanish — **measured this pass, not assumed.**
+3. **Then look for sibling grant files**: `find . -name 'LICENSE*' -not -path './.git/*'`. The
+   `open-mercato` modules are only visible this way.
+4. Record the boundary's **axis** in the row — component, path, extension, package name or
+   artefact kind — because the axis is what tells a studio where to look in the build.
+
+**Wiring it for a retail engagement.** Core on `medusajs/medusa` (**MIT**, grant read at
+`LICENSE@master`, 1,075 B) or `mrkhoa99/ecomminux` (**Apache-2.0**, 11,358 B, Rust, early at 1★);
+protocol layer against `frmoretto/agentic-standards-map` (**CC-BY-4.0**, 18,657 B) to see who has
+committed to what; store-level BI through `Trapa-Eureka/retail-mcp` (**MIT**, 1,069 B) as an MCP
+server beside the catalogue; data quality on **`fivetran/great_expectations`** — *under its new
+owner* — with the renewal question asked at the start rather than at renewal.
+🔴 **Do not vendor `nexscope-ai/nexscope-ecommerce-skills` (156★) or `qwqess121/ecommerce-ai-skills`
+(24★): neither has a grant file at 15 spellings × 2 branches, and the first one's README badge
+reads `License: Proprietary`.** Read them for the composable-`skill.md` design, which is the real
+APAC architectural signal of the week, and ship none of it.
+
+**Step 0, added after this pass's own near-miss.** Probe **15 spellings, not four**, and include
+the British **`LICENCE`** and bare **`COPYING`**: `gs1/GS1DigitalLinkToolkit.js` ships `LICENCE`
+and `journeyapps/zxing-android-embedded` ships `COPYING@master`, so a four-spelling probe
+publishes two Apache-2.0 repositories as unlicensed. **Then read the README for a licence badge** —
+`nexscope-ai/nexscope-ecommerce-skills` declares `License: Proprietary` there and nowhere else.
+🔑 **Absence of a grant file is not absence of a declaration, and the two have opposite
+consequences.**
+
+**Noise series #514.**

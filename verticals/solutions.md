@@ -4578,3 +4578,53 @@ KB's platform-tier licence cells are now sound on the FAMILY axis and unsound on
 axis — it records the right licence and cannot record the second one.**
 
 **Noise series #503.**
+
+
+---
+
+## Added 2026-12-28 (pass 89) — a platform tier whose licence traps are now in the MODULE, not the repository
+
+**Noise series #511.**
+
+### `open-mercato/open-mercato`: an MIT core with four commercial modules, and the KB filed all four as `UNKNOWN`
+
+`89-P1` sorted the 44 bodies `classify7` cannot classify. **Five of them belong to
+`open-mercato/open-mercato`**, which several public listicles — and one result from this pass's
+own mandated query — describe simply as *"MIT-licensed and self-hostable"*:
+
+| Grant file in this corpus | What it actually says |
+|---|---|
+| `packages/enterprise/LICENSE.md` | *"`@open-mercato/enterprise` and every companion `packages/enterprise-*` package …"* — **commercial** |
+| `packages/enterprise-kms-driver-aws/LICENSE.md` | *"`@open-mercato/enterprise-kms-driver-aws` is commercial software"* |
+| `packages/enterprise-queue-kafka/LICENSE.md` | *"… is commercial software"* |
+| `packages/enterprise-search-algolia/LICENSE.md` | **commercial**; only the default OpenAI OCR provider stays MIT |
+| `.ai_specs/LICENSE.md` | *"Specifications Licensing Notes"* — MIT **and** Enterprise specs in one folder |
+
+🔑 **This is the cardinality thesis at its sharpest, and it is not about a repository at all.**
+The boundary is the **npm package**: `@open-mercato/core` is MIT, `@open-mercato/enterprise-*` is
+not, and the two ship from the same tree. **A studio that answers *"may we ship this?"* at the
+repository level answers it for the core and gets the search, queue and KMS drivers wrong —
+exactly the three a production commerce deployment needs.** Pass 88 located the boundary in a path
+or a file extension; here it is in `package.json`'s `name` field.
+
+### The same shape, one layer out: a grant scoped by ARTEFACT KIND
+
+`nexscope-ai/nexscope-ecommerce-api` (20★) is titled **`MIT License (code only)`** and excludes
+*"the API documentation, catalog, definitions, or sample data"* plus *"access to the Nexscope API
+service."* **`classify7` returns bare `MIT`** (measured this pass). For a commerce-data platform
+the excluded set is the platform.
+
+### Platform-tier licences re-affirmed, not re-typed
+
+Verified by reading this pass: [mrkhoa99/ecomminux](https://github.com/mrkhoa99/ecomminux)
+**Apache-2.0** (11,358 B) — an open-source commerce platform in Rust, 1★, a genuinely early
+project recorded at its real size; [medusajs/medusa](https://github.com/medusajs/medusa) **MIT**
+(`LICENSE@master`, 1,075 B) against an API field of `NOASSERTION`;
+[XXm222/ecommerce-batch-listing](https://github.com/XXm222/ecommerce-batch-listing) **Apache-2.0**
+(11,288 B), a batch-listing console for Pinduoduo, Taobao/Tmall and Douyin.
+
+🔑 **After 26 passes of licence sweeping the honest summary of this tier has changed.** Pass 88
+concluded the platform cells are *"sound on the FAMILY axis and unsound only on the CARDINALITY
+axis."* **Pass 89 narrows that: the cardinality failure is not random — it is systematically a
+COMMERCIAL module hidden behind a permissive core**, and it has a consistent tell, which is that
+the permissive name appears in the repository root and the commercial one appears deeper.
