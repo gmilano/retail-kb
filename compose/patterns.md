@@ -12897,3 +12897,33 @@ MIT packages and the §7 exception**; `crbnos/carbon` only outside its **760** g
 **only as a paid platform** — the free tier stops at **€5M** of group global revenue, with fees chargeable
 retroactively. **Every licence statement in this pattern was read from a body or a tree fetched HTTP 200
 this pass, not from a badge.**
+
+## Pattern P83-6 — "Never seal a bar whose success condition lies outside your write scope"
+
+`83-P6` sealed: *"after this pass pushes, `gmilano/globant-kb:rotation.json` **on `origin/main`** has
+`last_industry` equal to `retail`."* The work was done — `rotation.json` advanced to
+`{"next": 6, "last_industry": "retail"}` and pushed as `e9d5e26`. **The slot still REFUTED**, because this
+session's standing instruction names exactly one writable branch and `main` advances by a **merge performed
+downstream, outside the session**.
+
+**The bar was unsatisfiable as written. No amount of doing the work correctly could have made it HIT.**
+
+**Recipe.** Before sealing any slot, ask: *can I, with the write access I actually have, move the bytes this
+bar reads?* If the answer is no, the bar is a prediction about **someone else's merge**, not about the
+world. Rewrite it to the boundary you control, keeping the defect it was meant to catch:
+
+```
+BAD   "rotation.json on origin/main reads last_industry: retail"
+GOOD  "rotation.json on origin/<this session's branch> reads last_industry: retail,
+       AND that ref is >=1 commit ahead of origin/main"
+```
+
+The good form is checkable from inside the session, falsifiable, and still catches the real defect it was
+written for — **passes 80, 81 and 82 made no rotation commit on any ref at all**, which the good form
+detects and the bad form merely re-describes.
+
+🔑 **The deeper rule: distinguish a defect of DILIGENCE from a limit of the HARNESS.** Three passes not
+running a commit is the first. One pass running it and being unable to merge is the second. `83-P6`'s
+single verdict initially described them as one failure; **they belong in different tables** — the defects
+list and the source-limits list respectively. A scorecard that merges them teaches the next pass to
+distrust its own diligence for a reason that was never its fault.

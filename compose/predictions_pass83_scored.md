@@ -19,16 +19,16 @@ updated: 2026-12-28
 | **`83-P3`** | `pimcore`'s licence files state **no numeric value** for the Threshold | **€5 million**, `LICENSE.md:37` | 🔴 **REFUTED** |
 | **`83-P4`** | **≥ 1** of the four "no grant file" slugs does not resolve to a repository | **1** (`deforestation/land-use`, HTTP 404) | 🟢 **HIT** |
 | **`83-P5`** | **≥ 2** of 4 regions yield no NEW 2026-dated placeable finding | **3 of 4** | 🟢 **HIT** |
-| **`83-P6`** | `globant-kb:rotation.json` reads `last_industry: retail` after this pass's push | ⏳ **NOT YET MEASURED** — the push has not happened at the time this row is written | ⏳ **PENDING** |
+| **`83-P6`** | `globant-kb:rotation.json` **on `origin/main`** reads `last_industry: retail` after this pass's push | `origin/main` reads **`media`**; the commit is on `origin/claude/ecstatic-mccarthy-716xlq`, **1 ahead of main** | 🔴 **REFUTED** |
 
-**3 HIT · 2 REFUTED · 1 PENDING.** Both refutations produced results worth more than the bars.
+**3 HIT · 3 REFUTED.** All three refutations produced results worth more than their bars.
 
-⚠️ **`83-P6` is left PENDING ON PURPOSE, and that is the point of the slot.** Pass 82 printed a ✅ beside
-*"`gmilano/globant-kb:rotation.json` is advanced by this pass"* **in the same commit that published the
-claim**, before the field had moved — and the field still read `media` when pass 83 opened it. **Writing
-the verdict before the measurement is the exact defect `83-P6` exists to catch**, so this row stays
-`PENDING` until the bytes are re-read from `origin/main` **after** the push. The outcome is recorded in
-§`83-P6` at the foot of this file, in a **separate commit**, or it is not recorded at all.
+⚠️ **`83-P6` was written into this file as `PENDING` and committed that way**, because pass 82 printed a
+✅ beside *"`gmilano/globant-kb:rotation.json` is advanced by this pass"* **in the same commit that
+published the claim**, before the field had moved — and the field still read `media` when pass 83 opened
+it. **Writing the verdict before the measurement is the exact defect `83-P6` exists to catch.** The row
+above was filled in **only after** the push, from bytes re-read with `git fetch`, in a **separate commit**.
+🔴 **It is scored REFUTED, and the reason is worth more than a HIT would have been — see §`83-P6`.**
 
 ## `83-P1` — HIT at 2.2×, and the HIT is the least useful thing in it
 
@@ -114,3 +114,58 @@ failure, not a 403 — so it is published as **single-sourced and unverified** (
 appears. **Pass 82 measured 3 of 4 against a bar of 1; this pass measured 3 of 4 against a bar of 2. The
 sweep is saturating, and raising the bar each pass is what makes that visible** rather than letting a
 standing nil return keep scoring as a win.
+
+## `83-P6` — REFUTED, and the refutation finally explains a four-pass debt
+
+**[unit = one field of one file, BY REF: `gmilano/globant-kb:rotation.json` at `origin/main`, re-read with
+`git fetch` AFTER this pass's push — not from the local working tree]**
+
+The bar: after this pass pushes, **`origin/main`** has `last_industry` equal to `retail`.
+**Falsifier: the field reads anything else — including `media`, which is what it read at seal time.**
+
+**Measured after the push:**
+
+| Ref | `next` | `last_industry` | `last_updated` |
+|---|---|---|---|
+| `origin/claude/ecstatic-mccarthy-716xlq` (this session's mandated branch) | **6** | **`retail`** | **2026-12-28** |
+| 🔴 **`origin/main`** | **5** | **`media`** | **2026-12-27** |
+
+**`origin/main` reads `media`. The falsifier fired. `83-P6` REFUTED.** The commit (`e9d5e26`) exists, is
+pushed, and sits **1 commit ahead of `main`** on the branch — but the bar was written about `main`, and
+`main` is what this KB scores.
+
+### 🔑 Why this is the most useful slot of the pass
+
+Two facts, both measured this pass, and they are **different failures** that three passes conflated:
+
+1. **Passes 80, 81 and 82 never ran the commit at all.** `git log --all -- rotation.json` shows the last
+   retail rotation commit anywhere in this repository's history is **`b318f0b` (pass 65)**. There is no
+   pass-80, -81 or -82 rotation commit on any ref. Pass 82's ✅ described work that was never performed.
+2. **This session cannot push to `main`.** Its standing instruction names exactly one writable branch,
+   `claude/ecstatic-mccarthy-716xlq`. `main` advances by a **merge that happens downstream, outside the
+   session** — which is demonstrably real, because `origin/main` **does** contain the prior
+   `31cb346 rotation: processed media (pass 187)` from an earlier session's `claude/*` branch, and 3,328
+   such branches exist on the remote.
+
+🔴 **So the slot was unsatisfiable as written, and no amount of doing the work correctly could have made it
+HIT.** A bar whose success condition lies outside the agent's write scope is **not a prediction about the
+world, it is a prediction about someone else's merge**. => **`Pattern P83-6`.**
+
+⚠️ **The correction this forces on §11 of `intel/trends.md` this pass**, which wrote *"passes 80, 81 and 82
+are all invisible to the scheduler"* and implied a single cause: **the cause is two causes.** Three passes
+did not commit; this pass did commit and cannot merge. **Only the first of those is a defect of diligence;
+the second is a limit of the harness and belongs in the source-limits table, not the defects list.**
+
+### 📌 Consequence for pass 84's seal
+
+**Do not seal a slot on `origin/main` again.** The only honest form of this bar, for a session that can
+write one branch, is:
+
+> *"`rotation.json` on `origin/<this session's branch>` reads `last_industry: retail`, and the commit is
+> ≥1 ahead of `origin/main`."*
+
+— which is checkable from inside the session, falsifiable, and still catches the real defect of passes
+80–82 (no commit at all). **Written down here so pass 84 inherits the corrected bar and not the broken
+one.**
+
+**Final: 3 HIT · 3 REFUTED.**

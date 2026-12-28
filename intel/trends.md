@@ -18685,3 +18685,27 @@ identity; `packages/ee`-style directory surfaces assumed absent because a filena
 a byte count as a licence family (**third refutation — now settled, stop testing it**); a regional web
 sweep as a source of new findings; and `82-G1`'s *"never valued"* as evidence that a value does not exist.
 **Noise series #440.**
+
+### 14. 🔴 CORRECTION to §11 of this pass — the rotation debt has TWO causes, not one
+
+§11 above wrote that *"passes 80, 81 and 82 are all invisible to the scheduler"* and let a single cause
+stand for it. **Measured after this pass's push, the causes are two and they are different in kind:**
+
+1. **A defect of diligence.** `git log --all -- rotation.json` in `gmilano/globant-kb` shows the last
+   retail rotation commit **anywhere in that repository's history** is `b318f0b` (pass 65). **Passes 80,
+   81 and 82 made no rotation commit on any ref.** Pass 82's ✅ described work never performed.
+2. **A limit of the harness, which belongs in the source-limits table and not the defects list.** This
+   session may write exactly one branch, `claude/ecstatic-mccarthy-716xlq`. `rotation.json` **was**
+   advanced and pushed this pass (`e9d5e26`: `next` 5→6, `last_industry` media→retail, retail noise
+   225→440) and sits **1 commit ahead of `origin/main`** — but `origin/main` itself advances by a merge
+   performed **outside the session**. That merge is demonstrably real: `origin/main` already contains
+   `31cb346 rotation: processed media (pass 187)` from an earlier session's `claude/*` branch, and
+   **3,328** such branches exist on the remote.
+
+🔑 **`83-P6` therefore REFUTED while the work was done correctly** — it was sealed on `origin/main`, which
+this session cannot write. => **`Pattern P83-6`: never seal a bar whose success condition lies outside your
+write scope.** The corrected bar is recorded in `compose/predictions_pass83_scored.md` §`83-P6` so pass 84
+inherits it.
+
+⚠️ **This correction is published in the same pass that made the error, in a separate commit, with the
+original §11 text left standing above rather than silently rewritten.** **Noise series #441.**
