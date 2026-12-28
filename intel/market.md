@@ -19573,3 +19573,12 @@ re-run per engagement.**
   Counts are printed inline so a later pass can reproduce them.
 - **Market figures: 100 % snippet-sourced, 0 primary fetches, 50th consecutive pass.** Marked `[snippet]`
   individually rather than disclaimed once at the top.
+- 🔴 **`87-D7`, caught by a post-push verification grep rather than by a control.** This section was
+  published without its noise-series id while the other seven content files carried theirs
+  (`#491`–`#495`, `#497`, `#498`), leaving a hole at **`#496`** in a series whose whole purpose is to be
+  gap-free. **Found by `grep -ohE 'Noise series #(49[1-8])'` over all eight files read back from the
+  remote** — i.e. by checking the published artefact, not the draft. **The id is issued here and the
+  series is contiguous `#491`–`#498`.** => the publication gate needs an eighth assertion: **one noise id
+  per content file, counted before the commit, not after the push.**
+
+**Noise series #496.**
