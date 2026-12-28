@@ -12780,3 +12780,120 @@ agent blueprints expose ACP/UCP so an external shopping agent can negotiate chec
 keeps control; Pimcore enters **only** if the client already owns it or has agreed a Threshold.
 **Every licence statement in this pattern was read from a body fetched HTTP 200 this pass, not from a
 badge.**
+
+## Pattern P83-1 — "A bar that forbids the degenerate case will fire on the best possible result"
+
+`83-P2` sealed *"the two markers differ by more than 10×"* and wrote the zero case into its own falsifier —
+*"a ratio is undefined … scores REFUTED"* — to stop a failed measurement being banked as a win. The
+measurement then succeeded **completely**: `carbon` 88/0, `twenty` 0/1,009, the two detectors **perfectly
+disjoint**. Maximal disagreement is infinite disagreement, and infinite is not "more than 10×" — it is
+undefined, which the seal had already labelled REFUTED.
+
+**Recipe.** When sealing a *ratio* or a *difference*, decide what the degenerate case MEANS before you
+label it. If zero in one arm is a **stronger** version of your claim, say so in the slot: *"a count of zero
+in either arm scores HIT, because disjointness is the claim's limiting case."* If zero means the instrument
+broke, keep REFUTED. **Writing "undefined ⇒ REFUTED" by reflex costs you the result you were hunting.**
+Paired with `Pattern P82-8`: a guard rail must be shaped like the defect it guards.
+
+## Pattern P83-2 — "A content marker counts its own governance: the grant, the CI check, and the style guide"
+
+Grepping `twentyhq/twenty` for `@license Enterprise` returns **1,010** files. The extra one over the
+published 1,009 is **`LICENSE` itself**, which quotes the marker in the sentence that defines it. In
+`crbnos/carbon`, **4 of 742** hits for `LicenseRef-Carbon-Commercial` are
+`ci/checks/src/conformance/licensing/spdx-license-header.ts`, `ci/checks/src/license-headers.ts`,
+`ci/checks/src/sources/license-files.test.ts` and `.claude/rules/coding-conventions.md` — the machinery
+that **enforces** the marker, not code the marker covers.
+
+**Recipe.**
+
+```bash
+# 1. Count the marker.
+grep -rlI -F '@license Enterprise' "$TREE" | sort > hits.txt
+# 2. ALWAYS subtract the three governance classes before you report a population:
+grep -vE '(^|/)(LICEN[CS]E[^/]*|COPYING|NOTICE)$' hits.txt \
+  | grep -vE '(^|/)(ci|\.github|\.claude|scripts|tools)/' \
+  | grep -vE '\.(test|spec)\.[a-z]+$'  > population.txt
+# 3. Report BOTH numbers and the difference, never just the filtered one.
+```
+
+**Why it matters beyond tidiness:** the unfiltered count makes a platform look **more** gated than it is,
+and a KB that publishes it will later "discover" a discrepancy against its own earlier, correct figure.
+This is `82-D2` — *a term list that quotes the licence it tests* — in the inverse direction, reproduced
+one pass later by a pass whose seal listed that very token as unusable. **Fixture rule, now standing: a
+control corpus for a licence detector MUST contain a licence file and a CI check, or it tests nothing.**
+
+## Pattern P83-3 — "Read the grant to the END: the clause after the carve-out may be the one that saves the engagement"
+
+Two passes of this KB priced `twentyhq/twenty` as *"AGPL with a commercial carve-out"* — true, and read
+only as far as clause 1. Clause 2 puts **six named packages under MIT** (`twenty-shared`, `twenty-ui`,
+`twenty-sdk`, `twenty-client-sdk`, `create-twenty-app`, `twenty-cli`; verified 6/6 at both `package.json`
+and a package-root `LICENSE`), and an **AGPLv3 §7 Additional Permission** — the *Twenty Application
+Exception* — grants rights over the published REST/GraphQL APIs, webhooks, application manifests, logic
+functions, front components and the SDKs.
+
+**The sign of the recommendation flips.** `twenty` is the **safest** AGPL platform in this tier, not the
+riskiest, provided you build *against* it rather than *inside* it.
+
+**Recipe — the permissive-path-into-AGPL audit:**
+
+1. Fetch the grant whole; **do not stop at the first restriction**.
+2. Grep it for `ADDITIONAL PERMISSION`, `Section 7`, `exception`, `instead of`, `MIT`.
+3. For every package the grant names as differently licensed, verify **two** independent facts: the
+   `license` field in its `package.json` **and** a `LICENSE` file at the package root. One without the
+   other is `Pattern P76-1` (a manifest misreporting its licence).
+4. Record what the exception covers as **quoted text**, and record that whether your deliverable falls
+   inside it is a **legal question you have not answered** (`83-G2`).
+
+## Pattern P83-4 — "'Named but never valued' is a claim about your reading, not about the document"
+
+Pass 82 published that `pimcore/pimcore`'s revenue Threshold is *"named and never valued in its own
+licence"* and called it the single most client-dangerous fact it had found. **The value is in the same
+file, in the sentence the word first appears in:** *"total global revenue not exceeding **€5 million
+(€5M)** … annually ("Threshold")"* — `LICENSE.md:37`.
+
+**Recipe.** Before writing *"X is never defined/valued/stated"*:
+
+```bash
+# Enumerate licence-bearing files from the TREE (not a spelling list) — pimcore has exactly one.
+grep -iE '(^|/)(licen[cs]e|copying|notice|eula|terms)[^/]*$' tree.files | grep -v '/$'
+# Then read every SENTENCE containing the term, not every FILE containing it.
+grep -n -o -E '[^.]*\bThreshold\b[^.]*\.' LICENSE.md
+```
+
+**The second line is the pattern.** `grep -l` tells you the term is present; it is the **sentence** that
+carries the number. A pass that greps for the word, finds it, and reports "no value" has measured its own
+grep.
+
+## Pattern P83-5 — "The two-surface carve-out: a directory AND a filename, and your probe will find one"
+
+`crbnos/carbon`'s `LICENSE` clause 2 declares Enterprise files as **(a)** everything under
+`packages/ee/**` **and (b)** every basename containing `.ee.`. Measured: **672** and **88**, union **760**.
+Pass 82 quoted that clause and nominated only (b) — an **8.6× under-measurement specified a full pass in
+advance.**
+
+**Recipe — the gated-surface census, all four dialects:**
+
+```bash
+./fetch_trees.sh crbnos/carbon HEAD              # codeload tarball; resolves the REAL default ref
+python3 gated.py trees/crbnos__carbon.files      # (b) basename infix  -> 88
+grep -c '^packages/ee/' trees/crbnos__carbon.files   # (a) directory   -> 672 files
+./content_marker.sh "$TREE" hits.txt             # comment marker      -> twenty's dialect
+grep -rlI -F 'LicenseRef-' "$TREE" | wc -l       # SPDX LicenseRef     -> carbon's dialect
+# Then DIFF the declared union against the marked set:
+comm -23 declared.txt marked.txt   # declared but unmarked -> 26 (docs, manifests, the 2nd LICENSE)
+comm -13 declared.txt marked.txt   # marked but undeclared -> 4  (the CI checks; see P83-2)
+```
+
+**Wiring for a retail engagement.** Catalogue, order and promotion state on
+**`apache/ofbiz-framework`** (Apache-2.0, 11,906 B, bundled notices confirmed — not a carve-out) or
+**`openlup/openlup`** (Apache-2.0, 11,400 B, canonical close, **no appended terms**, and the only engine
+in this tier covering **renewals**). Settlement on **`AgenteLabs/flashy-ledger`** (Apache-2.0, 11,345 B,
+append-only, hash-chained, integer minor units). Agent-facing checkout via the Apache-2.0 protocol tier —
+**`anthropics/commerce-agents`** + **`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`** for ACP/UCP, with
+**`A-Comm-Tech/a-comm-evidence-protocol`** (Apache-2.0, 11,357 B) for what the agent can later **prove**.
+Conformance-test the result with **`HarshDubey23/SELLABLE`** (MIT, 1,078 B) — *can an agent actually buy
+from this store?* 🔴 **CRM/ERP only after the tree census:** `twentyhq/twenty` is admissible **via its six
+MIT packages and the §7 exception**; `crbnos/carbon` only outside its **760** gated files; `pimcore/pimcore`
+**only as a paid platform** — the free tier stops at **€5M** of group global revenue, with fees chargeable
+retroactively. **Every licence statement in this pattern was read from a body or a tree fetched HTTP 200
+this pass, not from a badge.**

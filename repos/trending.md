@@ -10,6 +10,54 @@ updated: 2026-12-28
 > the two files were byte-identical and this distinction did not exist.
 
 
+
+## 2026-12-28 (pass 83) — the gated surface counted from the tree, not the grant: 760 files in one platform, 1,009 in another, and zero overlap between the two detectors
+
+> Infrastructure, protocol and platform repos. **Trees were enumerated from `codeload.github.com`
+> tarballs** — the channel pass 82 §15 mandated and `gh api repos/{slug}` (HTTP 403 this session) cannot
+> replace. `fetch_trees.sh`, `gated.py`, `content_marker.sh` and the 8-control `controls.sh` in
+> `compose/code/p83-gated-surface/` reproduce every figure.
+
+| Repo | Licence (read) | Bytes | ★ | Pushed | Layer |
+|---|---|---|---|---|---|
+| [openlup/openlup](https://github.com/openlup/openlup) | Apache-2.0 | 11,400 | 27 | 2026-12-28 | Commerce **engine** for agents: checkout, subscriptions, renewals, payments and tax. The only permissive engine in this pass's sweep that covers **renewals** |
+| [JiRaska/open-bank-oss](https://github.com/JiRaska/open-bank-oss) | Apache-2.0 | 11,351 | 49 | 2026-12-28 | 🆕 **0 prior mentions — and recorded here as OFF-PLANE.** 70+ Kotlin/Quarkus microservices, double-entry ledger, PSD2. This is **retail banking**, not retail commerce; it belongs to the `financial` KB and is logged so a later pass does not rediscover it as a retail foundation |
+| [AgenteLabs/flashy-ledger](https://github.com/AgenteLabs/flashy-ledger) | Apache-2.0 | 11,345 | 9 | 2026-12-28 | 🆕 Append-only hash-chained ledger, integer minor units, idempotent — a settlement primitive, not a platform |
+| [A-Comm-Tech/a-comm-evidence-protocol](https://github.com/A-Comm-Tech/a-comm-evidence-protocol) | Apache-2.0 | 11,357 | 15 | 2026-12-28 | Evidence/attestation protocol for agentic commerce. **Fourth** Apache-2.0 protocol in this plane — ACP, UCP, AEP, Agent OS |
+| [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol) | Apache-2.0 | 11,339 | 12 | 2026-12-28 | Protocol tier |
+
+**Five rows, 5 of 5 fetched HTTP 200, 5 of 5 titles read from the body. One new, one new-and-off-plane.**
+
+### 🔑 The result that changes how this file should be read
+
+**Measured over two complete trees (13,874 and 64,733 paths), both at `HEAD`, both tarballs HTTP 200:**
+
+| Repository | `packages/ee/**` | basename `.ee.` | content `@license Enterprise` | content `LicenseRef-Carbon-Commercial` | **declared gated surface** |
+|---|---|---|---|---|---|
+| `crbnos/carbon` | **672 files** | **88 files** | **0** | 738 files | **760 files** (union, deduped) |
+| `twentyhq/twenty` | — | **0 files** | **1,009 source files** | 0 | **1,009 files** |
+
+🔴 **The two detectors are perfectly disjoint.** `carbon` has **88** basename hits and **zero** comment
+hits; `twenty` has **1,009** comment hits and **zero** basename hits. **A single-marker scanner returns a
+clean zero on the other platform** — and a clean zero is what "no carve-out" looks like.
+
+🔴 **The licence clause named two surfaces and this KB's own nomination measured one.** `carbon`'s
+`LICENSE` clause 2 reads: *"The Enterprise files are (a) every file in the packages/ee directory,
+including its subdirectories, and (b) every file anywhere in this repository whose file name contains
+'.ee.'"* — **pass 82 quoted that clause and then nominated only (b).** 88 against a real 760: the sealed
+probe under-measured the surface it was written to measure by **8.6×**.
+
+🔑 **`carbon` ships a SECOND grant, and it is reachable:** `packages/ee/LICENSE`, **2,596 B**, *"Carbon
+Commercial License"*, which repeats the two-surface definition and adds *"You may view and download the
+Enterprise files"* — a **look-but-don't-run** grant. This is exactly the second grant file pass 80's
+enumeration was built to find.
+
+🔴 **26 files are commercially licensed and carry no header at all** — `packages/ee/LICENSE`,
+`packages/ee/package.json`, five `AGENTS.md` and three `docs/*.md` among them. **A header-based scanner
+sees 738 and the clause binds 760.** Diff reproduced by `comm` over sorted path lists, both committed.
+
+---
+
 ## 2026-12-28 — pass 82: the carve-out detector refuted at 10 % recall over the whole census, a term list that quoted the licence it tested, and one genuinely new platform in four regions of searching
 
 **Seal `d5e8b62` (own commit, pushed before the first search) · controls 14/14 · 722 bodies at HTTP 200,

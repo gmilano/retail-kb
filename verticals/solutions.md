@@ -4156,3 +4156,93 @@ last live measurement; the next pass that touches this tier should re-run it rat
 pass read primary ones; for `open-mercato` the question pass 80 and pass 81 both nominated — enterprise
 packages against public pricing — **remains unpaid, and `open-mercato.com` is 403 at this session's proxy**
 (`82-P4`).
+
+## Pass 83 (2026-12-28) — the platform tier re-categorised from the TREE: one platform's wall is 8.6× bigger than published, one has a documented permissive path through it, and one's threshold finally has a number
+
+Every figure below comes from a **complete tree enumerated from a `codeload.github.com` tarball at
+`HEAD`**, not from a grant file and not from a pricing page (`twenty.com` and `open-mercato.com` are both
+HTTP 403 `connect_rejected` at this session's proxy — third pass).
+
+### 🔴 `crbnos/carbon` — RE-CATEGORISED: AGPL core with a 760-file commercial wall
+
+**Was published as:** *"gates enterprise code with a filename infix `.ee.`"* — correct, and **less than
+one eighth of the story.**
+
+Its `LICENSE` clause 2 declares **two** Enterprise surfaces:
+
+> *"The Enterprise files are (a) every file in the packages/ee directory, including its subdirectories,
+> and (b) every file anywhere in this repository whose file name contains '.ee.' … They are licensed only
+> under the Carbon Commercial License in packages/ee/LICENSE."*
+
+| Surface | Files |
+|---|---|
+| (a) `packages/ee/**` | **672** |
+| (b) basename contains `.ee.` | **88** |
+| **Union, deduped** | **760** |
+
+🔑 **The second grant exists and is readable**: `packages/ee/LICENSE`, **2,596 B**, *"Carbon Commercial
+License"*, clause 1 — *"Viewing and sharing. You may view and download the Enterprise files."* **A
+look-but-don't-run licence.** Cloning the repository is permitted; running those 760 files is not.
+
+🔴 **26 of the 760 carry no in-file marker at all** — `packages/ee/LICENSE` itself,
+`packages/ee/package.json`, five `AGENTS.md` and three `docs/*.md`. A header scanner sees **738**
+(`SPDX-License-Identifier: LicenseRef-Carbon-Commercial`); the clause binds **760**. **The gap is
+documentation and manifests — the files a developer reads first.**
+
+**Globant verdict:** usable as an AGPL core. ⚠️ The walled modules are
+`accounting/ui/IndirectRates/*` (10 files), `production/ui/MachineTime/*` (7) and
+`settings/ui/Approvals/*` (5) — **indirect-rate accounting, machine-time capture and approval routing**.
+If the engagement needs any of those, `carbon` is a paid platform, not an open one.
+
+### ✅ `twentyhq/twenty` — RE-CATEGORISED UPWARD: the first permissive build path this KB has found into an AGPL platform
+
+Published for two passes as *"gates enterprise code with an in-file comment `/* @license Enterprise */`"*.
+True — **1,009 source files** carry it, reproduced exactly this pass. But the grant has **two further
+clauses this KB never recorded**, and both help:
+
+1. 🟢 **An MIT tier.** Clause 2: six named packages are **MIT, not AGPLv3** — the toolkit and component
+   library. **Verified at the bytes:** `twenty-shared`, `twenty-ui`, `twenty-sdk`, `twenty-client-sdk`,
+   `create-twenty-app`, `twenty-cli` — **6 of 6** carry `"license": "MIT"` in `package.json` **and** a
+   `LICENSE` file at the package root. Plus everything under `packages/twenty-apps`.
+2. 🟢 **An AGPLv3 §7 Additional Permission — the "Twenty Application Exception."** It grants rights over
+   *"the published HTTP APIs (REST and GraphQL) and webhooks; the application manifest and configuration
+   formats; logic functions executed by the platform's function runtime; front components rendered by the
+   platform's component renderer; and the published Twenty SDKs."*
+
+🔑 **An application built against Twenty's interfaces is not pulled into the network copyleft.** Every
+prior pass of this KB priced `twenty` as an AGPL risk. **On the bytes it is the safest AGPL platform in
+this tier** — provided you build *against* it (MIT SDKs + §7 exception) rather than *inside* it.
+
+### 🔴 `pimcore/pimcore` — the Threshold is €5,000,000, group-aggregated, and decided at Pimcore's discretion
+
+`LICENSE.md:37` — the free tier is for organisations with *"total global revenue not exceeding €5 million
+(€5M) … annually"*, **and that test aggregates** *"any … company group whose total combined revenue
+exceeds the Threshold."* Fees are chargeable *"retroactively from the date on which Customer exceeded"*,
+and `LICENSE.md:41` excludes *"legal recourse … with regard to such decision of Pimcore."*
+
+**Exactly one licence-bearing file exists in the whole 3,293-path tree**, so the enumeration is complete —
+there is no second grant and no pricing annex to find. **`82-G1` is closed.**
+
+**Globant verdict changes from *"agree a Threshold in writing"* to *"assume paid."*** €5M group revenue is
+below the floor of almost any retail engagement.
+
+### 🟢 `vendurehq/vendure` — the duplicate is retired, and the premise was wrong
+
+Pass 82 nomination (6) asked which of `vendure-ecommerce/vendure` and `vendurehq/vendure` is *"the stale
+mirror."* **Measured:** both slugs serve tarballs that are **md5-identical**
+(`7e1aaf46b4c3a5778e6423d37f391122`, 48,034,982 B, 7,349 paths each), at HTTP 200, with **no redirect
+visible to this session**, and `search/repositories` returns **`vendurehq/vendure`** (8,671★, pushed
+2026-12-27) as the canonical name.
+
+**There is no stale mirror. It is one repository under an old owner spelling**, and the
+"byte-identical grants under two owners" pass 82 flagged as suspicious was the same grant seen twice.
+⚠️ **Bound (`83-D2`):** the tarball-root test **cannot** distinguish owners when the repository *name* is
+shared — both roots read `vendure-HEAD`. The disambiguation came from `search/repositories`, not from the
+tree.
+
+### 🟢 Permissive and clean at the bytes this pass
+
+- **`openlup/openlup`** — Apache-2.0, **11,400 B**, tail read by hand: canonical close, **no appended
+  terms**. Commerce engine covering checkout, subscriptions, **renewals**, payments and tax.
+- **`AgenteLabs/flashy-ledger`** — Apache-2.0, **11,345 B**, canonical close, no appended terms.
+- **`A-Comm-Tech/a-comm-evidence-protocol`** — Apache-2.0, **11,357 B**, canonical close, no appended terms.

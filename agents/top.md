@@ -6100,3 +6100,49 @@ every null verdict in this KB.
   retailer it is not.
 
 **Full clause table, all 19 repositories: `intel/trends.md` pass 82 §4.**
+
+## Pass 83 (2026-12-28) — the agent tier read against the gated surface of the platforms it imports from
+
+**Every row verified at the bytes this pass** (`verify_rows.sh` → `verified_rows.tsv`): licence body
+fetched from `raw.githubusercontent.com` on the **real default ref resolved by `codeload.github.com`**,
+status read from the **last** `HTTP/` line (`181-R1`), byte length recorded, first clause title read from
+the body. **No row below rests on a badge, and no row is a header or an example.**
+
+| Agent | Repo | Licence (read) | Bytes | ★ | Pushed | Region placed | Note |
+|---|---|---|---|---|---|---|---|
+| Retail shopping assistant | `NVIDIA-AI-Blueprints/retail-shopping-assistant` | Apache-2.0 | 11,431 | 117 | 2026-12-11 | North America | Sibling blueprint to the ACP/UCP checkout one this KB already recommends |
+| 1C OData MCP | `evilbruce666/1c-odata-mcp` | MIT | 1,069 | 77 | 2026-12-26 | EMEA | Agent access to **1C** Accounting 3.0 / UT 11 / Retail — the only 1C-estate agent this KB holds |
+| A-Comm Evidence Protocol | `A-Comm-Tech/a-comm-evidence-protocol` | Apache-2.0 | 11,357 | 15 | 2026-12-28 | Global | What an agent can later **prove** about a transaction |
+| Agent OS Protocol | `ronnikc/agent-os-protocol` | Apache-2.0 | 11,339 | 12 | 2026-12-28 | Global | Protocol tier |
+| Flashy Ledger | `AgenteLabs/flashy-ledger` | Apache-2.0 | 11,345 | 9 | 2026-12-28 | Global | 🆕 0 prior mentions. Append-only, hash-chained, **integer minor units**, idempotent |
+| SELLABLE | `HarshDubey23/SELLABLE` | MIT | 1,078 | 6 | 2026-12-28 | Global | **Conformance**: can an agent actually buy from your store? |
+| Yango Tech Retail MCP | `A1-x-Tech/mcp-yango-retail` | MIT | 1,066 | 0 | 2026-12-10 | EMEA | Stores, catalogue, prices, stock, orders |
+| DukaanMitra MitraOS | `dukaanmitra-ai/Dukaanmitra-MitraOS` | MIT | 1,085 | 0 | 2026-12-12 | APAC | 🆕 0 prior mentions. AI business-management OS for **Indian SMB merchants** |
+
+**Eight rows. 8 of 8 HTTP 200. 2 new to this KB, 6 re-verified.** The six were already held and are **not**
+reported as discoveries — the agent tier for retail is, by this KB's own measurement, **saturated at the
+discovery layer** and the work that pays is verification, not search (§11 of `intel/trends.md` this pass).
+
+### 🔴 The licence warning this tier now carries
+
+An agent that imports from the three platforms this KB recommends most can cross a **paid** boundary with
+every grant file reading clean, because each platform marks the boundary in a different dialect:
+
+- **`crbnos/carbon`** — **760 files** are commercial, declared as `packages/ee/**` **(672)** ∪ basenames
+  containing `.ee.` **(88)**, under a second grant at `packages/ee/LICENSE` (2,596 B) that permits
+  *viewing and downloading* only. 🔴 The gated set includes `modules/accounting/ui/IndirectRates/*` (10),
+  `modules/production/ui/MachineTime/*` (7) and `modules/settings/ui/Approvals/*` (5) — **the exact
+  modules a retail-operations agent reaches for.**
+- **`twentyhq/twenty`** — **1,009 source files** carry `/* @license Enterprise */`. But clause 2 of its
+  grant also puts **six named packages under MIT** (verified: `twenty-shared`, `twenty-ui`, `twenty-sdk`,
+  `twenty-client-sdk`, `create-twenty-app`, `twenty-cli` — all six carry `"license": "MIT"` **and** a
+  `LICENSE` at the package root) plus `packages/twenty-apps`. ✅ **And its AGPLv3 §7 "Twenty Application
+  Exception" grants rights over the published REST/GraphQL APIs, webhooks, app manifests, logic functions,
+  front components and SDKs** — so an application built *against* Twenty is not pulled into the network
+  clause. **This is the first permissive agent-build path this KB has found into an AGPL platform.**
+- **`pimcore/pimcore`** — the boundary is not a file. It is **€5,000,000 of total global annual revenue**
+  (`LICENSE.md:37`, read this pass), group-aggregated across subsidiaries and affiliates, self-certified,
+  auditable, with fees chargeable **retroactively to the date of exceedance** and *"legal recourse
+  excluded"* as to whether it was exceeded.
+
+**Full measurement, both trees, all four markers: `intel/trends.md` pass 83 §§1–4.**

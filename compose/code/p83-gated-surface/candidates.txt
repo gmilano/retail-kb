@@ -1,0 +1,10 @@
+AgenteLabs/flashy-ledger
+dukaanmitra-ai/Dukaanmitra-MitraOS
+openlup/openlup
+A-Comm-Tech/a-comm-evidence-protocol
+ronnikc/agent-os-protocol
+HarshDubey23/SELLABLE
+evilbruce666/1c-odata-mcp
+A1-x-Tech/mcp-yango-retail
+NVIDIA-AI-Blueprints/retail-shopping-assistant
+JiRaska/open-bank-oss

@@ -39,3 +39,21 @@ instruments, they write different files, and `83-P2` is sealed on the claim that
 `src/.ee/handler.ts` — the last because `.ee.` appears in the **path** but not in the basename.
 A regex, or a match against the whole path, fails that one; this KB has shipped exactly that
 class of error four times (`64`'s newline detector, `75`'s title regex, `82-D2`, `187-D4`).
+
+## What is committed as evidence, and what was trimmed
+
+Committed: every marker list and the reconciliation inputs —
+`trees/crbnos__carbon.files` (the full 13,874-path tree), `.ee_hits` (88),
+`.gated_union` (760), `carbon.spdx_hits` (738), `trees/twentyhq__twenty.content_hits` (1,010,
+`LICENSE` first), `trees/pimcore__pimcore.files` and `trees/pimcore.licfiles` (one entry),
+`ident_results.tsv`, `verified_rows.tsv` and `gated.summary`.
+
+**Trimmed:** `trees/twentyhq__twenty.files`, the 5.9 MB / 64,733-path dump. Its two derived figures
+(**0** basename hits, **53,146** files) are recorded in `gated.summary`, and the file regenerates
+byte-for-byte with `./fetch_trees.sh twentyhq/twenty HEAD`. Tarballs are excluded by `.gitignore`
+(198 MB + 43 MB + 7 MB).
+
+🔴 **Known fixture gap (`83-D1`, nomination (1) for pass 84):** every control fixture here is **source
+code**. A licence file and a CI check are missing from the corpus, which is exactly why these controls
+passed a content marker that counts its own grant and its own enforcement code. **Add them before
+reusing `content_marker.sh` on anything.**

@@ -7760,3 +7760,61 @@ for any row**. It reported `diff=0`. **Recomputed properly from the files: 722 o
 changed.** The figure was right; the instrument that produced it was broken, and **only hand-reading a
 single row revealed it.** Any future claim in this file of the form *"N of N unchanged since the census"*
 must be produced by `identity_check.py`, which hashes the files, and never by a shell pipeline's column.
+
+## Pass 83 (2026-12-28) — the foundation layer measured from the TREE: one recommendation's gated surface is 8.6× what this KB published, and one has a permissive build path nobody had read
+
+Channel: **`codeload.github.com` tarballs** (`tar.gz/HEAD`, which resolves the real default ref), mandated
+by pass 82 §15 because `gh api repos/{slug}` is **HTTP 403** in this session. Three trees fetched at
+HTTP 200: `crbnos/carbon` (42,951,466 B, 13,874 paths), `twentyhq/twenty` (198,890,702 B, 64,733 paths),
+`pimcore/pimcore` (7,499,373 B, 3,293 paths). **8 of 8 controls pass before any measurement.**
+
+| Layer | Repo | Licence at the grant | 🔴 Licence at the TREE | Bytes of grant | Verdict for a Globant build |
+|---|---|---|---|---|---|
+| Manufacturing/ERP | `crbnos/carbon` | AGPL-3.0 only | **760 files commercial** — `packages/ee/**` (672) ∪ basename `.ee.` (88); second grant `packages/ee/LICENSE` (2,596 B) is **view-and-download only** | 35,147 + 2,596 | ⚠️ **Core only.** Accounting indirect rates, machine time and approvals are *all* behind the wall |
+| CRM/platform | `twentyhq/twenty` | AGPL-3.0 | **1,009 files commercial** (`/* @license Enterprise */`); **6 packages MIT**; **AGPLv3 §7 Application Exception** over APIs, webhooks, manifests, SDKs | — | ✅ **Build an application against it.** The §7 exception and the MIT SDK tier are a clean path |
+| PIM/DXP | `pimcore/pimcore` | open core | Boundary is **€5M total global annual revenue**, not a file (`LICENSE.md:37`) | 1 licence file in the whole tree | 🔴 **Assume paid.** €5M group-aggregated excludes essentially every retail client Globant engages |
+| Commerce engine | `openlup/openlup` | Apache-2.0, **11,400 B, no appended terms** | clean | 11,400 | ✅ Permissive. Covers checkout, subscriptions, **renewals**, payments, tax |
+| Settlement primitive | `AgenteLabs/flashy-ledger` | Apache-2.0, **11,345 B, no appended terms** | clean | 11,345 | ✅ 🆕 0 prior mentions. Append-only hash-chained ledger, integer minor units |
+| Evidence/protocol | `A-Comm-Tech/a-comm-evidence-protocol` | Apache-2.0, **11,357 B, no appended terms** | clean | 11,357 | ✅ Fourth Apache-2.0 protocol in this plane (ACP, UCP, AEP, Agent OS) |
+
+**Six rows, all fetched HTTP 200 this pass.** Two are new to this KB (`flashy-ledger`,
+and `openlup` is re-verified rather than new at 7 prior mentions).
+
+### 🟢 `82-G1` CLOSED — pimcore's Threshold has a number, and it was in the file pass 82 read
+
+Pass 82 published *"`pimcore`'s revenue Threshold is named and **never valued** in its own licence"* and
+called it *"the single most client-dangerous fact in §4."* **Enumerating every licence-bearing file in the
+tree** — there is exactly **one**, `LICENSE.md`, so there is no second grant to hunt — and reading the
+sentence the word sits in:
+
+> *"An organization with total global revenue not exceeding €5 million (€5M) or equivalent amount in other
+> currency annually ("**Threshold**") may qualify for a free license for Production Use of the Open Core
+> Software, provided such organization is not a part, subsidiary, affiliate, or shell company to another
+> organization, entity, or company group whose total combined revenue exceeds the Threshold. … Pimcore is
+> entitled to charge license fees retroactively from the date on which Customer exceeded the Threshold."*
+> — `pimcore/pimcore:LICENSE.md:37`
+
+And `LICENSE.md:41`: *"Pimcore shall decide at its own reasonable discretion whether (a) the Threshold is
+exceeded … Legal recourse is excluded with regard to such decision of Pimcore."*
+
+🔴 **The recommendation changes.** Pass 82 wrote *"only with the Threshold agreed in writing — unbounded
+until you ask."* The truth is narrower and worse: **the Threshold is known, it is €5M group-aggregated, and
+essentially every retail client Globant engages is over it.** `pimcore` is a **paid** platform for this
+industry; the free tier is for the client's pilot, not the client's business.
+
+### 🔴 `83-D3` — a foundation row this file must not grow
+
+`JiRaska/open-bank-oss` (Apache-2.0, 11,351 B, 49★, 70+ Kotlin/Quarkus microservices, double-entry ledger,
+PSD2) surfaced in this pass's sweep with **0 prior mentions** and is **off-plane**: it is retail *banking*.
+It is recorded in `repos/trending.md` so a later pass does not rediscover it as a retail-commerce
+foundation. **An informed exclusion is worth more than a padded table** — and this file's minimum of five
+rows is met at six **without** it.
+
+### 🔬 A negative result that holds, on a fresh sample
+
+Pass 81 retired the byte count as a licence identity and pass 82 refuted length-excess as a carve-out
+detector. **This pass re-tested it on six Apache-2.0 grants fetched today: lengths 11,339 / 11,345 /
+11,351 / 11,357 / 11,400 / 11,431 — a spread of 92 B around canonical 11,358 — and the tail of every one
+of the three longest was read by hand: all three close with the canonical `limitations under the License.`
+and carry NO appended terms.** The variance is the appendix fill-in. **Six for six, the length told you
+nothing.** Third consecutive pass to reproduce this.

@@ -10,6 +10,49 @@ updated: 2026-12-28
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
 
+
+## 2026-12-28 (pass 83) — the gated surface measured: two platforms, three marker dialects, and a detector that counts the licence that defines it
+
+> **Every row below was verified at the bytes this pass**: the licence body was fetched from
+> `raw.githubusercontent.com` on the **real default ref resolved by `codeload.github.com`** (not a guessed
+> `main`), its status read from the **last** `HTTP/` line (`181-R1`), its byte length recorded, and its
+> first clause title read from the body — never from a badge. `verify_rows.sh` and `verified_rows.tsv`
+> in `compose/code/p83-gated-surface/` reproduce the table.
+
+| Agent / tool | Licence (read) | Bytes | ★ | Pushed | What it does |
+|---|---|---|---|---|---|
+| [NVIDIA-AI-Blueprints/retail-shopping-assistant](https://github.com/NVIDIA-AI-Blueprints/retail-shopping-assistant) | Apache-2.0 | 11,431 | 117 | 2026-12-11 | NVIDIA blueprint for a retail shopping assistant; the sibling of the ACP/UCP checkout blueprint this KB already recommends |
+| [evilbruce666/1c-odata-mcp](https://github.com/evilbruce666/1c-odata-mcp) | MIT | 1,069 | 77 | 2026-12-26 | MCP server over **1C** via OData — Accounting 3.0, UT 11, Retail. The only agent tier this KB holds for the **1C** estate |
+| [A-Comm-Tech/a-comm-evidence-protocol](https://github.com/A-Comm-Tech/a-comm-evidence-protocol) | Apache-2.0 | 11,357 | 15 | 2026-12-28 | A-Comm Evidence Protocol (AEP) — an evidence standard for agentic commerce: what an agent can later prove about a transaction |
+| [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol) | Apache-2.0 | 11,339 | 12 | 2026-12-28 | Agent OS Protocol |
+| [AgenteLabs/flashy-ledger](https://github.com/AgenteLabs/flashy-ledger) | Apache-2.0 | 11,345 | 9 | 2026-12-28 | 🆕 **0 prior mentions in this KB.** Append-only, hash-chained ledger in **integer minor units**, idempotent — the settlement layer an agent's order needs |
+| [HarshDubey23/SELLABLE](https://github.com/HarshDubey23/SELLABLE) | MIT | 1,078 | 6 | 2026-12-28 | Tests whether an AI agent can actually buy from your store, and tests shopping agents against it — a **conformance** tool, the tier `73-G8` has wanted for ten passes |
+| [A1-x-Tech/mcp-yango-retail](https://github.com/A1-x-Tech/mcp-yango-retail) | MIT | 1,066 | 0 | 2026-12-10 | MCP server for Yango Tech Retail: stores, catalogue, prices, stock, orders from an agent |
+| [dukaanmitra-ai/Dukaanmitra-MitraOS](https://github.com/dukaanmitra-ai/Dukaanmitra-MitraOS) | MIT | 1,085 | 0 | 2026-12-12 | 🆕 **0 prior mentions.** AI business-management OS for **Indian SMB merchants** — an APAC-placed agent tier, which this KB has almost none of |
+
+**Eight rows, 8 of 8 fetched HTTP 200 this pass, 8 of 8 licence titles read from the body.** Two are new to
+this KB (`flashy-ledger`, `Dukaanmitra-MitraOS`); the other six were already held and are **re-verified**,
+not re-counted as discoveries.
+
+### 🔑 What this pass actually establishes about the agents above
+
+**The licence file is not where a platform's commercial boundary lives, and the three platforms this KB
+recommends most use three different dialects to mark it** — so an agent that imports from any of them can
+cross a paid boundary with every grant file reading clean:
+
+| Platform | Dialect | Files in the gated surface | What a grant reader sees |
+|---|---|---|---|
+| `crbnos/carbon` | `packages/ee/**` **and** basename infix `.ee.` **and** `SPDX-License-Identifier: LicenseRef-Carbon-Commercial` | **760** (672 + 88, deduped) | AGPL-3.0 |
+| `twentyhq/twenty` | `/* @license Enterprise */` comment | **1,009** | AGPL-3.0 |
+| `pimcore/pimcore` | revenue Threshold in the grant prose | n/a — the boundary is **your revenue**, not a file | open core |
+
+🔴 **An agent built on `carbon`'s ERP modules is the live risk.** The 88 `.ee.` files this pass counted
+include `apps/erp/app/modules/accounting/ui/IndirectRates/*` (10 files), `.../production/ui/MachineTime/*`
+(7) and `.../settings/ui/Approvals/*` (5) — **indirect-rate accounting, machine-time capture and approval
+routing are all commercial-only**, and they are precisely the modules a retail-operations agent wants.
+
+---
+
 ## 2026-12-28 — pass 82: the agent tier re-verified at the bytes, two unlicensed "awesome" lists struck, and a carve-out that exists on one branch and not another
 
 **Seal `d5e8b62` (own commit, pushed before the first search) · controls 14/14 · 722 bodies at HTTP 200,

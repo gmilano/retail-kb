@@ -1,0 +1,39 @@
+pass                83
+measured            2026-12-28
+channel             codeload.github.com tar.gz/HEAD  (gh api repos/{slug} = 403)
+controls            8 PASS / 0 FAIL  (before any measurement)
+
+crbnos/carbon       tarball 42951466 B   paths 13874   files 12776   root carbon-HEAD
+  surface_a_packages_ee_files          672
+  surface_b_basename_ee_files           88    <-- 83-P1, bar was >=40  => HIT
+  declared_union_files                 760
+  marker_spdx_licenseref_files         738
+  declared_not_marked                   26
+  marked_not_declared                    4    <-- the CI checks that ENFORCE the marker
+  second_grant  packages/ee/LICENSE   2596 B  "Carbon Commercial License" (view+download only)
+  marker_content_at_license_enterprise   0    <-- disjoint from twenty
+
+twentyhq/twenty     tarball 198890702 B  paths 64733   files 53146   root twenty-HEAD
+  surface_b_basename_ee_files            0    <-- disjoint from carbon
+  marker_content_raw_hits             1010
+  minus LICENSE (quotes its own marker)  1    <-- 83-D1
+  marker_content_source_files         1009    == the figure this KB already published
+  mit_packages_verified                  6 of 6 (package.json license + package-root LICENSE)
+  agplv3_section7_application_exception  present
+
+pimcore/pimcore     tarball 7499373 B    paths 3293    root pimcore-HEAD
+  licence_bearing_files_enumerated       1    (LICENSE.md)
+  threshold_value                   EUR 5,000,000 total global annual revenue (LICENSE.md:37)
+  group_aggregated                     yes
+  retroactive_fees                     yes
+  legal_recourse                   excluded   (LICENSE.md:41)
+
+identity probes (codeload tar.gz/HEAD)
+  deforestation/land-use                404  <-- 83-P4 HIT: never a repository
+  other 3 no-grant slugs                200
+  both awesome-agentic-commerce lists   200
+  vendure-ecommerce/vendure             200  md5 7e1aaf46b4c3a5778e6423d37f391122
+  vendurehq/vendure                     200  md5 7e1aaf46b4c3a5778e6423d37f391122  <-- SAME repo
+  canonical (search/repositories)   vendurehq/vendure  8671 stars
+
+verified_rows.tsv   10 candidate rows, 10 of 10 HTTP 200, titles read from the body

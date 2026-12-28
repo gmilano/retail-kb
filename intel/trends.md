@@ -18348,3 +18348,340 @@ bundles BSD notices; a stratum's rate projected onto rows the instrument cannot 
 as an identifier for a grant; `github.com/{slug}`'s status as an existence test; a `read` over more fields
 than it has variables; a string count as a guard rail on a defect of role; and a nomination's cardinality
 used as a denominator. **Noise series #427.**
+
+## Added 2026-12-28 (pass 83) — the gated surface counted at last: a nomination that measured one of the two surfaces its own quoted clause declared, two detectors with zero overlap, and a €5M threshold that was in the file the pass before called unvalued
+
+> **Plane:** the licence boundary that lives in the **source tree**, which no grant reader can see.
+> **Channel:** `codeload.github.com` tarballs at `tar.gz/HEAD`, mandated by pass 82 §15 and used because
+> `gh api repos/{slug}` is HTTP 403 in this session. **Three trees at HTTP 200:** `crbnos/carbon`
+> (42,951,466 B, 13,874 paths), `twentyhq/twenty` (198,890,702 B, 64,733 paths), `pimcore/pimcore`
+> (7,499,373 B, 3,293 paths). **Controls: 8 of 8 PASS before any measurement.** Instruments:
+> `compose/code/p83-gated-surface/`, committed in the seal commit `b84975f` and pushed before the first
+> research search of this pass.
+
+### 1. `83-P1` HIT at 2.2× — and the sealed probe measured ONE of the TWO surfaces its own quoted clause declares
+
+**[measured, unit = files; denominator = the tree of `crbnos/carbon` at `HEAD`, 12,776 files of 13,874
+paths, enumerated from a tarball]**
+
+The bar, transcribed verbatim from pass 82 §15 so it could not be moved: *"in `crbnos/carbon`, the count of
+files whose basename contains `.ee.` is **at least 40**."* Falsifier: 39 or fewer. **Measured: 88 files.
+`83-P1` HIT**, at 2.2× the bar.
+
+🔑 **And the HIT is the least interesting thing in this section.** `carbon`'s `LICENSE` clause 2 — **quoted
+in full by pass 82 itself** — declares **two** Enterprise surfaces:
+
+> *"The Enterprise files are (a) every file in the packages/ee directory, including its subdirectories, and
+> (b) every file anywhere in this repository whose file name contains '.ee.' (for example,
+> 'ApprovalRuleForm.ee.tsx')."*
+
+| Surface | Files |
+|---|---|
+| (a) `packages/ee/**` | **672** |
+| (b) basename contains `.ee.` | **88** |
+| **Union, deduped** | **760** |
+
+**The nomination named surface (b) and ignored surface (a), from a clause it had already read.** 88 against
+a real 760: the probe set, declared a full pass in advance precisely so it could not be gamed,
+**under-measured the thing it was written to measure by 8.6×.**
+
+**A bar can be sealed, transcribed verbatim, met at 2.2×, and still measure the wrong half of its own
+clause.** The protection a sealed bar provides is against *moving* the bar, not against *mis-specifying*
+it — and no amount of seal discipline substitutes for reading the clause to the end. **Noise series #428.**
+
+### 2. `83-P2` REFUTED on its letter, by the strongest possible version of the thing it claimed
+
+**[measured, unit = files; denominator = the single tree of `twentyhq/twenty` at `HEAD`, 53,146 files of
+64,733 paths — both counts taken over the SAME tree, so there is no stratum effect (`P78-5`)]**
+
+The bar: the two gating markers' counts in `twentyhq/twenty` **differ by more than 10×**. The falsifier,
+as sealed, included the degenerate case in as many words: *"a ratio is undefined — either count zero —
+scores REFUTED, not NOT RUN."*
+
+**Measured: basename `.ee.` = 0 files. Content `@license Enterprise` = 1,009 source files.** The ratio is
+undefined. **`83-P2` REFUTED, exactly as its own falsifier instructed.**
+
+🔑 **The refutation is the finding.** Across both trees:
+
+| Repository | basename `.ee.` | content `@license Enterprise` |
+|---|---|---|
+| `crbnos/carbon` | **88** | **0** |
+| `twentyhq/twenty` | **0** | **1,009** |
+
+**The two detectors are perfectly disjoint.** Each platform is gated exclusively by one marker and has
+**literally zero** of the other. A scanner built on either marker alone **returns a clean zero on the other
+platform** — and a clean zero is indistinguishable from "no carve-out."
+
+This is `82-P5` reproduced in form: a bar written to protect a finding **forbade the best version of that
+finding**. The zero case was written into the falsifier to stop a failed measurement being scored as a
+win; it caught a measurement that succeeded completely. => **`Pattern P83-1`. Noise series #429.**
+
+### 3. 🔴 `83-D1` — the content marker counts its own governance, and the KB's published figure was the correct one
+
+**[measured, unit = files; denominator = the 1,010 marker-B hits in `twentyhq/twenty` and the 742 in
+`crbnos/carbon`, both enumerated]**
+
+Marker B returned **1,010** for `twenty`, while this KB publishes **1,009**. The extra hit is **`LICENSE`
+itself**, at line 4:
+
+> *"Certain files are licensed under a commercial license. These files are clearly marked with the
+> following comment at the top of the file: /* @license Enterprise */"*
+
+**The grant quotes the marker it defines, so a content grep counts the grant as a gated file.**
+1,010 − 1 = **1,009 source files**, reconciling **exactly** with the published figure. **This KB's number
+was right and this pass's naive count was the wrong one.**
+
+🔴 **And it happens again on the other side.** Of the 742 `LicenseRef-Carbon-Commercial` string hits in
+`carbon`, **4 are not gated files at all** — they are **the machinery that enforces the marker**:
+`ci/checks/src/conformance/licensing/spdx-license-header.ts`, `ci/checks/src/license-headers.ts`,
+`ci/checks/src/sources/license-files.test.ts` and `.claude/rules/coding-conventions.md`.
+
+**A content marker counts its own governance in three places: the grant that defines it, the CI check that
+enforces it, and the convention doc that documents it.** This is `82-D2` — *"a term list that quotes the
+licence it tests"* — **reproduced in the inverse direction one pass later, by a pass whose own seal lists
+that exact token as unusable.** The 8 controls did not catch it because **no control fixture contained a
+licence file or a CI check**: every fixture was source code, which is the population the instrument was
+imagined against rather than the population it was run against. => **`Pattern P83-2`. Noise series #430.**
+
+### 4. A THIRD marker dialect, a SECOND grant, and 26 commercial files that no header scanner can see
+
+**[measured, unit = files; denominators = the 760-file declared union and the 738-file marked set, both
+committed as sorted path lists and differenced with `comm`]**
+
+`carbon` does not use `@license Enterprise` at all. Its Enterprise files open with:
+
+```
+// SPDX-License-Identifier: LicenseRef-Carbon-Commercial
+// Carbon Enterprise file, licensed only under the Carbon Commercial License
+// (packages/ee/LICENSE). Not AGPL. …
+```
+
+🔑 **The second grant is real and reachable**: `packages/ee/LICENSE`, **2,596 B**, *"Carbon Commercial
+License"*, which repeats the two-surface definition and whose clause 1 reads *"Viewing and sharing. You may
+view and download the Enterprise files."* **A look-but-don't-run grant** — cloning is permitted, running is
+not. This is precisely the second grant file pass 80's enumeration was built to find and did not find,
+because pass 80 enumerated **root-level** spellings.
+
+Reconciling the declared surface against the marked set:
+
+| | Files | What they are |
+|---|---|---|
+| Declared **and** marked | 734 | source files, as designed |
+| 🔴 **Declared, NOT marked** | **26** | `packages/ee/LICENSE`, `packages/ee/package.json`, five `AGENTS.md`, three `docs/*.md`, and more |
+| 🔴 **Marked, NOT declared** | **4** | the CI checks and convention doc that *enforce* the marker (§3) |
+
+**A header-based scanner sees 738 and the clause binds 760.** The 26 it misses are documentation and
+manifests — **the files a developer opens first**, and the ones most likely to be copied into a proposal.
+**Noise series #431.**
+
+### 5. `twentyhq/twenty` is TRI-licensed, and the third tier is the first permissive path this KB has found INTO an AGPL platform
+
+**[measured, unit = packages; denominator = the 6 packages clause 2 names, each checked for BOTH a
+`package.json` `license` field AND a `LICENSE` file at the package root]**
+
+Two passes of this KB priced `twenty` as *"AGPL with a commercial carve-out."* Reading its grant to the end
+produces **two clauses nobody here had recorded, and both are favourable**:
+
+1. 🟢 **An MIT tier.** Clause 2 puts six named packages under MIT instead of AGPLv3. **Verified 6 of 6:**
+   `twenty-shared`, `twenty-ui`, `twenty-sdk`, `twenty-client-sdk`, `create-twenty-app`, `twenty-cli` —
+   each carries `"license": "MIT"` **and** a `LICENSE` at its package root. Plus all of
+   `packages/twenty-apps`.
+2. 🟢 **An AGPLv3 §7 Additional Permission, the "Twenty Application Exception,"** over *"the published HTTP
+   APIs (REST and GraphQL) and webhooks; the application manifest and configuration formats …; logic
+   functions executed by the platform's function runtime; front components rendered by the platform's
+   component renderer; and the published Twenty SDKs."*
+
+🔑 **An application built *against* Twenty's interfaces is not pulled into the network clause.** On the
+bytes, `twenty` is the **safest** AGPL platform in this tier, not the riskiest — provided you build against
+it rather than inside it. **Every prior pass of this KB had the sign of this wrong**, because every prior
+pass read the carve-out clause and stopped. => **`Pattern P83-3`. Noise series #432.**
+
+### 6. `83-P3` REFUTED — and `82-G1` closes with it: the Threshold is €5,000,000
+
+**[measured, unit = numeric values; denominator = every licence-bearing file in `pimcore/pimcore`'s tree,
+**enumerated** from the 3,293-path tarball rather than probed at a spelling list — the enumeration returns
+exactly **one** file, `LICENSE.md`, so the search is complete]**
+
+The bar: pimcore's licence files state **no numeric value** for the Threshold. Falsifier: a number is
+found. **A number is found. `83-P3` REFUTED.**
+
+> *"An organization with total global revenue not exceeding **€5 million (€5M)** or equivalent amount in
+> other currency annually ("**Threshold**") may qualify for a free license for Production Use … provided
+> such organization is not a part, subsidiary, affiliate, or shell company to another organization,
+> entity, or company group whose **total combined revenue** exceeds the Threshold. … Pimcore is entitled
+> to charge license fees **retroactively from the date on which Customer exceeded the Threshold**."*
+> — `pimcore/pimcore:LICENSE.md:37`
+
+And `LICENSE.md:41`: *"Pimcore shall decide at its own reasonable discretion whether (a) the Threshold is
+exceeded … **Legal recourse is excluded** with regard to such decision of Pimcore."*
+
+🔴 **Pass 82 published that this Threshold is *"named and never valued"* and called it the single most
+client-dangerous fact in its §4. The value was in the same file pass 82 read.** `Pattern P82-7` told this
+KB to look in the grant before the pricing page; pass 82 looked in the grant, **found the word, and did not
+read the sentence it was in.** => **`Pattern P83-4`.**
+
+**The recommendation changes from *"agree a Threshold in writing"* to *"assume paid."*** €5M of
+group-aggregated global revenue sits below the floor of almost any retail engagement Globant takes.
+**Noise series #433.**
+
+### 7. `83-P4` HIT — one of the four "no grant file" slugs was never a repository
+
+**[measured, unit = slugs; denominator = the four slugs named in `p82-census-carveout/noassert_probe.tsv`
+BY REF, each probed at `codeload.github.com/{slug}/tar.gz/HEAD`]**
+
+The bar: **at least 1** does not resolve to a repository at all. **Measured: 1 of 4.**
+
+| Slug | Status | Tarball root | Paths |
+|---|---|---|---|
+| `StephenKox/alcohol-licensing-insights-victoria` | 200 | `alcohol-licensing-insights-victoria-HEAD` | 7 |
+| `aghfatehi/laravel-zatca` | 200 | `laravel-zatca-HEAD` | 80 |
+| 🔴 **`deforestation/land-use`** | **404 Not Found** | **NONE** | **0** |
+| `williamlai2/liquor_licences` | 200 | `liquor_licences-HEAD` | 3 |
+
+**`83-P4` HIT.** `82-D5` is confirmed on the bytes: a **slug-shaped string extracted by a regex over
+prose** was carried into a published table and given a licence verdict. Pass 82 declared the suspicion and
+recorded that its bar held at 3 without it — **that disclosure is why this costs a correction and not a
+retraction.**
+
+Also probed, and both resolve: `damoahdominic/awesome-agentic-commerce` (200, 7 paths) and
+`MentionNetwork/awesome-agentic-commerce` (200, 39 paths) — so **their "no grant file at 10 spellings"
+verdicts stand**, now with existence established on a channel that can tell absence of a file from absence
+of a repository. ⚠️ `github.com/{slug}` remains 403 for **every** slug and is still not an existence test
+(`82-D4`). **Noise series #434.**
+
+### 8. The `vendure` duplicate is retired, and its premise was false
+
+**[measured, unit = bytes and md5; denominator = the two slugs, each fetched once at `tar.gz/HEAD`]**
+
+Pass 82 nomination (6) asked which of `vendure-ecommerce/vendure` and `vendurehq/vendure` is *"the stale
+mirror."* Both return **HTTP 200**, **48,034,982 B**, **7,349 paths**, and the **same md5**
+`7e1aaf46b4c3a5778e6423d37f391122`. `search/repositories` returns **`vendurehq/vendure`** (8,671★,
+`NOASSERTION`, pushed 2026-12-27) as the canonical name.
+
+**There is no stale mirror. One repository is served under an old owner spelling**, and the
+"byte-identical grants under two owners" that pass 82 flagged as a duplication defect was **the same grant
+seen twice**. The nomination was well-formed and its premise was wrong; **retiring it costs two HTTP
+requests and it sat open for a pass.**
+
+⚠️ **`83-D2`, a bound on this pass's own instrument:** the tarball-root test **cannot** disambiguate owners
+when the repository *name* is shared — both roots read `vendure-HEAD`, because the root is built from the
+repository name, not the owner. The answer came from `search/repositories`. **An identity test that reads
+only the name cannot resolve a question about the owner** — which is `Pattern P81-2` (*"a repository's name
+is not its identity; the owner is part of the identity"*) reproduced inside the instrument written after it.
+**Noise series #435.**
+
+### 9. The length band is still not a licence family — third consecutive refutation, fresh sample
+
+**[measured, unit = bytes; denominator = the 6 Apache-2.0 grants this pass fetched, named in
+`verified_rows.tsv`]**
+
+Lengths: **11,339 / 11,345 / 11,351 / 11,357 / 11,400 / 11,431** — a spread of **92 B** around canonical
+**11,358**. The tails of the three longest were read by hand: **all three close with the canonical
+`limitations under the License.` and carry ZERO appended terms.** The variance is the appendix fill-in.
+
+**Six for six, the byte count predicted nothing.** Pass 81 retired it as a licence identity, pass 82
+refuted length-excess as a carve-out detector, and a fresh sample reproduces both. ✅ **This is now a
+settled negative result and should stop being re-tested.** **Noise series #436.**
+
+### 10. `83-P5` HIT — the mandated regional sweep is saturating, measured against a RISING bar
+
+**[measured, unit = regions; denominator = the 4 mandated regions, each searched as
+`AI retail {region} 2026 adoption regulation players`, each named entity and figure then tested for prior
+occurrence across the 8 content files]**
+
+The bar: **at least 2** regions yield **no** 2026-dated finding absent from these files. Pass 82 measured
+3 of 4 against a bar of **1**; this pass raised the bar to **2** so the slot could not be already true
+(`74-D1`). **Measured: 3 of 4. `83-P5` HIT.**
+
+| Region | New placeable finding? | Prior occurrences of what the sweep named |
+|---|---|---|
+| North America | ❌ **none** | Great American AI Act **8**, Walmart Connect **36**, AI Action Plan **11**, BRG **6**, `6.43` **32**, `39.4` **40** |
+| EMEA | ✅ **one** | McKinsey *"Rewiring retail in Europe: The AI imperative"* — **0**; function-level EBITDA deltas — **0** |
+| APAC | ❌ **none** | two-thirds **63**, `38 %` **22**, `59 %` **7**, Lazada **33**, Grab **28**, IMDA **36**, Advanced Digital Solutions **7** |
+| LATAM | ❌ **none** | `42 %` **39**, FEMSA **3**, Retail Garage **20**, Euromonitor **13**, `23 %` **19**, `80 %` **33**, Adyen **71** |
+
+🔑 **The single new finding is a consultancy's function-level EBITDA estimate** — buying **1–2 %** of
+EBITDA, merchandising **2–4 %** — and ⚠️ **it is NOT verified at its primary source**: `www.mckinsey.com`
+**does not resolve** in this session (`ENOTFOUND`, not a 403), so the figure rests on a search snippet
+alone and is marked **single-sourced** wherever it appears in `intel/market.md`.
+
+**The sweep's yield per pass is now: pass 82 one new repository, pass 83 one unverified figure.** The
+instrument that paid this pass was, again, **a tree this KB fetched itself**: 760 + 1,009 licence facts
+from three tarballs, against the web sweep's one snippet. **Noise series #437.**
+
+### 11. Channels, and the rotation
+
+| Channel | Result | Note |
+|---|---|---|
+| `codeload.github.com/.../tar.gz/HEAD` | **200** ✅ | 11 tarballs, 3 of them complete trees; **resolves the real default ref**, which no other open channel here does |
+| `raw.githubusercontent.com` (`curl -s -D -`) | **200** ✅ | ~110 probes; `82-P3`'s retirement of the `curl -sI` limit holds |
+| `gh api search/repositories` | **open** ✅ | exit 0; **the only channel that resolved the `vendure` owner** |
+| `gh api repos/{slug}` | **403** 🔴 | `187-D3` / `82-D3` reproduced, on a repository that certainly exists |
+| `github.com/{slug}` (HTML) | **403** 🔴 | not an existence test (`82-D4`) |
+| `www.mckinsey.com`, non-GitHub hosts | **ENOTFOUND** 🔴 | **48th pass.** 🔑 And the failure mode is **DNS, not a 403** — a distinction 47 passes recorded as *"WebFetch unavailable"* without naming |
+
+🔴 **The rotation, for the fourth consecutive firing.** `gmilano/globant-kb:rotation.json` read
+`{"next": 5, "last_industry": "media", "last_updated": "2026-12-27"}` at the start of this pass — **after
+pass 82 printed a ✅ beside *"`rotation.json` is advanced by this pass."*** Passes 80, 81 and 82 are all
+invisible to the scheduler. **This pass sealed the debt as `83-P6` precisely because a claim this KB has
+made falsely three times is a prediction, not a chore.** **Noise series #438.**
+
+### 12. Declared defects and gaps of this pass
+
+**Defects.** **`83-D1`** the content marker counts its own governance — the grant that defines it, the CI
+checks that enforce it, the convention doc that documents it; **1,010 vs a true 1,009**, and **4 of 742**
+in `carbon`; the controls missed it because **no fixture contained a licence file or a CI check** (§3).
+**`83-D2`** the tarball-root identity test cannot disambiguate owners when the repository name is shared
+(§8). **`83-D3`** `JiRaska/open-bank-oss` is retail **banking** and was one sweep away from entering
+`repos/foundations.md` as a retail foundation; recorded as an exclusion instead (`repos/foundations.md`
+this pass). **`83-D4`** 🔴 **this pass's own seal misnamed the `83-P4` population** — §4 of
+`predictions_pass83.md` names the two `awesome-agentic-commerce` lists *"and the two further slugs `82-P2`
+resolved"*, but pass 82's four no-grant slugs are a **different, disjoint** set, enumerated in
+`noassert_probe.tsv`. All six were probed and the slot is scored on the four from that file; **the seal
+named a population it had not read, which is `72-D4` in a new costume.**
+
+**Gaps.** **`83-G1`** the 760-file figure is `carbon` at **one ref (`HEAD`)**; pass 82 proved a carve-out
+can exist on one branch and not another, and no second ref was enumerated. **`83-G2`** `twenty`'s §7
+Application Exception was **read, not analysed** — whether a Globant-built front component is inside or
+outside the permission is a legal question this KB cannot answer and should stop implying it can.
+**`83-G3`** the **26 declared-but-unmarked** files were counted, not classified by what they expose.
+**`83-G4`** the UCP conformance suite's **coverage**, `73-G8`, **11th pass unpaid** — and `SELLABLE`
+(MIT, verified this pass) is the first conformance-shaped tool this KB has held, so the gap now has a
+candidate instrument. **`83-G5`** Brazil's urgency regime of 16 Dec 2026, **single-sourced for a 6th
+pass**. **`83-G6`** the McKinsey EBITDA figures are single-sourced from a search snippet with the primary
+host unreachable (§10). **Noise series #439.**
+
+### 13. 📌 Nomination for pass 84 — with the measurement attached, the UNIT stated and the instrument named
+
+🥇🥇 **ENUMERATE THE GATED SURFACE ON A SECOND REF, BECAUSE A ONE-REF COUNT IS WHAT PASS 82 ALREADY PROVED
+UNSAFE** (`83-G1`). Pass 82 §5 found an Enterprise carve-out present on `develop` and **absent from
+`master`** in a platform whose `main` does not exist. This pass counted 760 files at `HEAD` alone.
+
+- **[measured, unit = files; denominator = the tree of `crbnos/carbon` at the ref `HEAD` resolves to AND
+  at its most recent release tag, both enumerated from `codeload.github.com` tarballs — the channel
+  measured at HTTP 200 for 11 tarballs this pass, NOT `gh api repos/{slug}`, which is 403]**
+- 🔑 **The bar, sealed in advance:** *"the declared gated surface of `crbnos/carbon` — `packages/ee/**` ∪
+  basename `.ee.` — differs between those two refs by **at least 1 file**."* **Falsifier: the two refs
+  give byte-identical path sets.**
+- **Probe set, declared now (`67-R4`):** two tarballs → `tar -tzf` → strip root → the union of the two
+  declared surfaces → `comm` over sorted lists. **The in-file markers are NOT used** (§3 is what happens
+  when a marker is read as a population).
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB** — no release-tag tarball has been fetched.
+
+**Also nominated: (1) 🔴 ADD A LICENCE FILE AND A CI CHECK TO THE CONTROL FIXTURES** — `83-D1` escaped 8
+controls because every fixture was source code, and the same omission produced `82-D2`. The cheapest
+standing fix in this KB. **(2) CLASSIFY THE 26 DECLARED-BUT-UNMARKED FILES BY WHAT THEY EXPOSE**
+(`83-G3`) — manifests and `AGENTS.md` are what gets copied into a proposal. **(3) RUN `SELLABLE` AGAINST
+THE UCP CONFORMANCE SUITE** (`73-G8`, **11th pass**, now with a candidate instrument). **(4) RE-READ EVERY
+ROW CLASSIFIED BY A PUBLISHED-BUT-BROKEN INSTRUMENT** — pass 81 nomination (1), **unpaid for a third
+pass**. **(5) BRAZIL'S URGENCY REGIME OF 16 DEC 2026** — single-sourced for a **sixth** pass.
+**(6) 🔴 `gmilano/retail-kb` STILL SHIPS NO LICENCE FILE FOR ITS OWN TABLE ROWS** — inherited, and this
+pass spent itself reading other people's grants.
+
+**Unusable tokens added by retail pass 83:** a sealed bar as protection against mis-specifying the clause
+it quotes; a single gating marker as a measure of a gated surface; a content grep over a corpus that
+contains its own governance; a control fixture set drawn only from source code; a tarball root as an owner
+identity; `packages/ee`-style directory surfaces assumed absent because a filename surface was found;
+a byte count as a licence family (**third refutation — now settled, stop testing it**); a regional web
+sweep as a source of new findings; and `82-G1`'s *"never valued"* as evidence that a value does not exist.
+**Noise series #440.**

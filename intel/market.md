@@ -18799,3 +18799,163 @@ single-sourced**.
   MIT, 722 testable.**
 - **14 of 14 controls PASS before any measurement**, positive and negative on both the regex and the family
   reader.
+
+## Market size — pass 83 addendum: the mandated sweep returned ONE figure this KB did not already hold, and its primary source does not resolve
+
+**[unit = regions; denominator = the 4 mandated regions, each searched once as
+`AI retail {region} 2026 adoption regulation players`; every named entity and numeral then tested for prior
+occurrence across the 8 content files — counts in `intel/trends.md` pass 83 §10]**
+
+**3 of 4 regions yielded nothing absent from this KB.** What they named was already held, in volume:
+Great American AI Act (**8** prior occurrences), Walmart Connect (**36**), America's AI Action Plan
+(**11**), `6.43` (**32**), `39.4` (**40**), two-thirds (**63**), Lazada (**33**), Grab (**28**), IMDA
+(**36**), Advanced Digital Solutions (**7**), FEMSA (**3**), Retail Garage (**20**), Euromonitor (**13**),
+Adyen (**71**).
+
+⚠️ **The one new figure, and its limit stated before it is used.** McKinsey's *"Rewiring retail in Europe:
+The AI imperative"* (0 prior occurrences) places the largest AI value in commercial functions: **buying at
+1–2 % of EBITDA and merchandising at 2–4 %**. 🔴 **NOT CITABLE AS VERIFIED.** `www.mckinsey.com` returns
+**`ENOTFOUND`** in this session — a **DNS failure, not a 403** — so the figures rest on a search snippet
+and have not been read at the source. **Single-sourced, unverified, consultancy-authored.** Treat as
+directional only.
+
+🔑 **The honest headline on market sizing this pass: the web sweep added one unverified percentage, while
+three tarballs this KB fetched itself produced 1,769 verified licence facts.** For this industry, at this
+depth, **the primary sources that still pay are repositories, not reports.**
+
+## Opportunities by region — pass 83 (2026-12-28): the build/buy answer now turns on a count no grant file reports, and in one case on the client's own revenue
+
+The licensing results of this pass change the recommendation in every region, because the three platforms
+this KB recommends most each mark their commercial boundary somewhere a grant reader cannot see — and one
+of them marks it with **the client's revenue** rather than with any file at all.
+
+### North America
+
+- **Regulatory picture: dated, and entirely as previously held.** Great American Artificial Intelligence
+  Act, executive action under America's AI Action Plan, and a 50-state patchwork — the sweep added nothing
+  new (`intel/trends.md` pass 83 §10). **An informed nil return, not silence.**
+- **Market figures, carried forward with their bases:** America AI-retail market **USD 6.43 bn (2026)**;
+  North America **39.4 % share, USD 5.90 bn (2026)**; retail-media concentration — Amazon Ads and Walmart
+  Connect capturing **USD 12.85 bn of USD 13.94 bn** incremental 2026 retail-media spend. All previously
+  held and all trade/market-research sourced.
+- 🔑 **Opportunity, changed by this pass.** North American engagements are where `pimcore` was most often
+  proposed on the strength of *"open core, agree a Threshold."* **That recommendation is withdrawn.** The
+  Threshold is **€5,000,000 of group-aggregated global revenue** (`LICENSE.md:37`) — **below the floor of
+  essentially every US retailer Globant engages**, with fees chargeable **retroactively to the date of
+  exceedance** and Pimcore's own discretion final. Price `pimcore` engagements as **commercial from day
+  one**.
+- ✅ **And one opportunity opens.** `twentyhq/twenty`'s **AGPLv3 §7 Application Exception** plus its **six
+  MIT packages** give a defensible path to building a client-owned application against an AGPL platform —
+  the posture most US enterprise legal teams refuse outright. **Verified at the bytes this pass**, not
+  inferred.
+
+### EMEA
+
+- **Regulatory picture: dated and in force.** EU AI Act Art. 50 transparency obligations, with key
+  provisions enforcing from **2 August 2026**; the transitional deadline of **2026-12-02** has passed.
+  Carried forward; the sweep added no regulatory fact.
+- **The one new figure this pass, flagged:** buying **1–2 %** of EBITDA and merchandising **2–4 %**
+  (McKinsey, *Rewiring retail in Europe*). ⚠️ **Single-sourced, primary host unreachable** — see the
+  addendum above. **Do not put this in a client deck as a McKinsey-verified number.**
+- **Adoption, previously held:** **56 %** of European consumers have used AI to shop at least once
+  (Deloitte); only **24 %** use AI for autonomous decision-making (TCS). The gap between those two is the
+  EMEA engagement.
+- 🔑 **Opportunity, changed by this pass.** EMEA is where AGPL is taken most seriously and where
+  `crbnos/carbon` reads best on paper (AGPL-3.0, manufacturing/ERP). **Its commercial wall is 760 files,
+  not the 88 this KB's own nomination measured** — and the walled modules are **indirect-rate accounting
+  (10 files), machine-time capture (7) and approval routing (5)**. For a European manufacturer-retailer
+  those are the requirement, not the extras. **Scope `carbon` engagements against the 760-file list, which
+  is committed in `compose/code/p83-gated-surface/`.**
+- ⚠️ **`pimcore` is a German-origin platform and EMEA is where it is most often already owned by the
+  client.** The €5M Threshold applies to the **client**, not to Globant — so the first question on any
+  EMEA Pimcore engagement is now *"what is the client group's global revenue, and have they
+  self-certified?"* A client over €5M that has been running the free tier has **accrued a retroactive
+  liability**.
+
+### APAC
+
+- **Regulatory picture: as previously held, and it is the lightest-touch of the four.** Singapore favours
+  voluntary, accountability-based AI governance over prescriptive rules; IMDA and Enterprise Singapore's
+  Advanced Digital Solutions initiative funds retail-SME adoption. The sweep added nothing new.
+- **Adoption, previously held:** **38 %** of APAC consumers use AI to help them shop and **59 %** are open
+  to buying through AI (KPMG); the region is projected to drive about **two-thirds** of the world's new
+  retail sales over five years (Deloitte). Players: Alibaba, Lazada, Grab.
+- 🔑 **Opportunity, new this pass.** `dukaanmitra-ai/Dukaanmitra-MitraOS` (**MIT, 1,085 B, verified at the
+  bytes, 0 prior mentions**) is an AI business-management OS aimed at **Indian SMB merchants** — the first
+  APAC-originated, APAC-targeted, permissively licensed retail agent base this KB holds. For an
+  India-market SMB-retail engagement it is a genuine starting point rather than a reference to a
+  US blueprint.
+- ⚠️ **Placement honesty:** `A1-x-Tech/mcp-yango-retail` (MIT, verified) is placed **EMEA** in this KB's
+  tables because Yango Tech's retail estate is concentrated there, not APAC. The country goes in the prose;
+  the region goes in the field.
+
+### LATAM
+
+- 🔴 **Regulatory picture: STILL THE ONLY REGION OF THE FOUR WITHOUT A DATED, VERIFIED AI INSTRUMENT IN
+  THIS KB.** The sweep returned, again, no Latin-America-specific AI rule — only GDPR by analogy. **This
+  is an informed gap, recorded for the sixth consecutive pass, not an absence of coverage.** Brazil's
+  urgency regime of **16 December 2026** remains **single-sourced** (`83-G5`, 6th pass) and must not be
+  cited as established.
+- **Adoption, previously held:** **42 %** of Mexican consumers now use AI assistants when shopping, up
+  from 15 % a year earlier (Adyen); **38 %** of LATAM companies have implemented GenAI but only **23 %**
+  generate measurable economic value; **80 %** of major LATAM e-commerce platforms show critical technical
+  and AI-adoption deficiencies (Google Cloud / R/GA *Retail Garage*). Players: FEMSA, Stripe, Adyen,
+  NielsenIQ, Euromonitor (Mexico retail sales forecast **+40 %** over five years).
+- 🔑 **Opportunity, changed by this pass.** The 80 %-deficient / 23 %-value pair means LATAM engagements
+  start at the platform layer, and the platform layer is where this pass's licensing findings bite
+  hardest. **`openlup/openlup`** (Apache-2.0, **11,400 B, no appended terms, read this pass**) covers
+  checkout, subscriptions, **renewals**, payments and tax — **a permissive engine with no wall at all**,
+  which is the right answer for a client that cannot absorb a retroactive licence fee or a 760-file
+  carve-out.
+- ⚠️ **The copyleft-or-nothing read of this region still stands and is still uncomfortable:** the LATAM
+  commons this KB has catalogued is predominantly AGPL or unlicensed. `openlup` and `flashy-ledger` are
+  **Global**-origin, not LATAM-origin. **No LATAM-originated permissive retail platform entered the tier
+  this pass**, and that is recorded rather than papered over.
+
+## Pass 83 (2026-12-28) — cross-region reading
+
+1. 🔑 **The build/buy answer is now a tree measurement in three of four regions, and a revenue question in
+   the fourth.** No grant file reports `carbon`'s 760 commercial files or `twenty`'s 1,009; no file at all
+   reports whether a client is over Pimcore's €5M. **Every regional recommendation in this KB that rests on
+   a licence badge is under-specified by construction.**
+2. **The two gating detectors have ZERO overlap** (`carbon` 88/0, `twenty` 0/1,009), so a scanner built on
+   one returns a **clean zero** on the other platform. Any regional diligence that reports "no carve-out
+   found" must now name **which marker** it searched for.
+3. 🟢 **The one unambiguously good finding travels to every region:** `twenty`'s **AGPLv3 §7 Application
+   Exception** plus **six verified MIT packages** is the first permissive path this KB has found *into* an
+   AGPL platform. It is strongest where legal review is strictest — **North America and EMEA**.
+4. 🔴 **The regional web sweep is saturating against a rising bar.** Pass 82: 3 of 4 regions nil against a
+   bar of 1. Pass 83: **3 of 4 nil against a bar of 2**. Its total yield across two passes is **one
+   repository and one unverified percentage.** **The channel that pays for this industry is the
+   repository, not the report** — 1,769 verified licence facts from three tarballs this pass.
+5. **LATAM is the only region whose regulatory cell this KB cannot date** — sixth consecutive pass. The
+   other three are dated and the figures are held. **Stating that is the coverage**; a blank cell would
+   look identical to a researched one.
+
+## Citability & gaps — pass 83 addendum
+
+| Claim | Status | Why |
+|---|---|---|
+| `carbon`'s gated surface = **760 files** (672 ∪ 88) | ✅ **CITABLE** | Enumerated from a tarball at HTTP 200; path lists committed; 8/8 controls pass |
+| `carbon` ships a second grant, `packages/ee/LICENSE`, 2,596 B, view-and-download only | ✅ **CITABLE** | Body read this pass |
+| `twenty` = **1,009** commercially marked **source** files | ✅ **CITABLE** | 1,010 raw hits minus `LICENSE`, which quotes its own marker (`83-D1`); reconciles exactly with the previously published figure |
+| `twenty`'s six MIT packages | ✅ **CITABLE** | 6 of 6 verified at both `package.json` and a package-root `LICENSE` |
+| `twenty`'s §7 Application Exception **exists and names APIs, webhooks, manifests, functions, components, SDKs** | ✅ **CITABLE as text** | Quoted from the grant |
+| Whether a given Globant deliverable **falls inside** that exception | 🔴 **NOT CITABLE** | `83-G2` — a legal question this KB cannot answer |
+| `pimcore` Threshold = **€5M group-aggregated global annual revenue**, retroactive fees, recourse excluded | ✅ **CITABLE** | `LICENSE.md:37` and `:41`, read this pass; **exactly one** licence-bearing file in the tree, enumerated |
+| `vendurehq/vendure` is canonical; `vendure-ecommerce/vendure` is the same repository | ✅ **CITABLE** | md5-identical tarballs + `search/repositories` canonical name |
+| `deforestation/land-use` is **not a repository** | ✅ **CITABLE** | HTTP 404 at codeload `HEAD` |
+| McKinsey **1–2 % / 2–4 %** EBITDA deltas | 🔴 **SINGLE-SOURCED, UNVERIFIED** | `www.mckinsey.com` is `ENOTFOUND`; snippet only (`83-G6`) |
+| Brazil's urgency regime of **16 Dec 2026** | 🔴 **SINGLE-SOURCED** | 6th consecutive pass (`83-G5`) |
+| `carbon`'s 760 figure **on any ref other than `HEAD`** | 🔴 **NOT ESTABLISHED** | `83-G1` — and pass 82 proved a carve-out can differ by branch |
+
+### 🔧 Hygiene of this pass
+
+- **8 of 14 → 8 of 8 controls PASS before any measurement**, positive **and** negative on both markers,
+  plus the path-scope decoy (`src/.ee/handler.ts`), the directory-entry decoy, the tarball-root stripper
+  and the last-status-line reader.
+- 🔴 **One control gap found by the data, not by the controls:** every fixture was **source code**, so
+  `83-D1` — a marker counting its own grant and its own CI check — passed straight through. **Nomination
+  (1) for pass 84 is to add a licence file and a CI check to the fixture set.**
+- **No figure in this addendum was typed from memory.** `187-D5` measured 4 of 9 wrong on hand-typed rows
+  against 0 of 100 on generated ones; every count here comes from a committed file.
