@@ -11,6 +11,46 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 86) — the agent tier's licence clearance was done one level too high: an Apache-2.0 row vendors a package licensed "only for any non-commercial purpose"
+
+**[measured, unit = repositories; denominator = the **133** `[submodule]` stanzas of the 29 bearers
+enumerated by pass 85, resolving to **128** distinct GitHub slugs; grants read at **45** spellings, family
+from the first three non-empty lines. Instruments and raw TSVs in `compose/code/p86-submodule-grants/`.]**
+
+🥇🥇 **Pass 85's 🥇🥇 nomination is PAID.** 133 submodules were enumerated last pass and **not one licence
+was read**. All are read now. **56 of the 128 distinct slugs (43.8 %) carry a grant that is not
+permissive.**
+
+🥇 **The finding that reaches an engagement:**
+[`snowplow/snowplow`](https://github.com/snowplow/snowplow) — **Apache-2.0**, correctly — vendors
+[`snowplow/dbt-snowplow-utils`](https://github.com/snowplow/dbt-snowplow-utils), whose
+**Snowplow Personal & Academic License 1.0** grants copyright *"only for any non-commercial purpose"*,
+plus **13 submodules under the Snowplow Limited Use License** (`LICENSE.md`, 6,638 B, identical across
+all thirteen), plus [`snowplow-rdb-loader`](https://github.com/snowplow/snowplow-rdb-loader) whose grant
+**exists in no file at all** and is declared only in its README.
+
+| What a studio reads | What is actually in the tree |
+|---|---|
+| `snowplow/snowplow` → `LICENSE` → **Apache-2.0**, genuine | 15 of 39 submodules restricted |
+| — | **1 non-commercial only** (`dbt-snowplow-utils`) |
+| — | **13 Snowplow Limited Use** — source-available, not open source |
+| — | **1 with no licence file at 45 spellings** (`snowplow-rdb-loader`, 1,660 refs) |
+
+🔑 **`.gitmodules` records a URL, not a licence.** Pass 85 wrote that sentence as a nomination; this is
+the measurement behind it. **The superproject grant is not the grant of the tree.** => `Pattern P86-1`.
+
+🔴 **The bound is kept and is part of the finding:** vendoring is not automatically a derivative work,
+**build coupling decides, and no probe this pass read a build file.** The claim published is *"a grant
+divergence exists and must be reviewed"* — **not** that anyone is infringing. `86-G1` is open, it is
+legal rather than measurable, and resolving the build coupling is **nomination (1) for pass 87** with its
+bar and probe set already written.
+
+🔴 **The mandated agent query is a researched nil.** `top open source AI agents retail 2026 github MIT`
+returned nothing retail-specific this KB does not hold:
+`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` (**103** prior occurrences), Agentic Commerce Protocol
+(**23**). General roundups (OpenHands, DeerFlow, LangChain, CrewAI) are not retail agents and were **not
+added as such**. **Nothing padded. Noise series #483.**
+
 ## 2026-12-28 (pass 85) — the agent tier's highest-starred row carries a licence file that is a MAP, not a grant: 18,354★ published as "read and confirmed genuine Apache-2.0" over a document that ships an AGPL-3.0 text alongside it
 
 **[measured, unit = repositories; denominator = the 1,146 distinct slugs of `agents/top.md` ∪

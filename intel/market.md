@@ -19257,3 +19257,150 @@ evidential quality and should not be quoted as though they were.**
 - **No figure in this addendum was typed from memory.** Every count is read from a committed file in
   `compose/code/p85-submodules/`. The only exception is explicitly flagged: the six market figures above
   are quoted from search snippets, and **not one primary source could be fetched.**
+
+---
+
+## Market size — pass 86 addendum: the mandated sweep returned FIVE figures this KB did not hold, and NOT ONE primary source resolves (49th pass)
+
+**[unit = published figures; denominator = every numeric claim returned by the four mandated regional
+queries plus the mandated trends query, each checked against the eight content files with `grep -c`
+before being called new.]**
+
+| Figure | Source as given | Novelty in this KB | Status |
+|---|---|---|---|
+| EU AI Act penalty: **€15 M or 3 % of worldwide annual turnover**, whichever is higher | Goodwin / Lexology summaries of Art. 99 | 🆕 `15 million` = **0** prior | **snippet only** |
+| Brazil PL 2338 fine: **up to 2 % of global group revenue** | TechTimes, 18 Dec 2026 | 🆕 `2% of global` = **0** prior | **snippet only** |
+| Brazil urgency vote: **298–154**, 16 Dec 2026 | Rio Times | held (`298`, `154`) — but see below | **now MULTI-sourced** |
+| Mexico Senate AI bill: **mandatory certification for high-risk systems** | BNamericas | 🆕 `mandatory certification` = **0** prior | **snippet only** |
+| Art. 50(2) marking grace period ends **2 Dec 2026** | European Commission / Goodwin | held (`2 December 2026`, 17×) | reproduced |
+
+🔴 **`WebFetch` was not attempted on any non-GitHub host: the channel has returned `ENOTFOUND` on the
+first host for 48 consecutive passes and this is the 49th.** Every figure above is a **search snippet,
+attributed and not adopted.** The only bytes this pass read directly are GitHub licence files.
+
+## Opportunities by region — pass 86 (2026-12-28): the build/buy answer now turns on a grant one level below the one you read
+
+### North America
+
+🔴 **Researched nil on novelty.** `AI retail North America 2026 adoption regulation players` returned
+**Amazon Ads / Walmart Connect** ($12.85 B of $13.94 B incremental retail-media spend), the **Great
+American Artificial Intelligence Act**, **America's AI Action Plan**, state-level bills, and a BRG survey
+reading agentic AI as early-adoption. **Every token is already held**: `Walmart Connect` **41**,
+`AI Action Plan` **18**, `Great American Artificial Intelligence Act` **9**, `12.85` **5**, `13.94` **5**,
+`BRG` **7**. **No new 2026-dated placeable finding. Written down as a nil, not left blank.**
+
+**The opportunity is unchanged and is now better evidenced:** NA engagements are where the **agentic
+commerce protocol** work sits, and this pass's census says the diligence burden is one level below the
+protocol repos. **`snowplow/snowplow` is a standard NA retail-analytics substrate and 15 of its
+submodules are restricted.** A studio quoting a Snowplow-based CDP build in North America should price
+the **Snowplow Limited Use** review before the SOW, not after.
+
+### EMEA
+
+🆕 **New 2026-dated placeable finding, and it lands directly on in-store retail.** The EU AI Act's
+Article 50 transparency regime became enforceable **2 Aug 2026**, with the Art. 50(2) marking grace
+period for systems already on the market ending **2 Dec 2026** — both held. **What is new to this KB:**
+
+- **Penalty exposure: €15 M or 3 % of worldwide annual turnover** (`15 million` = **0** prior occurrences).
+- 🔑 **Deployers of emotion-recognition and biometric-categorisation systems must inform the people
+  exposed to them** (`emotion recognition` = **0**, `biometric categorisation` = **0**). **This is the
+  in-store analytics stack** — shelf cameras, queue analytics, sentiment-at-till. It is a **deployer**
+  duty, so it falls on the retailer, i.e. **on Globant's client**, not only on the vendor.
+- **Enforcement sits with national market-surveillance authorities, the European AI Office, and the
+  European Data Protection Supervisor** (`European Data Protection Supervisor` = **0**).
+- **High-risk (Annex III) obligations pushed to 2 Dec 2027.**
+
+**The opportunity:** an **EU AI Act Article 50 readiness audit for in-store computer vision** is a
+scoped, dated, billable engagement that this KB can now specify. The copyleft-clean platform tier
+(`matomo` 16/17 GPL, `fleetbase` 14/14 AGPL) is the honest substrate for a self-hosted EU deployment
+where data residency is the binding constraint.
+
+### APAC
+
+🔴 **Researched nil on novelty, with one near-miss.** `AI retail APAC 2026 adoption regulation players`
+and a second regulation-specific probe returned: Korea's **AI Basic Act** in force **22 Jan 2026** (held,
+`AI Basic Act` **14**, `22 January 2026` **2**), Japan's **AI Promotion Act** (held, **8**), China's
+**deep synthesis** rules and its campaign against **mandatory facial recognition** in offline consumption
+(held, **5** and **1**), Deloitte's two-thirds-of-new-global-retail-sales projection (held, `two-thirds`
+**67**), KPMG's 38 % / 59 % consumer figures (held, **49** and **14**), Alibaba / Lazada / Grab (held,
+**51** / **37** / **32**). **No new 2026-dated placeable finding.**
+
+The near-miss: the **Korean convenience-store facial-recognition rollback** — chains deployed
+face-based age verification in 2021–22 and suspended it within months after regulatory scrutiny. It is
+**directly retail-placeable and it is not 2026-dated**, so it does **not** satisfy this pass's bar and is
+recorded as context rather than counted. `convenience store` = **1** prior occurrence.
+
+**The opportunity:** APAC is where the **agentic checkout** volume is and where the **governance floor is
+lowest** (Japan: a fundamental law with **no penalties**). That asymmetry is the engagement: a studio can
+ship agentic commerce in Tokyo faster than in Frankfurt, and the diligence that differentiates is
+**licence**, not regulation — which is precisely what this pass measured.
+
+### LATAM
+
+🆕 **New 2026-dated placeable finding, and it closes an eight-pass single-source gap.**
+
+- 🔑 **`83-G5` IS NO LONGER SINGLE-SOURCED.** Brazil's urgency regime of **16 Dec 2026** (Chamber of
+  Deputies, **298–154**) now appears across **multiple independent outlets**, after **eight** passes
+  carried on one source. The gap is **downgraded from single-sourced to multi-sourced**; it is **not**
+  closed, because no primary source resolves.
+- 🆕 **PL 2338's rapporteur substitute ties fines to the whole corporate group's worldwide revenue, up
+  to 2 %** (`2% of global` = **0** prior). A vote was reported as scheduled for **21 Dec 2026** and
+  **this pass could not confirm its outcome** — stated as unknown, not guessed.
+- 🔑 **The Brazilian software industry association (`Abes`) warned that the bill's effects on hospitals,
+  schools and RETAIL had not been properly analysed.** `Abes` = **0** prior occurrences. **This is the
+  first time any source in this KB names retail as an unanalysed sector of PL 2338.**
+- 🆕 **Mexico's Senate unveiled a general AI bill with risk classification on the EU model and
+  MANDATORY CERTIFICATION for high-risk systems, plus a national AI authority** (`mandatory
+  certification` = **0**, `national AI authority` = **1**). **A proposal, not law** — stated as such.
+
+**The opportunity:** LATAM is the region where the regulatory text is **still being written**, and both
+bills are modelled on the EU AI Act. **An engagement that builds EU-Act-shaped controls once can be sold
+into Brazil and Mexico as pre-compliance** — the same Article 50 in-store-vision audit specified under
+EMEA above, re-sold. This is the strongest cross-region reuse argument this KB has recorded.
+
+## Pass 86 (2026-12-28) — cross-region reading
+
+**2 of 4 regions yielded a new 2026-dated placeable finding (EMEA, LATAM); 2 did not (NA, APAC).** The
+bar was sealed at **≥2** and **in the opposite direction from pass 85's**, which predicted emptiness and
+was refuted at 1 of 4. 🔑 **Reversing the bar changed the behaviour of the pass, not just the score:** a
+bar that HITs on emptiness rewards a lazy sweep, so this one was written so that only a sweep that finds
+something can win. **The regional channel is not saturated. The sampling was.** `Pattern P85-6`, now
+confirmed from the other side.
+
+**What the two findings have in common:** both are **regulatory**, both are **deployer-side**, and
+neither came from the mandated query. The mandated `AI retail {region} 2026 adoption regulation players`
+query returned **100 % held tokens in all four regions**. Both new findings came from a **second,
+regulation-specific probe** — which is the instrument lesson of the pass, recorded as
+`Pattern P86-6`.
+
+**What a studio should take from the licence census, by region:** the finding is **region-neutral** and
+that is itself the point. `snowplow/snowplow` is vendored into retail analytics stacks in all four
+regions, and its 15 restricted submodules are restricted everywhere. **A licence defect does not respect
+a market boundary, so the diligence is a global fixed cost and should be priced once, centrally, not
+re-run per engagement.**
+
+## Citability & gaps — pass 86 addendum
+
+| Gap | What is still missing | Status |
+|---|---|---|
+| **`86-G1`** | Whether vendoring a Snowplow-Limited-Use submodule creates a derivative work — **build coupling decides and no probe this pass read a build file** | 🔴 OPEN — **legal, bounded in advance by the seal** |
+| **`86-G2`** | The outcome of Brazil's PL 2338 vote reported as scheduled for 21 Dec 2026 | 🔴 OPEN — unconfirmed, **not guessed** |
+| **`86-G3`** | `innoshop`'s `PartnerLink` plugin: `git@innoshop.work` is SSH-only and unreachable from this session | 🔴 OPEN — **no channel exists**, not a nil |
+| **`86-G4`** | Whether `ariakit/plus` is deleted or private — `git ls-remote` cannot tell them apart | 🔴 OPEN |
+| **`85-G1`** | Read the grant of all 133 submodules | 🟢 **CLOSED this pass** — 133/133 stanzas parsed, 128 distinct slugs read |
+| **`85-G2`** | The four `?` rows that are unlicensed rather than unknown | 🟢 **CLOSED** — 4 of 5 reproduce `NONE` at **45** spellings and all four **exist** with live refs |
+| **`85-G3`** | Derive the spelling list from the corpus | 🟢 **CLOSED** — **24** file-shaped spellings absent from the 26-list |
+| **`83-G5`** | Brazil's urgency regime of 16 Dec 2026 | 🟡 **DOWNGRADED** from single-sourced (8 passes) to **multi-sourced**; primary still unresolved |
+| **`83-G2`** | Whether a Globant deliverable falls inside `twenty`'s §7 exception | 🔴 OPEN — legal, 5th pass |
+
+### 🔧 Hygiene of this pass
+
+- **Eight defects, and only four were printed by a control.** `86-D1` by the denominator assertion
+  (C3), `86-D6` by the seal's pre-registered embarrassment, `86-D7` by `Pattern P84-6`, `86-D8` by the
+  classifier fixture (C4). **`86-D2`, `86-D3`, `86-D4` and `86-D5` were found by reading the data.**
+  🔴 **`168-R1` does not hold, for the THIRD consecutive pass.**
+- **No figure in this addendum was typed from memory.** Every count comes from a committed file in
+  `compose/code/p86-submodule-grants/`. The five market figures above are explicitly flagged as
+  snippets, and **no primary source was fetched** — 49th pass.
+- **Every novelty claim is a `grep -c` over the eight content files, run before the claim was written**,
+  not after. The counts are printed inline so a later pass can reproduce them.

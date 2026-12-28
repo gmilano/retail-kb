@@ -1,0 +1,17 @@
+slug	exists	refs
+ZoneMinder/CakePHP-Enum-Behavior	YES	6
+ariakit/plus	NO	-
+matomo-org/matomo-icons	YES	53
+momotech/linkwork-backend	YES	9
+snowplow-incubator/snowplow-google-cloud-storage-loader	YES	100
+snowplow-incubator/snowplow-js-analytics-sdk	YES	31
+snowplow/data-models	YES	60
+snowplow/igluctl	YES	123
+snowplow/snowplow-dotnet-analytics-sdk	YES	24
+snowplow/snowplow-php-tracker	YES	111
+snowplow/snowplow-python-analytics-sdk	YES	49
+snowplow/snowplow-rdb-loader	YES	1660
+snowplow/snowplow-ruby-tracker	YES	95
+snowplow/snowplow-scala-analytics-sdk	YES	149
+snowplow/snowplow-scala-tracker	YES	121
+snowplow/snowplow-tracking-cli	YES	51

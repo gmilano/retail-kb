@@ -7959,3 +7959,78 @@ are recorded and **no inference is drawn from them**.
 14,949 / 748 / 364 / 299. **This is the first identifier of any kind ever attached to the Enterprise-surface
 figures this KB publishes for carbon**, and a client legal review can now be told exactly which tree was
 approved. **Noise series #467.**
+
+---
+
+## Pass 86 (2026-12-28) — the foundation layer audited one level down: 29 bearers, 133 submodules, 45 spellings
+
+**[measured, unit = repositories; denominator = the **29** submodule-bearing repositories enumerated by
+pass 85 into `compose/code/p85-submodules/gitmodules.tsv` and re-parsed this pass into
+`compose/code/p86-submodule-grants/stanzas2.tsv`. Every bearer's OWN grant re-read at 45 spellings.]**
+
+### What the 29 bearers are licensed under — read, not inferred
+
+| Bearer grant | Count | Notable |
+|---|---|---|
+| **Apache-2.0** | 9 | `snowplow/snowplow`, `apache/superset`, `momotech/LinkWork`, `tesseract-ocr/tesseract`, `traccar/traccar`, `x402-foundation/x402`, `Nixtla/statsforecast`, `getodk/central`, `intel-retail/loss-prevention` |
+| **MIT** | 7 | `python-escpos/python-escpos`, `frePPLe/frepple` (via `COPYING`, 1,511 B), `temporalio/temporal`, `michaelfeil/infinity`, `apognu/motiva`, `A28-2001/larkhaven-agent-go-live-gate`, `paplhjak/Facial-Age-Estimation-Benchmark` |
+| **GPL** | 3 | `matomo-org/matomo`, `ZoneMinder/zoneminder`, `frappe/hrms` |
+| **AGPL** | 3 | `fleetbase/fleetbase`, `getlago/lago`, `omnimux-ai/omnimux-client` |
+| **no grant file at 45 spellings** | 3 | 🔴 `ariakit/ariakit`, `MohamedHassanNasr/emv`, `opening-hours/opening_hours.js` |
+| **MIT via `COPYING`** | 1 | `valhalla/valhalla` — a **44-byte** `LICENSE.md` reading *"For license information see [here](COPYING)"*; the pointer resolves to a genuine 1,135 B MIT text |
+| **Elastic License 2.0** | 1 | `checkmarble/marble` — **source-available**, already correctly recorded by pass 84 |
+| **Open Software License 3.0** | 1 | `innocommerce/innoshop` |
+| **BSD** | 1 | `VROOM-Project/vroom` (1,296 B) |
+
+🔑 **`valhalla/valhalla` reproduces `Pattern P85-1` exactly and this KB got it right.** The cell already
+reads *"MIT (via `COPYING`)"* with a **POINTER** note. **A pointer file resolved and recorded is what the
+pattern asked for, and it is in the corpus working.**
+
+### 🔴 `innocommerce/innoshop` — the grant has four conditions the licence name does not carry
+
+The cell reads **"Open Software License"** and that is right. The 22,500 B `LICENSE.txt` adds **four
+numbered conditions on top of OSL-3.0**, and one of them is an engagement constraint:
+
+> *"3) The built-in official plugin marketplace of the system must be preserved and shall not be removed,
+> concealed, or altered."*
+
+**A white-label storefront built on innoshop may not remove the vendor's marketplace** without
+*"individual and explicit authorization from the official body."* OSL-3.0 alone does not say that.
+=> `Pattern P86-4`. **Noise series #484.**
+
+### 🔴 A dangling submodule in a published row
+
+**[`ariakit/ariakit`](https://github.com/ariakit/ariakit)** declares `path = app/src/plus` with
+`url = ../plus.git`, which git resolves against the superproject remote to **`ariakit/plus`**.
+`git ls-remote https://github.com/ariakit/plus` **fails** — the repository is not anonymously reachable,
+while the other 15 no-grant slugs all return real refs (6 to 1,660). **`git clone --recurse-submodules`
+on this published row does not complete for an anonymous client.** Recorded as an existence fact; whether
+the repository is deleted or private cannot be distinguished on this session's channels.
+
+### Three submodule URLs are NOT on GitHub at all — the 48-pass source limit reaches this layer too
+
+| Bearer | Submodule URL | Host |
+|---|---|---|
+| [Nixtla/statsforecast](https://github.com/Nixtla/statsforecast) | `https://gitlab.com/libeigen/eigen` | GitLab |
+| [opening-hours/opening_hours.js](https://github.com/opening-hours/opening_hours.js) | `https://framagit.org/PanierAvide/YoHours.git` | Framagit |
+| [innocommerce/innoshop](https://github.com/innocommerce/innoshop) | `git@innoshop.work:shopplugins/PartnerLink.git` | 🔴 **self-hosted, SSH-only** |
+
+**The innoshop one cannot be audited by any channel this session has.** A plugin vendored from the
+vendor's own SSH host, into a platform whose licence forbids removing the plugin marketplace, is a
+dependency a studio cannot read the grant of. **Stated as an unresolvable gap (`86-G3`), not as a nil.**
+
+### The mandated foundations query, recorded as a nil
+
+`github trending retail AI 2026` returned **no new foundational repo**. The one retail-specific result,
+`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`, is held at **103** occurrences. 🔴 **Nothing new; written
+down.**
+
+🔴 **`86-D9`, caught by the publication gate BEFORE the commit.** The first draft of the bearer table
+above named its example members **from memory** rather than from `census86.tsv`: it placed
+`VROOM-Project/vroom` under **MIT** (it is **BSD**, 1,296 B) and `ariakit/ariakit` under **MIT** (it has
+**no grant file at 45 spellings**; this KB's own cell says *"MIT via npm; API says `NONE`"*, which is a
+package-manager claim, not a file). **2 of 3 hand-typed examples in that one row were wrong.** The table
+is now generated from the census for **all 29 bearers**, and `frePPLe/frepple`'s em-dash is filled in as
+**MIT via `COPYING`** — a value the census already held. **This is `85-D5` reproducing exactly one pass
+later, in the same KB, in a table whose generated neighbour columns were correct.** => the rule stands:
+**generate the cells, never type them.**

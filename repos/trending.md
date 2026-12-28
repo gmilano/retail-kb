@@ -11,6 +11,47 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 (pass 86) — the platform tier ranked by internal consistency instead of by licence name, and the ranking inverts: 14/14 AGPL is the clean row, Apache-2.0 is the one that hides fifteen
+
+**[measured, unit = repositories; denominator = the **29** submodule-bearing repositories this KB
+publishes, plus the **128** distinct GitHub slugs their **133** stanzas resolve to = **157** slugs, each
+probed at **45** spellings. Raw: `census86.tsv`, `divergence86.tsv`, `stanzas2.tsv`.]**
+
+| Platform | Own grant | Submodules | Their grants | Internal consistency |
+|---|---|---|---|---|
+| [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | **AGPL-3.0** | 14 | 14 × AGPL-3.0, **34,353 B each** | 🟢 **byte-identical** |
+| [getlago/lago](https://github.com/getlago/lago) | **AGPL-3.0** | 2 | `lago-api` 34,523 B, `lago-front` 34,522 B | 🟢 consistent |
+| [matomo-org/matomo](https://github.com/matomo-org/matomo) | **GPL-3.0** | 17 | 16 × GPL-3.0 + 1 unlicensed icon set | 🟡 **16/17** |
+| [checkmarble/marble](https://github.com/checkmarble/marble) | **Elastic License 2.0** | 2 | both Elastic 2.0 (3,862 / 3,861 B) | 🟡 consistent, **none of it open source** |
+| [apache/superset](https://github.com/apache/superset) | **Apache-2.0** | 2 | **2 × MIT** (both GitHub Actions) | 🟢 consistent |
+| [valhalla/valhalla](https://github.com/valhalla/valhalla) | **MIT via `COPYING`** (44 B pointer) | 17 | **12 × MIT, 4 × BSD, 1 public domain** | 🟢 **17/17 permissive**; pointer resolved to 1,135 B MIT |
+| [snowplow/snowplow](https://github.com/snowplow/snowplow) | **Apache-2.0** | 39 | **15 restricted, 1 non-commercial** | 🔴🔴 **DIVERGENT** |
+
+🔑 **Rank a platform shortlist by VARIANCE, not by permissiveness.** The projects that chose copyleft
+enforce it uniformly all the way down — `fleetbase` is byte-identical across fourteen submodules. **A
+permissive superproject has no mechanism that forces its vendored dependencies to match**, and the one
+permissive platform in this table is the only one that diverges. => `Pattern P86-2`.
+
+🔴 **Three submodule URLs are not on GitHub**, so the 49-pass source limit reaches this layer:
+`gitlab.com/libeigen/eigen` (Nixtla/statsforecast), `framagit.org/PanierAvide/YoHours`
+(opening-hours/opening_hours.js), and **`git@innoshop.work:shopplugins/PartnerLink.git`** — SSH-only, on
+the vendor's own host, **unauditable from this session** (`86-G3`). The innoshop case compounds:
+**a plugin a studio cannot read the grant of, inside a platform whose licence forbids removing the
+plugin marketplace** (`Pattern P86-4`).
+
+🔴 **A dangling submodule in a published row.** [`ariakit/ariakit`](https://github.com/ariakit/ariakit)
+declares `app/src/plus` at `url = ../plus.git`, which git resolves to **`ariakit/plus`** — and
+`git ls-remote` cannot reach it, while the other 15 no-grant slugs all return live refs (6 to 1,660).
+**`git clone --recurse-submodules` does not complete on that row for an anonymous client.** Deleted or
+private cannot be distinguished here (`86-G4`).
+
+🔴 **The mandated platform query is saturated for a SECOND consecutive pass.** `open source platform
+retail ERP CRM MIT Apache` returned Apache OFBiz (**42** prior), oms-erp (**39**), Open Mercato (**19**),
+Dolibarr (**28**), opentaps (**4**, GPLv2, out of scope), EspoCRM (**9**). The only 0-occurrence token,
+**Openbravo**, came back as a **malformed SourceForge URL** and **not a GitHub repository** — **it is not
+added as a row.** A zero-occurrence token is a **candidate**, not a finding, and this one did not survive
+verification. **Noise series #485.**
+
 ## 2026-12-28 (pass 85) — the platform tier's enumeration debt measured at last: 19 of this KB's recommended platforms vendor code their path counts never saw, 133 submodules across the tier, and six HTTP 200s over a zero-byte file
 
 **[measured, unit = repositories; denominator = the **1,146** distinct `owner/repo` slugs occurring in

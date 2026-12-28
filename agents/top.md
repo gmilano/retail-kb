@@ -6281,3 +6281,75 @@ says nothing about 133 vendored trees. **Noise series #465.**
 `gh api users/{login}` is **HTTP 403** on this session (*"sessions are bound to their configured
 repositories"*), now measured on a **fourth** industry. **The organisation axis answered; the location
 axis has no channel at all.** => `Pattern P85-5`.
+
+---
+
+## Pass 86 (2026-12-28) — the grant UNDER the agent: 133 submodules read, and an Apache-2.0 agent-tier row vendors a non-commercial licence
+
+**[measured, unit = repositories; denominator = the **157** distinct `owner/repo` slugs of this pass's
+census — the **29** submodule-bearing repositories this KB publishes, plus the **128** distinct GitHub
+slugs their **133** `[submodule]` stanzas resolve to. Raw: `compose/code/p86-submodule-grants/census86.tsv`,
+`stanzas2.tsv`, `divergence86.tsv`. Probe: `raw.githubusercontent.com/{slug}/HEAD/{spelling}` at **45**
+spellings, family from the **first three non-empty lines** of the body. `gh api repos/{slug}` is HTTP 403
+on this session, **5th** industry.]**
+
+🥇🥇 **Nomination (1) of pass 85 is PAID.** Pass 85 enumerated 133 submodules and read **not one** of
+their licences. All 133 are now read. **56 of the 128 distinct submodule slugs (43.8 %) carry a grant
+that is not permissive** — and the superproject grant this KB publishes does not say so in a single case.
+
+| Family under the published tier | Submodules | What it means for a Globant deliverable |
+|---|---|---|
+| **MIT** | 33 | build freely |
+| **Apache-2.0** | 33 | build freely, patent grant attached |
+| **GPL** | 16 | copyleft; linking analysis required |
+| **AGPL** | 16 | copyleft **plus the network clause** |
+| **Snowplow Limited Use** | 13 | 🔴 **source-available, NOT open source** — production use restricted |
+| **BSD** | 5 | build freely |
+| **no grant file at 45 spellings** | 5 | 🔴 no permission granted at all |
+| **Elastic License 2.0** | 2 | 🔴 source-available; no managed-service offering |
+| **CC (content licences)** | 2 | share-alike on data, not code |
+| **Snowplow Personal & Academic** | 1 | 🔴🔴 **non-commercial only** |
+| **ODbL** | 1 | share-alike **database** licence |
+| **public domain** | 1 | build freely |
+
+### 🔴 The row that matters most in the agent tier
+
+**[`snowplow/snowplow`](https://github.com/snowplow/snowplow)** is published by this KB as
+**Apache-2.0**, and that is correct for the superproject. It vendors **39 submodules**, of which **15
+carry a restricted grant**:
+
+| Submodule | Grant (read this pass) | Spelling it was found at |
+|---|---|---|
+| [snowplow/dbt-snowplow-utils](https://github.com/snowplow/dbt-snowplow-utils) | 🔴🔴 **Snowplow Personal & Academic License 1.0** — *"only for any non-commercial purpose"* | `LICENSE` (3,322 B) |
+| [snowplow/enrich](https://github.com/snowplow/enrich) | **Snowplow Limited Use** | `LICENSE.md` (6,638 B) |
+| [snowplow/iglu-server](https://github.com/snowplow/iglu-server) | **Snowplow Limited Use** | `LICENSE.md` (6,638 B) |
+| [snowplow/snowbridge](https://github.com/snowplow/snowbridge) | **Snowplow Limited Use** | `LICENSE.md` (6,638 B) |
+| [snowplow/stream-collector](https://github.com/snowplow/stream-collector) | **Snowplow Limited Use** | `LICENSE.md` (6,638 B) |
+| [snowplow/snowplow-rdb-loader](https://github.com/snowplow/snowplow-rdb-loader) | 🔴 **Snowplow Limited Use — declared in the README and in NO FILE** | none at 45 spellings |
+
+*(and `snowplow-mini`, `snowplow-lake-loader`, `snowplow-s3-loader`, `snowplow-snowflake-loader`,
+`snowplow-elasticsearch-loader`, `dbt-snowplow-web`, `snowplow-incubator/snowplow-micro`,
+`snowplow-incubator/snowplow-bigquery-loader`, `snowplow-incubator/snowplow-databricks-loader`, all
+Snowplow Limited Use at 6,638 B.)*
+
+🔑 **A studio that reads `snowplow/snowplow`'s `LICENSE`, sees Apache-2.0 and ships the pipeline has
+shipped a non-commercial-licensed dbt package to a paying client.** The superproject grant is not wrong;
+it is **not the grant of the tree**. => `Pattern P86-1`.
+
+### 🔴 The highest-starred UNPLACED rows of pass 85, re-read
+
+Both rows pass 85 published as 🔴 **UNPLACED** are re-read this pass and **both stand**:
+[`ZenHive/mpp`](https://github.com/ZenHive/mpp) (**MIT**) and
+[`bepleez/intent-commerce-protocol`](https://github.com/bepleez/intent-commerce-protocol)
+(**Apache-2.0**). `gh api users/{login}` is **HTTP 403** on this session for a **fifth** industry; the
+organisation axis answers and the location axis still has no channel. **Deliberately not guessed into a
+region.** => `Pattern P85-5`, holding.
+
+### The mandated agent query, run and recorded as a researched nil
+
+`top open source AI agents retail 2026 github MIT` returned **no retail-specific agent this KB does not
+hold**. The two candidates it did return —
+[`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce)
+(**103** prior occurrences) and the Agentic Commerce Protocol (**23**) — are **already in this file**.
+General-purpose roundups (OpenHands, DeerFlow, LangChain, CrewAI) are not retail agents and are not
+added as such. 🔴 **Written down as a nil rather than padded.** **Noise series #483.**

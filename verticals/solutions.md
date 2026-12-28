@@ -4415,3 +4415,51 @@ occurrences), **`oms-erp`** (held, 38) and **`Open Mercato`** (held, 18). 🔴 *
 one genuinely new platform-layer row this pass came from a *protocol* query, not a vertical one:
 **[`bepleez/intent-commerce-protocol`](https://github.com/bepleez/intent-commerce-protocol)** (Apache-2.0,
 11,359 B, HEAD `fb82729b638b`), 🔴 **UNPLACED** — `gh api users/{login}` is HTTP 403 on this session.
+
+---
+
+## Pass 86 (2026-12-28) — the platform tier's vendored grants, and the mandated query saturated for a second pass
+
+**[measured, unit = platforms; denominator = the subset of this KB's recommended platforms that bear
+submodules — enumerated by pass 85, grants read this pass. Raw: `compose/code/p86-submodule-grants/`.]**
+
+### What the recommended platforms vendor underneath themselves
+
+| Platform (published here) | Its own grant | Submodules | Their grants | Verdict for a studio |
+|---|---|---|---|---|
+| [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | **AGPL-3.0** | 14 | **14 × AGPL-3.0** (34,353 B each) | 🟢 **consistent** — the whole tree is AGPL and the network clause applies to all of it |
+| [matomo-org/matomo](https://github.com/matomo-org/matomo) | **GPL-3.0** | 17 | **16 × GPL-3.0**, 1 with no grant file (`matomo-org/matomo-icons`) | 🟡 consistent, **minus one unlicensed icon set** |
+| [getlago/lago](https://github.com/getlago/lago) | **AGPL-3.0** | 2 | **2 × AGPL-3.0** (`lago-api` 34,523 B, `lago-front` 34,522 B) | 🟢 consistent |
+| [snowplow/snowplow](https://github.com/snowplow/snowplow) | **Apache-2.0** | 39 | **15 restricted**, incl. 1 non-commercial | 🔴🔴 **DIVERGENT — see `agents/top.md`** |
+| [checkmarble/marble](https://github.com/checkmarble/marble) | **Elastic License 2.0** | 2 | `marble-backend`, `marble-frontend` — **both Elastic License 2.0** (3,862 / 3,861 B) | 🟡 consistent, and **none of it is open source** |
+| [innocommerce/innoshop](https://github.com/innocommerce/innoshop) | **OSL-3.0 + 4 conditions** | 1 | 🔴 **unauditable** (SSH-only vendor host) | 🔴 cannot be cleared |
+| [frePPLe/frepple](https://github.com/frePPLe/frepple) | **MIT** (via `COPYING`, 1,511 B) | 1 | `freppledb/odoo/odoo_addon` | the **Odoo** bridge is a submodule, not vendored source |
+| [apache/superset](https://github.com/apache/superset) | **Apache-2.0** | 2 | **2 × MIT** (both GitHub Actions) | 🟢 consistent |
+
+🔑 **The copyleft platforms are the clean ones.** `fleetbase` (14/14 AGPL), `lago` (2/2 AGPL) and
+`matomo` (16/17 GPL) are **internally consistent to the byte** — identical licence sizes across every
+submodule. **The one tier that diverges is the permissive one.** A studio's instinct that "AGPL is the
+risky row and Apache is the safe row" is **exactly inverted** on this evidence: the AGPL platforms tell
+you the truth in one file, and the Apache-2.0 platform hides fifteen restricted grants one level down.
+=> `Pattern P86-2`.
+
+### 🔴 `python-escpos` — an MIT receipt printer library with a share-alike database inside
+
+[`python-escpos/python-escpos`](https://github.com/python-escpos/python-escpos) is published here as
+**MIT** (1,097 B) and that is correct. Its one submodule,
+[`receipt-print-hq/escpos-printer-db`](https://github.com/receipt-print-hq/escpos-printer-db), is
+**Creative Commons** (18,651 B) — the *printer capabilities database*, not code. **A POS deliverable that
+embeds the capability data inherits a content licence with attribution and share-alike terms that the
+MIT cell does not mention.** This is the smallest divergence of the pass and the most likely to reach an
+actual retail engagement, because **every ESC/POS integration uses that database.**
+
+### The mandated vertical query — saturated for a SECOND consecutive pass
+
+`open source platform retail ERP CRM MIT Apache` returned **Apache OFBiz** (held, **42** occurrences),
+**oms-erp** (**39**), **Open Mercato** (**19**), **Dolibarr** (**28**), **opentaps** (**4**, and GPLv2 so
+out of scope), **EspoCRM** (**9**). 🔴 **Nothing new.** The single token with 0 prior occurrences was
+**Openbravo**, which the search returned only as a **malformed SourceForge URL**
+(`sourceforge.net/projects/openbravo/%7C{{`) and **not as a GitHub repository**. 🔴 **It is NOT added as
+a row**: no verified repo URL, no read licence. **A token with zero occurrences is not a finding; it is a
+candidate, and this one did not survive verification.** => the rule of `85-D5`, applied before the row
+was written rather than after. **Noise series #485.**

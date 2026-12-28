@@ -19288,3 +19288,227 @@ published method, **an unlicensed repository making licence claims about unlicen
 4. **Re-run saturation on a rule-drawn token set** (`Pattern P85-6`).
 5. **Brazil's urgency regime of 16 Dec 2026** — 8th pass single-sourced (`83-G5`).
 6. 🔴 **`gmilano/retail-kb`'s own licence** — 22nd pass, blocker named, owner's decision.
+
+---
+
+## Added 2026-12-28 (pass 86) — the submodule debt paid: 56 of 128 vendored grants are not permissive, an Apache-2.0 superproject hides a non-commercial licence, and the fix pass 85 prescribed for its own defect reproduced the defect
+
+**[measured, unit = repositories; denominator = **157** distinct slugs — 29 published bearers + 128
+distinct GitHub slugs their 133 `[submodule]` stanzas resolve to. 45 spellings, family from the first
+three non-empty lines. Raw TSVs in `compose/code/p86-submodule-grants/`.]**
+
+### 1. 🥇🥇 `86-P1` HIT on both clauses — the 133-submodule debt is paid
+
+**Clause A** asked for **at least 1** of 133 submodules to resolve non-permissive. Measured: **56 of the
+128 distinct submodule slugs (43.8 %)**. 16 GPL, 16 AGPL, 13 Snowplow Limited Use, 5 with no grant file
+at 45 spellings, 2 Elastic License 2.0, 2 CC, 1 Snowplow Personal & Academic (**non-commercial**), 1
+ODbL. **The falsifier — all 133 permissive or unreachable — is nowhere near.**
+
+**Clause B**, sealed as a rate nothing in this KB had measured: **≥100 of 133 stanzas resolve to a GitHub
+`owner/repo` slug.** Measured **130 of 133 (97.7 %)**. Three do not: `gitlab.com/libeigen/eigen`,
+`framagit.org/PanierAvide/YoHours`, and `git@innoshop.work:shopplugins/PartnerLink` — the last
+**SSH-only on the vendor's own host and unauditable from this session** (`86-G3`).
+
+### 2. 🥇 The headline: an Apache-2.0 superproject vendoring a NON-COMMERCIAL licence
+
+**`snowplow/snowplow` is Apache-2.0 and 15 of its 39 submodules are restricted.** Thirteen carry the
+**Snowplow Limited Use License** (`LICENSE.md`, 6,638 B, identical across all thirteen).
+**`snowplow/dbt-snowplow-utils` carries the Snowplow Personal & Academic License 1.0**, whose copyright
+grant is *"only for any non-commercial purpose."*
+
+🔑 **A studio that reads the superproject `LICENSE`, sees Apache-2.0, and ships the pipeline has put a
+non-commercial-licensed dbt package into a paying client's stack.** `.gitmodules` records a **URL, not a
+licence** — pass 85 said exactly that, and this is the measurement behind the sentence.
+
+**The bound the seal declared is kept:** vendoring is not automatically a derivative work, build coupling
+decides, and **no probe this pass read a build file.** The finding is *"a grant divergence exists and
+must be reviewed"*, **not** *"snowplow users are infringing."* `86-G1` is open and is **legal, not
+measurable**. => `Pattern P86-1`.
+
+### 3. 🔴 The inverted risk ranking: the copyleft platforms are the clean ones
+
+| Platform | Own grant | Submodules | Internal consistency |
+|---|---|---|---|
+| `fleetbase/fleetbase` | AGPL-3.0 | 14 | **14/14 AGPL, 34,353 B each — byte-identical** |
+| `getlago/lago` | AGPL-3.0 | 2 | **2/2 AGPL** |
+| `matomo-org/matomo` | GPL-3.0 | 17 | **16/17 GPL**, 1 unlicensed icon set |
+| `snowplow/snowplow` | **Apache-2.0** | 39 | 🔴 **15 restricted, 1 non-commercial** |
+
+**The instinct that AGPL is the risky row and Apache is the safe row is exactly inverted here.** The AGPL
+platforms state their terms once and mean it all the way down; **the permissive platform is the one that
+hides fifteen restricted grants one level below the file a studio actually reads.** => `Pattern P86-2`.
+
+### 4. 🟢 `86-P2` HIT at 24 against a bar of 2 — and the corpus knew what the probe did not
+
+The bar: **at least 2** grant-file spellings in this KB's own prose absent from the sealed 26-spelling
+list. Measured **24**, from 37 strictly file-shaped tokens.
+
+🔑 **`LICENSE-2.0.txt` appears 6 times in this KB's prose and ZERO times in its sealed probe** — and it
+is the spelling that **cost this very pass 11 false "no grant" readings** before the expanded sweep
+caught it. **This is `85-D1` reproducing inside the instrument written to fix `85-D1`.** Pass 85 patched
+its 15-spelling list to 26 by hand after `license.txt` cost it a 19,288 B GPL body; **the hand-patched
+list then missed the Apache distribution convention.** Also absent: `LICENSE.TXT` (21 occurrences),
+`LICENSE-EE` (11), `LICENSE-APACHE-2.0` (7), `NOTICE.md` (8), `LICENSE.AGPL.txt` (6), `COPYING.LGPL` (6),
+`LICENSE_SOURCE` (6), `LICENSE_RELEASE` (6), `LICENSE-AGPL-3.0` (6), `LICENSE.rst` (5), `LICENSE-BSD` (5).
+
+### 5. 🔴 `86-D8` — the fix pass 85 PRESCRIBED for its own defect reproduced the defect
+
+`85-D2` was a GPL-2.0 body filed as **LGPL** because the classifier matched `LESSER` anywhere in the
+body. Pass 85's prescription: **classify from the title block only.** This pass implemented exactly that,
+over the first 24 non-empty lines, and **got the same wrong answer on the same body.**
+
+**Cause, measured:** GPL-2.0's **preamble recommends the LGPL by name** — *"use the GNU Lesser General
+Public License instead"* — at **non-empty line 15**, inside any window wide enough to catch another
+licence's title. The first **three** non-empty lines are unambiguous: *"GNU GENERAL PUBLIC LICENSE /
+Version 2, June 1991 / Copyright (C) 1989, 1991 Free Software Foundation"*, with no occurrence of
+`LESSER`.
+
+🔑 **A diagnosis is not a fix, and "title block" was a diagnosis.** The correct rule is **title LINES, not
+a block** — and the fixture control (C4) is what printed it, because it asserted the *expected family*
+rather than merely that the matcher ran. => `Pattern P86-3`. **Noise series #486.**
+
+### 6. 🟢 `86-P3` HIT on both clauses — including the one about this KB itself
+
+**Clause A:** 4 of 5 `?` rows reproduce `NONE` at **45** spellings — and all four **exist** with live
+refs (2, 2, 4,333, 2), so they are **unlicensed, not absent**. The rows can be relabelled from `?` to
+*no grant found at 45 spellings*, which is a fact.
+
+**Clause B, about this KB's own data:** `compose/code/p85-submodules/qmark_reread_corrected.tsv` — the
+file whose name says **corrected** — **still records `woocommerce/woocommerce` as LGPL**, the exact
+misclassification `85-D2` documented in prose. **Confirmed by `grep`.** 🔑 **Pass 85 found the defect,
+wrote it up in two files, and left the wrong value in the machine-readable artefact a later pass would
+read.** A prose correction that does not reach the TSV is a correction only a human re-reading the
+narrative will ever apply. => `Pattern P86-5`.
+
+### 7. 🟢 `86-P5` HIT at exactly its bar — and reversing the bar changed the pass's behaviour
+
+**2 of 4 regions** yielded a new 2026-dated placeable finding (**EMEA**, **LATAM**); **NA** and **APAC**
+returned 100 % held tokens and are written down as researched nils. Pass 85 sealed the same sweep in the
+**opposite direction** — *"all 4 of 4 yield nothing new"* — and was **REFUTED at 1 of 4** after four
+passes of calling the channel saturated.
+
+🔑 **The mandated query returned 100 % held tokens in ALL FOUR regions.** Both new findings came from a
+**second, regulation-specific probe**. **The channel was never saturated; the sampling was** — and the
+figure that said otherwise described the sampling, exactly as `Pattern P85-6` claimed. => `Pattern P86-6`.
+
+### 8. 🆕 EMEA: the EU AI Act duty that lands on the in-store camera
+
+New to this KB: **deployers** of **emotion-recognition** and **biometric-categorisation** systems must
+inform the people exposed to them (`emotion recognition` = **0** prior, `biometric categorisation` =
+**0**); penalties reach **€15 M or 3 % of worldwide annual turnover** (`15 million` = **0**); enforcement
+sits with national market-surveillance authorities, the European AI Office and the **European Data
+Protection Supervisor** (**0**). Art. 50 enforceable **2 Aug 2026**, Art. 50(2) marking grace period
+ending **2 Dec 2026** (both held), Annex III high-risk pushed to **2 Dec 2027**.
+
+🔑 **It is a DEPLOYER duty, so it falls on the retailer — Globant's client — not only on the vendor.**
+Shelf cameras, queue analytics and sentiment-at-till are in scope. All snippet-sourced; no primary
+source fetched.
+
+### 9. 🆕 LATAM: `83-G5` is no longer single-sourced, and an industry body names RETAIL
+
+Brazil's urgency regime of **16 Dec 2026** (Chamber, **298–154**) now appears across **multiple
+independent outlets** after **eight passes on one source**: `83-G5` is **downgraded to multi-sourced**,
+not closed. New: PL 2338's rapporteur substitute ties fines to the **whole group's worldwide revenue, up
+to 2 %** (`2% of global` = **0** prior); a vote was reported as scheduled for **21 Dec 2026** and **this
+pass could not confirm its outcome** (`86-G2`, stated unknown rather than guessed); **`Abes` warned the
+bill's effects on hospitals, schools and RETAIL had not been analysed** (`Abes` = **0** prior — the first
+source in this KB to name retail as an unanalysed sector of PL 2338). Mexico's Senate unveiled a general
+AI bill with **mandatory certification for high-risk systems** (**0** prior) and a national AI authority —
+**a proposal, not law.** **Noise series #487.**
+
+### 10. 🔴 Three more defects the controls did NOT print
+
+- **`86-D2`** — a relative `url = ../name.git` resolves against the **superproject** remote, so
+  `../plus.git` from `ariakit/ariakit` is `ariakit/plus`. The first normaliser stripped `../`, found no
+  slash, and filed **2 live GitHub slugs as NONGITHUB**.
+- **`86-D3`** — `NONE_AT_26_SPELLINGS` is produced by 26 consecutive 404s, and **a repository that does
+  not exist returns exactly that.** Re-probed with `git ls-remote`: **15 of 16 exist** with real refs and
+  are genuinely unlicensed; **1 (`ariakit/plus`) does not resolve at all.** "Unlicensed" and "gone" are
+  different findings and only one is about licensing.
+- **`86-D5`** — a grant can live in **prose in a README and in no file at all**:
+  `snowplow/snowplow-rdb-loader` (1,660 refs) ships **no licence file at 45 spellings** and declares the
+  **Snowplow Limited Use License** only in its README, pointing at `docs.snowplow.io`. **No filename
+  sweep of any length can see it.**
+
+### 11. 🔴 A dangling submodule, and three hosts this session cannot reach
+
+`ariakit/ariakit` — a published row — declares `app/src/plus` at `../plus.git`, resolving to
+`ariakit/plus`, which **`git ls-remote` cannot reach**. `git clone --recurse-submodules` on that row does
+not complete for an anonymous client. Whether it is deleted or private **cannot be distinguished on this
+session's channels** (`86-G4`). Three submodule URLs are off GitHub entirely (GitLab, Framagit, and a
+**self-hosted SSH** vendor host).
+
+### 12. 📌 Nomination for pass 87 — with the measurement attached, the UNIT stated and the instrument named
+
+🥇🥇 **RESOLVE THE BUILD COUPLING OF THE 15 RESTRICTED SNOWPLOW SUBMODULES** (`86-G1`). This pass proved
+the **grant** divergence and explicitly declined to claim a **licence** consequence, because build
+coupling decides and no build file was read. **That is the next measurable step, and it is measurable.**
+
+- **[unit = submodules; denominator = the **15** restricted submodules of `snowplow/snowplow` listed in
+  `compose/code/p86-submodule-grants/divergence86.tsv` with verdict `DIVERGENT`; build files probed at
+  `raw.githubusercontent.com/{bearer}/HEAD/{buildfile}` — the channel measured at HTTP 200 for ~1,900
+  fetches this pass — **NOT** `gh api repos/{slug}`, which is 403 on this session, **5th** industry]**
+- 🔑 **The bar, sealed in advance:** *"at least 1 of the 15 restricted submodules is referenced by path
+  from a build file in the superproject tree (`build.sbt`, `project/*.scala`, `docker-compose*.yml`,
+  `Makefile`, `*.gradle`, `package.json`, `dbt_project.yml`), as opposed to being vendored but never
+  built."* **Falsifier: none of the 15 is referenced from any build file — the submodules are then
+  inert checkouts and the divergence is a bookkeeping fact, not an engagement risk.**
+- **Probe set, declared now (`67-R4`):** enumerate build files at the 7 spellings above → `grep -F` each
+  submodule's **`path =`** (not its URL) → record the referencing file and line. **Positive control** on
+  `snowplow/snowplow`'s own `.gitmodules` path `1-trackers/javascript`; **negative control** on an
+  impossible path; **denominator assertion** that 15 rows parse from `divergence86.tsv` before any zero
+  is reported (`Pattern P84-6`); **a classifier fixture asserting the EXPECTED answer, not merely that
+  the matcher ran** (`86-D8` — the lesson that a diagnosis is not a fix).
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB.** No build file of any bearer has been
+  fetched by any pass.
+
+**Also nominated: (2) 🔴 REPAIR THE COMMITTED TSVs, NOT JUST THE PROSE** (`Pattern P86-5`) —
+`qmark_reread_corrected.tsv` still says LGPL; a pass that corrects a value in narrative and leaves it in
+the data has not corrected it. The instrument is a re-run of `classify3` over every committed `*.tsv`
+family column, diffed against the prose. **(3) RE-PROBE THE WHOLE PUBLISHED TIER AT 45 SPELLINGS** — this
+pass proved the 26-list produced **11 false "no grant" readings in 16**; the 1,146-slug tier was swept at
+15 and at 26, **never at 45**, so an unknown number of published `?` and `NONE` cells are false.
+**(4) READ THE README WHEN THE FILE SWEEP RETURNS NOTHING** (`86-D5`) — one fetch per no-grant slug, and
+it found a real licence on the first repository it was tried on. **(5) BRAZIL'S PL 2338 VOTE OF 21 DEC
+2026** (`86-G2`) — outcome unknown; the channel that could settle it has been dead for 49 passes.
+**(6) 🔴 `gmilano/retail-kb` STILL SHIPS NO LICENCE FILE FOR ITS OWN TABLE ROWS** — inherited,
+**twenty-third** pass; see §13.
+
+**Unusable tokens added by retail pass 86:** a **config KEY's case** as a parse boundary (git is
+case-insensitive for keys; `Url =` is a URL); a **relative submodule URL** as a non-GitHub URL; **26
+consecutive 404s** as evidence a repository is unlicensed (it is also what "deleted" looks like); a
+**hand-patched spelling list** as a grant vocabulary, for the **second** consecutive pass; a **24-line
+title block** as a licence title; a **diagnosis** as a fix; a **filename sweep** as a grant sweep when
+the grant is in the README; a **`$` anchor** on a line whose token ends at a tab; a **token with zero
+corpus occurrences** as a finding rather than a candidate; and the **mandated regional query** as a
+source of novelty — **100 % held tokens in all four regions.** **Noise series #488.**
+
+### 13. 🔴 Why this pass, too, did not add a licence file to `gmilano/retail-kb`
+
+Nomination (6) has now been inherited for **twenty-three passes**: this repository publishes **23,000+
+table rows** of licence facts and ships **no licence for them**.
+
+**The reason is unchanged and is restated rather than quietly dropped: choosing a licence is a legal
+decision belonging to the owner, not a measurement an agent can run.** Every other nomination in this
+file is settled by fetching bytes and counting them. **An agent that picks a licence because it looks
+reasonable has manufactured a grant on the owner's behalf.**
+
+🔑 **This pass adds one new argument, and it is the sharpest yet.** `86-D5` measured a repository whose
+**entire grant lives in its README and in no file** — and this KB's README says nothing about the terms
+of its 23,000 rows either. **By this pass's own method, `gmilano/retail-kb` would be filed
+`NONE_AT_45_SPELLINGS`, then README-probed, and would come back `NONE_FOUND`** — the same verdict this
+pass published against `matomo-org/matomo-icons` and `momotech/linkwork-backend`. **The blocker is
+named, the decision remains the owner's, and the KB is now measurably in the worst category its own
+instrument defines.** **Noise series #489.**
+
+## Nominations for pass 87
+
+*(Recorded at the very end, above the next pass's trends, strictly append-only and never re-ordered.)*
+
+1. 🥇🥇 **Resolve the build coupling of the 15 restricted Snowplow submodules** (`86-G1`) — bar,
+   falsifier, probe set and controls are specified in §12 above and are ready to seal verbatim.
+2. **Repair the committed TSVs, not just the prose** (`Pattern P86-5`).
+3. **Re-probe the whole 1,146-slug published tier at 45 spellings** — the 26-list was wrong 11 times in 16.
+4. **Read the README when the file sweep returns nothing** (`86-D5`).
+5. **Brazil's PL 2338 vote of 21 Dec 2026** — outcome unknown (`86-G2`); `83-G5` now multi-sourced.
+6. 🔴 **`gmilano/retail-kb`'s own licence** — 23rd pass, blocker named, owner's decision.

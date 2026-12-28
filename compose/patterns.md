@@ -13292,3 +13292,135 @@ written, and which would have been **spectacularly wrong on the single most reco
 and state **what result would mean the instrument rather than the world is at fault.** Then run it.
 **Two defects this pass (`85-D1`, `85-D2`) were caught by the data rather than by the fourteen controls —
 but the data was only legible because the seal had said what to watch for.**
+
+## Pattern P86-1 — "The superproject grant is not the grant of the tree"
+
+**The problem.** A studio clears a dependency by reading its `LICENSE`. `snowplow/snowplow` returns a
+genuine Apache-2.0 file. The clearance is recorded and the pipeline ships. **Fifteen of its 39
+submodules are restricted, and one of them is non-commercial only.**
+
+**The recipe, wired:**
+
+1. `curl -s -L -D - "https://raw.githubusercontent.com/{slug}/HEAD/.gitmodules"` — read the status from
+   the **LAST** `HTTP/` line (`181-R1`: `curl -sI` is 403, sixteen passes running).
+2. Parse stanzas with a **case-insensitive key match**: git config keys are case-insensitive, so
+   `Url =` is a URL (`86-D1`).
+3. Resolve `url =` to `owner/repo`, **including relative paths**: `../x.git` under `o/r` is `o/x`
+   (`86-D2`).
+4. Probe each resolved slug at **45** spellings — the 26-list produced **11 false "no grant" readings in
+   16** (`86-D4`).
+5. Classify from the **first three non-empty lines**, never a block (`86-D8`).
+6. Where the file sweep returns nothing, **fetch the README** — a grant can live only there (`86-D5`).
+7. Where a slug returns nothing at all, `git ls-remote` it: **"unlicensed" and "deleted" produce the
+   same 404s** (`86-D3`).
+8. **Pair bearer family against submodule family** and emit the divergence, not the census.
+
+**Instruments:** `compose/code/p86-submodule-grants/{fetch_stanzas2,family2,recensus,divergence2,existence,readme_grant}.sh`.
+**Scope limit, which is part of the pattern:** this clears a **grant** divergence, not a **licence**
+consequence. Build coupling decides whether vendoring creates a derivative work, and **step 8 does not
+read a build file.** Report *"divergence exists, review required"*; `86-G1` is the open legal question.
+
+## Pattern P86-2 — "The copyleft row is the honest row; the permissive row is where the divergence hides"
+
+**Measured, not asserted:** `fleetbase/fleetbase` is AGPL-3.0 with **14/14** submodules AGPL-3.0 at
+**34,353 bytes each — byte-identical**. `getlago/lago` is **2/2** AGPL. `matomo-org/matomo` is **16/17**
+GPL. **`snowplow/snowplow` is Apache-2.0 with 15 of 39 restricted.**
+
+**The recipe:** when triaging a platform shortlist, **do not rank by licence permissiveness.** Rank by
+**internal consistency**, which is a one-command measurement: probe every submodule, count distinct
+families, and flag any bearer whose submodule families are **not a subset of its own**. A project that
+chose AGPL chose it for the whole tree and usually enforces it uniformly; a permissive superproject has
+no mechanism that forces its vendored dependencies to match. **The risk is not the licence name. It is
+the variance.**
+
+## Pattern P86-3 — "A diagnosis is not a fix, and a control must assert the expected answer"
+
+`85-D2`: a GPL-2.0 body filed as LGPL because `LESSER` matched anywhere in the body. The prescribed fix
+was *"classify from the title block only."* **This pass implemented exactly that and reproduced the same
+wrong answer**, because GPL-2.0's preamble recommends the LGPL **by name** at non-empty line 15 — inside
+any block wide enough to catch another licence's title.
+
+**The recipe:**
+
+- State the fix as a **rule with a boundary** ("the first three non-empty lines"), not as a category
+  ("the title block"). A category is a diagnosis; only a boundary is executable.
+- **Write the control to assert the EXPECTED FAMILY, not merely that the matcher ran.** C4 fetched the
+  `85-D2` body and printed `title-block says: GNU GENERAL PUBLIC LICENSE` next to `LESSER anywhere in
+  body: 2`. **Those two lines together are what exposed it.** A fixture that only proves the classifier
+  executes would have passed.
+- **Re-run the corrected rule over the whole corpus, not just the fixture** — `census86.tsv` returns
+  **0 LGPL across 157 slugs**, and GPL-3.0 bodies (35,149 B) were never affected because only GPL-**2.0**
+  names the LGPL in its preamble. **The bug had a population of exactly one licence version.**
+
+## Pattern P86-4 — "A licence name does not carry the conditions bolted on top of it"
+
+`innocommerce/innoshop`'s cell reads **"Open Software License"** and that is correct. The 22,500 B
+`LICENSE.txt` adds **four numbered conditions above the OSL-3.0 text**, including:
+
+> *"3) The built-in official plugin marketplace of the system must be preserved and shall not be removed,
+> concealed, or altered."*
+
+**A white-label storefront may not remove the vendor's marketplace** without *"individual and explicit
+authorization from the official body."*
+
+**The recipe:** after the family is classified from the title lines, **diff the body length against the
+canonical text of that family.** OSL-3.0 canonical is ~17 KB; this file is 22,500 B. **A body materially
+longer than its canonical family text has something bolted on, and the delta is where it is.** Read the
+delta, not the whole file. This is cheap, it is a pure byte comparison, and it is the only step that
+would have caught condition 3.
+
+## Pattern P86-5 — "Correct the data, not only the narrative"
+
+`compose/code/p85-submodules/qmark_reread_corrected.tsv` — the file whose **name says corrected** — still
+records `woocommerce/woocommerce` as **LGPL**, the exact value `85-D2` documented as wrong, in prose, in
+two files, in the same commit.
+
+**The recipe:** a pass that finds a defect in a published value must, in the same commit, (a) correct
+the **prose**, (b) correct the **machine-readable artefact**, and (c) **re-run the generator** so the
+artefact's provenance still matches its content. If the generator cannot be re-run, **rename the file to
+say so** — `qmark_reread_UNCORRECTED.tsv` would have warned this pass in its filename. **A later pass
+reads the TSV, not the narrative**, and a correction that lives only in prose is a correction only a
+human re-reading the write-up will ever apply.
+
+## Pattern P86-6 — "A bar that HITs on emptiness rewards a lazy instrument"
+
+Pass 85 sealed *"all 4 of 4 regions yield nothing new"* and was **REFUTED at 1 of 4**, after four passes
+of calling the regional channel saturated. **Pass 86 reversed it** — *"at least 2 of 4 yield something
+new"* — and HIT at exactly 2.
+
+**The recipe:** when sealing a bar over a channel you suspect is exhausted, **point the bar at
+discovery, not at emptiness.** If the prediction succeeds when the sweep finds nothing, then a sweep
+that runs badly and a channel that holds nothing produce the **same score**, and the pass cannot tell
+them apart. Reversed, **the instrument's failure and the prediction's failure point the same way**, and
+a lazy sweep costs the pass its slot.
+
+**The measurement that proves it mattered:** the mandated query returned **100 % already-held tokens in
+all four regions**. Both new findings — the EU AI Act's deployer duties for emotion recognition and
+biometric categorisation, and `Abes` naming retail in Brazil's PL 2338 — came from a **second,
+regulation-specific probe that the reversed bar is what motivated running.** **Noise series #490.**
+
+## Pattern P86-7 — "The retail agentic-commerce stack, with the diligence attached"
+
+Concrete recipe for a 2026 retail engagement, naming only repos verified in this KB:
+
+| Layer | Repo | Grant (read) | Diligence note from pass 86 |
+|---|---|---|---|
+| Protocol | [bepleez/intent-commerce-protocol](https://github.com/bepleez/intent-commerce-protocol) | **Apache-2.0** | 🔴 owner **UNPLACED** — `gh api users/{login}` is 403 here |
+| Payments | [ZenHive/mpp](https://github.com/ZenHive/mpp) | **MIT** | HTTP 402 middleware; 🔴 owner **UNPLACED** |
+| Storefront | [innocommerce/innoshop](https://github.com/innocommerce/innoshop) | **OSL-3.0 + 4 conditions** | 🔴 **marketplace may not be removed** (`Pattern P86-4`); one plugin unauditable (`86-G3`) |
+| ERP | [Apache OFBiz](https://github.com/apache/ofbiz-framework) | **Apache-2.0** | held, 42 occurrences; no submodules |
+| Analytics | [snowplow/snowplow](https://github.com/snowplow/snowplow) | **Apache-2.0** | 🔴🔴 **15 restricted submodules, 1 non-commercial** — price the review before the SOW |
+| Analytics (alt) | [matomo-org/matomo](https://github.com/matomo-org/matomo) | **GPL-3.0** | 🟢 **16/17 GPL, internally consistent** — the honest self-hosted choice for EU residency |
+| Billing | [getlago/lago](https://github.com/getlago/lago) | **AGPL-3.0** | 🟢 2/2 AGPL; network clause applies to the whole tree |
+| POS hardware | [python-escpos/python-escpos](https://github.com/python-escpos/python-escpos) | **MIT** | 🔴 capability **database** is **CC** share-alike (`escpos-printer-db`) |
+| Fleet / last mile | [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | **AGPL-3.0** | 🟢 **14/14 AGPL, byte-identical** |
+
+**How to wire it:** OFBiz or innoshop as the system of record → `intent-commerce-protocol` as the agent
+contract → `mpp` for machine payments → Matomo (**not** Snowplow) for analytics where the client is EU
+and self-hosting → Lago for metering → `python-escpos` at the till, **with the capability DB treated as
+content, not code** → Fleetbase for delivery.
+
+🔑 **The substitution that this pass earns:** swapping Snowplow for Matomo trades an Apache-2.0 badge for
+a GPL-3.0 one and **removes fifteen restricted grants and one non-commercial package from the tree.**
+For a self-hosted EU deployment under the Article 50 regime, **the GPL row is the lower-risk row** — and
+that sentence is only sayable because the submodules were read.
