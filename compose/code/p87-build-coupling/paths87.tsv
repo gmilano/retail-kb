@@ -1,0 +1,15 @@
+snowplow-incubator/snowplow-bigquery-loader	4-storage/loaders/bigquery
+snowplow-incubator/snowplow-databricks-loader	4-storage/loaders/databricks
+snowplow-incubator/snowplow-micro	testing/micro
+snowplow/dbt-snowplow-utils	5-data-modeling/dbt-snowplow-utils
+snowplow/dbt-snowplow-web	5-data-modeling/dbt-snowplow-web
+snowplow/enrich	3-enrich/enrich
+snowplow/iglu-server	schema-registry/iglu-server
+snowplow/snowbridge	6-data-consumption/snowbridge
+snowplow/snowplow-elasticsearch-loader	4-storage/loaders/elasticsearch
+snowplow/snowplow-lake-loader	4-storage/loaders/lake-loader
+snowplow/snowplow-mini	testing/mini
+snowplow/snowplow-rdb-loader	4-storage/loaders/redshift
+snowplow/snowplow-s3-loader	4-storage/loaders/s3
+snowplow/snowplow-snowflake-loader	4-storage/loaders/snowflake
+snowplow/stream-collector	2-collectors/stream-collector
