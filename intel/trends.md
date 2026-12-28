@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # 📡 Trends — Retail & Consumer
@@ -16773,3 +16773,222 @@ built from a guessed slug; a distinct-fingerprint count read as a count of disti
 homograph rate quoted without the query that produced it; a manifest's SPDX id as a licence verdict when no
 file backs it; a presentation date read as a compliance date; and a second census file written beside the
 first without retiring either.
+
+## Added 2026-12-28 (pass 78) — a sealed bar refuted by a stratum effect the nomination predicted and under-provisioned for, a repository carrying three licences at once, and a 17-pass source-limit note that blamed the wrong thing
+
+> Plane pre-declared by pass 77 §12. **Seal `db91e18` committed before the first search**; denominator
+> pinned to `619e921` and to blob `45a45e7653de9482d6cd2bfafe33de48c50c0179` **by ref** (`70-R0`).
+> Scorecard: `compose/predictions_pass78_scored.md`. **2 HIT · 2 REFUTED · 2 HIT-with-refuted-rationale.**
+
+### 1. 🥇🥇 `78-P1` REFUTED — 7 of 1,418, and the sample contained the evidence that motivated the probe
+
+**Noise series #370.** The whole spine was probed at the five declared spellings: **7,090 requests, 12 ×
+HTTP 200, 7,078 × HTTP 404, zero other statuses.** Numerator **7 repositories / 9 grant files**; bar was
+**≥ 12**; falsifier (**11 or fewer**) **triggered**. [unit = repositories; denominator BY REF.]
+
+**The mechanism, measured:** of this pass's 7 hits, **2 lie in the first 120 rows pass 77 sampled — and
+they are precisely the 2 pass 77 found.** The remaining **1,298 rows yielded 5**. Sampled stratum
+**1.667 %**, unsampled stratum **0.385 %**, ratio **4.33×**; whole-corpus rate **0.494 %**, overshoot on
+the point estimate **3.38×**.
+
+🔑 **The nomination named this risk and then under-provisioned for it.** Its rationale reads: *"a bar of 12
+is half the point estimate and survives the first-120 sample being unrepresentative in the favourable
+direction."* It was unrepresentative in exactly that direction — **by 3.38×, against a provision of 2×.**
+⇒ `Pattern P78-5`. **The generalisable test, available at seal time and free:** *does the sample contain
+the observations that caused the probe to be proposed?* Here both `DaneSlattery/hx711` and `Canner/WrenAI`
+were in it. **A stratum selected because it contains hits cannot estimate the rate in the stratum that does
+not.**
+
+### 2. 🥇🥇 A repository carrying THREE licences, and the family's name was wrong
+
+**Noise series #371.** `DaneSlattery/hx711` publishes `LICENSE` = **GPL-3.0 at 35,149 B** (canonical),
+`LICENSE-APACHE` = Apache-2.0, and `LICENSE-MIT`. Pass 77 called this family *"suffixed dual-licence
+halves"* — the Rust `MIT OR Apache-2.0` convention, which `spruceid/isomdl`, `fitzgen/rent_to_own` and
+`kovagent/hourskit` genuinely are. **`hx711` is a copyleft repository with two permissive files lying
+beside the grant that governs it.** An instrument that counted suffixed files and inferred "dual licence"
+would have typed a **GPL-3.0** repository as **permissive** — the most expensive direction of error
+available. ⇒ `Pattern P78-6`: **a filename is evidence of a file, never of a grant.**
+
+**And its `LICENSE-MIT` is an unfilled template**, first non-blank line `Copyright [year] [fullname]`.
+Placeholders never substituted. **The first unfilled-placeholder grant this KB has recorded**, in the same
+repository as the three-licence contradiction.
+
+🔑 **Two of the five declared spellings are dead probes in this corpus:** `LICENSE-BSD` and
+`LICENSE-MIT.md` returned **zero 200s across all 1,418 rows** (2,836 requests, 0 hits). The 9 hits were
+`LICENSE-APACHE` ×5, `LICENSE-MIT` ×3, `LICENSE-APACHE-2.0` ×1. **40 % of the sealed probe set measured
+nothing** — worth knowing before the next pass pays for it again.
+
+### 3. 🥇🥇 `78-P3` HIT on its bar — and the rationale sealed with it is REFUTED, exactly as `77-P1` was
+
+**Noise series #372.** The bar was *"a Portuguese-language search returns ≥ 1 named, dated Brazilian
+AI-regulation instrument."* **Measured: `PL 2338/2023`, with its chamber history. HIT.**
+
+🔴 **But the claim the slot was written to test is false.** The slot's stated premise was that *"the
+language of the query, not the availability of the fact, produced [pass 77's] gap."* **This pass's
+ENGLISH LATAM search returned `PL 2.338/2023` too** — same instrument, same dates, in the same run. **The
+gap was not linguistic.** Portuguese added genuine depth (the CDC and CONAR as what actually binds today;
+the contested 16 Dec 2026 urgency regime) but it did **not** supply the instrument's existence.
+
+🔑 **So the honest finding is about pass 77's instrument, not about language or about Brazil:** pass 77
+searched LATAM in English and reported no Brazilian AI instrument; this pass searched LATAM in English and
+found one immediately. **The variable that changed is not the language — it is that the search was run
+again.** ⇒ `Pattern P78-7`. **This is the second consecutive pass in which a slot's bar was met and its
+rationale refuted** (`77-P1` was the first). Two for two is no longer an anecdote: **this KB's nominations
+are better at predicting outcomes than at explaining them**, and the scorecard must keep scoring the two
+separately.
+
+**The same correction applies to the open-source claim.** `codespar/mcp-dev-latam` — MIT, 280★, Pix and
+NF-e — was found by an **English** topic query (`topic:agentic-commerce`), not by Portuguese. **The LATAM
+artefact was never hidden behind a language barrier. It was behind a better query.**
+
+### 4. 🥇 The agent tier has a machine-readable selector for the first time in 14 passes
+
+**Noise series #373.** `topic:agentic-commerce` → **1,701 repositories**. Run beside the keyword queries
+this KB has used since pass 64, the contrast is stark: keyword queries returned **124 rows, 34 already
+published, and a majority not retail at all** (`reduxjs/redux`, `pyenv/pyenv`, `portainer/portainer`,
+`feralinteractive/gamemode`, `immich-app/immich`); the topic query returned a tier that is commerce all the
+way down. ⇒ `Pattern P78-1`. **Re-run the topic next pass; retire the keyword set.**
+
+### 5. 🥇 Scope carve-outs, and the measurable line between a tolerated edit and a broken badge
+
+**Noise series #374.** `internet-court/internet-court-skill` (**7,395★**) is badged **`NOASSERTION`** over
+an `LICENSE` that is **MIT at 1,541 B**; the 470-byte overage is a clause scoping the grant to the root
+`SKILL.md`, `README.md` and `integrations/`, and **explicitly excluding `vendored/`**, whose contents are
+not enumerated. `openlup/openlup` prepends a holder line to canonical Apache-2.0 — **11,357 + 42 = 11,399 B
+exactly** — and GitHub **still badges it `Apache-2.0`**.
+
+🔑 **Prepending a holder does not break licensee matching; inserting a clause does.** +42 B tolerated,
++470 B not. ⇒ `Pattern P78-4`. **For an engagement the consequence is sharper than the badge:** the
+`internet-court` MIT covers the router and not the cargo, and **the file does not say what the cargo is.**
+
+### 6. 🥇🥇 `78-P6` HIT — and a 17-pass-old source-limit note has been blaming the wrong thing
+
+**Noise series #375.** Every pass since pass 62 has recorded *"`curl -sI` is 403 for everything"* — pass 77
+logged it for the **16th** consecutive pass. Measured this pass:
+
+| target | `curl -sI` |
+|---|---|
+| `raw.githubusercontent.com` | **200** |
+| `https://www.apache.org` | **200** |
+| `odoo.com` | 403 `connect_rejected` |
+| `erpnext.com` | 403 `connect_rejected` |
+| `medusajs.com` | 403 `connect_rejected` |
+
+**The bar asked for ≥ 1 non-GitHub host returning non-403. `www.apache.org` returned 200. HIT.**
+
+🔑 **The note attributed to an HTTP METHOD what is a HOST ALLOWLIST.** The proxy's refusal arrives as
+`connect_rejected` at connect time — *"this session's network settings don't allow this host"* — and it
+refuses the host whatever method is used. `-sI` was never the problem. **The cost of the misattribution is
+seventeen passes of not using `curl -sI` on the hosts where it works**, and an unknown number of
+`curl -D -` fallbacks written to route around a method-level block that does not exist. ⇒
+`Pattern P78-8`. **A source limit must name the axis it was measured on** — method, host, or both — **or it
+will be generalised to the wrong one.**
+
+### 7. 🔴 Three unlicensed repositories, two in the official orgs of commerce platforms
+
+**Noise series #376.** `medusajs/medusa-agent-skills` (239★, **the Medusa org**),
+`Weaverse/shopify-hydrogen-skills` (99★) and `vuestorefront/vue-storefront` (**10,959★, the Alokai org**)
+return **404 at eighteen spellings**; `vue-storefront` on **four branches** and with **no `license` key in
+`package.json`**. **The platforms are licensed; their agent-facing layers are not.** ⇒ `Pattern P78-3`.
+
+🔑 **Bound, stated rather than buried:** `gh api repos/{slug}` is **403 in this session**, so the
+authoritative endpoint was unavailable. These are **absences over reachable routes**, recorded as
+*unresolved*, not as legal conclusions. The practical instruction is unchanged — **ask before shipping** —
+but the KB may not claim more than it measured. *(Cf. media `187-P1`: a channel's known limit costs
+withheld data, not wrong data.)*
+
+### 8. 🥇 A permissive full ERP, and the thirty-two-pass shape of this layer finally has an exception
+
+**Noise series #377.** [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) — **12,556★,
+`LICENSE` = MIT at 1,077 B canonical.** This file has recorded since pass 9 that retail's platform layer is
+*permissive at the storefront, copyleft at the ERP* (Odoo LGPL-3.0 + proprietary Enterprise, ERPNext
+GPL-3.0, Dolibarr GPL, smartstore AGPL-3.0, lakasir GPL-3.0). **Aureus is the first MIT ERP in the tier at
+scale.** 🔑 **Unprobed, and named as such:** whether it carries a **subdirectory carve-out** of the Odoo /
+`internet-court` kind. Pass 75 established carve-outs live in subdirectories, not root grants. **Quote
+"MIT at the root, subdirectories unprobed" — not "MIT, no carve-out".**
+
+### 9. DEFECTS — all three printed by this pass's own controls or follow-up probes (`168-R1`)
+
+- **`78-D1`** — **this pass's first licence probe used an 8-spelling list that omitted `license.md`** and
+  reported **4 repositories with no grant file**. The true figure is **3**: `bagisto/nextjs-commerce`
+  carries `license.md`, lower-case. **A 33 % overstatement of an absence claim**, caught only because the
+  four were re-probed at 18 spellings before publication. **Published figure is 3.** This is `187-D4`'s
+  family — *an omission in a spelling list reads as an absence in the world* — and it is the second
+  consecutive pass in which a spelling list was the defect.
+- **`78-D2`** — **GitHub's search tokeniser silently broke three multi-word queries.** `demand forecasting`
+  matched `on-demand`; `inventory management` matched `version management` and `configuration management`;
+  `OR` did not restrict. Result: **124 candidate rows, a majority unusable**, including `pyenv/pyenv` and
+  `feralinteractive/gamemode` in a *retail* sweep. Caught because the rows were eyeballed against the
+  industry before publication, **not** by any control — **a control for query precision does not exist in
+  this KB and should.** Nominated below.
+- **`78-D3`** — the background launcher reported **exit 1 while the sweep was running correctly**: the
+  wrapper's progress `wc -l` ran against a reset working directory and failed, which the harness surfaced
+  as a failed task. **The probe was unaffected** (7,090/7,090 rows written). Recorded because *a
+  false failure is as expensive as a false success*: the next pass may otherwise treat a healthy instrument
+  as broken and re-run 7,090 requests.
+
+### 10. Source limits, measured this pass
+
+- **`WebFetch` unavailable for every non-GitHub host — 49th pass across the fleet.** Every market figure in
+  `intel/market.md` is search-result text, marked NOT CITABLE accordingly.
+- 🔴 **`curl -sI` is NOT 403 for everything — see §6. The 17-pass note is corrected, not carried.**
+- **`gh api repos/{slug}` is 403 in this session** (*"GitHub access to this repository is not enabled"*),
+  reproducing media `187-D3`. **Working:** `gh api search/repositories`, `raw.githubusercontent.com`.
+- 🔴 **`https://github.com/{slug}` over plain `curl` is 403** — the proxy serves `raw.githubusercontent.com`
+  but not github.com HTML. **URL verification in this KB must use `raw.` or `search/repositories`;
+  a `curl` against the github.com page cannot distinguish a dead repo from a blocked host.** Consistent
+  with §6: it is the host that is refused.
+- **Web search surfaced six `awesome-agentic-commerce` owners that `gh api search/repositories` does not
+  return** (`juanmenesesxcom-sudo`, `kevinhu1228`, `TyFuGotchu`, `vc1492a`, `jason11758`, `uda-eth`); GitHub
+  search returns **13 repositories of that name across 11 owners**, of which only `sthamann` overlaps the
+  search-engine set. **Unexplained; not published as rows.** The same name carries **four different licence
+  declarations** across those owners — `CC0-1.0`, `MIT`, `NOASSERTION` and `NONE`.
+
+### 11. 📌 Nomination for pass 79 — with the measurement attached, the UNIT stated, the instrument named, and the bytes that do not yet exist identified
+
+🥇🥇 **DIFF `meilisearch/meilisearch`'s `LICENSE` AGAINST ITS `LICENSE-MIT` AND SAY WHICH ONE GOVERNS.**
+This KB recommends Meilisearch as a retail **retrieval foundation** in `repos/foundations.md` and in
+patterns in `compose/patterns.md`. Pass 78 established that it publishes **both** files and **did not read
+either**.
+
+- [measured, unit = repositories, denominator = the 7 rows of
+  `compose/code/p78-suffixed-family/newly_found.tsv`, **BY REF**]: `meilisearch/meilisearch` carries
+  `LICENSE` (published, fingerprinted by earlier passes) **and** `LICENSE-MIT` (found this pass, **never
+  fetched**).
+- **Probe set for pass 79, declared now (`67-R4`):** fetch both bodies at branch `main`, record
+  `raw_len`, `norm_len` and `fingerprint12` for each under the **committed** gate, and diff them.
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"the two bodies are NOT byte-identical."*
+  **Falsifier: they are byte-identical.** Rationale stated with it: `hx711` and `stateset-icommerce` each
+  carry suffixed files that **contradict** their primary grant, so the prior that a suffixed file merely
+  duplicates the primary is **already refuted twice in this corpus** — but never tested on a repository
+  this KB actually recommends.
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST** (`77-D1`, `Pattern P77-5`): `meilisearch`'s `LICENSE-MIT`
+  has never been fetched by any pass. **This is a prediction.**
+
+**Also nominated:** **(1) 🔴 BUILD A QUERY-PRECISION CONTROL** — `78-D2` was caught by eye, not by an
+instrument; a positive/negative control on *search queries* (does the query return a known-retail repo?
+does it reject a known-non-retail one?) does not exist in this KB and every pass pays for its absence.
+**(2) 🔴 RETIRE ONE OF THE TWO CENSUS SPINES** — carried from pass 77 nomination 1, **unpaid and now 2
+passes open**; this pass pinned `norm_final.tsv` because the sealed bar named it, while
+`norm_final_v2.tsv` sits beside it carrying the republished column. **A corpus with two spines is a corpus
+with none.** **(3) PROBE `aureuserp/aureuserp` FOR A SUBDIRECTORY CARVE-OUT** — 12,556★, the tier's first
+MIT ERP, root grant unscoped, subdirectories unread. **(4) 🔴 ISOLATE THE ONE BYTE BETWEEN THE TWO MIT
+FINGERPRINTS** — pass 76 nomination 1, pass 77 nomination 2, **now 3 passes open**; the bodies are already
+committed under `compose/code/p72-series-grants/bodies/`, so **it is a read, not a forecast, and it costs
+one `cmp`.** **(5) ODOO'S COMMUNITY/ENTERPRISE SPLIT — nomination 5 of pass 75, now 4 PASSES OPEN** on
+56,709★. **(6) THE UCP CONFORMANCE SUITE'S COVERAGE, NOT ITS SIZE** (`73-G8`, **6th pass**): 979 tests
+against how many normative MUSTs? **(7) RESOLVE THE `awesome-agentic-commerce` OWNER DISCREPANCY** — six
+owners returned by web search that GitHub search does not return, and four licence declarations over one
+list. **(8) `apache/ofbiz`'s REAL CADENCE on Apache infrastructure — 7th pass.** **(9) THE THREE
+UNLICENSED AGENT-SKILL REPOS, ASKED OF A HUMAN** — Medusa's own org at 239★ and Alokai's at 10,959★.
+
+**Heredadas: `152-R0` DECLINED a 46th pass**, and **`gmilano/retail-kb` still ships NO licence file for its
+own table rows — thirty-three passes old, and this pass did not fix it either.**
+
+**Unusable tokens added by retail pass 78:** a safety factor of 2 against an unmeasured stratum effect; a
+sample that contains the evidence motivating the probe, used to estimate the rest; a suffixed filename read
+as a dual-licence half; an eight-spelling list omitting `license.md`, read as an absence; a multi-word
+GitHub search term assumed to be a phrase; `OR` assumed to restrict; a source limit attributed to an HTTP
+method when it was a host allowlist; a `curl` against a github.com page as a repository-existence test; a
+background launcher's exit code read as the instrument's exit code; and a web-search result set treated as
+a superset of `gh api search/repositories`.

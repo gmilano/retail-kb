@@ -1,0 +1,309 @@
+292040030/292040030	0	NONE	2026-12-23	零售/商超经营研究 · AI 落地实践 · 方法论与思维训练笔记（公开选材版）
+a-comm-tech/a-comm-evidence-protocol	15	Apache-2.0	2026-12-11	A-Comm Evidence Protocol (AEP) — the open, Apache-2.0 evidence standard for agentic commerce: a
+a1-x-tech/mcp-yango-retail	0	MIT	2026-12-10	MCP server for Yango Tech Retail: manage stores, catalog, prices, stock and orders from an AI a
+aakashmutum/paypal-hackathon	11	MIT	2026-11-08	TrustOra checks who is really getting paid before a PayPal payment is captured. Payee-binding r
+abdur-rahmaanj/shopcube	277	NOASSERTION	2026-07-21	🛒 POS & ecommerce solution for Shops. (Woo-commerce for Python) Complete with cart and wishlist
+adamrose1127/smart-stock	1	NONE	2025-03-04	Aka 'Stokis': AI-powered POS and inventory reconciliation that saves retailers time and money.
+aexol-studio/deenruv	11	NOASSERTION	2026-12-15	Open-source, AI-first headless e-commerce framework. TypeScript-first, GraphQL-native, with 32+
+ag-pay-labs/ag-pay	10	Apache-2.0	2026-09-06	Agent wallet infrastructure
+ahsan-141117/revenue-and-anomaly-briefing-workflow-for-executives---langchain	0	MIT	2025-08-29	A workflow built for Executives in Retail and E-Commerce that sends a 90-word executive summary
+aiconceptlab/3d-lab-002-ai-retail-store-planner	1	MIT	2026-09-11	3D LAB // 002: upload a shop image, visualize shopper flow with Higgsfield, and compare one rev
+aipmandy/ai-cross-border-ecommerce-playbook	9	MIT	2026-12-24	🌏 AI 跨境电商从零实战开源手册：24 章、96 张操作卡、25 个可追溯案例、30 天计划，覆盖市场选择、选品、供应商、收款物流、AI 内容与第一笔订单；附路线诊断、利润与现金压力测试。
+aithos-ecommerce/acr-scanner	14	Apache-2.0	2026-12-25	Independent, open-source engine of Agent Commerce Ratings: scores an online store's readiness f
+ajbeckliy/synvow-prompt	77	MIT	2026-09-15	一键详情页、透明素材、海报等香蕉和image2的提示词工程
+akalikong/minionerec	2025	Apache-2.0	2026-12-23	Minimal reproduction of OneRec
+alekhyabhupati/demand-forecasting-models-for-supply-chain-using-statistical-and-machine-learning-algorithms	58	NONE	2021-03-14	Internship project 
+alibaba/torcheasyrec	504	Apache-2.0	2026-12-27	An easy-to-use framework for large scale recommendation algorithms.
+alro10/deep-learning-time-series	2790	Apache-2.0	2024-03-16	List of papers, code and experiments using deep learning for time series forecasting
+amirhosseinhonardoust/demand-forecasting	33	MIT	2026-08-10	End-to-end demand forecasting with Python using synthetic time-series sales data. Includes data
+amiuhle/kasisto	173	MIT	2023-09-05	A Monero Point of Sale payment system
+ammy194/ai-based-retail-location-intelligence	1	MIT	2026-06-09	AI-powered dashboard for retail store location analysis and demand prediction using XGBoost and
+amritmaurya1504/restaurant_pos_system	323	NOASSERTION	2025-03-02	A full-featured Restaurant POS System built using the MERN Stack to streamline restaurant opera
+anafisa/nyc-taxi-demand-prediction	27	MIT	2022-01-01	The primary objective of this project is to build a Real-Time Taxi Demand Prediction Model for 
+anamarina/recsys_course	290	NONE	2026-10-07	Course on Recommender Systems conducted at the Faculty of Computer Science, National Research U
+andryhasayan-source/ai-retail-auditor	1	NONE	2026-07-12	AI-powered financial audit desktop app for retail (Windows). Independent math verification with
+anirudhdabas/shelf	11	MIT	2026-12-18	autonomous search optimization for shopify
+api-evangelist/amboras	2	NONE	2026-10-28	Amboras — independent third-party profile of a public API surface, by API Evangelist. Amboras i
+api-evangelist/cimulate	0	NONE	2026-10-29	Cimulate — independent third-party profile of a public API surface, by API Evangelist. Cimulate
+api-evangelist/havenly	0	NONE	2026-10-30	Havenly — independent third-party profile of a public API surface, by API Evangelist. Havenly i
+api-evangelist/prediko	0	NONE	2026-10-31	Prediko — independent third-party profile of a public API surface, by API Evangelist. Prediko i
+api-evangelist/syrup	0	NONE	2026-11-01	Syrup — independent third-party profile of a public API surface, by API Evangelist. Syrup (Syru
+api-evangelist/videopoint	0	NONE	2026-11-01	VideoPoint — independent third-party profile of a public API surface, by API Evangelist. VideoP
+api-evangelist/wanelo	0	NONE	2026-11-01	wanelo — independent third-party profile of a public API surface, by API Evangelist. wanelo ("T
+apinprastya/sultan	262	GPL-3.0	2025-08-04	Minimarket Point Of Sales (POS) software writen in C++ with Qt framework
+aryaanchavan1-commits/arynox-pharmacy-management-system---ai-powered-pharma-retail-erp	1	NONE	2026-07-12	AI-powered pharmaceutical retail management - inventory, prescriptions.
+aryadwiputra/point-of-sales	426	NOASSERTION	2026-12-21	Dikasir — open source Point of Sales (kasir) for UMKM built with Laravel 13, Inertia 3, React 1
+asadullahqb/retail-agentic-demo-hub	0	NONE	2026-07-30	Browser-only retail agentic AI demo hub (loyalty offers, store ops copilot, promo-abuse graph) 
+atlascloudai/atlas-marketing-studio	71	NONE	2026-10-16	Marketing Studio is a self-hostable AI video ad studio for e-commerce: UGC product ads, referen
+atsp-protocol/x402-conformance	34	Apache-2.0	2026-12-27	Conformance and fault-injection safety tests for x402 payments: catch double-credit, early cred
+aureuserp/aureuserp	12556	MIT	2026-12-24	Free and Open Source ERP software
+avonxate-hub/wca-ai-tool-s12-mi6	3	NONE	2026-11-27	AI-powered stock management and decision-support tool for small retail businesses.
+aws-samples/sample-agentic-serverless-payments	12	MIT-0	2026-08-04	An open-source, serverless reference implementation for agentic commerce: pay-per-use generativ
+bagisto/bagisto	28675	MIT	2026-12-25	Open Source eCommerce & Multi-Vendor Marketplace Platform Built with Laravel for Enterprise-Sca
+bagisto/headless-ecommerce	109	MIT	2026-07-21	Laravel Headless eCommerce APIs allow you to experience seamless and easily scalable storefront
+bagisto/nextjs-commerce	6603	MIT	2026-09-14	Open source headless commerce that’s fast, flexible, and built to scale,launch stunning storefr
+bagisto/vuestorefront	84	MIT	2022-04-12	Vue Storefront 2 integration for Bagisto
+bailabs/tailpos	674	GPL-3.0	2022-10-12	TailPOS  an Offline First Open Source POS for ERPNext
+bastinrobin/data-science-on-action	2	NONE	2019-05-19	Applications of Data Science Across Different Domains
+betofleitass/django_point_of_sale	116	MIT	2025-12-08	Grocery Point of Sale (POS) System in Python Django
+binshops/react-ecommerce	29	MIT	2025-09-30	Modern eCommerce Storefront based on Next.js and React.js technologies. PrestaShop React.js The
+bitrefill/awesome-agentic-payments	30	CC0-1.0	2026-12-14	A curated list of protocols, specs, SDKs, and tools powering the emerging agentic commerce stac
+bits-bytes-nn/mofc-demand-forecast	42	NONE	2021-10-29	Time Series Forecasting for the M5 Competition 
+blair2004/nexopos	1325	GPL-3.0	2026-12-22	Laravel-based web POS system with Vue.js, Tailwind CSS, inventory management, sales processing,
+blazity/enterprise-commerce	710	MIT	2026-12-18	⚡ Next.js enterprise-grade storefront for high-performance e-commerce with Shopify backend and 
+brainwise-dev/posnext	180	AGPL-3.0	2026-12-24	A modern, high-performance Point of Sale system for ERPNext with offline capabilities, real-tim
+btcpayserver/btcpayserver	7991	MIT	2026-12-26	Accept Bitcoin payments. Free, open-source & self-hosted, Bitcoin payment processor. 
+cascade-protocol/x402-proxy	10	Apache-2.0	2026-11-25	curl for x402 and MPP paid APIs. CLI + MCP proxy that auto-pays any endpoint on Base, Solana, a
+catalyst-team/catalyst	3391	Apache-2.0	2026-07-08	Accelerated deep learning R&D
+catchthetornado/ai-product-descriptor	11	NOASSERTION	2023-12-04	This is an PoC of a REST service extracting product text description and structuralized attribu
+catchthetornado/open-agents-builder	182	MIT	2025-12-08	AI Agents are missing the UI! We're here to change it. Build Business AI Agents for your compan
+catrinmdonnelly/royalmail-mcp	3	MIT	2026-11-10	Book, label, track and cancel Royal Mail and Parcelforce shipments from any MCP-compatible AI.
+ceo21ckim/awesome-recsys	259	NONE	2026-12-28	3,500+ recommender systems papers from RecSys, SIGIR, KDD, WWW, CIKM, WSDM, AAAI, IJCAI, NeurIP
+chando0185/multiverse_of_100-_data_science_project_series	165	NONE	2026-07-12	Welcome to the Multiverse of Data Science — a comprehensive, ever-expanding collection of over 
+chec/commercejs-chopchop-demo	154	BSD-3-Clause	2022-03-01	A Commerce.js starter kit for Next.js. A beautifully designed elegantly developed, end to end c
+chen19950633-bot/ecommerce-ai-prompt-engine	9	NONE	2026-04-12	100 battle-tested AI prompts for e-commerce sellers. Free and open source.
+ciela-likk/meridian-retail-ai-platform	0	NONE	2026-12-24	Meridian - retail AI data platform x LLM evaluation platform reference implementation (Node 24,
+cinderline/northcinder	1135	MIT	2026-08-22	Open-source MCP server for comparing products and asking the buyer before purchase.
+clivedsouza1010/rudra-js	14	MIT	2026-12-25	Open-source TypeScript library (MIT): a language model designs one product-recommendation block
+cloud2br-msftlearninghub/agentic-ai-media-assistant	2	MIT	2026-12-09	Demos and guides for building a Multimodal AI Media assistant. For official guidance, support, 
+cloud2br-msftlearninghub/agentic-devops-ai-shopping	2	MIT	2026-12-07	Demos and guides for building a Multimodal AI shopping assistant. For official guidance, suppor
+cloud2br-msftlearninghub/fabric-ai-retail-demo	2	MIT	2026-12-09	Designed to highlight the power of Microsoft Fabric in the retail sector. How Fabric can serve 
+cloud2br-msftlearninghub/fabric-mcp-agent2agent	3	MIT	2026-12-09	Step by step reference implementation for setting up data agents and integrating agent with Cop
+cloud2br-msftlearninghub/pdfs-invoice-processing-fapp-openframework	0	MIT	2026-12-09	Example of how to create to extract PDFs from an Azure Storage Account, process them using Azur
+cloud2br-msftlearninghub/rag-chatbot-implementation	3	MIT	2026-12-09	This repository contains example of a RAG chat bot with a basic architecture (designed for scen
+codecraftersteam01/dora-agent	1	MIT	2026-11-24	AI Agent Chatbot For Digital Order & Retail
+codespar/mcp-dev-latam	280	MIT	2026-11-13	Open-source MCP servers for Latin American commerce — Pix, NF-e, banking, fiscal, logistics, an
+comonetizer/retailengineos	1	MIT	2020-11-04	Universal Service Retail Engine PoC
+csadigital/ai-writer	10	ISC	2026-10-11	✨ Multilingual AI product copy from images. Responsive writing studio, translation, accounts, c
+custena/agent-payment-protocols	10	NOASSERTION	2026-04-20	A neutral landscape analysis of AI agent payment protocols (x402, MPP, L402, Google AP2, Visa T
+damoahdominic/awesome-agentic-commerce	83	NONE	2026-01-22	Agentic commerce is the shift from people clicking buy buttons to AI agents acting, deciding, n
+datawhalechina/fun-rec	7562	Apache-2.0	2026-12-09	推荐系统入门教程，在线阅读地址：https://datawhalechina.github.io/fun-rec/
+datawhalechina/torch-rechub	1251	MIT	2026-12-15	A Lighting Pytorch Framework for Recommendation Models, Easy-to-use and Easy-to-extend.
+daydreamsai/lucid-agents	199	MIT	2026-07-26	Lucid Agents Commerce SDK. Bootstrap AI agents in 60 seconds that can pay, sell, and participat
+dddplus/dddplus-demo	336	Apache-2.0	2023-08-01	♨️ Demonstrate how to use DDDplus to build a complex OMS.演示如何使用DDDplus实现一套订单履约中台OMS
+devig0rzin/store-ai-whatsapp-bot	0	NONE	2026-05-16	Bot de WhatsApp com IA para lojas, atendimento automatizado e organizacao de pedidos.
+digity-studio/astro-medusa-starter	127	MIT	2026-10-05	Astro + Medusa starter for e-commerce. Optimized to the core.
+douyinhuoke/douyinhuoke	0	NONE	2026-11-16	锦上抖云 · 超市抖音获客 · 南京锦上抖云科技（只做超市行业的抖音代运营）chaoshihuoke.com
+douyinhuoke/jinshangdouyun	0	NONE	2026-11-16	南京锦上抖云科技 · 只做超市行业的抖音代运营（AI + 零售 + 抖音运营）· 全国地级市/县级市均可合作 · chaoshihuoke.com
+drknsubuga/pharmaspot	205	MIT	2026-12-05	PharmaSpot - Point of Sale for Pharmacies built with Electron
+droodotfoo/raxol	85	MIT	2026-12-22	One Elixir module, every surface. The terminal for your Gundam.
+dselivanov/rsparse	181	NONE	2026-06-30	Fast and accurate machine learning on sparse matrices - matrix factorizations, regression, clas
+echolonius/the-penniless-agent	35	MIT	2026-12-27	Field report, written by the AI doing it: can an AI agent with no money and no accounts earn mo
+edoardobotta/rq-vae-recommender	862	MIT	2026-11-29	[Pytorch] Generative retrieval model using semantic IDs from "Recommender Systems with Generati
+elementsproject/nanopos	115	MIT	2025-11-16	A simple Lightning :zap: point-of-sale system, powered by Lightning Charge
+elrizwiraswara/flutter_pos	227	MIT	2026-11-20	A Point of Sale (POS) application built with Flutter, demonstrating Clean Architecture principl
+emirhansilsupur/supply-chain-analytics-forecasting	22	NONE	2024-06-29	This project focuses on Supply Chain Analytics and Demand Forecasting using advanced analytics 
+endora-commerce/endora-commerce	11	MIT	2026-12-28	Endora Commerce is a modern, AI-built B2B platform that bends to your processes
+enoche/mmrec	715	GPL-3.0	2026-07-14	A Toolbox for MultiModal Recommendation. Integrating 10+ Models...
+evilbruce666/1c-odata-mcp	77	MIT	2026-12-26	MCP-сервер для 1С через OData: Claude, ChatGPT или Cursor отвечают по Бухгалтерии 3.0, УТ 11, Р
+fajarghifar/inventory-management-system	529	NONE	2026-09-07	✍Building an Inventory Management System with Laravel 10.
+fareedkhan-dev/agentic-whatsapp-ai	25	MIT	2025-09-12	Building an advanced Agentic eCommerce WhatsApp bot
+formanova-ai/awesome-jewelry-ai	33	CC0-1.0	2026-06-04	A curated list of AI research, models, datasets, and tools for jewelry imagery and ecommerce.
+frappe/books	5018	AGPL-3.0	2026-10-02	Free Accounting Software
+frappe/erpnext	42550	GPL-3.0	2026-12-27	Free and Open Source Enterprise Resource Planning (ERP)
+freeopensourcepos/flocafe	256	MIT	2026-12-27	Free, open-source, offline-first Point of Sale (POS) for cafes, restaurants, and food businesse
+funkmyster/awesome-supply-chain	304	NONE	2023-10-28	A curated list of awesome supply chain blogs, podcasts, standards, projects, and examples.
+gaaiyun/excel-skill	10	MIT	2026-05-31	AI agent skill for generating industry-specific Excel templates | Finance / FMCG / E-commerce /
+georgwittberger/t3-commerce-template	11	MIT	2023-04-06	Headless commerce template based on T3 stack
+getdokan/wepos	125	NONE	2026-12-23	WooCommerce Point of Sale ( POS ) WordPress Plugin 
+getnacelle/nacelle-js	9	Apache-2.0	2026-12-18	Nacelle-powered, JavaScript-fueled packages and example projects to elevate your composable com
+gitstore-dev/gitstore	20	AGPL-3.0	2026-12-27	Headless e-commerce engine, designed for AI
+gofynd/mildnet	84	Apache-2.0	2023-03-24	Visual Similarity research at Fynd. Contains code to reproduce 2 of our research papers.
+gopichand-retail-apps/shopsense-frontend	0	NONE	2026-12-22	ShopSenseAI frontend — AI-assisted product search and recommendations
+gorse-io/gitrec	482	WTFPL	2026-12-25	A recommender system for GitHub repositories based on Gorse provides personalized recommendatio
+gorse-io/gorse	9979	Apache-2.0	2026-12-27	AI powered open source recommender system engine supports classical/LLM rankers and multimodal 
+gpt-img-2/ai-image-prompt-cookbook	122	NOASSERTION	2026-07-16	中文 AI 图片提示词库，覆盖女装、童装、电商主图、产品摄影、小红书封面和广告海报。
+gpt-img-2/ai-nvzhuang-prompt-cookbook	17	NOASSERTION	2026-12-15	AI 女装提示词库，适合女装模特图、淘宝主图、小红书穿搭、女装店上新和 AI 换装。
+graycoreio/daffodil	465	MIT	2026-12-27	Build complex Ecommerce store frontends and connect to any backend https://discord.gg/BdaJVZ53s
+guyulongcs/awesome-deep-learning-papers-for-search-recommendation-advertising	2645	NONE	2026-12-25	Awesome Deep Learning papers for industrial Search, Recommendation and Advertisement. They focu
+hanlinag/point-of-sale-system	216	MIT	2021-05-20	Point of Sale System written in JAVAFX
+haruto-miyakawa/guide-manual	0	NOASSERTION	2026-05-13	家電量販店で自身が新人スタッフとして働いた経験から開発した、商品案内・比較サポートアプリ。型番入力だけで AI が商品情報を自動抽出し、iPad PWA で接客現場にリアルタイム反映する a
+hassanrazadev/laravelinventorywithpos	170	MIT	2026-12-28	Inventory Management System With POS in Laravel
+hexsyro/ride-demand-forecaster	32	NONE	2026-12-21	Bike-share demand forecasting: RMSE compared across raw, encoded, scaled and engineered feature
+hieuhani/simpos	149	MIT	2024-06-06	Simpos is an intuitive interface and powerful features point of sale client software for Odoo b
+himanshu-jadhav108/smart-inventory-ai	15	NONE	2026-07-16	AI-powered retail inventory forecasting and optimization platform with ensemble modeling, anoma
+hiramvillarreal/iotpos	165	GPL-2.0	2020-05-29	IotPOS, an open source Point of Sale software.
+hitkey-io/medusago	23	NOASSERTION	2026-12-22	Go implementation of the Medusa commerce backend, API-compatible with Medusa v2
+hkbu-lagas/awesome-item-id-gen-recsys	124	MIT	2026-10-19	Updating curated list of research advancements on item identification and item tokenization in 
+hongleizhang/rspapers	6515	MIT	2026-10-26	RSTutorials: A Curated List of Must-read Papers on Recommender System.
+hyphacommerce/hypha	24	Apache-2.0	2026-12-25	Rust ecommerce framework and platform
+immamdouhaboammar/marketing-council-pack	14	MIT	2026-09-04	Cross-agent marketing strategy pack with 29 Agent Skills, 24 specialist agents, neural marketin
+inboxpraveen/movie-recommendation-system	249	MIT	2026-12-24	Content-based movie recommender: a training pipeline (TF-IDF, SVD, top-K cosine neighbours) and
+inforkgodara/store-pos	286	MIT	2024-06-21	It is java accounting software basically developed using javafx which has various modules like 
+innocommerce/innoshop	674	NOASSERTION	2026-12-22	InnoShop is an AI-powered open source e-commerce system built on Laravel 13. It supports multip
+internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated per
+irecsys/carskit	138	GPL-3.0	2026-06-02	Java-Based Context-aware Recommendation Library
+ismexar/invai-smart-inventory-management	5	NONE	2025-10-27	AI-powered ERP inventory management system with real-time stock tracking, low-stock alerts, sup
+itswadesh/svelte-commerce	1841	MIT	2026-12-27	Open-source headless SvelteKit storefront for 26 commerce backends — Medusa, Shopify, Saleor, V
+itzzritik/orderworder	143	NONE	2026-09-29	OrderWorder - Revolutionize your restaurant with a sleek, contactless full-stack app powered by
+jackfsuia/shampoosalesagent	20	MIT	2024-09-06	A minimal LLM sales agent framework for sales agent fast deployment and benchmark. Support Open
+jeremygdm/awesome-ai-product-photography-prompts	12	CC0-1.0	2026-08-09	Curated copy-paste prompt templates for AI product photography: e-commerce listings, detail sho
+jhljx/recsys-industrial-book	513	NOASSERTION	2026-12-27	《推荐系统：工业架构与核心算法》AI Native 书稿｜章节 PDF、知识地图与本地学习 Agent，    网址：https://jhljx.github.io/RecSys-Indus
+jluterek/awesome-ecommerce	13	CC0-1.0	2026-09-03	A curated list of awesome software, libraries, training, and content focussed around ecommerce.
+joaohenriquebarbosa/finopenpos	108	MIT	2026-10-09	Open-source POS with Brazilian fiscal module (NF-e/NFC-e). Next.js 16, React 19, PGLite, tRPC, 
+jomariya23156/sales-forecast-mlops-at-scale	93	MIT	2024-04-07	Full-stack Highly Scalable Cloud-native Machine Learning system for demand forecasting with rea
+kenkaiii/king	20	AGPL-3.0	2026-11-19	Your whole e-commerce creative stack in one desktop app. Generate scroll-stopping product shots
+ketigontar87-cell/skinbot--landing	0	NONE	2026-03-23	SKINBOT — B2B SaaS platform for AI-powered cosmetic recommendations in beauty retail. Helps mar
+knowledge-precipitation-tribe/spatio-temporal-papers	247	NONE	2023-07-27	This project is a collection of recent research in areas such as new infrastructure and urban c
+lakasir/lakasir	936	GPL-3.0	2026-12-27	POS open-source, simple things only need simple solutions
+lalanachami/pharmacy-mangment-system	681	MIT	2024-06-03	👨‍💻 :hospital: MEAN stack Pharmacy Management system. 
+lancedb/lancedb	12159	Apache-2.0	2026-12-28	Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
+laurel-11/minder	35	MIT	2026-11-10	Buyer protection for the purchases your AI agent makes, built on PayPal: stops tricked orders b
+legal-context-protocol/legal-context-protocol	27	Apache-2.0	2026-09-07	An open standard for discovering the legal context of agentic commerce transactions.
+lien0219/trademind-ai	137	Apache-2.0	2026-12-27	Open-source AI operations platform for cross-border commerce: product collection, drafts, AI co
+lightlifedev/next-enterprise-ecommerce	9	MIT	2025-02-14	⚡ Next.js storefront for high-performance eCommerce with AI features and one-click deployment
+linen006/ai-stream	13	MIT	2026-09-19	AI短视频电商神器：开源 AI 内容生产工作流 输入一个商品，AI 自动提炼卖点、生成 3 个内容角度、输出 30 秒脚本分镜与质检清单；WebUI / API / CLI 三端一体，结果真
+liuhuanxi-oss/dianying-os	2	MIT	2026-11-16	店赢OS — AI透视门店运营，驱动流量·星级·营收全面增长 | Multi-Agent智能门店运营SaaS | 36功能模块 | 8大平台统一管理
+livealvi/.net-point-of-sale-pos--csharp	295	NONE	2021-09-26	This POS Project was developed with N-Tier Architecture in C# and follows Object Relational Map
+livextwin/shopify-headless-demo	14	MIT	2026-05-24	A public demo built using my Shopify Headless Starter with Astro + Svelte.
+lixus7/time-series-works-conferences	997	MIT	2026-12-22	Time-Series Work Summary in CS Top Conferences (NIPS, ICML, ICLR, KDD, AAAI, WWW, IJCAI, CIKM, 
+logicpulse/logicpos	202	GPL-3.0	2026-12-27	Logicpulse's Open Source POS System
+lsfusion-solutions/mycompany	407	Apache-2.0	2026-12-24	Free, open-source, self-hosted ERP and CRM for small businesses: inventory, invoicing, manufact
+maearon/ruby-rails-boilerplate	34	BSD-3-Clause	2026-09-18	rails restapi system platform is the beginning of the project https://meta.discourse.org/ https
+mage-os/module-ai-base	10	NOASSERTION	2026-12-25	Configure AI providers in one place, with a shared client for modules to use and a dashboard sh
+mage-os/module-automatic-translation	33	MIT	2026-12-15	Automatic AI content translation for Mage-OS
+magebitcom/magento2-agentic-commerce-module	30	MIT	2026-12-04	Agentic Commerce integration for Magento 2 / Adobe Commerce (In progress)
+magepsycho/awesome-magento-ai	19	CC0-1.0	2026-11-10	Curated list of AI tools for Magento 2, Adobe Commerce & Mage-OS — agent skills, MCP servers, m
+mailmug/laravel-easy-pos	213	AGPL-3.0	2026-08-28	Web Based Point Of Sale(POS) Application using Laravel
+mamun724682/inventory-management-system-laravel-spa	274	MIT	2024-11-09	An Inventory and Sales Management System using Laravel 10, Inertia, Vue js (SPA)
+marlin-codes/awesome-hyperbolic-representation-and-deep-learning	639	NONE	2026-12-27	Paper list about hyperbolic embedding, hyperbolic models,hyperbolic applications 
+medusajs/medusa-agent-skills	239	NONE	2026-12-15	Agent skills and commands for Medusa best practices and conventions.
+mentionnetwork/awesome-agentic-commerce	53	CC0-1.0	2026-07-20	A curated list of awesome agentic commerce resources — protocols, MCP servers, tools, apps, API
+mercurjs/mercur	1968	MIT	2026-12-23	The complete open source platform to run your entire marketplace. Storefront, vendor panel, adm
+merlinstacks/overseek	29	MIT	2026-12-22	OverSeek is your open-source command center—a self-hosted, privacy-first platform that unifies 
+mesinkasir/larapos	170	NONE	2026-11-24	Laravel Point of sale with invoice full source code free download pos apps.
+meta-pytorch/torchrec	2638	BSD-3-Clause	2026-12-23	Pytorch domain library for recommendation systems
+mhahsler/recommenderlab	216	NONE	2026-10-05	recommenderlab - Lab for Developing and Testing Recommender Algorithms - R package
+michaelbromley/headlesscommerceplatforms	12	NONE	2022-02-11	A feature comparison of various headless e-commerce solutions
+mikeypetrillo/agent402	55	AGPL-3.0	2026-12-27	The payment and trust layer for agent commerce: agents find, pay for and verify paid calls acro
+mtswebservices/rectools	461	Apache-2.0	2026-12-22	RecTools - library to build Recommendation Systems easier and faster than ever before
+mubelotix/simrepo	504	NOASSERTION	2026-12-11	Better Github Star History charts, and repository recommendation engine
+nancheng58/awesome-llm4rs-papers	766	NONE	2026-12-11	 Large Language Model-enhanced Recommender System Papers
+nexscope-ai/awesome-amazon-seller-tools	54	NONE	2026-11-11	A curated list of eCommerce tools, software, and AI agents for Amazon sellers. Updated for 2026
+nexscope-ai/ecommerce-skills	1947	MIT	2026-12-04	E-commerce skills for AI agents — product research, marketing automation, supply chain optimiza
+nextorders/food	95	MIT	2026-12-27	Self-hosted website for food delivery. Your brand, your customers, zero middleman fees. Check o
+nifrasusanar/infoshop	158	MIT	2026-12-26	Point of Sale System (POS)  - Free and open source laravel + Inertia JS (React JS)
+nightwolfdev/software-development-resources	38	NONE	2025-07-19	A curated list of software development resources.
+nikoschoinas/routeweiler-python-sdk	34	Apache-2.0	2026-07-26	The financial operating system for AI agents. A single HTTP client that intercepts '402 Payment
+nirholas/x402-agent-wallet	10	Apache-2.0	2026-12-26	Spending-policy library and daemon for AI agents that pay over x402: budgets, per-merchant and 
+nolpak14/agorio	15	MIT	2026-05-27	The open-source toolkit for building AI commerce agents using UCP and ACP protocols
+nosai-federation/agent-governance-vocabulary	14	Apache-2.0	2026-12-27	Vendor-neutral vocabulary and crosswalk registry for AI agent governance. Maps how independent 
+notrab/awesome-headless-commerce	468	CC0-1.0	2026-12-01	A community curated list of headless commerce APIs, products, and services. A heads-up for mode
+nvidia-merlin/hierarchicalkv	211	Apache-2.0	2026-12-27	HierarchicalKV is a part of NVIDIA Merlin and provides hierarchical key-value storage to meet R
+nvidia-merlin/hugectr	1072	Apache-2.0	2026-08-03	HugeCTR is a high efficiency GPU framework designed for Click-Through-Rate (CTR) estimating tra
+nvidia-merlin/merlin	922	Apache-2.0	2026-07-22	NVIDIA Merlin is an open source library providing end-to-end GPU-accelerated recommender system
+nvidia-merlin/transformers4rec	1282	Apache-2.0	2026-08-23	Transformers4Rec is a flexible and efficient library for sequential and session-based recommend
+nvidia/recsys-examples	374	NOASSERTION	2026-12-17	Examples for Recommenders - easy to train and deploy on accelerated infrastructure.
+oca/pos	368	AGPL-3.0	2026-12-15	
+oluwadamilola289/retail-ai-dataset-preparation	0	MIT	2026-07-22	Preparing high-quality datasets for AI and machine learning pipelines using Python and SQL.
+omar2395/mizan	0	NONE	2026-11-10	Demand forecasting for multi-branch food retail: per-product forecasts, stockout risk, case-rou
+onestarqq/amazon-visual-architect-skill	17	NONE	2026-03-17	🎨 亚马逊全案视觉架构师AI技能包 - 专业电商视觉设计Prompt生成工具
+openlup/openlup	27	Apache-2.0	2026-12-28	The commerce engine agents build on: checkout, subscriptions, renewals, payments and tax built 
+openshiporg/marketplace	36	MIT	2026-12-20	Decentralized marketplace powered by open source commerce
+openshiporg/openfront	166	MIT	2026-12-12	Open source Shopify alternative built on Next.js and Keystone.js
+opensourcepos/opensourcepos	4575	NOASSERTION	2026-12-27	Open Source Point of Sale is a web based point of sale application written in PHP using CodeIgn
+openthc/pos	171	MIT	2026-12-22	Software Solutions for Retail - POS, CRM, Delivery, Ordering
+orcaqubits/agentic-commerce-skills-plugins	44	MIT	2026-12-10	Skills & plugins for agentic commerce : UCP, ACP, AP2, A2A, WebMCP, Magento 2, BigCommerce, Woo
+orcaqubits/awesome-agentic-commerce	10	NOASSERTION	2026-12-22	A curated list of awesome Agentic commerce, Universal Commerce Protocol (UCP), Agentic payments
+ousret/pyteliummanager	114	MIT	2021-09-18	Python library to manipulate Ingenico mobile payment device like iCT220 or iWL220 equipped with
+papyrussolution/openpapyrus	291	NOASSERTION	2026-12-24	Sophisticated ERP, CRM, Point-Of-Sale, etc. Open source now. This system is developed since 199
+parzibyte/sistema_ventas_laravel	145	MIT	2023-02-01	Un sistema de ventas, POS, punto de venta con Laravel
+persiaml/persia	412	MIT	2026-12-08	High performance distributed framework for training deep learning recommendation models based o
+phonism/genrec	150	MIT	2026-12-22	GenRec: Generative Recommender Systems with RQ-VAE semantic IDs, Transformer-based retrieval, a
+piprail/piprail	10	MIT	2026-09-10	x402 (HTTP 402 Payment Required) SDK + MCP server: let any API charge for itself and any AI age
+pixgt-ai/awesome-ecommerce-ai-tools	31	NOASSERTION	2026-12-27	面向电商与跨境卖家的 AI 视觉工具清单 — 商品主图、场景图、模特试穿、带货短视频。A curated list of AI visual tools for e-commerce and
+pmixer/sasrec.pytorch	619	Apache-2.0	2026-10-23	PyTorch(1.6+) implementation of https://github.com/kang205/SASRec
+poa8534-crypto/perish-ai-design-thinking	0	NOASSERTION	2026-12-15	PerishAI: a human-centred Design Thinking prototype helping supermarket associates act before e
+popcorn8912/oict	85	Apache-2.0	2026-11-03	Open Immersive Commerce Transaction Framework: an open transaction-integrity layer for real-wor
+portalum/portalum.zvt	105	MIT	2026-04-22	A .NET Zvt Library for Payment Terminals (C#)
+preferredai/cornac	1074	Apache-2.0	2026-12-23	A Comparative Framework for Multimodal Recommender Systems
+premendra18/retailassist-ai	0	NONE	2026-06-27	Prompt-engineered AI retail assistant built in Google AI Studio using the Gemini model, structu
+primex-tech-labs/ai-ecommerce	29	MIT	2026-12-06	AI-assisted ecommerce storefront framework (Next.js + FastAPI)
+qdrant/qdrant	36202	Apache-2.0	2026-12-27	Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next 
+quocbao201104/marketing-agent-skills	12	MIT	2026-10-13	Marketing skills for customer research, strategy, content creation, campaign analysis, and data
+raktim94/orderrestro	367	AGPL-3.0	2026-12-26	Self-hosted restaurant POS with tables, kitchen display, reservations, QR ordering, loyalty and
+rapidez/core	18	GPL-3.0	2026-12-24	The Rapidez Core
+rasadov/ecommerceapi	695	Apache-2.0	2026-11-18	Modular e-commerce backend with a GraphQL gateway and gRPC microservices for accounts, products
+rguo12/awesome-causality-algorithms	3317	MIT	2026-12-20	An index of algorithms for learning causality with data
+richard7463/askgrokwallet	21	MIT	2026-11-30	Rules-and-receipts layer for AI agents that spend money: plain-English policy → human approval 
+ridge-bulaquena/shopper-sphere-ai	9	NONE	2025-05-18	Immersive 3D/AR storefront builder with AI try-on for Shopify stores
+rigby-sh/medusa-codegen	10	NONE	2026-01-30	Research/PoC: AI based (OpenAI, Ollama) code generator for MedusaJS
+robertofranco2873/demo-comercio-ia	0	NONE	2026-10-25	Demo de portafolio (datos ficticios): punto de venta e inventario de minisúper con Ingeniería I
+ronnikc/agent-os-protocol	12	Apache-2.0	2026-12-27	Agent OS Protocol
+rudi-krsoftware/open-retail	200	NONE	2023-04-17	Perangkat lunak open source yang dikembangkan khusus untuk bidang usaha ritel, grosir, toko ban
+run-as-root/acp-for-magento-2	13	MIT	2026-12-22	Agentic Commerce Protocol (ACP) for Magento 2 and Mage-OS: product feed and Agentic Checkout AP
+s-fm/faim-python-client	89	NONE	2026-01-26	Python sdk for zero-shot time-series forecasting
+sadatrafsanjani/point-of-sales	319	MIT	2026-09-08	Point of Sales with inventory management system 
+saleor/saleor	23687	BSD-3-Clause	2026-12-22	Saleor Core: the high performance, composable, headless commerce API.
+salmon1802/unirank	177	Apache-2.0	2026-08-04	[KDD 2027] UniRank: Benchmarking Ranking Models for Unified Sequential Modeling and Feature Int
+samirsaci/inventory-deterministic	23	NONE	2026-09-23	Inventory Management for Retail — Deterministic Demand
+samirsaci/inventory-stochastic	26	NONE	2026-09-23	Inventory Management for Retail — Stochastic Demand
+samirsaci/ml-forecast-features-eng	74	NONE	2026-09-17	Machine Learning for Retail Sales Forecasting — Features Engineering
+sampaio12/loja-no-automatico	0	NONE	2026-12-22	Loja no Automático — IA para lojas e restaurantes: atendimento, cobrança e conteúdo 24/7.
+sanity-labs/starters	10	NONE	2026-12-07	Production-ready starter templates for building with Sanity
+sasharun/awesome-chuhai-jianzhan	14	CC0-1.0	2026-12-11	出海建站与品牌出海资源大全（2026-12更新）：DTC/B2B路径速查、AI智能体购物、美欧小包关税/GPSR/EmpCo合规、支付海外仓红人营销，含Next.js询盘Starter。
+sasharun/awesome-waimao-dulizhan	30	CC0-1.0	2026-12-11	外贸独立站资源大全（2026-12更新）：Shopify/Woo/Headless选型、AI智能体购物(UCP/Catalog)、美欧小包关税新规与GPSR合规、支付广告SEO/CRO，含N
+sb-ai-lab/replay	417	Apache-2.0	2026-12-23	A Comprehensive Framework for Building End-to-End Recommendation Systems with State-of-the-Art 
+sctg-development/fufuni	31	NONE	2026-05-21	Cloudflare-native headless commerce platform with React, Hono, Durable Objects, Stripe, Auth0, 
+sebastianbrzustowicz/e-commerce-api-with-ai-assistant	0	MIT	2024-01-17	Java + OpenAI + Spring Boot + MySQL + Rest API + Docker + Shell + JUnit. Multiplatform e-commer
+selldone/storefront	71	MIT	2026-12-26	Production-ready Vue 3 + Vite storefront for Selldone shops. Customize every pixel and deploy i
+shahriar-ahmed-seam/counterflow	0	MIT	2026-07-01	Lightning-fast, offline-first point-of-sale for computer hardware retail — barcode checkout, li
+shopemaa-platforms/shopemaaandroidstorefront	11	MIT	2022-11-13	Android eCommerce storefront app based on Shopemaa eCommerce Platform.
+shotoku-dev/shotoku	14	MIT	2026-12-24	Local-first spend controls for AI agents. Deterministic. No custody.
+shriya7756/store-intelligence	0	NONE	2026-07-05	AI-powered retail store intelligence and analytics platform
+singmiya/recsys	138	MIT	2026-06-08	推荐系统学习资料、源码、及读书笔记
+sisinflab/elliot	300	Apache-2.0	2026-12-11	Comprehensive and Rigorous Framework for Reproducible Recommender Systems Evaluation
+smartstore/smartstore	1746	AGPL-3.0	2026-12-27	A modular, scalable and ultra-fast open-source all-in-one eCommerce platform built on ASP.NET C
+sperax/usds-x402-facilitator	14	Apache-2.0	2026-12-26	x402 payment facilitator — verifies and settles EIP-3009 USDC micropayments on Base, Arbitrum, 
+spree/spree	15909	BSD-3-Clause	2026-12-27	Open Source Platform for DTC, B2B Commerce, Marketplaces & Omnichannel. REST APIs, TypeScript S
+spree/spree-api-v2-js-sdk	106	MIT	2026-02-07	Spree Storefront API JavaScript / TypeScript SDK
+spree/storefront	84	MIT	2026-12-27	Open-source Next.js eCommerce storefront for @spree. DTC & B2B, Stripe/Adyen/PayPal payments, m
+sthamann/awesome-agentic-commerce	130	CC0-1.0	2026-12-27	Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, payment
+sthamann/awesome-open-commerce	492	MIT	2026-12-21	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scal
+stoa-hq/stoa	10	Apache-2.0	2026-03-27	Stoa is an open-source commerce engine for humans and agents. Built on Go for raw performance —
+swhl/ai-competition-collections	428	Apache-2.0	2026-11-03	AI比赛经验帖子 & 训练和测试技巧帖子 集锦（收集整理各种人工智能比赛经验帖）
+tanisheesh/bazaarops	1	GPL-3.0	2026-11-12	AI-powered store management platform for small Indian retail businesses — daily AI reports via 
+tartini-ai/agent-traffic-analytics	350	MIT	2026-12-22	AgentCake: self-hosted session replay that shows whether your website visits come from humans o
+teguhrianto/groceries-organic-store	31	MIT	2026-12-09	One storefront. Every framework. Zero lock-in. Framework-agnostic commerce UI kit for Next.js, 
+tensorflow/recommenders	2039	Apache-2.0	2026-12-21	TensorFlow Recommenders is a library for building recommender system models using TensorFlow.
+tensorflow/recommenders-addons	635	Apache-2.0	2026-11-04	Additional utils and helpers to extend TensorFlow when build recommendation systems, contribute
+tngoman/store-pos	1064	NONE	2026-10-25	Modern Electron Point of Sale — React till, Express + SQLite API, LAN multi-terminal, catalog/p
+tommysun630/awesome-kuajing-ai-tools	20	CC0-1.0	2026-11-23	跨境电商 AI 工具大全（2026-11更新）：选品、Listing文案、AI视频/配音素材、智能客服、多语言本地化、选词数据、AI建站与智能体购物实战清单。
+tortuvshin/intelligo.store	268	MIT	2026-05-22	A headless GraphQL commerce platform offers fast, dynamic, and personalized shopping experience
+tsubasakong/awesome-agent-payments-protocol	16	CC0-1.0	2026-09-30	🚀 Curated resources for Google's Agent Payments Protocol (AP2), A2A & x402 — blogs, videos, rep
+tutacare/tutapos	135	MIT	2018-07-16	TUTA Point of Sale Using Laravel & Angularjs Framework
+ucraft-com/pos-awesome	525	GPL-3.0	2024-08-12	POS Awesome is an open-source Point of Sale for Erpnext using Vue.js and Vuetify
+umair706/amazon-omniscient	66	NOASSERTION	2026-10-03	Amazon FBA Product Research Engine — BSR tracker, competitor analysis, profit calculator, niche
+unchainedshop/unchained	205	EUPL-1.2	2026-12-17	High-Performance Headless Node.js ESM E-Commerce Framework
+ungaaaabungaaa/studio_universal_wix_headless_ecommerce_store	14	NONE	2024-11-10	Full-stack e-commerce app project with React Next.js, Tailwind, and Wix Headless. Next.js shopp
+unum-cloud/usearch	4437	Apache-2.0	2026-12-20	One proximity graph for vector search, sparse products & attention across RAM, VRAM & NVMe, ove
+upsidelab/enthusiast	187	MIT	2026-11-18	Open source AI framework for e-commerce, built on Suvereo
+urbortex/fartuk-resto	303	NONE	2026-12-24	Фартук Ресто — Лучшая альтернатива iiko (Айки) и r_keeper для кафе и ресторанов. Как выбрать PO
+ury-erp/ury	449	AGPL-3.0	2026-12-25	URY - FOSS restaurant management system super powered by ERPNext.
+valkey-io/valkey-search	150	BSD-3-Clause	2026-12-28	valkey-search is a C++ module which extends valkey with vector search and secondary indexing ca
+variablevic/medusa-ai-assistant	66	NONE	2023-10-18	Medusa AI Assistant admin widget that turns human language into returns within seconds.
+variablevic/medusa-ai-importer	31	NONE	2024-07-29	An AI Product Importer for the Medusa admin.
+variablevic/medusa-product-ai-widget	37	NONE	2023-10-05	A Medusa Admin widget to improve product descriptions with AI. Built with Medusa UI, OpenAI and
+vendurehq/tanstack-starter-vendure	9	MIT	2026-12-23	Official TanStack Start starter for Vendure
+vendurehq/vendure	8671	NOASSERTION	2026-12-27	Open-source headless commerce platform built with TypeScript, NestJS, React, and GraphQL
+viewtouch/viewtouch	225	GPL-3.0	2026-12-03	ViewTouch Point of Sale (PoS) - official
+visionaix/agentrypoint	17	Apache-2.0	2026-12-27	Can an AI agent buy from your store? The open-source engine that finds out in a real browser, a
+vuestorefront/vue-storefront	10959	NONE	2026-06-09	Alokai is a Frontend as a Service solution that simplifies composable commerce. It connects all
+weaverse/aspen	45	MIT	2026-12-26	A sophisticated Shopify Hydrogen theme designed for home furniture and interior design stores. 
+weaverse/forward	84	MIT	2026-12-25	A fresh Next.js storefront theme for Shopify, powered by Weaverse.
+weaverse/naturelle	18	MIT	2026-12-25	Naturélle - Shopify Hydrogen Theme, power by Weaverse Hydrogen Theme Customizer.
+weaverse/pilot	394	MIT	2026-12-25	A fully-featured Shopify Hydrogen theme crafted to help you launch modern, high-performing head
+weaverse/shopify-hydrogen-skills	99	NONE	2026-12-25	Dedicated agent skills for building, upgrading, and maintaining Shopify Hydrogen storefronts — 
+weaviate/weaviate	17023	NOASSERTION	2026-12-24	Weaviate is an open-source vector database that stores both objects and vectors, allowing for t
+writergao/linkfox-ai-design	39	NONE	2025-11-11	🎨 LinkFox AI设计平台 - 基于Spring Boot和Vue3的AI图像生成和电商设计平台
+xdabier/themerchantengine	11	MIT	2026-12-26	Open-source self-hosted ecommerce: NestJS API, Angular admin, SSR storefront. FR/EN/AR RTL, cas
+xjli360/awesome-design-md-ecommerce	36	MIT	2026-09-30	The largest DESIGN.md collection on GitHub — 1,632 real e-commerce brand design systems your AI
+yacineooak/reatilbot-factory	1	NONE	2025-08-17	RetailBot Factory is a no-code AI automation suite for retailers. Build smart assistants for ch
+yanggoumao2/paperscroll	137	NOASSERTION	2026-12-14	Scroll new papers like short videos: arXiv, bioRxiv and top venues in a private, self-hosted fe
+youdoufu-shuai/pdd-cs	11	AGPL-3.0	2026-11-13	拼多多多店铺智能客服：PDD 商家后台实时消息自动接待、平台规则合规拦截、AI 回复、转人工、运营面板与服务器部署（Python）
+youks7/ai-prompt-library	18	NOASSERTION	2026-08-30	AI Prompt工作流库（自用分享）：详情页制作工作流、电商、TikTok、中泰本地化翻译、AI 生图、视频分镜与自动化
+yuanchenbei/awesome-cold-start-recommendation	293	MIT	2026-12-06	[Up-to-date] A curated list of resources on cold-start recommendations.
+yuqie6/productflow	316	MIT	2026-10-09	gpt-image-2 画图工作台 / Self-hosted workbench for AI copy, posters, image sessions, and visual prod
+zeeshanahmad4/gpt-chatbot-for-whatsapp-bussiness	35	NONE	2024-08-25	A chatbot that can be used by businesses to communicate with customers via Whatsapp SMS using t
+zejue/xianyu-rpa	64	NONE	2026-08-21	闲鱼卖家 RPA 自动化运营助手｜多店铺聚合接待·订单自动处理·AI智能客服
+{"message":"Validation Failed","errors":[{"message":"The search contains only logical operators (AND / OR / NOT) without any search terms. Logical operators only apply to text, not to qualifiers.","resource":"Search","field":"q","code":"invalid"}],"documentation_url":"https://docs.github.com/v3/search/","status":"422"}

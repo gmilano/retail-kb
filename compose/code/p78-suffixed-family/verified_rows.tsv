@@ -1,0 +1,28 @@
+cinderline/northcinder	1135	MIT	2026-08-22	LICENSE	1084	MIT License	Open-source MCP server for comparing products and asking the buyer before purchase.
+codespar/mcp-dev-latam	280	MIT	2026-11-13	LICENSE	1064	MIT License	Open-source MCP servers for Latin American commerce — Pix, NF-e, banking, fiscal, logistics, and messaging across Brazil
+tartini-ai/agent-traffic-analytics	350	MIT	2026-12-22	LICENSE	1085	MIT License	AgentCake: self-hosted session replay that shows whether your website visits come from humans or AI agents.
+daydreamsai/lucid-agents	199	MIT	2026-07-26	LICENSE	1068	MIT License	Lucid Agents Commerce SDK. Bootstrap AI agents in 60 seconds that can pay, sell, and participate in agentic commerce sup
+medusajs/medusa-agent-skills	239	NONE	2026-12-15	NO-GRANT-FILE	0	—	Agent skills and commands for Medusa best practices and conventions.
+openlup/openlup	27	Apache-2.0	2026-12-28	LICENSE	11399	Copyright (c) 2026 Bartlomiej Roszkowski	The commerce engine agents build on: checkout, subscriptions, renewals, payments and tax built in, so your agents can't 
+VisionAIx/agentrypoint	17	Apache-2.0	2026-12-27	LICENSE	11357	Apache License	Can an AI agent buy from your store? The open-source engine that finds out in a real browser, and names what stops it.
+aithos-ecommerce/acr-scanner	14	Apache-2.0	2026-12-25	LICENSE	10173	Apache License	Independent, open-source engine of Agent Commerce Ratings: scores an online store's readiness for AI shopping agents (UC
+atsp-protocol/x402-conformance	34	Apache-2.0	2026-12-27	LICENSE	11357	Apache License	Conformance and fault-injection safety tests for x402 payments: catch double-credit, early credit and broken-settle bugs
+run-as-root/ACP-for-Magento-2	13	MIT	2026-12-22	LICENSE	1067	MIT License	Agentic Commerce Protocol (ACP) for Magento 2 and Mage-OS: product feed and Agentic Checkout API for AI agents
+magebitcom/magento2-agentic-commerce-module	30	MIT	2026-12-04	LICENSE	1069	MIT License	Agentic Commerce integration for Magento 2 / Adobe Commerce (In progress)
+Weaverse/shopify-hydrogen-skills	99	NONE	2026-12-25	NO-GRANT-FILE	0	—	Dedicated agent skills for building, upgrading, and maintaining Shopify Hydrogen storefronts — works with Claude, Cursor
+stoa-hq/stoa	10	Apache-2.0	2026-03-27	LICENSE	10767	Apache License	Stoa is an open-source commerce engine for humans and agents. Built on Go for raw performance — ships with a Svelte stor
+Nolpak14/agorio	15	MIT	2026-05-27	LICENSE	1064	MIT License	The open-source toolkit for building AI commerce agents using UCP and ACP protocols
+openshiporg/marketplace	36	MIT	2026-12-20	LICENSE	1064	MIT License	Decentralized marketplace powered by open source commerce
+internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	LICENSE	1541	MIT License	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissions, x402 payments, 
+sthamann/awesome-open-commerce	492	MIT	2026-12-21	LICENSE	1128	MIT License	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalability, partner networks
+aureuserp/aureuserp	12556	MIT	2026-12-24	LICENSE	1077	MIT License	Free and Open Source ERP software
+vuestorefront/vue-storefront	10959	NONE	2026-06-09	NO-GRANT-FILE	0	—	Alokai is a Frontend as a Service solution that simplifies composable commerce. It connects all the technologies needed 
+bagisto/nextjs-commerce	6603	MIT	2026-09-14	NO-GRANT-FILE	0	—	Open source headless commerce that’s fast, flexible, and built to scale,launch stunning storefronts that convert and gro
+mercurjs/mercur	1968	MIT	2026-12-23	LICENSE	1061	MIT License	The complete open source platform to run your entire marketplace. Storefront, vendor panel, admin console, and integrati
+itswadesh/svelte-commerce	1841	MIT	2026-12-27	LICENSE	1105	MIT License	Open-source headless SvelteKit storefront for 26 commerce backends — Medusa, Shopify, Saleor, Vendure, WooCommerce, Lite
+smartstore/smartstore	1746	AGPL-3.0	2026-12-27	LICENSE	34522	GNU AFFERO GENERAL PUBLIC LICENSE	A modular, scalable and ultra-fast open-source all-in-one eCommerce platform built on ASP.NET Core 10
+blazity/enterprise-commerce	710	MIT	2026-12-18	LICENSE	1063	MIT License	⚡ Next.js enterprise-grade storefront for high-performance e-commerce with Shopify backend and Algolia middle layer with
+alibaba/torcheasyrec	504	Apache-2.0	2026-12-27	LICENSE	11359	Apache License	An easy-to-use framework for large scale recommendation algorithms.
+akalikong/minionerec	2025	Apache-2.0	2026-12-23	LICENSE	11356	Apache License	Minimal reproduction of OneRec
+yournextstore/yournextstore	5564	MIT	2026-12-26	LICENSE.md	1077	MIT License	AI-Native Open-Source Next.js commerce. Powered by Stripe. Ultra fast with typesafe Commerce SDK. Built for AI developme
+lakasir/lakasir	936	GPL-3.0	2026-12-27	LICENSE	35148	GNU GENERAL PUBLIC LICENSE	POS open-source, simple things only need simple solutions

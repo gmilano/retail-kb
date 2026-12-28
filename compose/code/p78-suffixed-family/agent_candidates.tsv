@@ -1,0 +1,124 @@
+0xnyk/awesome-agent-cortex	245	CC0-1.0	2026-12-27	Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluation, and c
+2fastlabs/agent-squad	7824	Apache-2.0	2026-12-16	Flexible and powerful framework for managing multiple AI agents and handling complex conversations
+a7s-ai/a7s-builder	899	MIT	2026-12-24	Wish-driven coding for production-grade products — Agent-native full-stack builder for Cloudflare Workers, D1,
+agentiloop/agent	664	NOASSERTION	2026-12-27	Agent! now supports macOS 14.6 or later, Apple Silicon and Intel, latest release. The Best AI agent for Mac: d
+agricidaniel/claude-seo	37081	MIT	2026-12-24	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GE
+ai-boost/awesome-a2a	729	MIT	2026-12-27	Agent2Agent (A2A) – awesome A2A agents, tools, servers & clients, all in one place.
+ai-boost/awesome-prompts	9557	GPL-3.0	2026-12-27	Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, cont
+aianytime/awesome-mcp-servers	110	MIT	2026-12-27	A curated directory of Model Context Protocol (MCP) servers, plus runnable reference implementations in Python
+aleron75/mageres	1020	CC0-1.0	2026-12-21	A list of useful Magento technical resources
+aljazceru/awesome-nostr	2994	NONE	2026-12-27	nostr.net - awesome-nostr is a collection of projects and resources built on nostr to help developers and user
+ant-intl/amp	449	Apache-2.0	2026-09-23	Agentic Mobile Protocol
+anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, commerce, telec
+ashishpatel26/500-ai-agents-projects	41505	MIT	2026-12-28	The 500 AI Agents Projects is a curated collection of AI agent use cases across various industries. It showcas
+awesome-opencode/awesome-opencode	11462	CC0-1.0	2026-12-27	A curated list of awesome plugins, themes, agents, projects, and resources for https://opencode.ai
+awesome-selfhosted/awesome-selfhosted	350561	NOASSERTION	2026-12-27	A list of Free Software network services and web applications which can be hosted on your own servers
+bensafifatima57-svg/coregold-usdt-vcc-amazon-meta-ai-shopping-cross-border-guide	97	NONE	2026-11-28	With Amazon and Meta discussing AI shopping agent access on November 26, 2026 alongside new live-shopping AI s
+bitcart/bitcart-docker	42	MIT	2026-12-02	Bitcart Docker Packaging
+bitrefill/awesome-agentic-payments	30	CC0-1.0	2026-12-14	A curated list of protocols, specs, SDKs, and tools powering the emerging agentic commerce stack.
+code-yeongyu/oh-my-openagent	71650	NOASSERTION	2026-12-28	OmO: Just type "mass ulw" keyword with your prompt. Now you are the master of graph engineering.
+codespar/mcp-dev-latam	280	MIT	2026-11-13	Open-source MCP servers for Latin American commerce — Pix, NF-e, banking, fiscal, logistics, and messaging acr
+composiohq/awesome-claude-skills	82351	NONE	2026-09-18	A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows
+conardli/garden-skills	17208	MIT	2026-12-13	ConardLi's open-source Skills collection, featuring web design, knowledge retrieval, image generation, and mor
+dannylydst/sorftime-seller-agent	61	MIT	2026-12-18	Free AI-powered Amazon product research & marketplace intelligence. Hidden Profit Index — Sorftime's algorithm
+databendlabs/databend	9544	Apache-2.0	2026-12-28	Data Agent Ready Warehouse : One for  Analytics, Search, Agent.  — rebuilt from scratch. Unified architecture 
+devlab-group/agent-commerce	90	Apache-2.0	2026-12-27	Self-hosted, non-custodial gateway between the API you already run and the protocols AI agents use to discover
+dexhunter/seedance2-skill	4717	MIT	2026-09-19	skill to create best prompts for generating videos with seedance2.0
+erp-mafia/accounted	539	AGPL-3.0	2026-12-27	The Open Source ERP Built for Agents
+evomap/evolver	8728	GPL-3.0	2026-12-25	The GEP-powered self-evolving engine for AI agents. Auditable evolution with Genes, Capsules, and Events. | ev
+filtalgo/filtmall-shopping-skill	1297	Apache-2.0	2026-12-27	Agent-native shopping for extreme value: verifiable same-product price evidence, checkout, orders, delivery, a
+forter/trusted-agentic-commerce-protocol	179	MIT	2026-12-02	A secure authentication and data encryption protocol for AI agents, merchants and merchant vendors.
+freestylefly/awesome-gpt-image-2	36981	MIT	2026-12-17	Prompt as Code | GPT Image 2 / 2.5 提示词与案例库，530+ 个案例、20+ 套工业级模板与可复用 Skills，新增 2.5 同提示词对比专区，附完整提示词与生成记录，持续更新。
+frieren-123/shopping-agent-ai	26	NONE	2026-12-14	🛒 An intelligent shopping agent powered by LLMs. Cross-platform search (JD, Taobao, Vipshop), AI-driven produc
+getstream/agents	8269	Apache-2.0	2026-12-28	Quickly build text, voice and video agents. Fast, Go based Agent backend with SDKs for every language. Sensibl
+googlechromelabs/webmcp-tools	849	Apache-2.0	2026-12-21	This repository contains a suite of developer utilities and demos designed to support the adoption of the WebM
+googlecloudplatform/cortex-framework	20	Apache-2.0	2026-12-17	Google Cloud Cortex Framework v7 provides solution accelerators that help you build trusted, high-quality data
+gradient-divergence/agentic-retail-foundations	27	MIT	2026-10-27	Companion code for Foundations of Agentic AI for Retail, Third Edition (2026): agent architectures, decision f
+hash-7777/hashcortx	225	MIT	2026-12-26	A local-first AI workspace for Mac and Windows: chat with 22 providers or local models, HashGentic the coding 
+heroui-inc/heroui	31493	Apache-2.0	2026-12-27	🚀 Beautiful, fast and modern React UI library. (Previously NextUI)
+hindsightai/self-driving-agents	2986	NONE	2026-10-24	
+hossebmarup-wq/coregold-usdt-vcc-google-cloud-12-days-of-agentic-shopping-ecommerce-guide	66	NONE	2026-12-16	Google Cloud's "12 Days of Agentic Shopping" showcase (Dec 15, 2026) highlights conversational AI agents handl
+iart-ai/motion-skills	3815	MIT	2026-12-09	56 open-source skills that teach your AI coding agent to make motion graphics, animation & video — kinetic typ
+insodimension/awesome-agent-protocols	11	CC0-1.0	2026-09-18	A curated list of protocols and standards for AI agents — MCP, A2A, ACP, AG-UI, AP2, x402, and 50+ more, organ
+itallstartedwithaidea/advertising-hub	67	MIT	2026-12-22	The open-source one-stop shop for advertising platform APIs, MCP servers, AI agents, and PPC automation. 14 pl
+ivorpad/mercadona-cli	341	NONE	2026-10-06	Unofficial, agent-friendly Mercadona shopping CLI (Go) — search products, read prices, build a cart and prepar
+jiraska/open-bank-oss	49	Apache-2.0	2026-12-28	Open-source retail banking platform: 70+ Kotlin/Quarkus microservices, double-entry ledger, PSD2, ISO 20022, T
+kalyanm45/ai-project-gallery	7255	NONE	2026-12-22	This Repository Contain All the Artificial Intelligence Projects such as Machine Learning, Deep Learning and G
+khancold/merchantbench	174	Apache-2.0	2026-10-09	MerchantBench is a 365-day, order-level benchmark for evaluating the long-term coherence of LLM agents in sell
+khanhcamap2020-sudo/formkind	95	Apache-2.0	2026-11-05	Global-readiness toolkit for international forms across HTML, JSX, Vue, Svelte, and CI.
+lashbrookauda-design/coregold-usdt-vcc-fortune-brainstorm-ai-2026-agentic-shopping-ecommerce-guide	94	NONE	2026-12-08	第 6 届《财富》Brainstorm AI 峰会在旧金山举行，多位科技 CEO 预测下一购物季绝大多数消费者将使用 AI 智能体比价下单——深度解析跨境电商卖家与数字营销团队怎么用 CoreGold 虚拟卡 抢占智能体
+lightpanda-io/browser	43925	AGPL-3.0	2026-12-28	Lightpanda: the headless browser designed for AI and automation
+marcopesani/mcp-server-serper	172	MIT	2026-12-21	Serper MCP server: Google Search, Maps, Scholar, News, Images, Shopping and web scraping for Claude, Cursor, V
+medusajs/medusa	37937	NOASSERTION	2026-12-27	The world's most flexible commerce platform for agents and developers
+medusajs/medusa-starter-default	209	NONE	2026-12-26	
+mirumee/nimara-ecommerce	134	BSD-3-Clause	2026-12-08	Headless, composable ecommerce storefront built with Next.js, Typescript, and shadcn/ui.
+modswawa-netizen/coregold-usdt-vcc-amazon-meta-ai-shopping-cross-border-guide	97	NONE	2026-11-28	With Amazon and Meta discussing AI shopping agent access on November 26, 2026 alongside new live-shopping AI s
+msitarzewski/agency-agents	178373	MIT	2026-12-28	A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy inject
+msitarzewski/agency-agents	178374	MIT	2026-12-28	A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy inject
+nexscope-ai/ecommerce-skills	1947	MIT	2026-12-04	E-commerce skills for AI agents — product research, marketing automation, supply chain optimization, and busin
+nextlevelbuilder/ui-ux-pro-max-skill	173841	MIT	2026-12-27	An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.
+nexu-io/open-design	113738	Apache-2.0	2026-12-27	The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websi
+notrab/awesome-headless-commerce	468	CC0-1.0	2026-12-01	A community curated list of headless commerce APIs, products, and services. A heads-up for modern store builde
+nowork-studio/notfair-plugin	4456	MIT	2026-12-24	Open-source SEO, GEO, and marketing skills for AI agents.
+nvidia-ai-blueprints/retail-agentic-commerce	94	Apache-2.0	2026-12-16	Reference implementation of the Agentic Commerce Protocol (ACP) and Universal Commerce Protocol (UCP)- enablin
+nvidia-ai-blueprints/retail-shopping-assistant	117	Apache-2.0	2026-12-11	The Retail Shopping Assistant is an AI-powered blueprint that provides a comprehensive interface for an intell
+nvk/llm-wiki	1653	MIT	2026-10-25	LLM-compiled knowledge bases for any AI agent. Parallel multi-agent research, thesis-driven investigation, sou
+orcaqubits/agentic-commerce-skills-plugins	44	MIT	2026-12-10	Skills & plugins for agentic commerce : UCP, ACP, AP2, A2A, WebMCP, Magento 2, BigCommerce, WooCommerce
+orcaqubits/awesome-agentic-commerce	10	NOASSERTION	2026-12-22	A curated list of awesome Agentic commerce, Universal Commerce Protocol (UCP), Agentic payments protocol (AP2)
+orkas-ai/orkas	5500	MIT	2026-12-26	Orkas is an open-source (MIT), local-first AI team for your desktop: a Commander turns your goal into to-dos a
+pab1it0/awesome-a2a	194	MIT	2026-11-22	Agent2Agent (A2A) – awesome A2A agents, tools, servers & clients, all in one place. 
+parcha-ai/agentrun	1423	Apache-2.0	2026-12-28	AgentRun is an open-source agent operating system that supercharges your agents. It adds self-improvement, dur
+pedroalexandre89899-cmyk/coregold-usdt-vcc-aci-worldwide-2027-report-ai-agent-shopping-card-controls-guide	94	NONE	2026-12-08	ACI Worldwide's December 7 report forecasts 25% of global online shoppers will authorize AI agents to auto-pur
+phuryn/pm-skills	29024	MIT	2026-11-08	PM Skills Marketplace: 100+ agentic skills, commands, and plugins — from discovery to strategy, execution, lau
+popcorn8912/oict	85	Apache-2.0	2026-11-03	Open Immersive Commerce Transaction Framework: an open transaction-integrity layer for real-world purchases in
+popostai/popost	12090	NOASSERTION	2026-12-27	Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram
+prerender/prerender-node	924	NONE	2026-10-23	Express middleware for prerendering javascript-rendered pages on the fly for SEO
+prestashop/prestashop	9308	NOASSERTION	2026-12-27	PrestaShop is the universal open-source software platform to build your e-commerce solution.
+profullstack/coinpayportal	22	MIT	2026-12-27	A non-custodial payment gateway for crypto e-commerce payments
+projnanda/nandatown	60	Apache-2.0	2026-12-17	
+punkpeye/awesome-mcp-servers	99653	MIT	2026-12-23	A collection of MCP servers.
+punkpeye/awesome-remote-mcp-servers	6899	MIT	2026-12-24	A collection of remote MCP servers.
+qdrant/qdrant	36202	Apache-2.0	2026-12-27	Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of A
+rezored/cubicle-crew	65	MIT	2026-12-17	Your Claude Code agents, living in a tiny pixel-art office. Desktop widget + browser app, with tokens, a shop 
+rpuls/medusajs-2.0-for-railway-boilerplate	249	NOASSERTION	2026-12-10	Monorepo including medusajs 2.0 backend and storefront
+sagargupta16/awesome-mcp-servers	1001	CC0-1.0	2026-12-28	A curated list of MCP (Model Context Protocol) servers, tools, frameworks, and resources
+saleor/storefront	1663	NOASSERTION	2026-12-18	Saleor Storefront built using React, Next.js with App Router, TypeScript, GraphQL, and Tailwind CSS.
+scottcjn/rustchain	653	Apache-2.0	2026-12-26	Agent-native L1 blockchain: Proof of Antiquity consensus (vintage hardware earns more), x402 payment rails, Be
+shitianyu-hue/amai_ocl	1015	Apache-2.0	2026-09-26	
+shopagent-team/shopsimulator	95	NONE	2026-10-19	[ACL2026 Main] ShopSimulator: Evaluating and Exploring RL-Driven LLM Agent for Shopping Assistants
+shopify/claude-for-commerce-examples	156	Apache-2.0	2026-11-24	Shopify implementations of Anthropic's commerce-agents blueprint: a storefront shopping agent over UCP and Sig
+shopify/hydrogen	2200	MIT	2026-12-24	Shopify commerce primitives in your framework
+shopify/shop-chat-agent	151	NOASSERTION	2026-10-13	A reference app for storefront chat agent
+shopify/ucp-cli	86	MIT	2026-11-09	A shopping skill for AI agents, powered by the Universal Commerce Protocol.
+shopify/ucp-proxy	58	MIT	2026-12-16	UCP proxy
+shopware/shopware	3494	MIT	2026-12-26	Shopware 6 is an open commerce platform based on Symfony Framework and Vue and supported by a worldwide commun
+sickn33/agentic-awesome-skills	55449	MIT	2026-12-27	4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog dis
+snaplii-inc/agent-to-merchant-payments	807	Apache-2.0	2026-12-23	Payments are broken for AI agents. Snaplii provides a secure, tokenized payment layer that enables AI agents t
+sosialapp/sosial.app	28	AGPL-3.0	2026-12-26	Open-source, self-hosted agentic social media manager. AI agents (Claude, ChatGPT or any MCP client) schedule 
+spree/spree	15909	BSD-3-Clause	2026-12-27	Open Source Platform for DTC, B2B Commerce, Marketplaces & Omnichannel. REST APIs, TypeScript SDKs, and produc
+spree/storefront	84	MIT	2026-12-27	Open-source Next.js eCommerce storefront for @spree. DTC & B2B, Stripe/Adyen/PayPal payments, multi-region, on
+sthamann/awesome-agentic-commerce	130	CC0-1.0	2026-12-27	Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, payment providers, ope
+sthamann/awesome-open-commerce	492	MIT	2026-12-21	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalability, partne
+stripe/link-cli	977	MIT	2026-12-23	Let your agents spend on your behalf. Your payment credentials are never exposed. You approve every purchase.
+sumanth077/hands-on-ai-engineering	4260	NONE	2026-12-15	A curated collection of practical AI projects implementing OCR systems, RAG, AI agents, and other AI use cases
+team-telnyx/ai	245	MIT	2026-12-26	Official one-stop shop for AI Agents and developers building with Telnyx.
+temporarylooker22/stud-ui-clean-roblox	167	MIT	2026-10-19	Stud UI Clean Roblox: Agent Skill + tested Luau kit to build Roblox UI in the chunky 3D stud simulator style: 
+tsubasakong/awesome-agent-payments-protocol	16	CC0-1.0	2026-09-30	🚀 Curated resources for Google's Agent Payments Protocol (AP2), A2A & x402 — blogs, videos, repos & specs. Con
+universal-commerce-protocol/conformance	29	Apache-2.0	2026-12-21	Conformance Tests for UCP
+universal-commerce-protocol/js-sdk	50	Apache-2.0	2026-12-22	The official JavaScript SDK for UCP
+universal-commerce-protocol/python-sdk	90	Apache-2.0	2026-12-22	The official Python SDK for UCP
+universal-commerce-protocol/samples	244	Apache-2.0	2026-12-15	Samples for UCP
+universal-commerce-protocol/ucp	3577	Apache-2.0	2026-12-22	Specification and documentation for the Universal Commerce Protocol (UCP)
+universal-commerce-protocol/ucp-schema	13	Apache-2.0	2026-12-23	UCP schema validator
+vendurehq/vendure	8671	NOASSERTION	2026-12-27	Open-source headless commerce platform built with TypeScript, NestJS, React, and GraphQL
+voltagent/awesome-design-md	147294	MIT	2026-12-21	A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let c
+voltagent/awesome-openclaw-skills	54491	MIT	2026-12-21	A collection of OpenClaw skills selected from 6,000+ entries in ClawHub, the official OpenClaw skills registry
+webfuse-com/awesome-webmcp	152	NONE	2026-11-27	A curated list of awesome things related to the WebMCP W3C standard
+weworker/weworker	1150	Apache-2.0	2026-12-25	Open-source desktop AI agent that takes real actions on websites — 33 adapters for mail, shopping, social, and
+xianyu110/ecommerce-video-skills	226	MIT	2026-12-23	12 个电商短视频 Agent Skills：3秒钩子、卖点分镜、图生视频提示词、edge-tts 配音、字幕花字、ffmpeg 自动成片、抖音/TikTok Shop/视频号导出、直播切片、多语言配音、封面A/B · 
+xixihhhh/clipforge	1782	AGPL-3.0	2026-12-27	ClipForge（原『带货剪手』/ daihuo-jianshou）：开源 AI 带货短视频神器——上传一张商品图，AI 自动提炼卖点 + 写种草脚本 + 锁定商品原图不变形 + 配画面/配音/字幕，一键产出抖音小店 
+xjli360/sealeap-ecommerce-skills	211	MIT	2026-12-06	198 MIT-licensed Agent Skills for Shopify, Etsy, eBay, TikTok Shop, Walmart, Mercado Libre, OZON and Wayfair. 
+yjjnls/awesome-blockchain	3650	MIT	2026-11-23	⚡️Curated list of resources for the development and applications of blockchain.
+youpi-pg/youpi-pg	3387	NONE	2026-12-21	A self-hosted UPI & COD payment gateway with zero per-transaction platform fees, universal JavaScript checkout
+yournextstore/yournextstore	5564	MIT	2026-12-26	AI-Native Open-Source Next.js commerce. Powered by Stripe. Ultra fast with typesafe Commerce SDK. Built for AI
+yyhdbl/shopping-grpo-longhorizon	662	NONE	2026-11-03	面向长程购物 Agent 的可复现后训练

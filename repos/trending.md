@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # 📈 Repos Trending — Retail & Consumer
 
@@ -9,6 +9,75 @@ updated: 2026-12-27
 > protocol and platform repos**. For agents and agent-facing tooling see `agents/trending.md` — until today
 > the two files were byte-identical and this distinction did not exist.
 
+
+## 2026-12-28 — pass 78: the suffixed dual-licence family measured at 0.49 % against a sealed bar of 12, a repository carrying THREE licences at once, and an unfilled template as a grant
+
+**Noise series #368.**
+
+🥇🥇 **`78-P1` REFUTED: 7 repositories of 1,418, not the 12 the sealed bar asked for.** The whole corpus was
+probed at the five spellings pass 77 declared in advance — **7,090 requests, 12 × HTTP 200, 7,078 × HTTP
+404, zero other statuses** — and the numerator is **7 repositories carrying 9 newly-found suffixed grant
+files**. [unit = repositories; denominator = the 1,418 rows of
+`compose/code/p73-ellipsis-class/norm_final.tsv` at blob `45a45e7653de9482d6cd2bfafe33de48c50c0179`, BY
+REF.]
+
+🔴 **And the reason the bar missed is that the sample pass 77 extrapolated from CONTAINED BOTH ITS OWN
+HITS.** Of this pass's 7 repositories, **2 lie inside the first 120 rows** pass 77 sampled —
+`Canner/WrenAI` and `DaneSlattery/hx711`, which *are* the 2 that pass 77 found — and **5 lie in the
+remaining 1,298**. So:
+
+| population | hits | rate [repositories] |
+|---|---|---|
+| the sampled first 120 | 2 | **1.667 %** |
+| the unsampled 1,298 | 5 | **0.385 %** |
+| the whole 1,418 | 7 | **0.494 %** |
+
+**The sampled stratum is 4.33× richer than the stratum it was used to predict.** The nomination's rationale
+said a bar of 12 *"survives the first-120 sample being unrepresentative in the favourable direction"* — it
+was unrepresentative in exactly that direction, by **3.38×** against a safety margin of **2×**. ⇒
+`Pattern P78-5`: **a safety factor of 2 does not survive a 3.4× stratum effect, and the way to know in
+advance is to ask whether the sample contains the evidence that motivated the probe.** It did.
+
+🥇🥇 **`DaneSlattery/hx711` carries THREE licences simultaneously, and the pass-77 interpretation of this
+family is wrong.** Its published `LICENSE` is **GPL-3.0 at 35,149 B** (canonical), and beside it sit
+**`LICENSE-APACHE`** (Apache-2.0) and **`LICENSE-MIT`**. The nomination read this family as *dual-licence
+halves* — the Rust `MIT OR Apache-2.0` convention, which is what `spruceid/isomdl` and `fitzgen/rent_to_own`
+genuinely are. **`hx711` is not a dual licence at all: it is a copyleft repository with two permissive
+files lying beside the grant that governs it.** A probe that counts suffixed files and reports "dual
+licence" would have mis-typed this repository in the **most expensive possible direction** — permissive
+when it is GPL. ⇒ `Pattern P78-6`.
+
+🥇 **And its `LICENSE-MIT` is an UNFILLED TEMPLATE.** The first non-blank line is literally:
+
+    Copyright [year] [fullname]
+
+**The placeholders were never substituted.** A grant file naming no holder and no year is not a grant; it
+is a template someone committed. This is the first unfilled-placeholder licence this KB has recorded, and
+it sits in the same repository as the three-licence contradiction above.
+
+🥇 **`78-P4` HIT with perfect dispersion: 7 repositories, 7 distinct owners, no owner contributing two.**
+Bar was ≥ 3. The suffixed family is therefore **not one house's convention** — it is corpus-wide — **and it
+is rare**: 0.49 %. Those two readings are usually alternatives; here both hold at once, and the pair is
+more informative than either. The spellings that carried the 9 hits: **`LICENSE-APACHE` ×5,
+`LICENSE-MIT` ×3, `LICENSE-APACHE-2.0` ×1.** `LICENSE-BSD` and `LICENSE-MIT.md` carried **zero across all
+1,418 rows** — two of the five declared spellings are, in this corpus, **dead probes**.
+
+### The 7 repositories, generated from `newly_found.tsv`
+
+| Repo | published grant | newly-found beside it |
+|---|---|---|
+| [Canner/WrenAI](https://github.com/Canner/WrenAI) | `LICENSE` | `LICENSE-APACHE-2.0` |
+| [DaneSlattery/hx711](https://github.com/DaneSlattery/hx711) | `LICENSE` (GPL-3.0) | `LICENSE-APACHE` **+** `LICENSE-MIT` (template) |
+| [fitzgen/rent_to_own](https://github.com/fitzgen/rent_to_own) | `LICENSE-MIT` | `LICENSE-APACHE` |
+| [kovagent/hourskit](https://github.com/kovagent/hourskit) | `LICENSE-MIT` | `LICENSE-APACHE` |
+| [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | `LICENSE` | `LICENSE-MIT` |
+| [spruceid/isomdl](https://github.com/spruceid/isomdl) | `LICENSE-MIT` | `LICENSE-APACHE` |
+| [stateset/stateset-icommerce](https://github.com/stateset/stateset-icommerce) | `LICENSE` | `LICENSE-APACHE` **+** `LICENSE-MIT` |
+
+🔑 **`meilisearch/meilisearch` is the row to re-read by a human:** the search engine this KB recommends as
+a retail retrieval foundation publishes `LICENSE` **and** a `LICENSE-MIT` beside it, and this pass did not
+diff the two. If they disagree, every retrieval-layer recipe in `compose/patterns.md` is keyed on the wrong
+one.
 
 ## 2026-12-27 — pass 77: the fingerprint column republished — 169 retired identities replaced, 42.0 % of 1,418 bodies moved, and a freshly-fetched Apache body that lands exactly on the recomputed class
 

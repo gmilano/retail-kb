@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # 🧩 Composition Patterns — Retail & Consumer
@@ -11916,3 +11916,212 @@ compliance posture** against the nearest binding date in any region (**Korea 202
 ships the labelling module **replaceable**, because no US date binds a retailer; LATAM ships **none of it** —
 the sellable work there is the measured readiness gap (search relevance, performance, personalisation), since
 Mexico's bill is PRESENTED + BLOCKED behind a constitutional amendment.
+
+## Pattern P78-1 — "Select a vertical tier by TOPIC, not by keyword; then keep the topic"
+
+**Problem.** Fourteen passes of this KB selected retail agents with description keywords
+(`"agentic commerce"`, `"shopping agent"`, `"merchant agent"`). Pass 78 ran those queries beside
+`topic:agentic-commerce` and measured the difference: keywords returned **124 rows, 34 already published,
+and a majority not retail at all**; the topic returned **1,701 repositories**, commerce all the way down.
+
+**Recipe.**
+
+    # the selector, not a guess at one
+    gh api -X GET search/repositories -f q='topic:agentic-commerce' -f sort=stars -f per_page=50 \
+      --jq '.items[] | [(.full_name|ascii_downcase),(.stargazers_count|tostring),
+                        (.license.spdx_id // "NONE"),.pushed_at[0:10]] | @tsv'
+    # then subtract what is already published, generated never typed
+    cut -f1 candidates.tsv | sort -u | comm -23 - published_slugs.txt
+
+**Why it holds.** A topic is applied by the repository's own maintainer and is a single token, so it cannot
+be split by the search tokeniser — which is exactly how `78-D2` happened to the keyword set
+(`demand forecasting` → `on-demand`). **Keep the topic in the KB as an artefact**: it is the reproducible
+part of the search.
+
+**Bound.** A topic selects what maintainers *tag*, so it under-covers repositories that never set topics.
+Run it **beside** a keyword sweep, not instead of one — and expect the keyword sweep's yield to be noise.
+
+## Pattern P78-2 — "A permissive badge over a directory-scoped grant: read the clause, then enumerate the cargo"
+
+**Problem.** `internet-court/internet-court-skill` (7,395★) is badged `NOASSERTION`; its `LICENSE` is MIT
+**scoped to the root `SKILL.md` router, `README.md` and `integrations/`**, and explicitly **not** to
+`vendored/`, whose contents are not listed.
+
+**Recipe.** Before composing any skill pack into a client deliverable:
+
+1. Fetch the grant at the bytes — `curl -s https://raw.githubusercontent.com/<slug>/<branch>/LICENSE`.
+2. **`grep -niE 'only|does not apply|except|vendored|enterprise|/' LICENSE`** — a scope clause is prose, so
+   it is found by reading, not by an SPDX id.
+3. If the clause names directories, **list those directories in the repository** and treat everything
+   outside the named-permissive set as **separately licensed, owner unknown**.
+4. Ship **only** the named-permissive set, or get each vendored licence in writing.
+
+**Why it holds.** An SPDX identifier is a single value and a scoped grant is a *function of path*. The data
+model cannot express the grant, so the badge is not wrong — **it is unable to be right.** This is the
+fourth per-directory carve-out in this KB (Odoo Enterprise, two recorded in pass 75, and this one).
+
+## Pattern P78-3 — "The platform is licensed; its agent-skills repo is a different repository"
+
+**Problem.** `medusajs/medusa-agent-skills` (239★, **the Medusa org itself**),
+`Weaverse/shopify-hydrogen-skills` (99★) and `vuestorefront/vue-storefront` (10,959★) returned **404 at 18
+spellings** — `vue-storefront` on four branches, with no `license` key in `package.json`.
+
+**Recipe.** When an engagement adopts a permissive commerce platform and then makes it agent-reachable:
+
+    for p in LICENSE LICENSE.md LICENSE.txt LICENCE LICENCE.md COPYING COPYING.txt \
+             LICENSE-MIT LICENSE-APACHE license license.md License License.md \
+             docs/LICENSE packages/LICENSE .github/LICENSE LICENSE.rst; do
+      curl -s -o /dev/null -w "$p %{http_code}\n" "https://raw.githubusercontent.com/$SLUG/$BRANCH/$p"
+    done
+    # and the manifest, which is a second opinion and not a verdict:
+    curl -s "https://raw.githubusercontent.com/$SLUG/$BRANCH/package.json" | grep -m1 '"license"'
+
+**Run it per repository, never per organisation.** A permissive platform licence does **not** extend to a
+sibling repository under the same owner, and the agent-skills layer is consistently a sibling.
+
+**Bound.** Absence over reachable routes is not proof of absence — `gh api repos/{slug}` is the
+authoritative endpoint and is 403 in sessions like this one. **Record "unresolved", act as "ask first".**
+
+## Pattern P78-4 — "+42 bytes is tolerated, +470 bytes is not: the badge breaks on clauses, not on holders"
+
+**Measured.** `openlup/openlup` prepends `Copyright (c) 2026 <holder>` + two blank lines to canonical
+Apache-2.0: **11,357 + 42 = 11,399 B**, and GitHub still badges **`Apache-2.0`**.
+`internet-court/internet-court-skill` inserts a scope clause into MIT: **1,541 B**, badge **`NOASSERTION`**.
+
+**Recipe.** Use the byte delta against the canonical body as a **triage signal**, not a verdict:
+
+| delta vs canonical | likely cause | action |
+|---|---|---|
+| 0 | canonical | accept the badge |
+| ± a few bytes | house style / line endings | diff, then accept |
+| ~ +30…+60 B | a prepended holder line | read line 1; badge usually still correct |
+| > +200 B | **inserted clause** | 🔴 **read the whole file — the grant may be scoped** |
+
+Canonical sizes measured repeatedly in this KB: **MIT ≈ 1,020–1,085 B · Apache-2.0 = 11,357 B ·
+GPL-3.0 = 35,149 B · AGPL-3.0 ≈ 34,52x B.**
+
+**Why it holds.** GitHub's licensee matcher normalises whitespace and copyright lines but fails on
+substantive insertions. **The delta is therefore a cheap proxy for "is there prose in here that changes the
+grant".**
+
+## Pattern P78-5 — "Never estimate a corpus from a stratum chosen because it contains the hits"
+
+**Measured.** Pass 77 sampled the first 120 rows of a 1,418-row spine, found 2 suffixed grants (**1.667 %**)
+and sealed a bar of 12 over the whole corpus — *"half the point estimate"*, as a stated safety margin.
+Pass 78 probed all 1,418: **7 hits (0.494 %)**, of which **the 2 from the sample were 2 of the 7**. The
+unsampled 1,298 ran at **0.385 %** — the sampled stratum was **4.33× richer**, and the point estimate
+overshot by **3.38×** against a provision of **2×**. `78-P1` **REFUTED**.
+
+**Recipe — the free check, available at seal time.**
+
+1. Before extrapolating from a sample, ask: **does this sample contain the observations that caused the
+   probe to be proposed?** If yes, the sample is **enriched by construction**.
+2. If enriched, either (a) **re-sample from the unsampled remainder** before setting the bar, or
+   (b) set the bar from the remainder's rate, not the sample's, or (c) **state the bar as a range** and
+   score the range.
+3. A safety factor of 2 is **not** adequate cover for an unmeasured stratum effect. Measured here: **3.38×**.
+
+**Why it holds.** The two hits were the *evidence for the probe*. Selecting a stratum on an outcome and
+then estimating that outcome from it is selection on the dependent variable — and it cost a sealed bar.
+
+## Pattern P78-6 — "A filename is evidence of a file, never of a grant"
+
+**Measured.** `DaneSlattery/hx711` publishes `LICENSE` = **GPL-3.0 (35,149 B canonical)**, plus
+`LICENSE-APACHE` (Apache-2.0), plus `LICENSE-MIT` — whose first non-blank line is the **unfilled template**
+`Copyright [year] [fullname]`. `stateset/stateset-icommerce` likewise carries `LICENSE` + `LICENSE-APACHE`
++ `LICENSE-MIT`.
+
+**Recipe.** When a suffixed grant file is found beside a primary one:
+
+    # 1. read BOTH, do not infer a dual licence from the filenames
+    curl -s ".../$SLUG/$BR/LICENSE"       | head -3
+    curl -s ".../$SLUG/$BR/LICENSE-MIT"   | head -3
+    # 2. check the template was actually filled in
+    grep -nE '\[year\]|\[fullname\]|\[name of copyright owner\]|<YEAR>|YYYY' LICENSE-MIT
+    # 3. the manifest's SPDX expression is the ONLY place a dual licence is DECLARED
+    curl -s ".../$SLUG/$BR/Cargo.toml" | grep -m1 '^license'      # e.g. "MIT OR Apache-2.0"
+    curl -s ".../$SLUG/$BR/package.json" | grep -m1 '"license"'
+
+**A dual licence is a declaration (`MIT OR Apache-2.0`), not a pair of filenames.** Absent that
+declaration, two licence files are two licence files — and in `hx711` the file that governs is the
+**copyleft** one. Mis-typing it as permissive is the most expensive error available in this tier.
+
+## Pattern P78-7 — "Score the bar and the rationale separately; a met bar does not validate a model"
+
+**Measured, twice consecutively.** `77-P1` met its bar and the mechanism sealed with it was refuted.
+`78-P3` met its bar — a Portuguese search returned `PL 2338/2023`, named and dated — **and its rationale,
+that pass 77's gap was caused by query language, was refuted in the same run**: the English LATAM search
+returned the same instrument. The LATAM open-source artefact (`codespar/mcp-dev-latam`, MIT, 280★) was
+found by an **English topic query**.
+
+**Recipe.** In every sealed envelope, write the **claim** and the **mechanism** as separate lines, and in
+the scorecard give each its own verdict:
+
+    ### <slot> — <subject>
+    **Claim:**      <the measurable proposition>          -> scored HIT / REFUTED on the bar
+    **Mechanism:**  <why it is expected to be true>       -> scored separately, ALWAYS
+    **Falsifier:**  <exact logical negation of the claim>
+
+**Why it holds.** A prediction that is right for the wrong reason **does not transfer**. Pass 77 wrote
+"retail KBs need Portuguese"; the measurement says "retail KBs need to re-run the search". Acting on the
+first would have cost a translation layer and bought nothing.
+
+## Pattern P78-8 — "A source limit must name the axis it was measured on, or it will be generalised to the wrong one"
+
+**Measured.** Seventeen consecutive passes recorded *"`curl -sI` is 403 for everything"*. Pass 78:
+`curl -sI https://www.apache.org` → **200**; `raw.githubusercontent.com` → **200**; `odoo.com`,
+`erpnext.com`, `medusajs.com` → **403 `connect_rejected`, "this session's network settings don't allow this
+host"**. **The refusal is a host allowlist applied at connect time. The method was never the cause.**
+
+**Recipe.** When recording a channel limit, record **all three** axes or mark the untested ones:
+
+| axis | value | tested? |
+|---|---|---|
+| tool / method | `curl -sI` | ✅ |
+| host | `odoo.com` | ✅ |
+| scope of the refusal | connect-time, host-level | ✅ |
+
+Then state the limit **as the axis that varied**: *"this session's proxy allows `raw.githubusercontent.com`
+and `www.apache.org`, and rejects `odoo.com`/`erpnext.com`/`medusajs.com` at connect time, for any method"*
+— never *"`curl -sI` is 403"*.
+
+**Why it holds.** A limit recorded on the wrong axis is **inherited** and generalised. This one cost
+seventeen passes of avoiding `-sI` entirely and writing `curl -D -` fallbacks against a method-level block
+that does not exist.
+
+## Pattern P78-9 — "The agent-reachable LATAM storefront, every component verified at the bytes this pass"
+
+**The one recipe in this file whose every component was licence-read on 2026-12-28.** Pass 77 reported LATAM
+as having no retail-AI artefact; it has one, under MIT.
+
+| layer | component | grant, read at the bytes | ★ |
+|---|---|---|---|
+| storefront + marketplace | [mercurjs/mercur](https://github.com/mercurjs/mercur) | `LICENSE` = MIT, 1,061 B | 1,968 |
+| fiscal + payment rails | [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) | `LICENSE` = MIT, 1,064 B canonical | 280 |
+| buyer-confirmed product choice | [cinderline/northcinder](https://github.com/cinderline/northcinder) | `LICENSE` = MIT, 1,084 B | 1,135 |
+| agent-vs-human traffic split | [tartini-ai/agent-traffic-analytics](https://github.com/tartini-ai/agent-traffic-analytics) | `LICENSE` = MIT, 1,085 B | 350 |
+| "can an agent actually buy?" | [VisionAIx/agentrypoint](https://github.com/VisionAIx/agentrypoint) | `LICENSE` = Apache-2.0, 11,357 B | 17 |
+| payment-rail conformance | [atsp-protocol/x402-conformance](https://github.com/atsp-protocol/x402-conformance) | `LICENSE` = Apache-2.0, 11,357 B | 34 |
+
+**Wiring.**
+
+1. **Stand up `mercur`** as the storefront + vendor panel (MIT; fork freely).
+2. **Mount `mcp-dev-latam` as the fiscal plane** — its MCP servers expose **Pix** (instant payment) and
+   **NF-e** (electronic invoice) as tools an agent can call. This is the layer global storefronts lack and
+   every Brazilian deployment needs; **do not reimplement the rails**.
+3. **Put `northcinder` in front of the purchase decision** so the agent compares products and **asks the
+   buyer before committing** — which is also the posture Singapore's IMDA agentic-AI framework describes
+   and the EU's Art. 50 disclosure duty assumes.
+4. **Instrument with `agent-traffic-analytics`** to separate agent sessions from human ones. **In the US
+   this is also the compliance artefact**: Colorado SB 26-189 exempts recommendations but may reach
+   **pricing tied to a consequential decision**, and you cannot show which is which without the split.
+5. **Gate releases on `agentrypoint` + `x402-conformance`** — the first drives a real browser against the
+   store, the second fault-injects the payment path (double-credit, early-settle).
+
+**Licence posture:** six components, **four MIT and two Apache-2.0, zero copyleft, every body read at the
+bytes this pass.** No carve-out clause in any of the six grants.
+
+🔴 **Do NOT substitute** `medusajs/medusa-agent-skills` for step 3, or `vuestorefront/vue-storefront` for
+step 1: both returned **no grant file at 18 spellings** (`Pattern P78-3`). And if you swap the retrieval
+layer in, note that `meilisearch/meilisearch` ships **two** licence files this KB has not diffed —
+nominated for pass 79.

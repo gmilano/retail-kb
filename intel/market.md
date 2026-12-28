@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # 🗺️ Market Map — Retail & Consumer
@@ -17876,3 +17876,176 @@ forecast**, not as capture of existing volume, and say so in the proposal.
   run or reported. Those are another industry's gates.
 - 🔴 **`gmilano/retail-kb` still ships NO licence file for its own table rows — thirty-two passes old.**
   Reported again, unfixed again; publishing one is an operator decision, not this session's to take.
+
+## Market size — pass 78 addendum: the adoption figures still disagree by 11 %, and EMEA's transparency clock has now RUN OUT
+
+**Noise series #369.**
+
+- **Market size, 2026, AI-in-retail.** Two vendor sources returned **$18.4 bn** and **$16.54 bn** — an
+  **11.2 % spread on the same year**. Quote the range, never a point. **NOT CITABLE** (both are vendor
+  blogs; `WebFetch` is unavailable for non-GitHub hosts in this session, so neither was read at source).
+- **Adoption.** A Gartner 2026 retail survey is reported at **91 % of brands running or piloting AI, up
+  from 56 % in 2024**; Deloitte's outlook, on a stated base of **330 retail executives**, puts agentic-AI
+  adoption at **68 % expected within 12–24 months**. Some retailers are reported seeing AI chat platforms
+  driving **15–20 % of referral traffic**. **All three reported at second hand. NOT CITABLE.**
+- 🔑 **The counterweight, and it is the figure a studio should carry into a pitch:** a LATAM enterprise
+  survey reports **fewer than a third of CIOs seeing measurable P&L impact**, against the 68 % intent
+  figure above. **Intent and impact are being measured in the same year and differ by roughly a factor of
+  two.** Both numbers are weak; **the gap between them is the robust observation.**
+
+### 🔴 The date that changed while this KB was not looking
+
+`intel/market.md` has carried the AI Act Article 50 transparency obligations at **August 2026** since pass
+14. Measured this pass across multiple law-firm and compliance sources:
+
+| obligation | date | status as of 2026-12-28 |
+|---|---|---|
+| Art. 50 transparency duties (chatbot disclosure, deepfake labelling) | **2 Aug 2026** | **in force — NOT delayed by the Digital Omnibus** |
+| Art. 50(2) machine-readable marking of AI-generated content, for systems placed on the market before 2 Aug 2026 | **2 Dec 2026** | 🔴 **grace period has now EXPIRED — 26 days ago** |
+| High-risk duties, Annex III use cases | **2 Dec 2027** | delayed by the Omnibus (was 2026) |
+| High-risk duties, Annex I products | **2 Aug 2028** | delayed by the Omnibus |
+
+**The Omnibus delayed high-risk and left transparency alone.** The one carve-out it granted —
+machine-readable marking for legacy systems — **ran out on 2 December 2026**. Any EMEA retail client
+generating marketing copy, product description or imagery with AI is **past the deadline today**, not
+approaching one. This corrects the standing August-2026 entry and closes pass 77 nomination 6.
+
+## Opportunities by region — pass 78 (2026-12-28): EMEA's grace period has expired, APAC has the only agentic-AI governance framework, North America's retail carve-out is explicit, and LATAM's artefact existed all along
+
+### North America
+
+- **Regulation moved, and the direction is narrower.** Colorado's 2024 AI Act — which this KB carried at an
+  effective date of **30 June 2026** — was **replaced by SB 26-189, effective 1 January 2027**. The rewrite
+  narrows toward **consumer notice and meaningful human review** and away from the broader "high-risk AI"
+  governance regime.
+- 🔑 **An explicit retail carve-out, which is unusual and worth selling against.** SB 26-189 is reported to
+  **exempt advertising, marketing and differentiated product recommendations** from its ADMT rules — while
+  **pricing tied to a consequential decision may remain in scope.** For a retail engagement that line is
+  the whole design: *recommendation* is out, *pricing that decides something about a person* is in.
+- **New Jersey bans surveillance pricing for grocery and delivery from July 2026.** Illinois and California
+  rules are reported already in force.
+- **Federal pushback is live:** the FTC has proposed that state laws requiring altered model outputs may be
+  **impliedly preempted**, and an xAI suit against Colorado is pending. **A studio should not build a
+  compliance product on the assumption that state law survives intact.**
+- **Opportunity:** *pricing-decision provenance* — the narrow thing the law actually reaches. Wire
+  `tartini-ai/agent-traffic-analytics` (MIT) to separate agent from human sessions, and keep a decision log
+  for any price that varies by person.
+- 🔴 **Gap, stated:** this pass found **little solid 2026 North American retail adoption data**. The
+  retail-specific sources returned were compliance-vendor marketing. **Not a finding of low adoption — a
+  finding of no reachable measurement.**
+
+### EMEA
+
+- **The clock has run out, not started.** See the table above: Art. 50 transparency is in force since
+  **2 Aug 2026**; the **2 Dec 2026** machine-readable-marking grace period for pre-August systems
+  **expired 26 days before this pass**. High-risk slid to **2 Dec 2027 / 2 Aug 2028**.
+- **What this reaches in a retail estate, concretely:** chatbots must be recognisable as AI; AI-generated
+  marketing imagery and copy must be machine-readable marked; deepfake-style content must be labelled.
+  **A retailer that shipped an AI product-description pipeline in early 2026 is non-compliant today unless
+  it was retrofitted.**
+- **Opportunity:** *retrofit marking*, not greenfield compliance. The work is inventorying what already
+  generates content and attaching C2PA-style markers to it — and the Omnibus's high-risk delay to 2027
+  **buys budget for exactly this**, because the expensive programme moved and the cheap one came due.
+- 🔴 **Gap, stated:** **no EMEA retail adoption survey and no EMEA player list was returned** by this
+  pass's searches. The region's entry is regulatory only. Nine of nine sources were law-firm or
+  compliance blogs.
+
+### APAC
+
+- 🥇 **Singapore has the only agentic-AI-specific governance instrument this KB has found in any region.**
+  IMDA published a **Model AI Governance Framework for Agentic AI in January 2026**. For retail agents that
+  transact on a customer's behalf, this is the only framework written for the actual shape of the problem.
+  **It is voluntary** — and that is the point: it is adoptable as a design standard without a compliance
+  trigger.
+- **China is the binding regime.** Layered rules over algorithmic recommendation, deep synthesis and
+  generative AI; generative services require a **CAC filing**, with **more than 550 filed by mid-2026**; a
+  comprehensive AI law is reported expected **2026–2027**. Algorithmic recommendation is *directly* a
+  retail-merchandising regulation.
+- **India labels synthetic media:** the IT Rules were **amended in February 2026** to require prominent
+  labels on synthetic audio and visual content on platforms. Sources disagree on India's broader
+  direction — one reports a deliberate light touch, another the labelling amendment. **Both recorded; not
+  reconciled.**
+- **Japan's AI Promotion Act is promotional, with no operator penalties. South Korea's AI Basic Act is in
+  force** — and is reported as the strictest bar in the region, so building to Korea likely satisfies the
+  voluntary frameworks elsewhere. **That is a sequencing lever for a multi-market APAC engagement.**
+- **Commercially:** Alibaba, Tencent and ByteDance all ship AI shopping apps; **Alipay launched a payment
+  service in 2026 for businesses to receive payments from autonomous AI agents.** APAC has agent payments
+  in production while other regions are writing protocols for them.
+- **Open-source, placed:** [alibaba/torcheasyrec](https://github.com/alibaba/torcheasyrec) (Apache-2.0,
+  504★) is an APAC-origin recommendation foundation verified at the bytes this pass.
+- 🔴 **Gap, stated:** **no retail deployment or adoption figures for Japan, India or Singapore** were
+  returned. The APAC entry is regulation plus named commercial products, with no rates.
+
+### LATAM
+
+- **Brazil: `PL 2338/2023` is named and dated, and it is NOT law.** Approved by the **Senate in December
+  2024**, in the **Chamber of Deputies since March 2025**. As of **17 August 2026** no article was in force.
+  One source dated **22 December 2026** reports an **urgency regime approved 16 December 2026** with the
+  bill awaiting a floor vote; **other sources from September and October 2026 report it still awaiting
+  committee opinion.** 🔴 **The urgency-regime claim rests on a single source and is NOT corroborated —
+  recorded as contested, not as fact.** If the Chamber amends the text it returns to the Senate.
+- **What actually binds a Brazilian retailer today:** **LGPD**, the **Código de Defesa do Consumidor**, and
+  advertising rules (CONAR). **Not PL 2338.** A studio quoting the Senate text as current law is wrong;
+  quoting it as the compliance target to design against is right.
+- **Public money is named:** the **Brazilian AI Plan 2024–2028**, reported at **BRL 23 bn**.
+- **Mexico has no federal AI law.** The 2026 bill in the Chamber is a **non-binding request to open working
+  groups**. **Banxico** flagged AI risk in its **June 2026 Financial Stability Report**; **CNBV** says it
+  will push for modernised AI rules in finance. Pass 77's finding that Mexico's blocker is constitutional
+  (Article 73) stands unchallenged by this pass.
+- 🥇 **The region's open-source artefact, which pass 77 reported as absent, exists and is MIT:**
+  [codespar/mcp-dev-latam](https://github.com/codespar/mcp-dev-latam) — **280★, MIT at the bytes (1,064 B
+  canonical), pushed 2026-11-13** — MCP servers for **Pix, NF-e**, banking, fiscal and logistics. Same
+  owner also publishes `codespar/awesome-agentic-commerce-latam` (MIT).
+- **Adoption:** a 2026 enterprise report calls **retail and e-commerce the second most active sector** in
+  LATAM, driven by personalisation, dynamic pricing, demand forecasting and service automation, and claims
+  **15–25 % higher average ticket** for integrated AI. **Single vendor-style source. NOT CITABLE.**
+- **Opportunity:** *fiscal-native agentic checkout*. Pix and NF-e are the two integrations every Brazilian
+  commerce build needs and every global storefront lacks; `mcp-dev-latam` supplies both under MIT. Compose
+  it with a permissive storefront (`mercurjs/mercur`, MIT) rather than reimplementing the rails.
+- 🔴 **Gap, stated:** **no retail-specific player list for Brazil or Mexico** was returned, in either
+  language. The searches reached market-level context and regulation only.
+
+## Pass 78 (2026-12-28) — cross-region reading
+
+**Every region's entry this pass is regulatory, and three of four have NO reachable adoption measurement.**
+North America, EMEA and APAC all returned regulation in depth and adoption not at all; only LATAM returned
+an adoption claim, from a single vendor-style source. **This is the fourth consecutive pass in which the
+regulatory calendar is better evidenced than the market it regulates** — and the honest reading is about
+the *sources available to this instrument*, not about the world: `WebFetch` is unavailable for every
+non-GitHub host here, so every market figure in this file arrives as **search-result text, never read at
+source**, and vendor blogs dominate what search returns for "retail AI adoption".
+
+**The regions are diverging on WHAT is regulated, not just how fast.** Ranked by what the rules actually
+reach in a retail estate:
+
+1. **APAC** regulates *the recommendation itself* (China's algorithmic-recommendation rules) and is the
+   only region with an **agentic-AI** framework (Singapore, Jan 2026).
+2. **EMEA** regulates *the disclosure* — in force now, with the legacy carve-out expired 2 Dec 2026.
+3. **North America** regulates *the consequential decision*, and **explicitly exempts recommendations**
+   (Colorado SB 26-189) — the mirror image of APAC.
+4. **LATAM** regulates *nothing AI-specific yet* and runs on LGPD plus consumer law.
+
+🔑 **The cross-region consequence for a studio:** the same recommendation engine is **a regulated object in
+China, an exempt object in Colorado, and a disclosure obligation in the EU.** A single global
+recommendation deployment cannot have one compliance posture — **and the axis that varies is not
+strictness, it is subject matter.**
+
+## Citability & gaps — pass 78 addendum
+
+- **CITABLE (primary-ish, named and dated):** `PL 2338/2023` with its chamber history; Colorado **SB
+  26-189** (eff. 1 Jan 2027); the AI Act Article 50 dates **2 Aug 2026 / 2 Dec 2026** and high-risk **2 Dec
+  2027 / 2 Aug 2028**; India's **February 2026** IT Rules amendment; Singapore **IMDA Model AI Governance
+  Framework for Agentic AI (Jan 2026)**; South Korea's **AI Basic Act** in force; Japan's **AI Promotion
+  Act**; New Jersey surveillance-pricing ban (**July 2026**). *(Named and dated from multiple secondary
+  legal sources; statute text not fetched — `WebFetch` unavailable for non-GitHub hosts, 49th pass.)*
+- **NOT CITABLE (vendor blog, single source, or second hand):** every market-size figure ($18.4 bn /
+  $16.54 bn); the Gartner 91 %/56 %; Deloitte's 68 % on 330 executives; 15–20 % referral traffic; LATAM's
+  15–25 % ticket uplift; "fewer than a third of CIOs".
+- 🔴 **CONTESTED, flagged not resolved:** Brazil's **urgency regime of 16 Dec 2026** — one source, against
+  two older sources reporting committee stage. **Do not quote without re-checking the Chamber's tramitação
+  record.**
+- 🔴 **MEASURED GAPS (an informed gap is information; silence looks like coverage):** no NA retail adoption
+  data; no EMEA retail adoption survey or player list; no retail deployment rates for Japan, India or
+  Singapore; **no retail-specific player list for Brazil or Mexico in either Portuguese or English.**
+- **One source-limit correction, and it is 17 passes old — see `intel/trends.md` §6: `curl -sI` is NOT
+  403 for everything.**

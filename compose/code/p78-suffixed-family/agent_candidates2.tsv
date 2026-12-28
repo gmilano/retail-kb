@@ -1,0 +1,202 @@
+0xnyk/awesome-agent-cortex	245	CC0-1.0	2026-12-27	Curated map of AI agent frameworks, protocols, runtimes, skills, memory, identity, security, evaluat
+1lck/lithe-idea	3035	Apache-2.0	2026-12-27	A lightweight, cross-platform IDE for the AI era, with on-demand tools and services.
+1mcp-app/agent	555	Apache-2.0	2026-12-27	A unified Model Context Protocol server implementation that aggregates multiple MCP servers into one
+aa2246740/cc-lineart	21	MIT	2026-10-14	Bilingual hand-drawn ink + watercolor SVG & full-page Web design system for AI coding agents (Icons,
+aaif/wg-agentic-commerce	20	NONE	2026-12-03	Agentic Commerce Working Group
+accio-org/commerceagentbench	1320	Apache-2.0	2026-08-29	CommerceAgentBench: Benchmarking Long-Horizon Agents in High-Fidelity, Stateful, and Reproducible Re
+addyosmani/agent-skills	127020	MIT	2026-12-23	Production-grade engineering skills for AI coding agents.
+agentcommercekit/ack	157	MIT	2026-12-26	The Agent Commerce Kit (ACK)
+agentiloop/agent	664	NOASSERTION	2026-12-27	Agent! now supports macOS 14.6 or later, Apple Silicon and Intel, latest release. The Best AI agent 
+agfnow/agentflow-v8	177	Apache-2.0	2026-10-23	File-logged conversation protocol and on-demand development pipeline
+agricidaniel/claude-seo	37081	MIT	2026-12-24	Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, 
+alsk1992/cloddsbot	3203	MIT	2026-12-11	Open Source AI trading agent that operates autonomously across 1000+ markets - Polymarket, Kalshi, B
+amirsanni/mini-inventory-and-sales-management-system	562	MIT	2026-11-18	An Inventory and Sales Management System written in PHP (codeIgniter) with support for MySQL and Sql
+anthropics/commerce-agents	3627	Apache-2.0	2026-12-11	Reference blueprint for building shopping and merchant agents with Claude. Examples in retail, comme
+apache/ofbiz-framework	1192	Apache-2.0	2026-12-26	Apache OFBiz is an open source ERP. It includes business applications for accounting, orders, purcha
+apify/apify-mcp-server	22782	MIT	2026-12-27	The Apify MCP server enables your AI agents to extract data from social media, search engines, maps,
+apinex-ai/apinexgate	63	MIT	2026-11-29	Self-hosted AI API storefront with customer wallets, subscriptions, vouchers, and an admin panel — p
+apolloconfig/apollo	29840	Apache-2.0	2026-12-26	Apollo is a reliable configuration management system suitable for microservice configuration managem
+aws-solutions-library-samples/video-on-demand-on-aws	521	Apache-2.0	2026-12-11	An automated reference implementation leveraging AWS Step Functions and AWS Media Services to deploy
+aws-solutions-library-samples/video-on-demand-on-aws-foundation	144	Apache-2.0	2026-12-27	How to implement a video-on-demand workflow on AWS leveraging AWS Lambda, AWS Elemental MediaConvert
+awslabs/llrt	8880	Apache-2.0	2026-12-26	LLRT (Low Latency Runtime) is an experimental, lightweight JavaScript runtime designed to address th
+benjasl-stripe/agentic-commerce-workshop-starter-kit	4	NONE	2026-10-07	Agentic Commerce Workshop Demo
+beveren-software-inc/klik_pos	46	AGPL-3.0	2026-11-18	KLiK PoS is a 100% open-source Point of Sale for ERPNext - simple, modern, responsive, and feature-r
+bighadj22/wocart	453	Apache-2.0	2026-12-24	Wocart :The open-source, COD-first e-commerce platform for Algeria  built agentic-ready.
+bitbrain/pandora	1148	MIT	2026-12-27	Godot 4 addon for RPG data management such items, inventories, spells, mobs, quests and NPCs.
+bitrefill/awesome-agentic-payments	30	CC0-1.0	2026-12-14	A curated list of protocols, specs, SDKs, and tools powering the emerging agentic commerce stack.
+blair2004/nexopos	1325	GPL-3.0	2026-12-22	Laravel-based web POS system with Vue.js, Tailwind CSS, inventory management, sales processing, cust
+brainwise-dev/posnext	180	AGPL-3.0	2026-12-24	A modern, high-performance Point of Sale system for ERPNext with offline capabilities, real-time upd
+buildkite/agent	1138	MIT	2026-12-24	The Buildkite Agent is an open-source toolkit written in Go for securely running build jobs on any d
+c3h3-ai/hacs-vision	78	MIT	2026-12-06	HACS Vision — The App Store experience for HACS Tired of scrolling through HACS lists? Try Vision — 
+camaraproject/qualityondemand	56	Apache-2.0	2026-12-18	Incubating API Repository for QualityOnDemand API(s)
+cdsecurity/audits	312	NONE	2026-12-18	Web3 Security For The Few Who Demand Perfection
+cloudquery/cloudquery	6596	MPL-2.0	2026-12-26	Data pipelines for cloud config and security data. Build cloud asset inventory, CSPM, FinOps, and vu
+cmudig/draco2	120	MIT	2026-12-22	🐉 Modular version of Draco visualization recommendation engine
+cnr-isti-vclab/meshlab2	89	GPL-3.0	2026-12-24	A ground-up rewrite of MeshLab, the open source system for processing and editing large 3D triangula
+comfy-org/comfy-aimdo	90	NOASSERTION	2026-12-14	AI Model Demand Offloading Allocator
+compassvpn/agent	53	MIT	2026-12-27	CompassVPN Agent
+consciousuniverse/simple-stock-management	186	GPL-3.0	2026-11-30	Simpler Stock Management is a stock & inventory web app. Designed for small businesses, charities an
+containerssh/containerssh	3115	Apache-2.0	2026-12-25	ContainerSSH: Launch containers on demand
+convex/agent	363	Apache-2.0	2026-12-26	Build AI agents on Convex with persistent chat history
+cryptorefills/agentic-commerce	5	CC0-1.0	2026-12-24	Production reference for agentic commerce: protocols (ACP, AP2, x402, MCP), stablecoin rails, agent 
+cyberark/summon	766	MIT	2026-12-08	CLI that provides on-demand secrets access for common DevOps tools
+datawhalechina/hello-agents	91152	NOASSERTION	2026-12-16	📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程
+daydreamsai/daydreams	623	MIT	2026-10-09	Daydreams is a set of tools for building agents for commerce
+daydreamsai/skills-market	31	NONE	2026-12-27	daydreams claude skills market for agentic commerce skills
+deepopen-com/deepopen-3d-webs	1059	NONE	2026-11-05	Image-driven 3D scene generation system. Users provide a reference image and prompt words, and the s
+delegolabs/delego-contracts	6	MIT	2026-12-24	Soroban smart contracts powering Delego escrow, spending permissions, and delegation registry for tr
+deploy-solutions07/cinematch	623	NOASSERTION	2026-12-24	Cinematch is a movie recommendation engine that suggests films from your taste profile. Supports col
+devise-security/devise-security	637	MIT	2026-11-09	A security extension for devise, meeting industry-standard security demands for web applications.
+devlab-group/agent-commerce	90	Apache-2.0	2026-12-27	Self-hosted, non-custodial gateway between the API you already run and the protocols AI agents use t
+devloops-ai/unified-brain	42	AGPL-3.0	2026-12-27	System One coding agents: code-level answers in about 10secs for under 2 cents. On the 74-point xz b
+dmnd-pool/dmnd-client	25	NONE	2026-12-14	demand cli
+dragonflyoss/nydus	1739	Apache-2.0	2026-12-25	Nydus - a reliable, high-performance on-demand load filesytem framework for container image and data
+dstucrypt/agent	55	NONE	2026-12-16	
+dwservice/agent	603	NONE	2026-11-25	DWService agent for Linux, Mac and Windows
+earendil-works/pi	130000	MIT	2026-12-26	AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI
+erzhongxmu/jeewms	155	GPL-3.0	2026-10-09	A warehouse management system base on Spring MVC,MyBstis and MySQL
+ever-co/demand	1878	AGPL-3.0	2026-12-25	Ever® Demand™ - Open Commerce Platform - https://everdemand.co
+feralinteractive/gamemode	6131	BSD-3-Clause	2026-06-15	Optimise Linux system performance on demand
+financedistrict-platform/medusa-plugin-agentic-commerce	9	MIT	2026-11-26	Medusa v2 plugin adding UCP and ACP endpoints plus Prism stablecoin payments for AI-agent commerce
+forter/trusted-agentic-commerce-protocol	179	MIT	2026-12-02	A secure authentication and data encryption protocol for AI agents, merchants and merchant vendors.
+fosowl/agenticseek	27772	GPL-3.0	2026-12-24	Fully Local Manus AI. No APIs, No $200 monthly bills. Enjoy an autonomous agent that thinks, browses
+frappe/agent	140	AGPL-3.0	2026-12-27	Works with https://github.com/frappe/press
+gaia-solutions-on-demand/dfiredataset	501	NOASSERTION	2026-12-15	D-Fire: an image data set for fire and smoke detection.
+gitpod-io/gitpod	13807	AGPL-3.0	2026-12-23	The developer platform for on-demand cloud development environments to create software faster and mo
+go2ismail/asp.net-core-inventory-order-management-system	1312	NOASSERTION	2026-11-17	Now upgraded to .NET 10, this project is a super-fast, completely headless API powered by Clean Arch
+google-agentic-commerce/a2a-x402	577	Apache-2.0	2026-12-23	The A2A x402 Extension brings cryptocurrency payments to the Agent-to-Agent (A2A) protocol, enabling
+gpustack/gpustack	6292	Apache-2.0	2026-12-27	A GPU cluster manager for high-performance AI model serving (vLLM, SGLang) and on-demand SSH-accessi
+gradients-ai/g.o.d	39	Apache-2.0	2026-12-27	Gradients on demand
+greaterwms/greaterwms	4506	Apache-2.0	2026-12-25	This Inventory management system is the currently Ford Asia Pacific after-sales logistics warehousin
+gsa/resources.data.gov	85	NOASSERTION	2026-12-25	Resources for open data and enterprise data inventory management
+guyulongcs/awesome-deep-learning-papers-for-search-recommendation-advertising	2645	NONE	2026-12-25	Awesome Deep Learning papers for industrial Search, Recommendation and Advertisement. They focus on 
+haowlai/agenticcommerce	7	Apache-2.0	2026-08-20	自主多智能体驱动的下一代跨境电商平台
+harukiseller-droid/commerce-agent-bench	96	MIT	2026-08-12	commerce-agent-bench
+hashicorp/vault	36727	NOASSERTION	2026-12-21	A tool for secrets management, encryption as a service, and privileged access management
+hassanrazadev/laravelinventorywithpos	170	MIT	2026-12-28	Inventory Management System With POS in Laravel
+hazrat-ali9/ai-feature-engineering	67	NONE	2026-12-11	⚽ Modern ⚾ applications 🥎 increasingly 🏀 integrate 🏐 AI 🏈 capabilities 🏉 such 🎳 as 🎮 intelligent 🏓 s
+hetrixtools/agent	137	NONE	2026-11-26	HetrixTools Server Monitoring Agent (Linux)
+hilmiazizi/tokopaedi	107	MIT	2026-10-24	A Python scraper for Tokopedia that supports filtered product search, detailed product information, 
+immich-app/immich	124482	AGPL-3.0	2026-12-26	High performance self-hosted photo and video management solution.
+imran300/inventory	140	MIT	2026-12-25	Inventory Management System
+incomestreamsurfer/print_on_demand_printify_automation	134	NONE	2026-11-14	This is a print on demand x stable diffusion x shopify integration which automatically creates, does
+ingadhoc/stock	75	AGPL-3.0	2026-12-23	Odoo Stoc & Warehouse Management Addons
+internet-court/internet-court-skill	7395	NOASSERTION	2026-12-25	The trust layer for agent-to-agent commerce — natural-language mandates, ERC-7710 delegated permissi
+inventoros/inventoros	129	AGPL-3.0	2026-12-28	Open source PHP based Inventory / WMS management for the rest of us
+inventree/inventree	8271	MIT	2026-12-27	Open Source Inventory Management System
+jdx/demand	276	MIT	2026-12-24	prompt library for rust
+jeffgortmaker/pyblp	298	MIT	2026-12-22	BLP Demand Estimation with Python
+jenkinsci/openstack-cloud-plugin	49	MIT	2026-12-21	Provision nodes from OpenStack on demand
+jimwins/scat	50	MIT	2026-09-06	Scat is a web-based Point-of-Sale (POS) system built with PHP and MySQL.
+kanboard/kanboard	10028	MIT	2026-12-27	Kanban project management software
+kerberos-io/agent	1143	MIT	2026-12-27	An open and scalable video surveillance system for anyone making this world a better and more peacef
+kirilkirkov/electronic-invoicing-and-warehouse-management-system	210	NONE	2026-12-25	A self-hosted open-source application built with CodeIgniter and Bootstrap. Features include electro
+komako-workshop/stringers	2415	MIT	2026-12-27	The open-source indie mobile app stack for AI agents: 300+ iOS UI styles, 100 60fps SwiftUI/Expo mot
+kousen/agentic-commerce	10	NONE	2026-12-20	O'Reilly Live Learning: Agentic Commerce — building systems that let AI agents search, decide, and b
+kubernetes/kubernetes	127945	Apache-2.0	2026-12-27	Production-Grade Container Scheduling and Management
+leihs/leihs	245	GPL-3.0	2026-12-24	leihs is an inventory management, procurement and lending system
+linblink/super-ai-goofish-monitor	73	MIT	2026-09-19	基于 ai-goofish-monitor 深度进化的闲鱼/Xianyu/Goofish AI 爬虫、商品监控与捡漏工具。支持闲鱼爬虫、商品采集/抓取、关键词搜索、实时监控、价格监控、低价筛选、AI 
+machinegpt/agent	292	NOASSERTION	2026-12-26	Jinx
+magebitcom/magento2-agentic-commerce-module	30	MIT	2026-12-04	Agentic Commerce integration for Magento 2 / Adobe Commerce (In progress)
+max397574/care.nvim	129	GPL-3.0	2026-11-08	care.nvim - Completion And Recommendation Engine for Neovim - WIP
+medusajs/medusa	37937	NOASSERTION	2026-12-27	The world's most flexible commerce platform for agents and developers
+metabrainz/troi-recommendation-playground	172	GPL-2.0	2026-12-22	A recommendation engine playground that should hopefully make playing with music recommendations eas
+metarank/metarank	2472	Apache-2.0	2026-12-24	A low code Machine Learning personalized ranking service for articles, listings, search results, rec
+microsoft/ai-agents-for-beginners	84220	MIT	2026-12-19	18 Lessons to Get Started Building AI Agents
+midudev/scrapping-amazon-prices	79	NONE	2026-12-15	Scraper de precios de Amazon
+mobxjs/mobx	28203	MIT	2026-12-26	Simple, scalable state management.
+msitarzewski/agency-agents	178374	MIT	2026-12-28	A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whi
+mubelotix/simrepo	504	NOASSERTION	2026-12-11	Better Github Star History charts, and repository recommendation engine
+munuhee/sales-and-inventory-management	89	MIT	2026-11-24	Open-source sales and inventory management system in Python/Django: point of sale (POS), stock contr
+nemo-crypto/agent	101	NONE	2026-12-06	AI agent workflows with Next.js, Go and OpenAPI, plus an EVM wallet tracker for scheduled token infl
+nexscope-ai/ecommerce-skills	1947	MIT	2026-12-04	E-commerce skills for AI agents — product research, marketing automation, supply chain optimization,
+nextjs/on-demand-isr	897	MIT	2026-10-14	
+nezhahq/agent	291	WTFPL	2026-12-26	
+nginx/agent	383	Apache-2.0	2026-12-27	NGINX Agent provides an administrative entry point to remotely manage, configure and collect metrics
+nifrasusanar/infoshop	158	MIT	2026-12-26	Point of Sale System (POS)  - Free and open source laravel + Inertia JS (React JS)
+nornir-automation/nornir	1647	Apache-2.0	2026-12-23	Pluggable multi-threaded framework with inventory management to help operate collections of devices
+nousresearch/hermes-agent	276696	NOASSERTION	2026-12-28	The agent that grows with you
+novage/p2p-media-loader	1753	Apache-2.0	2026-12-26	An open-source engine for P2P streaming of live and on demand video directly in a web browser HTML p
+nvidia-ai-blueprints/retail-agentic-commerce	94	Apache-2.0	2026-12-16	Reference implementation of the Agentic Commerce Protocol (ACP) and Universal Commerce Protocol (UCP
+oca/stock-logistics-warehouse	426	AGPL-3.0	2026-12-27	Odoo Warehouse Management Addons
+oca/wms	235	AGPL-3.0	2026-12-12	Warehouse Management System for advance logistic with Odoo
+oemof/oemof-demand	78	MIT	2026-12-26	Creating heat and power demand profiles from annual values.
+ollie-shop/discovery	22	Apache-2.0	2026-12-21	Open-source AI harness for experience discovery: reads your analytics, browses like your shoppers, a
+omkarcloud/amazon-scraper	300	MIT	2026-12-22	Amazon Scraper — free, open-source Amazon scraper + Claude skills for Amazon product research & pric
+omkarcloud/g2-scraper	65	NONE	2026-12-26	G2 Scraper to extract G2 product details, reviews, pricing, and ratings. Scrape G2 data into structu
+open-energy-transition/demandcast	50	AGPL-3.0	2026-12-16	Retrieve historic electricity demand, weather and socioeconomic data and generate synthetic future d
+openboxes/openboxes	952	EPL-1.0	2026-12-23	OpenBoxes is a warehouse management system designed to manage inventory and track stock movements fo
+opendcim/opendcim	374	NONE	2026-12-27	An open source (GPL v3) Data Center Inventory Management (DCIM) application.
+openwrt/asu	467	GPL-2.0	2026-12-24	An image on demand server for OpenWrt based distributions
+optimizely/agent	34	Apache-2.0	2026-12-15	Agent service for Optimizely Feature Experimentation and Optimizely Full Stack (legacy)
+orcaqubits/agentic-commerce-skills-plugins	44	MIT	2026-12-10	Skills & plugins for agentic commerce : UCP, ACP, AP2, A2A, WebMCP, Magento 2, BigCommerce, WooComme
+orcaqubits/awesome-agentic-commerce	10	NOASSERTION	2026-12-22	A curated list of awesome Agentic commerce, Universal Commerce Protocol (UCP), Agentic payments prot
+oxylabs/aliexpress-scraper	231	NONE	2026-12-11	Easily collect public AliExpress data like prices, product details, and ratings with AliExpress Scra
+oxylabs/ebay-scraper	557	NONE	2026-12-11	eBay Scraper for extracting product titles, descriptions, prices, specifications, customer reviews, 
+oxylabs/etsy-scraper	137	NONE	2026-12-11	Etsy Scraper for collecting prices, titles, descriptions, specifications, reviews, and other product
+oxylabs/how-to-scrape-amazon-prices	2083	NONE	2026-12-11	A code for extracting best-selling items, search results, and currently available deals from Amazon 
+oxylabs/how-to-scrape-google-finance	1387	NONE	2026-12-11	Use Web Scraper API to extract data from Google Finance, including stock titles, pricing, and price 
+oxylabs/shein-scraper	499	NONE	2026-12-11	The Shein Scraper API is a powerful tool for extracting product data from Shein, a leading internati
+oxylabs/zara-scraper	524	NONE	2026-12-10	The Zara Scraper API is a powerful tool designed for developers. It enables swift and easy extractio
+panniantong/agent-reach	126686	MIT	2026-12-24	Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, 
+papyrussolution/openpapyrus	291	NOASSERTION	2026-12-24	Sophisticated ERP, CRM, Point-Of-Sale, etc. Open source now. This system is developed since 1996.
+part-db/part-db-server	1898	AGPL-3.0	2026-12-27	Part-DB is an Open source inventory management system for your electronic components
+past-da-king/agent	72	MIT	2026-12-24	An autonomous, always-on agent on your Android phone. It has its own browser, keeps a wiki memory of
+pentesterflow/agent	1496	Apache-2.0	2026-12-10	Agentic offensive-security in your terminal
+portabase/agent	52	Apache-2.0	2026-12-21	Agent for the Portabase Server. Database backup & restore tool for PostgreSQL, MsSQL, MySQL/MariaDB,
+portainer/agent	596	Zlib	2026-12-17	The Portainer agent
+portainer/portainer	39083	Zlib	2026-12-23	Making Docker and Kubernetes management easy.
+primex-tech-labs/ai-ecommerce	29	MIT	2026-12-06	AI-assisted ecommerce storefront framework (Next.js + FastAPI)
+projecteru2/agent	27	MIT	2026-09-29	Eru node agent: watches Docker and yavirt workloads, runs health checks, forwards logs and reports n
+pyenv/pyenv	45200	MIT	2026-12-27	Simple Python version management
+pyxelr/recommendations-for-engineers	165	MIT	2026-12-27	📚 All of my recommendations for aspiring engineers in a single place, coming from various areas of i
+qwenlm/e-commercebench	142	Apache-2.0	2026-09-13	Long-horizon benchmark where 18 LLM agents got ¥100,000 each and ran simulated online stores for 365
+rancher/rancher	26504	Apache-2.0	2026-12-28	Complete container management platform
+reduxjs/redux	61416	MIT	2026-12-27	A JS library for predictable global state management
+renewables-ninja/demand-ninja	65	BSD-3-Clause	2026-12-15	
+rgriebl/brickstore	179	GPL-3.0	2026-12-18	An offline BrickLink inventory management tool.
+ronknight/inventorysystem	472	MIT	2026-12-18	🖥️ Free inventory system for small businesses: products, stock, orders, invoices and sales reports. 
+router-for-me/cli-proxy-api-management-center	4912	MIT	2026-12-22	This is a WebUI interface based on CLI-Proxy-API, designed to simplify configuration modifications a
+rubyforgood/human-essentials	604	MIT	2026-12-23	Human Essentials is an inventory management system for diaper, incontinence, and period-supply banks
+sadatrafsanjani/point-of-sales	319	MIT	2026-09-08	Point of Sales with inventory management system 
+salsa-rs/salsa	3082	Apache-2.0	2026-12-27	A generic framework for on-demand, incrementalized computation. Inspired by adapton, glimmer, and ru
+semaphoreci/agent	21	Apache-2.0	2026-12-17	Agent for running Semaphore 2.0 jobs
+sfortis/massdroid_native	170	MIT	2026-12-27	Native Android client for Music Assistant, focused on music exploration and discovery: Follow Me roo
+shopify/claude-for-commerce-examples	156	Apache-2.0	2026-11-24	Shopify implementations of Anthropic's commerce-agents blueprint: a storefront shopping agent over U
+shopify/shop-chat-agent	151	NOASSERTION	2026-10-13	A reference app for storefront chat agent
+shopify/shopify-ai-toolkit	680	MIT	2026-12-17	Agent plugins/extensions for CLIs and IDEs
+shopify/ucp-cli	86	MIT	2026-11-09	A shopping skill for AI agents, powered by the Universal Commerce Protocol.
+signtools/signtools-ci	247	NONE	2026-11-11	Sign iOS apps on demand using CI. Part of: https://github.com/SignTools/SignTools
+sohu-mptc/flashrec	80	Apache-2.0	2026-11-30	FlashRec is a CUDA-graph engine for generative recommendation: wide beam search (3–5 SID steps, n=50
+spurtcommerce/spurtcommerce	288	MIT	2026-12-24	Open-source B2C and B2B commerce for developers and AI agents. Spurtcommerce is built with TypeScrip
+statelyai/agent	519	MIT	2026-12-05	Create state-machine-powered LLM agents using XState
+step-security/agent	50	Apache-2.0	2026-11-25	Purpose-built security agent for hosted runners
+sthamann/awesome-agentic-commerce	130	CC0-1.0	2026-12-27	Curated and updated daily: agentic commerce protocols (UCP, ACP, AP2, MCP, x402), SDKs, payment prov
+sthamann/awesome-open-commerce	492	MIT	2026-12-21	Open-source e-commerce platforms compared in Markdown. Agentic commerce, B2B, maintenance, scalabili
+swe-agent/swe-agent	21047	MIT	2026-12-21	SWE-agent takes a GitHub issue and tries to automatically fix it, using your LM of choice. It can al
+taisly/agent	219	MIT	2026-12-27	Taisly Agent Kit: MCP server, CLI, SDK, and agent docs for publishing videos to TikTok, Reels, Short
+tauricresearch/tradingagents	127586	Apache-2.0	2026-12-23	TradingAgents: Towards Agentic Finance Research
+thephpleague/glide	2630	MIT	2026-12-01	Wonderfully easy on-demand image manipulation library with an HTTP based API.
+tiwariutkarsh985-source/steam-community-market-scraper	163	MIT	2026-12-08	Steam Community Market Scraper: obtain item prices and volumes with Python 3
+tj/n	19517	MIT	2026-12-23	Node version management
+ultimatehackingkeyboard/agent	776	NOASSERTION	2026-12-26	Ultimate Hacking Keyboard configurator
+unocss/unocss	18993	NOASSERTION	2026-12-27	The instant on-demand atomic CSS engine.
+unorouter/unorouter	29	AGPL-3.0	2026-12-27	Storefront for unorouter.com. Next.js 16, React 19, Tailwind v4 frontend for browsing and purchasing
+unplugin/unplugin-auto-import	3791	MIT	2026-08-03	Auto import APIs on-demand for Vite, Webpack and Rollup
+unplugin/unplugin-icons	4962	MIT	2026-12-12	🤹 Access thousands of icons as components on-demand universally.
+valcol/react-hydration-on-demand	198	MIT	2026-12-09	Hydrate your React components only when you need to.
+vannetnang/pos-mini-mart-system	44	NONE	2026-12-27	A modern Point of Sale (POS) system built with Laravel 12 and NEXT JS. This system supports seamless
+venediktov/vanilla-rtb	342	GPL-3.0	2026-09-09	Real Time Bidding (RTB) - Demand Side Platform framework  
+vercel/acp-handler	32	MIT	2026-12-13	Integrate the Agentic Commerce Protocol (ACP) into your servers
+virgiliojr94/book-to-skill	41122	MIT	2026-12-27	Turn books and documents into structured, on-demand Agent Skills — ready to study, reference, and ap
+visa/ai	50	MIT	2026-09-30	Integration toolkit for connecting AI agents to the Visa Intelligent Commerce platform.
+volotat/anagnorisis	360	AGPL-3.0	2026-12-28	Local data-management platform with built-in trainable recommendation engine and distributed file-sh
+wangweiqiang-ucas/e-commerce-smart-agent	174	NONE	2026-12-14	基于 LangGraph 和 FastAPI 的电商 AI Agent 框架。从 RAG 知识库到复杂的退货业务流的智能客服系统。
+wmrbyy/mye-e-commerce-agents-full-process	48	MIT	2026-12-21	Mye e-commerce Agent's full process · 从商品素材到上架内容的开源电商工作台
+yalter/mousetweaks	221	BSD-3-Clause	2026-12-27	A Minecraft mod that enhances inventory management.
+yielded-dev/agent	191	MIT	2026-12-27	Yielded Agent: an agent harness toolkit for TypeScript, built on Effect and Effect AI.
+yifeizhangcs/awesome-agentic-commerce	19	NONE	2026-12-15	
+yu-changcheng/manufacturing-forecasting-framework	78	MIT	2026-12-16	Reproducible monthly demand forecasting with Random Forest, chronological backtests, transparent bas
+zadorlab/sella	195	NOASSERTION	2026-12-24	A Python software package for saddle point optimization and minimization of atomic systems.
+zhayujie/cowagent	48540	MIT	2026-12-27	Open-source personal AI assistant & Agent Harness. Plans tasks, runs tools and skills, self-evolves 
+zju3dv/sadl	485	MIT	2026-12-18	Official SADL GitHub repository for the paper "SADL: On the Demand-Supply Geometry of Representation

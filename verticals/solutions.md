@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 # 🏭 Vertical Platforms — Retail & Consumer
@@ -3845,3 +3845,65 @@ slugs = 0.36 %.** Pass 76's nomination 3 is **closed with a measurement** rather
   `agents/top.md` this pass, is a different repository and is genuinely MIT.**
 - 🔴 **ODOO'S COMMUNITY/ENTERPRISE SPLIT, nomination 5 of pass 75, NOT PAID THIS PASS EITHER.** `75-P6`
   mapped Medusa's carve-out to three directories; the same question on **56,709★** is now **3 passes** open.
+
+## Pass 78 (2026-12-28) — a permissive full ERP enters the tier, and the platform layer's agent-skills repos ship without a grant
+
+> Licences below are **read at the bytes**, never taken from a badge or a listicle. This pass's web search
+> for *"open source platform retail ERP CRM POS MIT Apache"* returned **no result that confirmed an MIT
+> licence for any platform** and one vendor page asserting Apache-2.0 for an lsFusion-based suite on
+> marketing copy alone. **The tier was extended from GitHub, not from the listicles.**
+
+### 🥇 The permissive ERP this tier did not have
+
+| Platform | ★ | Grant, read at the bytes | Bytes | Why it matters |
+|---|---|---|---|---|
+| [aureuserp/aureuserp](https://github.com/aureuserp/aureuserp) | 12,556 | **`LICENSE` = MIT** | 1,077 | A **full open-source ERP under MIT**, on Laravel + Filament |
+
+For thirty-two passes this file has carried the same structural finding: **retail's platform layer is
+permissive at the storefront and copyleft at the ERP.** Odoo Community is LGPL-3.0 with a proprietary
+Enterprise edition; ERPNext is GPL-3.0; Dolibarr is GPL; smartstore is AGPL-3.0; `lakasir` is GPL-3.0.
+**Aureus ERP is MIT at the bytes, at 12,556★.** That makes it the first ERP in this tier Globant can fork,
+modify and ship closed without structuring the engagement around a copyleft boundary.
+
+🔑 **What has NOT been checked, stated rather than skipped:** whether Aureus carries a
+**Community/Enterprise directory carve-out** of the kind Odoo has and `internet-court` has. The root
+`LICENSE` is unscoped MIT, but **pass 75 established that a carve-out lives in subdirectories, not in the
+root grant** — it mapped one platform's carve-out to three directories. **Aureus has not been probed that
+way. Do not quote "MIT, no carve-out" from this row; quote "MIT at the root, subdirectories unprobed".**
+
+### 🔴 The platform layer's agent-skills repos are shipping unlicensed
+
+The platforms themselves are licensed. **Their agent-facing skill packs are not.**
+
+| Repo | ★ | Owner | Probed | Result |
+|---|---|---|---|---|
+| [medusajs/medusa-agent-skills](https://github.com/medusajs/medusa-agent-skills) | 239 | **the Medusa org itself** | 18 spellings | 🔴 no grant file |
+| [Weaverse/shopify-hydrogen-skills](https://github.com/Weaverse/shopify-hydrogen-skills) | 99 | third party | 18 spellings | 🔴 no grant file |
+| [vuestorefront/vue-storefront](https://github.com/vuestorefront/vue-storefront) | 10,959 | **the Alokai org itself** | 18 spellings × 4 branches | 🔴 no grant file, no manifest key |
+
+**This is the single most practical finding of the pass for an engagement.** A studio that adopts Medusa
+(licensed, permissive) and then pulls in `medusa-agent-skills` to make it agent-reachable has crossed from
+a permissive platform into **a repository with no grant at all**, published by the same organisation. No
+licence means all rights reserved by default; the org's permissive platform licence **does not extend to a
+separate repository**.
+
+🔑 **Bound, stated:** `gh api repos/{slug}` is **403 in this session**, so the authoritative licence
+endpoint was unavailable and these are *absences over the routes reachable here* (raw file probes at 18
+spellings, up to 4 branches, plus manifests). **Recorded as unresolved, not as a legal conclusion.** The
+action is the same either way — **ask before shipping** — but the KB should not claim more than it measured.
+
+### Platform-layer rows added this pass
+
+| Platform | ★ | Grant | Bytes | Shape |
+|---|---|---|---|---|
+| [smartstore/smartstore](https://github.com/smartstore/smartstore) | 1,746 | AGPL-3.0 | 34,522 | ASP.NET all-in-one. **Network clause reaches a hosted storefront** |
+| [lakasir/lakasir](https://github.com/lakasir/lakasir) | 936 | GPL-3.0 | 35,148 | Self-hosted POS |
+| [mercurjs/mercur](https://github.com/mercurjs/mercur) | 1,968 | MIT | 1,061 | Marketplace on Medusa: storefront + vendor panel + admin |
+| [bagisto/nextjs-commerce](https://github.com/bagisto/nextjs-commerce) | 6,603 | MIT (`license.md`) | — | **Holder line is Vercel, Inc. (2023)**, not Bagisto |
+
+### The gap this file has carried since pass 9, restated because it is still true
+
+**There is still no open-source retail price/markdown optimisation engine.** Pass 78 searched
+`topic:demand-forecasting`, `topic:recommender-system` and `topic:price-tracker` and found forecasting
+libraries, recommender frameworks and price *scrapers* — **no markdown/price optimisation engine under any
+licence.** Nine passes, same result. **An informed gap, re-measured, not inherited.**

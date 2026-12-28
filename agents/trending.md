@@ -1,7 +1,7 @@
 ---
 industry: retail
 region: Global
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # 📈 Agents Trending — Retail & Consumer
 
@@ -9,6 +9,57 @@ updated: 2026-12-27
 > agent-facing tooling**. For infrastructure and platform repos see `repos/trending.md` — until today the
 > two files were byte-identical, so the agents/repos distinction never actually existed in this KB.
 
+
+## 2026-12-28 — pass 78: the agent tier finally has a QUERY, a 7,395★ MIT that covers the router but not the cargo, and three unlicensed repos in the official orgs of two commerce platforms
+
+**Noise series #367.**
+
+🥇🥇 **`topic:agentic-commerce` returns 1,701 repositories, and this KB has been keyword-guessing at that
+tier for thirteen passes.** Every earlier pass selected retail agents by description keywords
+(`"agentic commerce"`, `"shopping agent"`, `"merchant agent"`). This pass ran those keyword queries **and**
+the topic query side by side. The keyword queries returned **124 rows of which 34 were already published
+and most of the remainder were not retail at all** — `reduxjs/redux`, `pyenv/pyenv`, `portainer/portainer`,
+`feralinteractive/gamemode`. The topic query returned a tier that is **retail all the way down**.
+⇒ `Pattern P78-1`.
+
+🔴 **Why the keyword queries failed, measured rather than guessed:** GitHub's search tokeniser split the
+quoted multi-word terms. `demand forecasting` matched **`on-demand`** (`salsa-rs/salsa`,
+`containerssh/containerssh`, `unplugin/unplugin-icons`); `inventory management` matched **`version
+management`** (`pyenv/pyenv`, `tj/n`) and **`configuration management`** (`apolloconfig/apollo`). The
+`OR` operator did not restrict either. **This is `187-D4`'s shape in a new place** — there a word-boundary
+anchor on the wrong side of a stem list caused a 2.8× undercount; here a tokeniser caused an
+**over**-count of unusable rows. ⇒ `78-D2`.
+
+🥇 **A 7,395★ repository whose MIT grant is scoped to a directory list.**
+`internet-court/internet-court-skill` is badged **`NOASSERTION`** by the GitHub API and its `LICENSE` is
+**MIT at 1,541 B** — 470 B over canonical, and the overage is a scope clause: the MIT applies *only* to the
+root `SKILL.md` router, `README.md` and `integrations/`, and **explicitly not to `vendored/`**, whose
+contents stay with their own owners under their own licences **and are not enumerated**. The badge is not
+wrong so much as **unable to express the grant**. ⇒ `Pattern P78-2`.
+
+🥇 **Three unlicensed repositories, two of them in the official org of a commerce platform.**
+`medusajs/medusa-agent-skills` (**239★, the Medusa org itself**) and `Weaverse/shopify-hydrogen-skills`
+(99★) return **404 at eighteen spellings** including `license.md`, `docs/LICENSE`, `.github/LICENSE` and
+`COPYING`. `vuestorefront/vue-storefront` — **10,959★, one of the ten largest commerce frontends in this
+KB** — returns 404 at eighteen spellings **on four branches** (`main`, `master`, `develop`, `v2`) and has
+**no `license` key in `package.json`**. The agent-skills layer of the commerce platforms is being shipped
+**without a grant**, and no default is permissive. ⇒ `Pattern P78-3`.
+
+🥇 **Two non-canonical bodies, one matched by GitHub and one not — and the difference is measurable.**
+`openlup/openlup` prepends `Copyright (c) 2026 Bartlomiej Roszkowski` plus two blank lines to a canonical
+Apache-2.0 body: **11,357 + 42 = 11,399 B exactly**, and GitHub **still badges it `Apache-2.0`**.
+`internet-court` inserts a scope clause and GitHub badges it `NOASSERTION`. **Prepending a holder does not
+break licensee matching; inserting a clause does.** A 42-byte delta is tolerated, a 470-byte delta is not.
+⇒ `Pattern P78-4`.
+
+🌎 **`codespar/mcp-dev-latam`, MIT, 280★ — Pix and NF-e, from the region pass 77 reported empty.** Pass 77
+searched LATAM in English, found no Brazilian retail-AI artefact and nominated the gap. The artefact
+exists, is MIT, is current (2026-11-13) and is named for the region. **See `intel/trends.md` §3: the
+honest reading is about the instrument, not the region — and it does not go the way the nomination
+assumed.**
+
+**New rows published to `agents/top.md` this pass: 16, all absent from the 1,817 already-published slugs
+at `619e921`, all generated, all licences read at the bytes.**
 
 ## 2026-12-27 — pass 77: thirteen genuinely-new commerce repositories, eleven of them the SAME MIT grant to the byte, and `retail` turns out to be a homograph too
 
