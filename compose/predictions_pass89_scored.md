@@ -163,3 +163,25 @@ actually was.**
 - 🔴 **`gmilano/retail-kb` still ships no licence file for its own ~23,000 table rows — 26th
   pass.** Blocker named; the owner's decision, not this pass's to take.
 - ✅ **`dbt-snowplow-utils` not re-nominated** — `88-G4` closed it.
+
+---
+
+## 🔴 `89-D10` — a convention of this KB broken by the pass that re-measured it, in its own commit
+
+**This scorecard was committed in the SAME commit as the ingest (`495b845`), not in its own.**
+Retail's convention — measured from this tree at seal time and written into
+`compose/predictions_pass89.md`'s own convention table — is *"scorecard in
+`compose/predictions_passNN_scored.md`, **separate commit**, after the measurement"*, and pass 88
+honoured it (`955c8c0 score: pass 88 …` stands alone).
+
+**What still held, and is verifiable:** the seal was committed alone in `f12191e` **before the
+first research search**, `git ls-remote origin main` was checked equal to local `HEAD` before any
+query ran, and `git diff f12191e 495b845 -- compose/predictions_pass89.md` is **empty** — the seal
+was never annotated. **The ordering guarantee that matters is intact; the packaging convention is
+not.**
+
+🔑 **Recorded here rather than fixed, because the commit is pushed and rewriting published history
+is not a repair.** The note is in the file pass 90 will read. **This pass spent nine defect ids on
+instruments and then broke a convention it had itself written down twelve hours earlier in the
+same repository — which is the ordinary way conventions are lost: not by disagreement, but by a
+curator who measured them and then did not re-read their own table before committing.**
