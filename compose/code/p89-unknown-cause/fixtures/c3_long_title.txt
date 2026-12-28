@@ -1,0 +1,3 @@
+NOTICE
+
+This product bundles several third-party components whose terms resemble the Apache License in spirit only.

@@ -1,0 +1,5 @@
+bearer	bearer_family	submodule	sub_family	verdict
+frappe/hrms	GPL	frappe/frappe-ui	MIT	diverges
+valhalla/valhalla	MIT	kevinkreiser/prime_server	BSD	diverges
+medusajs/medusa	MIT	someone/dep-a	AGPL	diverges
+saleor/saleor	BSD	someone/dep-b	GPL	diverges
