@@ -41,7 +41,7 @@ LamaarK/amari-pawnshop	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 Lennart1978/eLiquid	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 LibreDTE/libredte-app-community	COPYING	AGPL-3.0	33005	33007	-2	1	noncommercial	12987	no
 LibreDTE/libredte-lib-core	COPYING	AGPL-3.0	33005	33007	-2	1	noncommercial	12987	no
-LimeSurvey/LimeSurvey	LICENSE	UNKNOWN	46656	0		2	noncommercial	8743	n/a
+LimeSurvey/LimeSurvey	LICENSE	BSD	46656	0		2	noncommercial	8743	n/a
 MentionNetwork/awesome-agentic-commerce	license	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
 MurineShiftWork/serial-scale-bench	LICENSE	BSD-3-Clause	1423	1420	3	1	All rights reserved	65	no
 MustrHQ/kitchen-safety	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
@@ -67,8 +67,8 @@ Qbox-project/qbx_pawnshop	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 RUB-SysSec/GDPR-fines	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 Raktim94/nodedr-pos	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 Rocket-Quack/erpnext_tse	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
-Rocky-22/is-this-upf-data	LICENSE	UNKNOWN	23909	0		1	commercial use	8661	n/a
-RomanoLab/comptox_ai	LICENSE	UNKNOWN	34412	0		2	proprietary licen	178	n/a
+Rocky-22/is-this-upf-data	LICENSE	ODbL	23909	0		1	commercial use	8661	n/a
+RomanoLab/comptox_ai	LICENSE	GPL	34412	0		2	proprietary licen	178	n/a
 StephenAbbott/opencheck	LICENSE	MIT	1203	1020	183	0		-1	n/a
 TBXin/NFirmwareEditor	LICENSE.txt	GPL-3.0	33730	33731	-1	1	noncommercial	13719	no
 TomBursch/kitchenowl	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
@@ -78,7 +78,7 @@ UNQTechDK/unqverify-woocommerce-plugin	LICENSE	GPL-3.0	17228	33731	-16503	1	nonc
 USEPA/ctxR	LICENSE.md	GPL-3.0	33849	33731	118	1	noncommercial	13502	no
 USEPA/useeio-widgets	LICENSE	CC0-1.0	6318	6886	-568	1	commercial purpose	722	no
 Ubiquitouskiwi/OpenBridge	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
-VROOM-Project/vroom	LICENSE	UNKNOWN	1232	0		1	All rights reserved	39	n/a
+VROOM-Project/vroom	LICENSE	BSD	1232	0		1	All rights reserved	39	n/a
 ZUGFeRD/mustangproject	LICENSE	Apache-2.0	15823	9713	6110	2	All rights reserved	11737	yes
 ZeusAutomacao/DFe.NET	LICENSE	LGPL-3.0	25263	7102	18161	0		-1	n/a
 Zipstack/unstract	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
@@ -122,7 +122,7 @@ dyne/longfellow-zk	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 dzakiyullah/jogjakita-fake-review-lda-svm	LICENSE	MIT	1676	1020	656	0		-1	n/a
 egrueebler/fca	LICENSE.md	GPL-3.0	33844	33731	113	1	noncommercial	13502	no
 emendezguzman/rationales_forced_labour	LICENSE	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
-esphome/esphome	LICENSE	UNKNOWN	35100	0		1	noncommercial	15236	n/a
+esphome/esphome	LICENSE	GPL	35100	0		1	noncommercial	15236	n/a
 espocrm/espocrm	LICENSE.txt	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 etw3gh/dinesafe6	LICENCE	GPL-3.0	33730	33731	-1	1	noncommercial	13719	no
 ever-co/ever-gauzy	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
@@ -135,10 +135,10 @@ foodcoops/foodsoft	LICENSE.md	UNKNOWN	33847	0		1	noncommercial	13432	n/a
 formbricks/formbricks	LICENSE	UNKNOWN	33850	0		1	noncommercial	13764	n/a
 franchisedepth/franchise-database-sample	LICENSE.txt	UNKNOWN	689	0		3	NonCommercial	132	n/a
 frappe/erpnext	license.txt	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
-frappe/hrms	license.txt	UNKNOWN	33876	0		1	noncommercial	13550	n/a
+frappe/hrms	license.txt	GPL	33876	0		1	noncommercial	13550	n/a
 frappe/lending	license.txt	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 frePPLe/frepple	COPYING	UNKNOWN	1456	0		1	commercial licen	205	n/a
-gaepdit/caers-api	LICENSE	UNKNOWN	1206	0		1	non-commercial	246	n/a
+gaepdit/caers-api	LICENSE	PUBLIC_DOMAIN	1206	0		1	non-commercial	246	n/a
 gandalf15/HX711	LICENSE	BSD-3-Clause	1420	1420	0	1	All rights reserved	53	no
 gediz/bmw-unified-db	LICENSE	MIT	1356	1020	336	0		-1	n/a
 geopandas/geopandas	LICENSE.txt	UNKNOWN	1408	0		1	All rights reserved	47	n/a
@@ -160,10 +160,10 @@ horilla/horilla-hr	LICENSE	LGPL-3.0	25321	7102	18219	0		-1	n/a
 huhwhatbruh/HondaDiagnosticSuite	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 i-kulgu/qb-pawnshop	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 iany33/dinesafepandemic	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
-innocommerce/innoshop	LICENSE.txt	UNKNOWN	22345	0		1	commercial use	76	n/a
+innocommerce/innoshop	LICENSE.txt	OSL	22345	0		1	commercial use	76	n/a
 internet-court/internet-court-skill	LICENSE	MIT	1475	1020	455	0		-1	n/a
 italia/fatturapa-php-sdk	LICENSE	BSD-3-Clause	1420	1420	0	1	All rights reserved	60	no
-itsvic-dev/deliveries	LICENSE.md	UNKNOWN	33855	0		1	noncommercial	13540	n/a
+itsvic-dev/deliveries	LICENSE.md	GPL	33855	0		1	noncommercial	13540	n/a
 itsystematic/Optima-Hr	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 janelia-python/mettler_toledo_device_python	LICENSE	UNKNOWN	1505	0		1	All rights reserved	141	n/a
 johnny4young/puntovivo	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
@@ -178,7 +178,7 @@ kputnam/stupidedi	LICENSE	UNKNOWN	1408	0		1	All rights reserved	32	n/a
 l4rm4nd/VoucherVault	LICENSE.md	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 lexifina/european-union-law	LICENSE	UNKNOWN	2232	0		1	non-commercial	1156	n/a
 lexifina/lean-us-law	LICENSE	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
-linkedin/oncall	LICENSE	BSD-2-Clause	1232	1232	0	1	All Rights Reserved	59	no
+linkedin/oncall	LICENSE	BSD	1232	1232	0	1	All Rights Reserved	59	no
 lobojoel2003/Shiftowed	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 logicpulse/logicPOS	LICENSE	GPL-3.0	33724	33731	-7	1	noncommercial	13719	no
 lumag/emv-tools	COPYING	LGPL-3.0	25321	7102	18219	0		-1	n/a
@@ -195,7 +195,7 @@ mhaowork/warranty-watcher	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	n
 microsoft/accessibility-insights-web	LICENSE	MIT	1018	1020	-2	1	All rights reserved	36	no
 mikel-brostrom/boxmot	LICENSE	AGPL-3.0	33197	33007	190	1	noncommercial	13180	no
 minthcm/minthcm	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
-mledoze/countries	LICENSE	UNKNOWN	23910	0		1	commercial use	8661	n/a
+mledoze/countries	LICENSE	ODbL	23910	0		1	commercial use	8661	n/a
 muhashi/health-star-rating	license	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
 muhashi/health-star-rating-web	LICENSE	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
 n7olkachev/shopify-fake-reviews	LICENSE	MIT	2299	1020	1279	0		-1	n/a
@@ -209,8 +209,8 @@ nirholas/agenti	LICENSE	UNKNOWN	792	0		1	All rights reserved	25	n/a
 nopSolutions/GoogleShopping-plugin-for-nopcommerce	LICENSE.md	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 nopSolutions/nopCommerce	LICENSE.md	UNKNOWN	2254	0		5	Commercial Licen	1455	n/a
 odal-node/dpp-engine	LICENSE	UNKNOWN	1411	0		2	Business Source	0	n/a
-odoo/odoo	LICENSE	UNKNOWN	41556	0		1	noncommercial	22025	n/a
-oie-mines-paristech/lca_algebraic	LICENSE	BSD-2-Clause	1232	1232	0	1	All rights reserved	64	no
+odoo/odoo	LICENSE	LGPL	41556	0		1	noncommercial	22025	n/a
+oie-mines-paristech/lca_algebraic	LICENSE	BSD	1232	1232	0	1	All rights reserved	64	no
 open-dpp/open-dpp	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 open-mmlab/mmaction2	LICENSE	Apache-2.0	9713	9713	0	1	All rights reserved	32	no
 openanimalnutrition/animal-nutrition-ig	LICENSE	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
@@ -218,7 +218,7 @@ openaustralia/planningalerts-parsers	LICENSE	GPL-3.0	14585	33731	-19146	1	noncom
 openbabel/openbabel	COPYING	GPL-3.0	14610	33731	-19121	1	noncommercial	7937	no
 openboxes/openboxes	LICENSE.md	UNKNOWN	11337	0		1	commercial use	5336	n/a
 opendatalab/MinerU	LICENSE.md	UNKNOWN	2358	0		5	Commercial Licen	280	n/a
-opendatatrentino/ckan-api-client	LICENSE	UNKNOWN	1231	0		1	All rights reserved	32	n/a
+opendatatrentino/ckan-api-client	LICENSE	BSD	1231	0		1	All rights reserved	32	n/a
 opendevicedb/opendevicedb	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 openfisca/openfisca-core	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 openfoodfacts/openfoodfacts-server	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
@@ -260,7 +260,7 @@ romainsacchi/unfold	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 ronanguilloux/IsoCodes	LICENSE	GPL-3.0	33730	33731	-1	1	noncommercial	13719	no
 runkelcorey/cic-liquor-licences	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 sachindaluja/neiss-analyze	LICENSE	UNKNOWN	372	0		1	All Rights Reserved	34	n/a
-saleor/saleor	LICENSE	BSD-3-Clause	1420	1420	0	1	All rights reserved	105	no
+saleor/saleor	LICENSE	BSD	1420	1420	0	1	All rights reserved	105	no
 salesforce/BLIP	LICENSE.txt	UNKNOWN	1414	0		1	All rights reserved	41	n/a
 salesforce/Merlion	LICENSE	UNKNOWN	1414	0		1	All rights reserved	41	n/a
 sara-lai/awesome-jewelry-tech	license	CC0-1.0	6886	6886	0	1	commercial purpose	1255	no
@@ -280,10 +280,10 @@ stomioka/FAERS	LICENSE	GPL-3.0	33730	33731	-1	1	noncommercial	13719	no
 strexp/card42	LICENSE	LGPL-3.0	25321	7102	18219	0		-1	n/a
 sudharsanasri04-afk/SanFortis-RxAuth	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 tfaehse/DashcamCleaner	LICENSE.txt	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
-twentyhq/twenty	LICENSE	UNKNOWN	38172	0		9	commercial licen	175	n/a
+twentyhq/twenty	LICENSE	AGPL	38172	0		9	commercial licen	175	n/a
 typesense/typesense	LICENSE.txt	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 typingbeaver/snake-label	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
-ucraft-com/POS-Awesome	license.txt	UNKNOWN	33876	0		1	noncommercial	13550	n/a
+ucraft-com/POS-Awesome	license.txt	GPL	33876	0		1	noncommercial	13550	n/a
 ultralytics/ultralytics	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no
 uncefact/project-storage-service	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
 uncefact/project-vckit	LICENSE	GPL-3.0	33731	33731	0	1	noncommercial	13720	no
@@ -294,7 +294,7 @@ vendurehq/vendure	LICENSE.md	UNKNOWN	1679	0		4	Commercial Licen	181	n/a
 vicente-da-silva/dcemv	LICENSE	AGPL-3.0	33005	33007	-2	1	noncommercial	12987	no
 wbcsd/data-exchange-protocol	LICENSE.md	UNKNOWN	15262	0		4	Non-Commercial	2078	n/a
 weningerleon/TextileDefectDetection	LICENSE	UNKNOWN	33448	0		2	Commercial licen	691	n/a
-willowridge1234/new-liquor-license-data-guide	LICENSE	MIT	1241	1020	221	0		-1	n/a
+willowridge1234/new-liquor-license-data-guide	LICENSE	CC	1241	1020	221	0		-1	n/a
 woocommerce/woocommerce	license.txt	GPL-3.0	18329	33731	-15402	1	noncommercial	7978	no
 xuri/excelize	LICENSE	BSD-3-Clause	1420	1420	0	1	All rights reserved	110	no
 zinggAI/zingg	LICENSE	AGPL-3.0	33007	33007	0	1	noncommercial	12988	no

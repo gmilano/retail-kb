@@ -2,13 +2,13 @@ slug	spelling	status	bytes	family
 checkmarble/marble	LICENSE	200	3862	UNKNOWN
 checkmarble/marble-backend	LICENSE	200	3862	UNKNOWN
 checkmarble/marble-frontend	LICENSE	200	3861	UNKNOWN
-eggert/tz	LICENSE	200	252	UNKNOWN
-innocommerce/innoshop	LICENSE.txt	200	22500	UNKNOWN
-openpotato/openholidaysapi.data	LICENSE	200	25278	UNKNOWN
+eggert/tz	LICENSE	200	252	PUBLIC_DOMAIN
+innocommerce/innoshop	LICENSE.txt	200	22500	OSL
+openpotato/openholidaysapi.data	LICENSE	200	25278	ODbL
 snowplow-incubator/snowplow-bigquery-loader	LICENSE.md	200	6638	SNOWPLOW_LUL
 snowplow-incubator/snowplow-databricks-loader	LICENSE.md	200	6638	SNOWPLOW_LUL
 snowplow-incubator/snowplow-micro	LICENSE.md	200	6638	SNOWPLOW_LUL
-snowplow/dbt-snowplow-utils	LICENSE	200	3322	UNKNOWN
+snowplow/dbt-snowplow-utils	LICENSE	200	3322	SNOWPLOW_NONCOMMERCIAL
 snowplow/dbt-snowplow-web	LICENSE	200	6125	SNOWPLOW_LUL
 snowplow/enrich	LICENSE.md	200	6638	SNOWPLOW_LUL
 snowplow/iglu-server	LICENSE.md	200	6638	SNOWPLOW_LUL
@@ -19,4 +19,4 @@ snowplow/snowplow-mini	LICENSE.md	200	6638	SNOWPLOW_LUL
 snowplow/snowplow-s3-loader	LICENSE.md	200	6637	SNOWPLOW_LUL
 snowplow/snowplow-snowflake-loader	LICENSE.md	200	6638	SNOWPLOW_LUL
 snowplow/stream-collector	LICENSE.md	200	6638	SNOWPLOW_LUL
-valhalla/valhalla	LICENSE.md	200	44	UNKNOWN
+valhalla/valhalla	LICENSE.md	200	44	POINTER

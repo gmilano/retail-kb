@@ -19,7 +19,7 @@ LamaarK/amari-pawnshop	LICENSE	GPL	0	AGREE
 Lennart1978/eLiquid	LICENSE	GPL	0	AGREE
 LibreDTE/libredte-app-community	COPYING	AGPL	1	AGREE
 LibreDTE/libredte-lib-core	COPYING	AGPL	1	AGREE
-LimeSurvey/LimeSurvey	LICENSE	LGPL	0	AGREE
+LimeSurvey/LimeSurvey	LICENSE	BSD	0	AGREE
 MustrHQ/kitchen-safety	LICENSE	AGPL	1	AGREE
 NaN-tic/trytond-account_invoice_customs	LICENSE	GPL	0	AGREE
 OCA/intrastat-extrastat	LICENSE	AGPL	1	AGREE
@@ -35,7 +35,7 @@ Qbox-project/qbx_pawnshop	LICENSE	GPL	0	AGREE
 RUB-SysSec/GDPR-fines	LICENSE	GPL	0	AGREE
 Raktim94/nodedr-pos	LICENSE	AGPL	1	AGREE
 Rocket-Quack/erpnext_tse	LICENSE	GPL	0	AGREE
-Rocky-22/is-this-upf-data	LICENSE	UNKNOWN	0	AGREE
+Rocky-22/is-this-upf-data	LICENSE	ODbL	0	AGREE
 RomanoLab/comptox_ai	LICENSE	GPL	0	AGREE
 TBXin/NFirmwareEditor	LICENSE.txt	GPL	0	AGREE
 TomBursch/kitchenowl	LICENSE	AGPL	1	AGREE
@@ -44,7 +44,7 @@ Ubiquitouskiwi/OpenBridge	LICENSE	AGPL	1	AGREE
 ZeusAutomacao/DFe.NET	LICENSE	LGPL	0	AGREE
 Zipstack/unstract	LICENSE	AGPL	1	AGREE
 a-eski/Franchiser	LICENSE.md	GPL	0	AGREE
-afkzonagroup/plotline	LICENSE	AGPL	1	AGREE
+afkzonagroup/plotline	LICENSE	UNKNOWN	1	AGREE
 apache/incubator-kie	LICENSE	APACHE	0	AGREE
 arendst/Tasmota	LICENSE.txt	GPL	0	AGREE
 arkadiusz-adamiszak/Sertraline_EudraVigilance_ML_Analysis	LICENSE	GPL	0	AGREE
@@ -54,8 +54,8 @@ atrocore/atropim	LICENSE.txt	GPL	0	AGREE
 bhrrc/modernslaveryregistry.org	LICENSE	GPL	0	AGREE
 brarcher/gift-card-guard	LICENSE	GPL	0	AGREE
 bri-ne/ConflictMinerals_SECsearch	LICENSE	GPL	0	AGREE
-claudinec/oaic-data-breach-statistics	LICENSE	UNKNOWN	0	AGREE
-crbnos/carbon	LICENSE	AGPL	1	AGREE
+claudinec/oaic-data-breach-statistics	LICENSE	CC	0	AGREE
+crbnos/carbon	LICENSE	UNKNOWN	1	AGREE
 donmarcolaureano/washington_state_data_breaches	LICENSE	GPL	0	AGREE
 dpfines/dpfines-app	LICENSE	GPL	0	AGREE
 dyne/longfellow-zk	LICENSE	GPL	0	AGREE
@@ -67,8 +67,8 @@ ever-co/ever-gauzy	LICENSE	AGPL	1	AGREE
 farshad-zamani/syncpulse-scale-bridge	LICENSE	GPL	0	AGREE
 fleetbase/fleetbase	LICENSE.md	AGPL	1	AGREE
 food-hygiene-uk/main-site-builder	LICENSE	GPL	0	AGREE
-foodcoops/foodsoft	LICENSE.md	AGPL	1	AGREE
-formbricks/formbricks	LICENSE	AGPL	1	AGREE
+foodcoops/foodsoft	LICENSE.md	UNKNOWN	1	AGREE
+formbricks/formbricks	LICENSE	UNKNOWN	1	AGREE
 frappe/erpnext	license.txt	GPL	0	AGREE
 frappe/hrms	license.txt	GPL	0	AGREE
 frappe/lending	license.txt	GPL	0	AGREE
@@ -84,7 +84,7 @@ horilla/horilla-hr	LICENSE	LGPL	0	AGREE
 huhwhatbruh/HondaDiagnosticSuite	LICENSE	GPL	0	AGREE
 i-kulgu/qb-pawnshop	LICENSE	GPL	0	AGREE
 iany33/dinesafepandemic	LICENSE	GPL	0	AGREE
-innocommerce/innoshop	LICENSE.txt	UNKNOWN	0	AGREE
+innocommerce/innoshop	LICENSE.txt	OSL	0	AGREE
 itsvic-dev/deliveries	LICENSE.md	GPL	0	AGREE
 itsystematic/Optima-Hr	LICENSE	GPL	0	AGREE
 johnny4young/puntovivo	LICENSE	AGPL	1	AGREE
@@ -108,11 +108,11 @@ meteroid-oss/meteroid	LICENSE	AGPL	1	AGREE
 mhaowork/warranty-watcher	LICENSE	AGPL	1	AGREE
 mikel-brostrom/boxmot	LICENSE	AGPL	1	AGREE
 minthcm/minthcm	LICENSE	AGPL	1	AGREE
-mledoze/countries	LICENSE	UNKNOWN	0	AGREE
+mledoze/countries	LICENSE	ODbL	0	AGREE
 nerdyvaper/recipe-manager	LICENSE	GPL	0	AGREE
 netsphere-labs/bonsaiERP3	LICENSE	AGPL	1	AGREE
 nfewizard-org/nfewizard-io	LICENSE.txt	GPL	0	AGREE
-nickles-lee/hkg_SCOURGE	LICENSE	AGPL	1	AGREE
+nickles-lee/hkg_SCOURGE	LICENSE	UNKNOWN	1	AGREE
 nopSolutions/GoogleShopping-plugin-for-nopcommerce	LICENSE.md	GPL	0	AGREE
 odoo/odoo	LICENSE	LGPL	0	AGREE
 open-dpp/open-dpp	LICENSE	AGPL	1	AGREE
@@ -159,7 +159,7 @@ uncefact/project-vckit	LICENSE	GPL	0	AGREE
 uncefact/spec-untp	LICENSE	GPL	0	AGREE
 uncefact/tests-untp	LICENSE	GPL	0	AGREE
 vicente-da-silva/dcemv	LICENSE	AGPL	1	AGREE
-weningerleon/TextileDefectDetection	LICENSE	AGPL	1	AGREE
+weningerleon/TextileDefectDetection	LICENSE	UNKNOWN	1	AGREE
 zinggAI/zingg	LICENSE	AGPL	1	AGREE
 zivtech/accessibility-skills	LICENSE	GPL	0	AGREE
 ztp-at/RKSV	COPYING	AGPL	1	AGREE

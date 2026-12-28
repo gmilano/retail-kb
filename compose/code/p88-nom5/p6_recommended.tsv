@@ -1,0 +1,11 @@
+line	verdict	row
+50	FLAGGED	| [qdrant/qdrant](https://github.com/qdrant/qdrant) | Apache-2.0 | 35,652 | 2026-11-20 | Vector DB for produ
+53	FLAGGED	| [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | `MIT AND OpenLDAP AND BUSL-1.1` | 
+917	FLAGGED	| https://github.com/openoms-org/openoms | 33 | **Elastic License 2.0** | 2026-09-02 | See the correction be
+1212	FLAGGED	| Elasticsearch | [elastic/elasticsearch](https://github.com/elastic/elasticsearch) | ⚠️ **Triple: `AGPL
+4651	FLAGGED	| [checkmarble/marble](https://github.com/checkmarble/marble) | 637 | Badge `NOASSERTION`; the file is **Ela
+7189	FLAGGED	| [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | — | `Cargo.toml`: **MIT** | part
+7374	FLAGGED_BY_HEADER	| [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | 60,346 | MIT (`LICENSE-MIT`, 1,070
+7453	FLAGGED	| Retrieval | [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch) | 60,346 | MIT **+ BUSL-
+7543	NOT_A_REPO_ROW	| Mechanism | **BUSL-1.1**, non-production | **proprietary**, commercial agreement | **commercial**, + **no 
+7981	NOT_A_REPO_ROW	| **Elastic License 2.0** | 1 | `checkmarble/marble` — **source-available**, already correctly recorded by

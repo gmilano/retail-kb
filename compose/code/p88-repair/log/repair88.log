@@ -1,0 +1,137 @@
+SIDECAR	p73-ellipsis-class/branches.tsv	Alpha-Park/genpark-agentic-commerce-dynamic-escrow-milestone-releaser-skill	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	BryanLunduke/DoesItAgeVerify	BSD-2-Clause	BSD
+SIDECAR	p73-ellipsis-class/branches.tsv	Chicago/food-inspections-evaluation	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	DegrizNet/m2_euguarantee	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	EdwardSoaresJr/ark-core	NOASSERTION	AGPL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	EdwardSoaresJr/ark-core	NOT-GNU -> AGPL
+WROTE	p83-gated-surface/verified_rows.tsv	col=6	HarshDubey23/SELLABLE	MIT License -> MIT
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	LimeSurvey/LimeSurvey	LGPL -> BSD
+SIDECAR	p73-ellipsis-class/branches.tsv	LimeSurvey/LimeSurvey	NOASSERTION	BSD
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	LimeSurvey/LimeSurvey	NOT-GNU -> BSD
+WROTE	p82-census-carveout/carveout.tsv	col=3	LimeSurvey/LimeSurvey	UNKNOWN -> BSD
+WROTE	p73-ellipsis-class/reprobed.tsv	col=3	OCA/l10n-chile	LICENSE -> AGPL
+SIDECAR	p73-ellipsis-class/branches.tsv	PROGU223/repairbot-mcp	NOASSERTION	MIT
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	Rocky-22/is-this-upf-data	NOT-GNU -> ODbL
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	Rocky-22/is-this-upf-data	UNKNOWN -> ODbL
+WROTE	p82-census-carveout/carveout.tsv	col=3	Rocky-22/is-this-upf-data	UNKNOWN -> ODbL
+SIDECAR	p73-ellipsis-class/branches.tsv	RomanoLab/comptox_ai	NOASSERTION	GPL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	RomanoLab/comptox_ai	NOT-GNU -> GPL
+WROTE	p82-census-carveout/carveout.tsv	col=3	RomanoLab/comptox_ai	UNKNOWN -> GPL
+SIDECAR	p73-ellipsis-class/branches.tsv	StephenAbbott/opencheck	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	Treevu-ai/RWA_EUDR_PERU	NOASSERTION	UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	USEPA/USEEIO_API	NOASSERTION	UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	VROOM-Project/vroom	BSD-2-Clause	BSD
+ROLE_MISMATCH	p86-submodule-grants/divergence.tsv	col=4	VROOM-Project/vroom	MIT	the recorded family is another repo's
+ROLE_MISMATCH	p86-submodule-grants/divergence86.tsv	col=4	VROOM-Project/vroom	MIT	the recorded family is another repo's
+WROTE	p82-census-carveout/carveout.tsv	col=3	VROOM-Project/vroom	UNKNOWN -> BSD
+SIDECAR	p73-ellipsis-class/branches.tsv	Vortx-AI/eudr-plugin	NOASSERTION	Apache-2.0
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	afkzonagroup/plotline	AGPL -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	afkzonagroup/plotline	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	afkzonagroup/plotline	NOT-GNU -> UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	apache/incubator-kie	NOT-GNU -> Apache-2.0
+SIDECAR	p73-ellipsis-class/branches.tsv	beikeshop/beikeshop	NOASSERTION	UNKNOWN
+SIDECAR	p74-covering-noun/sweep_raw.tsv	beikeshop/beikeshop	NOASSERTION	UNKNOWN
+SIDECAR	p75-year-residue/sweep_raw.tsv	beikeshop/beikeshop	NOASSERTION	UNKNOWN
+SIDECAR	p77-fingerprint-republish/sweep_raw.tsv	beikeshop/beikeshop	NOASSERTION	UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	checkmarble/marble	NOASSERTION	ELASTIC
+WROTE	p86-submodule-grants/bearer_grants.tsv	col=5	checkmarble/marble	UNKNOWN -> ELASTIC
+AMBIGUOUS	p86-submodule-grants/divergence.tsv	checkmarble/marble	UNKNOWN	matches=2
+AMBIGUOUS	p86-submodule-grants/unknown_reread.tsv	checkmarble/marble	UNKNOWN	matches=3
+SIDECAR	p73-ellipsis-class/branches.tsv	claudinec/oaic-data-breach-statistics	CC-BY-SA-4.0	CC
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	claudinec/oaic-data-breach-statistics	NOT-GNU -> CC
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	claudinec/oaic-data-breach-statistics	UNKNOWN -> CC
+SIDECAR	p73-ellipsis-class/branches.tsv	coin-or/pulp	NOASSERTION	MIT
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	crbnos/carbon	AGPL -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	crbnos/carbon	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	crbnos/carbon	NOT-GNU -> UNKNOWN
+WROTE	p86-submodule-grants/submodule_grants.tsv	col=5	eggert/tz	UNKNOWN -> PUBLIC_DOMAIN
+WROTE	p86-submodule-grants/unknown_reread.tsv	col=5	eggert/tz	UNKNOWN -> PUBLIC_DOMAIN
+SIDECAR	p73-ellipsis-class/branches.tsv	esphome/esphome	NOASSERTION	GPL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	esphome/esphome	NOT-GNU -> GPL
+WROTE	p82-census-carveout/carveout.tsv	col=3	esphome/esphome	UNKNOWN -> GPL
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	foodcoops/foodsoft	AGPL -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	foodcoops/foodsoft	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	foodcoops/foodsoft	NOT-GNU -> UNKNOWN
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	formbricks/formbricks	AGPL -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	formbricks/formbricks	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	formbricks/formbricks	NOT-GNU -> UNKNOWN
+ROLE_MISMATCH	p86-submodule-grants/divergence.tsv	col=4	frappe/hrms	MIT	the recorded family is another repo's
+ROLE_MISMATCH	p86-submodule-grants/divergence86.tsv	col=4	frappe/hrms	MIT	the recorded family is another repo's
+WROTE	p82-census-carveout/carveout.tsv	col=3	frappe/hrms	UNKNOWN -> GPL
+WROTE	p82-census-carveout/carveout.tsv	col=3	gaepdit/caers-api	UNKNOWN -> PUBLIC_DOMAIN
+SIDECAR	p73-ellipsis-class/branches.tsv	gaepdit/caers-api	Unlicense	PUBLIC_DOMAIN
+SIDECAR	p73-ellipsis-class/branches.tsv	innocommerce/innoshop	NOASSERTION	OSL
+SIDECAR	p75-year-residue/sweep_raw.tsv	innocommerce/innoshop	NOASSERTION	OSL
+SIDECAR	p78-suffixed-family/agent_candidates3.tsv	innocommerce/innoshop	NOASSERTION	OSL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	innocommerce/innoshop	NOT-GNU -> OSL
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	innocommerce/innoshop	UNKNOWN -> OSL
+WROTE	p82-census-carveout/carveout.tsv	col=3	innocommerce/innoshop	UNKNOWN -> OSL
+WROTE	p86-submodule-grants/bearer_grants.tsv	col=5	innocommerce/innoshop	UNKNOWN -> OSL
+WROTE	p86-submodule-grants/unknown_reread.tsv	col=5	innocommerce/innoshop	UNKNOWN -> OSL
+WROTE	p82-census-carveout/carveout.tsv	col=3	itsvic-dev/deliveries	UNKNOWN -> GPL
+SIDECAR	p73-ellipsis-class/branches.tsv	kdeldycke/vat-rates	BSD-2-Clause	BSD
+SIDECAR	p73-ellipsis-class/branches.tsv	lexifina/brazil-law	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	lexifina/brazil-law	NOT-GNU -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	linkedin/oncall	BSD-2-Clause	BSD
+WROTE	p82-census-carveout/carveout.tsv	col=3	linkedin/oncall	BSD-2-Clause -> BSD
+WROTE	p73-ellipsis-class/reprobed.tsv	col=3	matomo-org/matomo	LICENSE -> GPL
+ROLE_MISMATCH	p86-submodule-grants/divergence.tsv	col=4	matomo-org/matomo	NONE	the recorded family is another repo's
+ROLE_MISMATCH	p86-submodule-grants/divergence86.tsv	col=4	matomo-org/matomo	NO_GRANT_FILE	the recorded family is another repo's
+SIDECAR	p73-ellipsis-class/branches.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p74-covering-noun/sweep_raw.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p75-year-residue/sweep_raw.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p76-title-bound/sweep_raw.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p77-fingerprint-republish/sweep_raw.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p78-suffixed-family/agent_candidates.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p78-suffixed-family/agent_candidates2.tsv	medusajs/medusa	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	mike42/escpos-php	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	mikel-brostrom/boxmot	NOASSERTION	AGPL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	mikel-brostrom/boxmot	NOT-GNU -> AGPL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	mledoze/countries	NOT-GNU -> ODbL
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	mledoze/countries	UNKNOWN -> ODbL
+WROTE	p82-census-carveout/carveout.tsv	col=3	mledoze/countries	UNKNOWN -> ODbL
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	nickles-lee/hkg_SCOURGE	AGPL -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	nickles-lee/hkg_SCOURGE	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	nickles-lee/hkg_SCOURGE	NOT-GNU -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	odoo/odoo	NOASSERTION	LGPL
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	odoo/odoo	NOT-GNU -> LGPL
+WROTE	p82-census-carveout/carveout.tsv	col=3	odoo/odoo	UNKNOWN -> LGPL
+SIDECAR	p73-ellipsis-class/branches.tsv	oie-mines-paristech/lca_algebraic	BSD-2-Clause	BSD
+WROTE	p82-census-carveout/carveout.tsv	col=3	oie-mines-paristech/lca_algebraic	BSD-2-Clause -> BSD
+SIDECAR	p73-ellipsis-class/branches.tsv	opendatatrentino/ckan-api-client	BSD-2-Clause	BSD
+WROTE	p82-census-carveout/carveout.tsv	col=3	opendatatrentino/ckan-api-client	UNKNOWN -> BSD
+WROTE	p73-ellipsis-class/reprobed.tsv	col=3	openfoodfacts/openfoodfacts-server	LICENSE -> AGPL
+WROTE	p86-submodule-grants/submodule_grants.tsv	col=5	openpotato/openholidaysapi.data	UNKNOWN -> ODbL
+WROTE	p86-submodule-grants/unknown_reread.tsv	col=5	openpotato/openholidaysapi.data	UNKNOWN -> ODbL
+SIDECAR	p73-ellipsis-class/branches.tsv	opensourcepos/opensourcepos	NOASSERTION	MIT
+SIDECAR	p78-suffixed-family/agent_candidates3.tsv	opensourcepos/opensourcepos	NOASSERTION	MIT
+SIDECAR	p73-ellipsis-class/branches.tsv	papyrussolution/OpenPapyrus	NOASSERTION	AGPL
+SIDECAR	p73-ellipsis-class/branches.tsv	pimcore/pimcore	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	pimcore/pimcore	NOT-GNU -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	saleor/saleor	BSD-3-Clause	BSD
+SIDECAR	p78-suffixed-family/agent_candidates3.tsv	saleor/saleor	BSD-3-Clause	BSD
+WROTE	p82-census-carveout/carveout.tsv	col=3	saleor/saleor	BSD-3-Clause -> BSD
+SIDECAR	p73-ellipsis-class/branches.tsv	sirosfoundation/siros-verifier-cli	BSD-2-Clause	BSD
+WROTE	p86-submodule-grants/submodule_grants.tsv	col=5	snowplow/dbt-snowplow-utils	UNKNOWN -> SNOWPLOW_NONCOMMERCIAL
+WROTE	p86-submodule-grants/unknown_reread.tsv	col=5	snowplow/dbt-snowplow-utils	UNKNOWN -> SNOWPLOW_NONCOMMERCIAL
+SIDECAR	p73-ellipsis-class/branches.tsv	twentyhq/twenty	NOASSERTION	AGPL
+WROTE	p82-census-carveout/carveout.tsv	col=3	twentyhq/twenty	UNKNOWN -> AGPL
+WROTE	p82-census-carveout/carveout.tsv	col=3	ucraft-com/POS-Awesome	UNKNOWN -> GPL
+ROLE_MISMATCH	p86-submodule-grants/divergence.tsv	col=4	valhalla/valhalla	BSD	the recorded family is another repo's
+ROLE_MISMATCH	p86-submodule-grants/divergence86.tsv	col=4	valhalla/valhalla	BSD	the recorded family is another repo's
+ROLE_MISMATCH	p86-submodule-grants/divergence.tsv	col=4	valhalla/valhalla	MIT	the recorded family is another repo's
+ROLE_MISMATCH	p86-submodule-grants/divergence86.tsv	col=4	valhalla/valhalla	MIT	the recorded family is another repo's
+WROTE	p86-submodule-grants/census86.tsv	col=5	valhalla/valhalla	MIT_via_COPYING -> POINTER
+AMBIGUOUS	p86-submodule-grants/divergence86.tsv	valhalla/valhalla	MIT_via_COPYING	matches=17
+WROTE	p86-submodule-grants/fam.tsv	col=2	valhalla/valhalla	MIT_via_COPYING -> POINTER
+SIDECAR	p73-ellipsis-class/branches.tsv	valhalla/valhalla	NOASSERTION	POINTER
+ROLE_MISMATCH	p86-submodule-grants/divergence86.tsv	col=4	valhalla/valhalla	PUBLIC_DOMAIN	the recorded family is another repo's
+WROTE	p86-submodule-grants/bearer_grants.tsv	col=5	valhalla/valhalla	UNKNOWN -> POINTER
+AMBIGUOUS	p86-submodule-grants/divergence.tsv	valhalla/valhalla	UNKNOWN	matches=17
+WROTE	p86-submodule-grants/unknown_reread.tsv	col=5	valhalla/valhalla	UNKNOWN -> POINTER
+WROTE	p81-extension-census/agpl_v3.tsv	col=3	weningerleon/TextileDefectDetection	AGPL -> UNKNOWN
+SIDECAR	p73-ellipsis-class/branches.tsv	weningerleon/TextileDefectDetection	NOASSERTION	UNKNOWN
+WROTE	p81-extension-census/agpl_scan.tsv	col=7	weningerleon/TextileDefectDetection	NOT-GNU -> UNKNOWN
+WROTE	p73-ellipsis-class/reprobed.tsv	col=3	willowridge1234/new-liquor-license-data-guide	LICENSE -> CC
+WROTE	p82-census-carveout/carveout.tsv	col=3	willowridge1234/new-liquor-license-data-guide	MIT -> CC
+SIDECAR	p73-ellipsis-class/branches.tsv	willowridge1234/new-liquor-license-data-guide	NOASSERTION	CC

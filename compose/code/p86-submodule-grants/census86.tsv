@@ -152,7 +152,7 @@ traccar/traccar-web	LICENSE.txt	200	11358	Apache-2.0
 tronkko/dirent	LICENSE	200	1083	MIT
 vahancho/polylineencoder	LICENSE	200	1073	MIT
 valhalla/just_gtfs	LICENSE.MIT	200	1072	MIT
-valhalla/valhalla	LICENSE.md->COPYING	200	1135	MIT_via_COPYING
+valhalla/valhalla	LICENSE.md->COPYING	200	1135	POINTER
 vthiery/cpp-statsd-client	LICENSE.md	200	1070	MIT
 wjakob/nanobind	LICENSE	200	1521	BSD
 x402-foundation/x402	LICENSE	200	11324	Apache-2.0

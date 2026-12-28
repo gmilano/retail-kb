@@ -16,7 +16,7 @@ chmike/CxxUrl	LICENSE	200	1086	MIT
 chusitoo/flatbush	LICENSE	200	2791	MIT
 commenthol/date-holidays	LICENSE	200	13715	CC
 deepseek-ai/deepseek-harness	LICENSE	200	1065	MIT
-eggert/tz	LICENSE	200	252	UNKNOWN
+eggert/tz	LICENSE	200	252	PUBLIC_DOMAIN
 fleetbase/ai	LICENSE.md	200	34353	AGPL
 fleetbase/core-api	LICENSE.md	200	34353	AGPL
 fleetbase/customer-portal	LICENSE.md	200	34353	AGPL
@@ -69,7 +69,7 @@ momotech/linkwork-server	LICENSE	200	11357	Apache-2.0
 momotech/linkwork-web	LICENSE	200	11357	Apache-2.0
 morrisoncole/pr-lint-action	LICENSE	200	1097	MIT
 nlohmann/json	LICENSE.MIT	200	1076	MIT
-openpotato/openholidaysapi.data	LICENSE	200	25278	UNKNOWN
+openpotato/openholidaysapi.data	LICENSE	200	25278	ODbL
 opensanctions/fingerprints	LICENSE	200	1193	MIT
 opensanctions/followthemoney	LICENSE	200	1148	MIT
 opensanctions/rigour	LICENSE	200	1093	MIT
@@ -89,7 +89,7 @@ snowplow-incubator/snowplow-micro	LICENSE.md	200	6638	UNKNOWN
 snowplow-incubator/snowplow-react-native-tracker	LICENSE	200	11405	Apache-2.0
 snowplow-incubator/snowplow-roku-tracker	LICENSE	200	11354	Apache-2.0
 snowplow/data-models	-	NONE_AT_26_SPELLINGS	-	-
-snowplow/dbt-snowplow-utils	LICENSE	200	3322	UNKNOWN
+snowplow/dbt-snowplow-utils	LICENSE	200	3322	SNOWPLOW_NONCOMMERCIAL
 snowplow/dbt-snowplow-web	LICENSE	200	6125	UNKNOWN
 snowplow/enrich	LICENSE.md	200	6638	UNKNOWN
 snowplow/iglu-server	LICENSE.md	200	6638	UNKNOWN

@@ -8078,8 +8078,10 @@ choice of window can admit it. **The two shapes, named:**
 
 ### 🔴 The flagship foundation's grant file is four years staler than its own README
 
-[`snowplow/snowplow`](https://github.com/snowplow/snowplow) — recommended in this file as a behavioural
-data foundation — serves at HEAD:
+[`snowplow/snowplow`](https://github.com/snowplow/snowplow) — described by pass 87 as *"recommended in
+this file as a behavioural data foundation"*, **which pass 88 measured and found false of this file: it
+holds exactly one table row naming Snowplow and that row is the bearer-grant census, not a
+recommendation (see the pass 88 correction at the end of this file)** — serves at HEAD:
 
 - `LICENSE`, **11,359 B**, an unmodified **Apache-2.0** whose only non-boilerplate line reads
   `Copyright 2012-2022 Snowplow Analytics Ltd.`

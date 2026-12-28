@@ -151,7 +151,7 @@ traccar/traccar-web	Apache-2.0
 tronkko/dirent	MIT
 vahancho/polylineencoder	MIT
 valhalla/just_gtfs	MIT
-valhalla/valhalla	MIT_via_COPYING
+valhalla/valhalla	POINTER
 vthiery/cpp-statsd-client	MIT
 wjakob/nanobind	BSD
 x402-foundation/x402	Apache-2.0

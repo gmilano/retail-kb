@@ -1,0 +1,3 @@
+WROTE	p86-submodule-grants/divergence.tsv	role_col=2	checkmarble/marble	UNKNOWN -> ELASTIC	rows=2
+WROTE	p86-submodule-grants/divergence86.tsv	role_col=2	valhalla/valhalla	MIT_via_COPYING -> POINTER	rows=17
+WROTE	p86-submodule-grants/divergence.tsv	role_col=2	valhalla/valhalla	UNKNOWN -> POINTER	rows=17

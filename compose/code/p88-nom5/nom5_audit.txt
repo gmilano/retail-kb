@@ -1,0 +1,13 @@
+C1. does repos/foundations.md name dbt-snowplow-utils in a TABLE ROW?
+    table rows naming it: 0
+    any mention at all   : 1  (prose only)
+
+C2. does repos/foundations.md RECOMMEND any Snowplow component?
+    table rows naming snowplow: 1
+      7975:| **Apache-2.0** | 9 | `snowplow/snowplow`, `apache/superset`, `momotech/LinkWork`, `tesser
+    ^ that row is the bearer-grant CENSUS ('What the 29 bearers are licensed under').
+      snowplow/snowplow's OWN LICENSE really is Apache-2.0, so the cell is CORRECT.
+
+C3. where dbt-snowplow-utils IS named, is it already flagged non-commercial?
+    agents/top.md          flagged=1
+    compose/patterns.md    flagged=1

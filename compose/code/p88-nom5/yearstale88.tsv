@@ -1,0 +1,14 @@
+slug	branch	lic_year	readme_year	verdict
+Universal-Commerce-Protocol/ucp	main	NONE	2026	NO_YEAR
+agentic-commerce-protocol/agentic-commerce-protocol	main	NONE	NONE	NO_YEAR
+google-agentic-commerce/AP2	main	NONE	NONE	NO_YEAR
+x402-foundation/x402	main	NONE	NONE	NO_YEAR
+google-agentic-commerce/a2a-x402	main	NONE	NONE	NO_YEAR
+Upsonic/awesome-ucp	master	2026	NONE	NO_YEAR
+recommenders-team/recommenders	main	2023	NONE	NO_YEAR
+gorse-io/gorse	master	NONE	NONE	NO_YEAR
+Nixtla/statsforecast	main	2022	NONE	NO_YEAR
+Nixtla/neuralforecast	main	2024	NONE	NO_YEAR
+RUCAIBox/RecBole	master	2020	NONE	NO_YEAR
+LarrySnyder/stockpyl	main	2025	NONE	NO_YEAR
+# reached=12 probed=14 stale=0

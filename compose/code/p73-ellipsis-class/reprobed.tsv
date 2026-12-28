@@ -84,7 +84,7 @@ Nejosudo/compraventa-empenos-sistema	main	NONE-AT-12-CONFIRMED	404	0	-
 NavionAMS/franchise-compliance	main	NONE-AT-12-CONFIRMED	404	0	-
 Norsninja/dog-food-nutrition-calculator	main	LICENSE	200	1066	bb1b5b8b96416b803e7b8736bb1679de
 Niraj1321/usda-organic-data-automation	USDA-organic-product-scraper	NONE-AT-12-CONFIRMED	404	0	-
-OCA/l10n-chile	19.0	LICENSE	200	34523	eb1e647870add0502f8f010b19de32af
+OCA/l10n-chile	19.0	AGPL	200	34523	eb1e647870add0502f8f010b19de32af
 Nikeandocean/carbon-factor-matcher	main	NONE-AT-12-CONFIRMED	404	0	-
 Nishant27-2006/dealflow-ai	main	NONE-AT-12-CONFIRMED	404	0	-
 Onecombatboot/epr-plastic-audit	main	NONE-AT-12-CONFIRMED	404	0	-
@@ -306,7 +306,7 @@ magetop/magento2-rma-system	master	NONE-AT-12-CONFIRMED	404	0	-
 mahithabsl/QnA_using_BERT	main	NONE-AT-12-CONFIRMED	404	0	-
 marvo-bd/muse-commerce-mcp	master	LICENSE	200	1072	dae605edc64aed77e56ff794a3785dd4
 mak791/NEISS	main	NONE-AT-12-CONFIRMED	404	0	-
-matomo-org/matomo	6.x-dev	LICENSE	200	35146	e05ef8d890c63015d2fa35242074b9aa
+matomo-org/matomo	6.x-dev	GPL	200	35146	e05ef8d890c63015d2fa35242074b9aa
 mapbiomas-brazil/user-toolkit	master	NONE-AT-12-CONFIRMED	404	0	-
 marcusolive/agente-classificacao-fiscal-produtos	dev	NONE-AT-12-CONFIRMED	404	0	-
 mateuszmroz-data/Retail-Location-Intelligence	main	NONE-AT-12-CONFIRMED	404	0	-
@@ -342,7 +342,7 @@ nomatteus/dinesafe	main	NONE-AT-12-CONFIRMED	404	0	-
 nvaccess/nvda	master	NONE-AT-12-CONFIRMED	404	0	-
 officialmrcoder/New-Mughal-Paint	main	NONE-AT-12-CONFIRMED	404	0	-
 omdxp/react-native-windows-posprinter	main	NONE-AT-12-CONFIRMED	404	0	-
-openfoodfacts/openfoodfacts-server	main	LICENSE	200	34523	eb1e647870add0502f8f010b19de32af
+openfoodfacts/openfoodfacts-server	main	AGPL	200	34523	eb1e647870add0502f8f010b19de32af
 onepica/avatax	master	NONE-AT-12-CONFIRMED	404	0	-
 openclaw-mcp-vps/subscription-cancellation-compliance-checker	main	NONE-AT-12-CONFIRMED	404	0	-
 openhab/openhab-core	main	LICENSE	200	14199	c7cc8aa73fb5717f8291fcec5ce9ed6c
@@ -426,7 +426,7 @@ vokrix-products/rebateclaimtracker	main	NONE-AT-12-CONFIRMED	404	0	-
 wagneto/sysvisa	master	NONE-AT-12-CONFIRMED	404	0	-
 wang1128/generate_fake_reviews	master	NONE-AT-12-CONFIRMED	404	0	-
 webotapp-academy/jewellery-software	main	NONE-AT-12-CONFIRMED	404	0	-
-willowridge1234/new-liquor-license-data-guide	main	LICENSE	200	1321	1f8e63dd50d920d798b27ce9508cfea7
+willowridge1234/new-liquor-license-data-guide	main	CC	200	1321	1f8e63dd50d920d798b27ce9508cfea7
 williamlai2/liquor_licences	master	NONE-AT-12-CONFIRMED	404	0	-
 wilfredo409/isss-trazabilidad	main	NONE-AT-12-CONFIRMED	404	0	-
 wharfe/tariff-engine	main	NONE-AT-12-CONFIRMED	404	0	-
