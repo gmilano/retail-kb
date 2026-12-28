@@ -1,0 +1,8 @@
+aafcompare-master/
+aafcompare-master/.gitignore
+aafcompare-master/LICENSE
+aafcompare-master/README.md
+aafcompare-master/aaf2xml.py
+aafcompare-master/aafcompare.py
+aafcompare-master/aafcompare_backend.py
+aafcompare-master/save_xls.py

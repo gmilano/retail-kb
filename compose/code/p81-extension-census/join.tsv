@@ -1,0 +1,42 @@
+slug	grant_verdict	term	code_present	dominant_ext	cell
+Aaron-P/FakespotReviewChecker	CANONICAL	software	CODE	.js	AGREE: grant says software, repo ships code
+Alpha-Park/genpark-agentic-commerce-dynamic-escrow-milestone-releaser-skill	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+Azure/cortana-intelligence-price-analytics	CANONICAL	software	CODE	.sql	AGREE: grant says software, repo ships code
+BryanLunduke/DoesItAgeVerify	NO-TERM	NONE	NO-CODE	NO-CODE-FILES	DISAGREE: grant says software, repo ships NO code
+Chicago/food-inspections-evaluation	CANONICAL	software	CODE	.r	AGREE: grant says software, repo ships code
+CityofSantaMonica/SODA.NET	CANONICAL	software	CODE	.cs	AGREE: grant says software, repo ships code
+DegrizNet/m2_euguarantee	CANONICAL	software	CODE	.php	AGREE: grant says software, repo ships code
+MarvinParanoid/Gutschwein	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+PROGU223/repairbot-mcp	NO-TERM	NONE	NO-CODE	NO-CODE-FILES	AGREE: grant avoids software, repo ships no code
+PyVRP/PyVRP	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+StephenAbbott/opencheck	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+Treevu-ai/RWA_EUDR_PERU	NO-TERM	NONE	CODE	.js	AGREE: grant says software, repo ships code
+USEPA/USEEIO_API	NO-TERM	NONE	CODE	.go	DISAGREE: grant avoids software, repo ships code
+VROOM-Project/vroom	NO-TERM	NONE	CODE	.h	AGREE: grant says software, repo ships code
+Vortx-AI/eudr-plugin	APACHE-NOT-MIT	license	NO-CODE	NO-CODE-FILES	DISAGREE: grant says software, repo ships NO code
+agentcentral-to/agent-central-mcp	SWAPPED	metadata	CODE	.mjs	DISAGREE: grant avoids software, repo ships code
+allejo/PhpSoda	CANONICAL	software	CODE	.php	AGREE: grant says software, repo ships code
+chakra-ui/chakra-ui	CANONICAL	software	CODE	.tsx	AGREE: grant says software, repo ships code
+coin-or/pulp	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+gaepdit/caers-api	NO-TERM	NONE	CODE	.cs	AGREE: grant says software, repo ships code
+gorules/zen	CANONICAL	software	CODE	.rs	AGREE: grant says software, repo ships code
+kdeldycke/vat-rates	NO-TERM	NONE	NO-CODE	NO-CODE-FILES	DISAGREE: grant says software, repo ships NO code
+kfiku/LoanJS	CANONICAL	software	CODE	.js	AGREE: grant says software, repo ships code
+linkedin/oncall	NO-TERM	NONE	CODE	.py	AGREE: grant says software, repo ships code
+markreidvfx/aafcompare	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+meonnrel/msds-generator	CANONICAL	software	CODE	.js	AGREE: grant says software, repo ships code
+microsoft/RecAI	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+microsoft/accessibility-insights-web	CANONICAL	software	CODE	.ts	AGREE: grant says software, repo ships code
+microsoft/banknote-net	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+mike42/escpos-php	CANONICAL	software	CODE	.php	AGREE: grant says software, repo ships code
+oie-mines-paristech/lca_algebraic	NO-TERM	NONE	CODE	.py	AGREE: grant says software, repo ships code
+opendatatrentino/ckan-api-client	NO-TERM	NONE	CODE	.py	AGREE: grant says software, repo ships code
+opensanctions/countrynames	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+opensanctions/fingerprints	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+py-why/dowhy	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+recommenders-team/recommenders	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+sirosfoundation/siros-verifier-cli	NO-TERM	NONE	CODE	.py	AGREE: grant says software, repo ships code
+subfuzion/snapfinder-api	CANONICAL	software	CODE	.js	AGREE: grant says software, repo ships code
+willowridge1234/new-liquor-license-data-guide	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code
+wri/gfw	CANONICAL	software	CODE	.js	AGREE: grant says software, repo ships code
+youssoufahmad655-wq/Guardian-Eye	CANONICAL	software	CODE	.py	AGREE: grant says software, repo ships code

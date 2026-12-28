@@ -17628,3 +17628,393 @@ heading; a prose query of eight conjoined terms expected to return anything; one
 to another query; an extension list typed from memory instead of censused; a second grant file assumed to be
 a carve-out when it is usually a dependency; and a nomination that estimated a whole tier from the two
 repositories it had just finished reading.
+
+## Added 2026-12-28 (pass 81) — a length band that is not a licence family, a carve-out hidden inside the primary grant where no second-file enumeration can see it, and a four-pass "owner discrepancy" that was four different repositories
+
+> **Seal:** `compose/predictions_pass81.md`, committed in its own commit (`cd05a15`) before the first
+> research search. **Scorecard:** `compose/predictions_pass81_scored.md`.
+> **Instruments:** `compose/code/p81-extension-census/`. **Controls: 21/21 before any measurement.**
+> Pass 80 was published to this repository at 03:02 UTC today (`f1d181d`) but the fleet rotation file was
+> never advanced, so the 03:32 firing drew `retail` again. This is pass 81, numbered from these files.
+
+### 1. The headline: the band this KB would read as "near-MIT" is 26.8 % not-MIT, and one member is not open source at all
+
+**[measured, unit = repositories; denominator = the 41 named in `compose/predictions_pass81.md` §0, emitted
+by `compose/code/p81-extension-census/extract_pop.sh` over the pinned pass-80 spine blob
+`ab8f66ca`; 41 of 41 bodies fetched HTTP 200, 41 of 41 byte-lengths equal to the spine's record]**
+
+D81 was generated as *"MIT-length (950–1400 B) and NOT canonical MIT"* — the band in which a substituted
+covering noun must hide, because swapping a noun changes a grant's content and not its length. Reading all
+41 bodies at the bytes, **the band is not a licence family:**
+
+| Family (read from the body's self-name) | Count | Share |
+|---|---|---|
+| MIT | 30 | 73.2 % |
+| BSD-2-Clause | 7 | 17.1 % |
+| CC0-1.0 | 1 | 2.4 % |
+| Apache-2.0 | 1 | 2.4 % |
+| Unlicense | 1 | 2.4 % |
+| 🔴 **Proprietary — all rights reserved** | **1** | **2.4 %** |
+
+🔴 **`Treevu-ai/RWA_EUDR_PERU` (1,307 B) is a proprietary notice in Spanish** — *"PROPIETARIO — TODOS LOS
+DERECHOS RESERVADOS … QUEDA ESTRICTAMENTE PROHIBIDO, sin autorización previa y por escrito"*, holder
+**SINAPSIS INNOVADORA S.A.C.** (Peru). This KB publishes it in `intel/market.md` as **`⚠️ NOASSERTION`** and
+describes it as *"Peru — the only non-Brazilian national artefact"*. **The row was honest and it was never
+resolved.** `Pattern P79-3` — *"`NOASSERTION` is a work queue, not a verdict"* — is paid here for the first
+time, and the queue's first item came back **not open source**. A studio reading only that market-map row
+would have put a closed artefact in a regional slide. **Noise series #401.**
+
+⚠️ **`USEPA/USEEIO_API` is a CC0 1.0 *deed summary*, not the legal code** — the file says so of itself:
+*"This is a human-readable summary of the Legal Code"*. The repository ships **16 `.go` files** under it.
+**This is the sibling trap `media` pass 187 recorded as `187-D2`** (a reader returning CC0 deed prose as a
+holder), met on a different axis in a different industry. **A deed summary is not a grant.**
+
+### 2. 🥇🥇 `81-P1` REFUTED, and the refutation is worth more than the bar was
+
+**[measured, unit = 1 manifest field; denominator = `agentcentral-to/agent-central-mcp` @ `main`
+`package.json`, 2,123 B, HTTP 200, md5 `6a294d12ac77b2afc62bd6f68fc64818`, identical on `master`]**
+
+Pass 80 sealed this pass's bar verbatim: *"`agent-central-mcp`'s `package.json` declares a `license` field
+whose value is **not** `MIT`"* — i.e. the manifest and the `LICENSE` disagree, *"which is what a
+find-and-replace accident looks like"*.
+
+**Measured: `"license": "MIT"`. The falsifier fired. `81-P1` REFUTED.**
+
+🔑 **And the manifest answers the real question better than the bar did.** The same file carries
+`"scripts": { "check:metadata": "node scripts/check-metadata.mjs", … }` and
+`"ci": "npm run check:metadata && npm run build && …"`. **`scripts/check-metadata.mjs` exists in the tree**
+(the enumeration confirms it). **A repository whose CI gate is literally named `check:metadata` did not
+substitute `software → metadata` nine times by accident.** The substitution is **deliberate**, and this KB
+must stop describing it as an accident.
+
+Two further facts from the same 2,123 bytes, neither of which the bar would have reached:
+- **`"private": true`** — the package is marked never-publishable, and `registry.npmjs.org/agentcentral-mcp`
+  returns `{"error":"Not found"}` (channel probed at seal time and **open**, so this is an answer and not an
+  outage). **The `license` field the bar was built on is published to nobody.**
+- **`"files": ["dist"]`, `"bin": {"agentcentral-mcp": "./dist/index.js"}`** — what it would distribute is
+  compiled output and an executable, while its grant conveys rights in *"the Metadata"*.
+**Noise series #402.**
+
+### 3. 🥇🥇 The carve-out that no second-file enumeration can see, because it is in the SAME file
+
+**[measured, unit = licence bodies, denominator = the 165 rows of G81 (`extract_gnu_pop.sh`), 165 of 165
+fetched HTTP 200]**
+
+Pass 80 enumerated **232,289 tree entries** across 24 recommended foundations looking for **a second grant
+file**, and concluded 3 of 24 are open-core. **The method is structurally blind to a carve-out appended to
+the primary grant.** Detector: **the body's length EXCESS over the canonical length of the family it
+self-names.** 15 of 165 exceed it by >100 B; **5 of those carry commercial terms inside the same file:**
+
+| Repo | Class | Bytes | Excess | The clause, in its own words |
+|---|---|---|---|---|
+| [`twentyhq/twenty`](https://github.com/twentyhq/twenty) | AGPL-3.0 | 39,965 | **+5,442** | *"Certain files are licensed under a commercial license. These files are clearly marked … `/* @license Enterprise */`"* |
+| [`crbnos/carbon`](https://github.com/crbnos/carbon) | AGPL-3.0 | 35,673 | +1,150 | *"They are licensed only under the Carbon Commercial License"* |
+| [`weningerleon/TextileDefectDetection`](https://github.com/weningerleon/TextileDefectDetection) | AGPL-3.0 | 35,498 | +975 | *"Commercial license (please contact: lfb@lfb.rwth-aachen.de)"* |
+| [`RomanoLab/comptox_ai`](https://github.com/RomanoLab/comptox_ai) | GPL-3.0 | 35,895 | +746 | *"Custom proprietary licenses, available through The Penn Center for Innovation"* |
+| [`afkzonagroup/plotline`](https://github.com/afkzonagroup/plotline) | AGPL-3.0 | 35,127 | +604 | *"A commercial licence without the AGPL obligations is available from…"* |
+
+🔑 **`twentyhq/twenty` is the one that matters to a retail engagement, and the marker is per-file, so the
+exposure is countable.** Enumerated at `main`: **53,146 files, 46,644 code files in `packages/`, of which
+1,009 carry `/* @license Enterprise */` — 2.16 %.** The 2 % is not the story; **where it sits is:**
+
+| Where the 1,009 sit | Files |
+|---|---|
+| `twenty-server` | **944** (93.6 %) |
+| `twenty-front` | 60 (50 of them under `modules/settings`) |
+| `twenty-shared` | 5 |
+
+| Module | Files |
+|---|---|
+| `engine/core-modules/billing` (+ `billing-webhook` 26) | **279** |
+| `engine/permissions/internal` (+ `row-level-permission-predicate` 29, `record-share` 10) | **262** |
+| `engine/metadata-modules/validation-rule` | 45 |
+| `engine/core-modules/usage` (+ `usage-limit` 14) | 29 |
+| `engine/core-modules/sso` | 19 |
+
+🔴 **Keyword census of the 1,009 paths: `permission` 507 · `billing` 477 · `role` 74 · `subscription` 59 ·
+`sso` 46 · `saml`/`oidc` 11.** **`Pattern P80-2` said every other restriction in this tier prices a
+FEATURE. This one prices HAVING MORE THAN ONE KIND OF USER.** Role-based access control and SSO are table
+stakes for a retailer's staff CRM, and they are precisely the files that are not AGPL. **97.8 % of the
+code is AGPL and the 2.2 % is the multi-tenancy.** ⚠️ Enumeration cost, recorded: a **198,892,467 B**
+tarball. **Noise series #403.**
+
+### 4. `81-P3` HIT by 13×, and then the published test's cost turned out to be in the ADVICE, not the data
+
+**[measured, unit = census rows, denominator = the 165 rows of G81]**
+
+Bar: *"at least **5** of G81's 165 rows are AGPL-3.0 bodies."* **Measured: 65. `81-P3` HIT.**
+
+| Class (two independent axes, agreeing 165 of 165) | Count |
+|---|---|
+| GPL-3.0 | 86 |
+| **AGPL-3.0** | **65 (39.4 %)** |
+| LGPL | 7 |
+| UNKNOWN / Apache | 7 |
+
+🔴 **The published case-sensitive test scores `0` on all 65. A false-zero rate of 100.0 %.** The phrase
+occurs once, at **line 540**, as the Title-Case heading
+`13. Remote Network Interaction; Use with the GNU General Public License.`
+
+✅ **But `80-D4`'s feared exposure — *"every AGPL repository this KB has ever classified by that rule may be
+recorded as GPL"* — is NOT realised, and that is the finding.** All **65 of 65** appear in this KB's
+published content. Of those, **63 are described as AGPL on their own row, 1 carries no licence token, and
+1 is wrong.**
+
+🔑 **The broken test was never the classifier of record.** The rows were classified by fingerprint and byte
+count; the phrase test was published in `repos/foundations.md` as *advice to a reader*. **A KB can ship a
+broken instrument and correct data in the same file, and only the reader who follows the instrument is
+harmed.** That is a different species of defect from a bad row, and this KB did not have a name for it.
+
+🔴 **The one real data defect, corrected here:**
+**[`vicente-da-silva/dcemv`](https://github.com/vicente-da-silva/dcemv) is published in `agents/top.md` as
+`GPL-3.0 (34 519 B · d8de517917a5)` and is AGPL-3.0 at the bytes** — first line
+`GNU AFFERO GENERAL PUBLIC LICENSE`, network clause at line 540. It is an **EMV payment-kernel stack**:
+contactless kernels 1/2/3, contact kernel, terminal and card applets. **Deployed as a network service —
+which is what a payment kernel is — the clause this KB dropped from its name is the entire question.**
+Also resolved: **`papyrussolution/OpenPapyrus`**, published as `⚠️ NOASSERTION` in `verticals/solutions.md`,
+is **AGPL-3.0** (34,187 B; shorter than canonical because a TLDRLegal preamble replaces the standard
+header). **Second `Pattern P79-3` queue item paid.** **Noise series #404.**
+
+### 5. The rule that is right in both directions was already in this KB, in prose — and it needs a bound nobody wrote down
+
+**[measured, unit = bodies classified, denominator = the same 165, re-read at six window sizes]**
+
+This pass wrote the AGPL reader three times and **kept all three**, because the pair of errors is the
+result:
+
+| Attempt | Rule | Error | Caught by |
+|---|---|---|---|
+| v1 | title matched **anywhere in the first 40 lines** | **every MPL-2.0 body called AGPL** (MPL-2.0 §1.12 *names* the Affero GPL) | control `C7`, **before any measurement** |
+| v2 | title anchored to the **first non-empty line** | **8 of 65 real AGPL bodies called NOT-GNU** — a project name or copyright line precedes the title (`formbricks`, `crbnos/carbon`, `foodcoops/foodsoft`, `boxmot`, …) | the network-clause axis **disagreeing** with the title axis |
+| v3 | **ordered** patterns, Mozilla tested first, bounded window | agrees with the independent axis **165 of 165** | n/a — no error to catch |
+
+🔑 **v3's rule was already published in this KB, in prose, in `repos/foundations.md`:** *"Any pattern order
+that tests `GNU Affero` before `Mozilla Public License` misreads every MPL-2.0 file in existence as AGPL."*
+**This pass broke it in both directions and rediscovered it. The KB's own advice was correct and was not
+reused.**
+
+🔴 **And ordering alone is not sufficient. It needs a WINDOW, and the KB never wrote that down:**
+
+| head window | classified AGPL |
+|---|---|
+| 20 lines | 65 |
+| 60 lines | **65** |
+| 200 lines | 67 |
+| 400 lines | 67 |
+| **600 lines** | **151** 🔴 |
+| 2000 lines | 152 |
+
+**GPL-3.0 names the GNU Affero General Public License in its own §13, at line 552 of a real body.** A
+correctly-ordered reader that reads the *whole file* relicenses **86 GPL-3.0 projects as AGPL on paper**.
+**`Pattern P81-4`. Noise series #405.**
+
+### 6. `81-P4` HIT — and the typed list was wrong *within* a language, not only across them
+
+**[measured, unit = repositories, denominator = the 41 of D81; 41 of 41 tarballs enumerated, 0 NOT-REACHABLE,
+**18,239 files** after stripping `node_modules`/`vendor`/`third_party` per `80-D6`]**
+
+Bar: *"for at least **3** of D81's 41, the extension census names a dominant source extension absent from
+the six pass 80 sealed (`.py .ts .js .go .rs .java`)."* **Measured: 10 of 41 (24.4 %). `81-P4` HIT.**
+
+| Repo | Dominant source ext | Share of its code |
+|---|---|---|
+| `chakra-ui/chakra-ui` | **`.tsx`** (2,083 files) | 70.7 % |
+| `gaepdit/caers-api` | `.cs` (954) | 100.0 % |
+| `CityofSantaMonica/SODA.NET` | `.cs` (58) | 100.0 % |
+| `VROOM-Project/vroom` | `.h` (95) | 51.9 % |
+| `mike42/escpos-php` | `.php` (65) | 100.0 % |
+| `DegrizNet/m2_euguarantee` | `.php` (32) | 94.1 % |
+| `allejo/PhpSoda` | `.php` (24) | 96.0 % |
+| `agentcentral-to/agent-central-mcp` | `.mjs` (19) | 95.0 % |
+| `Chicago/food-inspections-evaluation` | `.r` (50) | 100.0 % |
+| `Azure/cortana-intelligence-price-analytics` | `.sql` (2) | 100.0 % |
+
+🔑 **The sharpest case is `chakra-ui`: the list contains `.ts` and omits `.tsx`.** **A typed list can be
+wrong inside a single language, not merely across languages** — 2,083 files invisible to a list that
+nominally covered TypeScript. That is a stronger claim than pass 80's `.mjs` finding, which could be read
+as "they forgot a language".
+
+⚠️ **And 4 of 41 ship NO CODE FILES AT ALL** (`BryanLunduke/DoesItAgeVerify` 2 files,
+`PROGU223/repairbot-mcp` 18, `Vortx-AI/eudr-plugin` 16, `kdeldycke/vat-rates` 6). **Noise series #406.**
+
+### 7. `81-P2` REFUTED at 1 of 41 — and the covering noun is only a defect when the census contradicts it
+
+**[measured, unit = repositories, denominator = the 41 of D81]**
+
+Bar: *"at least **3** of the 41 name a covering noun other than `the Software`."* **Measured: 1.
+`81-P2` REFUTED.** Only `agentcentral-to/agent-central-mcp` (`"Metadata"`, 9×). **The covering-noun swap is
+very nearly unique in this KB's 1,418-row census, not a class.**
+
+🔑 **The publishable result is the JOIN, not either axis.** Axis A = what the grant says it covers;
+axis B = what the repository distributes. **Neither alone separates a scoping DEFECT from a scoping
+DECISION:**
+
+| grant axis \ census axis | repo ships code | repo ships no code |
+|---|---|---|
+| **grant says "software"** | 35 ✅ agree | **3 🔴 disagree** |
+| **grant avoids "software"** | **2 🔴 disagree** | 1 ✅ agree |
+
+**The two repositories that both decline to say "the Software" land on opposite sides:**
+- 🔴 **`agent-central-mcp`** — grant covers *"the Metadata"*; census says **19 `.mjs` files, 95 % of its
+  code**. The grant **under-covers what it distributes**. A defect.
+- ✅ **`PROGU223/repairbot-mcp`** — grant covers *"the files named above (README.md, SECURITY.md,
+  server.json)"* and expressly excludes *"the hosted RepairBot service, its data or server code"*; census
+  says **zero code files**. The grant **exactly covers what it distributes**. A decision, and a careful one.
+
+**One instrument cannot tell those apart. The pair can.** `Pattern P81-1`. **Noise series #407.**
+
+### 8. Pass 80 nomination (6) resolved on two channels, and it was never an owner discrepancy
+
+**[measured, unit = repositories, denominator = the 6 distinct owners of `awesome-agentic-commerce` this KB
+publishes across 35 mentions; both channels answered for all 6]**
+
+Unpaid for four passes. **`gh api search/repositories` and `git ls-remote` agree 6 of 6:**
+
+| Owner | Stars | Licence | `pushed_at` | Exists |
+|---|---|---|---|---|
+| `Merit-Systems/awesome-agentic-commerce` | 156★ | NOASSERTION | 2026-07-29 | ✅ |
+| `sthamann/awesome-agentic-commerce` | 130★ | CC0-1.0 | **2026-12-27** | ✅ |
+| `xpaysh/awesome-agentic-commerce` | 86★ | NOASSERTION | 2026-06-24 | ✅ |
+| `MentionNetwork/awesome-agentic-commerce` | 53★ | CC0-1.0 | 2026-07-20 | ✅ |
+| `borjasolerme/awesome-agentic-commerce` | n/a | n/a | n/a | 🔴 absent on both — NOT A REPOSITORY |
+| `codespar/awesome-agentic-commerce` | n/a | n/a | n/a | 🔴 absent on both — NOT A REPOSITORY |
+
+🔑 **There is no discrepancy. There are FOUR DIFFERENT REPOSITORIES that share a name**, and two that do
+not exist. **The four-pass debt was created by assuming a repository's NAME is its identity.** `awesome-*`
+list names are not unique — four independent people made a list and called it the same thing. **The owner
+is part of the identity.** The live one is **`sthamann`**, pushed yesterday; it is also **CC0-1.0**, so it
+is the one a studio can quote from. `Pattern P81-2`. **Noise series #408.**
+
+### 9. Pass 80 nomination (7) refuted — as a NOMINATION. The KB publishes both dates, correctly, and the naive remediation would have corrupted 127 provenance stamps
+
+**[measured, unit = lines, denominator = all 8 content files at the pinned blobs]**
+
+Nomination (7) read: *"this KB publishes 2026-12-02, every source found this pass says August 2026."*
+Classifying **every** line that matches the date string:
+
+| Role of the line | Lines |
+|---|---|
+| **this KB's own pass / provenance stamps** (`Added 2026-12-02 (pass 14)`, `pushed_at`, `day of measurement`) | **127** |
+| ambiguous — overwhelmingly `pushed_at` cells in repo tables (2026-12-02 was a measurement day for passes 14–21) | 125 |
+| **lines that actually make an EU AI Act claim** | **13** |
+| **TOTAL** | **265** |
+
+🔴 **The nomination's own remedy — *"mark the date NOT CITABLE in every section that carries it"* — run as
+a grep would have marked 127 of this KB's own provenance stamps as a contested regulatory date.** This is
+`80-D5`'s error class (a pattern matching the right string in the wrong role) **reproduced inside a
+remediation instruction**, which is the one place it cannot be caught by a later control.
+
+✅ **And reading the 13: this KB was never wrong.** `intel/trends.md:99` publishes
+*"EU AI Act **Art. 50** transparency | **In force since 2026-08-02**; transitional deadline **2026-12-02**"*;
+`intel/market.md:2843` and `:17677` say the same. **The KB publishes BOTH dates, distinguished, and has
+since pass 8.** Pass 80 compared one of the two dates the KB publishes against the other and wrote the
+manufactured conflict into `intel/market.md:18377`. **A nomination can inject a defect into data that was
+correct.** `Pattern P81-3`.
+
+🔴 **Primary source still unreachable: `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`,
+`commission.europa.eu` and `artificialintelligenceact.eu` are ALL 403 `connect_rejected` at the proxy.**
+Per this pass's **pre-committed** rule (seal §6.2), the 13 claim lines are marked **NOT CITABLE
+(secondary-sourced)** in `intel/market.md` — and the 127 stamps are **not** touched.
+**New this pass, secondary-sourced:** the **Digital Omnibus postponed Annex III high-risk obligations to
+December 2027 / August 2028**. **Noise series #409.**
+
+### 10. `81-P5` HIT — all four regions returned a 2026-dated development
+
+**[measured, unit = regions, denominator = exactly 4; the per-region sweep mandated by the ingest task]**
+
+Bar: all four regions yield at least one retail-AI/commerce regulatory **or** adoption development dated in
+2026. **Measured: 4 of 4. HIT** — and it is a real improvement on pass 80, which published the regulatory
+picture as *"dated in three regions and absent in one"*. Detail and sources in `intel/market.md` pass 81.
+⚠️ **Bound: `WebSearch` is US-only in this harness**, so a null regional result is never evidence of
+absence. **Noise series #410.**
+
+### 11. Channels, measured at seal time and again in flight
+
+| Channel | Result | Note |
+|---|---|---|
+| `codeload.github.com` | **200** ✅ | 41 + 1 tarballs, **18,239 + 53,146 entries** enumerated |
+| `raw.githubusercontent.com` | **200** ✅ | **206 of 206** bodies (41 D81 + 165 G81), and **41 of 41** D81 lengths equal the pass-77 spine — the strongest cross-pass reproduction this KB has recorded, four passes apart |
+| `gh api search/repositories` | ✅ | `repo:` returns `default_branch`, `archived`, `license.spdx_id`; a non-existent owner answers **422**, which is an answer |
+| `gh api repos/{slug}` | **403** 🔴 | **fifth consecutive pass** |
+| **`registry.npmjs.org`** | **200** ✅ | **probed for the first time in this KB.** A second manifest channel; used here only to establish a **negative** (`agentcentral-mcp` is not published) |
+| `curl -D -` → `www.apache.org` | **200** ✅ | canonical Apache-2.0 text, used to confirm the 11,357 B canonical length |
+| `eur-lex.europa.eu` · `digital-strategy.ec.europa.eu` · `commission.europa.eu` · `artificialintelligenceact.eu` | **403** 🔴 | `connect_rejected`. **Four candidate primary sources for § 9, all shut.** |
+
+### 12. Hygiene — six defects, every one printed by a control, and three are in this pass's own code
+
+- **`81-D1`** the first draft of `agpl_test.sh` read a licence's self-name from **anywhere in the first 40
+  lines**, so it called the MPL-2.0 control **AGPL** — **this KB's own documented trap**, reproduced in new
+  code written to fix a different licence-reading defect. **Caught by control `C7` before any population
+  was touched, and declared in the seal rather than discovered later.** § 5.
+- **`81-D2`** the covering-noun reader matched **Apache-2.0's own boilerplate `(the "License")`** and
+  reported `Vortx-AI/eudr-plugin` as a noun swap. **A false positive that would have made `81-P2` read 2
+  instead of 1.** Caught by reading the body. § 7.
+- **`81-D3`** `microsoft/accessibility-insights-web` writes **`(the Software)` with no quotation marks**;
+  the quoted-only pattern reported `NO-TERM`. Both spellings are now matched **separately and reported
+  separately**, never merged. § 7.
+- **`81-D4`** the axis join **silently dropped 3 of 41 rows** (bodies stored as `__LICENSE.txt`) and the
+  cell counts summed to **38**. **Caught by checking the total, not by reading the rows** — the cheapest
+  control in this pass and the one that would have been easiest to skip. § 7.
+- **`81-D5`** the join's *"does the grant say software"* axis was satisfied by **BSD-2-Clause's warranty
+  disclaimer** (`THIS SOFTWARE IS PROVIDED … AS IS`) and by Apache's boilerplate — **neither is a grant
+  sentence.** Fixed by reading the **family first**, which is what produced § 1. § 1.
+- **`81-D6`** the `81-D1` patch anchored the title to the **first non-empty line** and so produced **8 false
+  negatives** — the exact symmetric error, one step after fixing the first. § 5.
+- 🔴 **`81-D7`** — **and it is the worst one, because it edited a CLOSED pass.** A late tidy-up replaced an
+  empty table cell with a note using `str.replace()` **without a count**, and the identical row existed in
+  **pass 80's channel table**. The result rewrote a published record in an append-only file.
+  **Caught by the pre-commit rule that deletions across the eight content files must be 0** — the diff
+  showed `1`. Pass 80's row was restored **verbatim** and the note applied to pass 81's row alone.
+  🔑 **Two lessons, both cheap: an unanchored string replace in an append-only file is an edit to history,
+  and the deletion count is the only control that sees it.** Every later edit in this pass was anchored to
+  its own section or applied with `count=1` and an occurrence assertion.
+- ✅ **Controls 21/21 at seal time**, including `.mjs` → CODE, the `80-D4` false zero reproduced on a
+  positive control, the MPL trap, and `C8`: **`agent-central-mcp` is a MEMBER of D81 and not its seed**,
+  which is this pass's answer to `P78-5`.
+- ✅ **Nomination (1) discharged by deletion, not by another measurement:**
+  `compose/code/p73-ellipsis-class/norm_final.tsv` is **`git rm`'d** this pass. Three passes of nomination,
+  refereed 251–0 by pass 80 § 7. **The fourth pass was the `git rm`.**
+- 🪦 **`152-R0` DECLINED a 49th pass.** 🪦 **`gmilano/retail-kb` still ships no licence file for its own
+  table rows — thirty-six passes old, and this pass did not fix it either.**
+**Noise series #411.**
+
+### 13. 📌 Nomination for pass 82 — with the measurement attached, the UNIT stated, the instrument named, and the bytes that do not yet exist identified
+
+🥇🥇 **COUNT THE IN-FILE CARVE-OUT ACROSS THE WHOLE CENSUS, NOT JUST THE GNU BAND.** § 3 found 5 of 165 by
+measuring **length excess over the canonical body of the declared family**. The instrument is committed
+(`infile_carveout.sh`) and it ran on **165 of 1,418 rows** — the GNU band only, because only there did this
+pass know the canonical lengths.
+
+- **[measured, unit = census rows, denominator = `norm_final_v2.tsv`, 1,418 rows, BY REF]**: canonical
+  lengths are now known for **MIT 1,020 B normalised / `56959050891f`**, **Apache-2.0 11,357–11,358 B**,
+  **AGPL-3.0 34,523 B**, **GPL-3.0 35,149 B**. **696 rows are canonical MIT and cannot carry an excess;
+  722 can be tested and 165 have been.**
+- **Probe set, declared now (`67-R4`):** family from the self-name under the **ordered, window-bounded**
+  rule of § 5 → canonical length for that family → excess → grep the excess region for commercial terms.
+  **Never length alone** (§ 1 is why).
+- 🔑 **The bar, sealed in advance so it cannot be moved:** *"**at least 12** of the 722 testable rows carry
+  commercial or proprietary terms inside their primary grant file."* **Falsifier: 11 or fewer**, in which
+  case the in-file carve-out is an Apache/GNU-band habit and not a census-wide one.
+  ⚠️ **Written under `P78-5`: 5 of 165 is 3.0 %, and 3.0 % of 722 is 22 — the bar is set BELOW the
+  stratum's rate on purpose**, because the stratum was chosen as the band where the hits were found.
+- ✅ **THE BYTES THAT DECIDE IT DO NOT YET EXIST IN THIS KB** — 557 of the 722 bodies have never been fetched.
+
+**Also nominated:** **(1) 🔴 RE-READ EVERY ROW THIS KB CLASSIFIED BY A PUBLISHED-BUT-BROKEN INSTRUMENT.**
+§ 4 found the data right 63/65 while the published advice was 0/65. **The question is no longer "is the data
+wrong" but "how many instruments has this KB published that it does not itself use?"** Start with the
+phrase tests in `repos/foundations.md`. **(2) THE OTHER 39 `NOASSERTION` ROWS.** Two were resolved this
+pass and **one came back proprietary**; `Pattern P79-3`'s queue has never been counted. **(3) COUNT
+`open-mercato`'s ENTERPRISE PACKAGES AGAINST ITS PUBLIC PRICING** — pass 80 n4, **unpaid**. **(4) MEASURE
+THE UCP CONFORMANCE SUITE'S COVERAGE, NOT ITS SIZE** (`73-G8`, **9th pass**). **(5) 🔴 CORRECT
+`intel/market.md:18377`** — pass 80 wrote a manufactured contradiction into the data (§ 9); this pass marks
+it, the next should **strike it**. **(6) BRAZIL'S URGENCY REGIME OF 16 DEC 2026** — single-sourced for a
+**fourth** pass. **(7) `twentyhq/twenty`'s 1,009 ENTERPRISE FILES AGAINST ITS PUBLIC PRICING** — the same
+question as (3), on a 62,222★ repository this KB had **4 mentions** of.
+
+**Unusable tokens added by retail pass 81:** a length band read as a licence family; a CC0 **deed summary**
+read as a grant; a licence self-name matched anywhere in a file; a licence self-name anchored to the first
+line; Apache-2.0's `(the "License")` read as a covering noun; a quoted-only pattern for a defined term; a
+join whose cells were not summed; a warranty disclaimer read as a grant sentence; a correctly-ordered
+pattern run over an unbounded window; a repository NAME read as a repository identity; a second-grant-file
+enumeration read as a carve-out census; and a remediation instruction written as a grep over a string that
+is 48 % this KB's own provenance stamps.

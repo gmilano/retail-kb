@@ -1,0 +1,16 @@
+eudr-plugin-main/.claude-plugin/marketplace.json
+eudr-plugin-main/.claude-plugin/plugin.json
+eudr-plugin-main/.github/workflows/publish-mcp.yml
+eudr-plugin-main/.gitignore
+eudr-plugin-main/.mcp.json
+eudr-plugin-main/LICENSE
+eudr-plugin-main/README.md
+eudr-plugin-main/assets/icon.png
+eudr-plugin-main/chatgpt-app-submission.json
+eudr-plugin-main/glama.json
+eudr-plugin-main/server.json
+eudr-plugin-main/skills/evidence-pack/SKILL.md
+eudr-plugin-main/skills/supplier-gaps/SKILL.md
+eudr-plugin-main/skills/verify-statement/SKILL.md
+eudr-plugin-main/submission-assets/chatgpt-composer-icon-192.png
+eudr-plugin-main/submission-assets/chatgpt-directory-icon-512.png

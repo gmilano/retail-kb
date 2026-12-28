@@ -12464,3 +12464,178 @@ generate new features based on"** is prohibited — `Pattern P80-2`), or `agentc
 (**its `LICENSE` grants rights in "metadata"**, and pass 80 established the repository **ships code**:
 `src/index.ts` + 19 `.mjs`), or `vuestorefront/vue-storefront` (**a two-entry repository with no grant
 file**). And cite **`apache/ofbiz-framework`**, never `apache/ofbiz` — the latter is archived.
+
+## Pattern P81-1 — "Two axes, in order: what the grant SAYS it covers, then what the repository SHIPS"
+
+**Problem.** A grant that does not say *"the Software"* looks like a defect. Sometimes it is the most
+careful licence in the corpus.
+
+**Why one axis cannot answer it.** Pass 81 read the covering noun of all 41 members of D81 and found **2**
+that decline to say *"the Software"*. They land on **opposite sides**:
+
+| Repo | Grant covers | Extension census | Verdict |
+|---|---|---|---|
+| `agentcentral-to/agent-central-mcp` | *"the Metadata"* | **19 `.mjs`, 95 % of its code**, ships a `bin` | 🔴 under-covers the cargo |
+| `PROGU223/repairbot-mcp` | *"the files named above"*, excluding the hosted service | **ZERO code files** | ✅ covers it exactly |
+
+**How to wire it.**
+1. `compose/code/p81-extension-census/covering_noun.py` — read the parenthesised defined term from the
+   grant sentence. **Match quoted AND unquoted spellings** (`81-D3`: `(the Software)` with no quotes is
+   still a defined term) and **exclude Apache-2.0 by its self-name first** (`81-D2`: `(the "License")` is
+   Apache's own boilerplate, not a swap).
+2. `ext_census.sh <slug> <branch>` + `classify_ext.sh` — census the tarball, strip
+   `node_modules|vendor|third_party` (`80-D6`), classify extensions as CODE/DATA/DOC.
+3. `join_axes.py` — **and sum the cells.** `81-D4`: the first draft dropped 3 of 41 rows silently and the
+   cells summed to 38. **Checking the total is the cheapest control in the pass.**
+
+🔑 **The rule: a narrow grant is a DEFECT only when the census contradicts it, and a DECISION when the
+census confirms it. Never flag a covering noun without censusing the cargo.**
+
+## Pattern P81-2 — "A repository's name is not its identity. The owner is part of the identity."
+
+**Problem.** This KB carried an *"`awesome-agentic-commerce` owner discrepancy"* as an open debt for **four
+passes**, on the assumption that one repository was being attributed to different owners.
+
+**Measured.** Six owners, two channels (`gh api search/repositories` + `git ls-remote`), **agreement 6 of
+6**: **four of them are DIFFERENT, REAL repositories** (`Merit-Systems` 156★, `sthamann` 130★ CC0-1.0,
+`xpaysh` 86★, `MentionNetwork` 53★ CC0-1.0) and **two never existed** (`borjasolerme`, `codespar`).
+
+**How to wire it.** Before recording a name discrepancy as a discrepancy, probe **every** owner on **two**
+channels. A `422` from `search/repositories` is an **answer** ("does not exist"), not an error — and
+`ls-remote` is the independent confirmation. Then pick by **licence and freshness**, not by star count:
+here the right answer is `sthamann` (pushed yesterday, **CC0-1.0**, therefore quotable), and the 156★ leader
+is **NOASSERTION** and may not be quoted from at all.
+
+🔑 **`awesome-*` list names are not unique. Four people made the same list.** A four-pass debt dissolved
+into a 30-second measurement once the question was asked correctly.
+
+## Pattern P81-3 — "A nomination can inject a defect into data that was correct"
+
+**Problem.** Pass 80 nominated: *"the EU AI Act date is now contested in this KB's own files — this KB
+publishes 2026-12-02, every source found this pass says August 2026"*, and wrote that conflict into
+`intel/market.md:18377`.
+
+**Measured.** Classifying **every** line in all eight content files that matches the date string:
+**265 lines — 127 are this KB's own pass/provenance stamps, 125 are `pushed_at` cells, 13 make an EU AI Act
+claim.** Reading the 13: this KB publishes **both** dates, correctly distinguished, and has since pass 8
+(`intel/trends.md:99` — *"In force since 2026-08-02; transitional deadline 2026-12-02"*). **Pass 80
+compared one of the two dates this KB publishes against the other.**
+
+🔴 **And the nomination's own remedy was more dangerous than the imagined defect.** *"Mark the date NOT
+CITABLE in every section that carries it"*, run as a grep, **marks 127 provenance stamps as a contested
+regulatory date.** This is `80-D5`'s error class — a pattern matching the right string in the wrong role —
+**reproduced inside a remediation instruction, the one place no later control can catch it.**
+
+**How to wire it.** Before acting on any nomination that says *"this KB publishes X"*: **classify the
+matches by ROLE before counting them.** A remediation instruction is code and must be controlled like code.
+
+## Pattern P81-4 — "Order the licence patterns AND bound the window — ordering alone relicenses 86 projects"
+
+**Problem.** Reading a GNU-family licence's identity from its body.
+
+**The three wrong answers, all measured on the same 165 bodies:**
+
+| Rule | Failure |
+|---|---|
+| `grep -c 'remote network interaction'` (as this KB published it) | **false zero on 57/57 AGPL bodies — 100.0 %** |
+| self-name matched **anywhere** in the head | **every MPL-2.0 body called AGPL** — MPL-2.0 § 1.12 *names* the Affero GPL |
+| self-name anchored to the **first non-empty line** | **8 of 65 AGPL bodies missed** — a project name or copyright line precedes the title |
+
+**The right answer, which was already in `repos/foundations.md` in prose:** *"Any pattern order that tests
+`GNU Affero` before `Mozilla Public License` misreads every MPL-2.0 file in existence as AGPL."*
+**Test Mozilla FIRST, then Affero, then Lesser, then plain GPL.**
+
+🔴 **And ordering is NOT sufficient. GPL-3.0 names the GNU Affero General Public License in its own § 13, at
+line 552.** A correctly-ordered reader over an **unbounded** window:
+
+| head window | 20 | 60 | 200 | 400 | **600** | 2000 |
+|---|---|---|---|---|---|---|
+| classified AGPL (of 165) | 65 | **65** | 67 | 67 | **151** 🔴 | 152 |
+
+**How to wire it.** `compose/code/p81-extension-census/agpl_test_v3.sh`, **window ≤ 400 lines**, with the
+case-insensitive network-clause count printed **beside** the title class as an independent axis. On these
+165 bodies the two axes agree **165 of 165**. **Two cheap axes that agree beat one clever one.**
+
+## Pattern P81-5 — "Measure the licence body's length EXCESS: the carve-out may be inside the primary grant"
+
+**Problem.** *"Is this platform open-core?"* Pass 79 answered it by finding a **second** licence file. Pass
+80 enumerated **232,289 tree entries** across 24 foundations doing the same. **Neither can see a carve-out
+appended to the primary grant.**
+
+**Measured.** 5 of 165 GNU-family bodies carry commercial or proprietary terms **inside the primary grant
+file**, detected by **length excess over the canonical body of the family the licence self-names**:
+`twentyhq/twenty` **+5,442 B** · `crbnos/carbon` +1,150 · `weningerleon/TextileDefectDetection` +975 ·
+`RomanoLab/comptox_ai` +746 · `afkzonagroup/plotline` +604.
+
+**Canonical lengths, for reuse:** **MIT 1,020 B normalised (`56959050891f`) · Apache-2.0 11,357–11,358 B ·
+AGPL-3.0 34,523 B · GPL-3.0 35,149 B.**
+
+**How to wire it.**
+1. `agpl_test_v3.sh` → family from the self-name (ordered, window-bounded).
+2. `infile_carveout.sh` → excess over that family's canonical length; **>100 B is a QUEUE, not a verdict**
+   (10 of the 15 hits were variant headers, and all 15 were read).
+3. Grep the excess region for `commercial licen|enterprise edition|proprietary licen|@license Enterprise`.
+4. **If the marker is per-file, count it in the tree.** `twenty` marks `/* @license Enterprise */` per file:
+   **1,009 of 46,644 code files, 944 of them in `twenty-server`.**
+
+🔑 **Never conclude "open source" from a badge, a primary licence file, or an enumeration of the OTHER
+licence files. Those are the three methods this KB used for eighty passes and all three miss this.**
+
+## Pattern P81-6 — "A length band is not a licence family"
+
+**Problem.** It is tempting to select candidates by licence-body length — near-MIT length, near-Apache
+length — and then reason about them as if the family were settled.
+
+**Measured.** D81 was *"MIT-length (950–1400 B) and not canonical MIT"*, 41 repositories. Families read at
+the bytes: **MIT 30 · BSD-2-Clause 7 · CC0-1.0 1 · Apache-2.0 1 · Unlicense 1 · 🔴 PROPRIETARY 1.**
+**26.8 % were not MIT**, and one (`Treevu-ai/RWA_EUDR_PERU`, *"PROPIETARIO — TODOS LOS DERECHOS
+RESERVADOS"*) **was not open source at all**. A 954 B body was **Apache-2.0** — the short-form pointer, not
+the 11 KB text.
+
+⚠️ **The downstream cost is a wrong axis, not just a wrong label.** Pass 81's join initially asked *"does
+the grant say software?"* with `grep -c software` and was satisfied by **BSD-2-Clause's warranty
+disclaimer** (`THIS SOFTWARE IS PROVIDED … AS IS`) and Apache's boilerplate — **neither is a grant
+sentence** (`81-D5`).
+
+**How to wire it.** **Read the family FIRST, from the body's self-name, before any other axis.** Then read
+the grant sentence only — `Permission is hereby granted … (restriction|conditions:)` — never the whole file.
+🔑 **Pass 65 retired the byte count as a licence identity. This is the first measurement of what that was
+worth: in the GNU band length is right for 127 of 131 in-band bodies and wrong for 2 — low enough to trust
+and high enough to put a network clause into a client's production estate.**
+
+## Pattern P81-7 — "The AGPL-aware LATAM retail recipe, with the network clause priced in"
+
+**Problem.** A LATAM retail engagement needs POS, returns, warehouse and fiscal localisation. **Every
+customisable platform that exists for this is AGPL-3.0** — measured, not assumed.
+
+**Components, every licence read at the bytes in pass 81:**
+1. **[`OCA/pos`](https://github.com/OCA/pos)** + **[`OCA/rma`](https://github.com/OCA/rma)** +
+   **[`OCA/wms`](https://github.com/OCA/wms)** — AGPL-3.0, 34,523 B. POS, returns, warehouse.
+2. **[`OCA/l10n-brazil`](https://github.com/OCA/l10n-brazil)** · **[`l10n-chile`](https://github.com/OCA/l10n-chile)** ·
+   **[`l10n-mexico`](https://github.com/OCA/l10n-mexico)** — AGPL-3.0. The three largest markets, fiscally
+   localised. ✅ **ASF- and community-governed: `Pattern P80-1` found no carve-out in any
+   community-governed project, and these have none.**
+3. **[`LibreDTE/libredte-lib-core`](https://github.com/LibreDTE/libredte-lib-core)** — AGPL-3.0, 34,520 B.
+   Chilean DTE, the fiscal gate.
+4. **The agent layer, which is where the permissive code is:**
+   **[`Universal-Commerce-Protocol/ucp`](https://github.com/Universal-Commerce-Protocol/ucp)** (Apache-2.0,
+   3,577★) and **[`NVIDIA-AI-Blueprints/Retail-Agentic-Commerce`](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce)**
+   (Apache-2.0, 94★, speaks **both** ACP and UCP).
+5. **The reference list to mine:**
+   **[`sthamann/awesome-agentic-commerce`](https://github.com/sthamann/awesome-agentic-commerce)** —
+   **CC0-1.0**, pushed 2026-12-27, therefore quotable (`Pattern P81-2`).
+
+**How to wire it.** (1)+(2)+(3) are the system of record, deployed **on the client's own infrastructure**.
+(4) sits **above** it as a separate Apache-2.0 service that talks to it over an API. **Draw the process
+boundary between (3) and (4) deliberately** — it is the line between the copyleft estate and the permissive
+one.
+
+🔴 **State the licence posture honestly, in these words:** *"the platform layer is AGPL-3.0; offering it as
+a service triggers the network clause, so the corresponding source — including your modifications — must be
+offered to your users. The agent layer above it is Apache-2.0 and carries no such duty."*
+🔴 **Do NOT substitute** `twentyhq/twenty` or `crbnos/carbon` into the platform slot without reading
+`Pattern P81-5` first (**commercial terms inside the primary grant**; for `twenty` the restricted 1,009
+files are **billing, permissions and SSO** — the access layer), do NOT substitute
+`Treevu-ai/RWA_EUDR_PERU` anywhere (**proprietary, all rights reserved**), and do NOT cite
+`vicente-da-silva/dcemv` as GPL-3.0 (**it is AGPL-3.0**, and it is a payment kernel — the clause is the
+whole question).

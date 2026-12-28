@@ -1,0 +1,5 @@
+---
+ 35  AGREE: grant says software, repo ships code
+  3  DISAGREE: grant says software, repo ships NO code
+  2  DISAGREE: grant avoids software, repo ships code
+  1  AGREE: grant avoids software, repo ships no code

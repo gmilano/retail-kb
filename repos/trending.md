@@ -11,6 +11,92 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 — pass 81: a carve-out inside the primary grant that eighty passes of method could not see, a correctly-ordered licence test that relicenses 86 projects, and a length band that is 26.8 % not-MIT
+
+**Seal `cd05a15` (own commit, before the first search) · controls 21/21 · 206 bodies at HTTP 200 ·
+41 + 1 tarballs enumerated (18,239 + 53,146 files) · instruments `compose/code/p81-extension-census/`.**
+
+### 🥇🥇 The in-file carve-out — 5 of 165 GNU-family bodies, invisible to a second-file enumeration
+
+Pass 79 found carve-outs in a **second** licence file. Pass 80 enumerated **232,289 tree entries** across 24
+recommended foundations looking for more, and found 3 of 24. **Neither method can see a carve-out appended
+to the primary grant.** Detector: **length excess over the canonical body of the family the licence
+self-names.**
+
+| Repo | Class | Bytes | Excess | The clause, verbatim |
+|---|---|---|---|---|
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | AGPL-3.0 | 39,965 | **+5,442** | *"Certain files are licensed under a commercial license … marked `/* @license Enterprise */`"* |
+| [crbnos/carbon](https://github.com/crbnos/carbon) | AGPL-3.0 | 35,673 | +1,150 | *"licensed only under the Carbon Commercial License"* |
+| [weningerleon/TextileDefectDetection](https://github.com/weningerleon/TextileDefectDetection) | AGPL-3.0 | 35,498 | +975 | *"Commercial license (please contact: …)"* |
+| [RomanoLab/comptox_ai](https://github.com/RomanoLab/comptox_ai) | GPL-3.0 | 35,895 | +746 | *"Custom proprietary licenses, available through The Penn Center for Innovation"* |
+| [afkzonagroup/plotline](https://github.com/afkzonagroup/plotline) | AGPL-3.0 | 35,127 | +604 | *"A commercial licence without the AGPL obligations is available from…"* |
+
+**Canonical lengths established for reuse: MIT 1,020 B normalised · Apache-2.0 11,357–11,358 B ·
+AGPL-3.0 34,523 B · GPL-3.0 35,149 B.** 15 of 165 exceed by >100 B; **the excess is a QUEUE, not a
+verdict** — the other 10 are variant headers, and all 15 were read.
+
+### 🔴 `twentyhq/twenty` at 62,222★: the carve-out is per-file, therefore countable, and it is the access layer
+
+**53,146 files · 46,644 code files under `packages/` · 1,009 carry `/* @license Enterprise */` = 2.16 %.**
+The share is not the finding; the placement is: **`twenty-server` 944 (93.6 %)** · `twenty-front` 60 (50
+under `modules/settings`) · `twenty-shared` 5. By module: **`billing` 305 · `permissions/*` 301 ·
+`validation-rule` 45 · `usage` 43 · `sso` 19**. Keyword census of the paths: **`permission` 507 ·
+`billing` 477 · `role` 74 · `subscription` 59 · `sso` 46 · `saml`/`oidc` 11**.
+🔑 **`Pattern P80-2` observed that every other restriction in this tier prices a FEATURE. This one prices
+having more than one kind of user.** ✅ The 1,009 paths are committed at
+`compose/code/p81-extension-census/twenty_enterprise_files.txt`. ⚠️ Enumeration cost: a **198,892,467 B**
+tarball.
+
+### 🔴 The licence test published in `repos/foundations.md` is wrong in both directions, and the fix was already there in prose
+
+| Attempt | Rule | Error |
+|---|---|---|
+| as published (pass 79) | `grep -c 'remote network interaction'` | **false zero on 57/57 AGPL bodies — 100.0 %** |
+| patch 1 (`81-D1`) | self-name anywhere in the head | **every MPL-2.0 body called AGPL** (MPL § 1.12 *names* the Affero GPL) |
+| patch 2 (`81-D6`) | self-name on the first non-empty line | **8 of 65 real AGPL bodies missed** |
+| **`agpl_test_v3.sh`** | **ordered**, Mozilla first, **window-bounded** | **two axes agree 165/165** ✅ |
+
+🔑 The ordering rule **was already published in this KB, in prose**, and was not reused. 🔴 **And ordering
+alone is insufficient: GPL-3.0 names the Affero GPL in its own § 13, at line 552.** Over an unbounded
+window the correct rule relicenses 86 GPL projects:
+
+| head window | 20 | 60 | 200 | 400 | **600** | 2000 |
+|---|---|---|---|---|---|---|
+| classified AGPL (of 165) | 65 | **65** | 67 | 67 | **151** 🔴 | 152 |
+
+### Copyleft census of the foundation layer, measured not inferred
+
+**GPL-3.0 86 (52.1 %) · AGPL-3.0 65 (39.4 %) · LGPL 7 · UNKNOWN/Apache 7**, two independent axes agreeing
+**165 of 165**. ✅ **All 65 AGPL repos appear in this KB's published content and 63 are described as AGPL on
+their own row** — **the broken test was never the classifier of record**, so `80-D4`'s feared systemic
+exposure is **1 of 65**. 🔑 **A KB can ship a broken instrument and correct data in the same file; only the
+reader who follows the instrument is harmed.**
+
+### ⚠️ A length band is not a licence family — 26.8 % of "near-MIT" is not MIT
+
+Of the 41 census bodies of MIT length (950–1400 B) that are **not** canonical MIT:
+**MIT 30 · BSD-2-Clause 7 · CC0-1.0 1 · Apache-2.0 1 (a 954 B short-form pointer) · Unlicense 1 ·
+🔴 PROPRIETARY 1.** `Treevu-ai/RWA_EUDR_PERU` is *"PROPIETARIO — TODOS LOS DERECHOS RESERVADOS"*
+(SINAPSIS INNOVADORA S.A.C., Peru) and is **struck from the permissive inventory**.
+`USEPA/USEEIO_API` is a **CC0 1.0 deed SUMMARY, not the legal code** — over 16 `.go` files.
+
+### 🥇 `81-P4` HIT — a typed extension list is wrong WITHIN a language, not only across them
+
+**10 of 41 repositories** have a dominant source extension absent from the six pass 80 sealed. The sharpest
+case: **`chakra-ui/chakra-ui` — `.tsx`, 2,083 files, 70.7 % of its code — while the list contained `.ts`.**
+Also `.cs` (954 files in `gaepdit/caers-api`), `.php` (3 repos), `.h`, `.r`, `.sql`, `.mjs`.
+**4 of 41 ship NO CODE FILES AT ALL.**
+
+### Channels
+
+`codeload` **200** · `raw.githubusercontent.com` **200 (206/206, and 41/41 D81 lengths equal the pass-77
+spine four passes later — the strongest cross-pass reproduction this KB has recorded)** ·
+`gh api search/repositories` ✅ (a `422` is an **answer**) · `gh api repos/{slug}` **403, fifth pass** ·
+🆕 **`registry.npmjs.org` 200, probed for the first time in this KB** ·
+`eur-lex` / `digital-strategy.ec.europa.eu` / `commission.europa.eu` / `artificialintelligenceact.eu`
+**all 403 `connect_rejected` — four candidate primary sources, all shut.**
+**Noise series #414.**
+
 ## 2026-12-28 — pass 80: 232,289 tree entries enumerated across the tier, a 10,959★ "foundation" that ships one README, and a 14-spelling absence that was a wrong branch
 
 > **Every row below was verified this pass** at the bytes. The method is **enumeration from the branch

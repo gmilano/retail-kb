@@ -1,0 +1,10 @@
+vat-rates-main/
+vat-rates-main/.github/
+vat-rates-main/.github/funding.yml
+vat-rates-main/.github/workflows/
+vat-rates-main/.github/workflows/autolock.yaml
+vat-rates-main/LICENSE.md
+vat-rates-main/README.md
+vat-rates-main/i18n/
+vat-rates-main/i18n/messages.pot
+vat-rates-main/vat_rates.csv

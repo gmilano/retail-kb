@@ -11,6 +11,77 @@ updated: 2026-12-28
 
 
 
+## 2026-12-28 — pass 81: a sealed bar refuted by its own manifest while the manifest proved the opposite point, four "awesome" lists that share one name, and a grant that is right because the repository ships nothing
+
+**Seal `cd05a15` (own commit, before the first search) · controls 21/21 · instruments
+`compose/code/p81-extension-census/` · 206 licence bodies read at the bytes, 206 HTTP 200.**
+
+### 🥇🥇 `81-P1` REFUTED — and the refuting file settled the question the bar was asking
+
+Pass 80 sealed this pass's bar verbatim: *"`agentcentral-to/agent-central-mcp`'s `package.json` declares a
+`license` field whose value is not `MIT`"* — the manifest disagreeing with the `LICENSE` being *"what a
+find-and-replace accident looks like"*. **Measured: `"license": "MIT"`. Falsifier fired.**
+
+🔑 **The same 2,123 bytes answer better than the bar did.** The manifest declares
+`"check:metadata": "node scripts/check-metadata.mjs"` and runs it as the **first step of CI**
+(`"ci": "npm run check:metadata && npm run build && …"`), and **`scripts/check-metadata.mjs` is in the
+tree**. **A repository whose CI gate is named `check:metadata` did not substitute `software → metadata`
+nine times by accident.** This KB must stop calling it an accident. Also `"private": true`, and
+`registry.npmjs.org/agentcentral-mcp` → `{"error":"Not found"}` on a channel that is **open** — so the
+`license` field the bar rested on **is published to nobody**.
+
+### 🥇 The agent tier's two narrow grants land on opposite sides of the same audit
+
+| Repo | Grant covers | Census says it ships | Verdict |
+|---|---|---|---|
+| `agentcentral-to/agent-central-mcp` | 🔴 *"the Metadata"* | 39 files, **19 `.mjs` = 95 % of its code**, plus a `bin` | 🔴 under-covers the cargo |
+| `PROGU223/repairbot-mcp` | ✅ *"the files named above"* (`README.md`, `SECURITY.md`, `server.json`), expressly excluding *"the hosted RepairBot service, its data or server code"* | **18 files, ZERO code files** | ✅ **covers it exactly** |
+
+🟢 **`repairbot-mcp` is the best-drafted licence this pass read, and this KB had never looked at it.**
+**Do not flag a narrow grant without censusing the cargo first** — `Pattern P81-1`.
+
+### 🔴 Pass 80 nomination (6) resolved after four passes, and it was never an owner discrepancy
+
+Six owners of `awesome-agentic-commerce` across 35 mentions in this KB. **Two independent channels agree
+6/6: four are DIFFERENT, REAL repositories and two never existed.**
+
+| Repo | Stars | Licence | `pushed_at` |
+|---|---|---|---|
+| `Merit-Systems/awesome-agentic-commerce` | 156★ | ⚠️ NOASSERTION | 2026-07-29 |
+| **`sthamann/awesome-agentic-commerce`** | 130★ | ✅ **CC0-1.0** | **2026-12-27** |
+| `xpaysh/awesome-agentic-commerce` | 86★ | ⚠️ NOASSERTION | 2026-06-24 |
+| `MentionNetwork/awesome-agentic-commerce` | 53★ | ✅ CC0-1.0 | 2026-07-20 |
+| `borjasolerme/…` · `codespar/…` | n/a — no such repository | n/a — no such repository | 🔴 **absent on both channels (`422` + no refs)** |
+
+🔑 **`awesome-*` names are not unique — four people made the same list.** Use **`sthamann`**: pushed
+yesterday and CC0-1.0, therefore quotable. The 156★ leader is NOASSERTION and may not be quoted from.
+`Pattern P81-2`.
+
+### Agent-tier protocol layer, re-verified (not new — re-measured)
+
+`Universal-Commerce-Protocol/ucp` **Apache-2.0, 3,577★, pushed 2026-12-22** · `google-agentic-commerce/AP2`
+**Apache-2.0, 3,311★** · `agentic-commerce-protocol/agentic-commerce-protocol` **Apache-2.0, 1,623★,
+⚠️ five months without a push** · `NVIDIA-AI-Blueprints/Retail-Agentic-Commerce` **Apache-2.0, 94★, pushed
+2026-12-16 — the only repo in the tier implementing TWO of the three specs**. **Zero copyleft, zero
+carve-out in this whole tier**, which is why it stays the right place to start.
+
+### ⚠️ Corrections to rows published in `agents/top.md`
+
+- 🔴 **`vicente-da-silva/dcemv` is AGPL-3.0, not GPL-3.0** (first line `GNU AFFERO GENERAL PUBLIC LICENSE`,
+  network clause line 540). It is an **EMV payment-kernel stack** — deployed as a service, which is what a
+  payment kernel is, the clause this KB dropped from its name is the entire question.
+- ⚠️ **`microsoft/accessibility-insights-web` writes `(the Software)` with no quotation marks** — canonical
+  MIT in substance, invisible to a quoted-only probe (`81-D3`).
+
+### Hygiene — three of this pass's six defects are in this pass's own code
+
+**`81-D1`** a self-name matched anywhere in the head called **every MPL-2.0 body AGPL** — this KB's own
+documented trap, in new code; **caught by a control before any measurement and declared in the seal**.
+**`81-D2`** Apache-2.0's boilerplate `(the "License")` read as a covering-noun swap — would have made
+`81-P2` read 2 instead of 1. **`81-D4`** the axis join silently dropped 3 of 41 rows; **caught by summing
+the cells, not by reading them**. `81-D3`, `81-D5`, `81-D6` in `intel/trends.md` § 12.
+**Noise series #413.**
+
 ## 2026-12-28 — pass 80: a recommended MIT foundation whose 48 enterprise packages forbid production use, the mandated prose query measured at `total_count=0`, and a precision control that could not pass its own precondition
 
 > **Every row below was verified this pass**: existence by `git ls-remote --exit-code`, stars + last-push

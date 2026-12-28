@@ -5978,3 +5978,80 @@ defensible answer to *"can a customer's agent buy from this client today"* befor
   `verticals/solutions.md` and `repos/foundations.md` pass 80.
 - ⚠️ **`rasadov/EcommerceAPI` and `mnemopay/mnemopay-sdk` default to `master`, not `main`.** A 14-spelling
   probe on `main` reports both as having no grant; both have a root `LICENSE` (`80-D2`).
+
+## Pass 81 (2026-12-28) — the agent tier's grant read against what the repository actually ships, and the four lists that share one name
+
+> **Method, and it is the pass's method claim.** Two axes, in this order: **(A)** the covering noun of the
+> grant's operative sentence, read from the body; **(B)** the extension census of the repository's tarball,
+> vendored trees stripped. **Neither axis alone separates a scoping DEFECT from a scoping DECISION**
+> (`Pattern P81-1`). Instruments: `compose/code/p81-extension-census/`. Controls 21/21 before measurement.
+
+### The grant-versus-cargo audit, on the two agent repositories whose grants decline to say "the Software"
+
+| Repo | Grant covers | Census says it ships | Verdict |
+|---|---|---|---|
+| [`agentcentral-to/agent-central-mcp`](https://github.com/agentcentral-to/agent-central-mcp) | 🔴 **"the Metadata"** (`software`→`metadata`, 9×; `LICENSE` 1,069 B, `473b6f26042d`) | **39 files; 19 `.mjs` = 95.0 % of its code**, plus `dist/index.js` as a `bin` | 🔴 **DISAGREE — the grant under-covers the cargo** |
+| [`PROGU223/repairbot-mcp`](https://github.com/PROGU223/repairbot-mcp) | ✅ **"the files named above"** — `README.md`, `SECURITY.md`, `server.json`; expressly **excludes** *"the hosted RepairBot service, its data or server code"* and the name/logo | **18 files, ZERO code files** | ✅ **AGREE — the grant exactly covers the cargo** |
+
+🔑 **`agent-central-mcp`'s substitution is DELIBERATE, and this KB has been calling it an accident.** Its
+`package.json` (2,123 B, read this pass for the first time) declares **`"license": "MIT"`** — so the
+manifest does **not** flag the swap (`81-P1` **REFUTED**) — but the same file declares
+**`"scripts": {"check:metadata": "node scripts/check-metadata.mjs"}`** and
+**`"ci": "npm run check:metadata && …"`**, and **`scripts/check-metadata.mjs` is in the tree.**
+**A repository whose CI gate is named `check:metadata` did not swap the noun nine times by mistake.**
+⚠️ Also `"private": true`, and **`registry.npmjs.org/agentcentral-mcp` → `{"error":"Not found"}`** on an
+**open** channel: the `license` field the sealed bar was built on **is published to nobody.**
+
+🟢 **`repairbot-mcp` is the better-drafted licence of the two and this KB had never looked at it.** A grant
+that names three files and excludes the hosted service is **exactly right** for a repository that ships
+three files and a hosted service. **Do not flag a narrow grant without censusing the cargo first.**
+
+### The agentic-commerce protocol and blueprint tier, re-verified this pass
+
+All five verified **this pass** by `gh api search/repositories` with the `repo:` qualifier (which returns
+`default_branch`, `archived` and `license.spdx_id` in one call; `gh api repos/{slug}` is **403** for a fifth
+consecutive pass). **None is new to this KB** — they are re-verified, and the star counts are
+point-in-time, not carried forward.
+
+| Agent / spec | Repo | Licence | Stars | `pushed_at` | What it is |
+|---|---|---|---|---|---|
+| **Universal Commerce Protocol** | [Universal-Commerce-Protocol/ucp](https://github.com/Universal-Commerce-Protocol/ucp) | **Apache-2.0** | 3,577 | **2026-12-22** | Google + Shopify rails; **retailer stays merchant of record**. The freshest of the three specs. |
+| **AP2** | [google-agentic-commerce/AP2](https://github.com/google-agentic-commerce/AP2) | **Apache-2.0** | 3,311 | 2026-06-17 | Agent Payments Protocol — the payment leg under UCP. |
+| **Agentic Commerce Protocol** | [agentic-commerce-protocol/agentic-commerce-protocol](https://github.com/agentic-commerce-protocol/agentic-commerce-protocol) | **Apache-2.0** | 1,623 | 2026-07-18 | OpenAI + Stripe. ⚠️ **Five months without a push** while UCP shipped in December. |
+| **Retail Agentic Commerce Blueprint** | [NVIDIA-AI-Blueprints/Retail-Agentic-Commerce](https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce) | **Apache-2.0** | 94 | **2026-12-16** | Reference implementation that speaks **both ACP and UCP**, on the NeMo Agent Toolkit. **The only repo in the tier that implements two of the three specs.** |
+
+🔑 **All three protocol specs are Apache-2.0, and so is the only blueprint that bridges them.** There is no
+copyleft and no carve-out anywhere in this tier — which is why it remains the right place to start an
+engagement, and why the licensing risk in a retail build sits **below** it, in the platform layer.
+
+### 🔴 Pass 80 nomination (6), unpaid for four passes, resolved — and it was never an "owner discrepancy"
+
+This KB publishes **six** owners for `awesome-agentic-commerce` across 35 mentions. **Two channels —
+`gh api search/repositories` and `git ls-remote` — agree on all six:**
+
+| Repo | Stars | Licence | `pushed_at` | Exists |
+|---|---|---|---|---|
+| [Merit-Systems/awesome-agentic-commerce](https://github.com/Merit-Systems/awesome-agentic-commerce) | 156★ | ⚠️ NOASSERTION | 2026-07-29 | ✅ |
+| [sthamann/awesome-agentic-commerce](https://github.com/sthamann/awesome-agentic-commerce) | 130★ | **CC0-1.0** | **2026-12-27** | ✅ |
+| [xpaysh/awesome-agentic-commerce](https://github.com/xpaysh/awesome-agentic-commerce) | 86★ | ⚠️ NOASSERTION | 2026-06-24 | ✅ |
+| [MentionNetwork/awesome-agentic-commerce](https://github.com/MentionNetwork/awesome-agentic-commerce) | 53★ | **CC0-1.0** | 2026-07-20 | ✅ |
+| `borjasolerme/awesome-agentic-commerce` | n/a | n/a | n/a | 🔴 **absent on both channels (`422` / no refs) — NOT A REPOSITORY** |
+| `codespar/awesome-agentic-commerce` | n/a | n/a | n/a | 🔴 **absent on both channels — NOT A REPOSITORY** |
+
+🔑 **There is no discrepancy: there are FOUR DIFFERENT REPOSITORIES sharing a name, and two that do not
+exist.** The debt lasted four passes because a repository's **name** was treated as its **identity**.
+`awesome-*` names are not unique. ✅ **Use `sthamann/awesome-agentic-commerce`** — pushed yesterday and
+**CC0-1.0**, so a studio may quote from it; the two NOASSERTION lists may not be quoted from at all until
+their grants are read.
+
+### Corrections to rows already published in this file
+
+- 🔴 **[`vicente-da-silva/dcemv`](https://github.com/vicente-da-silva/dcemv) is AGPL-3.0, not GPL-3.0.**
+  Published above as `GPL-3.0 (34 519 B · d8de517917a5)`. Read at the bytes this pass: first line
+  `GNU AFFERO GENERAL PUBLIC LICENSE`, network clause at line 540. **It is an EMV payment-kernel stack
+  (contactless kernels 1/2/3, contact kernel, terminal and card applets) — the AGPL network clause is
+  triggered by exactly the deployment a client wants.** Corrected.
+- ⚠️ **[`microsoft/accessibility-insights-web`](https://github.com/microsoft/accessibility-insights-web)
+  writes `(the Software)` with NO quotation marks.** Canonical MIT in substance; a quoted-only defined-term
+  probe reports it as having no defined term (`81-D3`). **Both spellings are valid; a probe must match
+  both.**

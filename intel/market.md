@@ -18408,3 +18408,223 @@ NOT CITABLE until a primary source is reachable.** It governs live EMEA retail d
   discarded for imprecision, it did not exist. Every published row came from a topic-gated query instead.
 
 **Noise series #391.**
+
+## Market size — pass 81 addendum: the regional sweep ran per region as mandated, and every figure below carries its base or is marked as having none
+
+> ⚠️ **Channel bound, stated before the figures:** `WebSearch` is **US-only in this harness**. A thin or
+> null result for a non-US region is a property of the channel, **never evidence of absence**. Every
+> regional subsection below therefore says explicitly what was searched.
+> ⚠️ **Most sources reachable this pass are consultancy, vendor or trade-press blogs.** Where two sources
+> disagree the range is given. Where a figure has **no stated survey base**, it is marked **[no base]** and
+> is not to be quoted to a client as a statistic.
+
+| Figure | Value | Base stated by the source | Grade |
+|---|---|---|---|
+| AI traffic to US retail sites, Cyber Monday 2026, YoY | **+91 %** | Adobe Analytics, base not restated in the secondary source | ⚠️ second-hand |
+| Retail executives expecting agentic-AI adoption in 12–24 months | **68 %** | **330 retail executives** (Deloitte) | 🟢 base stated |
+| Retail respondents "preparing for agentic commerce" | **76 %** | **135 retail executives** (EY) | 🟢 base stated |
+| Retail executives willing to grant an agent **full** financial autonomy | **6 %** | **135 retail executives** (EY) | 🟢 base stated |
+| B2B software buyers comfortable letting agents buy within guardrails | **9 %** | G2, base not restated | ⚠️ second-hand |
+| APAC consumer businesses adopting agentic AI today → in 2 years | **29 % → 76 %** | Deloitte APAC, base not restated | ⚠️ second-hand |
+| APAC consumers reluctant to share personal/payment data with AI | **32 %** | Visa / Milieu, base not restated | ⚠️ second-hand |
+| LATAM retail & wholesale firms paying for AI, Nov 2026 (vs Nov 2025) | **30.9 %** (from 17.2 %) | Clara AI Monitor — **corporate-card panel, Brazil/Mexico/Colombia only** | 🟢 base stated, **narrow** |
+| European retailers using or testing AI in marketing/e-commerce | **95 %**, of which **5 %** report scalable ROI | **[no base]** | 🔴 do not quote |
+| North American retailers actively using or testing AI | **89 %**, **33 %** with full implementation | **[no base]** | 🔴 do not quote |
+| North America share of global AI-in-retail market | **29–39 %** | four market-research firms **disagreeing** | ⚠️ range, not a number |
+
+### 🔴 The EU AI Act date: this KB was right, the contradiction was manufactured, and the primary source is still shut
+
+Pass 80 nomination (7) asserted *"this KB publishes 2026-12-02, every source found this pass says August
+2026"* and wrote that conflict into this file at **line 18377**. Pass 81 classified **every** line in all
+eight content files that matches the date string: **265 lines — of which 127 are this KB's own pass and
+provenance stamps, 125 are `pushed_at` cells, and only 13 make an EU AI Act claim.** Reading those 13:
+**this KB publishes both dates, correctly distinguished, and has since pass 8** (`intel/trends.md:99`:
+*"In force since 2026-08-02; transitional deadline 2026-12-02"*). **There was never a contradiction in the
+data.** See `intel/trends.md` pass 81 § 9.
+
+- 🟢 **Article 50 transparency duties apply from 2 August 2026.**
+- 🟢 **Systems already on the market had until 2 December 2026** for machine-readable marking.
+- 🆕 **Secondary-sourced, new this pass: the Digital Omnibus postponed Annex III high-risk obligations to
+  December 2027 / August 2028.**
+- 🔴 **ALL FOUR candidate primary sources are 403 `connect_rejected` at the proxy**:
+  `eur-lex.europa.eu`, `digital-strategy.ec.europa.eu`, `commission.europa.eu`,
+  `artificialintelligenceact.eu`. **Per this pass's pre-committed rule (seal § 6.2) the 13 claim lines are
+  hereby marked NOT CITABLE (secondary-sourced) — and the 127 provenance stamps are deliberately NOT
+  touched, because marking them would corrupt this KB's own audit trail.**
+
+## Opportunities by region — pass 81 (2026-12-28): the licensing finding changes the build/buy answer in every region, and the one region whose national artefact turned out to be proprietary is the one this KB had placed as a win
+
+### North America
+
+**Searched:** `AI retail North America 2026 adoption regulation players`. **Yield: regulation dated,
+players named, adoption figures without bases.**
+
+- **The constraint is a 50-state patchwork, and it now has dates.** **Colorado AI Act — 30 June 2026.**
+  **California SB 942 and Texas HB 149 — both effective 1 January 2026.** In the absence of federal law,
+  **38 states adopted or enacted roughly 100 AI-specific measures in 2025 alone**. For a studio this is a
+  *deployment-geography* question, not a model question: the same recommender is compliant in one state and
+  notifiable in another.
+- **Named deployers:** Walmart, Amazon, Target, Gap, H&M in live operations. **Named vendors:** Amazon,
+  Google, IBM, Intel, Microsoft, Nvidia, Oracle, SAP, Salesforce. The FTC has signalled interest in
+  **algorithmic ranking's effect on third-party marketplace sellers**.
+- **Most common current uses among NA retailers:** marketing **70 %**, digital commerce **56 %**,
+  merchandising/pricing **54 %**.
+- 🟢 **The opportunity this pass creates.** `twentyhq/twenty` is AGPL-3.0 for **97.8 %** of its code and
+  commercial for the **2.2 %** that is billing, permissions and SSO (`intel/trends.md` § 3). **A US
+  mid-market retailer's staff CRM needs exactly role-based access and SSO** — so the honest engagement is
+  *"we build the retail domain on the AGPL core and you buy the enterprise tier for the access layer, and
+  here is the file list"*. **1,009 named paths are committed in
+  `compose/code/p81-extension-census/twenty_enterprise_files.txt`.** No consultancy can produce that from a
+  pricing page.
+- 🪦 **Declared gap:** no NA-specific **agentic-commerce** regulation was found dated 2026. The protocols
+  (ACP, UCP, AP2 — all Apache-2.0) are **private ordering, not law**, in this region.
+
+### EMEA
+
+**Searched:** `AI retail EMEA Europe 2026 adoption regulation EU AI Act retail`. **Yield: regulation dated
+and now reconciled; adoption figures with no bases.**
+
+- **Dated and reconciled (see above):** Art. 50 transparency **2 Aug 2026**; legacy-system marking deadline
+  **2 Dec 2026**; Annex III high-risk **postponed to Dec 2027 / Aug 2028** by the Digital Omnibus.
+  **Most retail uses — recommendations, pricing, customer chat — are treated as low-risk.** The high-risk
+  exceptions a retailer actually touches are **hiring** and **BNPL credit scoring**.
+- **Practical duties already live:** a shopping chatbot must disclose that it is AI; AI-generated product
+  imagery faces marking requirements.
+- 🔴 **Adoption figures for this region are the worst-sourced of the four.** *"95 % using or testing, 5 %
+  with scalable ROI"* has **no stated base** anywhere this pass could reach. **Marked `[no base]`. Do not
+  put it on a slide.**
+- 🟢 **The opportunity.** EMEA is the region where the **in-file carve-out** finding bites hardest, because
+  EU procurement asks for a licence position in writing. **A studio that can hand a client a per-file
+  enterprise-licence manifest, rather than "it's open source", is answering the question that is actually
+  asked.** `Pattern P81-5`.
+- 🪦 **Declared gap:** no EMEA source reachable this pass states a **retail-specific** AI Act enforcement
+  action. Everything found is guidance about future duties.
+
+### APAC
+
+**Searched:** `AI retail APAC Asia Pacific 2026 adoption regulation ecommerce players`. **Yield: the
+richest regulatory harvest of the four regions, and the only agentic-AI-specific framework.**
+
+- 🥇 **Singapore's Model AI Governance Framework for Agentic AI — published January 2026, updated May
+  2026.** It keeps the organisation accountable for what its agents do. **This remains the only
+  agentic-specific governance instrument any region has produced**, and it is the reason an APAC pilot can
+  be scoped faster than an EMEA one.
+- **Australia: disclosure of automated decision-making in privacy policies, from 10 December 2026.**
+- **Cross-border data:** **Vietnam's PDPL in force January 2026**; Malaysia has issued cross-border transfer
+  guidelines; **Indonesia's implementing regulation takes effect January 2027**.
+- **Market structure is the most concentrated of any region:** **Shopee, TikTok Shop (with Tokopedia) and
+  Lazada hold ~98.8 % of platform e-commerce** (Momentum Works). **A storefront build is rarely the
+  engagement here; a marketplace-integration build is.**
+- **Agentic payments are already live, not piloted in theory:** Mastercard completed an authenticated
+  agentic transaction in **Singapore with DBS and UOB**; DBS piloted Visa Intelligent Commerce. Under
+  Google's UCP the **retailer stays merchant of record**.
+- ⚠️ **Counterweight, and it is the thing to put in front of a client:** **32 % of APAC consumers are
+  reluctant to share personal or payment data with AI, and three in five Southeast Asian users want final
+  human confirmation on high-value purchases.** **Design the approval gate first.**
+
+### LATAM
+
+**Searched:** `AI retail LATAM Latin America 2026 adoption regulation comercio electrónico Brasil México`
+— **run in the region's own languages as well as English.** **Yield: adoption measured with a stated base;
+regulation measured as a dated NON-EVENT.**
+
+- 🟢 **The best-based adoption figure of any region, and it is narrow:** **30.9 % of retail & wholesale
+  firms paid for AI in November 2026, up from 17.2 % a year earlier** — Clara's AI Monitor, which is a
+  **corporate-card payment panel covering Brazil, Mexico and Colombia only**. **It measures firms that PAY
+  a vendor, which is a floor on adoption and not adoption.** Retail/e-commerce ranks **second** for
+  enterprise AI adoption in the region, behind financial services.
+- 🔴 **Brazil's `Marco Legal da Inteligência Artificial` did NOT pass.** Congress let the electoral-calendar
+  window close in **August 2026** without a vote; the bill is deferred to **2027**. Until then **LGPD and
+  ANPD guidance are the whole of the applicable law**. **A dated non-event is still a dated finding, and it
+  is the one a client needs**: there is no AI statute to comply with in Brazil today, and there will be one.
+- 🔴 **Mexico has no AI-specific legislation.** Its federal digital agency published a **National AI Plan in
+  September 2026** — a plan, not a statute.
+- **Concentration:** Argentina, Brazil and Mexico generated **over 80 % of regional retail e-commerce sales**
+  in 2025.
+- 🔴🔴 **The correction this region is owed, and it is this pass's own:** `Treevu-ai/RWA_EUDR_PERU` is
+  published **in this very file** as *"Peru — the only non-Brazilian national artefact"* with licence
+  `⚠️ NOASSERTION`. **Read at the bytes this pass, it is `PROPIETARIO — TODOS LOS DERECHOS RESERVADOS`,
+  holder SINAPSIS INNOVADORA S.A.C.** — **not open source at all.** It is **struck from the permissive
+  inventory** and the row above is corrected. **This is the first item ever pulled off `Pattern P79-3`'s
+  `NOASSERTION` queue, and it came back closed.** A studio that had built a Peru slide on that row would
+  have been wrong in the room.
+- 🟡 **And the compensating find, in the same region:** of the **65 AGPL-3.0 bodies** measured this pass,
+  the LATAM-relevant retail stack is substantial and **correctly licensed** —
+  **`LibreDTE/libredte-app-community` and `libredte-lib-core`** (Chilean electronic invoicing),
+  **`OCA/l10n-brazil`, `OCA/l10n-chile`, `OCA/l10n-mexico`, `OCA/pos`, `OCA/rma`, `OCA/wms`**,
+  **`netsphere-labs/bonsaiERP3`**, **`johnny4young/puntovivo`**, **`openjornada/*`**. 🔴 **All AGPL-3.0: the
+  network clause applies the moment they are offered as a service**, which is how a retail client will want
+  them. **That is the licence conversation for a LATAM engagement, and it is not optional.**
+
+## Pass 81 (2026-12-28) — cross-region reading
+
+- 🔑 **The build/buy answer moved in every region at once, and not because of regulation.** The in-file
+  carve-out (`intel/trends.md` § 3) means **"is it open source" is not answerable from a repository's badge,
+  its primary licence file, or an enumeration of its *other* licence files** — the three methods this KB has
+  used for eighty passes. **Five of 165 GNU-family bodies carry commercial terms inside the primary
+  grant.** The only method that works is reading the grant at the bytes and measuring its **length excess**.
+- 🔑 **The regulatory gradient is now clearly APAC → EMEA → NA → LATAM, and it inverts the adoption
+  gradient.** APAC has the only agentic-specific framework and the most consumer resistance. LATAM has the
+  fastest-growing measured spend and **no AI statute in either of its two largest markets**. **A studio
+  sells governance in APAC and speed in LATAM, and it should not confuse the two pitches.**
+- 🔑 **Three of four regions produced regulation dated in 2026; LATAM produced a dated non-event and a
+  plan.** That is a *better* result than a gap, and it is reported as a finding rather than as silence.
+- ⚠️ **Nine of the eleven headline market figures reachable this pass are consultancy or vendor
+  second-hand.** The two with stated bases (Deloitte 330, EY 135) are both **executive-intent** surveys —
+  they measure what executives say they will do, not what shipped.
+
+## Citability & gaps — pass 81 addendum
+
+### 🟢 CITABLE WITHOUT RESERVATION
+
+- **Every licence fact in `intel/trends.md` pass 81** — 206 bodies fetched at HTTP 200, **41 of 41 D81
+  lengths equal to the pass-77 spine four passes later**, two independent axes agreeing **165 of 165**.
+- **`twentyhq/twenty`: 1,009 of 46,644 code files carry `/* @license Enterprise */`**, 944 of them in
+  `twenty-server`; the path manifest is committed.
+- **`vicente-da-silva/dcemv` is AGPL-3.0, not GPL-3.0** — this KB's own published row, corrected.
+- **`Treevu-ai/RWA_EUDR_PERU` is proprietary**, and **`papyrussolution/OpenPapyrus` is AGPL-3.0**.
+- **Four distinct `awesome-agentic-commerce` repositories exist; two published here never did** — agreed by
+  two independent channels.
+- **The EU AI Act dates** `2026-08-02` and `2026-12-02` **as this KB has always published them**: two
+  different clauses, not a contradiction.
+
+### ⚠️ Marked explicitly as NOT CITABLE to a client
+
+- 🔴 **The 13 EU AI Act claim lines** — secondary sources only; **four primary sources 403 at the proxy**.
+- 🔴 **"95 % of European retailers" and "89 % of North American retailers"** — **no stated survey base**.
+- ⚠️ **North America's 29–39 % market share** — four firms disagreeing; cite the range or nothing.
+- ⚠️ **Every APAC percentage except the Momentum Works concentration figure** — second-hand without bases.
+- ⚠️ **The LATAM 30.9 %** — citable *with* its base, which is a **three-country corporate-card panel**, and
+  it measures **paying for AI**, not using it.
+- 🔴 **Brazil's urgency regime of 16 December 2026** — single-sourced for a **fourth** pass.
+
+### 🪦 Declared gaps of this pass
+
+- **`81-G1`** no **retail-specific** AI Act enforcement action reachable in EMEA.
+- **`81-G2`** no NA-specific **agentic-commerce regulation** dated 2026; the protocols are private ordering.
+- **`81-G3`** `open-mercato`'s enterprise-package **pricing** — pass 80 n4, unpaid a second pass. Now joined
+  by the same question for **`twentyhq/twenty`'s 1,009 files**.
+- **`81-G4`** the UCP conformance suite's **coverage** against normative MUSTs — **ninth pass**.
+- **`81-G5`** **557 of 722** testable census bodies have never been fetched, so the in-file carve-out rate
+  is known for the GNU band only. **This is pass 82's sealed plane.**
+- **`81-G6`** still **no open-source retail price/markdown optimisation engine** — not re-searched this
+  pass, so this is **inherited, not re-measured**, and is labelled as such.
+
+### 🔧 Hygiene of this pass
+
+- **Seal committed in its own commit (`cd05a15`) and pushed before the first research search**, with both
+  populations **named in full** and emitted by committed extraction rules over a HEAD verified on the remote
+  by `git ls-remote` at seal time.
+- **The bar pass 80 pre-declared was transcribed verbatim and was not moved. It was REFUTED**, and the
+  refutation is reported as a headline.
+- **The regional sweep was run per region as mandated**, in the region's own languages for LATAM, and its
+  yield is reported **including the region where the finding is a non-event and the region whose own
+  published artefact had to be struck**.
+- **A pre-committed remediation rule (§ 6.2) was honoured against this pass's own interest:** no primary
+  source was reachable, so the date is marked NOT CITABLE — **but the measurement showed the naive form of
+  that remediation would have corrupted 127 of this KB's own provenance stamps, so it was applied to the 13
+  claim lines only.**
+- **Six defects, three of them in this pass's own code, every one printed by a control**, and one declared
+  **in the seal** before any measurement ran.
+
+**Noise series #412.**

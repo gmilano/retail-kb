@@ -1,0 +1,4 @@
+Formbricks GmbH
+
+GNU AFFERO GENERAL PUBLIC LICENSE
+  13. Remote Network Interaction; Use with the GNU General Public License.

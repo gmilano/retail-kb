@@ -1,0 +1,91 @@
+food-inspections-evaluation-master/.gitignore
+food-inspections-evaluation-master/.gitmodules
+food-inspections-evaluation-master/CODE/00_Startup.R
+food-inspections-evaluation-master/CODE/11_business_download.R
+food-inspections-evaluation-master/CODE/12_crime_download.R
+food-inspections-evaluation-master/CODE/13_food_inspection_download.R
+food-inspections-evaluation-master/CODE/14_garbage_download.R
+food-inspections-evaluation-master/CODE/15_sanitation_download.R
+food-inspections-evaluation-master/CODE/21_calculate_violation_matrix.R
+food-inspections-evaluation-master/CODE/22_calculate_heat_map_values.R
+food-inspections-evaluation-master/CODE/23_food_insp_features.R
+food-inspections-evaluation-master/CODE/24_bus_features.R
+food-inspections-evaluation-master/CODE/30_xgboost_model.R
+food-inspections-evaluation-master/CODE/30a_glmnet_model.R
+food-inspections-evaluation-master/CODE/30b_glmnet_model_evaluation.R
+food-inspections-evaluation-master/CODE/31_xgboost_model_evaluation.R
+food-inspections-evaluation-master/CODE/31a_random_forest_model.R
+food-inspections-evaluation-master/CODE/31b_random_forest_evaluation.R
+food-inspections-evaluation-master/CODE/README.md
+food-inspections-evaluation-master/CODE/functions/GenerateOtherLicenseInfo.R
+food-inspections-evaluation-master/CODE/functions/calculate_confusion_values.R
+food-inspections-evaluation-master/CODE/functions/calculate_heat_values.R
+food-inspections-evaluation-master/CODE/functions/calculate_violation_matrix.R
+food-inspections-evaluation-master/CODE/functions/calculate_violation_types.R
+food-inspections-evaluation-master/CODE/functions/categorize.R
+food-inspections-evaluation-master/CODE/functions/filter_business.R
+food-inspections-evaluation-master/CODE/functions/filter_crime.R
+food-inspections-evaluation-master/CODE/functions/filter_foodInspect.R
+food-inspections-evaluation-master/CODE/functions/filter_garbageCarts.R
+food-inspections-evaluation-master/CODE/functions/filter_sanitationComplaints.R
+food-inspections-evaluation-master/CODE/functions/find_bus_id_matches.R
+food-inspections-evaluation-master/CODE/functions/gini.R
+food-inspections-evaluation-master/CODE/functions/kde.R
+food-inspections-evaluation-master/CODE/functions/logLik.R
+food-inspections-evaluation-master/CODE/functions/nokey.R
+food-inspections-evaluation-master/CODE/functions/simulated_bin_summary.R
+food-inspections-evaluation-master/CODE/functions/simulated_date_diff_mean.R
+food-inspections-evaluation-master/CODE/functions/weather_3day_calc.R
+food-inspections-evaluation-master/CODE/not used/addTextMining.R
+food-inspections-evaluation-master/CODE/not used/development_of_heat_merge.R
+food-inspections-evaluation-master/CODE/not used/heat.R
+food-inspections-evaluation-master/CODE/not used/kde_comparison/allstate_kde_new.R
+food-inspections-evaluation-master/CODE/not used/kde_comparison/mass_kde_full.R
+food-inspections-evaluation-master/CODE/not used/liveReadInAbandonedBuildings.R
+food-inspections-evaluation-master/CODE/not used/liveReadInAbandonedVehicles.R
+food-inspections-evaluation-master/CODE/not used/liveReadInBldgPermits.R
+food-inspections-evaluation-master/CODE/not used/liveReadInBldgViolations.R
+food-inspections-evaluation-master/CODE/not used/liveReadInGraffiti.R
+food-inspections-evaluation-master/CODE/not used/liveReadInLightsOut.R
+food-inspections-evaluation-master/CODE/not used/liveReadInPotHoles.R
+food-inspections-evaluation-master/CODE/not used/liveReadInRodents.R
+food-inspections-evaluation-master/CODE/not used/liveReadInTreeTrims.R
+food-inspections-evaluation-master/CODE/prep_inspectors_for_eval.R
+food-inspections-evaluation-master/CONTRIBUTING.md
+food-inspections-evaluation-master/DATA/11_bus_license.Rds
+food-inspections-evaluation-master/DATA/12_crime.Rds
+food-inspections-evaluation-master/DATA/13_food_inspections.Rds
+food-inspections-evaluation-master/DATA/14_garbage_carts.Rds
+food-inspections-evaluation-master/DATA/15_sanitation_code.Rds
+food-inspections-evaluation-master/DATA/17_mongo_weather_update.Rds
+food-inspections-evaluation-master/DATA/19_inspector_assignments.Rds
+food-inspections-evaluation-master/DATA/21_food_inspection_violation_matrix.Rds
+food-inspections-evaluation-master/DATA/21_food_inspection_violation_matrix_nums.Rds
+food-inspections-evaluation-master/DATA/22_burglary_heat.Rds
+food-inspections-evaluation-master/DATA/22_garbageCarts_heat.Rds
+food-inspections-evaluation-master/DATA/22_sanitationComplaints_heat.Rds
+food-inspections-evaluation-master/DATA/23_food_insp_features.Rds
+food-inspections-evaluation-master/DATA/24_bus_features.Rds
+food-inspections-evaluation-master/DATA/30_xgboost_data.Rds
+food-inspections-evaluation-master/DATA/30_xgboost_model.Rds
+food-inspections-evaluation-master/DATA/Inspection_Report_Form.pdf
+food-inspections-evaluation-master/DATA/inspectors.Rds
+food-inspections-evaluation-master/LICENSE.md
+food-inspections-evaluation-master/README.md
+food-inspections-evaluation-master/REPORTS/.gitignore
+food-inspections-evaluation-master/REPORTS/CountComparison_aftersecondrefactor.Rmd
+food-inspections-evaluation-master/REPORTS/CountComparison_aftersecondrefactor.html
+food-inspections-evaluation-master/REPORTS/Metric_Development.Rmd
+food-inspections-evaluation-master/REPORTS/Metric_Development.html
+food-inspections-evaluation-master/REPORTS/Metric_Development.xlsx
+food-inspections-evaluation-master/REPORTS/Metric_Development_bargraphs.xlsx
+food-inspections-evaluation-master/REPORTS/Metric_Development_day_diff.xlsx
+food-inspections-evaluation-master/REPORTS/ModelSummary_20141204.Rmd
+food-inspections-evaluation-master/REPORTS/ModelSummary_20141204.html
+food-inspections-evaluation-master/REPORTS/forecasting-restaurants-with-critical-violations-in-Chicago.Rmd
+food-inspections-evaluation-master/REPORTS/forecasting-restaurants-with-critical-violations-in-Chicago.bib
+food-inspections-evaluation-master/REPORTS/forecasting-restaurants-with-critical-violations-in-Chicago.docx
+food-inspections-evaluation-master/REPORTS/forecasting-restaurants-with-critical-violations-in-Chicago.html
+food-inspections-evaluation-master/REPORTS/forecasting-restaurants-with-critical-violations-in-Chicago.pdf
+food-inspections-evaluation-master/REPORTS/references.bib
+food-inspections-evaluation-master/food-inspections-evaluation.Rproj

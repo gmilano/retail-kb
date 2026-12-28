@@ -7577,3 +7577,120 @@ reproduced at `56959050891f @ 1,020 B` — the value this KB has carried since p
 measurement.** 97 of the 179 raw matches are non-root; the great majority are vendored third-party licences
 (`odoo` 19, `Smartstore` 3, `beikeshop` 1 TinyMCE, `NexoPOS` 1 line-awesome, `spurtcommerce` 2). **Counting
 licence files would have reported 9 "second grants" in Odoo and 0 restrictions anywhere.**
+
+## Pass 81 (2026-12-28) — the carve-out that lives inside the primary grant, and the published test this file got wrong
+
+> **Pass 80 enumerated 232,289 tree entries across 24 recommended foundations looking for a SECOND grant
+> file.** This pass shows the method's blind spot: **a carve-out appended to the primary grant is invisible
+> to it.** Detector: the body's **length excess over the canonical length of the family it self-names**.
+> Instruments: `compose/code/p81-extension-census/infile_carveout.sh`, `agpl_test_v3.sh`.
+
+### 🥇🥇 In-file carve-outs — 5 of 165 GNU-family bodies, none of which a second-file enumeration can see
+
+**[measured, unit = licence bodies, denominator = the 165 rows of G81 named by
+`compose/code/p81-extension-census/extract_gnu_pop.sh`; 165 of 165 fetched HTTP 200]**
+
+| Repo | Self-named class | Bytes | Excess over canonical | The clause, verbatim |
+|---|---|---|---|---|
+| [twentyhq/twenty](https://github.com/twentyhq/twenty) | AGPL-3.0 | 39,965 | **+5,442** | *"Certain files are licensed under a commercial license. These files are clearly marked with … `/* @license Enterprise */`"* |
+| [crbnos/carbon](https://github.com/crbnos/carbon) | AGPL-3.0 | 35,673 | +1,150 | *"They are licensed only under the Carbon Commercial License"* |
+| [weningerleon/TextileDefectDetection](https://github.com/weningerleon/TextileDefectDetection) | AGPL-3.0 | 35,498 | +975 | *"Commercial license (please contact: lfb@lfb.rwth-aachen.de)"* |
+| [RomanoLab/comptox_ai](https://github.com/RomanoLab/comptox_ai) | GPL-3.0 | 35,895 | +746 | *"Custom proprietary licenses, available through The Penn Center for Innovation"* |
+| [afkzonagroup/plotline](https://github.com/afkzonagroup/plotline) | AGPL-3.0 | 35,127 | +604 | *"A commercial licence without the AGPL obligations is available from…"* |
+
+**Canonical lengths established this pass, for reuse:** **AGPL-3.0 = 34,523 B · GPL-3.0 = 35,149 B ·
+Apache-2.0 = 11,357–11,358 B · MIT = 1,020 B normalised / `56959050891f`.** 15 of 165 exceed their family's
+canonical length by >100 B; the 10 that are not in the table above are variant headers and preambles, not
+extra terms — **so the excess is a QUEUE, not a verdict**, and every one of the 15 was read.
+
+### 🔴 `twentyhq/twenty` (62,222★) — the carve-out is per-file, so the exposure is countable, and it is the access layer
+
+**[measured, unit = files, denominator = the complete `main` tarball — 198,892,467 B, 53,146 files,
+46,644 code files under `packages/` with `node_modules` stripped]**
+
+**1,009 files carry `/* @license Enterprise */` — 2.16 % of code files.** The percentage is not the finding.
+**Where they sit is:**
+
+| Package | Enterprise-marked files |
+|---|---|
+| `twenty-server` | **944** (93.6 %) |
+| `twenty-front` | 60 (50 of them under `modules/settings`) |
+| `twenty-shared` | 5 |
+
+| Module | Enterprise-marked files |
+|---|---|
+| `engine/core-modules/billing` (+ `billing-webhook`) | **305** |
+| `engine/permissions/*` (+ row-level-predicate, record-share) | **301** |
+| `engine/metadata-modules/validation-rule` | 45 |
+| `engine/core-modules/usage` (+ `usage-limit`) | 43 |
+| `engine/core-modules/sso` | 19 |
+
+**Keyword census of the 1,009 paths: `permission` 507 · `billing` 477 · `role` 74 · `subscription` 59 ·
+`sso` 46 · `saml`/`oidc` 11.** 🔑 **`Pattern P80-2` observed that every other restriction in this tier
+prices a FEATURE. This one prices HAVING MORE THAN ONE KIND OF USER** — role-based access control and SSO
+are table stakes for a retailer's staff CRM and are precisely the files that are not AGPL.
+**97.8 % of the code is AGPL-3.0 and the 2.2 % is the multi-tenancy.**
+✅ **The full path manifest is committed at
+`compose/code/p81-extension-census/twenty_enterprise_files.txt`** — a studio can hand a client the file
+list, which is not derivable from a pricing page.
+
+### 🔴 A test published in THIS FILE one pass ago is wrong in both directions, and the right rule was already here in prose
+
+Pass 79 wrote, in this file, that *"the phrase that actually distinguishes AGPL-3.0 is **'remote network
+interaction'**"*. Pass 80 (`80-D4`) found it **case-sensitive**. This pass measured what that costs and then
+broke the fix the other way:
+
+| Attempt | Rule | Error | Rate |
+|---|---|---|---|
+| **as published** | `grep -c 'remote network interaction'` | **false zero on every AGPL body** | **57/57 → 100.0 %** |
+| **patch 1** (`81-D1`) | self-name matched anywhere in the first 40 lines | **every MPL-2.0 body called AGPL** | caught by a control **before measurement** |
+| **patch 2** (`81-D6`) | self-name anchored to the first non-empty line | **8 of 65 real AGPL bodies called NOT-GNU** (a project name or copyright line precedes the title) | 12.3 % false negative |
+| **`agpl_test_v3.sh`** | **ordered** patterns, Mozilla first, **bounded window** | agrees with the independent network-clause axis **165 of 165** | ✅ |
+
+🔑 **v3's ordering rule was ALREADY PUBLISHED IN THIS FILE, in prose:** *"Any pattern order that tests `GNU
+Affero` before `Mozilla Public License` misreads every MPL-2.0 file in existence as AGPL."* **This pass
+broke it in both directions and rediscovered it.** The KB's own correct advice was not reused.
+
+🔴 **And ordering alone is NOT sufficient — it needs a window, and that was never written down.**
+**GPL-3.0 names the GNU Affero General Public License in its own § 13, at line 552 of a real body.** Run
+the correctly-ordered rule over the whole file and it relicenses **86 GPL-3.0 projects as AGPL on paper**:
+
+| head window | 20 | 60 | 200 | 400 | **600** | 2000 |
+|---|---|---|---|---|---|---|
+| classified AGPL | 65 | **65** | 67 | 67 | **151** 🔴 | 152 |
+
+**Use `agpl_test_v3.sh` with a window of ≤ 400 lines, and run the network-clause axis beside it as the
+control.** `Pattern P81-4`.
+
+### The foundation-layer census of copyleft, now measured rather than inferred
+
+**[measured, unit = census rows, denominator = the 165 rows of G81; two independent axes agreeing 165/165]**
+
+| Class | Count | Share |
+|---|---|---|
+| GPL-3.0 | 86 | 52.1 % |
+| **AGPL-3.0** | **65** | **39.4 %** |
+| LGPL | 7 | 4.2 % |
+| UNKNOWN / Apache | 7 | 4.2 % |
+
+✅ **The good news, and it is the honest headline:** all 65 AGPL repositories appear in this KB's published
+content, and **63 are described as AGPL on their own row.** **The broken test was never the classifier of
+record** — rows were classified by fingerprint and byte count, and the phrase test was published as
+*advice*. **One row was actually wrong (`vicente-da-silva/dcemv`, corrected in `agents/top.md`) and one
+carried no licence token (`papyrussolution/OpenPapyrus`, now resolved to AGPL-3.0 at 34,187 B).**
+🔑 **A KB can ship a broken instrument and correct data in the same file. Only the reader who follows the
+instrument is harmed** — which is a worse failure mode than a bad row, because a bad row is auditable and
+published advice is not.
+
+### ⚠️ A warning that applies to every "near-MIT" row in this file
+
+**[measured, unit = repositories, denominator = the 41 of D81 — every census body of MIT length
+(950–1400 B) that is NOT canonical MIT]**
+
+**11 of 41 (26.8 %) are not MIT at all**: 7 BSD-2-Clause, 1 CC0-1.0, 1 Apache-2.0 (a **954 B short-form
+pointer**, not the 11 KB text), 1 Unlicense, and **1 proprietary, all rights reserved**. 🔑 **A length band
+is not a licence family.** Pass 65 retired the byte count as a licence *identity*; this is the first
+measurement of what that retirement was worth, at 41 rows. ⚠️ **And it is nearly right, which is the
+dangerous kind of wrong:** in the GNU band, length would have separated AGPL from GPL correctly for 127 of
+131 in-band bodies and **mis-called 2 AGPL as GPL** — **a 1.5 % error rate is exactly low enough to be
+trusted and high enough to put a network clause in a client's production estate.**

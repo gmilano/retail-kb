@@ -1,0 +1,9 @@
+new-liquor-license-data-guide-main/.gitignore
+new-liquor-license-data-guide-main/LICENSE
+new-liquor-license-data-guide-main/MEASUREMENT.md
+new-liquor-license-data-guide-main/PUBLISHING.md
+new-liquor-license-data-guide-main/README.md
+new-liquor-license-data-guide-main/examples/fictional_input.csv
+new-liquor-license-data-guide-main/examples/fictional_normalized.csv
+new-liquor-license-data-guide-main/tests/test_normalize_and_dedupe.py
+new-liquor-license-data-guide-main/tools/normalize_and_dedupe.py

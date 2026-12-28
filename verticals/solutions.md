@@ -4042,3 +4042,71 @@ withdraw rights already granted for earlier versions of this software under the 
 demand forecasting** (`mojtaba-arvin/demand-forecast-kit`, MIT), **stockout/reorder planning**
 (`ReplenishRadar/MCP`, MIT) and recommenders. **No markdown or price-optimisation engine under any licence.**
 **Eleven passes, same result. An informed gap, re-measured, not inherited.**
+
+## Pass 81 (2026-12-28) — a 62,222★ CRM whose open core is 97.8 % of the code and whose carve-out is the access layer, and a national artefact struck from the tier
+
+> Every licence below was **read at the bytes this pass**, not inferred from a badge or a manifest.
+> Instruments: `compose/code/p81-extension-census/`.
+
+### 🥇🥇 New to this tier, and it changes how the tier must be read
+
+| Platform | Repo | Licence, read at the bytes | Stars | What the carve-out actually prices |
+|---|---|---|---|---|
+| **Twenty** (CRM) | [twentyhq/twenty](https://github.com/twentyhq/twenty) | 🔴 **AGPL-3.0 + a commercial licence IN THE SAME FILE** (39,965 B = canonical AGPL **+5,442 B**) | 62,222 | **1,009 of 46,644 code files marked `/* @license Enterprise */` — 93.6 % of them in `twenty-server`.** `billing` 305 files · `permissions` 301 · `validation-rule` 45 · `usage` 43 · `sso` 19. **It prices having more than one kind of user.** |
+| **Carbon** (manufacturing/retail ERP) | [crbnos/carbon](https://github.com/crbnos/carbon) | 🔴 **AGPL-3.0 + "Carbon Commercial License"** in the same file (35,673 B = **+1,150 B**) | **2,935** | *"They are licensed only under the Carbon Commercial License"* — scope is per-file, as in Twenty. **This KB had 2 mentions of this repository and no licence reading.** |
+
+⚠️ **`crbnos/carbon`: 2,935★, `pushed_at` 2026-12-28 — today — and its GitHub licence badge reads
+`NOASSERTION` while the body is AGPL-3.0 with a commercial carve-out appended.** A third item for
+`Pattern P79-3`'s `NOASSERTION` work queue, and the badge is not merely absent but *uninformative in a
+way that hides a restriction*.
+
+🔑 **Why this is a tier-level finding and not two rows.** Pass 79 found carve-outs in a **second file**
+(`medusajs/medusa`, `meilisearch`). Pass 80 enumerated 24 foundations for second files and found 3.
+**Neither method can see a carve-out appended to the primary grant.** The detector is the body's **length
+excess over its family's canonical length** — and it found **5 of 165** GNU-family bodies with commercial
+terms inside the primary grant. **Before recommending any copyleft platform in this file, measure the
+excess.** `Pattern P81-5`.
+
+✅ **The practical consequence for an engagement is good, not bad.** `twenty` is a usable retail CRM core
+under AGPL-3.0 for **97.8 %** of its code; the engagement sentence is *"we build the retail domain on the
+AGPL core; you buy the enterprise tier for the access layer; here is the file list"*. **The 1,009 paths are
+committed** at `compose/code/p81-extension-census/twenty_enterprise_files.txt`. 🔴 **But AGPL-3.0 means the
+network clause applies the moment the core is offered as a service** — which is how a retail client will
+want it. **That conversation is not optional and it is not a footnote.**
+
+### 🔴 Struck from this tier: a row this KB published as a regional win
+
+- 🔴 **[`Treevu-ai/RWA_EUDR_PERU`](https://github.com/Treevu-ai/RWA_EUDR_PERU) is NOT open source.** Carried
+  in `intel/market.md` as `⚠️ NOASSERTION` and described as *"Peru — the only non-Brazilian national
+  artefact"*. Read at the bytes this pass (1,307 B): **`PROPIETARIO — TODOS LOS DERECHOS RESERVADOS`**,
+  holder **SINAPSIS INNOVADORA S.A.C.**, *"QUEDA ESTRICTAMENTE PROHIBIDO, sin autorización previa y por
+  escrito"*. **Struck from the permissive inventory.** 🔑 **First item ever pulled off `Pattern P79-3`'s
+  `NOASSERTION` work queue — and it came back closed.** A studio that had built a Peru slide on that row
+  would have been wrong in the room.
+- ✅ **Restored with a real licence: [`papyrussolution/OpenPapyrus`](https://github.com/papyrussolution/OpenPapyrus)**
+  (290★, full ERP/CRM/POS since 1996) was carried as `⚠️ NOASSERTION`. It is **AGPL-3.0** — 34,187 B, shorter
+  than canonical only because a TLDRLegal preamble replaces the standard header. **Second queue item paid.**
+
+### The LATAM retail/ERP stack, licence-verified this pass — and all of it is AGPL
+
+Measured among the 65 AGPL-3.0 bodies, these are the region-relevant, customisable platforms, **all
+correctly recorded by this KB already** and all carrying the network clause:
+
+| Platform | Repo | Licence (verified at the bytes) | Why it is in this tier |
+|---|---|---|---|
+| **LibreDTE** | [LibreDTE/libredte-app-community](https://github.com/LibreDTE/libredte-app-community) · [libredte-lib-core](https://github.com/LibreDTE/libredte-lib-core) | **AGPL-3.0** (34,520 B) | Chilean electronic invoicing (DTE) — the fiscal gate for any Chilean retail deployment |
+| **Odoo Community Association — retail modules** | [OCA/pos](https://github.com/OCA/pos) · [OCA/rma](https://github.com/OCA/rma) · [OCA/wms](https://github.com/OCA/wms) · [OCA/intrastat-extrastat](https://github.com/OCA/intrastat-extrastat) | **AGPL-3.0** (34,523 B) | POS, returns, warehouse, intrastat — the modules Odoo's core does not ship |
+| **OCA localisations** | [OCA/l10n-brazil](https://github.com/OCA/l10n-brazil) · [OCA/l10n-chile](https://github.com/OCA/l10n-chile) · [OCA/l10n-mexico](https://github.com/OCA/l10n-mexico) | **AGPL-3.0** (34,523 B) | The three largest LATAM e-commerce markets, fiscally localised |
+| **BonsaiERP** | [netsphere-labs/bonsaiERP3](https://github.com/netsphere-labs/bonsaiERP3) | **AGPL-3.0** | Spanish-language small-business ERP |
+| **PuntoVivo** | [johnny4young/puntovivo](https://github.com/johnny4young/puntovivo) | **AGPL-3.0** | Spanish-language POS |
+| **OpenJornada** | [openjornada/openjornada-admin](https://github.com/openjornada/openjornada-admin) · [`-api`](https://github.com/openjornada/openjornada-api) · [`-trabajadores`](https://github.com/openjornada/openjornada-trabajadores) | **AGPL-3.0** (34,524 B) | Workforce/shift management, Spanish-language, three-service split |
+
+🔑 **There is no permissive LATAM retail platform stack. The region's customisable substrate is AGPL-3.0,
+and that is a finding, not a gap** — it means a LATAM engagement is a *licence-compliance* engagement as
+much as a build, and the studio that says so first is the credible one.
+
+### The gap this file has carried since pass 9 — status
+
+⚠️ **Still no open-source retail price/markdown optimisation engine.** **Not re-searched this pass**, so
+this is recorded as **INHERITED, not re-measured** (`M9`/`81-G6`). Pass 80's 219-repository harvest is the
+last live measurement; the next pass that touches this tier should re-run it rather than copy this line.
